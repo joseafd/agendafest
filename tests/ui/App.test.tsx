@@ -19,9 +19,14 @@ vi.mock('../../src/data/festivalData', () => ({
 
 vi.mock('../../src/components/GlobalHome', () => ({
   GlobalHome: ({ onSelectEdition }: { onSelectEdition: (id: string) => void }) => (
-    <button onClick={() => onSelectEdition('festival-prueba-2026')}>
-      Abrir festival de prueba
-    </button>
+    <>
+      <button onClick={() => onSelectEdition('festival-prueba-2026')}>
+        Abrir festival de prueba
+      </button>
+      <button onClick={() => onSelectEdition('resurrection-fest-2027')}>
+        Abrir Resurrection Fest 2027
+      </button>
+    </>
   ),
 }));
 
@@ -59,5 +64,17 @@ describe('Carga progresiva de AgendaFest', () => {
     expect(await screen.findByRole('button', { name: 'Abrir festival de prueba' })).toBeTruthy();
     expect(screen.queryByText('Panel del festival')).toBeNull();
     expect(window.localStorage.getItem('af_selected_edition_id')).toBeNull();
+  });
+
+  it('abre el cartel anunciado del Resurrection sin tratarlo como un horario', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: 'Abrir Resurrection Fest 2027' }));
+    expect(await screen.findByRole('heading', { name: '72 artistas anunciados' })).toBeTruthy();
+    expect(screen.getAllByRole('listitem')).toHaveLength(72);
+    expect(screen.getByText('EVANESCENCE')).toBeTruthy();
+    expect(screen.getByText(/Horarios pendientes de publicación/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Ver el anuncio oficial' })).toBeTruthy();
+    expect(screen.queryByText('Panel del festival')).toBeNull();
   });
 });

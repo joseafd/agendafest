@@ -1,0 +1,35 @@
+import type { ReactNode } from 'react';
+import type { EdicionConfig } from '../data/festivalData';
+import { formatDatesByLang } from '../utils/translations';
+import type { Language } from '../utils/translations';
+
+const copy = {
+  es: ['Volver a festivales', 'Horarios pendientes de publicación', 'Web oficial'],
+  en: ['Back to festivals', 'Set times are pending', 'Official website'],
+  fr: ['Retour aux festivals', 'Horaires en attente de publication', 'Site officiel'],
+};
+
+interface FestivalPreviewLayoutProps {
+  config: EdicionConfig;
+  language: Language;
+  onBack: () => void;
+  website: string;
+  children: ReactNode;
+}
+
+export function FestivalPreviewLayout({ config, language, onBack, website, children }: FestivalPreviewLayoutProps) {
+  const [back, schedule, official] = copy[language];
+  return (
+    <main className="af-festival-preview">
+      <button className="af-text-button" onClick={onBack}>← {back}</button>
+      <header className="af-section-heading">
+        <div>
+          <h1>{config.visibleName}</h1>
+          <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
+        </div>
+      </header>
+      <p>{schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
+      {children}
+    </main>
+  );
+}

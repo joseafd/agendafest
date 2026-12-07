@@ -294,18 +294,18 @@ body {
   font-size: 0.82rem;
 }
 
-.af-roadburn-preview {
+.af-festival-preview {
   max-width: 720px;
   margin: 0 auto;
   padding: clamp(20px, 5vw, 40px);
   color: var(--af-text);
 }
 
-.af-roadburn-preview .af-section-heading {
+.af-festival-preview .af-section-heading {
   margin: 24px 0 0;
 }
 
-.af-roadburn-preview section {
+.af-festival-preview section {
   margin-top: 28px;
   padding: 18px;
   border: 1px solid var(--af-border);
@@ -313,18 +313,28 @@ body {
   background: var(--af-surface);
 }
 
-.af-roadburn-preview ul {
+.af-festival-preview ul {
   padding-inline-start: 20px;
 }
 
-.af-roadburn-preview li + li {
+.af-festival-preview li + li {
   margin-top: 12px;
 }
 
-.af-roadburn-preview a {
+.af-festival-preview a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.af-festival-preview .af-announced-artists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px 24px;
+}
+
+.af-announced-artists li + li {
+  margin-top: 0;
 }
 
 .af-festival-card {

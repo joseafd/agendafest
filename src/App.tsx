@@ -4,9 +4,14 @@ import { storage } from './services/storage';
 import type { Language } from './utils/translations';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
+import { resurrection2027 } from './data/resurrection2027';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
+})));
+
+const ResurrectionPreview = lazy(() => import('./components/ResurrectionPreview').then(module => ({
+  default: module.ResurrectionPreview,
 })));
 
 const agendaFestDataPromise = import('./data/festivalData');
@@ -78,6 +83,7 @@ export default function App() {
         if (mounted) setAgendaFestData({
           ...module.agendaFestData,
           [roadburnEdition.config.edicionId]: module.agendaFestData[roadburnEdition.config.edicionId] ?? roadburnEdition,
+          [resurrection2027.config.edicionId]: module.agendaFestData[resurrection2027.config.edicionId] ?? resurrection2027,
         });
       })
       .catch(() => {
@@ -139,12 +145,14 @@ export default function App() {
 
   const selectedEdition = agendaFestData[selectedEditionId];
 
-  if (selectedEdition === roadburnEdition) {
+  const Preview = selectedEdition === roadburnEdition ? RoadburnPreview :
+    selectedEdition === resurrection2027 ? ResurrectionPreview : null;
+  if (Preview) {
     return (
       <>
         <FavoriteReminderManager editions={editionsList} language={language} />
         <Suspense fallback={<LoadingScreen />}>
-          <RoadburnPreview language={language} onBack={() => setSelectedEditionId(null)} />
+          <Preview language={language} onBack={() => setSelectedEditionId(null)} />
         </Suspense>
       </>
     );

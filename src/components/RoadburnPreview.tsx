@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebsite } from '../services/roadburnFeed';
-import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalPreviewLayout } from './FestivalPreviewLayout';
 
 const copy = {
   es: {
-    back: 'Volver a festivales',
     updates: 'Novedades del cartel',
-    schedule: 'Horarios pendientes de publicación',
-    official: 'Web oficial',
     loading: 'Consultando las novedades…',
     unavailable: 'No se han podido consultar las novedades.',
     empty: 'Aún no hay incorporaciones en el seguimiento.',
@@ -16,10 +13,7 @@ const copy = {
     cached: 'Mostrando la última copia disponible.',
   },
   en: {
-    back: 'Back to festivals',
     updates: 'Line-up updates',
-    schedule: 'Set times are pending',
-    official: 'Official website',
     loading: 'Checking for updates…',
     unavailable: 'Unable to load updates.',
     empty: 'No additions have been tracked yet.',
@@ -27,10 +21,7 @@ const copy = {
     cached: 'Showing the last available copy.',
   },
   fr: {
-    back: 'Retour aux festivals',
     updates: 'Nouveautés de la programmation',
-    schedule: 'Horaires en attente de publication',
-    official: 'Site officiel',
     loading: 'Recherche des nouveautés…',
     unavailable: 'Impossible de charger les nouveautés.',
     empty: 'Aucun ajout détecté pour le moment.',
@@ -61,15 +52,7 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
   }, []);
 
   return (
-    <main className="af-roadburn-preview">
-      <button className="af-text-button" onClick={onBack}>← {labels.back}</button>
-      <header className="af-section-heading">
-        <div>
-          <h1>{config.visibleName}</h1>
-          <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
-        </div>
-      </header>
-      <p>{labels.schedule} · <a href={roadburnWebsite} target="_blank" rel="noopener noreferrer">{labels.official}</a></p>
+    <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite}>
       <section aria-labelledby="roadburn-updates">
         <h2 id="roadburn-updates">{labels.updates}</h2>
         {feed ? (
@@ -90,6 +73,6 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
           </>
         ) : <p role="status">{failed ? labels.unavailable : labels.loading}</p>}
       </section>
-    </main>
+    </FestivalPreviewLayout>
   );
 }
