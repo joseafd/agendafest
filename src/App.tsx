@@ -3,6 +3,11 @@ import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
+import { roadburnEdition } from './services/roadburnFeed';
+
+const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
+  default: module.RoadburnPreview,
+})));
 
 const agendaFestDataPromise = import('./data/festivalData');
 const globalHomePromise = import('./components/GlobalHome');
@@ -70,7 +75,10 @@ export default function App() {
 
     agendaFestDataPromise
       .then((module) => {
-        if (mounted) setAgendaFestData(module.agendaFestData);
+        if (mounted) setAgendaFestData({
+          ...module.agendaFestData,
+          [roadburnEdition.config.edicionId]: module.agendaFestData[roadburnEdition.config.edicionId] ?? roadburnEdition,
+        });
       })
       .catch(() => {
         if (mounted) setLoadError(true);
@@ -130,6 +138,17 @@ export default function App() {
   }
 
   const selectedEdition = agendaFestData[selectedEditionId];
+
+  if (selectedEdition === roadburnEdition) {
+    return (
+      <>
+        <FavoriteReminderManager editions={editionsList} language={language} />
+        <Suspense fallback={<LoadingScreen />}>
+          <RoadburnPreview language={language} onBack={() => setSelectedEditionId(null)} />
+        </Suspense>
+      </>
+    );
+  }
 
   return (
     <>

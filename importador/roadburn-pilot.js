@@ -52,14 +52,11 @@ async function readState(statePath) {
 }
 
 function compareEntries(previous, current) {
-  const seen = new Map(previous.map(entry => [entry.url, entry]));
-  const additions = [];
-  for (const [url, entry] of current) {
-    if (!seen.has(url)) additions.push(entry);
-    // Keep entries that temporarily disappear: an omission is not a cancellation.
-    seen.set(url, entry);
-  }
-  return { seen: [...seen.values()], additions };
+  const seenUrls = new Set(previous.map(entry => entry.url));
+  const additions = [...current.values()].filter(entry => !seenUrls.has(entry.url));
+  // Keep entries that temporarily disappear: an omission is not a cancellation.
+  const seen = [...additions, ...previous.map(entry => current.get(entry.url) ?? entry)];
+  return { seen, additions };
 }
 
 async function checkRoadburn({

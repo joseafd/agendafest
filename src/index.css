@@ -294,6 +294,39 @@ body {
   font-size: 0.82rem;
 }
 
+.af-roadburn-preview {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 40px);
+  color: var(--af-text);
+}
+
+.af-roadburn-preview .af-section-heading {
+  margin: 24px 0 0;
+}
+
+.af-roadburn-preview section {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius-md);
+  background: var(--af-surface);
+}
+
+.af-roadburn-preview ul {
+  padding-inline-start: 20px;
+}
+
+.af-roadburn-preview li + li {
+  margin-top: 12px;
+}
+
+.af-roadburn-preview a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .af-festival-card {
   position: relative;
   min-width: 0;

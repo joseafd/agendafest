@@ -55,7 +55,7 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
   return (
     <article className={`af-festival-card af-festival-card--${variant}`}>
       <button className="af-festival-card-main" onClick={onClick} aria-label={`${config.visibleName}. ${formatDatesByLang(language, config.startDate, config.endDate)}`}>
-        <img className="af-festival-card-poster" src={`./images/${config.cartel}?v=3`} alt="" />
+        {config.cartel && <img className="af-festival-card-poster" src={`./images/${config.cartel}?v=3`} alt="" />}
         <span className="af-festival-card-scrim" />
         {variant !== 'featured' && (
           <span className={`af-status-chip af-status-chip--${status.tone}`}>{status.label}</span>
