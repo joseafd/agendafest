@@ -28,83 +28,281 @@
         "artists": [
           {
             "name": "A.A. Williams",
-            "url": "https://www.graspop.be/en/bands/a-a-williams"
+            "url": "https://www.graspop.be/en/bands/a-a-williams",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Post Rock",
+              "country": "United Kingdom",
+              "officialWebsite": "https://aawilliams.music/",
+              "spotifyUrl": "https://open.spotify.com/artist/1D0MStnRzJeelcnDjeBo8O",
+              "facebookUrl": "https://facebook.com/aawilliamsmusic",
+              "instagramUrl": "https://instagram.com/aawilliamsmusic",
+              "xUrl": "https://x.com/aawilliamsmusic"
+            }
           },
           {
             "name": "After The Burial",
-            "url": "https://www.graspop.be/en/bands/after-the-burial"
+            "url": "https://www.graspop.be/en/bands/after-the-burial",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Deathcore",
+              "country": "United States",
+              "officialWebsite": "https://aftertheburial.co/",
+              "spotifyUrl": "https://open.spotify.com/artist/0uNj4RxFjG0iVPlZS753en",
+              "facebookUrl": "https://facebook.com/aftertheburial",
+              "instagramUrl": "https://instagram.com/aftertheburial",
+              "xUrl": "https://x.com/aftertheburial",
+              "tiktokUrl": "https://tiktok.com/@aftertheburial"
+            }
           },
           {
             "name": "Amon Amarth",
-            "url": "https://www.graspop.be/en/bands/amon-amarth"
+            "url": "https://www.graspop.be/en/bands/amon-amarth",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Death Metal",
+              "country": "Sweden",
+              "officialWebsite": "https://www.amonamarth.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/3pulcT2wt7FEG10lQlqDJL",
+              "facebookUrl": "https://facebook.com/amonamarth",
+              "instagramUrl": "https://instagram.com/amonamarth",
+              "tiktokUrl": "https://tiktok.com/@amonamarthband"
+            }
           },
           {
             "name": "Angus McSix",
-            "url": "https://www.graspop.be/en/bands/angus-mcsix"
+            "url": "https://www.graspop.be/en/bands/angus-mcsix",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Power Metal",
+              "country": "Switzerland",
+              "officialWebsite": "https://www.angusmcsix.net/",
+              "spotifyUrl": "https://open.spotify.com/artist/1NDBvJdsUcycpj4K8l0ooy",
+              "facebookUrl": "https://facebook.com/angusmcsix",
+              "instagramUrl": "https://instagram.com/angusmcsix",
+              "tiktokUrl": "https://tiktok.com/@angusmcsix"
+            }
           },
           {
             "name": "Arch Enemy",
-            "url": "https://www.graspop.be/en/bands/arch-enemy"
+            "url": "https://www.graspop.be/en/bands/arch-enemy",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Death Metal",
+              "country": "Sweden",
+              "spotifyUrl": "https://open.spotify.com/artist/0DCw6lHkzh9t7f8Hb4Z0Sx",
+              "facebookUrl": "https://facebook.com/archenemyofficial",
+              "instagramUrl": "https://instagram.com/archenemyofficial",
+              "xUrl": "https://x.com/archenemymetal",
+              "tiktokUrl": "https://tiktok.com/@archenemyofficial"
+            }
           },
           {
             "name": "Armored Saint",
-            "url": "https://www.graspop.be/en/bands/armored-saint"
+            "url": "https://www.graspop.be/en/bands/armored-saint",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Heavy Metal",
+              "country": "United States",
+              "officialWebsite": "https://armoredsaint.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/4ug41UGuMZzlV2hJOrOqHN",
+              "facebookUrl": "https://facebook.com/thearmoredsaint",
+              "instagramUrl": "https://instagram.com/thearmoredsaint",
+              "xUrl": "https://x.com/thearmoredsaint"
+            }
           },
           {
             "name": "Bad Religion",
-            "url": "https://www.graspop.be/en/bands/bad-religion"
+            "url": "https://www.graspop.be/en/bands/bad-religion",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Punk",
+              "country": "United States",
+              "facebookUrl": "https://facebook.com/badreligion",
+              "instagramUrl": "https://instagram.com/badreligionband",
+              "xUrl": "https://x.com/badreligion"
+            }
           },
           {
             "name": "Beartooth",
-            "url": "https://www.graspop.be/en/bands/beartooth"
+            "url": "https://www.graspop.be/en/bands/beartooth",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/6vwjIs0tbIiseJMR3pqwiL",
+              "facebookUrl": "https://facebook.com/BEARTOOTHband",
+              "instagramUrl": "https://instagram.com/beartoothband",
+              "xUrl": "https://x.com/beartoothband",
+              "tiktokUrl": "https://tiktok.com/@beartoothband"
+            }
           },
           {
             "name": "blink-182",
-            "url": "https://www.graspop.be/en/bands/blink-182"
+            "url": "https://www.graspop.be/en/bands/blink-182",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Punkrock",
+              "country": "United States",
+              "officialWebsite": "https://www.blink182.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/6FBDaR13swtiWwGhX1WQsP",
+              "facebookUrl": "https://facebook.com/blink182",
+              "instagramUrl": "https://instagram.com/blink182",
+              "xUrl": "https://x.com/blink182",
+              "tiktokUrl": "https://tiktok.com/@blink182"
+            }
           },
           {
             "name": "Blood For Blood",
-            "url": "https://www.graspop.be/en/bands/blood-for-blood"
+            "url": "https://www.graspop.be/en/bands/blood-for-blood",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Hardcore",
+              "country": "United States",
+              "officialWebsite": "https://www.bloodforblood.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/1x61OF80wiXb3qawWTGUDA",
+              "facebookUrl": "https://facebook.com/officialbloodforblood",
+              "instagramUrl": "https://instagram.com/bloodforbloodofficial"
+            }
           },
           {
             "name": "Blue Medusa",
-            "url": "https://www.graspop.be/en/bands/blue-medusa"
+            "url": "https://www.graspop.be/en/bands/blue-medusa",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "Canada",
+              "spotifyUrl": "https://open.spotify.com/artist/4BMOQ1GSXhTvuv6a05wk7z",
+              "facebookUrl": "https://facebook.com/bluemedusamusic",
+              "instagramUrl": "https://instagram.com/bluemedusamusic",
+              "xUrl": "https://x.com/bluemedusamusic",
+              "tiktokUrl": "https://tiktok.com/@bluemedusamusic"
+            }
           },
           {
             "name": "Body Count Feat. Ice-T",
-            "url": "https://www.graspop.be/en/bands/body-count-feat-ice-t"
+            "url": "https://www.graspop.be/en/bands/body-count-feat-ice-t",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Thrash Metal",
+              "country": "United States",
+              "officialWebsite": "https://bodycountband.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/5KCph1z3jaSwhtwPzoYp6i",
+              "facebookUrl": "https://facebook.com/bodycountofficial",
+              "instagramUrl": "https://instagram.com/bodycountofficial",
+              "xUrl": "https://x.com/BodyCountBand",
+              "tiktokUrl": "https://tiktok.com/@bodycountband"
+            }
           },
           {
             "name": "Bodysnatcher",
-            "url": "https://www.graspop.be/en/bands/bodysnatcher"
+            "url": "https://www.graspop.be/en/bands/bodysnatcher",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Metalcore, Deathcore",
+              "country": "United States",
+              "officialWebsite": "https://bodysnatcherofficial.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/2tCl0ipvwJJRJLAuIGf6tm",
+              "facebookUrl": "https://facebook.com/Bodysnatcherfl",
+              "instagramUrl": "https://instagram.com/bodysnatcherfl",
+              "xUrl": "https://x.com/bodysnatcherfl",
+              "tiktokUrl": "https://tiktok.com/@bodysnatcherfl"
+            }
           },
           {
             "name": "Boris",
-            "url": "https://www.graspop.be/en/bands/boris"
+            "url": "https://www.graspop.be/en/bands/boris",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Post metal",
+              "country": "Japan",
+              "officialWebsite": "https://borisheavyrocks.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/3EgMK920cIH5aLxFnJ6zSi",
+              "facebookUrl": "https://facebook.com/borisheavyrocks",
+              "instagramUrl": "https://instagram.com/borisdronevil",
+              "xUrl": "https://x.com/Borisheavyrocks"
+            }
           },
           {
             "name": "British Lion",
-            "url": "https://www.graspop.be/en/bands/british-lion"
+            "url": "https://www.graspop.be/en/bands/british-lion",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Heavy Metal",
+              "country": "United Kingdom",
+              "officialWebsite": "https://britishlionuk.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/5z5jrGRiONDfGvQydFriQh",
+              "facebookUrl": "https://facebook.com/BritishLionUK",
+              "instagramUrl": "https://instagram.com/britishlionuk"
+            }
           },
           {
             "name": "Bruce Dickinson",
-            "url": "https://www.graspop.be/en/bands/bruce-dickinson"
+            "url": "https://www.graspop.be/en/bands/bruce-dickinson",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Heavy Metal",
+              "country": "United Kingdom",
+              "officialWebsite": "https://www.themandrakeproject.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/7Iffw1nP3NjCWkRIx3Ily9",
+              "instagramUrl": "https://instagram.com/brucedickinsonhq",
+              "tiktokUrl": "https://tiktok.com/@brucedickinsonhq"
+            }
           },
           {
             "name": "Brutus",
-            "url": "https://www.graspop.be/en/bands/brutus"
+            "url": "https://www.graspop.be/en/bands/brutus",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Mathrock",
+              "country": "Belgium",
+              "officialWebsite": "https://www.wearebrutus.be/",
+              "spotifyUrl": "https://open.spotify.com/artist/7m63GptZSke3jGqCxR4rom",
+              "facebookUrl": "https://facebook.com/wearebrutus",
+              "instagramUrl": "https://instagram.com/wearebrutus"
+            }
           },
           {
             "name": "Cage Fight",
-            "url": "https://www.graspop.be/en/bands/cage-fight"
+            "url": "https://www.graspop.be/en/bands/cage-fight",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United Kingdom",
+              "spotifyUrl": "https://open.spotify.com/artist/35GpJabAKuETXnWsWQbTjr",
+              "facebookUrl": "https://facebook.com/cagefighthc",
+              "instagramUrl": "https://instagram.com/cagefightldn"
+            }
           },
           {
             "name": "Calva Louise",
-            "url": "https://www.graspop.be/en/bands/calva-louise"
+            "url": "https://www.graspop.be/en/bands/calva-louise",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Alternative",
+              "country": "United Kingdom",
+              "officialWebsite": "https://calvalouise.squarespace.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/02nZLQtQ4vL5iHyp6atBrh",
+              "facebookUrl": "https://facebook.com/calvalouise",
+              "instagramUrl": "https://instagram.com/calvalouise",
+              "xUrl": "https://x.com/calvalouise",
+              "tiktokUrl": "https://tiktok.com/@calvalouise"
+            }
           },
           {
             "name": "Cenobia",
-            "url": "https://www.graspop.be/en/bands/cenobia"
+            "url": "https://www.graspop.be/en/bands/cenobia",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "Alternative",
+              "country": "Australia",
+              "officialWebsite": "https://cenobia.hushandrock.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/6RncuM8SQrNoFWTzKeloDG",
+              "facebookUrl": "https://facebook.com/cenobiaofficial",
+              "instagramUrl": "https://instagram.com/cenobiaofficial",
+              "xUrl": "https://x.com/cenobiaofficial",
+              "tiktokUrl": "https://tiktok.com/@cenobiaofficial"
+            }
           },
           {
             "name": "Children Of Bodom",
@@ -499,11 +697,27 @@
         "artists": [
           {
             "name": "16 HORSEPOWER",
-            "url": "https://hellfest.fr/artiste/16-horsepower"
+            "url": "https://hellfest.fr/artiste/16-horsepower",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "COUNTRY ALTERNATIVE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/16Horsepowerband",
+              "instagramUrl": "https://instagram.com/16horsepower_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=f-vpAn15-vE"
+            }
           },
           {
             "name": "7 WEEKS",
-            "url": "https://hellfest.fr/artiste/7-weeks"
+            "url": "https://hellfest.fr/artiste/7-weeks",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "STONER",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/7weeksmusic",
+              "instagramUrl": "https://instagram.com/7weeksmusic",
+              "youtubeUrl": "https://www.youtube.com/watch?v=f4QQ1QLaFa0"
+            }
           },
           {
             "name": "KANINE",
@@ -511,75 +725,217 @@
           },
           {
             "name": "A.A. WILLIAMS",
-            "url": "https://hellfest.fr/artiste/a-a-williams"
+            "url": "https://hellfest.fr/artiste/a-a-williams",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "POST ROCK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/aawilliamsmusic",
+              "instagramUrl": "https://instagram.com/aawilliamsmusic",
+              "youtubeUrl": "https://www.youtube.com/watch?v=nqD7OauxaTo"
+            }
           },
           {
             "name": "ABYSSIC",
-            "url": "https://hellfest.fr/artiste/abyssic"
+            "url": "https://hellfest.fr/artiste/abyssic",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "DOOM DEATH SYMPHONIQUE",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/abyssicofficial",
+              "instagramUrl": "https://instagram.com/abyssicofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=1ZPWn9UoZCc"
+            }
           },
           {
             "name": "AEPHANEMER",
-            "url": "https://hellfest.fr/artiste/aephanemer"
+            "url": "https://hellfest.fr/artiste/aephanemer",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "DEATH METAL MELODIQUE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/Aephanemer",
+              "instagramUrl": "https://instagram.com/aephanemerofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=i93FMILl5JM"
+            }
           },
           {
             "name": "ÆTHERIA CONSCIENTIA",
-            "url": "https://hellfest.fr/artiste/aetheria-conscientia"
+            "url": "https://hellfest.fr/artiste/aetheria-conscientia",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "BLACK METAL PROGRESSIF",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/aetheriaconscientia",
+              "instagramUrl": "https://instagram.com/aetheriaconscientia",
+              "youtubeUrl": "https://www.youtube.com/watch?v=rCiSRzWs0Oc"
+            }
           },
           {
             "name": "AGNOSTIC FRONT",
-            "url": "https://hellfest.fr/artiste/agnostic-front"
+            "url": "https://hellfest.fr/artiste/agnostic-front",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/agnosticfront",
+              "instagramUrl": "https://instagram.com/agnosticfrontnyc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ebBjGp7QOGc"
+            }
           },
           {
             "name": "ALIAS",
-            "url": "https://hellfest.fr/artiste/alias"
+            "url": "https://hellfest.fr/artiste/alias",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "ROCK PSYCHE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/AliasBandOfficial",
+              "instagramUrl": "https://instagram.com/aliasbandofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=NVEeZ8W7kdA"
+            }
           },
           {
             "name": "ANGEL DU$T",
-            "url": "https://hellfest.fr/artiste/angel-du-t"
+            "url": "https://hellfest.fr/artiste/angel-du-t",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/angeldustmoney",
+              "instagramUrl": "https://instagram.com/angeldustmoney",
+              "youtubeUrl": "https://www.youtube.com/watch?v=iL3nalf4Du8"
+            }
           },
           {
             "name": "ANNA VON HAUSSWOLFF",
-            "url": "https://hellfest.fr/artiste/anna-von-hausswolff"
+            "url": "https://hellfest.fr/artiste/anna-von-hausswolff",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "DARKWAVE NEO CLASSIQUE",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/annavonhausswolff",
+              "instagramUrl": "https://instagram.com/annavonhausswolff",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Nre0hcDz5TI"
+            }
           },
           {
             "name": "ANTHARES",
-            "url": "https://hellfest.fr/artiste/anthares"
+            "url": "https://hellfest.fr/artiste/anthares",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "THRASH METAL",
+              "country": "FRANCE",
+              "instagramUrl": "https://instagram.com/antharesofficial1993",
+              "youtubeUrl": "https://www.youtube.com/watch?v=2r_ieX_Fu_k"
+            }
           },
           {
             "name": "ANTICHRIST SIEGE MACHINE",
-            "url": "https://hellfest.fr/artiste/antichrist-siege-machine"
+            "url": "https://hellfest.fr/artiste/antichrist-siege-machine",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "WAR METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/antichristsiegemachine",
+              "instagramUrl": "https://instagram.com/asm_eternal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=8iTXiTrvlBM"
+            }
           },
           {
             "name": "ARCH ENEMY",
-            "url": "https://hellfest.fr/artiste/arch-enemy"
+            "url": "https://hellfest.fr/artiste/arch-enemy",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "DEATH METAL MÉLODIQUE",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/archenemyofficial",
+              "instagramUrl": "https://instagram.com/archenemyofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=WujjCSEJcDk"
+            }
           },
           {
             "name": "ARMORED SAINT",
-            "url": "https://hellfest.fr/artiste/armored-saint"
+            "url": "https://hellfest.fr/artiste/armored-saint",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "HEAVY METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/thearmoredsaint",
+              "instagramUrl": "https://instagram.com/thearmoredsaint",
+              "youtubeUrl": "https://www.youtube.com/watch?v=tc2Sh94w78E"
+            }
           },
           {
             "name": "ASAVA",
-            "url": "https://hellfest.fr/artiste/asava"
+            "url": "https://hellfest.fr/artiste/asava",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "METAL ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/AsavaBand",
+              "instagramUrl": "https://instagram.com/asavaband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=-6zBnRFGPc4"
+            }
           },
           {
             "name": "AUSTERE",
-            "url": "https://hellfest.fr/artiste/austere"
+            "url": "https://hellfest.fr/artiste/austere",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "BLACK METAL DÉPRESSIF",
+              "country": "AUSTRALIE",
+              "facebookUrl": "https://facebook.com/OfficialAustere",
+              "instagramUrl": "https://instagram.com/official_austere",
+              "youtubeUrl": "https://www.youtube.com/watch?v=NnIW-h65jeM"
+            }
           },
           {
             "name": "BABE HAVEN",
-            "url": "https://hellfest.fr/artiste/babe-haven"
+            "url": "https://hellfest.fr/artiste/babe-haven",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "QUEER PUNK",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/babehavenband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=TE9esVuSvEs"
+            }
           },
           {
             "name": "BAD RELIGION",
-            "url": "https://hellfest.fr/artiste/bad-religion"
+            "url": "https://hellfest.fr/artiste/bad-religion",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "PUNK ROCK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/badreligion",
+              "instagramUrl": "https://instagram.com/badreligionband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=v-D-fn-Z04w"
+            }
           },
           {
             "name": "BAPHY",
-            "url": "https://hellfest.fr/artiste/baphy"
+            "url": "https://hellfest.fr/artiste/baphy",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "BLACK METAL SYMPHONIQUE",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/baphy.bpm",
+              "instagramUrl": "https://instagram.com/baphy.bpm",
+              "youtubeUrl": "https://www.youtube.com/watch?v=31Jg54NJF4Q"
+            }
           },
           {
             "name": "BASEMENT",
-            "url": "https://hellfest.fr/artiste/basement"
+            "url": "https://hellfest.fr/artiste/basement",
+            "profileCheckedOn": "2026-12-08",
+            "profile": {
+              "genre": "HARDCORE MELODIQUE",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/Basementuk",
+              "instagramUrl": "https://instagram.com/basementuk",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VjBZRizlxhE"
+            }
           },
           {
             "name": "BELPHEGOR",
