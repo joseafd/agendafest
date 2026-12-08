@@ -1,4 +1,6 @@
 const CACHE_NAME = 'agendafest-cache-v18';
+const ARTIST_THUMBNAIL_CACHE = 'agendafest-artist-thumbnails-v1';
+const MAX_ARTIST_THUMBNAILS = 48;
 
 // Static assets to precache immediately
 const PRECACHE_ASSETS = [
@@ -25,7 +27,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
+          if (cacheName !== CACHE_NAME && cacheName !== ARTIST_THUMBNAIL_CACHE) {
             return caches.delete(cacheName);
           }
         })
@@ -36,12 +38,46 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Versioned artist thumbnails never change in place. Cache only the bounded
+// set actually seen; unlike other images, do not revalidate a cache hit.
+async function serveArtistThumbnail(request) {
+  let cache;
+  try {
+    cache = await caches.open(ARTIST_THUMBNAIL_CACHE);
+    const stored = await cache.match(request);
+    if (stored) return stored;
+  } catch {
+    // Browsers can deny persistent storage; still try to load the image.
+    cache = undefined;
+  }
+
+  const response = await fetch(request);
+  if (cache && response.ok) {
+    try {
+      await cache.put(request, response.clone());
+      const entries = await cache.keys();
+      const excess = entries.length - MAX_ARTIST_THUMBNAILS;
+      if (excess > 0) await Promise.all(entries.slice(0, excess).map(entry => cache.delete(entry)));
+    } catch {
+      // Cache quota must not prevent a successful image load.
+    }
+  }
+  return response;
+}
+
 // 3. Fetch Event: Intelligent Caching Strategies
 self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url);
 
   // We only cache GET requests from our origin
   if (event.request.method !== 'GET') return;
+
+  const thumbnailRoot = new URL('./images/artist-thumbnails/', self.registration.scope);
+  if (requestUrl.origin === thumbnailRoot.origin && requestUrl.pathname.startsWith(thumbnailRoot.pathname) &&
+      /^[a-z0-9-]+-v\d+\.jpg$/.test(requestUrl.pathname.slice(thumbnailRoot.pathname.length))) {
+    event.respondWith(serveArtistThumbnail(event.request));
+    return;
+  }
 
   // Strategy A: Image Caching -> Cache First (optimizes images and maps)
   if (
