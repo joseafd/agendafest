@@ -1,0 +1,60 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { expect, it } from 'vitest';
+import { AnnouncedBandDetail } from '../../src/components/AnnouncedBandDetail';
+import { BandProfile } from '../../src/components/BandProfile';
+import { resolveAnnouncedBandProfile } from '../../src/services/announcedBandProfiles';
+import resurrection from '../../src/data/resurrection2027Lineup.json';
+
+it('abre el perfil completo verificado sin tener una actuación programada', async () => {
+  const url = 'https://www.graspop.be/en/bands/calva-louise';
+  render(<AnnouncedBandDetail band={{ name: 'Calva Louise', source: { type: 'artist', url } }}
+    festival="Graspop · 2027" language="es" onClose={() => {}} />);
+
+  const panel = within(screen.getByRole('dialog', { name: 'Calva Louise' }));
+  expect(panel.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
+  expect(await panel.findByText(/Jess Allanic/)).toBeTruthy();
+  expect(panel.getByRole('link', { name: 'Escuchar en Spotify' }).getAttribute('href')).toBe('https://open.spotify.com/artist/02nZLQtQ4vL5iHyp6atBrh');
+  expect(panel.getByRole('link', { name: 'Web oficial' }).getAttribute('href')).toBe('https://calvalouise.com/');
+  expect(panel.getByRole('figure').querySelector('img')?.getAttribute('src')).toMatch(/^https:\/\//);
+  expect(panel.queryByRole('button', { name: 'Añadir a favoritos' })).toBeNull();
+  expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
+});
+
+it('reutiliza una sola biografía en dos festivales y no busca por nombre solamente', async () => {
+  const graspop = await resolveAnnouncedBandProfile('Calva Louise', 'https://www.graspop.be/en/bands/calva-louise');
+  const resu = await resolveAnnouncedBandProfile('CALVA LOUISE', resurrection.source);
+  expect(graspop?.description).toBeTruthy();
+  expect(resu).toEqual(graspop);
+  expect(await resolveAnnouncedBandProfile('Calva Louise', 'https://www.graspop.be/en/bands/otra-banda')).toBeUndefined();
+  expect(await resolveAnnouncedBandProfile('Otra banda', 'https://www.graspop.be/en/bands/calva-louise')).toBeUndefined();
+});
+
+it('usa el enlace de Spotify contrastado de Converge y no arrastra la imagen de otro perfil', async () => {
+  const converge = await resolveAnnouncedBandProfile('CONVERGE', 'https://hellfest.fr/artiste/converge');
+  expect(converge?.spotifyUrl).toBe('https://open.spotify.com/artist/4Cz4HidFRpnL44uyFYomoe');
+  expect(converge?.imageUrl).toBeUndefined();
+  expect(converge?.youtubeUrl).toBe('https://www.youtube.com/watch?v=qxelfxGa2oo');
+});
+
+it('presenta la ficha de Antropoceno y carga el vídeo solo si se pulsa', async () => {
+  const url = 'https://roadburn.com/band/antropoceno/';
+  render(<AnnouncedBandDetail band={{ name: 'Antropoceno', source: { type: 'artist', url } }}
+    festival="Roadburn · 2027" language="es" onClose={() => {}} />);
+  const panel = within(screen.getByRole('dialog', { name: 'Antropoceno' }));
+  expect(await panel.findByText('Brasil')).toBeTruthy();
+  expect(panel.queryByTitle('Vídeo de la banda')).toBeNull();
+  fireEvent.click(panel.getByRole('button', { name: 'Ver vídeo' }));
+  expect(panel.getByTitle('Vídeo de la banda').getAttribute('src')).toContain('youtube-nocookie.com/embed/7dXZ86U5hd8');
+});
+
+it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
+  const { rerender } = render(<BandProfile language="es" profile={{
+    officialWebsite: 'https://', tiktokUrl: 'javascript:alert(1)', xUrl: 'https://user:pass@x.com/banda',
+  }} />);
+  expect(screen.queryAllByRole('link')).toHaveLength(0);
+
+  rerender(<BandProfile language="es" profile={{
+    officialWebsite: 'https://banda.example/', tiktokUrl: 'https://www.tiktok.com/@banda', xUrl: 'https://x.com/banda',
+  }} />);
+  expect(screen.getAllByRole('link').map(link => link.textContent)).toEqual(['Web oficial', 'TikTok', 'X']);
+});

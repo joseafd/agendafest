@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { resolveAnnouncedBandProfile } from '../services/announcedBandProfiles';
 import type { Language } from '../utils/translations';
 import { BandDetailExternalLink, BandDetailFrame } from './BandDetailFrame';
+import { ArtistProfileImage, BandProfile } from './BandProfile';
+import type { BandProfileData } from './BandProfile';
 
 export interface AnnouncedBand {
   name: string;
@@ -18,11 +21,24 @@ export function AnnouncedBandDetail({ band, festival, language, onClose }: {
   band: AnnouncedBand; festival: string; language: Language; onClose: () => void;
 }) {
   const labels = copy[language];
+  const [profile, setProfile] = useState<BandProfileData>();
+  const { name, source: { url, type } } = band;
+  useEffect(() => {
+    let active = true;
+    void resolveAnnouncedBandProfile(name, url).then(result => {
+      if (active) setProfile(result);
+    }).catch(() => { /* Keep the official source available when enrichment is not available. */ });
+    return () => { active = false; };
+  }, [name, url]);
+  const artwork = profile?.imageUrl
+    ? <ArtistProfileImage key={profile.imageUrl} src={profile.imageUrl} />
+    : undefined;
   return (
-    <BandDetailFrame name={band.name} festival={festival} language={language} onClose={onClose}>
+    <BandDetailFrame name={name} festival={festival} language={language} onClose={onClose} artwork={artwork}>
+      <BandProfile profile={profile} language={language} />
       <p className="af-band-detail-note">{labels.schedule}</p>
-      <BandDetailExternalLink href={band.source.url}>
-        {labels[band.source.type]} <ArrowUpRight size={16} aria-hidden="true" />
+      <BandDetailExternalLink href={url}>
+        {labels[type]} <ArrowUpRight size={16} aria-hidden="true" />
       </BandDetailExternalLink>
     </BandDetailFrame>
   );

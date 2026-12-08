@@ -85,6 +85,22 @@
 }
 .af-band-detail :is(a, button):focus-visible { outline: 2px solid #eec29b; outline-offset: 3px; }
 
+.af-band-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.af-band-profile h3 { font: 700 1.15rem/1.2 Georgia, serif; margin-bottom: 8px; }
+.af-band-profile h4 { font-size: .99rem; margin-block: 8px 4px; }
+.af-band-profile-facts, .af-band-profile-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.af-band-profile-facts { margin-bottom: 8px; }
+.af-band-profile-facts div { min-width: 90px; padding: 6px 8px; background: #302a22; }
+.af-band-profile-facts dt { color: #eec29b; font-size: .72rem; }
+.af-band-profile-facts dd { font-size: .88rem; line-height: 1.35; }
+.af-band-profile-bio { white-space: pre-line; }
+.af-band-profile button.af-band-detail-link { background: transparent; cursor: pointer; }
+.af-band-profile-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
 .af-announced-band-button {
   display: flex;
   align-items: center;
