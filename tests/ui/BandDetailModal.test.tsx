@@ -21,6 +21,8 @@ it('presenta la misma ficha interna con datos de actuación y la acción de Spot
   expect(dialog.getByText('Texto de prueba.')).toBeTruthy();
   const logo = dialog.getByRole('link', { name: 'Escuchar en Spotify' });
   expect(logo.getAttribute('href')).toBe(url);
+  expect(logo.textContent).toBe('');
+  expect(logo.querySelector('svg')).toBeTruthy();
   expect(screen.getByRole('figure').querySelectorAll('a')).toHaveLength(0);
   fireEvent.click(dialog.getByRole('button', { name: 'Añadir a favoritos' }));
   expect(favorite).toHaveBeenCalledWith(acts.alpha.id);

@@ -93,6 +93,15 @@
 .af-band-profile h3 { font: 700 1.15rem/1.2 Georgia, serif; margin-bottom: 8px; }
 .af-band-profile h4 { font-size: .99rem; margin-block: 8px 4px; }
 .af-band-profile-facts, .af-band-profile-links { display: flex; flex-wrap: wrap; gap: 7px; }
+.af-band-profile-icon {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  background: #302a22;
+}
+.af-band-profile-icon:hover { background: #45392c; color: #ffdeba; }
 .af-band-profile-facts { margin-bottom: 8px; }
 .af-band-profile-facts div { min-width: 90px; padding: 6px 8px; background: #302a22; }
 .af-band-profile-facts dt { color: #eec29b; font-size: .72rem; }

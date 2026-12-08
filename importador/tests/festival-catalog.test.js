@@ -202,12 +202,12 @@ test('limita el lote, reanuda en otro artista y mantiene los enlaces si luego ca
   const file = path.join(directory, 'catalog.json');
   t.after(async () => { await fs.unlink(file); await fs.rmdir(directory); });
   const checked = [];
-  const run = (date, instagram = 'alpha', limit = 1) => refreshCatalog({
+  const run = (date, instagram = 'alpha', limit = 1, year = 2027) => refreshCatalog({
     file, inputs: [hellfest], profileBudget: limit, today: date,
     download: async (url, maxSize, redirects, origin) => {
       assert.equal(origin, 'https://hellfest.fr');
-      if (url === hellfest) return hellfestPage();
-      if (url === hellfestLineup) return hellfestRoster();
+      if (url === hellfest) return hellfestPage(17, year);
+      if (url === hellfestLineup) return hellfestRoster(year === 2027 ? exampleArtists : [['new', 'New band']], year);
       checked.push(url);
       if (url.endsWith('/alpha')) return page(hellfestArtist('ALPHA', '<a href="https://instagram.com/' + instagram + '">IG</a>'));
       throw new Error('Temporalmente fuera de servicio');
@@ -224,4 +224,9 @@ test('limita el lote, reanuda en otro artista y mantiene los enlaces si luego ca
   assert.equal(saved.artists[0].profile.instagramUrl, 'https://instagram.com/alpha');
   assert.equal(saved.artists[1].profile, undefined);
   assert.deepEqual(saved.updates, []);
+  const newEdition = await run('2027-07-01', 'differentband', 20, 2028);
+  assert.equal(newEdition.lineups[0].edition, 'hellfest-2028');
+  const state = JSON.parse(await fs.readFile(file, 'utf8'));
+  assert.deepEqual(state.editions.find(entry => entry.id === 'hellfest-2027').lineupWatch, saved);
+  assert.deepEqual(state.editions.find(entry => entry.id === 'hellfest-2028').lineupWatch.artists.map(artist => artist.name), ['New band']);
 });

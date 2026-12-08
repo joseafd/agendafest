@@ -54,9 +54,17 @@ it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
   expect(screen.queryAllByRole('link')).toHaveLength(0);
 
   rerender(<BandProfile language="es" profile={{
-    officialWebsite: 'https://banda.example/', tiktokUrl: 'https://www.tiktok.com/@banda', xUrl: 'https://x.com/banda',
+    officialWebsite: 'https://banda.example/', instagramUrl: 'https://instagram.com/banda', facebookUrl: 'https://facebook.com/banda',
+    tiktokUrl: 'https://www.tiktok.com/@banda', xUrl: 'https://x.com/banda', youtubeUrl: 'https://www.youtube.com/@banda',
+    spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012', bandcampUrl: 'https://banda.bandcamp.com/',
   }} />);
-  expect(screen.getAllByRole('link').map(link => link.textContent)).toEqual(['Web oficial', 'TikTok', 'X']);
+  const links = within(screen.getByRole('group', { name: 'Enlaces de la banda' }));
+  expect(links.getAllByRole('link')).toHaveLength(8);
+  for (const name of ['Web oficial', 'Instagram', 'Facebook', 'TikTok', 'X', 'YouTube', 'Escuchar en Spotify', 'Bandcamp']) {
+    const link = links.getByRole('link', { name, exact: true });
+    expect(link.textContent).toBe('');
+    expect(link.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+  }
 });
 
 it('abre los datos del seguimiento en una banda que no tiene ficha revisada', async () => {

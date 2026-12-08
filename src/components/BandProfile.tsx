@@ -2,16 +2,18 @@ import { useState } from 'react';
 import type { ArtistSocialLinks } from '../data/artistSocialLinks';
 import type { BandBio } from '../data/festivalData';
 import type { Language } from '../utils/translations';
-import { BandDetailExternalLink, BandDetailSpotifyLink } from './BandDetailFrame';
+import { BandDetailExternalLink } from './BandDetailFrame';
+import { BandProfileIcon } from './BandProfileIcon';
+import type { BandProfileIconName } from './BandProfileIcon';
 
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
   bandcampUrl?: string;
 };
 
 const copy = {
-  es: { info: 'Información de la banda', country: 'Origen', genre: 'Género', website: 'Web oficial', video: 'Ver vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
-  en: { info: 'About the band', country: 'Origin', genre: 'Genre', website: 'Official website', video: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
-  fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', website: 'Site officiel', video: 'Voir la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
+  es: { info: 'Información de la banda', country: 'Origen', genre: 'Género', links: 'Enlaces de la banda', website: 'Web oficial', spotify: 'Escuchar en Spotify', video: 'Ver vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
+  en: { info: 'About the band', country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', video: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
+  fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', video: 'Voir la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
 };
 
 function external(value?: string): value is string {
@@ -47,18 +49,18 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
   const labels = copy[language];
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const videoId = getYouTubeVideo(profile?.youtubeUrl);
-  const links = [
-    [labels.website, profile?.officialWebsite],
-    ['Bandcamp', profile?.bandcampUrl],
-    ['Instagram', profile?.instagramUrl],
-    ['Facebook', profile?.facebookUrl],
-    ['TikTok', profile?.tiktokUrl],
-    ['X', profile?.xUrl],
-    ...(!videoId ? [['YouTube', profile?.youtubeUrl]] : []),
+  const links: [BandProfileIconName, string, string | undefined][] = [
+    ['website', labels.website, profile?.officialWebsite],
+    ['instagram', 'Instagram', profile?.instagramUrl],
+    ['facebook', 'Facebook', profile?.facebookUrl],
+    ['tiktok', 'TikTok', profile?.tiktokUrl],
+    ['x', 'X', profile?.xUrl],
+    ['youtube', 'YouTube', videoId ? undefined : profile?.youtubeUrl],
+    ['spotify', labels.spotify, profile?.spotifyUrl],
+    ['bandcamp', 'Bandcamp', profile?.bandcampUrl],
   ];
   return (
     <div className="af-band-profile">
-      {external(profile?.spotifyUrl) && <BandDetailSpotifyLink href={profile.spotifyUrl} language={language} />}
       <section>
         <h3>{labels.info}</h3>
         {(profile?.country || profile?.genre) && <dl className="af-band-profile-facts">
@@ -69,8 +71,9 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
         {profile?.description && <p className="af-band-detail-note af-band-profile-bio">{profile.description}</p>}
         {!profile?.description && <p className="af-band-detail-note">{labels.pending}</p>}
       </section>
-      {links.some(([, href]) => external(href)) && <div className="af-band-profile-links">
-        {links.map(([label, href]) => external(href) && <BandDetailExternalLink href={href} key={label!}>{label}</BandDetailExternalLink>)}
+      {links.some(([, , href]) => external(href)) && <div className="af-band-profile-links" role="group" aria-label={labels.links}>
+        {links.map(([icon, label, href]) => external(href) &&
+          <BandDetailExternalLink href={href} iconLabel={label} key={icon}><BandProfileIcon name={icon} /></BandDetailExternalLink>)}
       </div>}
       {videoId && (playingVideo === videoId ? <iframe className="af-band-profile-video" title={labels.film}
         src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
