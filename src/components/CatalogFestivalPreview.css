@@ -220,13 +220,18 @@
 
 .af-catalog-artists li { min-width: 0; background: #292620; }
 .af-catalog-artists li:nth-child(4n+2), .af-catalog-artists li:nth-child(4n+3) { background: #302b22; }
-.af-catalog-artists li > a {
+.af-catalog-artists li > button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 7px;
   min-height: 45px;
+  width: 100%;
   padding: 10px;
+  border: 0;
+  text-align: start;
+  background: transparent;
+  color: inherit;
   overflow-wrap: anywhere;
   text-decoration: none;
   line-height: 1.12;
@@ -235,9 +240,9 @@
 
 .af-catalog-artist-name { display: flex; align-items: center; justify-content: space-between; gap: 7px; width: 100%; }
 .af-catalog-artist-name svg { flex: 0 0 auto; color: var(--cover-accent); }
-.af-catalog-artists li > a:hover { text-decoration: underline; }
-.af-catalog-artists li > a:focus-visible { outline-offset: -3px; }
-.af-catalog-artists[data-layout='grid'] li > a {
+.af-catalog-artists li > button:hover { text-decoration: underline; }
+.af-catalog-artists li > button:focus-visible { outline-offset: -3px; }
+.af-catalog-artists[data-layout='grid'] li > button {
   position: relative;
   align-items: flex-end;
   min-height: 73px;
@@ -245,7 +250,7 @@
   font-size: clamp(.95rem, 2.4vw, 1.17rem);
 }
 .af-catalog-artists[data-layout='list'] li { background: none; border-bottom: 1px solid var(--catalog-line); }
-.af-catalog-artists[data-layout='grid'] .af-catalog-artist-with-photo > a {
+.af-catalog-artists[data-layout='grid'] .af-catalog-artist-with-photo > button {
   aspect-ratio: 1.28;
   padding: 0;
   isolation: isolate;

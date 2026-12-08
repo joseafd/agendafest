@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebsite } from '../services/roadburnFeed';
 import type { Language } from '../utils/translations';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
+import { AnnouncedBandList } from './AnnouncedBandDetail';
 
 const copy = {
   es: {
+    artists: 'Artistas anunciados',
     updates: 'Novedades del cartel',
     loading: 'Consultando las novedades…',
     unavailable: 'No se han podido consultar las novedades.',
@@ -13,6 +15,7 @@ const copy = {
     cached: 'Mostrando la última copia disponible.',
   },
   en: {
+    artists: 'Announced artists',
     updates: 'Line-up updates',
     loading: 'Checking for updates…',
     unavailable: 'Unable to load updates.',
@@ -21,6 +24,7 @@ const copy = {
     cached: 'Showing the last available copy.',
   },
   fr: {
+    artists: 'Artistes annoncés',
     updates: 'Nouveautés de la programmation',
     loading: 'Recherche des nouveautés…',
     unavailable: 'Impossible de charger les nouveautés.',
@@ -73,6 +77,13 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
           </>
         ) : <p role="status">{failed ? labels.unavailable : labels.loading}</p>}
       </section>
+      {!!feed?.artists.length && (
+        <section aria-labelledby="roadburn-announced-artists">
+          <h2 id="roadburn-announced-artists">{labels.artists} · {feed.artists.length}</h2>
+          <AnnouncedBandList artists={feed.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } }))}
+            festival={`${config.visibleName} · ${config.year}`} language={language} />
+        </section>
+      )}
     </FestivalPreviewLayout>
   );
 }

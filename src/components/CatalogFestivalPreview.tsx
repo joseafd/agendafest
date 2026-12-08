@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import type { CatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import type { EdicionConfig } from '../data/festivalData';
-import type { CatalogEntry } from '../services/festivalCatalog';
+import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
 import { getFestivalCountdown } from '../utils/festivalCountdown';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { AnnouncedBandDetail } from './AnnouncedBandDetail';
 import './CatalogFestivalPreview.css';
 
 const copy = {
@@ -72,6 +73,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(pageSize);
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
+  const [selectedArtist, setSelectedArtist] = useState<CatalogArtist | null>(null);
   const [now, setNow] = useState(() => new Date());
   const lineupHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -86,7 +88,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const countdown = getFestivalCountdown(entry.startDate, entry.endDate, entry.timezone, now);
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
   const artists = useMemo(() => [...(watch?.artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [watch, language]);
-  const byUrl = useMemo(() => new Map(artists.map(artist => [artist.url, artist.name])), [artists]);
+  const byUrl = useMemo(() => new Map(artists.map(artist => [artist.url, artist])), [artists]);
   const search = normalize(query);
   const filtered = search ? artists.filter(artist => normalize(artist.name).includes(search)) : artists;
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -143,7 +145,11 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                 {dateFormat.format(new Date(batch.detectedOn + 'T00:00:00Z'))}
               </time></summary>
               <ul>
-                {batch.urls.map(url => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{byUrl.get(url)}</a></li>)}
+                {batch.urls.map(url => {
+                  const artist = byUrl.get(url);
+                  return artist && <li key={url}><button type="button" className="af-announced-band-button" aria-haspopup="dialog"
+                    onClick={() => setSelectedArtist(artist)}>{artist.name}<ArrowRight size={16} aria-hidden="true" /></button></li>;
+                })}
               </ul>
             </details>
           ))}
@@ -173,10 +179,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                   const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
                   return (
                     <li key={artist.url} className={photo ? 'af-catalog-artist-with-photo' : undefined}>
-                      <a href={artist.url} target="_blank" rel="noopener noreferrer">
+                      <button type="button" aria-haspopup="dialog" onClick={() => setSelectedArtist(artist)}>
                         {photo && <CatalogArtistThumbnail photo={photo} />}
-                        <span className="af-catalog-artist-name">{artist.name}<ArrowUpRight size={16} aria-hidden="true" /></span>
-                      </a>
+                        <span className="af-catalog-artist-name">{artist.name}<ArrowRight size={16} aria-hidden="true" /></span>
+                      </button>
                     </li>
                   );
                 })}
@@ -201,6 +207,8 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
         </ul>
       </details>
       </div>
+      {selectedArtist && <AnnouncedBandDetail band={{ name: selectedArtist.name, source: { type: 'artist', url: selectedArtist.url } }}
+        festival={`${config.visibleName} · ${config.year}`} language={language} onClose={() => setSelectedArtist(null)} />}
     </main>
   );
 }

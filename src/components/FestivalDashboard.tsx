@@ -1459,6 +1459,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         onLocateStage={handleLocateStage}
         days={days}
         editionStages={edition.stages}
+        festival={`${edicionConfig.festivalName} · ${edicionConfig.year}`}
+        suspended={Boolean(pendingFavoriteConflict)}
         language={language}
       />
 

@@ -28,9 +28,34 @@ export const roadburnEdition: FestivalEdition = {
   noticias: [],
 };
 
+interface RoadburnFeedEntry {
+  title: string;
+  url: string;
+}
+
 interface RoadburnFeed {
   checkedAt: string;
-  announcements: { title: string; url: string }[];
+  announcements: RoadburnFeedEntry[];
+  artists: RoadburnFeedEntry[];
+}
+
+function readEntries(input: unknown, artistProfiles = false): RoadburnFeedEntry[] | null {
+  if (!Array.isArray(input) || input.length > 1000) return null;
+  const entries = new Map<string, RoadburnFeedEntry>();
+  const origin = new URL(roadburnWebsite).origin;
+  for (const entry of input) {
+    if (!entry || typeof entry.title !== 'string' || !entry.title.trim() || entry.title.length > 400 ||
+      typeof entry.url !== 'string') return null;
+    try {
+      const url = new URL(entry.url);
+      if (url.origin !== origin || url.username || url.password ||
+          (artistProfiles && !/^\/band\/[^/]+\/?$/.test(url.pathname))) return null;
+      entries.set(url.href, { title: entry.title, url: url.href });
+    } catch {
+      return null;
+    }
+  }
+  return [...entries.values()];
 }
 
 function readFeed(value: unknown): RoadburnFeed | null {
@@ -38,22 +63,13 @@ function readFeed(value: unknown): RoadburnFeed | null {
   const feed = value as Record<string, unknown>;
   if (
     feed.version !== 1 || feed.edition !== roadburnEdition.config.edicionId ||
-    typeof feed.checkedAt !== 'string' || !Number.isFinite(Date.parse(feed.checkedAt)) ||
-    !Array.isArray(feed.announcements)
+    typeof feed.checkedAt !== 'string' || !Number.isFinite(Date.parse(feed.checkedAt))
   ) return null;
 
-  const announcements: RoadburnFeed['announcements'] = [];
-  for (const entry of feed.announcements) {
-    if (!entry || typeof entry.title !== 'string' || !entry.title.trim() || typeof entry.url !== 'string') return null;
-    try {
-      const url = new URL(entry.url);
-      if (url.origin !== new URL(roadburnWebsite).origin || url.username || url.password) return null;
-      announcements.push({ title: entry.title, url: url.href });
-    } catch {
-      return null;
-    }
-  }
-  return { checkedAt: feed.checkedAt, announcements };
+  const announcements = readEntries(feed.announcements);
+  if (!announcements) return null;
+  // Versions previously cached by the app can have only news.
+  return { checkedAt: feed.checkedAt, announcements, artists: readEntries(feed.artists, true) ?? [] };
 }
 
 export function getCachedRoadburnFeed(): RoadburnFeed | null {

@@ -94,7 +94,23 @@ describe('Catálogo automático', () => {
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
     expect(lineup.getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(lineup.getAllByRole('listitem')).toHaveLength(1);
-    expect(lineup.getByRole('link', { name: 'Órbita' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
+    const band = lineup.getByRole('button', { name: 'Órbita' });
+    band.focus();
+    fireEvent.click(band);
+    const dialog = within(screen.getByRole('dialog', { name: 'Órbita' }));
+    expect(dialog.getByText('Hellfest · 2027')).toBeTruthy();
+    expect(dialog.getByText(/Horario y escenario aún no disponibles/)).toBeTruthy();
+    expect(dialog.queryByRole('link', { name: 'Escuchar en Spotify' })).toBeNull();
+    expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
+    const back = dialog.getByRole('button', { name: 'Volver al cartel' });
+    expect(document.activeElement).toBe(back);
+    fireEvent.keyDown(back, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }));
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(band);
+    expect(lineup.getByRole('searchbox', { name: 'Buscar artista' })).toHaveProperty('value', 'orbita');
+    expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('superpone el nombre a la foto aprobada y no carga imágenes sin permiso ni en la lista', () => {
@@ -123,9 +139,13 @@ describe('Catálogo automático', () => {
     expect(thumbnail()).toBeNull();
     reportVisibility(0.2);
     expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/fixture-approved-v1.jpg');
-    const tile = thumbnail()?.closest('a');
+    const tile = thumbnail()?.closest('button');
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
-    expect(tile?.parentElement?.querySelectorAll('a')).toHaveLength(1);
+    expect(tile?.parentElement?.querySelectorAll('a')).toHaveLength(0);
+    fireEvent.click(thumbnail()!);
+    const dialog = within(screen.getByRole('dialog', { name: 'Arch Enemy' }));
+    expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
+    fireEvent.click(dialog.getByRole('button', { name: 'Volver al cartel' }));
     fireEvent.error(thumbnail()!);
     expect(thumbnail()).toBeNull();
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
@@ -133,14 +153,16 @@ describe('Catálogo automático', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Lista' }));
     expect(thumbnail()).toBeNull();
     expect(callbacks).toHaveLength(1);
-    expect(screen.getAllByRole('link', { name: 'Arch Enemy' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'Arch Enemy' })).toHaveLength(2);
   });
 
   it('muestra las incorporaciones fechadas con su enlace oficial y deja encontrarlas desde la portada', () => {
     const entry = hellfestWithLineup(true);
     const preview = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     const updates = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
-    expect(updates.getByRole('link', { name: 'Órbita' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
+    fireEvent.click(updates.getByRole('button', { name: 'Órbita' }));
+    const detail = within(screen.getByRole('dialog', { name: 'Órbita' }));
+    expect(detail.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
     expect(updates.getByText('8 dic 2026').getAttribute('datetime')).toBe('2026-12-08');
     preview.unmount();
     render(<GlobalHome editions={[catalogEdition(entry)]} catalog={[entry]} language="es" onSelectEdition={vi.fn()} onChangeLanguage={vi.fn()} />);

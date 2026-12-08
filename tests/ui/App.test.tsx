@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../src/App';
@@ -76,5 +76,12 @@ describe('Carga progresiva de AgendaFest', () => {
     expect(screen.getByText(/Horarios pendientes de publicación/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Ver el anuncio oficial' })).toBeTruthy();
     expect(screen.queryByText('Panel del festival')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'EVANESCENCE' }));
+    const band = within(screen.getByRole('dialog', { name: 'EVANESCENCE' }));
+    expect(band.getByText('Resurrection Fest EG · 2027')).toBeTruthy();
+    expect(band.getByRole('link', { name: 'Anuncio oficial del cartel' }).getAttribute('href')).toMatch(/^https:\/\/www\.resurrectionfest\.es\//);
+    expect(band.queryByRole('button', { name: 'Añadir a favoritos' })).toBeNull();
+    await user.click(band.getByRole('button', { name: 'Volver al cartel' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

@@ -157,9 +157,11 @@ export const LineupView: React.FC<LineupViewProps> = ({
           return (
             <article key={act.id} className="lineup-card">
               <button
+                type="button"
                 className="lineup-card-open btn-interactive"
                 onClick={() => onSelectAct(act)}
                 aria-label={`${act.band}, ${act.start}–${act.end}${selectedStage === 'ALL' ? `, ${act.stage}` : ''}`}
+                aria-haspopup="dialog"
               >
                 <LineupImage act={act} />
                 <span className="lineup-card-shade" />

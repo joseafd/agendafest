@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Clock, Calendar, MapPin, Globe, Music, PenTool } from 'lucide-react';
+import { Clock, Calendar, MapPin, Globe, Music, PenTool } from 'lucide-react';
+import { BandDetailFrame, BandDetailSpotifyLink } from './BandDetailFrame';
 
 // Standard Feather-equivalent SVGs for social media icons
 const InstagramIcon = ({ size = 20 }: { size?: number }) => (
@@ -84,6 +85,8 @@ interface BandDetailModalProps {
   onLocateStage?: (stage: string) => void;
   days: FestivalDay[];
   editionStages: StageConfig[];
+  festival: string;
+  suspended?: boolean;
   language: Language;
 }
 
@@ -98,6 +101,8 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   onLocateStage,
   days,
   editionStages,
+  festival,
+  suspended,
   language,
 }) => {
   const imageName = act ? getBandImageName(act.band) : '';
@@ -154,18 +159,6 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   const stageObj = editionStages.find(s => s.name === act.stage);
   const stageColor = stageObj ? stageObj.color : '#ffffff';
 
-  // Convert "Iron Maiden" to "IM" for the fallback gradient placeholder
-  const getInitials = (name: string): string => {
-    return name
-      .split(' ')
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join('')
-      .toUpperCase();
-  };
-
-
-
   // Helper to format localized day label
   const getLocalizedDayDescription = (id: string, lang: Language): string => {
     const datePart = id.substring(0, 10);
@@ -210,166 +203,14 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
     return `${localizedWeekday} ${date} ${prep} ${localizedMonth}`;
   };
 
+  const artwork = currentImageUrl && !imgError
+    ? <img src={currentImageUrl} alt="" onError={handleImageError} />
+    : undefined;
+
   return (
-    <div
-      style={{
-        position: 'fixed',
-        top: 0,
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 110,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'rgba(6, 7, 10, 0.82)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        padding: '20px',
-        animation: 'fadeIn 0.2s ease-out forwards',
-      }}
-      onClick={onClose}
-    >
-      {/* Modal Dialog Card */}
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '420px',
-          maxHeight: '85vh',
-          background: 'rgba(18, 20, 26, 0.72)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          borderRadius: '24px',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.75)',
-          animation: 'fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        
-        {/* 1. HERO HEADER - FULL BLEED PHOTO */}
-        <div
-          style={{
-            height: '220px',
-            position: 'relative',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            overflow: 'hidden',
-            padding: '24px 20px',
-          }}
-        >
-          {/* Background Band Image */}
-          {!imgError ? (
-            <img
-              src={currentImageUrl}
-              alt={act.band}
-              onError={handleImageError}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                zIndex: 1,
-              }}
-            />
-          ) : (
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                background: 'linear-gradient(135deg, #1b1d24 0%, #2c2f3b 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                zIndex: 1,
-              }}
-            >
-              <span
-                style={{
-                  fontSize: '5rem',
-                  fontWeight: '900',
-                  color: 'rgba(255, 255, 255, 0.03)',
-                  fontFamily: 'var(--font-sans)',
-                  letterSpacing: '8px',
-                  userSelect: 'none',
-                }}
-              >
-                {getInitials(act.band)}
-              </span>
-            </div>
-          )}
+    <BandDetailFrame name={act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
+      {act.bio?.spotifyUrl && <BandDetailSpotifyLink href={act.bio.spotifyUrl} language={language} />}
 
-          {/* Dark overlay */}
-          <div
-            style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '140px',
-              background: 'linear-gradient(to top, rgba(10, 11, 16, 0.98) 0%, rgba(10, 11, 16, 0.6) 50%, rgba(10, 11, 16, 0) 100%)',
-              zIndex: 2,
-            }}
-          />
-
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            aria-label={language === 'en' ? "Close details" : language === 'fr' ? "Fermer les détails" : "Cerrar detalles"}
-            style={{
-              position: 'absolute',
-              top: '12px',
-              right: '12px',
-              width: '34px',
-              height: '34px',
-              borderRadius: '50%',
-              background: 'rgba(0, 0, 0, 0.5)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              color: '#ffffff',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 10,
-              transition: 'background-color 0.2s',
-            }}
-            className="btn-interactive"
-          >
-            <X size={18} />
-          </button>
-
-          {/* Title overlay */}
-          <div style={{ position: 'relative', zIndex: 5, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <h2
-              className="neon-text-glow"
-              style={{
-                fontSize: '1.75rem',
-                fontWeight: '800',
-                color: '#ffffff',
-                textAlign: 'center',
-                letterSpacing: '0.5px',
-                textShadow: '0 2px 10px rgba(0,0,0,0.85)',
-              }}
-            >
-              {act.band}
-            </h2>
-          </div>
-        </div>
-
-        {/* 2. MODAL BODY */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
-          
           {/* Gig details row */}
           <div
             style={{
@@ -450,7 +291,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
           </div>
 
           {/* Social Links Row */}
-          {(act.bio?.spotifyUrl || act.bio?.instagramUrl || act.bio?.facebookUrl || act.bio?.youtubeUrl ||
+          {(act.bio?.instagramUrl || act.bio?.facebookUrl || act.bio?.youtubeUrl ||
             isExternalUrl(socialLinks.officialWebsite) || isExternalUrl(socialLinks.tiktokUrl) || isExternalUrl(socialLinks.xUrl)) && (
             <div
               style={{
@@ -466,43 +307,6 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 marginTop: '-4px',
               }}
             >
-              {act.bio?.spotifyUrl && (
-                <a
-                  href={act.bio?.spotifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(event) => handleExternalLink(event, event.currentTarget.href)}
-                  className="btn-interactive"
-                  title="Spotify"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: '40px',
-                    height: '40px',
-                    borderRadius: '50%',
-                    background: 'rgba(29, 185, 84, 0.1)',
-                    border: '1px solid rgba(29, 185, 84, 0.4)',
-                    color: '#1db954',
-                    transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = '#1db954';
-                    e.currentTarget.style.color = '#ffffff';
-                    e.currentTarget.style.boxShadow = '0 0 10px rgba(29, 185, 84, 0.4)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(29, 185, 84, 0.1)';
-                    e.currentTarget.style.color = '#1db954';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.377-1.454-5.37-1.783-8.892-.982-.336.076-.67-.135-.746-.47-.077-.337.135-.67.47-.747 3.847-.876 7.143-.5 9.818 1.137.294.18.386.563.207.855zm1.223-2.723c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.847-.107-.972-.52-.125-.413.107-.847.52-.972 3.676-1.115 8.243-.57 11.346 1.334.367.227.487.707.26 1.08zm.106-2.833C14.384 8.71 8.563 8.52 5.176 9.547c-.528.16-1.083-.14-1.243-.67-.16-.527.14-1.082.67-1.243 3.882-1.178 10.315-.956 14.39 1.462.476.282.63.896.347 1.372-.283.475-.897.63-1.373.348z"/>
-                  </svg>
-                </a>
-              )}
-
               {act.bio?.instagramUrl && (
                 <a
                   href={act.bio?.instagramUrl}
@@ -935,8 +739,6 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
               })()}
             </div>
           )}
-        </div>
-      </div>
-    </div>
+    </BandDetailFrame>
   );
 };

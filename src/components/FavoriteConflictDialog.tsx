@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import type { Act } from '../data/festivalData';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
@@ -48,6 +49,10 @@ export const FavoriteConflictDialog = ({
   onCancel,
 }: FavoriteConflictDialogProps) => {
   const copy = labels[language];
+  const cancel = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    cancel.current?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <div
@@ -153,6 +158,7 @@ export const FavoriteConflictDialog = ({
             {copy.keep}
           </button>
           <button
+            ref={cancel}
             type="button"
             onClick={onCancel}
             style={{
