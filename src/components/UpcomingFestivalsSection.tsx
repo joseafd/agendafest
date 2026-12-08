@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
+import { ArrowRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
-import { FestivalCard } from './FestivalCard';
-import { t } from '../utils/translations';
+import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 
 interface UpcomingFestivalsSectionProps {
@@ -30,53 +30,38 @@ export const UpcomingFestivalsSection: React.FC<UpcomingFestivalsSectionProps> =
     .filter((edition) => edition.config.endDate >= todayStr)
     .sort((a, b) => a.config.startDate.localeCompare(b.config.startDate)), [editions, todayStr]);
 
-  const [nextEdition, ...rest] = upcomingEditions;
-  const displayedRest = rest.slice(0, 2);
+  const [nextEdition] = upcomingEditions;
+  const next = nextEdition?.config;
+  const nextFollowed = Boolean(next && followedEditions.includes(next.edicionId));
+  const dates = next && formatDatesByLang(language, next.startDate, next.endDate);
+  const follow = nextFollowed
+    ? (language === 'es' ? 'Dejar de seguir' : language === 'en' ? 'Unfollow' : 'Ne plus suivre')
+    : (language === 'es' ? 'Seguir' : language === 'en' ? 'Follow' : 'Suivre');
   const title = language === 'es' ? 'Tu próxima cita' : language === 'en' ? 'Your next festival' : 'Votre prochain festival';
 
   return (
     <section id="upcoming-festivals-section" className="af-upcoming-section">
-      <div className="af-section-heading">
-        <div>
-          <span className="af-kicker">{language === 'es' ? 'DESCUBRIR' : language === 'en' ? 'DISCOVER' : 'DÉCOUVRIR'}</span>
-          <h1>{title}</h1>
-        </div>
+      <div className="af-section-heading af-programme-next-heading">
+        <h2>{title}</h2>
         {upcomingEditions.length > 2 && (
           <button className="af-text-button" onClick={onShowAll}>{t(language, 'verTodos')}</button>
         )}
       </div>
 
-      {!nextEdition ? (
+      {!next ? (
         <div className="af-empty-state">{t(language, 'noUpcomingFestivals')}</div>
       ) : (
-        <>
-          <FestivalCard
-            edition={nextEdition}
-            language={language}
-            onClick={() => onSelectEdition(nextEdition.config.edicionId)}
-            isFollowed={followedEditions.includes(nextEdition.config.edicionId)}
-            onToggleFollow={() => onToggleFollow(nextEdition.config.edicionId)}
-            variant="featured"
-          />
-
-          {displayedRest.length > 0 && (
-            <div className="af-upcoming-more">
-              <h2>{t(language, 'upcomingFestivals')}</h2>
-              <div className="af-festival-grid">
-                {displayedRest.map((edition) => (
-                  <FestivalCard
-                    key={edition.config.edicionId}
-                    edition={edition}
-                    language={language}
-                    onClick={() => onSelectEdition(edition.config.edicionId)}
-                    isFollowed={followedEditions.includes(edition.config.edicionId)}
-                    onToggleFollow={() => onToggleFollow(edition.config.edicionId)}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </>
+        <article className="af-programme-next">
+          <button type="button" className="af-programme-ticket-name" onClick={() => onSelectEdition(next.edicionId)}
+            aria-label={`${next.visibleName}. ${dates}`}>
+            <span className="af-programme-result-copy"><strong>{next.visibleName}</strong><span>{dates} · {next.location}</span></span>
+            <ArrowRight size={19} aria-hidden="true" />
+          </button>
+          <button type="button" className="af-explorer-follow" aria-label={`${follow} ${next.visibleName}`}
+            aria-pressed={nextFollowed} onClick={() => onToggleFollow(next.edicionId)}>
+            <Heart size={20} fill={nextFollowed ? 'currentColor' : 'none'} aria-hidden="true" />
+          </button>
+        </article>
       )}
     </section>
   );

@@ -4,7 +4,8 @@ import { FestivalExplorer } from './FestivalExplorer';
 import { MyFestivalsSection } from './MyFestivalsSection';
 import { ContinueAgendaSection } from './ContinueAgendaSection';
 import { UpcomingFestivalsSection } from './UpcomingFestivalsSection';
-import { FestivalCard } from './FestivalCard';
+import { PreferredFestivalSection } from './PreferredFestivalSection';
+import type { FestivalHomeDestination } from './PreferredFestivalSection';
 import { PwaInstallModal } from './PwaInstallModal';
 import { NewsView } from './NewsView';
 import type { Language } from '../utils/translations';
@@ -12,8 +13,8 @@ import type { FestivalEdition } from '../data/festivalData';
 import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
-import { resurrection2027 } from '../data/resurrection2027';
 import type { CatalogEntry } from '../services/festivalCatalog';
+import './FestivalProgramme.css';
 
 interface GlobalHomeProps {
   editions: FestivalEdition[];
@@ -36,10 +37,10 @@ function readFollowedFestivals(editions: FestivalEdition[]): string[] {
     .map(edition => edition.config.festivalId))];
 }
 
-const personalCopy = {
-  es: { title: 'Tu festival', open: 'Ver festival', artists: 'Ver artistas', agenda: 'Mi agenda' },
-  en: { title: 'Your festival', open: 'View festival', artists: 'View artists', agenda: 'My schedule' },
-  fr: { title: 'Ton festival', open: 'Voir le festival', artists: 'Voir les artistes', agenda: 'Mon agenda' },
+const tabCopy = {
+  es: ['Portada', 'Explorar', 'Tu festival'],
+  en: ['Home', 'Explore', 'Your festival'],
+  fr: ['Accueil', 'Explorer', 'Ton festival'],
 };
 
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
@@ -109,10 +110,19 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       .sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
   }, [editions, todayStr]);
 
-  const preferredEdition = upcomingEditions.find(edition =>
-    edition.config.festivalId === preferredFestival && followedFestivals.includes(edition.config.festivalId),
-  ) ?? upcomingEditions.find(edition => followedFestivals.includes(edition.config.festivalId));
-  const showExplorer = explorerOpen ?? !preferredEdition;
+  const personalChoices = useMemo(() => {
+    const remaining = new Set(followedFestivals);
+    return upcomingEditions.filter(edition => remaining.delete(edition.config.festivalId));
+  }, [followedFestivals, upcomingEditions]);
+  const preferredEdition = personalChoices.find(edition => edition.config.festivalId === preferredFestival) ?? personalChoices[0];
+  const showExplorer = !preferredEdition || (explorerOpen ?? false);
+
+  const choosePreferredEdition = (edId: string) => {
+    const edition = personalChoices.find(item => item.config.edicionId === edId);
+    if (!edition) return;
+    storage.setString(preferredKey, edition.config.festivalId);
+    setPreferredFestival(edition.config.festivalId);
+  };
 
   const selectEdition = (edId: string) => {
     const edition = upcomingEditions.find(item => item.config.edicionId === edId);
@@ -121,6 +131,16 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       setPreferredFestival(edition.config.festivalId);
     }
     onSelectEdition(edId);
+  };
+
+  const openProgramme = (edId: string, destination: FestivalHomeDestination) => {
+    if (destination === 'agenda') {
+      storage.setString(`af_${edId}_open_agenda_favs`, 'true');
+      storage.setString(`af_${edId}_only_favorites`, 'true');
+    } else if (destination !== 'overview') {
+      storage.setString(`af_${edId}_open_${destination}`, 'true');
+    }
+    selectEdition(edId);
   };
 
   const handleToggleFollow = (edId: string) => {
@@ -153,7 +173,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   }, [showExplorer]);
 
   const handleFocusSearch = () => {
-    if (searchRef.current) {
+    if (showExplorer && searchRef.current) {
       searchRef.current.focus();
       searchRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
     } else {
@@ -217,11 +237,11 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     selectEdition(edId);
   };
 
-  const personal = personalCopy[language];
+  const [navigationLabel, exploreLabel, personalLabel] = tabCopy[language];
   const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
 
   return (
-    <div className="af-home-page animate-fade-in">
+    <div className="af-home-page af-programme-home animate-fade-in">
       <div className="responsive-content af-home-content">
         {/* 1. Cabecera principal */}
         <HomeHeader
@@ -236,25 +256,25 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
         />
 
         {preferredEdition && (
-          <section className="af-upcoming-section af-preferred-festival" aria-labelledby="af-preferred-heading">
-            <div className="af-section-heading"><h1 id="af-preferred-heading">{personal.title}</h1></div>
-            <FestivalCard
+          <>
+            <nav className="af-programme-nav" aria-label={navigationLabel}>
+              <button type="button" onClick={() => setExplorerOpen(true)} aria-controls="festival-explorer"
+                aria-current={showExplorer ? 'page' : undefined}>{exploreLabel}</button>
+              <button type="button" onClick={() => setExplorerOpen(false)} aria-controls="af-preferred-festival"
+                aria-current={!showExplorer ? 'page' : undefined}>{personalLabel}</button>
+            </nav>
+            <PreferredFestivalSection
               edition={preferredEdition}
+              choices={personalChoices}
+              catalogEntry={catalog?.find(entry => entry.id === preferredEdition.config.edicionId)}
               language={language}
-              variant="featured"
-              featuredLinkLabel={preferredHasAgenda ? personal.agenda : preferredEdition === resurrection2027 ? personal.artists : personal.open}
-              onClick={() => {
-                const edId = preferredEdition.config.edicionId;
-                if (preferredHasAgenda) {
-                  storage.setString(`af_${edId}_open_agenda_favs`, 'true');
-                  storage.setString(`af_${edId}_only_favorites`, 'true');
-                }
-                selectEdition(edId);
-              }}
-              isFollowed
-              onToggleFollow={() => handleToggleFollow(preferredEdition.config.edicionId)}
+              visible={!showExplorer}
+              hasSavedAgenda={preferredHasAgenda}
+              onChoose={choosePreferredEdition}
+              onOpen={openProgramme}
+              onUnfollow={() => handleToggleFollow(preferredEdition.config.edicionId)}
             />
-          </section>
+          </>
         )}
 
         <FestivalExplorer
@@ -265,7 +285,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           open={showExplorer}
           searchRef={searchRef}
           followedEditions={followedEditions}
-          onToggle={() => setExplorerOpen(!showExplorer)}
           onSelectEdition={selectEdition}
           onToggleFollow={handleToggleFollow}
         />

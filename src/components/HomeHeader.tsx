@@ -69,7 +69,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
       <div className="af-home-topbar">
         <div className="af-brand" aria-label="AgendaFest">
           <img src="./images/favicon.png" alt="" />
-          <span>AgendaFest</span>
+          <span>Agenda<span>Fest</span></span>
         </div>
 
         <div className="af-home-actions">

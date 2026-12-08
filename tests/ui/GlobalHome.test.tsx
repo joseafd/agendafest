@@ -17,6 +17,7 @@ const makeEdition = (
     festivalId: id.replace(/-\d{4}$/, ''),
     festivalName: name,
     visibleName: name,
+    year: Number(startDate.slice(0, 4)),
     startDate,
     endDate,
   },
@@ -34,9 +35,10 @@ describe('Explorar y seguir festivales', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 11, 8, 12, 0, 0));
     window.localStorage.clear();
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Sin conexión')));
   });
 
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
   it('combina país, provincia, mes y género sin mezclar ediciones', () => {
     showHome();
@@ -50,6 +52,7 @@ describe('Explorar y seguir festivales', () => {
     fireEvent.change(explorer.getByRole('combobox', { name: 'Género' }), { target: { value: 'punk' } });
     expect(explorer.getAllByRole('listitem')).toHaveLength(1);
     expect(explorer.getByRole('button', { name: /^Resurrection Fest 2027/ })).toBeTruthy();
+    expect(explorer.getByText('30 / 03')).toBeTruthy();
     fireEvent.click(explorer.getByRole('checkbox', { name: 'Incluir finalizados' }));
     expect(explorer.getAllByRole('listitem')).toHaveLength(2);
     expect((region as HTMLSelectElement).value).toBe('Lugo');
@@ -73,11 +76,73 @@ describe('Explorar y seguir festivales', () => {
     showHome();
     const preferred = within(screen.getByRole('region', { name: 'Tu festival' }));
     expect(preferred.getByRole('button', { name: /^Resurrection Fest 2027\./ })).toBeTruthy();
-    expect(getExplorer().queryByRole('combobox', { name: 'País' })).toBeNull();
-    expect(getExplorer().getByRole('button', { name: 'Explorar festivales' }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('region', { name: 'Explorar festivales' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Tu festival' }).getAttribute('aria-current')).toBe('page');
     expect(within(document.getElementById('my-festivals-section')!).getByRole('button', { name: /^Roadburn 2027\./ })).toBeTruthy();
     fireEvent.click(preferred.getByRole('button', { name: 'Dejar de seguir Resurrection Fest 2027' }));
     expect(within(screen.getByRole('region', { name: 'Tu festival' })).getByRole('button', { name: /^Roadburn 2027\./ })).toBeTruthy();
+  });
+
+  it('cambia de festival y de portada sin perder los filtros ni abrir otra pantalla', () => {
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify(['roadburn', 'resurrection-fest']));
+    const onSelectEdition = vi.fn();
+    showHome(undefined, onSelectEdition);
+    fireEvent.click(screen.getByRole('button', { name: 'Explorar' }));
+    fireEvent.change(getExplorer().getByRole('combobox', { name: 'País' }), { target: { value: 'ES' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Tu festival' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Cambiar festival' }), { target: { value: 'resurrection-fest-2027' } });
+    expect(window.localStorage.getItem('af_preferred_festival')).toBe('resurrection-fest');
+    expect(onSelectEdition).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Explorar' }));
+    expect((getExplorer().getByRole('combobox', { name: 'País' }) as HTMLSelectElement).value).toBe('ES');
+    fireEvent.click(screen.getByRole('button', { name: 'Tu festival' }));
+    const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
+    expect(programme.getByRole('button', { name: /^Resurrection Fest 2027\./ })).toBeTruthy();
+  });
+
+  it('usa el anuncio oficial y el cartel interno del Resu sin inventar horarios', () => {
+    const onSelectEdition = vi.fn();
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify(['resurrection-fest']));
+    showHome([{ ...resu, days: [] }], onSelectEdition);
+    const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
+    const announcement = programme.getByRole('link', { name: '72 artistas en el primer anuncio' });
+    expect(announcement.getAttribute('href')).toMatch(/^https:\/\/www.resurrectionfest.es\//);
+    expect(programme.getByRole('link', { name: 'Novedades' }).getAttribute('href')).toBe(announcement.getAttribute('href'));
+    expect(programme.getByText('Horarios no disponibles en AgendaFest')).toBeTruthy();
+    fireEvent.click(programme.getByRole('button', { name: 'Ver cartel' }));
+    expect(onSelectEdition).toHaveBeenLastCalledWith('resurrection-fest-2027');
+    expect(window.localStorage.getItem('af_resurrection-fest-2027_open_lineup')).toBeNull();
+  });
+
+  it('mantiene visibles las novedades oficiales de Roadburn cuando no hay conexión', () => {
+    const onSelectEdition = vi.fn();
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify(['roadburn']));
+    window.localStorage.setItem('af_roadburn_2027_feed', JSON.stringify({
+      version: 1, edition: 'roadburn-2027', checkedAt: '2026-12-07T08:37:00Z',
+      announcements: [{ title: 'NØ MAN joins the line-up', url: 'https://roadburn.com/no-man-joins-the-line-up' }],
+    }));
+    showHome([{ ...roadburn, days: [] }], onSelectEdition);
+    const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
+    expect(programme.getByRole('link', { name: 'Ver cartel' }).getAttribute('href')).toBe('https://roadburn.com/');
+    expect(programme.getByRole('link', { name: 'NØ MAN joins the line-up' })).toBeTruthy();
+    fireEvent.click(programme.getByRole('button', { name: 'Novedades' }));
+    expect(onSelectEdition).toHaveBeenLastCalledWith('roadburn-2027');
+  });
+
+  it('conserva el acceso directo al cartel y a los favoritos de una agenda con horarios', () => {
+    const edition = makeEdition('festival-prueba-2027', 'Festival de prueba', '2027-07-01', '2027-07-02');
+    const onSelectEdition = vi.fn();
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify(['festival-prueba']));
+    window.localStorage.setItem('af_festival-prueba-2027_favorites', JSON.stringify(['favorita']));
+    showHome([edition], onSelectEdition);
+    const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
+    fireEvent.click(programme.getByRole('button', { name: 'Ver cartel' }));
+    expect(window.localStorage.getItem('af_festival-prueba-2027_open_lineup')).toBe('true');
+    window.localStorage.removeItem('af_festival-prueba-2027_open_lineup');
+    fireEvent.click(programme.getByRole('button', { name: 'Mi agenda' }));
+    expect(onSelectEdition).toHaveBeenLastCalledWith('festival-prueba-2027');
+    expect(window.localStorage.getItem('af_festival-prueba-2027_open_agenda_favs')).toBe('true');
+    expect(window.localStorage.getItem('af_festival-prueba-2027_favorites')).toBe('["favorita"]');
   });
 
   it('conserva el seguimiento al pasar a la siguiente edición', () => {

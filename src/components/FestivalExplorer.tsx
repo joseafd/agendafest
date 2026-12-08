@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { RefObject } from 'react';
-import { Heart, SlidersHorizontal } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { festivalDiscovery } from '../data/festivalDiscovery';
 import resurrectionLineup from '../data/resurrection2027Lineup.json';
@@ -12,9 +12,9 @@ import type { CatalogEntry } from '../services/festivalCatalog';
 const pageSize = 12;
 
 const copy = {
-  es: { title: 'Explorar festivales', country: 'País', region: 'Provincia o región', month: 'Mes', genre: 'Género', all: 'Todos', clear: 'Limpiar filtros', past: 'Incluir finalizados', more: 'Ver más festivales', follow: 'Seguir', unfollow: 'Dejar de seguir', results: 'Festivales encontrados' },
-  en: { title: 'Explore festivals', country: 'Country', region: 'Province or region', month: 'Month', genre: 'Genre', all: 'All', clear: 'Clear filters', past: 'Include past festivals', more: 'Show more festivals', follow: 'Follow', unfollow: 'Unfollow', results: 'Festivals found' },
-  fr: { title: 'Explorer les festivals', country: 'Pays', region: 'Province ou région', month: 'Mois', genre: 'Genre', all: 'Tous', clear: 'Effacer les filtres', past: 'Inclure les festivals terminés', more: 'Voir plus de festivals', follow: 'Suivre', unfollow: 'Ne plus suivre', results: 'Festivals trouvés' },
+  es: { title: 'Explorar festivales', heading: 'Festivales', editionDates: 'Próximas fechas', dates: 'Fechas', country: 'País', region: 'Provincia o región', month: 'Mes', genre: 'Género', all: 'Todos', clear: 'Limpiar filtros', past: 'Incluir finalizados', more: 'Ver más festivales', follow: 'Seguir', unfollow: 'Dejar de seguir', results: 'Festivales encontrados' },
+  en: { title: 'Explore festivals', heading: 'Festivals', editionDates: 'Upcoming dates', dates: 'Dates', country: 'Country', region: 'Province or region', month: 'Month', genre: 'Genre', all: 'All', clear: 'Clear filters', past: 'Include past festivals', more: 'Show more festivals', follow: 'Follow', unfollow: 'Unfollow', results: 'Festivals found' },
+  fr: { title: 'Explorer les festivals', heading: 'Festivals', editionDates: 'Prochaines dates', dates: 'Dates', country: 'Pays', region: 'Province ou région', month: 'Mois', genre: 'Genre', all: 'Tous', clear: 'Effacer les filtres', past: 'Inclure les festivals terminés', more: 'Voir plus de festivals', follow: 'Suivre', unfollow: 'Ne plus suivre', results: 'Festivals trouvés' },
 };
 
 interface FestivalExplorerProps {
@@ -25,7 +25,6 @@ interface FestivalExplorerProps {
   open: boolean;
   searchRef: RefObject<HTMLInputElement | null>;
   followedEditions: string[];
-  onToggle: () => void;
   onSelectEdition: (id: string) => void;
   onToggleFollow: (id: string) => void;
 }
@@ -43,7 +42,7 @@ function monthsCovered(start: string, end: string): number[] {
 const uniqueOptions = (values: string[], language: Language) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, language));
 
-export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onToggle, onSelectEdition, onToggleFollow }: FestivalExplorerProps) {
+export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onSelectEdition, onToggleFollow }: FestivalExplorerProps) {
   const labels = copy[language];
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
@@ -54,6 +53,7 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
   const [limit, setLimit] = useState(pageSize);
   const countryNames = useMemo(() => new Intl.DisplayNames(language, { type: 'region' }), [language]);
   const monthNames = useMemo(() => new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' }), [language]);
+  const shortMonthNames = useMemo(() => new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' }), [language]);
   const metadataByEdition = useMemo(() => new Map(catalogEntries?.map(entry => [entry.id, entry])), [catalogEntries]);
 
   const catalog = useMemo(() => editions.map(edition => {
@@ -98,19 +98,8 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
   }
 
   return (
-    <section className="af-explorer" id="festival-explorer" aria-labelledby="festival-explorer-toggle">
-      <button
-        id="festival-explorer-toggle"
-        className="af-explorer-toggle"
-        type="button"
-        aria-expanded={open}
-        aria-controls="festival-explorer-content"
-        onClick={onToggle}
-      >
-        <SlidersHorizontal size={19} aria-hidden="true" />
-        {labels.title}
-      </button>
-      <div id="festival-explorer-content" hidden={!open}>
+    <section className="af-explorer" id="festival-explorer" aria-label={labels.title} hidden={!open}>
+      <h1 className="af-programme-title">{labels.heading}</h1>
         {open && <>
           <GlobalSearchBar inputRef={searchRef} value={query} onChange={value => { setQuery(value); setLimit(pageSize); }} language={language} />
           <div className="af-explorer-filters">
@@ -157,20 +146,36 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
             </label>
             {changed && <button className="af-text-button" type="button" onClick={clearFilters}>{labels.clear}</button>}
           </div>
-          <p className="af-explorer-count" aria-live="polite">{labels.results} · {results.length}</p>
+          <div className="af-programme-index">
+            <h2>{includePast ? labels.dates : labels.editionDates}</h2>
+            <p className="af-explorer-count" aria-live="polite">{labels.results} · {results.length}</p>
+          </div>
           {results.length === 0 ? <p className="af-empty-state">{t(language, 'noResultsFound')}</p> : (
             <ul className="af-explorer-results">
               {results.slice(0, limit).map(({ config, past }) => {
                 const id = config.edicionId;
                 const followed = followedEditions.includes(id);
                 const dates = formatDatesByLang(language, config.startDate, config.endDate);
+                const start = new Date(config.startDate + 'T00:00:00Z');
+                const end = new Date(config.endDate + 'T00:00:00Z');
+                const day = start.getUTCDate();
+                const lastDay = end.getUTCDate();
+                const sameMonth = start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear();
+                const valid = Number.isFinite(start.getTime()) && Number.isFinite(end.getTime());
+                const startMonth = valid ? shortMonthNames.format(start).replace('.', '') : '';
+                const endMonth = valid ? shortMonthNames.format(end).replace('.', '') : '';
                 return (
                   <li key={id} className="af-explorer-row">
                     <button className="af-explorer-festival" type="button" onClick={() => onSelectEdition(id)}
                       aria-label={`${config.visibleName} ${dates} · ${config.location}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
-                      <strong>{config.visibleName}</strong>
-                      <span>{dates} · {config.location}</span>
-                      {past && <span>{t(language, 'finalizado')}</span>}
+                      <span className="af-programme-date" aria-hidden="true">
+                        <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : '—'}</b>
+                        <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
+                      </span>
+                      <span className="af-programme-result-copy">
+                        <strong>{config.visibleName}</strong>
+                        <span>{config.location}{past ? ' · ' + t(language, 'finalizado') : ''}</span>
+                      </span>
                     </button>
                     <button className="af-explorer-follow" type="button" aria-pressed={followed}
                       aria-label={`${followed ? labels.unfollow : labels.follow} ${config.visibleName}`}
@@ -184,7 +189,6 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
           )}
           {results.length > limit && <button className="af-text-button" type="button" onClick={() => setLimit(limit + pageSize)}>{labels.more}</button>}
         </>}
-      </div>
     </section>
   );
 }

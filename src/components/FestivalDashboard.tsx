@@ -182,6 +182,10 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       storage.remove(`af_${editionId}_open_news`);
       setActiveTab('news');
     }
+    if (storage.getString(`af_${editionId}_open_lineup`) === 'true') {
+      storage.remove(`af_${editionId}_open_lineup`);
+      setActiveTab('lineup');
+    }
   }, [editionId, setOnlyFavorites]);
 
   // 5b. Visitor Counter fetcher (CounterAPI.dev) & Title Updater
