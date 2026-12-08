@@ -12,6 +12,7 @@ interface FestivalCardProps {
   isFollowed?: boolean;
   onToggleFollow?: () => void;
   variant?: 'standard' | 'featured';
+  featuredLinkLabel?: string;
 }
 
 export const FestivalCard: React.FC<FestivalCardProps> = ({
@@ -21,6 +22,7 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
   isFollowed = false,
   onToggleFollow,
   variant = 'standard',
+  featuredLinkLabel,
 }) => {
   const { config, days } = edition;
   const hasFavorites = storage.getJson<unknown[]>(`af_${config.edicionId}_favorites`, []).length > 0;
@@ -53,8 +55,8 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
   const status = getStatus();
 
   return (
-    <article className={`af-festival-card af-festival-card--${variant}`}>
-      <button className="af-festival-card-main" onClick={onClick} aria-label={`${config.visibleName}. ${formatDatesByLang(language, config.startDate, config.endDate)}`}>
+    <article className={`af-festival-card af-festival-card--${variant}${config.cartel ? '' : ' af-festival-card--no-poster'}`}>
+      <button className="af-festival-card-main" onClick={onClick} aria-label={`${config.visibleName}. ${formatDatesByLang(language, config.startDate, config.endDate)}${featuredLinkLabel ? `. ${featuredLinkLabel}` : ''}`}>
         {config.cartel && <img className="af-festival-card-poster" src={`./images/${config.cartel}?v=3`} alt="" />}
         <span className="af-festival-card-scrim" />
         {variant !== 'featured' && (
@@ -72,7 +74,7 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
             <span><Calendar size={14} />{formatDatesByLang(language, config.startDate, config.endDate)}</span>
             <span><MapPin size={14} />{config.location}</span>
           </span>
-          {variant === 'featured' && <span className="af-festival-card-link">Ver festival <span aria-hidden="true">→</span></span>}
+          {variant === 'featured' && <span className="af-festival-card-link">{featuredLinkLabel ?? (language === 'es' ? 'Ver festival' : language === 'en' ? 'View festival' : 'Voir le festival')} <span aria-hidden="true">→</span></span>}
         </span>
       </button>
 

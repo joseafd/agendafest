@@ -1,18 +1,18 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { HomeHeader } from './HomeHeader';
-import { GlobalSearchBar } from './GlobalSearchBar';
+import { FestivalExplorer } from './FestivalExplorer';
 import { MyFestivalsSection } from './MyFestivalsSection';
 import { ContinueAgendaSection } from './ContinueAgendaSection';
 import { UpcomingFestivalsSection } from './UpcomingFestivalsSection';
 import { FestivalCard } from './FestivalCard';
 import { PwaInstallModal } from './PwaInstallModal';
 import { NewsView } from './NewsView';
-import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import type { FestivalEdition } from '../data/festivalData';
 import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
+import { resurrection2027 } from '../data/resurrection2027';
 
 interface GlobalHomeProps {
   editions: FestivalEdition[];
@@ -21,13 +21,31 @@ interface GlobalHomeProps {
   onChangeLanguage: (lang: Language) => void;
 }
 
+const followedKey = 'af_followed_festivals';
+const preferredKey = 'af_preferred_festival';
+
+function readFollowedFestivals(editions: FestivalEdition[]): string[] {
+  const saved = storage.getJson<unknown>(followedKey, null);
+  if (Array.isArray(saved)) return saved.filter(id => typeof id === 'string');
+
+  const legacy = storage.getJson<unknown>('af_followed_editions', []);
+  if (!Array.isArray(legacy)) return [];
+  return [...new Set(editions.filter(edition => legacy.includes(edition.config.edicionId))
+    .map(edition => edition.config.festivalId))];
+}
+
+const personalCopy = {
+  es: { title: 'Tu festival', open: 'Ver festival', artists: 'Ver artistas', agenda: 'Mi agenda' },
+  en: { title: 'Your festival', open: 'View festival', artists: 'View artists', agenda: 'My schedule' },
+  fr: { title: 'Ton festival', open: 'Voir le festival', artists: 'Voir les artistes', agenda: 'Mon agenda' },
+};
+
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
   editions,
   onSelectEdition,
   language,
   onChangeLanguage,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
   const [isPwaOpen, setIsPwaOpen] = useState(false);
   const [isCreditsOpen, setIsCreditsOpen] = useState(false);
   const [isNewsOpen, setIsNewsOpen] = useState(false);
@@ -53,10 +71,12 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       .slice(0, 5);
   }, [editions]);
 
-  // Load followed editions from persistent storage
-  const [followedEditions, setFollowedEditions] = useState<string[]>(() =>
-    storage.getJson<string[]>('af_followed_editions', [])
-  );
+  const [followedFestivals, setFollowedFestivals] = useState(() => readFollowedFestivals(editions));
+  const [preferredFestival, setPreferredFestival] = useState(() => storage.getString(preferredKey));
+  const [explorerOpen, setExplorerOpen] = useState<boolean | null>(null);
+  const followedEditions = useMemo(() => editions
+    .filter(edition => followedFestivals.includes(edition.config.festivalId))
+    .map(edition => edition.config.edicionId), [editions, followedFestivals]);
 
   const todayStr = useMemo(() => {
     const now = new Date();
@@ -86,22 +106,56 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       .sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
   }, [editions, todayStr]);
 
+  const preferredEdition = upcomingEditions.find(edition =>
+    edition.config.festivalId === preferredFestival && followedFestivals.includes(edition.config.festivalId),
+  ) ?? upcomingEditions.find(edition => followedFestivals.includes(edition.config.festivalId));
+  const showExplorer = explorerOpen ?? !preferredEdition;
+
+  const selectEdition = (edId: string) => {
+    const edition = upcomingEditions.find(item => item.config.edicionId === edId);
+    if (edition && followedFestivals.includes(edition.config.festivalId)) {
+      storage.setString(preferredKey, edition.config.festivalId);
+      setPreferredFestival(edition.config.festivalId);
+    }
+    onSelectEdition(edId);
+  };
+
   const handleToggleFollow = (edId: string) => {
-    setFollowedEditions((prev) => {
-      const updated = prev.includes(edId) ? prev.filter(id => id !== edId) : [...prev, edId];
-      storage.setJson('af_followed_editions', updated);
-      return updated;
-    });
+    const edition = editions.find(item => item.config.edicionId === edId);
+    if (!edition) return;
+    const { festivalId } = edition.config;
+    const following = followedFestivals.includes(festivalId);
+    const updated = following ? followedFestivals.filter(id => id !== festivalId) : [...followedFestivals, festivalId];
+    setExplorerOpen(showExplorer);
+    setFollowedFestivals(updated);
+    storage.setJson(followedKey, updated);
+    if (following && preferredFestival === festivalId) {
+      storage.remove(preferredKey);
+      setPreferredFestival(null);
+    } else if (!following && !preferredEdition && edition.config.endDate >= todayStr) {
+      storage.setString(preferredKey, festivalId);
+      setPreferredFestival(festivalId);
+    }
   };
 
   const searchRef = useRef<HTMLInputElement>(null);
+  const focusOnOpen = useRef(false);
 
-  // Focus global search bar
+  useEffect(() => {
+    if (showExplorer && focusOnOpen.current && searchRef.current) {
+      focusOnOpen.current = false;
+      searchRef.current.focus();
+      searchRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    }
+  }, [showExplorer]);
+
   const handleFocusSearch = () => {
     if (searchRef.current) {
       searchRef.current.focus();
-      // Scroll to search input
-      searchRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      searchRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+    } else {
+      focusOnOpen.current = true;
+      setExplorerOpen(true);
     }
   };
 
@@ -109,23 +163,9 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const handleScrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
     }
   };
-
-  // Search logic: searches name, location, or acts (bands)
-  const filteredEditions = useMemo(() => {
-    if (searchQuery.trim() === '') return editions;
-    const query = searchQuery.toLowerCase().trim();
-
-    return editions.filter((ed) => {
-      const nameMatch = ed.config.festivalName.toLowerCase().includes(query) || ed.config.visibleName.toLowerCase().includes(query);
-      const locationMatch = ed.config.location.toLowerCase().includes(query);
-      const bandMatch = ed.days.some(day => day.acts.some(act => act.band.toLowerCase().includes(query)));
-      return nameMatch || locationMatch || bandMatch;
-    });
-  }, [editions, searchQuery]);
-
 
   // Filter editions that have saved favorites AND are not yet finished
   const editionsWithFavs = useMemo(() => {
@@ -143,7 +183,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       const edId = editionsWithFavs[0].config.edicionId;
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
       storage.setString(`af_${edId}_only_favorites`, 'true');
-      onSelectEdition(edId);
+      selectEdition(edId);
     } else if (editionsWithFavs.length > 1) {
       setActiveSelectorModal('agenda');
     } else {
@@ -171,10 +211,11 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       storage.setString(`af_${edId}_open_news`, 'true');
     }
 
-    onSelectEdition(edId);
+    selectEdition(edId);
   };
 
-  const hasSearchQuery = searchQuery.trim() !== '';
+  const personal = personalCopy[language];
+  const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
 
   return (
     <div className="af-home-page animate-fade-in">
@@ -191,103 +232,78 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           onOpenCredits={() => setIsCreditsOpen(true)}
         />
 
-        {/* 2. Buscador principal */}
-        <GlobalSearchBar
-          inputRef={searchRef}
-          value={searchQuery}
-          onChange={setSearchQuery}
+        {preferredEdition && (
+          <section className="af-upcoming-section af-preferred-festival" aria-labelledby="af-preferred-heading">
+            <div className="af-section-heading"><h1 id="af-preferred-heading">{personal.title}</h1></div>
+            <FestivalCard
+              edition={preferredEdition}
+              language={language}
+              variant="featured"
+              featuredLinkLabel={preferredHasAgenda ? personal.agenda : preferredEdition === resurrection2027 ? personal.artists : personal.open}
+              onClick={() => {
+                const edId = preferredEdition.config.edicionId;
+                if (preferredHasAgenda) {
+                  storage.setString(`af_${edId}_open_agenda_favs`, 'true');
+                  storage.setString(`af_${edId}_only_favorites`, 'true');
+                }
+                selectEdition(edId);
+              }}
+              isFollowed
+              onToggleFollow={() => handleToggleFollow(preferredEdition.config.edicionId)}
+            />
+          </section>
+        )}
+
+        <FestivalExplorer
+          editions={editions}
           language={language}
+          today={todayStr}
+          open={showExplorer}
+          searchRef={searchRef}
+          followedEditions={followedEditions}
+          onToggle={() => setExplorerOpen(!showExplorer)}
+          onSelectEdition={selectEdition}
+          onToggleFollow={handleToggleFollow}
         />
 
-        {hasSearchQuery ? (
-          /* Search Results display list */
-          <div style={{ width: '100%', minHeight: '200px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: '800', color: 'var(--text-secondary)', margin: 0, textTransform: 'uppercase' }}>
-                {language === 'es' ? 'Resultados de búsqueda' : language === 'en' ? 'Search Results' : 'Résultats de recherche'}
-              </h3>
-              <button
-                onClick={() => setSearchQuery('')}
-                style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid var(--border-color)',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.78rem',
-                  fontWeight: '700',
-                  padding: '4px 10px',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                }}
-              >
-                {language === 'es' ? 'Limpiar' : language === 'en' ? 'Clear' : 'Effacer'}
-              </button>
-            </div>
-
-            {filteredEditions.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                {t(language, 'noResultsFound')}
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
-                {filteredEditions.map((ed) => (
-                  <FestivalCard
-                    key={ed.config.edicionId}
-                    edition={ed}
-                    language={language}
-                    onClick={() => onSelectEdition(ed.config.edicionId)}
-                    isFollowed={followedEditions.includes(ed.config.edicionId)}
-                    onToggleFollow={() => handleToggleFollow(ed.config.edicionId)}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        ) : (
-          /* Standard Global PWA blocks in order */
-          <>
-            {/* 3. Próxima cita y festivales futuros */}
-            <UpcomingFestivalsSection
-              editions={editions}
-              language={language}
-              onSelectEdition={onSelectEdition}
-              onShowAll={() => setActiveSelectorModal('upcoming')}
-              followedEditions={followedEditions}
-              onToggleFollow={handleToggleFollow}
-            />
-
-            {/* 4. Continuar mi agenda (sólo se muestra si hay agendas con favoritos) */}
-            {editionsWithFavs.length > 0 && (
-              <ContinueAgendaSection
-                editions={editions}
-                language={language}
-                onSelectEdition={onSelectEdition}
-                onScrollToMyFestivals={() => handleScrollToSection('my-festivals-section')}
-              />
-            )}
-
-            {/* 5. Mis festivales */}
-            <MyFestivalsSection
-              editions={editions}
-              language={language}
-              onSelectEdition={onSelectEdition}
-              onScrollToUpcoming={() => handleScrollToSection('upcoming-festivals-section')}
-              onShowAll={() => setActiveSelectorModal('myFestivals')}
-              followedEditions={followedEditions}
-              onToggleFollow={handleToggleFollow}
-            />
-
-            {/* 5.5 Festivales finalizados */}
-            <FinishedFestivalsSection
-              editions={editions}
-              language={language}
-              onSelectEdition={onSelectEdition}
-              followedEditions={followedEditions}
-              onToggleFollow={handleToggleFollow}
-              onOpenAllFinishedModal={() => setActiveSelectorModal('finished')}
-            />
-
-          </>
+        {!preferredEdition && (
+          <UpcomingFestivalsSection
+            editions={editions}
+            language={language}
+            onSelectEdition={selectEdition}
+            onShowAll={() => setActiveSelectorModal('upcoming')}
+            followedEditions={followedEditions}
+            onToggleFollow={handleToggleFollow}
+          />
         )}
+
+        {editionsWithFavs.length > 0 && (
+          <ContinueAgendaSection
+            editions={editions}
+            language={language}
+            onSelectEdition={selectEdition}
+            onScrollToMyFestivals={() => handleScrollToSection('my-festivals-section')}
+          />
+        )}
+
+        <MyFestivalsSection
+          editions={editions}
+          language={language}
+          onSelectEdition={selectEdition}
+          onScrollToUpcoming={handleFocusSearch}
+          onShowAll={() => setActiveSelectorModal('myFestivals')}
+          followedEditions={followedEditions}
+          onToggleFollow={handleToggleFollow}
+        />
+
+        <FinishedFestivalsSection
+          editions={editions}
+          language={language}
+          onSelectEdition={selectEdition}
+          followedEditions={followedEditions}
+          onToggleFollow={handleToggleFollow}
+          onOpenAllFinishedModal={() => setActiveSelectorModal('finished')}
+        />
       </div>
 
       {/* PWA Install Modal Guide */}
@@ -329,6 +345,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
             style={{
               width: '100%',
               maxWidth: '360px',
+              maxHeight: '85dvh',
+              overflowY: 'auto',
               background: '#0d0f14',
               border: '1px solid var(--border-color)',
               borderRadius: '20px',
