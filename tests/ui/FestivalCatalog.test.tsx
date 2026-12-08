@@ -40,19 +40,44 @@ describe('Catálogo automático', () => {
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     expect(screen.getByText(/Horarios no disponibles en AgendaFest/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Consultar cartel en la web del festival' }).getAttribute('href')).toBe(entry.lineup);
+    fireEvent.click(screen.getByText('Fuentes de la ficha'));
     expect(screen.getByRole('link', { name: /Loire-Atlantique/ }).getAttribute('href')).toBe(entry.evidence.region);
+  });
+
+  it('mantiene la estructura y diferencia ambos festivales con su foto de archivo acreditada', () => {
+    const [graspop, hellfest] = getInitialFestivalCatalog();
+    const back = vi.fn();
+    const renderEntry = (entry: CatalogEntry) => <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={back} />;
+    const { container, rerender } = render(renderEntry(hellfest));
+    expect(screen.getByRole('heading', { name: 'Hellfest', level: 1 })).toBeTruthy();
+    expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/hellfest-archive.jpg');
+    expect(screen.getByText('191')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ir al cartel' }));
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Cartel oficial' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a festivales' }));
+    expect(back).toHaveBeenCalledOnce();
+    rerender(renderEntry(graspop));
+    expect(screen.getByRole('heading', { name: 'Graspop Metal Meeting', level: 1 })).toBeTruthy();
+    expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/graspop-archive.jpg');
+    expect(screen.getByText('Foto de archivo · 2014')).toBeTruthy();
+    fireEvent.click(screen.getByText('Fuentes de la ficha'));
+    expect(screen.getByRole('link', { name: /DirkVE/ }).getAttribute('href')).toContain('commons.wikimedia.org');
+    expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/3.0/');
   });
 
   it('muestra la primera lectura como cartel, permite paginar y buscar, y no la anuncia como incorporación', () => {
     const entry = hellfestWithLineup();
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
-    const updates = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
-    expect(updates.getByText('Aún no se han registrado incorporaciones desde la primera consulta.')).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
     const lineup = within(screen.getByRole('region', { name: 'Cartel oficial · 41' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(40);
     fireEvent.click(lineup.getByRole('button', { name: 'Ver más artistas' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(41);
     fireEvent.change(lineup.getByRole('searchbox', { name: 'Buscar artista' }), { target: { value: 'orbita' } });
+    expect(lineup.getByRole('button', { name: 'Mosaico' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(lineup.getByRole('button', { name: 'Lista' }));
+    expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
+    expect(lineup.getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(lineup.getAllByRole('listitem')).toHaveLength(1);
     expect(lineup.getByRole('link', { name: 'Órbita' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
   });
