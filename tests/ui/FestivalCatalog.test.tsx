@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalHome } from '../../src/components/GlobalHome';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
@@ -80,6 +80,44 @@ describe('Catálogo automático', () => {
     expect(lineup.getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(lineup.getAllByRole('listitem')).toHaveLength(1);
     expect(lineup.getByRole('link', { name: 'Órbita' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
+  });
+
+  it('solo monta miniaturas autorizadas y visibles en el mosaico, nunca en la lista', () => {
+    const callbacks: IntersectionObserverCallback[] = [];
+    vi.stubGlobal('IntersectionObserver', class {
+      observe = vi.fn();
+      disconnect = vi.fn();
+      constructor(callback: IntersectionObserverCallback) { callbacks.push(callback); }
+    });
+    const seedEntry = getInitialFestivalCatalog().find(item => item.festivalId === 'graspop-metal-meeting')!;
+    const entry: CatalogEntry = { ...seedEntry, lineupWatch: { artists: [
+      { name: 'Arch Enemy', url: 'https://www.graspop.be/en/bands/arch-enemy' },
+      { name: 'Converge', url: 'https://www.graspop.be/en/bands/a-different-converge' },
+    ], updates: [] } };
+    const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
+    const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
+    const reportVisibility = (ratio: number) => act(() => callbacks[0](
+      [{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry],
+      {} as IntersectionObserver,
+    ));
+
+    expect(callbacks).toHaveLength(1);
+    expect(thumbnail()).toBeNull();
+    reportVisibility(0.05);
+    expect(thumbnail()).toBeNull();
+    reportVisibility(0.2);
+    expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/graspop-arch-enemy-v1.jpg');
+    expect(screen.getByRole('link', { name: 'Sven Mandel' }).getAttribute('href')).toContain('commons.wikimedia.org');
+    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+    fireEvent.error(thumbnail()!);
+    expect(thumbnail()).toBeNull();
+    expect(screen.getByText('Foto no disponible')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lista' }));
+    expect(thumbnail()).toBeNull();
+    expect(callbacks).toHaveLength(1);
+    expect(screen.queryByRole('link', { name: 'Sven Mandel' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Arch Enemy' })).toBeTruthy();
   });
 
   it('muestra las incorporaciones fechadas con su enlace oficial y deja encontrarlas desde la portada', () => {

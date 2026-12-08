@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readProjectFile = (filePath) => readFile(path.join(root, filePath), 'utf8');
@@ -51,4 +52,57 @@ test('los recursos esenciales precargados por el Service Worker existen', async 
       : path.join(root, 'public', asset);
     accessSync(sourcePath, constants.R_OK);
   }
+});
+
+test('las miniaturas de artista pesan como máximo 30 KB y no se precargan', async () => {
+  const dir = path.join(root, 'public/images/artist-thumbnails');
+  const index = await readProjectFile('src/data/catalogArtistPhotos.ts');
+  const worker = await readProjectFile('public/sw.js');
+  const files = await readdir(dir);
+  assert.ok(files.length > 0);
+  assert.equal(files.length, [...index.matchAll(/file: '([a-z0-9-]+\.jpg)'/g)].length);
+  for (const file of files) {
+    assert.match(file, /^[a-z0-9-]+-v\d+\.jpg$/);
+    assert.ok(index.includes(`file: '${file}'`));
+    assert.ok((await stat(path.join(dir, file))).size <= 30_000, `${file} supera 30 KB`);
+    assert.ok(!worker.includes(file), `${file} no debe precargarse`);
+  }
+});
+
+test('la caché de miniaturas no vuelve a pedir una foto y conserva como máximo 48', async () => {
+  const entries = new Map();
+  const handlers = {};
+  const scope = 'https://example.test/agenda/';
+  let fetchCalls = 0;
+  const networkResponse = { ok: true, clone() { return this; } };
+  runInNewContext(await readProjectFile('public/sw.js'), {
+    URL,
+    self: { registration: { scope }, addEventListener: (event, handler) => { handlers[event] = handler; } },
+    caches: { open: async name => {
+      assert.equal(name, 'agendafest-artist-thumbnails-v1');
+      return {
+        match: async request => entries.get(request.url),
+        put: async (request, response) => entries.set(request.url, response),
+        keys: async () => [...entries.keys()],
+        delete: async key => entries.delete(key),
+      };
+    } },
+    fetch: async () => { fetchCalls++; return networkResponse; },
+  });
+  const request = async number => {
+    let response;
+    handlers.fetch({
+      request: { url: `${scope}images/artist-thumbnails/artista-${number}-v1.jpg`, method: 'GET' },
+      respondWith: value => { response = value; },
+    });
+    assert.ok(response);
+    return response;
+  };
+  for (let n = 0; n < 50; n++) await request(n);
+  assert.equal(entries.size, 48);
+  assert.equal(await request(49), networkResponse);
+  assert.equal(fetchCalls, 50);
+  await request(0);
+  assert.equal(fetchCalls, 51);
+  assert.equal(entries.size, 48);
 });

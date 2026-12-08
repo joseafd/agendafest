@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
+import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
+import type { CatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import type { EdicionConfig } from '../data/festivalData';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import { getFestivalCountdown } from '../utils/festivalCountdown';
@@ -29,12 +31,49 @@ const designCopy = {
 const pageSize = 40;
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
+const thumbnailCopy = {
+  es: ['Foto de archivo en miniatura', 'Foto no disponible'],
+  en: ['Archival photo thumbnail', 'Photo unavailable'],
+  fr: ['Miniature de la photo d’archive', 'Photo indisponible'],
+};
+
+function CatalogArtistThumbnail({ photo, unavailable }: { photo: CatalogArtistPhoto; unavailable: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.15)) return;
+      observer.disconnect();
+      setShouldLoad(true);
+    }, { threshold: 0.15 });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <span ref={ref} className="af-catalog-artist-photo" aria-hidden="true">
+      {failed ? unavailable : shouldLoad && <img
+        src={`./images/artist-thumbnails/${photo.file}`}
+        alt=""
+        width={photo.width}
+        height={photo.height}
+        decoding="async"
+        onError={() => setFailed(true)}
+      />}
+    </span>
+  );
+}
+
 export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   entry: CatalogEntry; config: EdicionConfig; language: Language; onBack: () => void;
 }) {
   const [lineup, view, sources, dates, region, genres, unknown, schedule] = copy[language];
   const labels = watchCopy[language];
   const design = designCopy[language];
+  const [photoCredit, photoUnavailable] = thumbnailCopy[language];
   const identity = getCatalogFestivalIdentity(entry.festivalId);
   const watch = entry.lineupWatch;
   const [query, setQuery] = useState('');
@@ -137,7 +176,23 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                 {filtered.length ? `${labels.artists} · ${filtered.length}` : labels.noResults}
               </p>
               {!!filtered.length && <ul className="af-catalog-artists" data-layout={layout} role="list">
-                {filtered.slice(0, limit).map(artist => <li key={artist.url}><a href={artist.url} target="_blank" rel="noopener noreferrer"><span>{artist.name}</span><ArrowUpRight size={16} aria-hidden="true" /></a></li>)}
+                {filtered.slice(0, limit).map(artist => {
+                  const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
+                  return (
+                    <li key={artist.url} className={photo ? 'af-catalog-artist-with-photo' : undefined}>
+                      <a href={artist.url} target="_blank" rel="noopener noreferrer">
+                        {photo && <CatalogArtistThumbnail photo={photo} unavailable={photoUnavailable} />}
+                        <span className="af-catalog-artist-name">{artist.name}<ArrowUpRight size={16} aria-hidden="true" /></span>
+                      </a>
+                      {photo && <p className="af-catalog-artist-credit">
+                        <span>{photoCredit}</span>
+                        <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a>
+                        {' / '}
+                        <a href={photo.license} target="_blank" rel="noopener noreferrer">{photo.licenseName}</a>
+                      </p>}
+                    </li>
+                  );
+                })}
               </ul>}
               {filtered.length > limit && <button className="af-catalog-load" type="button" onClick={() => setLimit(size => size + pageSize)}>
                 {labels.more}
