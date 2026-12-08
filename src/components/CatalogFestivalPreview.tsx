@@ -31,13 +31,7 @@ const designCopy = {
 const pageSize = 40;
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
-const thumbnailCopy = {
-  es: ['Foto de archivo en miniatura', 'Foto no disponible'],
-  en: ['Archival photo thumbnail', 'Photo unavailable'],
-  fr: ['Miniature de la photo d’archive', 'Photo indisponible'],
-};
-
-function CatalogArtistThumbnail({ photo, unavailable }: { photo: CatalogArtistPhoto; unavailable: string }) {
+function CatalogArtistThumbnail({ photo }: { photo: CatalogArtistPhoto }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -55,7 +49,7 @@ function CatalogArtistThumbnail({ photo, unavailable }: { photo: CatalogArtistPh
 
   return (
     <span ref={ref} className="af-catalog-artist-photo" aria-hidden="true">
-      {failed ? unavailable : shouldLoad && <img
+      {!failed && shouldLoad && <img
         src={`./images/artist-thumbnails/${photo.file}`}
         alt=""
         width={photo.width}
@@ -73,7 +67,6 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const [lineup, view, sources, dates, region, genres, unknown, schedule] = copy[language];
   const labels = watchCopy[language];
   const design = designCopy[language];
-  const [photoCredit, photoUnavailable] = thumbnailCopy[language];
   const identity = getCatalogFestivalIdentity(entry.festivalId);
   const watch = entry.lineupWatch;
   const [query, setQuery] = useState('');
@@ -181,15 +174,9 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                   return (
                     <li key={artist.url} className={photo ? 'af-catalog-artist-with-photo' : undefined}>
                       <a href={artist.url} target="_blank" rel="noopener noreferrer">
-                        {photo && <CatalogArtistThumbnail photo={photo} unavailable={photoUnavailable} />}
+                        {photo && <CatalogArtistThumbnail photo={photo} />}
                         <span className="af-catalog-artist-name">{artist.name}<ArrowUpRight size={16} aria-hidden="true" /></span>
                       </a>
-                      {photo && <p className="af-catalog-artist-credit">
-                        <span>{photoCredit}</span>
-                        <a href={photo.source} target="_blank" rel="noopener noreferrer">{photo.author}</a>
-                        {' / '}
-                        <a href={photo.license} target="_blank" rel="noopener noreferrer">{photo.licenseName}</a>
-                      </p>}
                     </li>
                   );
                 })}

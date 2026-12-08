@@ -6,6 +6,21 @@ import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, readFe
 import type { CatalogEntry } from '../../src/services/festivalCatalog';
 import seed from '../../src/data/festivalCatalogSeed.json';
 
+vi.mock('../../src/data/catalogArtistPhotos.json', () => ({ default: [
+  {
+    editionId: 'graspop-metal-meeting-2027', artistUrl: 'https://www.graspop.be/en/bands/arch-enemy',
+    name: 'Arch Enemy', file: 'fixture-approved-v1.jpg', width: 330, height: 250,
+    source: 'https://example.test/press.jpg', permissionReference: 'test approval',
+    presentation: 'crop-and-overlay-without-credit',
+  },
+  {
+    editionId: 'graspop-metal-meeting-2027', artistUrl: 'https://www.graspop.be/en/bands/converge',
+    name: 'Converge', file: 'fixture-unapproved-v1.jpg', width: 330, height: 250,
+    source: 'https://example.test/unapproved.jpg', permissionReference: '',
+    presentation: 'crop-and-overlay-without-credit',
+  },
+] }));
+
 describe('Catálogo automático', () => {
   const hellfestWithLineup = (updated = false): CatalogEntry => {
     const artists = Array.from({ length: 41 }, (_, i) => ({
@@ -82,7 +97,7 @@ describe('Catálogo automático', () => {
     expect(lineup.getByRole('link', { name: 'Órbita' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
   });
 
-  it('solo monta miniaturas autorizadas y visibles en el mosaico, nunca en la lista', () => {
+  it('superpone el nombre a la foto aprobada y no carga imágenes sin permiso ni en la lista', () => {
     const callbacks: IntersectionObserverCallback[] = [];
     vi.stubGlobal('IntersectionObserver', class {
       observe = vi.fn();
@@ -92,7 +107,8 @@ describe('Catálogo automático', () => {
     const seedEntry = getInitialFestivalCatalog().find(item => item.festivalId === 'graspop-metal-meeting')!;
     const entry: CatalogEntry = { ...seedEntry, lineupWatch: { artists: [
       { name: 'Arch Enemy', url: 'https://www.graspop.be/en/bands/arch-enemy' },
-      { name: 'Converge', url: 'https://www.graspop.be/en/bands/a-different-converge' },
+      { name: 'Converge', url: 'https://www.graspop.be/en/bands/converge' },
+      { name: 'Arch Enemy', url: 'https://www.graspop.be/en/bands/a-different-arch-enemy' },
     ], updates: [] } };
     const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
@@ -106,18 +122,18 @@ describe('Catálogo automático', () => {
     reportVisibility(0.05);
     expect(thumbnail()).toBeNull();
     reportVisibility(0.2);
-    expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/graspop-arch-enemy-v1.jpg');
-    expect(screen.getByRole('link', { name: 'Sven Mandel' }).getAttribute('href')).toContain('commons.wikimedia.org');
-    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+    expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/fixture-approved-v1.jpg');
+    const tile = thumbnail()?.closest('a');
+    expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
+    expect(tile?.parentElement?.querySelectorAll('a')).toHaveLength(1);
     fireEvent.error(thumbnail()!);
     expect(thumbnail()).toBeNull();
-    expect(screen.getByText('Foto no disponible')).toBeTruthy();
+    expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
 
     fireEvent.click(screen.getByRole('button', { name: 'Lista' }));
     expect(thumbnail()).toBeNull();
     expect(callbacks).toHaveLength(1);
-    expect(screen.queryByRole('link', { name: 'Sven Mandel' })).toBeNull();
-    expect(screen.getByRole('link', { name: 'Arch Enemy' })).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: 'Arch Enemy' })).toHaveLength(2);
   });
 
   it('muestra las incorporaciones fechadas con su enlace oficial y deja encontrarlas desde la portada', () => {

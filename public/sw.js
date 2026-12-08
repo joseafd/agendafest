@@ -1,5 +1,5 @@
 const CACHE_NAME = 'agendafest-cache-v18';
-const ARTIST_THUMBNAIL_CACHE = 'agendafest-artist-thumbnails-v1';
+const ARTIST_THUMBNAIL_CACHE = 'agendafest-artist-thumbnails-v2';
 const MAX_ARTIST_THUMBNAILS = 48;
 
 // Static assets to precache immediately

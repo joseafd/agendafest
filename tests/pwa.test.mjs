@@ -56,14 +56,19 @@ test('los recursos esenciales precargados por el Service Worker existen', async 
 
 test('las miniaturas de artista pesan como máximo 30 KB y no se precargan', async () => {
   const dir = path.join(root, 'public/images/artist-thumbnails');
-  const index = await readProjectFile('src/data/catalogArtistPhotos.ts');
+  const index = JSON.parse(await readProjectFile('src/data/catalogArtistPhotos.json'));
   const worker = await readProjectFile('public/sw.js');
-  const files = await readdir(dir);
-  assert.ok(files.length > 0);
-  assert.equal(files.length, [...index.matchAll(/file: '([a-z0-9-]+\.jpg)'/g)].length);
-  for (const file of files) {
+  const files = await readdir(dir).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  assert.deepEqual(files.sort(), [...new Set(index.map(photo => photo.file))].sort());
+  for (const photo of index) {
+    const { file } = photo;
     assert.match(file, /^[a-z0-9-]+-v\d+\.jpg$/);
-    assert.ok(index.includes(`file: '${file}'`));
+    assert.equal(photo.presentation, 'crop-and-overlay-without-credit');
+    assert.ok(photo.permissionReference.trim());
+    assert.equal(new URL(photo.source).protocol, 'https:');
     assert.ok((await stat(path.join(dir, file))).size <= 30_000, `${file} supera 30 KB`);
     assert.ok(!worker.includes(file), `${file} no debe precargarse`);
   }
@@ -79,7 +84,7 @@ test('la caché de miniaturas no vuelve a pedir una foto y conserva como máximo
     URL,
     self: { registration: { scope }, addEventListener: (event, handler) => { handlers[event] = handler; } },
     caches: { open: async name => {
-      assert.equal(name, 'agendafest-artist-thumbnails-v1');
+      assert.equal(name, 'agendafest-artist-thumbnails-v2');
       return {
         match: async request => entries.get(request.url),
         put: async (request, response) => entries.set(request.url, response),
