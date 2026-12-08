@@ -3,6 +3,7 @@ const path = require('node:path');
 const { load } = require('cheerio');
 const { secureDownload } = require('./scraper');
 const { validateUrl } = require('./security');
+const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -72,8 +73,8 @@ function shortRange(first, last, name, year) {
   return range(isoDate(year, month, first), isoDate(year, month, last));
 }
 
-async function getPage(url, download) {
-  const response = await download(url, 2 * 1024 * 1024, 0, new URL(url).origin);
+async function getPage(url, download, maxSize = 2 * 1024 * 1024) {
+  const response = await download(url, maxSize, 0, new URL(url).origin);
   if (response.statusCode !== 200 || !/^(?:text\/html|application\/xhtml\+xml)\b/i.test(response.contentType)) {
     throw new Error('No se pudo leer una página HTML oficial de esta fuente.');
   }
@@ -197,21 +198,42 @@ function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 
     ...next, name: current.name, region: next.region || current.region, venue: next.venue || current.venue,
     timezone: next.timezone || current.timezone, genres: next.genres.length ? next.genres : current.genres,
     evidence: { ...current.evidence, ...next.evidence },
+    ...(current.lineupWatch && { lineupWatch: current.lineupWatch }),
   } : next;
   const editions = [...previous.editions.filter(entry => entry.id !== saved.id), saved].sort((a, b) => a.id.localeCompare(b.id));
   if (editions.length > maxEntries) throw new Error('El catálogo ha alcanzado su capacidad configurada.');
   return { version: 1, editions };
 }
 
-async function refreshCatalog({ file, inputs = [], download = secureDownload, today } = {}) {
+async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10) } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
   const urls = [...new Set([...state.editions.map(entry => entry.source), ...inputs])];
   const failures = [];
+  const lineups = [];
+  const refreshed = new Set();
   // Consult sources independently without unlimited parallel requests to public sites.
   for (const url of urls) {
-    try { state = mergeEdition(state, await discoverFestival(url, { download }), today); }
-    catch (error) { failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict }); }
+    let discovered;
+    try {
+      discovered = await discoverFestival(url, { download });
+      if (refreshed.has(discovered.id)) continue;
+      state = mergeEdition(state, discovered, today);
+      refreshed.add(discovered.id);
+    } catch (error) {
+      failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict });
+      continue;
+    }
+    if (!discovered.lineup || !supportsLineup(discovered.festivalId) || discovered.endDate < today) continue;
+    const edition = state.editions.find(entry => entry.id === discovered.id);
+    try {
+      const observed = await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize));
+      const { registry, additions } = mergeLineup(edition.lineupWatch, observed, today);
+      edition.lineupWatch = registry;
+      lineups.push({ edition: edition.id, artists: registry.artists.length, additions });
+    } catch (error) {
+      failures.push({ source: discovered.lineup, message: error.message, needsReview: false });
+    }
   }
   const changed = initial !== JSON.stringify(state);
   if (changed) {
@@ -220,7 +242,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     await fs.writeFile(next, JSON.stringify(state, null, 2) + '\n', 'utf8');
     await fs.rename(next, file);
   }
-  return { changed, failures, count: state.editions.length };
+  return { changed, failures, count: state.editions.length, lineups };
 }
 
 if (require.main === module) {

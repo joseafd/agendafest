@@ -4,13 +4,25 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile } = require('../festival-catalog');
+const { readLineup } = require('../catalog-lineup');
+const { load } = require('cheerio');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
 const essentials = graspop + '/info/festival-essentials';
 const sampleSource = 'https://festival.example/';
+const hellfestLineup = hellfest + 'lineup';
+const graspopLineup = graspop + '/line-up/list';
+const graspopPoster = graspop + '/line-up/poster';
 const today = '2026-12-08';
 const page = html => ({ body: Buffer.from(html), contentType: 'text/html; charset=utf-8', statusCode: 200 });
+const exampleArtists = [['alpha', 'Alpha'], ['beta', 'Béta'], ['gamma', 'Gamma'], ['delta', 'Delta']];
+const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => page(
+  '<div class="device-content"><div class="subtitle">hellfest ' + year + '</div></div>' +
+  artists.map(([id, name]) => '<a class="lineup__stage-artist-name" href="/artiste/' + id + '">' + name + '</a>').join('') + extra);
+const gmmRoster = (artists = exampleArtists) => page('<title>Graspop Metal Meeting 2026</title>' +
+  artists.map(([id, name]) => '<a class="artist__link" href="/en/bands/' + id + '"><span>first time</span><h2 class="artist__name">' + name + '</h2><span>Thursday · Stage</span></a>').join(''));
+const fixturePage = value => load(value.body.toString('utf8'));
 function hellfestPage(start = 17, year = 2027, titleStart = start) {
   return page('<title>Hellfest | ' + titleStart + ' > 20 Juin ' + year + ' | Clisson - France</title>' +
     '<meta property="og:description" content="Site officiel du festival Hellfest, du ' + start + ' au 20 juin ' + year +
@@ -78,18 +90,71 @@ test('repite consultas sin duplicar, conserva la ficha ante fallos y separa una 
   const file = path.join(directory, 'catalog.json');
   t.after(async () => { await fs.unlink(file); await fs.rmdir(directory); });
   const refresh = (download, inputs = []) => refreshCatalog({ file, inputs, download, today });
-  const loadPage = async () => hellfestPage();
-  assert.deepEqual(await refresh(loadPage, [hellfest]), { changed: true, failures: [], count: 1 });
+  const loadPage = async url => url === hellfestLineup ? hellfestRoster() : hellfestPage();
+  const initialLineup = { edition: 'hellfest-2027', artists: 4, additions: 0 };
+  assert.deepEqual(await refresh(loadPage, [hellfest]), { changed: true, failures: [], count: 1, lineups: [initialLineup] });
   const original = await fs.readFile(file, 'utf8');
-  assert.deepEqual(await refresh(loadPage, [hellfest]), { changed: false, failures: [], count: 1 });
+  assert.deepEqual(await refresh(loadPage, [hellfest]), { changed: false, failures: [], count: 1, lineups: [initialLineup] });
   const unavailable = await refresh(async () => { throw new Error('Temporalmente fuera de servicio'); });
   assert.equal(unavailable.failures[0].needsReview, false);
   const inconsistent = await refresh(async () => hellfestPage(18));
   assert.equal(inconsistent.failures[0].needsReview, true);
   assert.equal(await fs.readFile(file, 'utf8'), original);
-  assert.deepEqual(await refresh(async () => hellfestPage(17, 2028)), { changed: true, failures: [], count: 2 });
+  assert.deepEqual(await refresh(async url => url === hellfestLineup ? hellfestRoster(exampleArtists, 2028) : hellfestPage(17, 2028)),
+    { changed: true, failures: [], count: 2, lineups: [{ ...initialLineup, edition: 'hellfest-2028' }] });
   assert.equal((await refresh(loadPage)).changed, false);
   assert.equal(JSON.parse(await fs.readFile(file, 'utf8')).editions[1].id, 'hellfest-2028');
+});
+
+test('Hellfest reconoce nombres de las imágenes y elimina enlaces duplicados o ajenos', async () => {
+  const edition = { lineup: hellfestLineup, startDate: '2027-06-17', festivalId: 'hellfest' };
+  const extra = '<a class="lineup__stage-artist-img" href="/artiste/headliner"><img alt="Headliner"></a>' +
+    '<a class="lineup__stage-artist-name" href="/artiste/alpha/?tracking=1">Alpha</a>' +
+    '<a class="lineup__stage-artist-name" href="https://elsewhere.example/artiste/false">No es oficial</a>';
+  const artists = await readLineup(edition, async (url, maxBytes) => {
+    assert.equal(url, hellfestLineup);
+    assert.ok(maxBytes > 2 * 1024 * 1024);
+    return fixturePage(hellfestRoster(exampleArtists, 2027, extra));
+  });
+  assert.equal(artists.length, 5);
+  assert.ok(artists.some(artist => artist.name === 'Headliner' && artist.url === hellfest + 'artiste/headliner'));
+  await assert.rejects(readLineup(edition, async () => fixturePage(hellfestRoster(exampleArtists, 2026))), /no confirma el año/);
+});
+
+test('Graspop comprueba el año del cartel y el cruce entre la portada y el listado', async () => {
+  const edition = { lineup: graspopLineup, source: graspop, startDate: '2027-06-17', festivalId: 'graspop-metal-meeting' };
+  const official = async url => url === graspopPoster
+    ? fixturePage(page('<meta property="og:title" content="2027">')) : fixturePage(gmmRoster());
+  const artists = await readLineup(edition, official);
+  assert.deepEqual(artists.map(artist => artist.name), ['Alpha', 'Béta', 'Delta', 'Gamma']);
+  await assert.rejects(readLineup(edition, async url => url === graspop
+    ? fixturePage(gmmRoster([['different', 'Cartel distinto']])) : official(url)), /no coincide/);
+  await assert.rejects(readLineup(edition, async url => url === graspopPoster
+    ? fixturePage(page('<meta property="og:title" content="2026">')) : official(url)), /no confirma el año/);
+});
+
+test('un artista nuevo se registra una sola vez; una lectura parcial no borra el historial', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agendafest-catalog-lineup-'));
+  const file = path.join(directory, 'catalog.json');
+  t.after(async () => { await fs.unlink(file); await fs.rmdir(directory); });
+  const refresh = (artists, date, inputs = []) => refreshCatalog({
+    file, inputs, today: date,
+    download: async url => url === hellfestLineup ? hellfestRoster(artists) : hellfestPage(),
+  });
+  const saved = async () => JSON.parse(await fs.readFile(file, 'utf8')).editions[0].lineupWatch;
+  assert.equal((await refresh(exampleArtists, today, [hellfest])).lineups[0].additions, 0);
+  assert.deepEqual((await saved()).updates, []);
+  const updated = [...exampleArtists.filter(([id]) => id !== 'delta' && id !== 'beta'), ['beta-renamed', 'BETA'], ['epsilon', 'Épsilon']];
+  assert.equal((await refresh(updated, '2026-12-09')).lineups[0].additions, 1);
+  const after = await saved();
+  assert.equal(after.artists.length, 5);
+  assert.deepEqual(after.updates, [{ detectedOn: '2026-12-09', urls: [hellfest + 'artiste/epsilon'] }]);
+  assert.equal((await refresh([...exampleArtists, ['epsilon', 'Épsilon']], '2026-12-10')).changed, false);
+  assert.equal((await refresh([['fake', 'No confirmar en una página parcial']], '2026-12-11')).failures.length, 1);
+  assert.deepEqual(await saved(), after);
+  const second = [...exampleArtists, ['epsilon', 'Épsilon'], ['zeta', 'Zeta']];
+  assert.equal((await refresh(second, '2026-12-12')).lineups[0].additions, 1);
+  assert.deepEqual((await saved()).updates.map(batch => batch.detectedOn), ['2026-12-12', '2026-12-09']);
 });
 
 test('no sustituye la fuente registrada ni añade un alta de una edición antigua', async () => {

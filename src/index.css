@@ -337,6 +337,24 @@ body {
   margin-top: 0;
 }
 
+.af-catalog-watch h2 { margin-bottom: 10px; }
+.af-catalog-watch details { margin-top: 10px; }
+.af-catalog-watch details ul { margin-top: 8px; overflow-wrap: anywhere; }
+.af-catalog-watch summary { min-height: 44px; padding: 8px 0; cursor: pointer; }
+.af-catalog-search { display: grid; gap: 5px; margin: 14px 0 8px; }
+.af-catalog-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--af-text);
+  background: var(--af-bg);
+  border: 1px solid var(--af-border);
+  font: inherit;
+}
+.af-catalog-count { margin-bottom: 10px; color: var(--af-text-secondary); font-size: .82rem; }
+.af-catalog-watch .af-announced-artists { overflow-wrap: anywhere; }
+.af-catalog-more { min-height: 44px; margin-top: 6px; text-decoration: underline; }
+
 .af-festival-card {
   position: relative;
   min-width: 0;

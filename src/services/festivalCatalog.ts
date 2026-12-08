@@ -5,6 +5,16 @@ import { storage } from './storage';
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
 
+export interface CatalogArtist {
+  name: string;
+  url: string;
+}
+
+export interface CatalogLineupWatch {
+  artists: CatalogArtist[];
+  updates: { detectedOn: string; urls: string[] }[];
+}
+
 export interface CatalogEntry {
   id: string;
   festivalId: string;
@@ -19,6 +29,7 @@ export interface CatalogEntry {
   genres: string[];
   source: string;
   lineup: string;
+  lineupWatch?: CatalogLineupWatch;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
 
@@ -38,6 +49,35 @@ function isHttps(input: unknown): input is string {
   }
 }
 
+function isLineupWatch(input: unknown, lineupUrl: string): input is CatalogLineupWatch {
+  if (!input || typeof input !== 'object' || !isHttps(lineupUrl)) return false;
+  const { artists, updates } = input as Partial<CatalogLineupWatch>;
+  if (!Array.isArray(artists) || !artists.length || artists.length > 600 ||
+      !Array.isArray(updates) || updates.length > 12) return false;
+  const source = new URL(lineupUrl);
+  const artistUrls = new Set<string>();
+  for (const artist of artists) {
+    if (!artist || typeof artist.name !== 'string' || !artist.name.trim() || artist.name.length > 150 ||
+        !isHttps(artist.url) || artistUrls.has(artist.url)) return false;
+    const url = new URL(artist.url);
+    if (url.origin !== source.origin || url.search || url.hash) return false;
+    artistUrls.add(artist.url);
+  }
+  const reported = new Set<string>();
+  let latest = '';
+  for (const batch of updates) {
+    if (!batch || typeof batch.detectedOn !== 'string' || !dateIsValid(batch.detectedOn) ||
+        (latest && batch.detectedOn >= latest) || !Array.isArray(batch.urls) ||
+        !batch.urls.length || batch.urls.length > artists.length) return false;
+    for (const url of batch.urls) {
+      if (!artistUrls.has(url) || reported.has(url)) return false;
+      reported.add(url);
+    }
+    latest = batch.detectedOn;
+  }
+  return true;
+}
+
 function isCatalogEntry(input: unknown): input is CatalogEntry {
   if (!input || typeof input !== 'object') return false;
   const entry = input as Partial<CatalogEntry>;
@@ -51,6 +91,7 @@ function isCatalogEntry(input: unknown): input is CatalogEntry {
         typeof value === 'string' && value.length <= 150) ||
       !entry.country || !/^[A-Z]{2}$/.test(entry.country) || !isHttps(entry.source) ||
       (entry.lineup !== '' && (!isHttps(entry.lineup) || new URL(entry.lineup).origin !== new URL(entry.source).origin)) ||
+      (entry.lineupWatch !== undefined && !isLineupWatch(entry.lineupWatch, entry.lineup ?? '')) ||
       !entry.evidence || !isHttps(entry.evidence.dates) || !isHttps(entry.evidence.location) ||
       (entry.evidence.region !== undefined && !isHttps(entry.evidence.region)) ||
       (entry.evidence.genres !== undefined && !isHttps(entry.evidence.genres)) ||
@@ -68,8 +109,22 @@ export function readFestivalCatalog(input: unknown): CatalogEntry[] | null {
   return record.editions;
 }
 
-const mergeCatalogs = (...lists: CatalogEntry[][]) =>
-  [...new Map(lists.flat().map(entry => [entry.id, entry])).values()];
+function mergeCatalogs(...lists: CatalogEntry[][]) {
+  const byId = new Map<string, CatalogEntry>();
+  for (const entry of lists.flat()) {
+    const previous = byId.get(entry.id);
+    const savedWatch = previous?.lineupWatch;
+    // The pilot never removes an artist because of an incomplete consultation.
+    // Keep a newer local roster if the feed briefly serves a previous copy.
+    if (savedWatch && previous?.lineup === entry.lineup &&
+        savedWatch.artists.length > (entry.lineupWatch?.artists.length ?? 0)) {
+      byId.set(entry.id, { ...entry, lineupWatch: savedWatch });
+    } else {
+      byId.set(entry.id, entry);
+    }
+  }
+  return [...byId.values()];
+}
 
 export function getInitialFestivalCatalog(): CatalogEntry[] {
   return mergeCatalogs(readFestivalCatalog(initialCatalog) ?? [], readFestivalCatalog(storage.getJson(cacheKey, null)) ?? []);

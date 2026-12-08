@@ -61,13 +61,14 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
     const metadata = metadataByEdition.get(config.edicionId) ?? festivalDiscovery[config.festivalId];
     const previewNames = config.edicionId === 'resurrection-fest-2027' ? resurrectionLineup.artists : [];
     const bands = edition.days.flatMap(day => day.acts.map(act => act.band));
+    const monitored = metadataByEdition.get(config.edicionId)?.lineupWatch?.artists.map(artist => artist.name) ?? [];
     return {
       config,
       country: metadata?.country ?? '',
       region: metadata?.region ?? '',
       genres: metadata?.genres ?? [],
       months: monthsCovered(config.startDate, config.endDate),
-      searchText: normalize([config.festivalName, config.visibleName, config.location, ...previewNames, ...bands].join(' ')),
+      searchText: normalize([config.festivalName, config.visibleName, config.location, ...previewNames, ...bands, ...monitored].join(' ')),
       past: config.endDate < today,
     };
   }).sort((a, b) => Number(a.past) - Number(b.past) ||

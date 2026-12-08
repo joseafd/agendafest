@@ -54,6 +54,8 @@ En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los 
 
 El seguimiento diario de Hellfest y Graspop consulta las fuentes oficiales y guarda el resultado en la rama `festival-catalog-state`, sin tocar `main`, Excel, los perfiles de artistas ni el monitor de Roadburn. La web consume ese catálogo y conserva la última copia válida. Si una fuente contradice fechas o lugar, se conserva lo publicado y se señala la consulta en GitHub. Las fuentes nuevas se admiten si publican datos estructurados verificables; una web con solo un cartel en imagen todavía no basta.
 
+Para Hellfest y Graspop se vigila también el cartel oficial. La primera consulta establece la lista de referencia sin generar avisos. Las altas posteriores muestran la fecha en que AgendaFest las detectó y enlazan a la ficha del artista en la web del festival. Una consulta parcial no borra el cartel ni confirma una cancelación; este seguimiento no importa días, escenarios, horarios ni enlaces de redes sociales.
+
 `src/data/festivalCatalogSeed.json` es la copia inicial generada por `importador/festival-catalog.js`; no se edita a mano. Si existe una edición con agenda en Excel, se sigue mostrando la edición de Excel.
 
 ## Publicación
