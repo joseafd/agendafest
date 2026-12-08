@@ -5,10 +5,12 @@ import type { Language } from '../utils/translations';
 import { BandDetailExternalLink, BandDetailFrame } from './BandDetailFrame';
 import { ArtistProfileImage, BandProfile } from './BandProfile';
 import type { BandProfileData } from './BandProfile';
+import type { CatalogArtistProfile } from '../services/festivalCatalog';
 
 export interface AnnouncedBand {
   name: string;
   source: { type: 'artist' | 'announcement'; url: string };
+  profile?: CatalogArtistProfile;
 }
 
 const copy = {
@@ -22,14 +24,14 @@ export function AnnouncedBandDetail({ band, festival, language, onClose }: {
 }) {
   const labels = copy[language];
   const [profile, setProfile] = useState<BandProfileData>();
-  const { name, source: { url, type } } = band;
+  const { name, source: { url, type }, profile: officialProfile } = band;
   useEffect(() => {
     let active = true;
-    void resolveAnnouncedBandProfile(name, url).then(result => {
+    void resolveAnnouncedBandProfile(name, url, officialProfile).then(result => {
       if (active) setProfile(result);
     }).catch(() => { /* Keep the official source available when enrichment is not available. */ });
     return () => { active = false; };
-  }, [name, url]);
+  }, [name, url, officialProfile]);
   const artwork = profile?.imageUrl
     ? <ArtistProfileImage key={profile.imageUrl} src={profile.imageUrl} />
     : undefined;

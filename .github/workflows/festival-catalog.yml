@@ -25,6 +25,7 @@ jobs:
     env:
       STATE_REF: refs/heads/festival-catalog-state
       STATE_FILE: importador/temp/festival-catalog.json
+      CATALOG_ARTIST_PROFILES: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

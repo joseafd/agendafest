@@ -4,6 +4,7 @@ const { load } = require('cheerio');
 const { secureDownload } = require('./scraper');
 const { validateUrl } = require('./security');
 const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
+const { enrichArtistProfiles } = require('./catalog-artist-profiles');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -205,7 +206,7 @@ function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 
   return { version: 1, editions };
 }
 
-async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10) } = {}) {
+async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0 } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
   const urls = [...new Set([...state.editions.map(entry => entry.source), ...inputs])];
@@ -230,7 +231,14 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       const observed = await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize));
       const { registry, additions } = mergeLineup(edition.lineupWatch, observed, today);
       edition.lineupWatch = registry;
-      lineups.push({ edition: edition.id, artists: registry.artists.length, additions });
+      const stats = { edition: edition.id, artists: registry.artists.length, additions };
+      lineups.push(stats);
+      if (profileBudget > 0) {
+        const { registry: withProfiles, ...profiles } = await enrichArtistProfiles(edition, registry, observed, today,
+          page => getPage(page, download), Math.min(20, profileBudget));
+        edition.lineupWatch = withProfiles;
+        stats.profiles = profiles;
+      }
     } catch (error) {
       failures.push({ source: discovered.lineup, message: error.message, needsReview: false });
     }
@@ -248,7 +256,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
 if (require.main === module) {
   const [file = baselinePath, ...args] = process.argv.slice(2);
   const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
-  refreshCatalog({ file, inputs }).then(result => {
+  refreshCatalog({ file, inputs, profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(result => {
     console.log(JSON.stringify(result, null, 2));
     if (result.failures.some(failure => failure.needsReview) ||
         (!process.env.CATALOG_SCHEDULED && result.failures.length)) process.exitCode = 1;

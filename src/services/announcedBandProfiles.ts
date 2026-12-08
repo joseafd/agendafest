@@ -2,6 +2,8 @@ import type { BandProfileData } from '../components/BandProfile';
 import type { Act } from '../data/festivalData';
 import links from '../data/announcedBandLinks.json';
 import resurrection from '../data/resurrection2027Lineup.json';
+import { readCatalogArtistProfile } from './festivalCatalog';
+import type { CatalogArtistProfile } from './festivalCatalog';
 
 interface ReviewedReference {
   name: string;
@@ -76,7 +78,7 @@ const getLibrary = () => libraryPromise ??= Promise.all([
   return library;
 });
 
-export async function resolveAnnouncedBandProfile(name: string, officialUrl: string): Promise<BandProfileData | undefined> {
+async function resolveReviewedProfile(name: string, officialUrl: string): Promise<BandProfileData | undefined> {
   const canonicalUrl = officialUrl.replace(/\/$/, '');
   const original = reviewedOriginals.get(canonicalUrl);
   if (original && normalize(original.name) === normalize(name)) return original.profile;
@@ -97,4 +99,16 @@ export async function resolveAnnouncedBandProfile(name: string, officialUrl: str
     spotifyUrl: reference.spotifyArtist ? `https://open.spotify.com/artist/${reference.spotifyArtist}` : undefined,
     youtubeUrl: reference.video ? `https://www.youtube.com/watch?v=${reference.video}` : profile.youtubeUrl,
   };
+}
+
+export async function resolveAnnouncedBandProfile(name: string, officialUrl: string, official?: CatalogArtistProfile): Promise<BandProfileData | undefined> {
+  const reviewed = await resolveReviewedProfile(name, officialUrl);
+  const candidate = readCatalogArtistProfile(official);
+  if (reviewed?.spotifyUrl && candidate.spotifyUrl && reviewed.spotifyUrl !== candidate.spotifyUrl) return reviewed;
+  if (!Object.keys(candidate).length) return reviewed;
+  const profile: BandProfileData = { ...candidate };
+  for (const [field, value] of Object.entries(reviewed ?? {})) {
+    if (value) profile[field as keyof BandProfileData] = value;
+  }
+  return profile;
 }

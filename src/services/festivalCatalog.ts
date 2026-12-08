@@ -8,7 +8,11 @@ const cacheKey = 'af_festival_catalog_v1';
 export interface CatalogArtist {
   name: string;
   url: string;
+  profile?: CatalogArtistProfile;
 }
+
+export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
+  'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl', string>>;
 
 export interface CatalogLineupWatch {
   artists: CatalogArtist[];
@@ -47,6 +51,35 @@ function isHttps(input: unknown): input is string {
   } catch {
     return false;
   }
+}
+
+export function readCatalogArtistProfile(input: unknown): CatalogArtistProfile {
+  if (!input || typeof input !== 'object') return {};
+  const record = input as Record<string, unknown>;
+  const profile: CatalogArtistProfile = {};
+  for (const field of ['country', 'genre'] as const) {
+    const value = record[field];
+    if (typeof value === 'string' && /^[\p{L}\p{M}\p{N}\s.,&()/'’+–-]{1,100}$/u.test(value) && value.trim()) profile[field] = value;
+  }
+  const links = {
+    spotifyUrl: /^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/,
+    youtubeUrl: /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/,
+    instagramUrl: /^https:\/\/instagram\.com\/[\w.]+$/,
+    facebookUrl: /^https:\/\/facebook\.com\/[\w.-]+$/,
+    tiktokUrl: /^https:\/\/tiktok\.com\/@[\w.-]+$/,
+    xUrl: /^https:\/\/x\.com\/\w+$/,
+    bandcampUrl: /^https:\/\/[\w-]+\.bandcamp\.com\/$/,
+  };
+  for (const field of Object.keys(links) as (keyof typeof links)[]) {
+    const value = record[field];
+    if (isHttps(value) && links[field].test(value)) profile[field] = value;
+  }
+  const website = record.officialWebsite;
+  if (isHttps(website)) {
+    const url = new URL(website);
+    if (!url.port && !url.search && !url.hash) profile.officialWebsite = url.href;
+  }
+  return profile;
 }
 
 function isLineupWatch(input: unknown, lineupUrl: string): input is CatalogLineupWatch {
@@ -116,9 +149,21 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
     const savedWatch = previous?.lineupWatch;
     // The pilot never removes an artist because of an incomplete consultation.
     // Keep a newer local roster if the feed briefly serves a previous copy.
-    if (savedWatch && previous?.lineup === entry.lineup &&
-        savedWatch.artists.length > (entry.lineupWatch?.artists.length ?? 0)) {
-      byId.set(entry.id, { ...entry, lineupWatch: savedWatch });
+    if (savedWatch && previous?.lineup === entry.lineup) {
+      const currentWatch = entry.lineupWatch;
+      const roster = !currentWatch || savedWatch.artists.length > currentWatch.artists.length ? savedWatch : currentWatch;
+      const before = new Map(savedWatch.artists.map(artist => [artist.url, artist]));
+      const incoming = new Map((currentWatch?.artists ?? []).map(artist => [artist.url, artist]));
+      const artists = roster.artists.map(artist => {
+        const old = before.get(artist.url);
+        const fresh = incoming.get(artist.url);
+        const stored = old?.name === artist.name ? readCatalogArtistProfile(old.profile) : {};
+        const observed = fresh?.name === artist.name ? readCatalogArtistProfile(fresh.profile) : {};
+        const conflict = stored.spotifyUrl && observed.spotifyUrl && stored.spotifyUrl !== observed.spotifyUrl;
+        const profile = { ...(conflict ? {} : stored), ...observed };
+        return { ...artist, profile: Object.keys(profile).length ? profile : undefined };
+      });
+      byId.set(entry.id, { ...entry, lineupWatch: { ...roster, artists } });
     } else {
       byId.set(entry.id, entry);
     }

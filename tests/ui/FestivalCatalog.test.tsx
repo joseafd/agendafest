@@ -188,6 +188,19 @@ describe('Catálogo automático', () => {
     } }] })).toBeNull();
   });
 
+  it('conserva una ficha enriquecida cuando llega el mismo cartel sin esos datos', async () => {
+    const raw = hellfestWithLineup();
+    const full = { ...raw, lineupWatch: { ...raw.lineupWatch!, artists: raw.lineupWatch!.artists.map((artist, index) => index ? artist : {
+      ...artist, profile: { genre: 'Doom', instagramUrl: 'https://instagram.com/orbita', xUrl: 'https://unrelated.example/orbita' },
+    }) } };
+    const json = (entry: CatalogEntry) => ({ ok: true, json: async () => ({ version: 1, editions: [entry] }) });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(json(full)).mockResolvedValueOnce(json(raw)));
+    const { signal } = new AbortController();
+    await fetchFestivalCatalog(signal);
+    const retained = (await fetchFestivalCatalog(signal)).find(item => item.id === raw.id);
+    expect(retained?.lineupWatch?.artists[0].profile).toEqual({ genre: 'Doom', instagramUrl: 'https://instagram.com/orbita' });
+  });
+
   it('no reemplaza el registro válido por una consulta fallida o por enlaces inseguros', async () => {
     const newcomer = {
       ...seed.editions[0], id: 'auto-festival-example-2027', festivalId: 'auto-festival-example',

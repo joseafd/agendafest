@@ -5,6 +5,7 @@ const path = require('node:path');
 const { test } = require('node:test');
 const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile } = require('../festival-catalog');
 const { readLineup } = require('../catalog-lineup');
+const { readArtistProfile } = require('../catalog-artist-profiles');
 const { load } = require('cheerio');
 
 const hellfest = 'https://hellfest.fr/';
@@ -162,4 +163,65 @@ test('no sustituye la fuente registrada ni añade un alta de una edición antigu
   const current = { version: 1, editions: [entry] };
   assert.throws(() => mergeEdition(current, { ...entry, source: sampleSource }, today), /contradice/);
   assert.throws(() => mergeEdition({ version: 1, editions: [] }, entry, '2027-06-21'), /finalizada/);
+});
+
+const hellfestArtist = (name, links = '') => '<div class="artist__head"><h1 class="artist__title">' + name +
+  '</h1><div class="artist__cat">Mathcore</div><div class="artist__country">USA</div></div>' +
+  '<header><a href="https://www.facebook.com/hellfest">Festival</a></header><div class="artist__socials">' + links + '</div>';
+
+test('solo toma datos de la ficha exacta y excluye redes globales, enlaces ambiguos y contenido editorial', () => {
+  const artist = { name: 'Alpha', url: hellfest + 'artiste/alpha' };
+  const build = (name, extras = '') => load(hellfestArtist(name,
+    '<a href="https://www.instagram.com/alpha/">Instagram</a><a href="https://www.facebook.com/alpha/">Facebook</a>' +
+    '<a href="https://www.facebook.com/another-band">Facebook 2</a><a href="https://instagram.com.other.example/alpha">Falso</a>') +
+    '<div class="artist__video"><iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe></div>' +
+    '<article><p>Texto editorial que no se copia.</p><img src="https://example.test/alpha.jpg"></article>' + extras);
+  const edition = { festivalId: 'hellfest' };
+  assert.deepEqual(readArtistProfile(edition, artist, build('ALPHA')), {
+    genre: 'Mathcore', country: 'USA', instagramUrl: 'https://instagram.com/alpha', youtubeUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
+  });
+  assert.equal(readArtistProfile(edition, artist, build('Alpha Cover Band')), undefined);
+  assert.equal(readArtistProfile(edition, artist, build('ALPHA', '<link rel="canonical" href="https://hellfest.fr/artiste/beta">')), undefined);
+  assert.equal(readArtistProfile(edition, { ...artist, url: 'https://example.test/artiste/alpha' }, build('ALPHA')), undefined);
+});
+
+test('Graspop extrae los datos de la banda, no los de la actuación, y normaliza Spotify sin consultarlo', () => {
+  const artist = { name: 'Alpha', url: graspop + '/bands/alpha' };
+  const $ = load('<div class="artist-head__content"><h1>Alpha</h1></div><dl class="artist-head__info">' +
+    '<dt>Genre</dt><dd>Metal</dd><dt>Country</dt><dd>United Kingdom</dd><dt>Stage</dt><dd>Marquee</dd></dl>' +
+    '<div class="artist-head__socials"><a title="website" href="https://alpha.example/">Web</a>' +
+    '<a href="https://open.spotify.com/artist/1234567890123456789012?autoplay_ok=1">Spotify</a></div>');
+  assert.deepEqual(readArtistProfile({ festivalId: 'graspop-metal-meeting' }, artist, $), {
+    genre: 'Metal', country: 'United Kingdom', officialWebsite: 'https://alpha.example/',
+    spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012',
+  });
+});
+
+test('limita el lote, reanuda en otro artista y mantiene los enlaces si luego cambian', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'agendafest-catalog-profiles-'));
+  const file = path.join(directory, 'catalog.json');
+  t.after(async () => { await fs.unlink(file); await fs.rmdir(directory); });
+  const checked = [];
+  const run = (date, instagram = 'alpha', limit = 1) => refreshCatalog({
+    file, inputs: [hellfest], profileBudget: limit, today: date,
+    download: async (url, maxSize, redirects, origin) => {
+      assert.equal(origin, 'https://hellfest.fr');
+      if (url === hellfest) return hellfestPage();
+      if (url === hellfestLineup) return hellfestRoster();
+      checked.push(url);
+      if (url.endsWith('/alpha')) return page(hellfestArtist('ALPHA', '<a href="https://instagram.com/' + instagram + '">IG</a>'));
+      throw new Error('Temporalmente fuera de servicio');
+    },
+  });
+  const first = await run(today);
+  assert.deepEqual(first.lineups[0].profiles, { checked: 1, enriched: 1, pending: 0, conflicts: 0 });
+  assert.deepEqual(checked, [hellfest + 'artiste/alpha']);
+  assert.equal((await run(today, 'fake', 20)).lineups[0].profiles.pending, 3);
+  assert.equal((await run('2026-12-09')).lineups[0].profiles.checked, 0);
+  const later = await run('2027-01-30', 'anotherband', 20);
+  assert.equal(later.lineups[0].profiles.conflicts, 1);
+  const saved = JSON.parse(await fs.readFile(file, 'utf8')).editions[0].lineupWatch;
+  assert.equal(saved.artists[0].profile.instagramUrl, 'https://instagram.com/alpha');
+  assert.equal(saved.artists[1].profile, undefined);
+  assert.deepEqual(saved.updates, []);
 });

@@ -58,3 +58,29 @@ it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
   }} />);
   expect(screen.getAllByRole('link').map(link => link.textContent)).toEqual(['Web oficial', 'TikTok', 'X']);
 });
+
+it('abre los datos del seguimiento en una banda que no tiene ficha revisada', async () => {
+  const url = 'https://hellfest.fr/artiste/banda-nueva';
+  render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url },
+    profile: { genre: 'Doom', country: 'France', instagramUrl: 'https://instagram.com/bandanueva' } }}
+    festival="Hellfest · 2027" language="es" onClose={() => {}} />);
+  const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
+  expect(await panel.findByText('Doom')).toBeTruthy();
+  expect(panel.getByText('France')).toBeTruthy();
+  expect(panel.getByRole('link', { name: 'Instagram' }).getAttribute('href')).toBe('https://instagram.com/bandanueva');
+  expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
+});
+
+it('completa un campo vacío sin sobrescribir enlaces revisados ni mezclar identidades', async () => {
+  const url = 'https://roadburn.com/band/antropoceno/';
+  const enriched = await resolveAnnouncedBandProfile('Antropoceno', url, {
+    bandcampUrl: 'https://antropoceno.bandcamp.com/', youtubeUrl: 'https://www.youtube.com/watch?v=zzzzzzzzzzz',
+  });
+  expect(enriched?.bandcampUrl).toBe('https://antropoceno.bandcamp.com/');
+  expect(enriched?.youtubeUrl).toBe('https://www.youtube.com/watch?v=7dXZ86U5hd8');
+  const rejected = await resolveAnnouncedBandProfile('Calva Louise', 'https://www.graspop.be/en/bands/calva-louise', {
+    spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012', bandcampUrl: 'https://another.bandcamp.com/',
+  });
+  expect(rejected?.spotifyUrl).toBe('https://open.spotify.com/artist/02nZLQtQ4vL5iHyp6atBrh');
+  expect(rejected?.bandcampUrl).toBeUndefined();
+});

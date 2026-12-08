@@ -207,7 +207,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
         </ul>
       </details>
       </div>
-      {selectedArtist && <AnnouncedBandDetail band={{ name: selectedArtist.name, source: { type: 'artist', url: selectedArtist.url } }}
+      {selectedArtist && <AnnouncedBandDetail band={{ name: selectedArtist.name, source: { type: 'artist', url: selectedArtist.url }, profile: selectedArtist.profile }}
         festival={`${config.visibleName} · ${config.year}`} language={language} onClose={() => setSelectedArtist(null)} />}
     </main>
   );
