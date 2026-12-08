@@ -19,6 +19,7 @@ const {
 
 const { scrapeFestival } = require('./scraper');
 const { discoverFestival, sourceProfile } = require('./festival-catalog');
+const { findArtists, getArtist, saveArtist } = require('./artist-directory');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
 const { searchSpotifyArtistDetailed, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
@@ -277,6 +278,20 @@ app.post('/api/logout', (req, res) => {
 app.get('/', requireAuth, (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+function artistEndpoint(handler) {
+  return async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try { res.json(await handler(req)); }
+    catch (error) {
+      res.status(error.status || 500).json({ error: error.status ? error.message : 'No se pudo acceder al directorio local de bandas.' });
+    }
+  };
+}
+
+app.get('/api/artists', requireAuth, artistEndpoint(req => findArtists(req.query.q ?? '')));
+app.get('/api/artists/:id', requireAuth, artistEndpoint(req => getArtist(req.params.id)));
+app.put('/api/artists/:id', requireAuth, artistEndpoint(req => saveArtist(req.params.id, req.body)));
 
 // Status API
 app.get('/api/status', requireAuth, (req, res) => {

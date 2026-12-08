@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "npm run test:roadburn && npm run test:catalog && node tests/security.test.js && node tests/business.test.js && node tests/open-metadata.test.js && node tests/excel.test.js && node tests/publish.test.js && node tests/remediation.test.js && node tests/resources.test.js",
+    "test": "npm run test:roadburn && npm run test:catalog && node --test tests/artist-directory.test.js && node tests/security.test.js && node tests/business.test.js && node tests/open-metadata.test.js && node tests/excel.test.js && node tests/publish.test.js && node tests/remediation.test.js && node tests/resources.test.js",
     "pilot:roadburn": "node roadburn-pilot.js",
     "test:roadburn": "node --test tests/roadburn-pilot.test.js",
     "test:catalog": "node --test tests/festival-catalog.test.js",

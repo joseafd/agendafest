@@ -137,6 +137,16 @@
       margin-top: 15px;
     }
 
+    #artistEditorFields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    #artistSearchForm input, #artistEditor input:not([type="checkbox"]), #artistEditor textarea {
+      width: 100%; box-sizing: border-box; padding: 10px; background: var(--input-bg); color: var(--text-color);
+      border: 1px solid var(--border-color); border-radius: 6px; font: inherit;
+    }
+    #artistEditor textarea { min-height: 7rem; resize: vertical; }
+    #artistEditor fieldset { margin-block: 18px; border: 1px solid var(--border-color); border-radius: 6px; }
+    #artistEditor a { color: #93c5fd; }
+    #artistMatches li { margin-bottom: 5px; }
+
     input[type="text"] {
       width: 100%;
       box-sizing: border-box;
@@ -255,6 +265,35 @@
   </header>
 
   <main>
+    <div class="card">
+      <h2>Fichas de bandas</h2>
+      <p>Una ficha por banda, compartida entre festivales. Revisa los enlaces y marca los campos que el seguimiento automático no debe tocar.</p>
+      <form id="artistSearchForm">
+        <div class="form-group">
+          <label for="artistSearch">Buscar una banda</label>
+          <input type="search" id="artistSearch" maxlength="150" required>
+        </div>
+        <button class="btn" type="submit">Buscar banda</button>
+        <button class="btn btn-secondary" type="button" id="artistNew">Nueva ficha</button>
+      </form>
+      <p id="artistStatus" role="status" aria-live="polite"></p>
+      <ul id="artistMatches"></ul>
+      <form id="artistEditor" hidden>
+        <h3 id="artistEditorTitle"></h3>
+        <p>Marca «Verificado y bloqueado» solo tras comprobar el dato. Dejar vacío un campo existente lo oculta.</p>
+        <div class="grid" id="artistEditorFields"></div>
+        <fieldset>
+          <legend>Vincular a otro cartel</legend>
+          <p>Usa el nombre exacto de la banda tal como aparece en el cartel. Comprueba que se trata del mismo artista.</p>
+          <ul id="artistSources"></ul>
+          <div class="form-group"><label for="artistSourceName">Nombre en el cartel</label><input id="artistSourceName" maxlength="150"></div>
+          <div class="form-group"><label for="artistSourceUrl">URL oficial de la banda o del anuncio</label><input id="artistSourceUrl" type="url" placeholder="https://…" maxlength="500"></div>
+        </fieldset>
+        <p>Guardar modifica el directorio local. Los cambios se verán en la web al publicar la versión.</p>
+        <button class="btn" id="artistSave" type="submit">Guardar ficha</button>
+        <p id="artistSaveStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="card">
       <h2>Catálogo automático · Alta por URL</h2>
       <p>Consulta las fechas, el lugar y la clasificación que se pueden confirmar sin rellenar una ficha. No modifica la importación de horarios ni los enlaces de bandas.</p>
@@ -490,5 +529,6 @@
   </main>
 
   <script src="/app.js"></script>
+  <script src="/artist-studio.js"></script>
 </body>
 </html>

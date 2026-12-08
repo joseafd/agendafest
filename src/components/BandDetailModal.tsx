@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Clock, Calendar, MapPin, PenTool } from 'lucide-react';
 import { BandDetailFrame } from './BandDetailFrame';
 import { BandProfile } from './BandProfile';
+import { applyArtistProfile, isArtistFieldSuppressed, loadArtistDirectory } from '../services/artistDirectory';
+import type { ArtistRecord } from '../services/artistDirectory';
 
 // Convert band name to standardized uppercase filename
 const getBandImageName = (name: string): string => {
@@ -30,6 +32,7 @@ interface BandDetailModalProps {
   days: FestivalDay[];
   editionStages: StageConfig[];
   festival: string;
+  editionId?: string;
   suspended?: boolean;
   language: Language;
 }
@@ -46,33 +49,21 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   days,
   editionStages,
   festival,
+  editionId,
   suspended,
   language,
 }) => {
   const imageName = act ? getBandImageName(act.band) : '';
 
-  const [imgError, setImgError] = useState<boolean>(false);
-  const [currentImageUrl, setCurrentImageUrl] = useState<string>('');
-
-  // Reset image error status and determine primary image source
+  const [identity, setIdentity] = useState<{ act: Act; record?: ArtistRecord }>();
   useEffect(() => {
-    setImgError(false);
-    if (act?.bio?.imageUrl) {
-      setCurrentImageUrl(act.bio.imageUrl);
-    } else if (act) {
-      setCurrentImageUrl(`./images/${imageName}.jpg`);
-    }
-  }, [act, imageName]);
-
-  const handleImageError = () => {
-    if (act?.bio?.imageUrl && currentImageUrl === act.bio.imageUrl && imageName) {
-      // Fallback to local image if Spotify image fails
-      setCurrentImageUrl(`./images/${imageName}.jpg`);
-    } else {
-      // Both failed, show initials placeholder
-      setImgError(true);
-    }
-  };
+    if (!isOpen || !act) return;
+    let active = true;
+    void loadArtistDirectory().then(directory => {
+      if (active) setIdentity({ act, record: directory.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id) });
+    }).catch(() => { if (active) setIdentity({ act }); });
+    return () => { active = false; };
+  }, [act, editionId, isOpen]);
 
   // Find other favorited acts that overlap with this one
   const conflictingActs = React.useMemo(() => {
@@ -94,7 +85,10 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
 
   if (!isOpen || !act) return null;
 
-  const socialLinks = getArtistSocialLinks(act.band);
+  const fallback = { ...act.bio, ...getArtistSocialLinks(act.band) };
+  const record = identity?.act === act ? identity.record : undefined;
+  const ready = identity?.act === act;
+  const profile = record ? applyArtistProfile(fallback, record) : fallback;
   const stageObj = editionStages.find(s => s.name === act.stage);
   const stageColor = stageObj ? stageObj.color : '#ffffff';
 
@@ -142,12 +136,12 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
     return `${localizedWeekday} ${date} ${prep} ${localizedMonth}`;
   };
 
-  const artwork = currentImageUrl && !imgError
-    ? <img src={currentImageUrl} alt="" onError={handleImageError} />
-    : undefined;
+  const localImage = imageName && `./images/${imageName}.jpg`;
+  const artwork = ready && !isArtistFieldSuppressed(record, 'imageUrl') && (profile.imageUrl || localImage)
+    ? <ScheduledArtistImage key={act.id + profile.imageUrl} primary={profile.imageUrl || localImage} fallback={localImage} /> : undefined;
 
   return (
-    <BandDetailFrame name={act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
+    <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
 
           {/* Gig details row */}
           <div
@@ -354,7 +348,12 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             </div>
           )}
 
-      <BandProfile profile={{ ...act.bio, ...socialLinks }} language={language} />
+      {ready && <BandProfile key={act.id} profile={profile} language={language} />}
     </BandDetailFrame>
   );
 };
+
+function ScheduledArtistImage({ primary, fallback }: { primary: string; fallback: string }) {
+  const [url, setUrl] = useState(primary);
+  return url ? <img src={url} alt="" decoding="async" onError={() => setUrl(url !== fallback ? fallback : '')} /> : null;
+}

@@ -7,6 +7,7 @@ import { BandProfileIcon } from './BandProfileIcon';
 import type { BandProfileIconName } from './BandProfileIcon';
 
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
+  displayName?: string;
   bandcampUrl?: string;
 };
 

@@ -27,7 +27,7 @@ El servidor mostrará la URL local de la aplicación.
 
 ## Datos y recursos
 
-`AgendaFest.xlsx` es la fuente de verdad de las ediciones con agenda, sus artistas, escenarios, actuaciones y firmas. Las fichas tempranas del catálogo son independientes. Las imágenes originales se guardan en `Recursos/`.
+`AgendaFest.xlsx` es la fuente de verdad para el cartel con agenda, los escenarios, las actuaciones y las firmas de cada edición. Los datos históricos de las bandas sirvieron para inicializar el directorio propio; editar ese directorio no cambia las actuaciones del Excel. Las fichas tempranas del catálogo son independientes. Las imágenes originales se guardan en `Recursos/`.
 
 Después de modificar el Excel o los recursos:
 
@@ -47,6 +47,12 @@ npm run import-ui
 ```
 
 El servicio solo escucha en el equipo local. Su configuración privada reside en `importador/.env`, que nunca debe incorporarse a Git.
+
+### Fichas de bandas
+
+En **Fichas de bandas** consulta el directorio, corrige los datos y marca **Verificado y bloqueado** en cada campo que hayas comprobado. Puedes vincular otra aparición indicando la URL oficial y el nombre exacto de la banda en ese cartel. Coincidir solo por nombre no basta para unir dos fichas. Para crear una nueva es necesaria su primera aparición oficial.
+
+Las fichas propias se guardan en `src/data/artistProfiles.json`, fuera del Excel y del seguimiento automático. Una aparición con horario o un cartel anunciado reutilizan los datos revisados cuando la identidad está vinculada; el día, la hora y el escenario siguen perteneciendo a cada actuación. Si una incorporación no se puede asociar por una referencia verificada, mantiene los datos de su cartel hasta que se vincule a una ficha. Guardar desde Studio escribe en local y no hace commit, push ni despliega: la corrección pasa a la web con la siguiente publicación autorizada. El migrador `tools/init-artist-directory.mjs` solo se ejecuta al inicializar desde los datos anteriores; no debe usarse para sustituir el directorio editado.
 
 ### Alta de catálogo desde una URL
 

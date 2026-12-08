@@ -1,0 +1,64 @@
+import type { BandProfileData } from '../components/BandProfile';
+import { announcedArtistKey, normalizeArtistName, scheduledArtistKey, spotifyArtistId } from '../data/artistIdentity.mjs';
+
+type ProfileFields = { [K in keyof BandProfileData]?: string | null };
+export interface ArtistRecord {
+  id: string;
+  name: string;
+  scheduled: string[];
+  sources: { name: string; url: string }[];
+  fields: ProfileFields;
+  locked: (keyof ProfileFields)[];
+  verifiedSpotify?: string;
+}
+
+export function indexArtistDirectory(artists: ArtistRecord[]) {
+  const announced = new Map<string, ArtistRecord>();
+  const scheduled = new Map<string, ArtistRecord>();
+  const spotify = new Map<string, ArtistRecord>();
+  for (const artist of artists) {
+    for (const source of artist.sources) announced.set(announcedArtistKey(source.name, source.url), artist);
+    for (const key of artist.scheduled) scheduled.set(key, artist);
+    if (artist.verifiedSpotify) spotify.set(artist.verifiedSpotify, artist);
+  }
+  function byVerifiedSpotify(name: string, url?: string) {
+    const artist = spotify.get(spotifyArtistId(url));
+    const key = normalizeArtistName(name);
+    if (artist && [artist.name, artist.fields.displayName, ...artist.sources.map(source => source.name)]
+      .some(alias => alias && normalizeArtistName(alias) === key)) return artist;
+  }
+  return {
+    findAnnounced: (name: string, url: string, spotifyUrl?: string) =>
+      announced.get(announcedArtistKey(name, url)) ?? byVerifiedSpotify(name, spotifyUrl),
+    findScheduled: (name: string, spotifyUrl?: string, editionId?: string, actId?: string) =>
+      scheduled.get(scheduledArtistKey(name, spotifyUrl, editionId, actId)) ?? byVerifiedSpotify(name, spotifyUrl),
+  };
+}
+
+let index: Promise<ReturnType<typeof indexArtistDirectory>> | undefined;
+export const loadArtistDirectory = () => index ??= import('../data/artistProfiles.json').then(
+  ({ default: dir }) => indexArtistDirectory(dir.artists as ArtistRecord[]),
+).catch(error => { index = undefined; throw error; });
+
+export const isArtistFieldSuppressed = (artist: ArtistRecord | undefined, field: keyof ProfileFields) =>
+  !!artist && (artist.fields[field] === null || (artist.locked.includes(field) && !Object.hasOwn(artist.fields, field)));
+
+function isSpotifyImage(value: string) {
+  try { return /(^|\.)(scdn\.co|spotifycdn\.com|spotify\.com)$/i.test(new URL(value).hostname); }
+  catch { return false; }
+}
+
+export function applyArtistProfile(fallback: BandProfileData, artist: ArtistRecord, isAnnounced = false): BandProfileData {
+  const profile = { ...fallback };
+  for (const [field, value] of Object.entries(artist.fields)) {
+    const key = field as keyof BandProfileData;
+    // Historic Spotify IDs or covers are not corroborated simply by an official lineup association.
+    if (value !== null && isAnnounced && !artist.verifiedSpotify && artist.scheduled.length && !artist.locked.includes(key)) {
+      if (key === 'spotifyUrl' || (key === 'imageUrl' && value && isSpotifyImage(value))) continue;
+    }
+    if (typeof value === 'string') profile[key] = value;
+    else if (value === null) delete profile[key];
+  }
+  for (const key of artist.locked) if (!Object.hasOwn(artist.fields, key)) delete profile[key];
+  return profile;
+}

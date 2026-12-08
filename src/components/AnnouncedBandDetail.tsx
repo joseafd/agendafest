@@ -36,7 +36,7 @@ export function AnnouncedBandDetail({ band, festival, language, onClose }: {
     ? <ArtistProfileImage key={profile.imageUrl} src={profile.imageUrl} />
     : undefined;
   return (
-    <BandDetailFrame name={name} festival={festival} language={language} onClose={onClose} artwork={artwork}>
+    <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}>
       <BandProfile profile={profile} language={language} />
       <p className="af-band-detail-note">{labels.schedule}</p>
       <BandDetailExternalLink href={url}>

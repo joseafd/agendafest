@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { BandDetailModal } from '../../src/components/BandDetailModal';
 import { acts, days, stages } from './fixtures';
 
-it('presenta la misma ficha interna con datos de actuación y la acción de Spotify separada', () => {
+it('presenta la misma ficha interna con datos de actuación y la acción de Spotify separada', async () => {
   const favorite = vi.fn();
   const onClose = vi.fn();
   const locate = vi.fn();
@@ -18,7 +18,7 @@ it('presenta la misma ficha interna con datos de actuación y la acción de Spot
   expect(dialog.getByText('Festival Norte · 2026')).toBeTruthy();
   expect(dialog.getByText(/18:00 - 19:00/)).toBeTruthy();
   expect(dialog.getByText('Escenario Principal')).toBeTruthy();
-  expect(dialog.getByText('Texto de prueba.')).toBeTruthy();
+  expect(await dialog.findByText('Texto de prueba.')).toBeTruthy();
   const logo = dialog.getByRole('link', { name: 'Escuchar en Spotify' });
   expect(logo.getAttribute('href')).toBe(url);
   expect(logo.textContent).toBe('');
