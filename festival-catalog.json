@@ -23,6 +23,451 @@
         "location": "https://www.graspop.be/en/info/festival-essentials",
         "region": "https://www.vlaanderen.be/organisaties/gemeente-dessel",
         "genres": "https://www.graspop.be/en"
+      },
+      "lineupWatch": {
+        "artists": [
+          {
+            "name": "A.A. Williams",
+            "url": "https://www.graspop.be/en/bands/a-a-williams"
+          },
+          {
+            "name": "After The Burial",
+            "url": "https://www.graspop.be/en/bands/after-the-burial"
+          },
+          {
+            "name": "Amon Amarth",
+            "url": "https://www.graspop.be/en/bands/amon-amarth"
+          },
+          {
+            "name": "Angus McSix",
+            "url": "https://www.graspop.be/en/bands/angus-mcsix"
+          },
+          {
+            "name": "Arch Enemy",
+            "url": "https://www.graspop.be/en/bands/arch-enemy"
+          },
+          {
+            "name": "Armored Saint",
+            "url": "https://www.graspop.be/en/bands/armored-saint"
+          },
+          {
+            "name": "Bad Religion",
+            "url": "https://www.graspop.be/en/bands/bad-religion"
+          },
+          {
+            "name": "Beartooth",
+            "url": "https://www.graspop.be/en/bands/beartooth"
+          },
+          {
+            "name": "blink-182",
+            "url": "https://www.graspop.be/en/bands/blink-182"
+          },
+          {
+            "name": "Blood For Blood",
+            "url": "https://www.graspop.be/en/bands/blood-for-blood"
+          },
+          {
+            "name": "Blue Medusa",
+            "url": "https://www.graspop.be/en/bands/blue-medusa"
+          },
+          {
+            "name": "Body Count Feat. Ice-T",
+            "url": "https://www.graspop.be/en/bands/body-count-feat-ice-t"
+          },
+          {
+            "name": "Bodysnatcher",
+            "url": "https://www.graspop.be/en/bands/bodysnatcher"
+          },
+          {
+            "name": "Boris",
+            "url": "https://www.graspop.be/en/bands/boris"
+          },
+          {
+            "name": "British Lion",
+            "url": "https://www.graspop.be/en/bands/british-lion"
+          },
+          {
+            "name": "Bruce Dickinson",
+            "url": "https://www.graspop.be/en/bands/bruce-dickinson"
+          },
+          {
+            "name": "Brutus",
+            "url": "https://www.graspop.be/en/bands/brutus"
+          },
+          {
+            "name": "Cage Fight",
+            "url": "https://www.graspop.be/en/bands/cage-fight"
+          },
+          {
+            "name": "Calva Louise",
+            "url": "https://www.graspop.be/en/bands/calva-louise"
+          },
+          {
+            "name": "Cenobia",
+            "url": "https://www.graspop.be/en/bands/cenobia"
+          },
+          {
+            "name": "Children Of Bodom",
+            "url": "https://www.graspop.be/en/bands/children-of-bodom"
+          },
+          {
+            "name": "Clutch",
+            "url": "https://www.graspop.be/en/bands/clutch"
+          },
+          {
+            "name": "Comeback Kid",
+            "url": "https://www.graspop.be/en/bands/comeback-kid"
+          },
+          {
+            "name": "Converge",
+            "url": "https://www.graspop.be/en/bands/converge"
+          },
+          {
+            "name": "Cryptopsy",
+            "url": "https://www.graspop.be/en/bands/cryptopsy"
+          },
+          {
+            "name": "Currents",
+            "url": "https://www.graspop.be/en/bands/currents"
+          },
+          {
+            "name": "Daughtry",
+            "url": "https://www.graspop.be/en/bands/daughtry"
+          },
+          {
+            "name": "Dayseeker",
+            "url": "https://www.graspop.be/en/bands/dayseeker"
+          },
+          {
+            "name": "Dimmu Borgir",
+            "url": "https://www.graspop.be/en/bands/dimmu-borgir"
+          },
+          {
+            "name": "Dominum",
+            "url": "https://www.graspop.be/en/bands/dominum"
+          },
+          {
+            "name": "Down",
+            "url": "https://www.graspop.be/en/bands/down"
+          },
+          {
+            "name": "Dragged Under",
+            "url": "https://www.graspop.be/en/bands/dragged-under"
+          },
+          {
+            "name": "Dropkick Murphys",
+            "url": "https://www.graspop.be/en/bands/dropkick-murphys"
+          },
+          {
+            "name": "Eluveitie",
+            "url": "https://www.graspop.be/en/bands/eluveitie"
+          },
+          {
+            "name": "Enter Shikari",
+            "url": "https://www.graspop.be/en/bands/enter-shikari1"
+          },
+          {
+            "name": "Evanescence",
+            "url": "https://www.graspop.be/en/bands/evanescence"
+          },
+          {
+            "name": "Faith No More",
+            "url": "https://www.graspop.be/en/bands/faith-no-more"
+          },
+          {
+            "name": "Finntroll",
+            "url": "https://www.graspop.be/en/bands/finntroll"
+          },
+          {
+            "name": "Fit For A King",
+            "url": "https://www.graspop.be/en/bands/fit-for-a-king"
+          },
+          {
+            "name": "Floor Jansen",
+            "url": "https://www.graspop.be/en/bands/floor-jansen"
+          },
+          {
+            "name": "Forbidden",
+            "url": "https://www.graspop.be/en/bands/forbidden"
+          },
+          {
+            "name": "From Ashes To New",
+            "url": "https://www.graspop.be/en/bands/from-ashes-to-new"
+          },
+          {
+            "name": "Fu Manchu",
+            "url": "https://www.graspop.be/en/bands/fu-manchu"
+          },
+          {
+            "name": "Ghostemane",
+            "url": "https://www.graspop.be/en/bands/ghostemane"
+          },
+          {
+            "name": "Graveyard",
+            "url": "https://www.graspop.be/en/bands/graveyard"
+          },
+          {
+            "name": "Gwar",
+            "url": "https://www.graspop.be/en/bands/gwar"
+          },
+          {
+            "name": "H-Blockx",
+            "url": "https://www.graspop.be/en/bands/h-blockx"
+          },
+          {
+            "name": "Helloween",
+            "url": "https://www.graspop.be/en/bands/helloween"
+          },
+          {
+            "name": "Hemelbestormer",
+            "url": "https://www.graspop.be/en/bands/hemelbestormer"
+          },
+          {
+            "name": "Holding Absence",
+            "url": "https://www.graspop.be/en/bands/holding-absence"
+          },
+          {
+            "name": "Hot Milk",
+            "url": "https://www.graspop.be/en/bands/hot-milk"
+          },
+          {
+            "name": "Humanity’s Last Breath",
+            "url": "https://www.graspop.be/en/bands/humanity-s-last-breath"
+          },
+          {
+            "name": "I Prevail",
+            "url": "https://www.graspop.be/en/bands/i-prevail"
+          },
+          {
+            "name": "Igorrr",
+            "url": "https://www.graspop.be/en/bands/igorrr"
+          },
+          {
+            "name": "Imminence",
+            "url": "https://www.graspop.be/en/bands/imminence"
+          },
+          {
+            "name": "Jinjer",
+            "url": "https://www.graspop.be/en/bands/jinjer"
+          },
+          {
+            "name": "John Garcia",
+            "url": "https://www.graspop.be/en/bands/john-garcia"
+          },
+          {
+            "name": "Kansas",
+            "url": "https://www.graspop.be/en/bands/kansas"
+          },
+          {
+            "name": "Kataklysm",
+            "url": "https://www.graspop.be/en/bands/kataklysm"
+          },
+          {
+            "name": "Killswitch Engage",
+            "url": "https://www.graspop.be/en/bands/killswitch-engage"
+          },
+          {
+            "name": "Korpiklaani",
+            "url": "https://www.graspop.be/en/bands/korpiklaani"
+          },
+          {
+            "name": "Kreator",
+            "url": "https://www.graspop.be/en/bands/kreator"
+          },
+          {
+            "name": "Ladrones",
+            "url": "https://www.graspop.be/en/bands/ladrones"
+          },
+          {
+            "name": "Legion Of The Damned",
+            "url": "https://www.graspop.be/en/bands/legion-of-the-damned"
+          },
+          {
+            "name": "Lorna Shore",
+            "url": "https://www.graspop.be/en/bands/lorna-shore"
+          },
+          {
+            "name": "Maple's Pet Dinosaur",
+            "url": "https://www.graspop.be/en/bands/maple-s-pet-dinosaur"
+          },
+          {
+            "name": "Marilyn Manson",
+            "url": "https://www.graspop.be/en/bands/marilyn-manson"
+          },
+          {
+            "name": "Me And That Man",
+            "url": "https://www.graspop.be/en/bands/me-and-that-man"
+          },
+          {
+            "name": "Metal Church",
+            "url": "https://www.graspop.be/en/bands/metal-church"
+          },
+          {
+            "name": "Millencolin",
+            "url": "https://www.graspop.be/en/bands/millencolin"
+          },
+          {
+            "name": "Motionless In White",
+            "url": "https://www.graspop.be/en/bands/motionless-in-white"
+          },
+          {
+            "name": "Mötley Crüe",
+            "url": "https://www.graspop.be/en/bands/motley-crue"
+          },
+          {
+            "name": "Murderdolls",
+            "url": "https://www.graspop.be/en/bands/murderdolls"
+          },
+          {
+            "name": "Nailbomb",
+            "url": "https://www.graspop.be/en/bands/nailbomb"
+          },
+          {
+            "name": "Novelists",
+            "url": "https://www.graspop.be/en/bands/novelists"
+          },
+          {
+            "name": "Orbit Culture",
+            "url": "https://www.graspop.be/en/bands/orbit-culture"
+          },
+          {
+            "name": "Overkill",
+            "url": "https://www.graspop.be/en/bands/overkill"
+          },
+          {
+            "name": "Paradise Lost",
+            "url": "https://www.graspop.be/en/bands/paradise-lost"
+          },
+          {
+            "name": "Parkway Drive",
+            "url": "https://www.graspop.be/en/bands/parkway-drive"
+          },
+          {
+            "name": "Pierce The Veil",
+            "url": "https://www.graspop.be/en/bands/pierce-the-veil"
+          },
+          {
+            "name": "Pro-Pain",
+            "url": "https://www.graspop.be/en/bands/pro-pain"
+          },
+          {
+            "name": "Prong",
+            "url": "https://www.graspop.be/en/bands/prong"
+          },
+          {
+            "name": "Psychonaut",
+            "url": "https://www.graspop.be/en/bands/psychonaut"
+          },
+          {
+            "name": "Scour",
+            "url": "https://www.graspop.be/en/bands/scour"
+          },
+          {
+            "name": "Sevendust",
+            "url": "https://www.graspop.be/en/bands/sevendust"
+          },
+          {
+            "name": "Silverstein",
+            "url": "https://www.graspop.be/en/bands/silverstein"
+          },
+          {
+            "name": "Simple Plan",
+            "url": "https://www.graspop.be/en/bands/simple-plan"
+          },
+          {
+            "name": "Slash ft. Myles Kennedy & The Conspirators",
+            "url": "https://www.graspop.be/en/bands/slash-ft-myles-kennedy-the-conspirators"
+          },
+          {
+            "name": "Soil",
+            "url": "https://www.graspop.be/en/bands/soil"
+          },
+          {
+            "name": "Solence",
+            "url": "https://www.graspop.be/en/bands/solence"
+          },
+          {
+            "name": "Staind",
+            "url": "https://www.graspop.be/en/bands/staind"
+          },
+          {
+            "name": "Static Dress",
+            "url": "https://www.graspop.be/en/bands/static-dress"
+          },
+          {
+            "name": "Static-X",
+            "url": "https://www.graspop.be/en/bands/static-x"
+          },
+          {
+            "name": "Steel Panther",
+            "url": "https://www.graspop.be/en/bands/steel-panther"
+          },
+          {
+            "name": "Suicidal Tendencies",
+            "url": "https://www.graspop.be/en/bands/suicidal-tendencies"
+          },
+          {
+            "name": "The Amity Affliction",
+            "url": "https://www.graspop.be/en/bands/the-amity-affliction"
+          },
+          {
+            "name": "The Dark.FM",
+            "url": "https://www.graspop.be/en/bands/the-dark-fm"
+          },
+          {
+            "name": "The Devil Wears Prada",
+            "url": "https://www.graspop.be/en/bands/the-devil-wears-prada"
+          },
+          {
+            "name": "The Inspector Cluzo",
+            "url": "https://www.graspop.be/en/bands/the-inspector-cluzo"
+          },
+          {
+            "name": "The Sisters of Mercy",
+            "url": "https://www.graspop.be/en/bands/the-sisters-of-mercy"
+          },
+          {
+            "name": "Therion",
+            "url": "https://www.graspop.be/en/bands/therion"
+          },
+          {
+            "name": "Tom Morello",
+            "url": "https://www.graspop.be/en/bands/tom-morello"
+          },
+          {
+            "name": "Towards The Sinister",
+            "url": "https://www.graspop.be/en/bands/towards-the-sinister"
+          },
+          {
+            "name": "Trash Talk",
+            "url": "https://www.graspop.be/en/bands/trash-talk"
+          },
+          {
+            "name": "Triptykon",
+            "url": "https://www.graspop.be/en/bands/triptykon"
+          },
+          {
+            "name": "Tygers of Pan Tang",
+            "url": "https://www.graspop.be/en/bands/tygers-of-pan-tang"
+          },
+          {
+            "name": "Vio-lence",
+            "url": "https://www.graspop.be/en/bands/vio-lence"
+          },
+          {
+            "name": "Watain",
+            "url": "https://www.graspop.be/en/bands/watain"
+          },
+          {
+            "name": "White Lion",
+            "url": "https://www.graspop.be/en/bands/white-lion"
+          },
+          {
+            "name": "Windwaker",
+            "url": "https://www.graspop.be/en/bands/windwaker"
+          }
+        ],
+        "updates": []
       }
     },
     {
@@ -49,6 +494,1239 @@
         "location": "https://hellfest.fr/",
         "region": "https://www.insee.fr/fr/metadonnees/geographie/commune/44043-clisson",
         "genres": "https://hellfest.fr/"
+      },
+      "lineupWatch": {
+        "artists": [
+          {
+            "name": "16 HORSEPOWER",
+            "url": "https://hellfest.fr/artiste/16-horsepower"
+          },
+          {
+            "name": "7 WEEKS",
+            "url": "https://hellfest.fr/artiste/7-weeks"
+          },
+          {
+            "name": "KANINE",
+            "url": "https://hellfest.fr/artiste/GENRE"
+          },
+          {
+            "name": "A.A. WILLIAMS",
+            "url": "https://hellfest.fr/artiste/a-a-williams"
+          },
+          {
+            "name": "ABYSSIC",
+            "url": "https://hellfest.fr/artiste/abyssic"
+          },
+          {
+            "name": "AEPHANEMER",
+            "url": "https://hellfest.fr/artiste/aephanemer"
+          },
+          {
+            "name": "ÆTHERIA CONSCIENTIA",
+            "url": "https://hellfest.fr/artiste/aetheria-conscientia"
+          },
+          {
+            "name": "AGNOSTIC FRONT",
+            "url": "https://hellfest.fr/artiste/agnostic-front"
+          },
+          {
+            "name": "ALIAS",
+            "url": "https://hellfest.fr/artiste/alias"
+          },
+          {
+            "name": "ANGEL DU$T",
+            "url": "https://hellfest.fr/artiste/angel-du-t"
+          },
+          {
+            "name": "ANNA VON HAUSSWOLFF",
+            "url": "https://hellfest.fr/artiste/anna-von-hausswolff"
+          },
+          {
+            "name": "ANTHARES",
+            "url": "https://hellfest.fr/artiste/anthares"
+          },
+          {
+            "name": "ANTICHRIST SIEGE MACHINE",
+            "url": "https://hellfest.fr/artiste/antichrist-siege-machine"
+          },
+          {
+            "name": "ARCH ENEMY",
+            "url": "https://hellfest.fr/artiste/arch-enemy"
+          },
+          {
+            "name": "ARMORED SAINT",
+            "url": "https://hellfest.fr/artiste/armored-saint"
+          },
+          {
+            "name": "ASAVA",
+            "url": "https://hellfest.fr/artiste/asava"
+          },
+          {
+            "name": "AUSTERE",
+            "url": "https://hellfest.fr/artiste/austere"
+          },
+          {
+            "name": "BABE HAVEN",
+            "url": "https://hellfest.fr/artiste/babe-haven"
+          },
+          {
+            "name": "BAD RELIGION",
+            "url": "https://hellfest.fr/artiste/bad-religion"
+          },
+          {
+            "name": "BAPHY",
+            "url": "https://hellfest.fr/artiste/baphy"
+          },
+          {
+            "name": "BASEMENT",
+            "url": "https://hellfest.fr/artiste/basement"
+          },
+          {
+            "name": "BELPHEGOR",
+            "url": "https://hellfest.fr/artiste/belphegor"
+          },
+          {
+            "name": "BENEDICTION",
+            "url": "https://hellfest.fr/artiste/benediction"
+          },
+          {
+            "name": "BIG ASS TRUCK I.E.",
+            "url": "https://hellfest.fr/artiste/big-ass-truck-i-e"
+          },
+          {
+            "name": "BILLY TALENT",
+            "url": "https://hellfest.fr/artiste/billy-talent"
+          },
+          {
+            "name": "BLACK BREATH",
+            "url": "https://hellfest.fr/artiste/black-breath"
+          },
+          {
+            "name": "BLACKWATER HOLYLIGHT",
+            "url": "https://hellfest.fr/artiste/blackwater-holylight"
+          },
+          {
+            "name": "BLINK-182",
+            "url": "https://hellfest.fr/artiste/blink-182"
+          },
+          {
+            "name": "BLUE MEDUSA",
+            "url": "https://hellfest.fr/artiste/blue-medusa"
+          },
+          {
+            "name": "BLUE ÖYSTER CULT",
+            "url": "https://hellfest.fr/artiste/blue-oyster-cult"
+          },
+          {
+            "name": "BODY COUNT FEAT ICE-T",
+            "url": "https://hellfest.fr/artiste/body-count-feat-ice-t"
+          },
+          {
+            "name": "BONGZILLA",
+            "url": "https://hellfest.fr/artiste/bongzilla"
+          },
+          {
+            "name": "BORIS",
+            "url": "https://hellfest.fr/artiste/boris"
+          },
+          {
+            "name": "BRITISH LION",
+            "url": "https://hellfest.fr/artiste/british-lion"
+          },
+          {
+            "name": "BRUCE DICKINSON",
+            "url": "https://hellfest.fr/artiste/bruce-dickinson"
+          },
+          {
+            "name": "BRUJERIA",
+            "url": "https://hellfest.fr/artiste/brujeria"
+          },
+          {
+            "name": "BRUTAL SPHINCTER",
+            "url": "https://hellfest.fr/artiste/brutal-sphincter"
+          },
+          {
+            "name": "BRUTUS",
+            "url": "https://hellfest.fr/artiste/brutus"
+          },
+          {
+            "name": "BRYMIR",
+            "url": "https://hellfest.fr/artiste/brymir"
+          },
+          {
+            "name": "BULLET FOR MY VALENTINE",
+            "url": "https://hellfest.fr/artiste/bullet-for-my-valentine"
+          },
+          {
+            "name": "BURNING HEADS",
+            "url": "https://hellfest.fr/artiste/burning-heads"
+          },
+          {
+            "name": "CAGE FIGHT",
+            "url": "https://hellfest.fr/artiste/cage-fight"
+          },
+          {
+            "name": "CARNIVORE A.D.",
+            "url": "https://hellfest.fr/artiste/carnivore-a-d"
+          },
+          {
+            "name": "CARPATHIAN FOREST",
+            "url": "https://hellfest.fr/artiste/carpathian-forest"
+          },
+          {
+            "name": "CARPENTER BRUT",
+            "url": "https://hellfest.fr/artiste/carpenter-brut"
+          },
+          {
+            "name": "CASPIAN",
+            "url": "https://hellfest.fr/artiste/caspian"
+          },
+          {
+            "name": "CELESTIAL SANCTUARY",
+            "url": "https://hellfest.fr/artiste/celestial-sanctuary"
+          },
+          {
+            "name": "CENOBIA",
+            "url": "https://hellfest.fr/artiste/cenobia"
+          },
+          {
+            "name": "CHILDREN OF BODOM",
+            "url": "https://hellfest.fr/artiste/children-of-bodom"
+          },
+          {
+            "name": "CIV",
+            "url": "https://hellfest.fr/artiste/civ"
+          },
+          {
+            "name": "CLEGANE",
+            "url": "https://hellfest.fr/artiste/clegane"
+          },
+          {
+            "name": "CLUTCH",
+            "url": "https://hellfest.fr/artiste/clutch"
+          },
+          {
+            "name": "COBRA",
+            "url": "https://hellfest.fr/artiste/cobra"
+          },
+          {
+            "name": "COMBICHRIST",
+            "url": "https://hellfest.fr/artiste/combichrist"
+          },
+          {
+            "name": "COMEBACK KID",
+            "url": "https://hellfest.fr/artiste/comeback-kid"
+          },
+          {
+            "name": "CONDKOI",
+            "url": "https://hellfest.fr/artiste/condkoi"
+          },
+          {
+            "name": "CONVERGE",
+            "url": "https://hellfest.fr/artiste/converge"
+          },
+          {
+            "name": "CORONER",
+            "url": "https://hellfest.fr/artiste/coroner"
+          },
+          {
+            "name": "CORPUS DELICTI",
+            "url": "https://hellfest.fr/artiste/corpus-delicti"
+          },
+          {
+            "name": "COWBOY HUNTERS",
+            "url": "https://hellfest.fr/artiste/cowboy-hunters"
+          },
+          {
+            "name": "CRADLE OF FILTH",
+            "url": "https://hellfest.fr/artiste/cradle-of-filth"
+          },
+          {
+            "name": "CROVERCOPS",
+            "url": "https://hellfest.fr/artiste/crovercops"
+          },
+          {
+            "name": "CROWQUILL",
+            "url": "https://hellfest.fr/artiste/crowquill"
+          },
+          {
+            "name": "CRUCIFIED BARBARA",
+            "url": "https://hellfest.fr/artiste/crucified-barbara"
+          },
+          {
+            "name": "CRYPTOPSY",
+            "url": "https://hellfest.fr/artiste/cryptopsy"
+          },
+          {
+            "name": "DÄLEK",
+            "url": "https://hellfest.fr/artiste/dalek"
+          },
+          {
+            "name": "DAMANTRA",
+            "url": "https://hellfest.fr/artiste/damantra"
+          },
+          {
+            "name": "DARK TRANQUILLITY",
+            "url": "https://hellfest.fr/artiste/dark-tranquillity"
+          },
+          {
+            "name": "DARTAGNAN",
+            "url": "https://hellfest.fr/artiste/dartagnan"
+          },
+          {
+            "name": "DARVAZA",
+            "url": "https://hellfest.fr/artiste/darvaza"
+          },
+          {
+            "name": "DAUGHTRY",
+            "url": "https://hellfest.fr/artiste/daughtry"
+          },
+          {
+            "name": "DAYSEEKER",
+            "url": "https://hellfest.fr/artiste/dayseeker"
+          },
+          {
+            "name": "DEADLY DUST",
+            "url": "https://hellfest.fr/artiste/deadly-dust"
+          },
+          {
+            "name": "DEATH TO ALL",
+            "url": "https://hellfest.fr/artiste/death-to-all"
+          },
+          {
+            "name": "DEATHBYROMY",
+            "url": "https://hellfest.fr/artiste/deathbyromy"
+          },
+          {
+            "name": "DECESSUS",
+            "url": "https://hellfest.fr/artiste/decessus"
+          },
+          {
+            "name": "DECLINE OF THE I",
+            "url": "https://hellfest.fr/artiste/decline-of-the-i"
+          },
+          {
+            "name": "DÉPÉRIR",
+            "url": "https://hellfest.fr/artiste/deperir"
+          },
+          {
+            "name": "DER WEG EINER FREIHEIT",
+            "url": "https://hellfest.fr/artiste/der-weg-einer-freiheit"
+          },
+          {
+            "name": "DESTRUCTION",
+            "url": "https://hellfest.fr/artiste/destruction"
+          },
+          {
+            "name": "DEVASTATOR",
+            "url": "https://hellfest.fr/artiste/devastator"
+          },
+          {
+            "name": "DIMMU BORGIR",
+            "url": "https://hellfest.fr/artiste/dimmu-borgir"
+          },
+          {
+            "name": "DINOSAUR JR.",
+            "url": "https://hellfest.fr/artiste/dinosaur-jr"
+          },
+          {
+            "name": "DIRTY FONZY",
+            "url": "https://hellfest.fr/artiste/dirty-fonzy"
+          },
+          {
+            "name": "DISCHARGE",
+            "url": "https://hellfest.fr/artiste/discharge"
+          },
+          {
+            "name": "DIVINE SHADE",
+            "url": "https://hellfest.fr/artiste/divine-shade"
+          },
+          {
+            "name": "DOGMA",
+            "url": "https://hellfest.fr/artiste/dogma"
+          },
+          {
+            "name": "DOODSESKADER",
+            "url": "https://hellfest.fr/artiste/doodseskader"
+          },
+          {
+            "name": "DOOL",
+            "url": "https://hellfest.fr/artiste/dool"
+          },
+          {
+            "name": "DOOM! NOO YELBEK",
+            "url": "https://hellfest.fr/artiste/doom-noo-yelbek"
+          },
+          {
+            "name": "DOWN",
+            "url": "https://hellfest.fr/artiste/down"
+          },
+          {
+            "name": "EARTH",
+            "url": "https://hellfest.fr/artiste/earth"
+          },
+          {
+            "name": "EARTH TONGUE",
+            "url": "https://hellfest.fr/artiste/earth-tongue"
+          },
+          {
+            "name": "ELLENDE",
+            "url": "https://hellfest.fr/artiste/ellende"
+          },
+          {
+            "name": "EMMA RUTH RUNDLE",
+            "url": "https://hellfest.fr/artiste/emma-ruth-rundle"
+          },
+          {
+            "name": "EMPEROR",
+            "url": "https://hellfest.fr/artiste/emperor"
+          },
+          {
+            "name": "ENISUM",
+            "url": "https://hellfest.fr/artiste/enisum"
+          },
+          {
+            "name": "ENSIFERUM",
+            "url": "https://hellfest.fr/artiste/ensiferum"
+          },
+          {
+            "name": "ENSLAVED",
+            "url": "https://hellfest.fr/artiste/enslaved"
+          },
+          {
+            "name": "ENVY",
+            "url": "https://hellfest.fr/artiste/envy"
+          },
+          {
+            "name": "EUROPE",
+            "url": "https://hellfest.fr/artiste/europe"
+          },
+          {
+            "name": "EVANESCENCE",
+            "url": "https://hellfest.fr/artiste/evanescence"
+          },
+          {
+            "name": "EXCREMENTORY GRINDFUCKERS",
+            "url": "https://hellfest.fr/artiste/excrementory-grindfuckers"
+          },
+          {
+            "name": "EXHUMED",
+            "url": "https://hellfest.fr/artiste/exhumed"
+          },
+          {
+            "name": "EXTERMINATION DISMEMBERMENT",
+            "url": "https://hellfest.fr/artiste/extermination-dismemberment"
+          },
+          {
+            "name": "FAILURE",
+            "url": "https://hellfest.fr/artiste/failure"
+          },
+          {
+            "name": "FAITH NO MORE",
+            "url": "https://hellfest.fr/artiste/faith-no-more"
+          },
+          {
+            "name": "FINNTROLL",
+            "url": "https://hellfest.fr/artiste/finntroll"
+          },
+          {
+            "name": "FINSTERFORST",
+            "url": "https://hellfest.fr/artiste/finsterforst"
+          },
+          {
+            "name": "FOMIES",
+            "url": "https://hellfest.fr/artiste/fomies"
+          },
+          {
+            "name": "FORBIDDEN",
+            "url": "https://hellfest.fr/artiste/forbidden"
+          },
+          {
+            "name": "FRANKIE AND THE WITCH FINGERS",
+            "url": "https://hellfest.fr/artiste/frankie-and-the-witch-fingers"
+          },
+          {
+            "name": "FRENZEE",
+            "url": "https://hellfest.fr/artiste/frenzee"
+          },
+          {
+            "name": "FROM ASHES TO NEW",
+            "url": "https://hellfest.fr/artiste/from-ashes-to-new"
+          },
+          {
+            "name": "FROM THE VASTLAND",
+            "url": "https://hellfest.fr/artiste/from-the-vastland"
+          },
+          {
+            "name": "FU MANCHU",
+            "url": "https://hellfest.fr/artiste/fu-manchu"
+          },
+          {
+            "name": "FUMING MOUTH",
+            "url": "https://hellfest.fr/artiste/fuming-mouth"
+          },
+          {
+            "name": "GALIBOT",
+            "url": "https://hellfest.fr/artiste/galibot"
+          },
+          {
+            "name": "GANS",
+            "url": "https://hellfest.fr/artiste/gans"
+          },
+          {
+            "name": "GATTA MORTA",
+            "url": "https://hellfest.fr/artiste/gatta-morta"
+          },
+          {
+            "name": "GBH",
+            "url": "https://hellfest.fr/artiste/gbh"
+          },
+          {
+            "name": "GHOSTEMANE",
+            "url": "https://hellfest.fr/artiste/ghostemane"
+          },
+          {
+            "name": "GIDEON",
+            "url": "https://hellfest.fr/artiste/gideon"
+          },
+          {
+            "name": "GOJIRA",
+            "url": "https://hellfest.fr/artiste/gojira"
+          },
+          {
+            "name": "GRANDSON",
+            "url": "https://hellfest.fr/artiste/grandson"
+          },
+          {
+            "name": "GRAVE DIGGER",
+            "url": "https://hellfest.fr/artiste/grave-digger"
+          },
+          {
+            "name": "GRAVEYARD",
+            "url": "https://hellfest.fr/artiste/graveyard"
+          },
+          {
+            "name": "GWAR",
+            "url": "https://hellfest.fr/artiste/gwar"
+          },
+          {
+            "name": "GYASI",
+            "url": "https://hellfest.fr/artiste/gyasi"
+          },
+          {
+            "name": "H2O",
+            "url": "https://hellfest.fr/artiste/h2o"
+          },
+          {
+            "name": "HARAKIRI FOR THE SKY",
+            "url": "https://hellfest.fr/artiste/harakiri-for-the-sky"
+          },
+          {
+            "name": "HEADBUSSA",
+            "url": "https://hellfest.fr/artiste/headbussa"
+          },
+          {
+            "name": "HEART ATTACK",
+            "url": "https://hellfest.fr/artiste/heart-attack"
+          },
+          {
+            "name": "HELLRIPPER",
+            "url": "https://hellfest.fr/artiste/hellripper"
+          },
+          {
+            "name": "HIGH POWER",
+            "url": "https://hellfest.fr/artiste/high-power"
+          },
+          {
+            "name": "HIGH VIS",
+            "url": "https://hellfest.fr/artiste/high-vis"
+          },
+          {
+            "name": "HIGHLY SUSPECT",
+            "url": "https://hellfest.fr/artiste/highly-suspect"
+          },
+          {
+            "name": "HIPPIE DEATH CULT",
+            "url": "https://hellfest.fr/artiste/hippie-death-cult"
+          },
+          {
+            "name": "HO99O9",
+            "url": "https://hellfest.fr/artiste/ho99o9"
+          },
+          {
+            "name": "HORSKH",
+            "url": "https://hellfest.fr/artiste/horskh"
+          },
+          {
+            "name": "HOT MILK",
+            "url": "https://hellfest.fr/artiste/hot-milk"
+          },
+          {
+            "name": "I PREVAIL",
+            "url": "https://hellfest.fr/artiste/i-prevail"
+          },
+          {
+            "name": "IDLES",
+            "url": "https://hellfest.fr/artiste/idles"
+          },
+          {
+            "name": "IMPARFAIT",
+            "url": "https://hellfest.fr/artiste/imparfait"
+          },
+          {
+            "name": "IN THE WOODS…",
+            "url": "https://hellfest.fr/artiste/in-the-woods"
+          },
+          {
+            "name": "INCANTATION",
+            "url": "https://hellfest.fr/artiste/incantation"
+          },
+          {
+            "name": "INHUMAN NATURE",
+            "url": "https://hellfest.fr/artiste/inhuman-nature"
+          },
+          {
+            "name": "INITIATE",
+            "url": "https://hellfest.fr/artiste/initiate"
+          },
+          {
+            "name": "INSIDIAS",
+            "url": "https://hellfest.fr/artiste/insidias"
+          },
+          {
+            "name": "INSOMNIUM",
+            "url": "https://hellfest.fr/artiste/insomnium"
+          },
+          {
+            "name": "JACK AND THE BEARDED FISHERMEN",
+            "url": "https://hellfest.fr/artiste/jack-and-the-bearded-fishermen"
+          },
+          {
+            "name": "JEHNNY BETH",
+            "url": "https://hellfest.fr/artiste/jehnny-beth"
+          },
+          {
+            "name": "JOHN GARCIA",
+            "url": "https://hellfest.fr/artiste/john-garcia"
+          },
+          {
+            "name": "JUDAS PRIEST",
+            "url": "https://hellfest.fr/artiste/judas-priest"
+          },
+          {
+            "name": "JUNGLE ROT",
+            "url": "https://hellfest.fr/artiste/jungle-rot"
+          },
+          {
+            "name": "KATATONIA",
+            "url": "https://hellfest.fr/artiste/katatonia"
+          },
+          {
+            "name": "KILLSWITCH ENGAGE",
+            "url": "https://hellfest.fr/artiste/killswitch-engage"
+          },
+          {
+            "name": "KING BUFFALO",
+            "url": "https://hellfest.fr/artiste/king-buffalo"
+          },
+          {
+            "name": "KING GIZZARD & THE LIZARD WIZARD",
+            "url": "https://hellfest.fr/artiste/king-gizzard-the-lizard-wizard"
+          },
+          {
+            "name": "KNIVES",
+            "url": "https://hellfest.fr/artiste/knives"
+          },
+          {
+            "name": "KOMODOR",
+            "url": "https://hellfest.fr/artiste/komodor"
+          },
+          {
+            "name": "KRAV BOCA",
+            "url": "https://hellfest.fr/artiste/krav-boca"
+          },
+          {
+            "name": "KREATOR",
+            "url": "https://hellfest.fr/artiste/kreator"
+          },
+          {
+            "name": "KRIMEWATCH",
+            "url": "https://hellfest.fr/artiste/krimewatch"
+          },
+          {
+            "name": "KYLESA",
+            "url": "https://hellfest.fr/artiste/kylesa"
+          },
+          {
+            "name": "LA RUDA",
+            "url": "https://hellfest.fr/artiste/la-ruda"
+          },
+          {
+            "name": "LANDMVRKS",
+            "url": "https://hellfest.fr/artiste/landmvrks"
+          },
+          {
+            "name": "LEBANON HANOVER",
+            "url": "https://hellfest.fr/artiste/lebanon-hanover"
+          },
+          {
+            "name": "LES BÂTARDS DU ROI",
+            "url": "https://hellfest.fr/artiste/les-batards-du-roi"
+          },
+          {
+            "name": "LES SHERIFF",
+            "url": "https://hellfest.fr/artiste/les-sheriff"
+          },
+          {
+            "name": "LES WAMPAS",
+            "url": "https://hellfest.fr/artiste/les-wampas"
+          },
+          {
+            "name": "LIV SIN",
+            "url": "https://hellfest.fr/artiste/liv-sin"
+          },
+          {
+            "name": "LOCKED SHUT",
+            "url": "https://hellfest.fr/artiste/locked-shut"
+          },
+          {
+            "name": "LOMOR",
+            "url": "https://hellfest.fr/artiste/lomor"
+          },
+          {
+            "name": "LORD OF THE LOST",
+            "url": "https://hellfest.fr/artiste/lord-of-the-lost"
+          },
+          {
+            "name": "LORNA SHORE",
+            "url": "https://hellfest.fr/artiste/lorna-shore"
+          },
+          {
+            "name": "LOST IN KYIV",
+            "url": "https://hellfest.fr/artiste/lost-in-kyiv"
+          },
+          {
+            "name": "LOUDBLAST",
+            "url": "https://hellfest.fr/artiste/loudblast"
+          },
+          {
+            "name": "MADBALL",
+            "url": "https://hellfest.fr/artiste/madball"
+          },
+          {
+            "name": "MAGMA",
+            "url": "https://hellfest.fr/artiste/magma"
+          },
+          {
+            "name": "MALPHAS",
+            "url": "https://hellfest.fr/artiste/malphas"
+          },
+          {
+            "name": "MANNEQUIN DEATH SQUAD",
+            "url": "https://hellfest.fr/artiste/mannequin-death-squad"
+          },
+          {
+            "name": "MARILYN MANSON",
+            "url": "https://hellfest.fr/artiste/marilyn-manson"
+          },
+          {
+            "name": "MASS HYSTERIA",
+            "url": "https://hellfest.fr/artiste/mass-hysteria"
+          },
+          {
+            "name": "MASTER'S HAMMER",
+            "url": "https://hellfest.fr/artiste/master-s-hammer"
+          },
+          {
+            "name": "ME AND THAT MAN",
+            "url": "https://hellfest.fr/artiste/me-and-that-man"
+          },
+          {
+            "name": "MELECHESH",
+            "url": "https://hellfest.fr/artiste/melechesh"
+          },
+          {
+            "name": "MERVILLE",
+            "url": "https://hellfest.fr/artiste/merville"
+          },
+          {
+            "name": "MESSA",
+            "url": "https://hellfest.fr/artiste/messa"
+          },
+          {
+            "name": "METAL CHURCH",
+            "url": "https://hellfest.fr/artiste/metal-church"
+          },
+          {
+            "name": "MICHAEL SCHENKER",
+            "url": "https://hellfest.fr/artiste/michael-schenker"
+          },
+          {
+            "name": "MIDSUMMER BLAZE",
+            "url": "https://hellfest.fr/artiste/midsummer-blaze"
+          },
+          {
+            "name": "MILLENCOLIN",
+            "url": "https://hellfest.fr/artiste/millencolin"
+          },
+          {
+            "name": "MIRACLE OF SOUND",
+            "url": "https://hellfest.fr/artiste/miracle-of-sound"
+          },
+          {
+            "name": "MISANTHROPE",
+            "url": "https://hellfest.fr/artiste/misanthrope"
+          },
+          {
+            "name": "MONKEYS ON MARS",
+            "url": "https://hellfest.fr/artiste/monkeys-on-mars"
+          },
+          {
+            "name": "MONO",
+            "url": "https://hellfest.fr/artiste/mono"
+          },
+          {
+            "name": "MONOLORD",
+            "url": "https://hellfest.fr/artiste/monolord"
+          },
+          {
+            "name": "MOONSPELL",
+            "url": "https://hellfest.fr/artiste/moonspell"
+          },
+          {
+            "name": "MOTIONLESS IN WHITE",
+            "url": "https://hellfest.fr/artiste/motionless-in-white"
+          },
+          {
+            "name": "MÖTLEY CRÜE",
+            "url": "https://hellfest.fr/artiste/motley-crue"
+          },
+          {
+            "name": "MOUNDRAG",
+            "url": "https://hellfest.fr/artiste/moundrag"
+          },
+          {
+            "name": "MÚR",
+            "url": "https://hellfest.fr/artiste/mur"
+          },
+          {
+            "name": "MURPHY'S LAW",
+            "url": "https://hellfest.fr/artiste/murphy-s-law"
+          },
+          {
+            "name": "NAILBOMB",
+            "url": "https://hellfest.fr/artiste/nailbomb"
+          },
+          {
+            "name": "NAPALM DEATH",
+            "url": "https://hellfest.fr/artiste/napalm-death"
+          },
+          {
+            "name": "NARAKA",
+            "url": "https://hellfest.fr/artiste/naraka"
+          },
+          {
+            "name": "NATURE MORTE",
+            "url": "https://hellfest.fr/artiste/nature-morte"
+          },
+          {
+            "name": "NEBULA",
+            "url": "https://hellfest.fr/artiste/nebula"
+          },
+          {
+            "name": "NEKROGOBLIKON",
+            "url": "https://hellfest.fr/artiste/nekrogoblikon"
+          },
+          {
+            "name": "NEMUER",
+            "url": "https://hellfest.fr/artiste/nemuer"
+          },
+          {
+            "name": "NEUROSIS",
+            "url": "https://hellfest.fr/artiste/neurosis"
+          },
+          {
+            "name": "NILE",
+            "url": "https://hellfest.fr/artiste/nile"
+          },
+          {
+            "name": "NOVELISTS",
+            "url": "https://hellfest.fr/artiste/novelists"
+          },
+          {
+            "name": "NOVEMBERS DOOM",
+            "url": "https://hellfest.fr/artiste/novembers-doom"
+          },
+          {
+            "name": "NUNSLAUGHTER",
+            "url": "https://hellfest.fr/artiste/nunslaughter"
+          },
+          {
+            "name": "NYKTOPHOBIA",
+            "url": "https://hellfest.fr/artiste/nyktophobia"
+          },
+          {
+            "name": "OATHBREAKER",
+            "url": "https://hellfest.fr/artiste/oathbreaker"
+          },
+          {
+            "name": "ORBIT CULTURE",
+            "url": "https://hellfest.fr/artiste/orbit-culture"
+          },
+          {
+            "name": "OVERKILL",
+            "url": "https://hellfest.fr/artiste/overkill"
+          },
+          {
+            "name": "PARADISE LOST",
+            "url": "https://hellfest.fr/artiste/paradise-lost"
+          },
+          {
+            "name": "PARKWAY DRIVE",
+            "url": "https://hellfest.fr/artiste/parkway-drive"
+          },
+          {
+            "name": "PARTY CANNON",
+            "url": "https://hellfest.fr/artiste/party-cannon"
+          },
+          {
+            "name": "PERTURBATOR",
+            "url": "https://hellfest.fr/artiste/perturbator"
+          },
+          {
+            "name": "PIG DESTROYER",
+            "url": "https://hellfest.fr/artiste/pig-destroyer"
+          },
+          {
+            "name": "PLEYMO",
+            "url": "https://hellfest.fr/artiste/pleymo"
+          },
+          {
+            "name": "PLINI",
+            "url": "https://hellfest.fr/artiste/plini"
+          },
+          {
+            "name": "POISON THE WELL",
+            "url": "https://hellfest.fr/artiste/poison-the-well"
+          },
+          {
+            "name": "PRIMORDIAL",
+            "url": "https://hellfest.fr/artiste/primordial"
+          },
+          {
+            "name": "PRIMUS",
+            "url": "https://hellfest.fr/artiste/primus"
+          },
+          {
+            "name": "PRISONNIER DU TEMPS",
+            "url": "https://hellfest.fr/artiste/prisonnier-du-temps"
+          },
+          {
+            "name": "QUEEN(ARES)",
+            "url": "https://hellfest.fr/artiste/queen-ares"
+          },
+          {
+            "name": "RAVN",
+            "url": "https://hellfest.fr/artiste/ravn"
+          },
+          {
+            "name": "RISE OF THE NORTHSTAR",
+            "url": "https://hellfest.fr/artiste/rise-of-the-northstar"
+          },
+          {
+            "name": "RIVAL SONS",
+            "url": "https://hellfest.fr/artiste/rival-sons"
+          },
+          {
+            "name": "RUÏM",
+            "url": "https://hellfest.fr/artiste/ruim"
+          },
+          {
+            "name": "SAMAEL",
+            "url": "https://hellfest.fr/artiste/samael"
+          },
+          {
+            "name": "SANCTUARY",
+            "url": "https://hellfest.fr/artiste/sanctuary"
+          },
+          {
+            "name": "SARĀB",
+            "url": "https://hellfest.fr/artiste/sarab"
+          },
+          {
+            "name": "SASQUATCH",
+            "url": "https://hellfest.fr/artiste/sasquatch"
+          },
+          {
+            "name": "SETH",
+            "url": "https://hellfest.fr/artiste/seth"
+          },
+          {
+            "name": "SEVENDUST",
+            "url": "https://hellfest.fr/artiste/sevendust"
+          },
+          {
+            "name": "SHOWING TEETH",
+            "url": "https://hellfest.fr/artiste/showing-teeth"
+          },
+          {
+            "name": "SHUTDOWN",
+            "url": "https://hellfest.fr/artiste/shutdown"
+          },
+          {
+            "name": "SICK OF IT ALL",
+            "url": "https://hellfest.fr/artiste/sick-of-it-all"
+          },
+          {
+            "name": "SIGH",
+            "url": "https://hellfest.fr/artiste/sigh"
+          },
+          {
+            "name": "SILVER DUST",
+            "url": "https://hellfest.fr/artiste/silver-dust"
+          },
+          {
+            "name": "SIMPLE PLAN",
+            "url": "https://hellfest.fr/artiste/simple-plan"
+          },
+          {
+            "name": "SINISTER 90",
+            "url": "https://hellfest.fr/artiste/sinister-90"
+          },
+          {
+            "name": "SKINHEAD",
+            "url": "https://hellfest.fr/artiste/skinhead"
+          },
+          {
+            "name": "SLASH",
+            "url": "https://hellfest.fr/artiste/slash"
+          },
+          {
+            "name": "SLOMOSA",
+            "url": "https://hellfest.fr/artiste/slomosa"
+          },
+          {
+            "name": "SÓLSTAFIR",
+            "url": "https://hellfest.fr/artiste/solstafir"
+          },
+          {
+            "name": "SPEED",
+            "url": "https://hellfest.fr/artiste/speed"
+          },
+          {
+            "name": "SPLEEN",
+            "url": "https://hellfest.fr/artiste/spleen"
+          },
+          {
+            "name": "STAIND",
+            "url": "https://hellfest.fr/artiste/staind"
+          },
+          {
+            "name": "STATIC DRESS",
+            "url": "https://hellfest.fr/artiste/static-dress"
+          },
+          {
+            "name": "STATIC-X",
+            "url": "https://hellfest.fr/artiste/static-x"
+          },
+          {
+            "name": "STINKY TOYS",
+            "url": "https://hellfest.fr/artiste/stinky-toys"
+          },
+          {
+            "name": "SUNAMI",
+            "url": "https://hellfest.fr/artiste/sunami"
+          },
+          {
+            "name": "SUPERSOBRE",
+            "url": "https://hellfest.fr/artiste/supersobre"
+          },
+          {
+            "name": "SVARTTJERN",
+            "url": "https://hellfest.fr/artiste/svarttjern"
+          },
+          {
+            "name": "SWALLOW THE SUN",
+            "url": "https://hellfest.fr/artiste/swallow-the-sun"
+          },
+          {
+            "name": "SYMPHONY X",
+            "url": "https://hellfest.fr/artiste/symphony-x"
+          },
+          {
+            "name": "TAGADA JONES",
+            "url": "https://hellfest.fr/artiste/tagada-jones"
+          },
+          {
+            "name": "TANORK",
+            "url": "https://hellfest.fr/artiste/tanork"
+          },
+          {
+            "name": "TERROR",
+            "url": "https://hellfest.fr/artiste/terror"
+          },
+          {
+            "name": "THE BARBARIANS OF CALIFORNIA",
+            "url": "https://hellfest.fr/artiste/the-barbarians-of-california"
+          },
+          {
+            "name": "THE DARK.FM",
+            "url": "https://hellfest.fr/artiste/the-dark-fm"
+          },
+          {
+            "name": "THE EXPLOITED",
+            "url": "https://hellfest.fr/artiste/the-exploited"
+          },
+          {
+            "name": "THE INTERRUPTERS",
+            "url": "https://hellfest.fr/artiste/the-interrupters"
+          },
+          {
+            "name": "THE MARS VOLTA",
+            "url": "https://hellfest.fr/artiste/the-mars-volta"
+          },
+          {
+            "name": "THE NIGHT ETERNAL",
+            "url": "https://hellfest.fr/artiste/the-night-eternal"
+          },
+          {
+            "name": "THE PARADOX",
+            "url": "https://hellfest.fr/artiste/the-paradox"
+          },
+          {
+            "name": "THE PRODIGY",
+            "url": "https://hellfest.fr/artiste/the-prodigy"
+          },
+          {
+            "name": "THE TOY DOLLS",
+            "url": "https://hellfest.fr/artiste/the-toy-dolls"
+          },
+          {
+            "name": "THE VIRGOS",
+            "url": "https://hellfest.fr/artiste/the-virgos"
+          },
+          {
+            "name": "THERION",
+            "url": "https://hellfest.fr/artiste/therion"
+          },
+          {
+            "name": "TOM MORELLO",
+            "url": "https://hellfest.fr/artiste/tom-morello"
+          },
+          {
+            "name": "TRIPTYKON",
+            "url": "https://hellfest.fr/artiste/triptykon"
+          },
+          {
+            "name": "TRUCK VIOLENCE",
+            "url": "https://hellfest.fr/artiste/truck-violence"
+          },
+          {
+            "name": "TSS",
+            "url": "https://hellfest.fr/artiste/tss"
+          },
+          {
+            "name": "TURNSTILE",
+            "url": "https://hellfest.fr/artiste/turnstile"
+          },
+          {
+            "name": "U.D.O",
+            "url": "https://hellfest.fr/artiste/u-d-o"
+          },
+          {
+            "name": "VED BUENS ENDE",
+            "url": "https://hellfest.fr/artiste/ved-buens-ende"
+          },
+          {
+            "name": "VENOM",
+            "url": "https://hellfest.fr/artiste/venom"
+          },
+          {
+            "name": "VERDUN",
+            "url": "https://hellfest.fr/artiste/verdun"
+          },
+          {
+            "name": "VERY SPECIAL GUEST",
+            "url": "https://hellfest.fr/artiste/very-special-guest"
+          },
+          {
+            "name": "VIAGRA BOYS",
+            "url": "https://hellfest.fr/artiste/viagra-boys"
+          },
+          {
+            "name": "VINDICTA",
+            "url": "https://hellfest.fr/artiste/vindicta"
+          },
+          {
+            "name": "VIO-LENCE",
+            "url": "https://hellfest.fr/artiste/vio-lence"
+          },
+          {
+            "name": "VIOLENT VIRA",
+            "url": "https://hellfest.fr/artiste/violent-vira"
+          },
+          {
+            "name": "VITRIOL",
+            "url": "https://hellfest.fr/artiste/vitriol"
+          },
+          {
+            "name": "VOID",
+            "url": "https://hellfest.fr/artiste/void"
+          },
+          {
+            "name": "WALLS OF JERICHO",
+            "url": "https://hellfest.fr/artiste/walls-of-jericho"
+          },
+          {
+            "name": "WARZONE",
+            "url": "https://hellfest.fr/artiste/warzone"
+          },
+          {
+            "name": "WATAIN",
+            "url": "https://hellfest.fr/artiste/watain"
+          },
+          {
+            "name": "WE LOST THE SEA",
+            "url": "https://hellfest.fr/artiste/we-lost-the-sea"
+          },
+          {
+            "name": "WITCH FEVER",
+            "url": "https://hellfest.fr/artiste/witch-fever"
+          },
+          {
+            "name": "WITCHES",
+            "url": "https://hellfest.fr/artiste/witches"
+          },
+          {
+            "name": "WITCHORIOUS",
+            "url": "https://hellfest.fr/artiste/witchorious"
+          },
+          {
+            "name": "WITCHTHROAT SERPENT",
+            "url": "https://hellfest.fr/artiste/witchthroat-serpent"
+          },
+          {
+            "name": "XCOMM",
+            "url": "https://hellfest.fr/artiste/xcomm"
+          },
+          {
+            "name": "YOB",
+            "url": "https://hellfest.fr/artiste/yob"
+          },
+          {
+            "name": "YOUR INLAND EMPIRE",
+            "url": "https://hellfest.fr/artiste/your-inland-empire"
+          },
+          {
+            "name": "YOUTH OF TODAY",
+            "url": "https://hellfest.fr/artiste/youth-of-today"
+          },
+          {
+            "name": "ZETRA",
+            "url": "https://hellfest.fr/artiste/zetra"
+          }
+        ],
+        "updates": []
       }
     }
   ]
