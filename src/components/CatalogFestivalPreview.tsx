@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import type { EdicionConfig } from '../data/festivalData';
@@ -41,6 +41,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const [limit, setLimit] = useState(pageSize);
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
   const [now, setNow] = useState(() => new Date());
+  const lineupHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const refresh = () => setNow(new Date());
     const timer = window.setInterval(refresh, 60_000);
@@ -90,7 +91,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                 : <strong>{design[countdown.status]}</strong>}
             </p>
           )}
-          {entry.lineup && <button className="af-catalog-jump" type="button" onClick={() => document.getElementById('af-catalog-lineup')?.focus()}>
+          {entry.lineup && <button className="af-catalog-jump" type="button" onClick={() => {
+            lineupHeading.current?.focus({ preventScroll: true });
+            lineupHeading.current?.scrollIntoView?.({ block: 'start' });
+          }}>
             {design.seeLineup} <ArrowDown size={17} aria-hidden="true" />
           </button>}
         </div>
@@ -115,7 +119,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
       )}
       {entry.lineup && (
         <section className="af-catalog-lineup" aria-labelledby="af-catalog-lineup">
-          <h2 id="af-catalog-lineup" tabIndex={-1}>{lineup}{watch && <> {' '}<span className="af-catalog-lineup-total">· {artists.length}</span></>}</h2>
+          <h2 ref={lineupHeading} id="af-catalog-lineup" tabIndex={-1}>{lineup}{watch && <> {' '}<span className="af-catalog-lineup-total">· {artists.length}</span></>}</h2>
           <a href={entry.lineup} target="_blank" rel="noopener noreferrer">{view}</a>
           {watch && (
             <>
