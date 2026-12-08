@@ -14,10 +14,11 @@ interface FestivalPreviewLayoutProps {
   language: Language;
   onBack: () => void;
   website: string;
+  scheduleLabel?: string;
   children: ReactNode;
 }
 
-export function FestivalPreviewLayout({ config, language, onBack, website, children }: FestivalPreviewLayoutProps) {
+export function FestivalPreviewLayout({ config, language, onBack, website, scheduleLabel, children }: FestivalPreviewLayoutProps) {
   const [back, schedule, official] = copy[language];
   return (
     <main className="af-festival-preview">
@@ -28,7 +29,7 @@ export function FestivalPreviewLayout({ config, language, onBack, website, child
           <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
         </div>
       </header>
-      <p>{schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
+      <p>{scheduleLabel ?? schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
       {children}
     </main>
   );

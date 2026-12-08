@@ -27,7 +27,7 @@ El servidor mostrará la URL local de la aplicación.
 
 ## Datos y recursos
 
-`AgendaFest.xlsx` es la fuente de verdad de festivales, ediciones, artistas, escenarios, actuaciones y firmas. Las imágenes originales se guardan en `Recursos/`.
+`AgendaFest.xlsx` es la fuente de verdad de las ediciones con agenda, sus artistas, escenarios, actuaciones y firmas. Las fichas tempranas del catálogo son independientes. Las imágenes originales se guardan en `Recursos/`.
 
 Después de modificar el Excel o los recursos:
 
@@ -47,6 +47,14 @@ npm run import-ui
 ```
 
 El servicio solo escucha en el equipo local. Su configuración privada reside en `importador/.env`, que nunca debe incorporarse a Git.
+
+### Alta de catálogo desde una URL
+
+En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los datos son correctos, pulsa **Publicar y seguir esta fuente**. No hacen falta horarios, imágenes ni una clasificación manual. El género sin respaldo se muestra como «sin clasificar». La publicación requiere `PUBLISH_ENABLED=true` y una sesión local de GitHub CLI con acceso al repositorio, o un `CATALOG_GITHUB_TOKEN` restringido a este repositorio con permiso de escritura en Actions.
+
+El seguimiento diario de Hellfest y Graspop consulta las fuentes oficiales y guarda el resultado en la rama `festival-catalog-state`, sin tocar `main`, Excel, los perfiles de artistas ni el monitor de Roadburn. La web consume ese catálogo y conserva la última copia válida. Si una fuente contradice fechas o lugar, se conserva lo publicado y se señala la consulta en GitHub. Las fuentes nuevas se admiten si publican datos estructurados verificables; una web con solo un cartel en imagen todavía no basta.
+
+`src/data/festivalCatalogSeed.json` es la copia inicial generada por `importador/festival-catalog.js`; no se edita a mano. Si existe una edición con agenda en Excel, se sigue mostrando la edición de Excel.
 
 ## Publicación
 

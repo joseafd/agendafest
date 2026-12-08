@@ -1,0 +1,239 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { load } = require('cheerio');
+const { secureDownload } = require('./scraper');
+const { validateUrl } = require('./security');
+
+const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
+const maxEntries = 1000;
+const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
+const ascii = value => clean(value).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const slug = value => ascii(value).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+class CatalogConflict extends Error {}
+const genresFromText = value => {
+  const text = ascii(value);
+  return [
+    [/\bmetal\b/, 'metal'], [/\brock\b/, 'rock'], [/\bpunk\b/, 'punk'],
+    [/\bhardcore\b/, 'hardcore'], [/\bjazz\b/, 'jazz'], [/\bblues\b/, 'blues'],
+  ].filter(([pattern]) => pattern.test(text)).map(([, name]) => name);
+};
+
+// Official localities are read from the venue evidence. These reference entries
+// resolve administrative areas by locality, never by artist origin or domain.
+const municipalities = {
+  'FR:clisson': { region: 'Loire-Atlantique', timezone: 'Europe/Paris', reference: 'https://www.insee.fr/fr/metadonnees/geographie/commune/44043-clisson' },
+  'BE:dessel': { region: 'Antwerpen', timezone: 'Europe/Brussels', reference: 'https://www.vlaanderen.be/organisaties/gemeente-dessel' },
+};
+
+const sources = {
+  'hellfest.fr': {
+    id: 'hellfest', source: 'https://hellfest.fr/', lineup: 'https://hellfest.fr/lineup',
+  },
+  'graspop.be': {
+    id: 'graspop-metal-meeting', source: 'https://www.graspop.be/en',
+    venuePage: 'https://www.graspop.be/en/info/festival-essentials',
+    lineup: 'https://www.graspop.be/en/line-up/list',
+  },
+};
+const months = ['jan(?:uary|vier)', 'f(?:e|é)v(?:rier)|february', 'march|mars', 'april|avril', 'may|mai', 'june|juin', 'july|juillet', 'august|août', 'september|septembre', 'october|octobre', 'november|novembre', 'december|décembre'];
+const monthPattern = months.map(month => '(?:' + month + ')').join('|');
+
+function sourceProfile(value) {
+  const input = clean(value);
+  if (!input || input.length > 300) throw new Error('Introduce una URL oficial válida.');
+  validateUrl(input);
+  const url = new URL(input);
+  if (url.protocol !== 'https:' || url.port || url.search) {
+    throw new Error('Introduce la URL oficial en HTTPS y sin parámetros.');
+  }
+  url.hash = '';
+  const host = url.hostname.replace(/^www\./, '');
+  if (Object.hasOwn(sources, host)) return sources[host];
+  return { id: 'auto-' + slug(host + url.pathname), source: url.href };
+}
+
+function isoDate(year, month, day) {
+  const iso = [year, month, day].map((part, i) => String(part).padStart(i ? 2 : 4, '0')).join('-');
+  const date = new Date(iso + 'T00:00:00Z');
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) {
+    throw new Error('La fuente no confirma fechas de calendario válidas.');
+  }
+  return iso;
+}
+
+function range(start, end) {
+  const days = (Date.parse(end) - Date.parse(start)) / 86400000;
+  if (!Number.isInteger(days) || days < 0 || days > 30) throw new Error('El intervalo de la edición no es válido.');
+  return { startDate: start, endDate: end };
+}
+
+function shortRange(first, last, name, year) {
+  const month = months.findIndex(part => new RegExp('^(?:' + part + ')$', 'i').test(name)) + 1;
+  return range(isoDate(year, month, first), isoDate(year, month, last));
+}
+
+async function getPage(url, download) {
+  const response = await download(url, 2 * 1024 * 1024, 0, new URL(url).origin);
+  if (response.statusCode !== 200 || !/^(?:text\/html|application\/xhtml\+xml)\b/i.test(response.contentType)) {
+    throw new Error('No se pudo leer una página HTML oficial de esta fuente.');
+  }
+  return load(response.body.toString('utf8'));
+}
+
+function readHellfest($, profile) {
+  const description = clean($('meta[property="og:description"]').attr('content'));
+  const dates = new RegExp('\\bdu (\\d{1,2}) au (\\d{1,2}) (' + monthPattern + ') (20\\d{2}) à (.{1,70}?) en France\\b', 'i').exec(description);
+  if (!dates || !/\bfestival Hellfest\b/i.test(description)) throw new Error('Hellfest no confirma la edición en su portada.');
+  const [, first, last, month, year, locality] = dates;
+  const title = clean($('title').text());
+  const headline = new RegExp('\\b(\\d{1,2})\\s*[-–>]\\s*(\\d{1,2})\\s+(' + monthPattern + ')\\s+(20\\d{2})\\b', 'i').exec(title);
+  const period = shortRange(first, last, month, year);
+  if (headline) {
+    const titlePeriod = shortRange(...headline.slice(1));
+    if (titlePeriod.startDate !== period.startDate || titlePeriod.endDate !== period.endDate) {
+      throw new CatalogConflict('La portada de Hellfest ofrece fechas contradictorias.');
+    }
+  }
+  return { ...period, name: 'Hellfest', locality, venue: '', country: 'FR', genres: genresFromText(description), evidence: profile.source, genreSource: profile.source };
+}
+
+function readGraspop($, home, profile) {
+  const pattern = new RegExp('\\bGraspop Metal Meeting (20\\d{2}) takes place from (\\d{1,2}) (?:through|to) (\\d{1,2}) (' + monthPattern + ') in (.{1,100}?), (.{1,70}?) \\(Belgium\\)', 'i');
+  const statements = $('main p').toArray().map(node => pattern.exec(clean($(node).text()))).filter(Boolean);
+  if (statements.length > 1) throw new CatalogConflict('La ficha práctica de Graspop anuncia más de una fecha de edición.');
+  if (!statements.length) throw new Error('La ficha práctica de Graspop no confirma una edición.');
+  const [, year, first, last, month, venue, locality] = statements[0];
+  return {
+    ...shortRange(first, last, month, year), name: 'Graspop Metal Meeting', venue, locality, country: 'BE',
+    genres: genresFromText(home('meta[property="og:description"]').attr('content')),
+    evidence: profile.venuePage, genreSource: profile.source,
+  };
+}
+
+function readStructured($, profile) {
+  const candidates = [];
+  function visit(value) {
+    if (Array.isArray(value)) return value.forEach(visit);
+    if (!value || typeof value !== 'object') return;
+    if (value['@graph']) visit(value['@graph']);
+    const types = [value['@type']].flat().map(type => String(type).split('/').pop());
+    if (!types.some(type => type === 'Festival' || type === 'MusicFestival' ||
+      (['Event', 'MusicEvent'].includes(type) && /\bfestival\b/i.test(clean(value.name))))) return;
+    if (/EventCancelled|EventPostponed|EventMovedOnline/i.test(String(value.eventStatus ?? ''))) return;
+    const venue = value.location;
+    const address = venue?.address;
+    const country = clean(address?.addressCountry?.identifier ?? address?.addressCountry?.name ?? address?.addressCountry).toUpperCase();
+    const locality = clean(address?.addressLocality);
+    const name = clean(value.name).replace(/\s+20\d{2}$/, '');
+    const parse = date => {
+      const match = /^(\d{4})-(\d{2})-(\d{2})(?:T.*)?$/.exec(clean(date));
+      if (!match) throw new Error('La fuente no confirma el inicio y fin de la edición.');
+      return isoDate(...match.slice(1));
+    };
+    if (!name || !locality || !/^[A-Z]{2}$/.test(country) || !value.startDate || !value.endDate) return;
+    candidates.push({
+      ...range(parse(value.startDate), parse(value.endDate)), name, locality, country, venue: clean(venue.name),
+      region: clean(address.addressRegion), genres: genresFromText([value.genre].flat().join(' ')),
+      evidence: profile.source, genreSource: profile.source,
+    });
+  }
+  $('script[type="application/ld+json"]').each((_, script) => {
+    let value;
+    try { value = JSON.parse($(script).text()); } catch { return; }
+    visit(value);
+  });
+  const unique = [...new Map(candidates.map(entry => [JSON.stringify(entry), entry])).values()];
+  if (unique.length > 1) throw new CatalogConflict('La fuente anuncia varias ediciones y no identifica una única edición.');
+  if (!unique.length) throw new Error('La fuente no confirma una edición de un festival con fechas y localidad.');
+  return unique[0];
+}
+
+async function discoverFestival(url, { download = secureDownload } = {}) {
+  const profile = sourceProfile(url);
+  const home = await getPage(profile.source, download);
+  const data = profile.id === 'hellfest' ? readHellfest(home, profile)
+    : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
+    : readStructured(home, profile);
+  const place = municipalities[data.country + ':' + slug(data.locality)];
+  const region = place?.region || data.region || '';
+  const timezone = place?.timezone || '';
+  if ([data.name, data.locality, data.venue, region].some(value => value.length > 150)) {
+    throw new Error('La fuente devolvió campos de catálogo demasiado largos.');
+  }
+  return {
+    id: profile.id + '-' + data.startDate.slice(0, 4), festivalId: profile.id,
+    name: data.name, startDate: data.startDate, endDate: data.endDate,
+    locality: data.locality, venue: data.venue, country: data.country, region, timezone,
+    genres: data.genres, source: profile.source, lineup: profile.lineup || '',
+    evidence: { dates: data.evidence, location: data.evidence, ...(region && { region: place?.reference || data.evidence }),
+      ...(data.genres.length && { genres: data.genreSource }) },
+  };
+}
+
+async function readCatalog(file) {
+  try {
+    const value = JSON.parse(await fs.readFile(file, 'utf8'));
+    if (value.version !== 1 || !Array.isArray(value.editions) || value.editions.length > maxEntries ||
+        !value.editions.every(entry => entry && typeof entry.source === 'string' && typeof entry.id === 'string') ||
+        new Set(value.editions.map(entry => entry.id)).size !== value.editions.length) throw new Error('Catálogo no válido.');
+    return value;
+  } catch (error) {
+    if (error.code === 'ENOENT') return { version: 1, editions: [] };
+    throw error;
+  }
+}
+
+function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 10)) {
+  const current = previous.editions.find(entry => entry.id === next.id);
+  if (next.endDate < today && !current) throw new Error('La fuente apunta a una edición ya finalizada.');
+  if (previous.editions.some(entry => entry.festivalId === next.festivalId && entry.startDate.slice(0, 4) > next.startDate.slice(0, 4))) {
+    throw new Error('La fuente ha vuelto a una edición anterior. Se conserva el registro.');
+  }
+  if (current && !['source', 'name', 'startDate', 'endDate', 'locality', 'country', 'region', 'venue'].every(key =>
+    !current[key] || !next[key] || ascii(current[key]) === ascii(next[key]))) {
+    throw new CatalogConflict('La fuente contradice los datos de la edición registrada. Se conserva el registro.');
+  }
+  const saved = current ? {
+    ...next, name: current.name, region: next.region || current.region, venue: next.venue || current.venue,
+    timezone: next.timezone || current.timezone, genres: next.genres.length ? next.genres : current.genres,
+    evidence: { ...current.evidence, ...next.evidence },
+  } : next;
+  const editions = [...previous.editions.filter(entry => entry.id !== saved.id), saved].sort((a, b) => a.id.localeCompare(b.id));
+  if (editions.length > maxEntries) throw new Error('El catálogo ha alcanzado su capacidad configurada.');
+  return { version: 1, editions };
+}
+
+async function refreshCatalog({ file, inputs = [], download = secureDownload, today } = {}) {
+  let state = await readCatalog(file);
+  const initial = JSON.stringify(state);
+  const urls = [...new Set([...state.editions.map(entry => entry.source), ...inputs])];
+  const failures = [];
+  // Consult sources independently without unlimited parallel requests to public sites.
+  for (const url of urls) {
+    try { state = mergeEdition(state, await discoverFestival(url, { download }), today); }
+    catch (error) { failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict }); }
+  }
+  const changed = initial !== JSON.stringify(state);
+  if (changed) {
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    const next = file + '.next';
+    await fs.writeFile(next, JSON.stringify(state, null, 2) + '\n', 'utf8');
+    await fs.rename(next, file);
+  }
+  return { changed, failures, count: state.editions.length };
+}
+
+if (require.main === module) {
+  const [file = baselinePath, ...args] = process.argv.slice(2);
+  const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
+  refreshCatalog({ file, inputs }).then(result => {
+    console.log(JSON.stringify(result, null, 2));
+    if (result.failures.some(failure => failure.needsReview) ||
+        (!process.env.CATALOG_SCHEDULED && result.failures.length)) process.exitCode = 1;
+  }).catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { baselinePath, discoverFestival, sourceProfile, readCatalog, mergeEdition, refreshCatalog };

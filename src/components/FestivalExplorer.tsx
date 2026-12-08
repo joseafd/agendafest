@@ -7,6 +7,7 @@ import resurrectionLineup from '../data/resurrection2027Lineup.json';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { GlobalSearchBar } from './GlobalSearchBar';
+import type { CatalogEntry } from '../services/festivalCatalog';
 
 const pageSize = 12;
 
@@ -18,6 +19,7 @@ const copy = {
 
 interface FestivalExplorerProps {
   editions: FestivalEdition[];
+  catalogEntries?: CatalogEntry[];
   language: Language;
   today: string;
   open: boolean;
@@ -41,7 +43,7 @@ function monthsCovered(start: string, end: string): number[] {
 const uniqueOptions = (values: string[], language: Language) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, language));
 
-export function FestivalExplorer({ editions, language, today, open, searchRef, followedEditions, onToggle, onSelectEdition, onToggleFollow }: FestivalExplorerProps) {
+export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onToggle, onSelectEdition, onToggleFollow }: FestivalExplorerProps) {
   const labels = copy[language];
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
@@ -52,10 +54,11 @@ export function FestivalExplorer({ editions, language, today, open, searchRef, f
   const [limit, setLimit] = useState(pageSize);
   const countryNames = useMemo(() => new Intl.DisplayNames(language, { type: 'region' }), [language]);
   const monthNames = useMemo(() => new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' }), [language]);
+  const metadataByEdition = useMemo(() => new Map(catalogEntries?.map(entry => [entry.id, entry])), [catalogEntries]);
 
   const catalog = useMemo(() => editions.map(edition => {
     const { config } = edition;
-    const metadata = festivalDiscovery[config.festivalId];
+    const metadata = metadataByEdition.get(config.edicionId) ?? festivalDiscovery[config.festivalId];
     const previewNames = config.edicionId === 'resurrection-fest-2027' ? resurrectionLineup.artists : [];
     const bands = edition.days.flatMap(day => day.acts.map(act => act.band));
     return {
@@ -68,7 +71,7 @@ export function FestivalExplorer({ editions, language, today, open, searchRef, f
       past: config.endDate < today,
     };
   }).sort((a, b) => Number(a.past) - Number(b.past) ||
-    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : a.config.startDate.localeCompare(b.config.startDate))), [editions, today]);
+    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : a.config.startDate.localeCompare(b.config.startDate))), [editions, metadataByEdition, today]);
 
   const candidates = catalog.filter(entry => includePast || !entry.past);
   const countries = [...new Set(candidates.flatMap(entry => entry.country ? [entry.country] : []))]
@@ -160,11 +163,13 @@ export function FestivalExplorer({ editions, language, today, open, searchRef, f
               {results.slice(0, limit).map(({ config, past }) => {
                 const id = config.edicionId;
                 const followed = followedEditions.includes(id);
+                const dates = formatDatesByLang(language, config.startDate, config.endDate);
                 return (
                   <li key={id} className="af-explorer-row">
-                    <button className="af-explorer-festival" type="button" onClick={() => onSelectEdition(id)}>
+                    <button className="af-explorer-festival" type="button" onClick={() => onSelectEdition(id)}
+                      aria-label={`${config.visibleName} ${dates} · ${config.location}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
                       <strong>{config.visibleName}</strong>
-                      <span>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</span>
+                      <span>{dates} · {config.location}</span>
                       {past && <span>{t(language, 'finalizado')}</span>}
                     </button>
                     <button className="af-explorer-follow" type="button" aria-pressed={followed}

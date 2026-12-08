@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
+import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog } from './services/festivalCatalog';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
@@ -12,6 +13,10 @@ const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(m
 
 const ResurrectionPreview = lazy(() => import('./components/ResurrectionPreview').then(module => ({
   default: module.ResurrectionPreview,
+})));
+
+const CatalogFestivalPreview = lazy(() => import('./components/CatalogFestivalPreview').then(module => ({
+  default: module.CatalogFestivalPreview,
 })));
 
 const agendaFestDataPromise = import('./data/festivalData');
@@ -48,6 +53,10 @@ const LoadingScreen = () => (
 export default function App() {
   const [agendaFestData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
   const [loadError, setLoadError] = useState(false);
+  const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
+  const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
+  // Excel editions and the two earlier pilots retain priority over catalog-only previews.
+  const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
   // A normal launch or reload always starts on the global Home.
   // Explicit shared links can still select their target edition below.
   const [selectedEditionId, setSelectedEditionId] = useState<string | null>(null);
@@ -68,6 +77,15 @@ export default function App() {
   useEffect(() => {
     // Remove the obsolete key left by previous versions of the application.
     storage.remove('af_selected_edition_id');
+  }, []);
+
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    const controller = new AbortController();
+    void fetchFestivalCatalog(controller.signal).then(editions => {
+      if (!controller.signal.aborted) setCatalog(editions);
+    }).catch(() => { /* Keep the last validated copy if the source is unavailable. */ });
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
@@ -125,15 +143,16 @@ export default function App() {
     return <LoadingScreen />;
   }
 
-  const editionsList = Object.values(agendaFestData);
+  const editionsList = Object.values(allEditions);
 
-  if (!selectedEditionId || !agendaFestData[selectedEditionId]) {
+  if (!selectedEditionId || !allEditions[selectedEditionId]) {
     return (
       <>
         <FavoriteReminderManager editions={editionsList} language={language} />
         <Suspense fallback={<LoadingScreen />}>
           <GlobalHome
             editions={editionsList}
+            catalog={catalog}
             onSelectEdition={setSelectedEditionId}
             language={language}
             onChangeLanguage={setLanguage}
@@ -143,7 +162,18 @@ export default function App() {
     );
   }
 
-  const selectedEdition = agendaFestData[selectedEditionId];
+  const selectedEdition = allEditions[selectedEditionId];
+  const catalogEntry = !agendaFestData[selectedEditionId] && catalog.find(entry => entry.id === selectedEditionId);
+  if (catalogEntry) {
+    return (
+      <>
+        <FavoriteReminderManager editions={editionsList} language={language} />
+        <Suspense fallback={<LoadingScreen />}>
+          <CatalogFestivalPreview entry={catalogEntry} config={selectedEdition.config} language={language} onBack={() => setSelectedEditionId(null)} />
+        </Suspense>
+      </>
+    );
+  }
 
   const Preview = selectedEdition === roadburnEdition ? RoadburnPreview :
     selectedEdition === resurrection2027 ? ResurrectionPreview : null;

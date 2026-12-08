@@ -11,7 +11,7 @@ const { validateUrl, resolveAndValidateIp } = require('./security');
  * @param {number} redirectCount Current redirect count.
  * @returns {Promise<{body: Buffer, contentType: string, statusCode: number}>}
  */
-function secureDownload(targetUrl, maxSize = 50 * 1024, redirectCount = 0) {
+function secureDownload(targetUrl, maxSize = 50 * 1024, redirectCount = 0, redirectOrigin = null) {
   return new Promise((resolve, reject) => {
     if (redirectCount > 3) {
       return reject(new Error('Demasiadas redirecciones (máx 3).'));
@@ -57,9 +57,16 @@ function secureDownload(targetUrl, maxSize = 50 * 1024, redirectCount = 0) {
 
           // Handle redirection
           if (statusCode >= 300 && statusCode < 400 && clientRes.headers.location) {
-            const redirectUrl = new URL(clientRes.headers.location, targetUrl).toString();
             clientReq.destroy();
-            return secureDownload(redirectUrl, maxSize, redirectCount + 1).then(resolve).catch(reject);
+            try {
+              const redirectUrl = new URL(clientRes.headers.location, targetUrl);
+              if (redirectOrigin && redirectUrl.origin !== redirectOrigin) {
+                return done(new Error('La fuente redirige fuera de su sitio oficial.'));
+              }
+              return secureDownload(redirectUrl.href, maxSize, redirectCount + 1, redirectOrigin).then(resolve).catch(reject);
+            } catch (error) {
+              return done(error);
+            }
           }
 
           const contentType = clientRes.headers['content-type'] || '';

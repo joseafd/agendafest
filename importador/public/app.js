@@ -1,3 +1,56 @@
+const catalogForm = document.getElementById('catalogForm');
+if (catalogForm) {
+  const url = document.getElementById('catalogUrl');
+  const status = document.getElementById('catalogStatus');
+  const follow = document.getElementById('catalogFollow');
+  const run = document.getElementById('catalogRun');
+  const query = catalogForm.querySelector('button[type="submit"]');
+  let checkedSource = '';
+
+  async function catalogRequest(endpoint, value) {
+    const response = await fetch('/api/catalog/' + endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: value }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'No se pudo consultar el catálogo.');
+    return data;
+  }
+
+  url.addEventListener('input', () => { checkedSource = ''; follow.hidden = true; run.hidden = true; status.textContent = ''; });
+  catalogForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const requestedUrl = url.value.trim();
+    query.disabled = true;
+    url.disabled = true;
+    follow.hidden = true;
+    run.hidden = true;
+    status.textContent = 'Consultando la fuente oficial…';
+    try {
+      const { edition, publishEnabled } = await catalogRequest('preview', requestedUrl);
+      checkedSource = edition.source;
+      const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
+      status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
+        ' · Género: ' + (edition.genres.join(', ') || 'sin clasificar') + (publishEnabled ? '' : '. Vista previa: la publicación desde Studio no está configurada.');
+      follow.hidden = !publishEnabled;
+    } catch (error) { status.textContent = error.message; }
+    finally { query.disabled = false; url.disabled = false; }
+  });
+  follow.addEventListener('click', async () => {
+    if (!checkedSource) return;
+    follow.disabled = true;
+    query.disabled = true;
+    url.disabled = true;
+    try {
+      const { runUrl } = await catalogRequest('follow', checkedSource);
+      status.textContent = 'Alta enviada. Aparecerá en AgendaFest solo cuando GitHub pueda verificar la fuente.';
+      run.href = runUrl;
+      run.hidden = false;
+      follow.hidden = true;
+    } catch (error) { status.textContent = error.message; }
+    finally { follow.disabled = false; query.disabled = false; url.disabled = false; }
+  });
+}
+
 // Fetch initial server status and configs
 async function loadStatus() {
   try {

@@ -13,9 +13,11 @@ import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
 import { resurrection2027 } from '../data/resurrection2027';
+import type { CatalogEntry } from '../services/festivalCatalog';
 
 interface GlobalHomeProps {
   editions: FestivalEdition[];
+  catalog?: CatalogEntry[];
   onSelectEdition: (id: string) => void;
   language: Language;
   onChangeLanguage: (lang: Language) => void;
@@ -42,6 +44,7 @@ const personalCopy = {
 
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
   editions,
+  catalog,
   onSelectEdition,
   language,
   onChangeLanguage,
@@ -256,6 +259,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
 
         <FestivalExplorer
           editions={editions}
+          catalogEntries={catalog}
           language={language}
           today={todayStr}
           open={showExplorer}

@@ -4,7 +4,8 @@ const path = require('path');
 const fs = require('fs');
 const http = require('http');
 const https = require('https');
-const { exec } = require('child_process');
+const { exec, execFile } = require('child_process');
+const { promisify } = require('node:util');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const {
@@ -17,6 +18,7 @@ const {
 } = require('./security');
 
 const { scrapeFestival } = require('./scraper');
+const { discoverFestival, sourceProfile } = require('./festival-catalog');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
 const { searchSpotifyArtistDetailed, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
@@ -36,8 +38,22 @@ const {
 
 const PUBLISH_ENABLED = process.env.PUBLISH_ENABLED === 'true';
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
+const CATALOG_GITHUB_TOKEN = (process.env.CATALOG_GITHUB_TOKEN || '').trim();
 const JSON_BODY_LIMIT = '2mb';
 const MAX_IMPORT_ROWS = 500;
+const runFile = promisify(execFile);
+const catalogWorkflow = 'festival-catalog.yml';
+const catalogRepo = 'joseafd/agendafest';
+const catalogWorkflowUrl = 'https://github.com/' + catalogRepo + '/actions/workflows/' + catalogWorkflow;
+
+async function canPublishCatalog() {
+  if (!PUBLISH_ENABLED) return false;
+  if (CATALOG_GITHUB_TOKEN) return true;
+  try {
+    await runFile('gh', ['auth', 'status', '--hostname', 'github.com'], { timeout: 5000, windowsHide: true });
+    return true;
+  } catch { return false; }
+}
 
 let activePublicationPlan = null;
 const crypto = require('crypto');
@@ -272,6 +288,57 @@ app.get('/api/status', requireAuth, (req, res) => {
     spotifyConfigured: isSpotifyConfigured(),
     youtubeConfigured: Boolean(process.env.YOUTUBE_API_KEY)
   });
+});
+
+// The one-URL catalog does not write to Excel or touch verified artist links.
+app.post('/api/catalog/preview', requireAuth, async (req, res) => {
+  try {
+    const edition = await discoverFestival(req.body?.url);
+    if (edition.endDate < new Date().toISOString().slice(0, 10)) {
+      return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
+    }
+    return res.json({ edition, publishEnabled: await canPublishCatalog() });
+  } catch (error) {
+    return res.status(422).json({ error: error.message });
+  }
+});
+
+app.post('/api/catalog/follow', requireAuth, async (req, res) => {
+  if (!PUBLISH_ENABLED) {
+    return res.status(503).json({ error: 'La publicación automática del catálogo no está configurada en Studio.' });
+  }
+  let source;
+  try { ({ source } = sourceProfile(req.body?.url)); }
+  catch (error) { return res.status(422).json({ error: error.message }); }
+  try {
+    if (!CATALOG_GITHUB_TOKEN) {
+      const { stdout } = await runFile('gh', ['workflow', 'run', catalogWorkflow, '--repo', catalogRepo,
+        '--ref', 'main', '--raw-field', 'source_url=' + source], { timeout: 10000, windowsHide: true });
+      const runId = /github\.com\/joseafd\/agendafest\/actions\/runs\/(\d+)/.exec(stdout)?.[1];
+      return res.status(202).json({ runUrl: runId ? 'https://github.com/' + catalogRepo + '/actions/runs/' + runId : catalogWorkflowUrl });
+    }
+    const response = await fetch('https://api.github.com/repos/joseafd/agendafest/actions/workflows/festival-catalog.yml/dispatches', {
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: 'Bearer ' + CATALOG_GITHUB_TOKEN,
+        'X-GitHub-Api-Version': '2026-03-10',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ref: 'main', inputs: { source_url: source }, return_run_details: true }),
+    });
+    if (!response.ok) return res.status(502).json({ error: 'GitHub no aceptó el alta (HTTP ' + response.status + '). Comprueba el permiso de Actions del catálogo.' });
+    const details = response.status === 200 ? await response.json() : null;
+    const runId = details?.workflow_run_id;
+    res.status(202).json({
+      runUrl: Number.isSafeInteger(runId) ? 'https://github.com/joseafd/agendafest/actions/runs/' + runId
+        : catalogWorkflowUrl,
+    });
+  } catch {
+    res.status(502).json({ error: 'No se pudo confirmar el alta en GitHub. Comprueba las ejecuciones antes de volver a enviarla.' });
+  }
 });
 
 // SSRF Secure Fetch test logic

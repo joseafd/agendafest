@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "id": "graspop-metal-meeting-2027",
+      "festivalId": "graspop-metal-meeting",
+      "name": "Graspop Metal Meeting",
+      "startDate": "2027-06-17",
+      "endDate": "2027-06-20",
+      "locality": "Dessel",
+      "venue": "Festival Park Stenehei",
+      "country": "BE",
+      "region": "Antwerpen",
+      "timezone": "Europe/Brussels",
+      "genres": [
+        "metal",
+        "rock"
+      ],
+      "source": "https://www.graspop.be/en",
+      "lineup": "https://www.graspop.be/en/line-up/list",
+      "evidence": {
+        "dates": "https://www.graspop.be/en/info/festival-essentials",
+        "location": "https://www.graspop.be/en/info/festival-essentials",
+        "region": "https://www.vlaanderen.be/organisaties/gemeente-dessel",
+        "genres": "https://www.graspop.be/en"
+      }
+    },
+    {
+      "id": "hellfest-2027",
+      "festivalId": "hellfest",
+      "name": "Hellfest",
+      "startDate": "2027-06-17",
+      "endDate": "2027-06-20",
+      "locality": "Clisson",
+      "venue": "",
+      "country": "FR",
+      "region": "Loire-Atlantique",
+      "timezone": "Europe/Paris",
+      "genres": [
+        "metal",
+        "rock",
+        "punk",
+        "hardcore"
+      ],
+      "source": "https://hellfest.fr/",
+      "lineup": "https://hellfest.fr/lineup",
+      "evidence": {
+        "dates": "https://hellfest.fr/",
+        "location": "https://hellfest.fr/",
+        "region": "https://www.insee.fr/fr/metadonnees/geographie/commune/44043-clisson",
+        "genres": "https://hellfest.fr/"
+      }
+    }
+  ]
+}
