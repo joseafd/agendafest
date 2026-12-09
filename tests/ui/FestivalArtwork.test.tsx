@@ -15,7 +15,7 @@ it('muestra el cartel del Resu 2027 y no lo reutiliza para 2026', () => {
   expect(screen.queryByRole('img')).toBeNull();
 });
 
-it('muestra la foto oficial de Calva Louise al fallar la imagen antigua y mantiene la tarjeta como acceso a la ficha', async () => {
+it('prioriza la foto oficial de Calva Louise sobre su logo y mantiene el acceso a la ficha', async () => {
   const name = 'CALVA LOUISE';
   const expected = getOfficialFestivalPhoto(name, resu.source)?.image;
   expect(expected).toContain('graspop.be');
@@ -27,8 +27,9 @@ it('muestra la foto oficial de Calva Louise al fallar la imagen antigua y mantie
   const panel = within(screen.getByRole('dialog', { name }));
   await panel.findByText(/Jess Allanic/);
   const image = panel.getByRole('figure').querySelector('img')!;
-  fireEvent.error(image);
   expect(image.getAttribute('src')).toBe(expected);
+  fireEvent.error(image);
+  expect(panel.getByRole('figure').querySelector('img')?.getAttribute('data-artwork-kind')).toBe('logo');
 });
 
 it('no toma una foto de un homónimo ni sustituye una imagen bloqueada en Studio', async () => {

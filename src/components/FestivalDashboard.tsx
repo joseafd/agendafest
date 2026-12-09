@@ -7,6 +7,7 @@ import { FilterDrawer } from './FilterDrawer';
 import { BandDetailModal } from './BandDetailModal';
 import { NewsView } from './NewsView';
 import { LineupView } from './LineupView';
+import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
 import { FavoriteConflictDialog } from './FavoriteConflictDialog';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Calendar, Map, ArrowLeft, Share2, Music, Image } from 'lucide-react';
@@ -112,7 +113,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<string[] | null>(null);
   const [visitCount, setVisitCount] = useState<number | null>(null);
-  const [nextFavImgError, setNextFavImgError] = useState<boolean>(false);
   const [pendingFavoriteConflict, setPendingFavoriteConflict] = useState<{
     candidate: Act;
     conflicts: ScheduleConflict[];
@@ -388,10 +388,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     return list[0];
   }, [days, favorites, currentTime, getActAbsoluteStartTime, edition.stages]);
 
-  useEffect(() => {
-    setNextFavImgError(false);
-  }, [nextFavoriteAct?.act?.id]);
-
   // Live indicators only make sense while the festival is taking place and
   // on the jornada that corresponds to the current time.
   const shouldShowLive = useMemo(() => {
@@ -627,6 +623,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           dayStartHour={edicionConfig.dayStartHour}
           editionStages={edition.stages}
           days={days}
+          editionId={edicionConfig.edicionId}
         />
       );
     } else {
@@ -877,22 +874,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
                   position: 'relative',
                 }}
               >
-                {!nextFavImgError ? (
-                  <img
-                    src={`./images/${nextFavoriteAct.act.band.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9\s-]/g, "").trim().replace(/[\s-]+/g, " ")}.jpg`}
-                    alt=""
-                    onError={() => setNextFavImgError(true)}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                    }}
-                  />
-                ) : (
-                  <span style={{ fontSize: '0.85rem', fontWeight: '800', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-display)' }}>
-                    {nextFavoriteAct.act.band.substring(0, 2).toUpperCase()}
-                  </span>
-                )}
+                <ScheduledArtworkForAct act={nextFavoriteAct.act} editionId={edicionConfig.edicionId} />
               </div>
 
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -1345,6 +1327,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           onToggleFavorite={handleToggleFavorite}
           onBackToHome={() => setActiveTab('home')}
           festivalName={edicionConfig.visibleName}
+          editionId={edicionConfig.edicionId}
           language={language}
         />
       )}

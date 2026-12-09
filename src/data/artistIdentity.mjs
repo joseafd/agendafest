@@ -34,7 +34,7 @@ export function scheduledArtistKey(name, spotifyUrl, editionId, actId) {
 
 export const artistFields = {
   displayName: ['Nombre visible', 150], title: ['Subtítulo', 180], description: ['Biografía', 8000],
-  country: ['Origen', 100], genre: ['Género', 150], imageUrl: ['Foto (URL directa)', 500],
+  country: ['Origen', 100], genre: ['Género', 150], imageUrl: ['Foto (URL directa)', 500], logoUrl: ['Logo oficial (URL directa)', 500],
   officialWebsite: ['Web oficial', 500], spotifyUrl: ['Spotify (artista)', 500], youtubeUrl: ['YouTube (vídeo o canal)', 500],
   instagramUrl: ['Instagram', 500], facebookUrl: ['Facebook', 500], tiktokUrl: ['TikTok', 500],
   xUrl: ['X', 500], bandcampUrl: ['Bandcamp', 500],

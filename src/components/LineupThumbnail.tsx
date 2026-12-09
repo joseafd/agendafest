@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArtistArtwork } from './ArtistArtwork';
+import { resolveAnnouncedBandProfile } from '../services/announcedBandProfiles';
+import type { CatalogArtistProfile } from '../services/festivalCatalog';
 
-export function LineupThumbnail({ src, width, height }: { src: string; width?: number; height?: number }) {
+interface ThumbnailProps {
+  name: string;
+  officialUrl: string;
+  profile?: CatalogArtistProfile;
+  src?: string;
+  width?: number;
+  height?: number;
+}
+
+export function LineupThumbnail(props: ThumbnailProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -19,8 +30,19 @@ export function LineupThumbnail({ src, width, height }: { src: string; width?: n
 
   return (
     <span ref={ref} className="af-catalog-artist-photo" aria-hidden="true">
-      {!failed && shouldLoad && <img src={src} alt="" width={width} height={height}
-        decoding="async" loading="lazy" onError={() => setFailed(true)} />}
+      {shouldLoad && <VisibleLineupArtwork {...props} />}
     </span>
   );
+}
+
+function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }: ThumbnailProps) {
+  const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; logoUrl?: string }>();
+  useEffect(() => {
+    let active = true;
+    void resolveAnnouncedBandProfile(name, officialUrl, profile, src, true).then(result => {
+      if (active) setVisual(result ?? {});
+    }).catch(() => { if (active) setVisual({}); });
+    return () => { active = false; };
+  }, [name, officialUrl, profile, src]);
+  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl]} logo={visual.logoUrl} width={width} height={height} /> : null;
 }

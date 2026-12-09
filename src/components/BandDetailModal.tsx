@@ -2,19 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Clock, Calendar, MapPin, PenTool } from 'lucide-react';
 import { BandDetailFrame } from './BandDetailFrame';
 import { BandProfile } from './BandProfile';
-import { applyArtistProfile, isArtistFieldSuppressed, loadArtistDirectory } from '../services/artistDirectory';
+import { ArtistArtwork } from './ArtistArtwork';
+import { scheduledPhotos } from '../utils/artistArtwork';
+import { applyArtistProfile, loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistRecord } from '../services/artistDirectory';
-
-// Convert band name to standardized uppercase filename
-const getBandImageName = (name: string): string => {
-  return name
-    .toUpperCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^A-Z0-9\s-]/g, "")
-    .trim()
-    .replace(/[\s-]+/g, " ");
-};
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
 import { getArtistSocialLinks } from '../data/artistSocialLinks';
 import { t } from '../utils/translations';
@@ -53,8 +44,6 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   suspended,
   language,
 }) => {
-  const imageName = act ? getBandImageName(act.band) : '';
-
   const [identity, setIdentity] = useState<{ act: Act; record?: ArtistRecord }>();
   useEffect(() => {
     if (!isOpen || !act) return;
@@ -136,9 +125,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
     return `${localizedWeekday} ${date} ${prep} ${localizedMonth}`;
   };
 
-  const localImage = imageName && `./images/${imageName}.jpg`;
-  const artwork = ready && !isArtistFieldSuppressed(record, 'imageUrl') && (profile.imageUrl || localImage)
-    ? <ScheduledArtistImage key={act.id + profile.imageUrl} primary={profile.imageUrl || localImage} fallback={localImage} /> : undefined;
+  const artwork = ready && <ArtistArtwork mode="detail" photos={scheduledPhotos(act, record, profile.imageUrl)} logo={record?.fields.logoUrl ?? undefined} />;
 
   return (
     <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
@@ -352,8 +339,3 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
     </BandDetailFrame>
   );
 };
-
-function ScheduledArtistImage({ primary, fallback }: { primary: string; fallback: string }) {
-  const [url, setUrl] = useState(primary);
-  return url ? <img src={url} alt="" decoding="async" onError={() => setUrl(url !== fallback ? fallback : '')} /> : null;
-}

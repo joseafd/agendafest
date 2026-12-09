@@ -5,6 +5,7 @@ import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPrev
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, readFestivalCatalog } from '../../src/services/festivalCatalog';
 import type { CatalogEntry } from '../../src/services/festivalCatalog';
 import seed from '../../src/data/festivalCatalogSeed.json';
+import { loadArtistDirectory } from '../../src/services/artistDirectory';
 
 vi.mock('../../src/data/catalogArtistPhotos.json', () => ({ default: [
   {
@@ -115,7 +116,8 @@ describe('Catálogo automático', () => {
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('carga solo las fotos visibles, mantiene la imagen local aprobada y no copia una foto al homónimo', () => {
+  it('carga solo las imágenes visibles, mantiene la foto aprobada y no copia una foto al homónimo', async () => {
+    await loadArtistDirectory();
     const callbacks: IntersectionObserverCallback[] = [];
     vi.stubGlobal('IntersectionObserver', class {
       observe = vi.fn();
@@ -127,19 +129,19 @@ describe('Catálogo automático', () => {
       { name: 'Arch Enemy', url: 'https://www.graspop.be/en/bands/arch-enemy' },
       { name: 'Converge', url: 'https://www.graspop.be/en/bands/converge' },
       { name: 'Arch Enemy', url: 'https://www.graspop.be/en/bands/a-different-arch-enemy' },
+      { name: 'Calva Louise', url: 'https://www.graspop.be/en/bands/calva-louise' },
     ], updates: [] } };
     const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
-    const reportVisibility = (ratio: number, index = 0) => act(() => callbacks[index](
-      [{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry],
-      {} as IntersectionObserver,
-    ));
+    const reportVisibility = (ratio: number, index = 0) => act(async () => {
+      callbacks[index]([{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
 
-    expect(callbacks).toHaveLength(2);
+    expect(callbacks).toHaveLength(4);
     expect(thumbnail()).toBeNull();
-    reportVisibility(0.05);
+    await reportVisibility(0.05);
     expect(thumbnail()).toBeNull();
-    reportVisibility(0.2);
+    await reportVisibility(0.2);
     expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/fixture-approved-v1.jpg');
     const tile = thumbnail()?.closest('button');
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
@@ -151,14 +153,18 @@ describe('Catálogo automático', () => {
     fireEvent.error(thumbnail()!);
     expect(thumbnail()).toBeNull();
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
-    reportVisibility(0.2, 1);
-    expect(container.querySelector('.af-catalog-artist-photo img')?.getAttribute('src')).toContain('graspop.be');
+    await reportVisibility(0.2, 1);
+    expect(container.querySelector('.af-catalog-artist-photo img[src="./icon.svg"]')).toBeTruthy();
+    await reportVisibility(0.2, 2);
+    expect(screen.getByRole('button', { name: 'Calva Louise' }).querySelector('img')?.getAttribute('src')).toContain('graspop.be');
+    await reportVisibility(0.2, 3);
+    expect(screen.getByRole('button', { name: 'Converge' }).querySelector('img')?.getAttribute('src')).toBe('./icon.svg');
     expect(container.querySelector('img[src*="fixture-unapproved"]')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Lista' }));
     expect(thumbnail()).toBeNull();
     expect(container.querySelector('.af-catalog-artist-photo img')).toBeNull();
-    expect(callbacks).toHaveLength(2);
+    expect(callbacks).toHaveLength(4);
     expect(screen.getAllByRole('button', { name: 'Arch Enemy' })).toHaveLength(2);
   });
 

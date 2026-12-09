@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
 import type { Language } from '../utils/translations';
+import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
+import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 
 interface LineupViewProps {
   days: FestivalDay[];
@@ -13,44 +15,9 @@ interface LineupViewProps {
   onToggleFavorite: (id: string, event?: React.MouseEvent) => void;
   onBackToHome: () => void;
   festivalName: string;
+  editionId?: string;
   language: Language;
 }
-
-const normalizeBandImageName = (band: string) => band
-  .toUpperCase()
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/[^A-Z0-9\s-]/g, '')
-  .trim()
-  .replace(/[\s-]+/g, ' ');
-
-const LineupImage: React.FC<{ act: Act }> = ({ act }) => {
-  const localImage = `./images/${normalizeBandImageName(act.band)}.jpg`;
-  const candidates = [act.bio?.imageUrl, localImage, './icon.svg'].filter(Boolean) as string[];
-  const [candidateIndex, setCandidateIndex] = useState(0);
-  const isAppLogo = candidateIndex === candidates.length - 1;
-
-  useEffect(() => setCandidateIndex(0), [act.id]);
-
-  return (
-    <img
-      src={candidates[Math.min(candidateIndex, candidates.length - 1)]}
-      alt={act.band}
-      loading="lazy"
-      onError={() => setCandidateIndex((current) => Math.min(current + 1, candidates.length - 1))}
-      style={{
-        width: '100%',
-        height: '100%',
-        objectFit: isAppLogo ? 'contain' : 'cover',
-        padding: isAppLogo ? '22%' : 0,
-        background: isAppLogo
-          ? 'radial-gradient(circle at center, rgba(255, 0, 60, 0.16), #08090d 68%)'
-          : '#11141a',
-        display: 'block',
-      }}
-    />
-  );
-};
 
 export const LineupView: React.FC<LineupViewProps> = ({
   days,
@@ -62,9 +29,11 @@ export const LineupView: React.FC<LineupViewProps> = ({
   onToggleFavorite,
   onBackToHome,
   festivalName,
+  editionId,
   language,
 }) => {
   const [selectedStage, setSelectedStage] = useState('ALL');
+  const directory = useScheduledArtistDirectory();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const selectedDay = days.find((day) => day.id === selectedDayId) || days[0];
 
@@ -163,7 +132,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 aria-label={`${act.band}, ${act.start}–${act.end}${selectedStage === 'ALL' ? `, ${act.stage}` : ''}`}
                 aria-haspopup="dialog"
               >
-                <LineupImage act={act} />
+                <ScheduledArtistArtwork act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
                 <span className="lineup-card-shade" />
                 <span className="lineup-card-copy">
                   <strong>{act.band}</strong>

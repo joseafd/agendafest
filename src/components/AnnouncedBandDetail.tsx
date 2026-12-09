@@ -3,7 +3,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { resolveAnnouncedBandProfile } from '../services/announcedBandProfiles';
 import type { Language } from '../utils/translations';
 import { BandDetailExternalLink, BandDetailFrame } from './BandDetailFrame';
-import { ArtistProfileImage, BandProfile } from './BandProfile';
+import { BandProfile } from './BandProfile';
+import { ArtistArtwork } from './ArtistArtwork';
 import type { BandProfileData } from './BandProfile';
 import type { CatalogArtistProfile } from '../services/festivalCatalog';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
@@ -32,13 +33,11 @@ export function AnnouncedBandDetail({ band, festival, language, onClose }: {
   useEffect(() => {
     let active = true;
     void resolveAnnouncedBandProfile(name, url, officialProfile, photo).then(result => {
-      if (active) setProfile(result);
-    }).catch(() => { /* Keep the official source available when enrichment is not available. */ });
+      if (active) setProfile(result ?? {});
+    }).catch(() => { if (active) setProfile({}); });
     return () => { active = false; };
   }, [name, url, officialProfile, photo]);
-  const artwork = profile?.imageUrl
-    ? <ArtistProfileImage key={profile.imageUrl + '|' + profile.fallbackImageUrl} src={profile.imageUrl} fallback={profile.fallbackImageUrl} />
-    : undefined;
+  const artwork = profile && <ArtistArtwork mode="detail" photos={[profile.imageUrl, profile.fallbackImageUrl]} logo={profile.logoUrl} />;
   return (
     <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}>
       <BandProfile profile={profile} language={language} />
@@ -59,9 +58,9 @@ export function AnnouncedBandList({ artists, festival, language }: {
       <ul className="af-announced-artists" role="list">
         {artists.map(artist => {
           const src = getOfficialFestivalPhoto(artist.name, artist.source.url)?.image;
-          return <li key={JSON.stringify([artist.name, artist.source.url])} className={src ? 'af-announced-card-with-photo' : undefined}>
+          return <li key={JSON.stringify([artist.name, artist.source.url])} className="af-announced-card-with-photo">
             <button type="button" className="af-announced-band-button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
-              {src && <LineupThumbnail key={src} src={src} />}
+              <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} />
               <span className="af-announced-card-name">{artist.name}<ArrowRight size={16} aria-hidden="true" /></span>
             </button>
           </li>;

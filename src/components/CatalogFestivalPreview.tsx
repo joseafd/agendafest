@@ -155,9 +155,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                   const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
                   const src = layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.url)?.image) : undefined;
                   return (
-                    <li key={artist.url} className={src ? 'af-catalog-artist-with-photo' : undefined}>
+                    <li key={artist.url} className={layout === 'grid' ? 'af-catalog-artist-with-photo' : undefined}>
                       <button type="button" aria-haspopup="dialog" onClick={() => setSelectedArtist(artist)}>
-                        {src && <LineupThumbnail key={src} src={src} width={photo?.width} height={photo?.height} />}
+                        {layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.url} profile={artist.profile}
+                          src={src} width={photo?.width} height={photo?.height} />}
                         <span className="af-catalog-artist-name">{artist.name}<ArrowRight size={16} aria-hidden="true" /></span>
                       </button>
                     </li>

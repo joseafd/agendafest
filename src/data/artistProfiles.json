@@ -474,7 +474,7 @@
         "description": "All For Metal es una banda de reciente formación que apuesta por un heavy metal épico y lleno de energía. Su propuesta busca recuperar la esencia de los himnos de metal de los años ochenta, combinando estribillos pegadizos con una producción moderna y contundente. La banda se centra en transmitir pasión por el género, creando música diseñada para disfrutarse en estadios y festivales. A pesar de su corta trayectoria, han captado la atención del público internacional con un sonido directo que celebra la camaradería y la tradición del metal puro. Son una apuesta vibrante en la escena actual.",
         "country": "Alemania",
         "genre": "Heavy metal",
-        "imageUrl": "https://allformetal.com/wp-content/uploads/2023/02/afm-logo.png",
+        "logoUrl": "https://allformetal.com/wp-content/uploads/2023/02/afm-logo.png",
         "officialWebsite": "https://allformetal.com/",
         "spotifyUrl": "https://open.spotify.com/artist/7pwIx2j4SX0cLAgPrIkv27",
         "youtubeUrl": "https://www.youtube.com/channel/UCs4Z4-R7T7d4k6W4T8I6e_w",
@@ -1036,7 +1036,7 @@
         "description": "Avantasia es un superproyecto de metal creado por Tobias Sammet, vocalista de Edguy, en el año 1999. Es reconocido por su enfoque en óperas rock que cuentan historias conceptuales complejas, acompañadas por una producción musical grandilocuente. A lo largo de su extensa trayectoria, ha contado con la colaboración de numerosos artistas de renombre mundial del género heavy metal. Su estilo combina elementos del power metal, metal progresivo y sinfónico, logrando un sonido distintivo que ha cautivado a audiencias globales. La banda se caracteriza por sus giras monumentales y lanzamientos discográficos que definen la esencia del metal conceptual moderno.",
         "country": "Alemania",
         "genre": "Metal sinfónico",
-        "imageUrl": "https://www.avantasia.net/assets/images/logo.png",
+        "logoUrl": "https://www.avantasia.net/assets/images/logo.png",
         "officialWebsite": "https://www.avantasia.net/",
         "spotifyUrl": "https://open.spotify.com/artist/1Ih0fEQQsy9EeAJbYEeQRa",
         "youtubeUrl": "https://www.youtube.com/channel/UC-dD4h8Wd9h2j9qBf9dM_3g",
@@ -2111,7 +2111,7 @@
         "description": "Calva Louise es una banda de rock alternativo con base en el Reino Unido que ha destacado por su sonido ecléctico y vanguardista. Liderada por Jess Allanic, el grupo fusiona elementos de rock, punk y música electrónica con una estética futurista inspirada en el cyberpunk. Su propuesta destaca por composiciones creativas que rompen las barreras convencionales del género, apoyadas por una energía explosiva en sus presentaciones. Han logrado construir una identidad propia dentro de la escena independiente, siendo reconocidos por su constante experimentación sonora y un estilo visual distintivo que acompaña sus intensas y modernas narrativas musicales.",
         "country": "Reino Unido",
         "genre": "Rock alternativo",
-        "imageUrl": "https://calvalouise.com/images/logo.png",
+        "logoUrl": "https://calvalouise.com/images/logo.png",
         "officialWebsite": "https://calvalouise.com/",
         "spotifyUrl": "https://open.spotify.com/artist/02nZLQtQ4vL5iHyp6atBrh",
         "youtubeUrl": "https://www.youtube.com/channel/UCX5nO4iN5zQZpM4qXJq8GZw",
@@ -2805,8 +2805,10 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": [],
-      "fields": {}
+      "locked": ["logoUrl"],
+      "fields": {
+        "logoUrl": "https://www.crisixband.com/wp-content/uploads/2026/05/crisix-logotip2.png"
+      }
     },
     {
       "id": "af-2f705037e0bb7f037e33",
@@ -3415,7 +3417,7 @@
         "description": "Debler Siddharta es una banda española de metal sinfónico que destaca por su capacidad para crear atmósferas épicas y melódicas. Con una trayectoria marcada por la constante evolución, el grupo ha logrado fusionar la grandiosidad de los arreglos orquestales con una base de metal moderno, logrando un sonido distintivo en la escena nacional. Sus letras y composiciones suelen estar influenciadas por conceptos fantásticos y emocionales, lo que los convierte en una propuesta atractiva para los seguidores del metal melódico. Con cada nuevo lanzamiento, la banda reafirma su compromiso con la calidad sonora y una puesta en escena cuidada.",
         "country": "España",
         "genre": "Metal sinfónico",
-        "imageUrl": "https://deblermusic.com/wp-content/uploads/2021/01/debler-logo.png",
+        "logoUrl": "https://deblermusic.com/wp-content/uploads/2021/01/debler-logo.png",
         "officialWebsite": "https://deblermusic.com/",
         "spotifyUrl": "https://open.spotify.com/artist/0q62AwUaXIWWFrQEP7LzLF",
         "youtubeUrl": "https://www.youtube.com/channel/UC1Y2U1c1ZzG1Q6k2Y1o_5kA",
@@ -3611,7 +3613,7 @@
         "description": "Destruction es una de las bandas más influyentes y veteranas del thrash metal alemán, formada en 1982. Junto a bandas como Kreator y Sodom, forman parte del legendario Big Teutonic 4, pilares fundamentales de este subgénero del metal. Con una carrera que abarca más de cuatro décadas, Destruction se ha mantenido fiel a sus raíces agresivas y rápidas, influyendo a innumerables bandas de metal extremo alrededor del mundo. Su música es cruda, directa y potente, manteniendo un legado sólido que sigue vigente en la escena actual gracias a sus intensas giras y lanzamientos constantes.",
         "country": "Alemania",
         "genre": "Thrash metal",
-        "imageUrl": "https://destruction.de/wp-content/uploads/2021/04/destruction-logo.png",
+        "logoUrl": "https://destruction.de/wp-content/uploads/2021/04/destruction-logo.png",
         "officialWebsite": "https://destruction.de/",
         "spotifyUrl": "https://open.spotify.com/artist/5d6KI8frPEo3qGsIL8Sak2",
         "youtubeUrl": "https://www.youtube.com/channel/UCmS-G6h_gS85kM9J14e7t8g",
@@ -5373,7 +5375,7 @@
         "description": "Grave es una banda fundamental en la historia del death metal sueco, formada en 1986. Conocidos por su sonido crudo, pesado y su afinación grave característica, han definido el género desde los años 90 con álbumes emblemáticos como Into the Grave. A lo largo de su carrera, han mantenido un estilo visceral que influenció a incontables grupos de la escena extrema. A pesar de los cambios en su formación, el grupo sigue siendo un pilar fundamental en festivales internacionales, manteniendo su integridad artística y su legado como pioneros del sonido de Estocolmo dentro del metal extremo global.",
         "country": "Suecia",
         "genre": "Death metal",
-        "imageUrl": "https://www.grave.se/wp-content/uploads/2020/02/Grave_Logo_White.png",
+        "logoUrl": "https://www.grave.se/wp-content/uploads/2020/02/Grave_Logo_White.png",
         "officialWebsite": "https://www.grave.se/",
         "spotifyUrl": "https://open.spotify.com/artist/4tLl5v2G90scM0pW6hvPU5",
         "youtubeUrl": "https://www.youtube.com/watch?v=_nzVxcC07lk",
@@ -5721,7 +5723,7 @@
         "description": "Harakiri for the Sky es un grupo austríaco formado en 2011 que destaca en la escena del post-black metal. Su propuesta musical combina la agresividad propia del black metal con melodías melancólicas y atmósferas envolventes, creando un sonido distintivo que resuena profundamente con sus oyentes. Las letras, centradas en la introspección y la desesperación, se fusionan con complejas estructuras instrumentales para ofrecer una experiencia auditiva intensa. Han ganado gran reconocimiento internacional gracias a sus álbumes conceptuales de larga duración, estableciéndose como figuras clave dentro del movimiento post-metal atmosférico contemporáneo, tanto en grabaciones como en sus presentaciones en vivo.",
         "country": "Austria",
         "genre": "Post-black metal",
-        "imageUrl": "https://www.harakiriforthesky.com/wp-content/uploads/2020/05/hfts-logo.jpg",
+        "logoUrl": "https://www.harakiriforthesky.com/wp-content/uploads/2020/05/hfts-logo.jpg",
         "officialWebsite": "https://www.harakiriforthesky.com/",
         "spotifyUrl": "https://open.spotify.com/artist/58KBq6qkQnfWYRqCjffQQq",
         "youtubeUrl": "https://www.youtube.com/channel/UCRz2Vn8x57X_tX3Z_P2R15A",
@@ -7070,8 +7072,10 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": [],
-      "fields": {}
+      "locked": ["logoUrl"],
+      "fields": {
+        "logoUrl": "https://images.squarespace-cdn.com/content/v1/61b1dc33e789b041e8bcf970/a820b99e-1305-45f2-bf62-f93d13461893/LOGO+copy.png?format=500w"
+      }
     },
     {
       "id": "af-788b3296da6784a35d6f",
@@ -7469,8 +7473,10 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": [],
-      "fields": {}
+      "locked": ["logoUrl"],
+      "fields": {
+        "logoUrl": "https://cdn.cspt.io/leprous.net/uploads/2024/05/04115747/LEPROUS-logo-2024-NEW.png"
+      }
     },
     {
       "id": "af-ee8427d0b230c073bfed",
@@ -7660,7 +7666,7 @@
         "description": "Lordi es una banda finlandesa de hard rock formada en 1992, mundialmente reconocida por sus elaborados trajes de monstruos y sus impactantes puestas en escena durante sus conciertos. Alcanzaron la fama internacional en 2006 al ganar el Festival de la Canción de Eurovisión con su éxito 'Hard Rock Hallelujah', convirtiéndose en un fenómeno cultural. Su estilo musical bebe directamente del rock de los años ochenta, incorporando letras inspiradas en el cine de terror. Con una discografía extensa y una estética inconfundible, la banda ha mantenido su relevancia en la escena del metal internacional durante décadas.",
         "country": "Finlandia",
         "genre": "Hard rock",
-        "imageUrl": "https://www.lordi.fi/wp-content/uploads/2021/05/lordi-logo.png",
+        "logoUrl": "https://www.lordi.fi/wp-content/uploads/2021/05/lordi-logo.png",
         "officialWebsite": "https://www.lordi.fi/",
         "spotifyUrl": "https://open.spotify.com/artist/14SgKNlOCKAI0PfRD1HnWh",
         "youtubeUrl": "https://www.youtube.com/channel/UC1sC5W56U57S7sR9uLpQ4Lg",
@@ -7892,7 +7898,7 @@
         "description": "Malevolence es una banda británica originaria de Sheffield, destacada por su potente mezcla de metalcore, hardcore y thrash metal. Desde su formación, se han ganado una reputación por su sonido agresivo y su intensa presencia en directo. La banda ha evolucionado constantemente, refinando un estilo que equilibra riffs técnicos con una actitud directa y cruda. Su capacidad para conectar con el público mediante una energía desbordante los ha llevado a los escenarios más importantes de la música pesada a nivel global, consolidándose como referentes indiscutibles del metal moderno.",
         "country": "Reino Unido",
         "genre": "Metalcore",
-        "imageUrl": "https://mlvst.com/cdn/shop/files/Malevolence_Logo_White.png",
+        "logoUrl": "https://mlvst.com/cdn/shop/files/Malevolence_Logo_White.png",
         "officialWebsite": "https://mlvst.com/",
         "spotifyUrl": "https://open.spotify.com/artist/7KFv5Cni7kseXWHJnnejXk",
         "youtubeUrl": "https://www.youtube.com/watch?v=S3nB43Z9_oE",
@@ -9790,7 +9796,7 @@
         "description": "Primal Fear es una banda alemana formada en 1997 por Ralf Scheepers y Mat Sinner. Desde sus inicios, se han consolidado como uno de los referentes indiscutibles del power metal y heavy metal tradicional. Su estilo se distingue por riffs potentes, una base rítmica sólida y la inconfundible voz aguda de Scheepers. A lo largo de su carrera, han lanzado numerosos álbumes que destacan por su sonido técnico y profesional, manteniendo siempre la esencia clásica del metal europeo. Son reconocidos por sus giras internacionales constantes y su contribución innegable al desarrollo del power metal moderno.",
         "country": "Alemania",
         "genre": "Power metal",
-        "imageUrl": "https://www.primalfear.de/wp-content/uploads/2020/09/pf-logo.png",
+        "logoUrl": "https://www.primalfear.de/wp-content/uploads/2020/09/pf-logo.png",
         "officialWebsite": "https://www.primalfear.de/",
         "spotifyUrl": "https://open.spotify.com/artist/1yfiDL3YUEJlQCgb5Pun6g",
         "youtubeUrl": "https://www.youtube.com/channel/UCCt4162P1T1J39L8Y-N9t1A",
@@ -11183,7 +11189,7 @@
         "description": "Soziedad Alkoholika es un grupo de Vitoria formado en 1988, consolidado como una de las bandas más influyentes del rock duro en España. Su estilo musical mezcla agresividad con letras incisivas centradas en temáticas políticas, sociales y anticlericales. A lo largo de tres décadas, han superado censuras y polémicas, manteniendo siempre una legión de seguidores incondicionales. Con discos fundamentales como 'Polvo en los ojos' o 'Dirección propia', han girado internacionalmente llevando su sonido crudo y potente, posicionándose como un referente indispensable dentro del panorama del metal estatal gracias a su integridad creativa y profesional.",
         "country": "España",
         "genre": "Crossover thrash",
-        "imageUrl": "https://www.soziedadalkoholika.com/wp-content/uploads/2023/10/SA-Logo.jpg",
+        "logoUrl": "https://www.soziedadalkoholika.com/wp-content/uploads/2023/10/SA-Logo.jpg",
         "officialWebsite": "https://www.soziedadalkoholika.com/",
         "spotifyUrl": "https://open.spotify.com/artist/2S5OOMthdyp3Qu4IbTGAQ3",
         "youtubeUrl": "https://www.youtube.com/@SoziedadAlkoholika",

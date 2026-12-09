@@ -9,6 +9,7 @@ import type { BandProfileIconName } from './BandProfileIcon';
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
   displayName?: string;
   bandcampUrl?: string;
+  logoUrl?: string;
 };
 
 const copy = {
@@ -39,11 +40,6 @@ function getYouTubeVideo(url?: string) {
   } catch {
     return null;
   }
-}
-
-export function ArtistProfileImage({ src, fallback }: { src: string; fallback?: string }) {
-  const [active, setActive] = useState(src);
-  return active ? <img alt="" src={active} decoding="async" onError={() => setActive(fallback && active !== fallback ? fallback : '')} /> : null;
 }
 
 export function BandProfile({ profile, language }: { profile?: BandProfileData; language: Language }) {

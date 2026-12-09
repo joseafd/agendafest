@@ -1,6 +1,8 @@
 import React from 'react';
 import { Clock, MapPin } from 'lucide-react';
 import type { Act, StageConfig, FestivalDay } from '../data/festivalData';
+import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
+import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 
 const getStageGlassStyle = (color: string, isPlayingNow: boolean, isFavorite: boolean) => {
   let hex = color.replace('#', '');
@@ -38,6 +40,7 @@ interface HoursViewProps {
   dayStartHour: number;
   editionStages: StageConfig[];
   days: FestivalDay[];
+  editionId?: string;
 }
 
 export const HoursView: React.FC<HoursViewProps> = ({
@@ -52,12 +55,9 @@ export const HoursView: React.FC<HoursViewProps> = ({
   dayStartHour,
   editionStages,
   days,
+  editionId,
 }) => {
-  const [imgErrors, setImgErrors] = React.useState<Record<string, boolean>>({});
-
-  const handleImgError = (id: string) => {
-    setImgErrors((prev) => ({ ...prev, [id]: true }));
-  };
+  const directory = useScheduledArtistDirectory();
 
   const getDayLabelForActId = (actId: string): string => {
     const datePart = actId.substring(0, 10);
@@ -154,9 +154,6 @@ export const HoursView: React.FC<HoursViewProps> = ({
                   const stageColor = stageObj ? stageObj.color : '#ffffff';
                   const glassStyle = getStageGlassStyle(stageColor, isPlayingNow, isFavorite);
 
-                  const normalizedBandName = act.band.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9\s-]/g, "").trim().replace(/[\s-]+/g, " ");
-                  const imageUrl = act.bio?.imageUrl || `./images/${normalizedBandName}.jpg`;
-
                   return (
                     <div
                       key={act.id}
@@ -194,23 +191,7 @@ export const HoursView: React.FC<HoursViewProps> = ({
                             border: '1px solid rgba(255, 255, 255, 0.15)',
                           }}
                         >
-                          {!imgErrors[act.id] ? (
-                            <img
-                              src={imageUrl}
-                              alt=""
-                              onError={() => handleImgError(act.id)}
-                              loading="lazy"
-                              style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover',
-                              }}
-                            />
-                          ) : (
-                            <span style={{ fontSize: '0.85rem', fontWeight: '800', color: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-display)' }}>
-                              {act.band.substring(0, 2).toUpperCase()}
-                            </span>
-                          )}
+                          <ScheduledArtistArtwork compact act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1, overflow: 'hidden' }}>
