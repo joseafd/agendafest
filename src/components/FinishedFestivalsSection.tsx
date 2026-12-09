@@ -69,6 +69,7 @@ export const FinishedFestivalsSection: React.FC<FinishedFestivalsSectionProps> =
         {finishedEditions.length > 2 && (
           <button
             onClick={onOpenAllFinishedModal}
+            aria-haspopup="dialog"
             style={{
               background: 'none',
               border: 'none',
@@ -85,15 +86,7 @@ export const FinishedFestivalsSection: React.FC<FinishedFestivalsSectionProps> =
         )}
       </div>
 
-      {/* Grid of finished festivals */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-          gap: '12px',
-          width: '100%',
-        }}
-      >
+      <div className="af-home-poster-rail af-home-poster-grid">
         {displayedFinished.map(ed => (
           <FestivalCard
             key={ed.config.edicionId}

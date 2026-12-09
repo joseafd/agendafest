@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FestivalEdition } from '../../src/data/festivalData';
 import { GlobalHome } from '../../src/components/GlobalHome';
@@ -191,28 +191,42 @@ describe('Explorar y seguir festivales', () => {
 });
 
 describe('Próximos festivales', () => {
+  const dialogPrototype = window.HTMLDialogElement.prototype;
+  const dialogPolyfills = {
+    showModal(this: HTMLDialogElement) { this.open = true; },
+    close(this: HTMLDialogElement) { this.open = false; },
+  };
+  const polyfilledMethods = (Object.keys(dialogPolyfills) as (keyof typeof dialogPolyfills)[])
+    .filter(method => typeof dialogPrototype[method] !== 'function');
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 7, 4, 12, 0, 0));
     window.localStorage.clear();
+    // jsdom does not implement native modal dialogs.
+    for (const method of polyfilledMethods) {
+      Object.defineProperty(dialogPrototype, method, { configurable: true, value: dialogPolyfills[method] });
+    }
   });
 
   afterEach(() => {
+    cleanup();
+    for (const method of polyfilledMethods) Reflect.deleteProperty(dialogPrototype, method);
     vi.useRealTimers();
   });
 
-  it('excluye los festivales finalizados del modal Ver todos', async () => {
+  it('muestra carteles vigentes en Ver todos, excluye finalizados y permite abrir una ficha', () => {
     const festivalEditions = [
       makeEdition('festival-finalizado-2026', 'Festival finalizado', '2026-07-01', '2026-07-03'),
       makeEdition('festival-en-curso-2026', 'Festival en curso', '2026-08-03', '2026-08-05'),
-      makeEdition('festival-proximo-a-2026', 'Festival próximo A', '2026-08-10', '2026-08-11'),
+      makeEdition('roadburn-2027', 'Roadburn 2027', '2027-04-15', '2027-04-18'),
       makeEdition('festival-proximo-b-2026', 'Festival próximo B', '2026-09-10', '2026-09-11'),
     ];
 
+    const selectEdition = vi.fn();
     render(
       <GlobalHome
         editions={festivalEditions}
-        onSelectEdition={vi.fn()}
+        onSelectEdition={selectEdition}
         language="es"
         onChangeLanguage={vi.fn()}
       />,
@@ -222,9 +236,25 @@ describe('Próximos festivales', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Próximos festivales' });
     expect(within(dialog).getByText('Festival en curso')).toBeTruthy();
-    expect(within(dialog).getByText('Festival próximo A')).toBeTruthy();
+    expect(within(dialog).getByText('Roadburn 2027')).toBeTruthy();
     expect(within(dialog).getByText('Festival próximo B')).toBeTruthy();
     expect(within(dialog).queryByText('Festival finalizado')).toBeNull();
+    const roadburn = within(dialog).getByRole('button', { name: /^Roadburn 2027\./ });
+    expect(roadburn.querySelector('img')?.getAttribute('src')).toMatch(/roadburn\.com/);
+    expect(roadburn.querySelector('img')?.getAttribute('loading')).toBe('lazy');
+    fireEvent.click(roadburn);
+    expect(selectEdition).toHaveBeenCalledWith('roadburn-2027');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('permite cerrar la lista de carteles sin abrir una ficha', () => {
+    const selectEdition = vi.fn();
+    render(<GlobalHome editions={[makeEdition('roadburn-2027', 'Roadburn 2027', '2027-04-15', '2027-04-18')]}
+      onSelectEdition={selectEdition} language="es" onChangeLanguage={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ver todos' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(selectEdition).not.toHaveBeenCalled();
   });
 
   it('presenta hasta cuatro festivales vigentes o futuros, en orden de fecha', () => {

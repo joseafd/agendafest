@@ -4,11 +4,13 @@ import { FestivalExplorer } from './FestivalExplorer';
 import { MyFestivalsSection } from './MyFestivalsSection';
 import { ContinueAgendaSection } from './ContinueAgendaSection';
 import { UpcomingFestivalsSection } from './UpcomingFestivalsSection';
+import { FestivalPosterListDialog } from './FestivalPosterListDialog';
 import { PreferredFestivalSection } from './PreferredFestivalSection';
 import type { FestivalHomeDestination } from './PreferredFestivalSection';
 import { PwaInstallModal } from './PwaInstallModal';
 import { NewsView } from './NewsView';
 import type { Language } from '../utils/translations';
+import { t } from '../utils/translations';
 import type { FestivalEdition } from '../data/festivalData';
 import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
@@ -41,6 +43,11 @@ const tabCopy = {
   es: ['Portada', 'Explorar', 'Tu festival'],
   en: ['Home', 'Explore', 'Your festival'],
   fr: ['Accueil', 'Explorer', 'Ton festival'],
+};
+const posterListCopy = {
+  es: { finished: 'Festivales finalizados' },
+  en: { finished: 'Past festivals' },
+  fr: { finished: 'Festivals terminés' },
 };
 
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
@@ -239,6 +246,13 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
 
   const [navigationLabel, exploreLabel, personalLabel] = tabCopy[language];
   const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
+  const posterList = activeSelectorModal === 'upcoming'
+    ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
+    : activeSelectorModal === 'finished'
+      ? { title: posterListCopy[language].finished, editions: finishedEditions }
+      : activeSelectorModal === 'myFestivals'
+        ? { title: t(language, 'myFestivals'), editions: allMyEditions }
+        : null;
 
   return (
     <div className={`af-home-page af-programme-home${preferredEdition ? '' : ' af-home--discovery'} animate-fade-in`}>
@@ -336,8 +350,11 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
         language={language}
       />
 
-      {/* Selector Modal (when multiple editions have favs or when selecting map/news without last opened) */}
-      {activeSelectorModal && (
+      {posterList && <FestivalPosterListDialog {...posterList} language={language}
+        onSelect={handleSelectEditionFromModal} onDismiss={() => setActiveSelectorModal(null)} />}
+
+      {/* Quick access selector, separate from poster browsing. */}
+      {activeSelectorModal && !posterList && (
         <div
           onClick={() => setActiveSelectorModal(null)}
           style={{
@@ -361,9 +378,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
-            aria-label={activeSelectorModal === 'upcoming'
-              ? (language === 'es' ? 'Próximos festivales' : language === 'en' ? 'Upcoming Festivals' : 'Festivals à venir')
-              : undefined}
             style={{
               width: '100%',
               maxWidth: '360px',
@@ -385,12 +399,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
                   ? (language === 'es' ? 'Selecciona una agenda' : language === 'en' ? 'Select a schedule' : 'Sélectionner un agenda')
                   : activeSelectorModal === 'map'
                   ? (language === 'es' ? 'Selecciona un mapa' : language === 'en' ? 'Select a map' : 'Sélectionner un plan')
-                  : activeSelectorModal === 'finished'
-                  ? (language === 'es' ? 'Festivales finalizados' : language === 'en' ? 'Past Festivals' : 'Festivals terminés')
-                  : activeSelectorModal === 'myFestivals'
-                  ? (language === 'es' ? 'Mis festivales favoritos' : language === 'en' ? 'My Favorite Festivals' : 'Mes festivals favoris')
-                  : activeSelectorModal === 'upcoming'
-                  ? (language === 'es' ? 'Próximos festivales' : language === 'en' ? 'Upcoming Festivals' : 'Festivals à venir')
                   : (language === 'es' ? 'Selecciona un festival' : language === 'en' ? 'Select a festival' : 'Sélectionner un festival')
                 }
               </h4>
@@ -409,12 +417,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
                 let list = editions;
                 if (activeSelectorModal === 'agenda') {
                   list = editionsWithFavs;
-                } else if (activeSelectorModal === 'finished') {
-                  list = finishedEditions;
-                } else if (activeSelectorModal === 'myFestivals') {
-                  list = allMyEditions;
-                } else if (activeSelectorModal === 'upcoming') {
-                  list = upcomingEditions;
                 }
                 return list.map((ed) => (
                   <button
@@ -437,12 +439,10 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
                     }}
                     className="btn-interactive"
                   >
-                    {activeSelectorModal === 'agenda' || activeSelectorModal === 'myFestivals' ? (
+                    {activeSelectorModal === 'agenda' ? (
                       <Calendar size={16} color="#ff2a85" />
                     ) : activeSelectorModal === 'map' ? (
                       <Map size={16} color="#e67e22" />
-                    ) : activeSelectorModal === 'finished' ? (
-                      <Calendar size={16} color="#94a3b8" />
                     ) : (
                       <Newspaper size={16} color="#2b8be3" />
                     )}

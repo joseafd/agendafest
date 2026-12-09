@@ -82,6 +82,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
         {myActiveOrFutureEditions.length > 2 && (
           <button
             onClick={onShowAll}
+            aria-haspopup="dialog"
             style={{
               background: 'none',
               border: 'none',
@@ -136,15 +137,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
           </button>
         </div>
       ) : (
-        /* Grid Display (up to 2 cards) */
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-            gap: '12px',
-            width: '100%',
-          }}
-        >
+        <div className="af-home-poster-rail af-home-poster-grid">
           {displayedMyFestivals.map(ed => (
             <FestivalCard
               key={ed.config.edicionId}

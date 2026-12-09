@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { CalendarDays, ChevronRight, Heart } from 'lucide-react';
+import { ChevronRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
-import { getFestivalArtwork } from '../data/festivalArtwork';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalPosterArtwork } from './FestivalPosterArtwork';
 
 interface UpcomingFestivalsSectionProps {
   editions: FestivalEdition[];
@@ -21,17 +20,6 @@ const followCopy = {
   fr: ['Ajouter à mes festivals', 'Retirer de mes festivals'],
 };
 
-function SpotlightArtwork({ source }: { source?: string }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <span className="af-spotlight-art" aria-hidden="true">
-      {source && !failed
-        ? <img src={source} alt="" decoding="async" loading="lazy" onError={() => setFailed(true)} />
-        : <CalendarDays size={34} strokeWidth={1.4} />}
-    </span>
-  );
-}
-
 export function UpcomingFestivalsSection({
   editions, language, onSelectEdition, onShowAll, followedEditions, onToggleFollow,
 }: UpcomingFestivalsSectionProps) {
@@ -40,7 +28,7 @@ export function UpcomingFestivalsSection({
       <div className="af-spotlight-heading">
         <h2 id="af-upcoming-heading">{t(language, 'upcomingFestivals')}</h2>
         {editions.length > 0 && (
-          <button type="button" className="af-text-button" onClick={onShowAll}>
+          <button type="button" className="af-text-button" aria-haspopup="dialog" onClick={onShowAll}>
             {t(language, 'verTodos')} <ChevronRight size={17} aria-hidden="true" />
           </button>
         )}
@@ -48,18 +36,16 @@ export function UpcomingFestivalsSection({
       {editions.length === 0 ? (
         <p className="af-empty-state">{t(language, 'noUpcomingFestivals')}</p>
       ) : (
-        <div className="af-spotlight-grid">
+        <div className="af-home-poster-rail af-spotlight-grid">
           {editions.slice(0, spotlightSize).map(({ config }) => {
             const id = config.edicionId;
             const followed = followedEditions.includes(id);
             const dates = formatDatesByLang(language, config.startDate, config.endDate);
-            const art = getFestivalArtwork(id);
-            const thumbnail = art?.small ?? (config.cartel ? `./images/${config.cartel}?v=3` : undefined);
             return (
               <article className="af-spotlight-card" key={id}>
                 <button type="button" className="af-spotlight-open" onClick={() => onSelectEdition(id)}
                   aria-label={`${config.visibleName}. ${dates} · ${config.location}`}>
-                  <SpotlightArtwork key={thumbnail} source={thumbnail} />
+                  <FestivalPosterArtwork festival={config} />
                   <strong>{config.visibleName}</strong>
                   <span>{dates} · {config.location}</span>
                 </button>
