@@ -6,12 +6,14 @@
 .af-festival-artwork img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: auto;
   max-height: min(72svh, 36rem);
   object-fit: contain;
   background: #171611;
 }
 .af-festival-artwork figcaption { margin-top: 6px; font-size: .78rem; opacity: .8; text-align: center; }
+.af-festival-dashboard-cover .af-festival-artwork { margin: 0; }
+.af-festival-dashboard-cover .af-festival-artwork img { max-height: none; }
 .af-festival-artwork-thumb {
   display: block;
   width: 44px;

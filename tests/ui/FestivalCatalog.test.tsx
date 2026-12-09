@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GlobalHome } from '../../src/components/GlobalHome';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
-import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, readFestivalCatalog } from '../../src/services/festivalCatalog';
+import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters, readFestivalCatalog } from '../../src/services/festivalCatalog';
 import type { CatalogEntry } from '../../src/services/festivalCatalog';
 import seed from '../../src/data/festivalCatalogSeed.json';
 import { loadArtistDirectory } from '../../src/services/artistDirectory';
@@ -211,6 +211,27 @@ describe('Catálogo automático', () => {
     await fetchFestivalCatalog(signal);
     const retained = (await fetchFestivalCatalog(signal)).find(item => item.id === raw.id);
     expect(retained?.lineupWatch?.artists[0].profile).toEqual({ genre: 'Doom', instagramUrl: 'https://instagram.com/orbita' });
+  });
+
+  it('guarda el cartel publicado y no permite una regresión o una imagen de otro origen', async () => {
+    const editionId = 'resurrection-fest-2027';
+    const source = 'https://www.resurrectionfest.es/artistas/';
+    const current = { editionId, source, image: 'https://www.resurrectionfest.es/wp-content/uploads/2026/12/RF27-Cartel-Logos-v8-nuevo.jpg', detectedOn: '2026-12-10' };
+    const old = { ...current, image: current.image.replace('v8-', 'v7-'), detectedOn: '2026-12-11' };
+    const otherOrigin = { ...current, image: current.image.replace('www.resurrectionfest.es', 'example.com'), detectedOn: '2026-12-12' };
+    const wrongEdition = { ...current, editionId: 'resurrection-fest-2026' };
+    const response = (posters: unknown[]) => ({ ok: true, json: async () => ({ ...seed, posters }) });
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(response([current]))
+      .mockResolvedValueOnce(response([old, otherOrigin, wrongEdition]))
+      .mockResolvedValueOnce({ ok: false }));
+    const signal = new AbortController().signal;
+    const onPosters = vi.fn();
+    await fetchFestivalCatalog(signal, onPosters);
+    await fetchFestivalCatalog(signal, onPosters);
+    await expect(fetchFestivalCatalog(signal)).rejects.toThrow();
+    expect(onPosters).toHaveBeenLastCalledWith(new Map([[editionId, current]]));
+    expect([...getInitialFestivalPosters().values()]).toEqual([current]);
   });
 
   it('no reemplaza el registro válido por una consulta fallida o por enlaces inseguros', async () => {

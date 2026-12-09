@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
-import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog } from './services/festivalCatalog';
+import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
+import { FestivalPosterContext } from './data/festivalArtwork';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
@@ -54,6 +56,7 @@ export default function App() {
   const [agendaFestData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
+  const [posters, setPosters] = useState(getInitialFestivalPosters);
   const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
   // Excel editions and the two earlier pilots retain priority over catalog-only previews.
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
@@ -82,7 +85,7 @@ export default function App() {
   useEffect(() => {
     if (!import.meta.env.PROD) return;
     const controller = new AbortController();
-    void fetchFestivalCatalog(controller.signal).then(editions => {
+    void fetchFestivalCatalog(controller.signal, setPosters).then(editions => {
       if (!controller.signal.aborted) setCatalog(editions);
     }).catch(() => { /* Keep the last validated copy if the source is unavailable. */ });
     return () => controller.abort();
@@ -144,63 +147,34 @@ export default function App() {
   }
 
   const editionsList = Object.values(allEditions);
+  const showPage = (page: ReactNode) => (
+    <FestivalPosterContext.Provider value={posters}>
+      <FavoriteReminderManager editions={editionsList} language={language} />
+      <Suspense fallback={<LoadingScreen />}>{page}</Suspense>
+    </FestivalPosterContext.Provider>
+  );
 
   if (!selectedEditionId || !allEditions[selectedEditionId]) {
-    return (
-      <>
-        <FavoriteReminderManager editions={editionsList} language={language} />
-        <Suspense fallback={<LoadingScreen />}>
-          <GlobalHome
-            editions={editionsList}
-            catalog={catalog}
-            onSelectEdition={setSelectedEditionId}
-            language={language}
-            onChangeLanguage={setLanguage}
-          />
-        </Suspense>
-      </>
+    return showPage(
+      <GlobalHome editions={editionsList} catalog={catalog} onSelectEdition={setSelectedEditionId}
+        language={language} onChangeLanguage={setLanguage} />,
     );
   }
 
   const selectedEdition = allEditions[selectedEditionId];
   const catalogEntry = !agendaFestData[selectedEditionId] && catalog.find(entry => entry.id === selectedEditionId);
   if (catalogEntry) {
-    return (
-      <>
-        <FavoriteReminderManager editions={editionsList} language={language} />
-        <Suspense fallback={<LoadingScreen />}>
-          <CatalogFestivalPreview entry={catalogEntry} config={selectedEdition.config} language={language} onBack={() => setSelectedEditionId(null)} />
-        </Suspense>
-      </>
-    );
+    return showPage(<CatalogFestivalPreview entry={catalogEntry} config={selectedEdition.config} language={language} onBack={() => setSelectedEditionId(null)} />);
   }
 
   const Preview = selectedEdition === roadburnEdition ? RoadburnPreview :
     selectedEdition === resurrection2027 ? ResurrectionPreview : null;
   if (Preview) {
-    return (
-      <>
-        <FavoriteReminderManager editions={editionsList} language={language} />
-        <Suspense fallback={<LoadingScreen />}>
-          <Preview language={language} onBack={() => setSelectedEditionId(null)} />
-        </Suspense>
-      </>
-    );
+    return showPage(<Preview language={language} onBack={() => setSelectedEditionId(null)} />);
   }
 
-  return (
-    <>
-      <FavoriteReminderManager editions={editionsList} language={language} />
-      <Suspense fallback={<LoadingScreen />}>
-        <FestivalDashboard
-          key={selectedEditionId}
-          editionId={selectedEditionId}
-          edition={selectedEdition}
-          onBackToSelector={() => setSelectedEditionId(null)}
-          language={language}
-          onChangeLanguage={setLanguage}
-        />
-      </Suspense>
-    </>
+  return showPage(
+    <FestivalDashboard key={selectedEditionId} editionId={selectedEditionId} edition={selectedEdition}
+      onBackToSelector={() => setSelectedEditionId(null)} language={language} onChangeLanguage={setLanguage} />,
   );
 }

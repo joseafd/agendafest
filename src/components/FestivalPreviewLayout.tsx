@@ -30,7 +30,7 @@ export function FestivalPreviewLayout({ config, language, onBack, website, sched
           <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
         </div>
       </header>
-      <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language} />
+      <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language} localPoster={config.cartel} />
       <p>{scheduleLabel ?? schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
       {children}
     </main>

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { FestivalArtwork } from '../../src/components/FestivalArtwork';
+import { FestivalPosterContext } from '../../src/data/festivalArtwork';
 import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
 import { getOfficialFestivalPhoto } from '../../src/data/officialFestivalPhotos';
 import { resolveAnnouncedBandProfile } from '../../src/services/announcedBandProfiles';
@@ -9,10 +10,30 @@ import resu from '../../src/data/resurrection2027Lineup.json';
 it('muestra el cartel del Resu 2027 y no lo reutiliza para 2026', () => {
   const { rerender } = render(<FestivalArtwork editionId="resurrection-fest-2027" name="Resurrection Fest" year={2027} language="es" />);
   const poster = screen.getByRole('img', { name: 'Cartel oficial · Resurrection Fest 2027' });
-  expect(poster.getAttribute('src')).toContain('RF27');
+  expect(poster.getAttribute('src')).toContain('RF27-Cartel-Logos-v7');
   expect(poster.getAttribute('loading')).toBe('lazy');
   rerender(<FestivalArtwork editionId="resurrection-fest-2026" name="Resurrection Fest" year={2026} language="es" />);
   expect(screen.queryByRole('img')).toBeNull();
+});
+
+it('usa el nuevo cartel publicado y vuelve al último incluido si la imagen falla', () => {
+  const editionId = 'resurrection-fest-2027';
+  const source = 'https://www.resurrectionfest.es/artistas/';
+  const candidate = (revision: number) => ({
+    editionId, source, image: `https://www.resurrectionfest.es/wp-content/uploads/2026/12/RF27-Cartel-Logos-v${revision}-nuevo.jpg`, detectedOn: '2026-12-10',
+  });
+  const renderEdition = (revision: number) => (
+    <FestivalPosterContext.Provider value={new Map([[editionId, candidate(revision)]])}>
+      <FestivalArtwork editionId={editionId} name="Resurrection Fest" year={2027} language="es" />
+    </FestivalPosterContext.Provider>
+  );
+  const { rerender } = render(renderEdition(6));
+  const getPoster = () => screen.getByRole('img', { name: /Cartel oficial/ });
+  expect(getPoster().getAttribute('src')).toContain('Logos-v7');
+  rerender(renderEdition(8));
+  expect(getPoster().getAttribute('src')).toBe(candidate(8).image);
+  fireEvent.error(getPoster());
+  expect(getPoster().getAttribute('src')).toContain('Logos-v7');
 });
 
 it('prioriza la foto oficial de Calva Louise sobre su logo y mantiene el acceso a la ficha', async () => {

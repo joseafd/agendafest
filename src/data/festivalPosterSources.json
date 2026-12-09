@@ -1,0 +1,14 @@
+{
+  "resurrection-fest": {
+    "source": "https://www.resurrectionfest.es/artistas/",
+    "imageHost": "www.resurrectionfest.es"
+  },
+  "hellfest": {
+    "source": "https://hellfest.fr/",
+    "imageHost": "hellfest-bucket.fra1.digitaloceanspaces.com"
+  },
+  "graspop-metal-meeting": {
+    "source": "https://www.graspop.be/en/line-up/poster",
+    "imageHost": "www.graspop.be"
+  }
+}

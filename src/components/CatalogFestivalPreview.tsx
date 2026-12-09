@@ -4,7 +4,7 @@ import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import { FestivalArtwork } from './FestivalArtwork';
-import { getFestivalArtwork } from '../data/festivalArtwork';
+import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
 import { LineupThumbnail } from './LineupThumbnail';
 import type { EdicionConfig } from '../data/festivalData';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
@@ -42,7 +42,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const labels = watchCopy[language];
   const design = designCopy[language];
   const identity = getCatalogFestivalIdentity(entry.festivalId);
-  const hasArtwork = Boolean(getFestivalArtwork(entry.id));
+  const hasArtwork = useFestivalArtworkCandidates(entry.id).length > 0;
   const archive = identity && <figure className="af-catalog-photo">
     <img src={`./images/${identity.photo}`} alt="" loading="lazy" decoding="async" />
     <figcaption>{design.archive} · {identity.year}</figcaption>

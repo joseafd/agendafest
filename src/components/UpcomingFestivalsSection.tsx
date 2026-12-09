@@ -3,6 +3,7 @@ import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalPosterArtwork } from './FestivalPosterArtwork';
+import { homeFestivalLimit } from '../data/homeFestivalLimit';
 
 interface UpcomingFestivalsSectionProps {
   editions: FestivalEdition[];
@@ -13,7 +14,6 @@ interface UpcomingFestivalsSectionProps {
   onToggleFollow: (id: string) => void;
 }
 
-const spotlightSize = 4;
 const followCopy = {
   es: ['Añadir a mis festivales', 'Quitar de mis festivales'],
   en: ['Add to my festivals', 'Remove from my festivals'],
@@ -37,7 +37,7 @@ export function UpcomingFestivalsSection({
         <p className="af-empty-state">{t(language, 'noUpcomingFestivals')}</p>
       ) : (
         <div className="af-home-poster-rail af-spotlight-grid">
-          {editions.slice(0, spotlightSize).map(({ config }) => {
+          {editions.slice(0, homeFestivalLimit).map(({ config }) => {
             const id = config.edicionId;
             const followed = followedEditions.includes(id);
             const dates = formatDatesByLang(language, config.startDate, config.endDate);

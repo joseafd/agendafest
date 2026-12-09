@@ -6,6 +6,7 @@ const { test } = require('node:test');
 const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile } = require('../festival-catalog');
 const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
+const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
 const { load } = require('cheerio');
 
 const hellfest = 'https://hellfest.fr/';
@@ -24,6 +25,50 @@ const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => pa
 const gmmRoster = (artists = exampleArtists) => page('<title>Graspop Metal Meeting 2026</title>' +
   artists.map(([id, name]) => '<a class="artist__link" href="/en/bands/' + id + '"><span>first time</span><h2 class="artist__name">' + name + '</h2><span>Thursday · Stage</span></a>').join(''));
 const fixturePage = value => load(value.body.toString('utf8'));
+
+test('elige el cartel oficial más reciente del Resu aunque la imagen móvil esté atrasada', async () => {
+  const poster = (revision, year = 27) => '/wp-content/uploads/2026/12/RF' + year + '-Cartel-Logos-v' + revision + '-promo.jpg';
+  const lineup = (wide, mobile) => load('<section id="lineup">' +
+    '<img alt="Lineup" class="d-lg-none" data-lazy-src="' + mobile + '" src="placeholder.svg">' +
+    '<img alt="Lineup" src="' + wide + '">' +
+    '<img alt="Lineup" src="https://elsewhere.test' + poster(99) + '"></section>');
+  const first = await refreshPosters([], [], today, async () => lineup(poster(7), poster(2)));
+  assert.equal(first.posters.length, 1);
+  assert.equal(first.posters[0].editionId, 'resurrection-fest-2027');
+  assert.ok(first.posters[0].image.endsWith(poster(7)));
+  const unchanged = await refreshPosters([], first.posters, '2026-12-10', async () => lineup(poster(6), poster(12, 26)));
+  assert.deepEqual(unchanged.posters, first.posters);
+  const updated = await refreshPosters([], unchanged.posters, '2026-12-10', async () => lineup(poster(8), poster(7)));
+  assert.ok(updated.posters[0].image.endsWith(poster(8)));
+  const broken = await refreshPosters([], updated.posters, '2026-12-11',
+    async () => lineup(poster(9), poster(7)), async () => false);
+  assert.deepEqual(broken.posters, updated.posters);
+  const unavailable = await refreshPosters([], updated.posters, '2026-12-11', async () => { throw new Error('Temporalmente fuera de servicio'); });
+  assert.deepEqual(unavailable.posters, updated.posters);
+});
+
+test('filtra imágenes no oficiales, ediciones incorrectas y carteles ambiguos', () => {
+  const hell = { id: 'hellfest-2027', festivalId: 'hellfest' };
+  const url = 'https://hellfest-bucket.fra1.digitaloceanspaces.com/medium_FULL_LINE_UP_ABSOLUTE_EDITION_2027_abc.jpg';
+  const poster = src => '<img class="content__home-img" src="' + src + '">';
+  const hellPage = (title, images) => load('<title>Hellfest ' + title + '</title>' + images.map(poster).join(''));
+  assert.equal(readPoster(hellPage(2027, [url.replace('FULL_', 'CARROUSEL_FULL_'), url]), hell).image, url);
+  assert.equal(readPoster(hellPage(2028, [url]), hell), null);
+  assert.equal(readPoster(hellPage(2027, [url, url.replace('abc', 'xyz')]), hell), null);
+  const gmm = { id: 'graspop-metal-meeting-2027', festivalId: 'graspop-metal-meeting' };
+  const graspopPage = year => load('<title>Graspop 2026</title><meta property="og:title" content="' + year + '">' +
+    '<div class="act-poster"><img src="/media/cache/default_history/upload/media/example.webp"></div>');
+  assert.match(readPoster(graspopPage(2027), gmm).image, /^https:\/\/www.graspop.be\//);
+  assert.equal(readPoster(graspopPage(2026), gmm), null);
+});
+
+test('comprueba la firma de la imagen aunque el servidor no declare su tipo', () => {
+  const body = Buffer.from('524946465665050057454250', 'hex');
+  assert.equal(isPosterResponse({ statusCode: 200, body }), true);
+  assert.equal(isPosterResponse({ statusCode: 404, body }), false);
+  assert.equal(isPosterResponse({ statusCode: 200, contentType: 'text/html', body }), false);
+  assert.equal(isPosterResponse({ statusCode: 200, contentType: 'image/webp', body: Buffer.from('<html>no encontrado</html>') }), false);
+});
 function hellfestPage(start = 17, year = 2027, titleStart = start) {
   return page('<title>Hellfest | ' + titleStart + ' > 20 Juin ' + year + ' | Clisson - France</title>' +
     '<meta property="og:description" content="Site officiel du festival Hellfest, du ' + start + ' au 20 juin ' + year +

@@ -3,6 +3,7 @@ import type { FestivalEdition } from '../data/festivalData';
 import { FestivalCard } from './FestivalCard';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { homeFestivalLimit } from '../data/homeFestivalLimit';
 
 interface FinishedFestivalsSectionProps {
   editions: FestivalEdition[];
@@ -36,8 +37,7 @@ export const FinishedFestivalsSection: React.FC<FinishedFestivalsSectionProps> =
   // If there are no finished editions, do not render this section
   if (finishedEditions.length === 0) return null;
 
-  // Show up to 2 of the most recent finished festivals
-  const displayedFinished = finishedEditions.slice(0, 2);
+  const displayedFinished = finishedEditions.slice(0, homeFestivalLimit);
 
   return (
     <section
@@ -66,7 +66,7 @@ export const FinishedFestivalsSection: React.FC<FinishedFestivalsSectionProps> =
         </h3>
 
         {/* Ver todos button */}
-        {finishedEditions.length > 2 && (
+        {finishedEditions.length > 1 && (
           <button
             onClick={onOpenAllFinishedModal}
             aria-haspopup="dialog"

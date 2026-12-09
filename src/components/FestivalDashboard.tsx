@@ -9,6 +9,7 @@ import { NewsView } from './NewsView';
 import { LineupView } from './LineupView';
 import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
 import { FavoriteConflictDialog } from './FavoriteConflictDialog';
+import { FestivalArtwork } from './FestivalArtwork';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Calendar, Map, ArrowLeft, Share2, Music, Image } from 'lucide-react';
 import type { Act, FestivalEdition } from '../data/festivalData';
@@ -925,7 +926,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
           {/* Portada Cover Container with Overlaid Buttons */}
           <div
-            className="glass-gradient-border-portada neon-glow"
+            className="glass-gradient-border-portada neon-glow af-festival-dashboard-cover"
             style={{
               maxWidth: '320px',
               width: '100%',
@@ -952,18 +953,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
                 />
               </div>
             ) : (
-              <img
-                src={`./images/${edicionConfig.cartel}?v=2`}
-                alt={`Cartel ${edicionConfig.festivalName}`}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
+              <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
+                language={language} localPoster={edicionConfig.cartel} />
             )}
 
-            <div
+            <div aria-hidden="true"
               style={{
                 position: 'absolute',
                 bottom: 0,
@@ -972,6 +966,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
                 height: edicionConfig.aftermovieUrl ? '70px' : '110px',
                 background: 'linear-gradient(to top, rgba(10, 11, 16, 0.95) 0%, rgba(10, 11, 16, 0.7) 40%, rgba(10, 11, 16, 0) 100%)',
                 zIndex: 5,
+                pointerEvents: 'none',
               }}
             />
 
@@ -1084,6 +1079,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               </button>
             </div>
           </div>
+
+          {edicionConfig.aftermovieUrl && (
+            <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
+              language={language} localPoster={edicionConfig.cartel} />
+          )}
 
           {/* Cambiar de festival button at bottom */}
           <button
@@ -1288,17 +1288,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               background: 'var(--bg-primary)',
             }}
           >
-            <div className="glass-gradient-border-portada neon-glow" style={{ maxWidth: '500px', width: '100%', overflow: 'hidden', borderRadius: '16px' }}>
-              <img
-                src={`./images/${edicionConfig.cartel}?v=2`}
-                alt={`Cartel de ${edicionConfig.visibleName}`}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
-            </div>
+            <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
+              language={language} localPoster={edicionConfig.cartel} />
           </main>
         </div>
       )}

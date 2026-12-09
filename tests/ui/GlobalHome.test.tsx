@@ -257,7 +257,7 @@ describe('Próximos festivales', () => {
     expect(selectEdition).not.toHaveBeenCalled();
   });
 
-  it('presenta hasta cuatro festivales vigentes o futuros, en orden de fecha', () => {
+  it('presenta hasta seis festivales vigentes o futuros, en orden de fecha', () => {
     const festivalEditions = [
       makeEdition('festival-finalizado-2026', 'Festival finalizado', '2026-07-01', '2026-07-03'),
       makeEdition('festival-proximo-b-2026', 'Festival próximo B', '2026-09-10', '2026-09-11'),
@@ -265,6 +265,8 @@ describe('Próximos festivales', () => {
       makeEdition('festival-proximo-c-2026', 'Festival próximo C', '2026-10-10', '2026-10-11'),
       makeEdition('festival-proximo-d-2026', 'Festival próximo D', '2026-11-10', '2026-11-11'),
       makeEdition('festival-proximo-e-2026', 'Festival próximo E', '2026-12-10', '2026-12-11'),
+      makeEdition('festival-proximo-f-2027', 'Festival próximo F', '2027-01-10', '2027-01-11'),
+      makeEdition('festival-proximo-g-2027', 'Festival próximo G', '2027-02-10', '2027-02-11'),
     ];
 
     render(
@@ -281,8 +283,25 @@ describe('Próximos festivales', () => {
     expect(screen.getByRole('heading', { name: 'Próximos festivales' })).toBeTruthy();
     expect(within(upcomingSection!).getAllByRole('article').map(article =>
       within(article).getByRole('button', { name: /^Festival próximo/ }).textContent,
-    )).toEqual(['A', 'B', 'C', 'D'].map(letter => expect.stringMatching(new RegExp(`^Festival próximo ${letter}`))));
+    )).toEqual(['A', 'B', 'C', 'D', 'E', 'F'].map(letter => expect.stringMatching(new RegExp(`^Festival próximo ${letter}`))));
     expect(within(upcomingSection!).queryByRole('button', { name: /^Festival finalizado\./ })).toBeNull();
+  });
+
+  it('ofrece seis carteles en cada carrusel y deja el resto en Ver todos', () => {
+    const saved = Array.from({ length: 7 }, (_, index) =>
+      makeEdition(`guardado-${index}-2027`, `Guardado ${index}`, '2027-04-15', '2027-04-18'));
+    const past = Array.from({ length: 7 }, (_, index) =>
+      makeEdition(`pasado-${index}-2026`, `Pasado ${index}`, '2026-07-01', '2026-07-04'));
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify(saved.map(edition => edition.config.festivalId)));
+    render(<GlobalHome editions={[...saved, ...past]} onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
+    for (const [id, title] of [['my-festivals-section', 'Mis festivales'], ['finished-festivals-section', 'Festivales finalizados']]) {
+      const section = within(document.getElementById(id)!);
+      expect(section.getAllByRole('article')).toHaveLength(6);
+      fireEvent.click(section.getByRole('button', { name: 'Ver todos' }));
+      const list = within(screen.getByRole('dialog', { name: title }));
+      expect(list.getAllByRole('listitem')).toHaveLength(7);
+      fireEvent.click(list.getByRole('button', { name: 'Cerrar' }));
+    }
   });
 
   it('oculta Ver todos en Mis festivales cuando solo hay festivales finalizados guardados', () => {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { getFestivalArtwork } from '../data/festivalArtwork';
+import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
+import type { FestivalArtwork as Artwork } from '../data/festivalArtwork';
 import type { Language } from '../utils/translations';
 import './FestivalArtwork.css';
 
@@ -15,22 +16,24 @@ interface ArtworkProps {
   name: string;
   year: number;
   language: Language;
+  localPoster?: string;
   fallback?: ReactNode;
 }
 
 export function FestivalArtwork(props: ArtworkProps) {
-  return <ArtworkForEdition key={props.editionId} {...props} />;
+  const candidates = useFestivalArtworkCandidates(props.editionId, props.localPoster);
+  return <ArtworkForEdition key={JSON.stringify(candidates)} candidates={candidates} {...props} />;
 }
 
-function ArtworkForEdition({ editionId, name, year, language, fallback }: ArtworkProps) {
-  const [failed, setFailed] = useState(false);
-  const art = getFestivalArtwork(editionId);
-  if (!art || failed) return fallback ?? null;
+function ArtworkForEdition({ candidates, name, year, language, fallback }: ArtworkProps & { candidates: Artwork[] }) {
+  const [index, setIndex] = useState(0);
+  const art = candidates[index];
+  if (!art) return fallback ?? null;
   const copy = labels[language];
   return (
     <figure className="af-festival-artwork">
-      <a href={art.source} aria-label={`${copy[art.kind]} · ${copy.source}`} target="_blank" rel="noopener noreferrer">
-        <img src={art.image} alt={`${copy[art.kind]} · ${name} ${year}`} decoding="async" loading="lazy" onError={() => setFailed(true)} />
+      <a href={art.source} aria-label={art.source.startsWith('https:') ? `${copy[art.kind]} · ${copy.source}` : copy[art.kind]} target="_blank" rel="noopener noreferrer">
+        <img key={art.image} src={art.image} alt={`${copy[art.kind]} · ${name} ${year}`} decoding="async" loading="lazy" onError={() => setIndex(index + 1)} />
       </a>
       {art.kind === 'artwork' && <figcaption>{copy.artwork}</figcaption>}
     </figure>
@@ -38,12 +41,14 @@ function ArtworkForEdition({ editionId, name, year, language, fallback }: Artwor
 }
 
 export function FestivalArtworkThumb({ editionId }: { editionId: string }) {
-  return <ArtworkThumbForEdition key={editionId} editionId={editionId} />;
+  const candidates = useFestivalArtworkCandidates(editionId);
+  const sources = [...new Set(candidates.map(art => art.small ?? art.image))];
+  return <ArtworkThumbForEdition key={JSON.stringify(sources)} sources={sources} />;
 }
 
-function ArtworkThumbForEdition({ editionId }: { editionId: string }) {
-  const art = getFestivalArtwork(editionId);
-  const [failed, setFailed] = useState(false);
-  if (!art?.small || failed) return null;
-  return <img className="af-festival-artwork-thumb" src={art.small} alt="" decoding="async" loading="lazy" onError={() => setFailed(true)} />;
+function ArtworkThumbForEdition({ sources }: { sources: string[] }) {
+  const [index, setIndex] = useState(0);
+  const source = sources[index];
+  if (!source) return null;
+  return <img key={source} className="af-festival-artwork-thumb" src={source} alt="" decoding="async" loading="lazy" onError={() => setIndex(index + 1)} />;
 }

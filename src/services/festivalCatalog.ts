@@ -1,9 +1,13 @@
 import initialCatalog from '../data/festivalCatalogSeed.json';
 import type { FestivalEdition } from '../data/festivalData';
 import { storage } from './storage';
+import posterSources from '../data/festivalPosterSources.json';
+import { resurrectionPosterRevision } from '../data/festivalArtwork';
+import type { WatchedFestivalPoster } from '../data/festivalArtwork';
 
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
+const posterCacheKey = 'af_festival_posters_v1';
 
 export interface CatalogArtist {
   name: string;
@@ -175,13 +179,45 @@ export function getInitialFestivalCatalog(): CatalogEntry[] {
   return mergeCatalogs(readFestivalCatalog(initialCatalog) ?? [], readFestivalCatalog(storage.getJson(cacheKey, null)) ?? []);
 }
 
-export async function fetchFestivalCatalog(signal: AbortSignal): Promise<CatalogEntry[]> {
+function readFestivalPosters(raw: unknown) {
+  const byId = new Map<string, WatchedFestivalPoster>();
+  if (!Array.isArray(raw) || raw.length > 1000) return byId;
+  for (const candidate of raw) {
+    if (!candidate || typeof candidate !== 'object') continue;
+    const { editionId, source, image, detectedOn } = candidate as Partial<WatchedFestivalPoster>;
+    if (typeof editionId !== 'string' || typeof detectedOn !== 'string' || !dateIsValid(detectedOn) ||
+        !isHttps(image)) continue;
+    const match = /^([a-z0-9]+(?:-[a-z0-9]+)*)-(20\d{2})$/.exec(editionId);
+    if (!match || !Object.hasOwn(posterSources, match[1])) continue;
+    const profile = posterSources[match[1] as keyof typeof posterSources];
+    const url = new URL(image);
+    if (source !== profile.source || url.host !== profile.imageHost || url.hash ||
+        !/\.(?:jpe?g|png|webp|avif)$/i.test(url.pathname)) continue;
+    if (match[1] === 'resurrection-fest' && !new RegExp(`/RF${match[2].slice(2)}[-_]Cartel[-_]Logos[-_]v\\d+[-_]`, 'i').test(url.pathname)) continue;
+    const previous = byId.get(editionId);
+    if (!previous || previous.detectedOn <= detectedOn) byId.set(editionId, { editionId, source, image, detectedOn });
+  }
+  return byId;
+}
+
+export const getInitialFestivalPosters = () => readFestivalPosters(storage.getJson(posterCacheKey, []));
+
+export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (posters: Map<string, WatchedFestivalPoster>) => void): Promise<CatalogEntry[]> {
   const response = await fetch(feedUrl, { signal, cache: 'no-cache' });
   if (!response.ok) throw new Error('No se pudo consultar el catálogo.');
-  const feed = readFestivalCatalog(await response.json());
+  const payload = await response.json();
+  const feed = readFestivalCatalog(payload);
   if (!feed) throw new Error('El catálogo no es válido.');
   const editions = mergeCatalogs(getInitialFestivalCatalog(), feed);
   storage.setJson(cacheKey, { version: 1, editions });
+  const posters = getInitialFestivalPosters();
+  for (const [id, poster] of readFestivalPosters(payload.posters)) {
+    const previous = posters.get(id);
+    if (!previous || (previous.detectedOn <= poster.detectedOn &&
+      resurrectionPosterRevision(previous.image) <= resurrectionPosterRevision(poster.image))) posters.set(id, poster);
+  }
+  if (posters.size) storage.setJson(posterCacheKey, [...posters.values()]);
+  if (!signal.aborted) onPosters?.(posters);
   return editions;
 }
 
