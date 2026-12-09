@@ -22,13 +22,12 @@ export const resurrectionPosterRevision = (image: string) => Number(/\/RF\d{2}[-
 const artwork: Record<string, FestivalArtwork> = {
   'resurrection-fest-2027': {
     image: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2-1024x576.jpg',
-    small: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2-300x169.jpg',
+    small: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2-768x432.jpg',
     original: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2.jpg',
     source: 'https://www.resurrectionfest.es/artistas/', kind: 'poster',
   },
   'graspop-metal-meeting-2027': {
     image: 'https://www.graspop.be/media/cache/default_history/upload/media/default/22aa/1a/ada5f9b03a4a3edeebc697eafb9fdbd409ad0fb7.webp',
-    small: 'https://www.graspop.be/assets/website/components/header/logo-date.33110fee.webp',
     source: 'https://www.graspop.be/en/line-up/poster', kind: 'poster',
   },
   'hellfest-2027': {

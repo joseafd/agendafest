@@ -378,21 +378,27 @@
 .af-spotlight-art {
   display: grid;
   place-items: center;
-  aspect-ratio: 1.43;
+  aspect-ratio: 16 / 9;
   margin-bottom: 3px;
   overflow: hidden;
   border-radius: 16px;
   background: radial-gradient(ellipse at 38% 105%, #177f80, #123f4a 62%, #133039);
   color: var(--af-mint-light);
 }
-.af-spotlight-art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.af-spotlight-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center top;
+}
 .af-programme-ticket-name .af-spotlight-art {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, 430px);
-  height: clamp(155px, 60vw, 290px);
+  width: 100%;
   margin: 8px 0 0;
-  aspect-ratio: auto;
 }
 .af-spotlight-open strong { font-size: clamp(.91rem, 4.2vw, 1.23rem); line-height: 1.12; letter-spacing: -.027em; }
 .af-spotlight-open > span:last-child { color: var(--af-text-secondary); font-size: clamp(.72rem, 3vw, .84rem); line-height: 1.35; }
@@ -401,13 +407,16 @@
 .af-saved-card-status[data-tone='live'] { color: #a31c41; }
 .af-spotlight-follow {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  right: 0;
+  bottom: 0;
   width: 44px;
   border: 1px solid var(--af-border);
   border-radius: 50%;
   background: var(--af-surface);
   color: var(--af-accent);
+}
+.af-spotlight-card:has(.af-spotlight-follow) .af-spotlight-open > :not(.af-spotlight-art) {
+  padding-inline-end: 50px;
 }
 .af-spotlight-follow[aria-pressed='true'] { border-color: var(--af-accent); background: var(--af-surface-raised); }
 .af-explore-cta-row { display: flex; justify-content: center; margin: 0 0 24px; }
@@ -472,7 +481,7 @@
   font: inherit;
 }
 .af-poster-list-entry:focus-visible { outline-offset: -2px; }
-.af-poster-list-entry .af-spotlight-art { margin: 0; aspect-ratio: 4 / 5; border-radius: 12px; }
+.af-poster-list-entry .af-spotlight-art { margin: 0; border-radius: 12px; }
 .af-poster-list-copy {
   display: grid;
   gap: 4px;

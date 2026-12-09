@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { FestivalArtwork } from '../../src/components/FestivalArtwork';
+import { FestivalPosterArtwork } from '../../src/components/FestivalPosterArtwork';
 import { FestivalPosterContext } from '../../src/data/festivalArtwork';
 import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
 import { getOfficialFestivalPhoto } from '../../src/data/officialFestivalPhotos';
@@ -14,6 +15,13 @@ it('muestra el cartel del Resu 2027 y no lo reutiliza para 2026', () => {
   expect(poster.getAttribute('loading')).toBe('lazy');
   rerender(<FestivalArtwork editionId="resurrection-fest-2026" name="Resurrection Fest" year={2026} language="es" />);
   expect(screen.queryByRole('img')).toBeNull();
+});
+
+it('usa el cartel, no el logotipo, en la tarjeta de Graspop', () => {
+  const { container } = render(<FestivalPosterArtwork festival={{ edicionId: 'graspop-metal-meeting-2027', cartel: '' }} />);
+  const preview = container.querySelector('img')!;
+  expect(preview.getAttribute('src')).toContain('graspop.be/media/cache/');
+  expect(preview.getAttribute('loading')).toBe('lazy');
 });
 
 it('usa el nuevo cartel publicado y vuelve al último incluido si la imagen falla', () => {
