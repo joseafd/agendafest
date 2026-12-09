@@ -21,6 +21,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
     <input
       ref={inputRef}
       type="search"
+      aria-label={t(language, 'searchPlaceholderGlobal')}
       placeholder={t(language, 'searchPlaceholderGlobal')}
       value={value}
       onChange={(event) => onChange(event.target.value)}

@@ -57,10 +57,9 @@ export const FinishedFestivalsSection: React.FC<FinishedFestivalsSectionProps> =
           style={{
             fontSize: '1.25rem',
             fontWeight: '900',
-            color: '#ffffff',
+            color: 'var(--af-text)',
             margin: 0,
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
+            letterSpacing: '-0.025em',
           }}
         >
           {language === 'es' ? 'Festivales finalizados' : language === 'en' ? 'Past Festivals' : 'Festivals Terminés'}

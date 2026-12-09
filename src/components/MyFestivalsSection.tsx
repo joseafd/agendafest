@@ -70,10 +70,9 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
           style={{
             fontSize: '1.25rem',
             fontWeight: '900',
-            color: '#ffffff',
+            color: 'var(--af-text)',
             margin: 0,
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
+            letterSpacing: '-0.025em',
           }}
         >
           {t(language, 'myFestivals')}
@@ -108,7 +107,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             padding: '32px 20px',
-            background: 'rgba(255, 255, 255, 0.02)',
+            background: 'var(--af-surface)',
             border: '1px dashed var(--border-color)',
             borderRadius: '16px',
             textAlign: 'center',
@@ -121,15 +120,14 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
           <button
             onClick={onScrollToUpcoming}
             style={{
-              background: 'rgba(255, 42, 133, 0.1)',
-              border: '1px solid rgba(255, 42, 133, 0.3)',
-              color: '#ff2a85',
+              background: 'var(--af-surface-raised)',
+              border: '1px solid var(--af-border)',
+              color: 'var(--af-accent)',
               fontSize: '0.8rem',
               fontWeight: '800',
               padding: '10px 18px',
-              borderRadius: '10px',
+              borderRadius: '999px',
               cursor: 'pointer',
-              boxShadow: '0 4px 10px rgba(0, 0, 0, 0.2)',
               transition: 'background 0.2s',
             }}
             className="btn-interactive"

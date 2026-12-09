@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, MapPin } from 'lucide-react';
+import { Calendar, Heart, MapPin } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
@@ -87,7 +87,7 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
             ? `${language === 'es' ? 'Dejar de seguir' : 'Unfollow'} ${config.visibleName}`
             : `${language === 'es' ? 'Seguir' : 'Follow'} ${config.visibleName}`}
         >
-          <img src="./images/favicon.png" alt="" />
+          <Heart size={20} fill={isFollowed ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
       )}
     </article>

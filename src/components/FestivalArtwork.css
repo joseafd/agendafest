@@ -20,9 +20,7 @@
   flex: 0 0 auto;
   background: #171611;
 }
-.af-programme-next .af-festival-artwork-thumb,
 .af-programme-ticket .af-festival-artwork-thumb { width: 60px; height: 75px; }
-.af-programme-next .af-programme-result-copy { flex: 1 1 auto; }
 .af-programme-home .af-explorer-festival:has(.af-festival-artwork-thumb) {
   grid-template-columns: minmax(46px, 16%) 44px minmax(0, 1fr);
 }

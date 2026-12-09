@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { festivalDiscovery } from '../data/festivalDiscovery';
@@ -17,6 +17,11 @@ const copy = {
   en: { title: 'Explore festivals', heading: 'Festivals', editionDates: 'Upcoming dates', dates: 'Dates', country: 'Country', region: 'Province or region', month: 'Month', genre: 'Genre', all: 'All', clear: 'Clear filters', past: 'Include past festivals', more: 'Show more festivals', follow: 'Follow', unfollow: 'Unfollow', results: 'Festivals found' },
   fr: { title: 'Explorer les festivals', heading: 'Festivals', editionDates: 'Prochaines dates', dates: 'Dates', country: 'Pays', region: 'Province ou région', month: 'Mois', genre: 'Genre', all: 'Tous', clear: 'Effacer les filtres', past: 'Inclure les festivals terminés', more: 'Voir plus de festivals', follow: 'Suivre', unfollow: 'Ne plus suivre', results: 'Festivals trouvés' },
 };
+const discoveryCopy = {
+  es: { headline: 'Descubre tu próximo festival', explore: 'Explorar festivales', filters: 'Filtros de festivales' },
+  en: { headline: 'Discover your next festival', explore: 'Explore festivals', filters: 'Festival filters' },
+  fr: { headline: 'Découvrez votre prochain festival', explore: 'Explorer les festivals', filters: 'Filtres des festivals' },
+};
 
 interface FestivalExplorerProps {
   editions: FestivalEdition[];
@@ -28,6 +33,7 @@ interface FestivalExplorerProps {
   followedEditions: string[];
   onSelectEdition: (id: string) => void;
   onToggleFollow: (id: string) => void;
+  spotlight?: ReactNode;
 }
 
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
@@ -43,8 +49,9 @@ function monthsCovered(start: string, end: string): number[] {
 const uniqueOptions = (values: string[], language: Language) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, language));
 
-export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onSelectEdition, onToggleFollow }: FestivalExplorerProps) {
+export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onSelectEdition, onToggleFollow, spotlight }: FestivalExplorerProps) {
   const labels = copy[language];
+  const discovery = discoveryCopy[language];
   const [query, setQuery] = useState('');
   const [country, setCountry] = useState('');
   const [region, setRegion] = useState('');
@@ -101,12 +108,22 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
 
   return (
     <section className="af-explorer" id="festival-explorer" aria-label={labels.title} hidden={!open}>
-      <h1 className="af-programme-title">{labels.heading}</h1>
         {open && <>
-          <GlobalSearchBar inputRef={searchRef} value={query} onChange={value => { setQuery(value); setLimit(pageSize); }} language={language} />
-          <div className="af-explorer-filters">
+          <div className="af-discovery-hero">
+            <h1 className="af-programme-title">{spotlight ? discovery.headline : labels.heading}</h1>
+            <GlobalSearchBar inputRef={searchRef} value={query} onChange={value => { setQuery(value); setLimit(pageSize); }} language={language} />
+          </div>
+          {spotlight && !changed && <>
+            {spotlight}
+            <div className="af-explore-cta-row">
+              <button className="af-explore-cta" type="button" onClick={() => {
+                document.getElementById('af-filter-country')?.focus();
+              }}>{discovery.explore}</button>
+            </div>
+          </>}
+          <div className="af-explorer-filters" role="group" aria-label={discovery.filters}>
             <label>{labels.country}
-              <select value={country} onChange={event => { setCountry(event.target.value); setRegion(''); setLimit(pageSize); }}>
+              <select id="af-filter-country" value={country} onChange={event => { setCountry(event.target.value); setRegion(''); setLimit(pageSize); }}>
                 <option value="">{labels.all}</option>
                 {countries.map(code => <option key={code} value={code}>{countryNames.of(code) ?? code}</option>)}
               </select>

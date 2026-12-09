@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
-import { ArrowRight, Heart } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarDays, ChevronRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
+import { getFestivalArtwork } from '../data/festivalArtwork';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
-import { FestivalArtworkThumb } from './FestivalArtwork';
 
 interface UpcomingFestivalsSectionProps {
   editions: FestivalEdition[];
@@ -14,57 +14,65 @@ interface UpcomingFestivalsSectionProps {
   onToggleFollow: (id: string) => void;
 }
 
-export const UpcomingFestivalsSection: React.FC<UpcomingFestivalsSectionProps> = ({
-  editions,
-  language,
-  onSelectEdition,
-  onShowAll,
-  followedEditions,
-  onToggleFollow,
-}) => {
-  const todayStr = useMemo(() => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  }, []);
+const spotlightSize = 4;
+const followCopy = {
+  es: ['Añadir a mis festivales', 'Quitar de mis festivales'],
+  en: ['Add to my festivals', 'Remove from my festivals'],
+  fr: ['Ajouter à mes festivals', 'Retirer de mes festivals'],
+};
 
-  const upcomingEditions = useMemo(() => editions
-    .filter((edition) => edition.config.endDate >= todayStr)
-    .sort((a, b) => a.config.startDate.localeCompare(b.config.startDate)), [editions, todayStr]);
-
-  const [nextEdition] = upcomingEditions;
-  const next = nextEdition?.config;
-  const nextFollowed = Boolean(next && followedEditions.includes(next.edicionId));
-  const dates = next && formatDatesByLang(language, next.startDate, next.endDate);
-  const follow = nextFollowed
-    ? (language === 'es' ? 'Dejar de seguir' : language === 'en' ? 'Unfollow' : 'Ne plus suivre')
-    : (language === 'es' ? 'Seguir' : language === 'en' ? 'Follow' : 'Suivre');
-  const title = language === 'es' ? 'Tu próxima cita' : language === 'en' ? 'Your next festival' : 'Votre prochain festival';
-
+function SpotlightArtwork({ source }: { source?: string }) {
+  const [failed, setFailed] = useState(false);
   return (
-    <section id="upcoming-festivals-section" className="af-upcoming-section">
-      <div className="af-section-heading af-programme-next-heading">
-        <h2>{title}</h2>
-        {upcomingEditions.length > 2 && (
-          <button className="af-text-button" onClick={onShowAll}>{t(language, 'verTodos')}</button>
+    <span className="af-spotlight-art" aria-hidden="true">
+      {source && !failed
+        ? <img src={source} alt="" decoding="async" loading="lazy" onError={() => setFailed(true)} />
+        : <CalendarDays size={34} strokeWidth={1.4} />}
+    </span>
+  );
+}
+
+export function UpcomingFestivalsSection({
+  editions, language, onSelectEdition, onShowAll, followedEditions, onToggleFollow,
+}: UpcomingFestivalsSectionProps) {
+  return (
+    <section id="upcoming-festivals-section" className="af-upcoming-section" aria-labelledby="af-upcoming-heading">
+      <div className="af-spotlight-heading">
+        <h2 id="af-upcoming-heading">{t(language, 'upcomingFestivals')}</h2>
+        {editions.length > 0 && (
+          <button type="button" className="af-text-button" onClick={onShowAll}>
+            {t(language, 'verTodos')} <ChevronRight size={17} aria-hidden="true" />
+          </button>
         )}
       </div>
-
-      {!next ? (
-        <div className="af-empty-state">{t(language, 'noUpcomingFestivals')}</div>
+      {editions.length === 0 ? (
+        <p className="af-empty-state">{t(language, 'noUpcomingFestivals')}</p>
       ) : (
-        <article className="af-programme-next">
-          <button type="button" className="af-programme-ticket-name" onClick={() => onSelectEdition(next.edicionId)}
-            aria-label={`${next.visibleName}. ${dates}`}>
-            <FestivalArtworkThumb editionId={next.edicionId} />
-            <span className="af-programme-result-copy"><strong>{next.visibleName}</strong><span>{dates} · {next.location}</span></span>
-            <ArrowRight size={19} aria-hidden="true" />
-          </button>
-          <button type="button" className="af-explorer-follow" aria-label={`${follow} ${next.visibleName}`}
-            aria-pressed={nextFollowed} onClick={() => onToggleFollow(next.edicionId)}>
-            <Heart size={20} fill={nextFollowed ? 'currentColor' : 'none'} aria-hidden="true" />
-          </button>
-        </article>
+        <div className="af-spotlight-grid">
+          {editions.slice(0, spotlightSize).map(({ config }) => {
+            const id = config.edicionId;
+            const followed = followedEditions.includes(id);
+            const dates = formatDatesByLang(language, config.startDate, config.endDate);
+            const art = getFestivalArtwork(id);
+            const thumbnail = art?.small ?? (config.cartel ? `./images/${config.cartel}?v=3` : undefined);
+            return (
+              <article className="af-spotlight-card" key={id}>
+                <button type="button" className="af-spotlight-open" onClick={() => onSelectEdition(id)}
+                  aria-label={`${config.visibleName}. ${dates} · ${config.location}`}>
+                  <SpotlightArtwork key={thumbnail} source={thumbnail} />
+                  <strong>{config.visibleName}</strong>
+                  <span>{dates} · {config.location}</span>
+                </button>
+                <button type="button" className="af-explorer-follow af-spotlight-follow"
+                  aria-label={`${followCopy[language][Number(followed)]}: ${config.visibleName}`}
+                  aria-pressed={followed} onClick={() => onToggleFollow(id)}>
+                  <Heart size={20} fill={followed ? 'currentColor' : 'none'} aria-hidden="true" />
+                </button>
+              </article>
+            );
+          })}
+        </div>
       )}
     </section>
   );
-};
+}

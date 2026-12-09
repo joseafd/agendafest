@@ -68,8 +68,8 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
     <header className="af-home-header">
       <div className="af-home-topbar">
         <div className="af-brand" aria-label="AgendaFest">
-          <img src="./images/favicon.png" alt="" />
-          <span>Agenda<span>Fest</span></span>
+          <span className="af-brand-bolt" aria-hidden="true" />
+          <span className="af-wordmark">Agenda<span>Fest</span></span>
         </div>
 
         <div className="af-home-actions">
@@ -110,7 +110,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
                 onClick={() => handleMenuClick(() => onScrollToSection('my-festivals-section'))}
               />
               <MenuAction
-                icon={<img className="af-menu-bolt" src="./images/favicon.png" alt="" />}
+                icon={<Calendar size={19} />}
                 label={t(language, 'createYourAgenda')}
                 onClick={() => handleMenuClick(onOpenQuickAgenda)}
               />

@@ -241,7 +241,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
 
   return (
-    <div className="af-home-page af-programme-home animate-fade-in">
+    <div className={`af-home-page af-programme-home${preferredEdition ? '' : ' af-home--discovery'} animate-fade-in`}>
       <div className="responsive-content af-home-content">
         {/* 1. Cabecera principal */}
         <HomeHeader
@@ -287,18 +287,17 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           followedEditions={followedEditions}
           onSelectEdition={selectEdition}
           onToggleFollow={handleToggleFollow}
+          spotlight={!preferredEdition && (
+            <UpcomingFestivalsSection
+              editions={upcomingEditions}
+              language={language}
+              onSelectEdition={selectEdition}
+              onShowAll={() => setActiveSelectorModal('upcoming')}
+              followedEditions={followedEditions}
+              onToggleFollow={handleToggleFollow}
+            />
+          )}
         />
-
-        {!preferredEdition && (
-          <UpcomingFestivalsSection
-            editions={editions}
-            language={language}
-            onSelectEdition={selectEdition}
-            onShowAll={() => setActiveSelectorModal('upcoming')}
-            followedEditions={followedEditions}
-            onToggleFollow={handleToggleFollow}
-          />
-        )}
 
         {editionsWithFavs.length > 0 && (
           <ContinueAgendaSection
@@ -370,8 +369,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
               maxWidth: '360px',
               maxHeight: '85dvh',
               overflowY: 'auto',
-              background: '#0d0f14',
-              border: '1px solid var(--border-color)',
+              background: 'var(--af-surface)',
+              border: '1px solid var(--af-border)',
               borderRadius: '20px',
               padding: '20px',
               display: 'flex',
@@ -381,7 +380,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h4 style={{ fontSize: '1.05rem', fontWeight: '900', color: '#ffffff', margin: 0 }}>
+              <h4 style={{ fontSize: '1.05rem', fontWeight: '800', color: 'var(--af-text)', margin: 0 }}>
                 {activeSelectorModal === 'agenda'
                   ? (language === 'es' ? 'Selecciona una agenda' : language === 'en' ? 'Select a schedule' : 'Sélectionner un agenda')
                   : activeSelectorModal === 'map'
@@ -397,6 +396,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
               </h4>
               <button
                 onClick={() => setActiveSelectorModal(null)}
+                aria-label={language === 'es' ? 'Cerrar' : language === 'en' ? 'Close' : 'Fermer'}
                 style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}
               >
                 <X size={18} />
@@ -425,8 +425,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
                       padding: '12px 16px',
                       borderRadius: '12px',
                       border: '1px solid var(--border-color)',
-                      background: 'rgba(255,255,255,0.02)',
-                      color: '#ffffff',
+                      background: 'var(--af-surface-raised)',
+                      color: 'var(--af-text)',
                       fontSize: '0.92rem',
                       fontWeight: '700',
                       cursor: 'pointer',

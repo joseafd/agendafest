@@ -163,6 +163,31 @@ describe('Explorar y seguir festivales', () => {
     expect(explorer.getAllByRole('listitem')).toHaveLength(1);
     expect(explorer.getByRole('button', { name: /^Festival 299/ })).toBeTruthy();
   });
+
+  it('lleva de la portada a los filtros y deja sitio a los resultados al buscar', () => {
+    showHome();
+    const explorer = getExplorer();
+    const spotlight = explorer.getByRole('region', { name: 'Próximos festivales' });
+    expect(within(spotlight).getByRole('button', { name: /^Roadburn 2027\./ })).toBeTruthy();
+    fireEvent.click(explorer.getByRole('button', { name: 'Explorar festivales' }));
+    expect(document.activeElement).toBe(explorer.getByRole('combobox', { name: 'País' }));
+    const search = explorer.getByRole('searchbox');
+    fireEvent.change(search, { target: { value: 'Evanescence' } });
+    expect(explorer.queryByRole('region', { name: 'Próximos festivales' })).toBeNull();
+    expect(explorer.getAllByRole('listitem')).toHaveLength(1);
+    expect(explorer.getByRole('button', { name: /^Resurrection Fest 2027 / })).toBeTruthy();
+    fireEvent.change(search, { target: { value: '' } });
+    expect(explorer.getByRole('region', { name: 'Próximos festivales' })).toBeTruthy();
+  });
+
+  it('permite seguir un festival desde su cartel sin abrir la ficha', () => {
+    const onSelectEdition = vi.fn();
+    showHome(undefined, onSelectEdition);
+    const spotlight = within(screen.getByRole('region', { name: 'Próximos festivales' }));
+    fireEvent.click(spotlight.getByRole('button', { name: 'Añadir a mis festivales: Resurrection Fest 2027' }));
+    expect(onSelectEdition).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem('af_preferred_festival')).toBe('resurrection-fest');
+  });
 });
 
 describe('Próximos festivales', () => {
@@ -202,11 +227,14 @@ describe('Próximos festivales', () => {
     expect(within(dialog).queryByText('Festival finalizado')).toBeNull();
   });
 
-  it('presenta como próxima cita el festival vigente o futuro más cercano', () => {
+  it('presenta hasta cuatro festivales vigentes o futuros, en orden de fecha', () => {
     const festivalEditions = [
       makeEdition('festival-finalizado-2026', 'Festival finalizado', '2026-07-01', '2026-07-03'),
       makeEdition('festival-proximo-b-2026', 'Festival próximo B', '2026-09-10', '2026-09-11'),
       makeEdition('festival-proximo-a-2026', 'Festival próximo A', '2026-08-10', '2026-08-11'),
+      makeEdition('festival-proximo-c-2026', 'Festival próximo C', '2026-10-10', '2026-10-11'),
+      makeEdition('festival-proximo-d-2026', 'Festival próximo D', '2026-11-10', '2026-11-11'),
+      makeEdition('festival-proximo-e-2026', 'Festival próximo E', '2026-12-10', '2026-12-11'),
     ];
 
     render(
@@ -220,9 +248,10 @@ describe('Próximos festivales', () => {
 
     const upcomingSection = document.getElementById('upcoming-festivals-section');
     expect(upcomingSection).not.toBeNull();
-    expect(screen.getByRole('heading', { name: 'Tu próxima cita' })).toBeTruthy();
-    expect(within(upcomingSection!).getAllByText(/tu próxima cita/i)).toHaveLength(1);
-    expect(within(upcomingSection!).getByRole('button', { name: /^Festival próximo A\./ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Próximos festivales' })).toBeTruthy();
+    expect(within(upcomingSection!).getAllByRole('article').map(article =>
+      within(article).getByRole('button', { name: /^Festival próximo/ }).textContent,
+    )).toEqual(['A', 'B', 'C', 'D'].map(letter => expect.stringMatching(new RegExp(`^Festival próximo ${letter}`))));
     expect(within(upcomingSection!).queryByRole('button', { name: /^Festival finalizado\./ })).toBeNull();
   });
 

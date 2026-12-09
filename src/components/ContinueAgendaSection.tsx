@@ -206,10 +206,9 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
         style={{
           fontSize: '1.25rem',
           fontWeight: '900',
-          color: '#ffffff',
+          color: 'var(--af-text)',
           marginBottom: '12px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.5px',
+          letterSpacing: '-0.025em',
         }}
       >
         {t(language, 'continueMyAgenda')}
@@ -219,14 +218,13 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
         /* Dynamic Continue Agenda Card */
         <div
           onClick={handleContinueClick}
-          className="glass-gradient-border neon-glow btn-interactive"
+          className="btn-interactive"
           style={{
             cursor: 'pointer',
             padding: '20px',
             borderRadius: '16px',
-            border: '1px solid rgba(255, 42, 133, 0.4)',
-            background: 'linear-gradient(135deg, rgba(255, 42, 133, 0.1) 0%, rgba(15, 17, 24, 0.8) 100%)',
-            boxShadow: '0 8px 32px rgba(255, 42, 133, 0.12)',
+            border: '1px solid var(--af-border)',
+            background: 'var(--af-surface-raised)',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
@@ -236,7 +234,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
           {/* Top Row: Title & Chevron */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
             <div>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#ffffff', margin: '0 0 4px 0' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: 'var(--af-text)', margin: '0 0 4px 0' }}>
                 {primaryAgenda.edition.config.visibleName}
               </h4>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
@@ -248,13 +246,13 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                 width: '36px',
                 height: '36px',
                 borderRadius: '50%',
-                background: 'rgba(255, 42, 133, 0.15)',
+                background: 'var(--af-programme-paper)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <ArrowRight size={18} color="#ff2a85" />
+              <ArrowRight size={18} color="var(--af-accent)" />
             </div>
           </div>
 
@@ -266,7 +264,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                 alignItems: 'center',
                 gap: '6px',
                 fontSize: '0.78rem',
-                color: primaryAgenda.clashesCount > 0 ? '#ff7a00' : '#00e676',
+                color: primaryAgenda.clashesCount > 0 ? '#8b4307' : 'var(--af-accent)',
                 background: primaryAgenda.clashesCount > 0 ? 'rgba(255, 122, 0, 0.08)' : 'rgba(0, 230, 118, 0.08)',
                 padding: '4px 10px',
                 borderRadius: '8px',
@@ -281,7 +279,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                 </>
               ) : (
                 <>
-                  <Zap size={12} fill="#00e676" />
+                  <Zap size={12} fill="currentColor" />
                   <span>{t(language, 'sinSolapes')}</span>
                 </>
               )}
@@ -293,9 +291,9 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
             <div
               style={{
                 padding: '14px',
-                background: 'rgba(0, 0, 0, 0.25)',
+                background: 'var(--af-surface)',
                 borderRadius: '12px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid var(--af-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
@@ -319,7 +317,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                       animation: 'pulseYellow 1.5s infinite ease-in-out',
                     }}
                   />
-                  <span style={{ fontSize: '0.68rem', fontWeight: '800', color: primaryAgenda.nextOrLiveAct.status === 'live' ? '#ff003c' : '#ffd600', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <span style={{ fontSize: '0.68rem', fontWeight: '800', color: primaryAgenda.nextOrLiveAct.status === 'live' ? '#a31c41' : '#8b4307', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     {primaryAgenda.nextOrLiveAct.status === 'live' 
                       ? (language === 'es' ? 'Ahora en directo' : language === 'en' ? 'Live Now' : 'En direct') 
                       : (language === 'es' ? 'Próximo concierto' : language === 'en' ? 'Next Concert' : 'Prochain concert')}
@@ -330,7 +328,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                   <span 
                     style={{ 
                       fontSize: '0.75rem', 
-                      color: '#ffd600', 
+                      color: '#8b4307',
                       fontWeight: '800', 
                       fontFamily: 'monospace',
                       background: 'rgba(255, 214, 0, 0.08)',
@@ -345,14 +343,14 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
               </div>
 
               {/* Band name */}
-              <div style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', letterSpacing: '0.3px', lineHeight: 1.1 }}>
+              <div style={{ fontSize: '1.25rem', fontWeight: '900', color: 'var(--af-text)', letterSpacing: '0.3px', lineHeight: 1.1 }}>
                 {primaryAgenda.nextOrLiveAct.act.band}
               </div>
 
               {/* Time & Stage */}
               <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: '600', display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                 <span>{primaryAgenda.nextOrLiveAct.act.start} - {primaryAgenda.nextOrLiveAct.act.end}</span>
-                <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
+                <span aria-hidden="true">·</span>
                 <span style={{ color: 'var(--text-muted)' }}>{primaryAgenda.nextOrLiveAct.act.stage}</span>
               </div>
 
@@ -366,7 +364,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                         alignItems: 'center',
                         gap: '4px',
                         fontSize: '0.65rem',
-                        color: '#ff7a00',
+                        color: '#8b4307',
                         background: 'rgba(255, 122, 0, 0.08)',
                         border: '1px solid rgba(255, 122, 0, 0.2)',
                         padding: '2px 8px',
@@ -385,9 +383,9 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
                         alignItems: 'center',
                         gap: '4px',
                         fontSize: '0.65rem',
-                        color: '#ff2a85',
-                        background: 'rgba(255, 42, 133, 0.08)',
-                        border: '1px solid rgba(255, 42, 133, 0.2)',
+                        color: 'var(--af-accent)',
+                        background: 'var(--af-surface-raised)',
+                        border: '1px solid var(--af-border)',
                         padding: '2px 8px',
                         borderRadius: '6px',
                         fontWeight: '700',
@@ -404,12 +402,11 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
       ) : (
         /* Alternative CTA: Create Your Agenda (or "no upcoming agenda") */
         <div
-          className="glass"
           style={{
             padding: '20px',
             borderRadius: '16px',
             border: '1px dashed var(--border-color)',
-            background: 'rgba(255, 255, 255, 0.01)',
+            background: 'var(--af-surface)',
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
@@ -417,8 +414,8 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Zap size={18} color="#ffd600" fill="#ffd600" />
-            <h4 style={{ fontSize: '1.05rem', fontWeight: '800', color: '#ffffff', margin: 0 }}>
+            <Zap size={18} color="var(--af-accent)" fill="var(--af-accent)" />
+            <h4 style={{ fontSize: '1.05rem', fontWeight: '800', color: 'var(--af-text)', margin: 0 }}>
               {allFinishedWithFavs
                 ? (language === 'es' ? 'Tu agenda ha concluido' : language === 'en' ? 'Your agenda has ended' : 'Votre agenda est terminé')
                 : t(language, 'createYourAgenda')
@@ -444,9 +441,8 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
               fontSize: '0.8rem',
               fontWeight: '800',
               padding: '10px 18px',
-              borderRadius: '10px',
+              borderRadius: '999px',
               cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(255, 42, 133, 0.25)',
             }}
             className="btn-interactive"
           >
