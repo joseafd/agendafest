@@ -2,8 +2,12 @@
   "version": 1,
   "edition": "roadburn-2027",
   "source": "https://roadburn.com/",
-  "checkedAt": "2026-12-08T19:43:44.189Z",
+  "checkedAt": "2026-12-09T22:43:22.657Z",
   "artists": [
+    {
+      "title": "Anna von Hausswolff",
+      "url": "https://roadburn.com/band/anna-von-hausswolff"
+    },
     {
       "title": "† The Lord †",
       "url": "https://roadburn.com/band/%e2%80%a0-the-lord-%e2%80%a0"
@@ -166,16 +170,8 @@
   "changes": {
     "artists": [
       {
-        "title": "† The Lord †",
-        "url": "https://roadburn.com/band/%e2%80%a0-the-lord-%e2%80%a0"
-      },
-      {
-        "title": "† The Lord † & Lisa Bella Donna",
-        "url": "https://roadburn.com/band/%e2%80%a0-the-lord-%e2%80%a0-lisa-bella-donna"
-      },
-      {
-        "title": "Lisa Bella Donna",
-        "url": "https://roadburn.com/band/lisa-bella-donna"
+        "title": "Anna von Hausswolff",
+        "url": "https://roadburn.com/band/anna-von-hausswolff"
       }
     ],
     "announcements": []
