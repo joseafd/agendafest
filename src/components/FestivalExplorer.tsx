@@ -6,6 +6,7 @@ import { festivalDiscovery } from '../data/festivalDiscovery';
 import resurrectionLineup from '../data/resurrection2027Lineup.json';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalArtworkThumb } from './FestivalArtwork';
 import { GlobalSearchBar } from './GlobalSearchBar';
 import type { CatalogEntry } from '../services/festivalCatalog';
 
@@ -173,6 +174,7 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
                         <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : '—'}</b>
                         <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
                       </span>
+                      <FestivalArtworkThumb editionId={id} />
                       <span className="af-programme-result-copy">
                         <strong>{config.visibleName}</strong>
                         <span>{config.location}{past ? ' · ' + t(language, 'finalizado') : ''}</span>

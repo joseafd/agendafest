@@ -1,13 +1,15 @@
 import type { BandProfileData } from '../components/BandProfile';
-import { applyArtistProfile, loadArtistDirectory } from './artistDirectory';
+import { applyArtistProfile, isArtistFieldSuppressed, loadArtistDirectory } from './artistDirectory';
 import { readCatalogArtistProfile } from './festivalCatalog';
 import type { CatalogArtistProfile } from './festivalCatalog';
 import { spotifyArtistId } from '../data/artistIdentity.mjs';
 
-export async function resolveAnnouncedBandProfile(name: string, officialUrl: string, official?: CatalogArtistProfile): Promise<BandProfileData | undefined> {
+export async function resolveAnnouncedBandProfile(name: string, officialUrl: string, official?: CatalogArtistProfile, photo?: string): Promise<(BandProfileData & { fallbackImageUrl?: string }) | undefined> {
   const candidate = readCatalogArtistProfile(official);
   const artist = (await loadArtistDirectory()).findAnnounced(name, officialUrl, candidate.spotifyUrl);
-  if (!artist) return Object.keys(candidate).length ? candidate : undefined;
+  if (!artist) return photo ? { ...candidate, imageUrl: photo } : Object.keys(candidate).length ? candidate : undefined;
   const conflicting = artist.verifiedSpotify && candidate.spotifyUrl && artist.verifiedSpotify !== spotifyArtistId(candidate.spotifyUrl);
-  return applyArtistProfile(conflicting ? {} : candidate, artist, true);
+  const profile = applyArtistProfile(conflicting ? {} : candidate, artist, true);
+  if (!photo || conflicting || isArtistFieldSuppressed(artist, 'imageUrl') || artist.locked.includes('imageUrl')) return profile;
+  return profile.imageUrl ? { ...profile, fallbackImageUrl: photo } : { ...profile, imageUrl: photo };
 }

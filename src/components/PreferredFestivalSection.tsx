@@ -6,6 +6,7 @@ import type { CatalogEntry } from '../services/festivalCatalog';
 import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebsite } from '../services/roadburnFeed';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalArtworkThumb } from './FestivalArtwork';
 
 const copy = {
   es: { title: 'Tu festival', choose: 'Cambiar festival', unfollow: 'Dejar de seguir', view: 'Ver festival', lineup: 'Ver cartel', news: 'Novedades', agenda: 'Mi agenda', source: 'Del organizador', schedule: 'Horarios no disponibles en AgendaFest', announced: (n: number) => `${n} artistas en el primer anuncio`, additions: (n: number) => n === 1 ? '1 incorporación detectada' : `${n} incorporaciones detectadas` },
@@ -82,7 +83,7 @@ export function PreferredFestivalSection({
         </div>
         <button type="button" className="af-programme-ticket-name" onClick={() => onOpen(id, 'overview')}
           aria-label={`${config.visibleName}. ${date}. ${labels.view}`}>
-          <strong>{config.visibleName}</strong><ArrowRight size={22} aria-hidden="true" />
+          <FestivalArtworkThumb editionId={id} /><strong>{config.visibleName}</strong><ArrowRight size={22} aria-hidden="true" />
         </button>
         <div className="af-programme-ticket-stub"><span>{date}</span><span>{config.location}</span></div>
       </article>

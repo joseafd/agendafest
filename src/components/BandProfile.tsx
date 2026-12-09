@@ -41,9 +41,9 @@ function getYouTubeVideo(url?: string) {
   }
 }
 
-export function ArtistProfileImage({ src }: { src: string }) {
-  const [unavailable, setUnavailable] = useState(false);
-  return unavailable ? null : <img alt="" src={src} decoding="async" onError={() => setUnavailable(true)} />;
+export function ArtistProfileImage({ src, fallback }: { src: string; fallback?: string }) {
+  const [active, setActive] = useState(src);
+  return active ? <img alt="" src={active} decoding="async" onError={() => setActive(fallback && active !== fallback ? fallback : '')} /> : null;
 }
 
 export function BandProfile({ profile, language }: { profile?: BandProfileData; language: Language }) {

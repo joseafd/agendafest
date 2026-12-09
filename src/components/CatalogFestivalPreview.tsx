@@ -2,7 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
-import type { CatalogArtistPhoto } from '../data/catalogArtistPhotos';
+import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
+import { FestivalArtwork } from './FestivalArtwork';
+import { getFestivalArtwork } from '../data/festivalArtwork';
+import { LineupThumbnail } from './LineupThumbnail';
 import type { EdicionConfig } from '../data/festivalData';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
 import { getFestivalCountdown } from '../utils/festivalCountdown';
@@ -32,36 +35,6 @@ const designCopy = {
 const pageSize = 40;
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
-function CatalogArtistThumbnail({ photo }: { photo: CatalogArtistPhoto }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    if (!ref.current || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.15)) return;
-      observer.disconnect();
-      setShouldLoad(true);
-    }, { threshold: 0.15 });
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <span ref={ref} className="af-catalog-artist-photo" aria-hidden="true">
-      {!failed && shouldLoad && <img
-        src={`./images/artist-thumbnails/${photo.file}`}
-        alt=""
-        width={photo.width}
-        height={photo.height}
-        decoding="async"
-        onError={() => setFailed(true)}
-      />}
-    </span>
-  );
-}
-
 export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   entry: CatalogEntry; config: EdicionConfig; language: Language; onBack: () => void;
 }) {
@@ -69,6 +42,11 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const labels = watchCopy[language];
   const design = designCopy[language];
   const identity = getCatalogFestivalIdentity(entry.festivalId);
+  const hasArtwork = Boolean(getFestivalArtwork(entry.id));
+  const archive = identity && <figure className="af-catalog-photo">
+    <img src={`./images/${identity.photo}`} alt="" loading="lazy" decoding="async" />
+    <figcaption>{design.archive} · {identity.year}</figcaption>
+  </figure>;
   const watch = entry.lineupWatch;
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(pageSize);
@@ -105,10 +83,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
       </header>
       <div className="af-catalog-shell af-catalog-body">
         <header className="af-catalog-cover">
-          {identity && <figure className="af-catalog-photo">
-            <img src={`./images/${identity.photo}`} alt="" fetchPriority="high" />
-            <figcaption>{design.archive} · {identity.year}</figcaption>
-          </figure>}
+          {!hasArtwork && archive}
           <div className="af-catalog-cover-copy">
             <p className="af-catalog-kicker">{design.edition} {config.year}</p>
             <h1>{config.visibleName}</h1>
@@ -117,6 +92,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
             {entry.venue && <p className="af-catalog-venue">{entry.venue}</p>}
           </div>
         </header>
+        {hasArtwork && <FestivalArtwork editionId={entry.id} name={config.visibleName} year={config.year} language={language} fallback={archive} />}
         <div className="af-catalog-band">
           {countdown && (
             <p className="af-catalog-countdown">
@@ -177,10 +153,11 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
               {!!filtered.length && <ul className="af-catalog-artists" data-layout={layout} role="list">
                 {filtered.slice(0, limit).map(artist => {
                   const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
+                  const src = layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.url)?.image) : undefined;
                   return (
-                    <li key={artist.url} className={photo ? 'af-catalog-artist-with-photo' : undefined}>
+                    <li key={artist.url} className={src ? 'af-catalog-artist-with-photo' : undefined}>
                       <button type="button" aria-haspopup="dialog" onClick={() => setSelectedArtist(artist)}>
-                        {photo && <CatalogArtistThumbnail photo={photo} />}
+                        {src && <LineupThumbnail key={src} src={src} width={photo?.width} height={photo?.height} />}
                         <span className="af-catalog-artist-name">{artist.name}<ArrowRight size={16} aria-hidden="true" /></span>
                       </button>
                     </li>

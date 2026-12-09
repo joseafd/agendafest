@@ -59,12 +59,13 @@ describe('Catálogo automático', () => {
     expect(screen.getByRole('link', { name: /Loire-Atlantique/ }).getAttribute('href')).toBe(entry.evidence.region);
   });
 
-  it('mantiene la estructura y diferencia ambos festivales con su foto de archivo acreditada', () => {
+  it('muestra el cartel de la edición y conserva la foto de archivo acreditada como respaldo', () => {
     const [graspop, hellfest] = getInitialFestivalCatalog();
     const back = vi.fn();
     const renderEntry = (entry: CatalogEntry) => <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={back} />;
     const { container, rerender } = render(renderEntry(hellfest));
     expect(screen.getByRole('heading', { name: 'Hellfest', level: 1 })).toBeTruthy();
+    fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Hellfest 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/hellfest-archive.jpg');
     expect(screen.getByText('191')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Ir al cartel' }));
@@ -73,6 +74,7 @@ describe('Catálogo automático', () => {
     expect(back).toHaveBeenCalledOnce();
     rerender(renderEntry(graspop));
     expect(screen.getByRole('heading', { name: 'Graspop Metal Meeting', level: 1 })).toBeTruthy();
+    fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Graspop Metal Meeting 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/graspop-archive.jpg');
     expect(screen.getByText('Foto de archivo · 2014')).toBeTruthy();
     fireEvent.click(screen.getByText('Fuentes de la ficha'));
@@ -113,7 +115,7 @@ describe('Catálogo automático', () => {
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('superpone el nombre a la foto aprobada y no carga imágenes sin permiso ni en la lista', () => {
+  it('carga solo las fotos visibles, mantiene la imagen local aprobada y no copia una foto al homónimo', () => {
     const callbacks: IntersectionObserverCallback[] = [];
     vi.stubGlobal('IntersectionObserver', class {
       observe = vi.fn();
@@ -128,12 +130,12 @@ describe('Catálogo automático', () => {
     ], updates: [] } };
     const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
-    const reportVisibility = (ratio: number) => act(() => callbacks[0](
+    const reportVisibility = (ratio: number, index = 0) => act(() => callbacks[index](
       [{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry],
       {} as IntersectionObserver,
     ));
 
-    expect(callbacks).toHaveLength(1);
+    expect(callbacks).toHaveLength(2);
     expect(thumbnail()).toBeNull();
     reportVisibility(0.05);
     expect(thumbnail()).toBeNull();
@@ -149,10 +151,14 @@ describe('Catálogo automático', () => {
     fireEvent.error(thumbnail()!);
     expect(thumbnail()).toBeNull();
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
+    reportVisibility(0.2, 1);
+    expect(container.querySelector('.af-catalog-artist-photo img')?.getAttribute('src')).toContain('graspop.be');
+    expect(container.querySelector('img[src*="fixture-unapproved"]')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Lista' }));
     expect(thumbnail()).toBeNull();
-    expect(callbacks).toHaveLength(1);
+    expect(container.querySelector('.af-catalog-artist-photo img')).toBeNull();
+    expect(callbacks).toHaveLength(2);
     expect(screen.getAllByRole('button', { name: 'Arch Enemy' })).toHaveLength(2);
   });
 

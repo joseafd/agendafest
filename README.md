@@ -64,6 +64,8 @@ Para Hellfest y Graspop se vigila también el cartel oficial. La primera consult
 
 El seguimiento completa hasta 20 fichas de bandas por festival y pasada: recupera género, país y enlaces publicados en la página exacta de cada artista. No busca por nombre en plataformas externas, no consulta Spotify ni copia fotos o biografías. Guarda la consulta y espera 45 días si ya hay datos, o 7 si la ficha sigue pendiente. Los datos revisados de AgendaFest tienen prioridad sobre la lectura automática. Ante un fallo o un identificador de Spotify contradictorio se conserva el último dato válido. Los recuentos de fichas consultadas, completadas, pendientes y con discrepancias figuran en el registro de GitHub Actions.
 
+Los carteles e ilustraciones piloto se registran por edición en `src/data/festivalArtwork.ts`. El mosaico usa una selección de imágenes publicadas por los festivales (`src/data/officialFestivalPhotos.json`), vinculadas a la página y el nombre exacto de cada aparición. Las miniaturas cargan solo al entrar en pantalla. El registro guarda URL y fuente, no copias de las fotos; si la URL falla se mantiene el nombre y el acceso a la ficha. Las imágenes bloqueadas en Studio no se sustituyen en la ficha.
+
 `src/data/festivalCatalogSeed.json` es la copia inicial generada por `importador/festival-catalog.js`; no se edita a mano. Si existe una edición con agenda en Excel, se sigue mostrando la edición de Excel.
 
 ## Publicación

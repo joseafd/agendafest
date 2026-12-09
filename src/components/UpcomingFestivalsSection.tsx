@@ -3,6 +3,7 @@ import { ArrowRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalArtworkThumb } from './FestivalArtwork';
 
 interface UpcomingFestivalsSectionProps {
   editions: FestivalEdition[];
@@ -54,6 +55,7 @@ export const UpcomingFestivalsSection: React.FC<UpcomingFestivalsSectionProps> =
         <article className="af-programme-next">
           <button type="button" className="af-programme-ticket-name" onClick={() => onSelectEdition(next.edicionId)}
             aria-label={`${next.visibleName}. ${dates}`}>
+            <FestivalArtworkThumb editionId={next.edicionId} />
             <span className="af-programme-result-copy"><strong>{next.visibleName}</strong><span>{dates} · {next.location}</span></span>
             <ArrowRight size={19} aria-hidden="true" />
           </button>

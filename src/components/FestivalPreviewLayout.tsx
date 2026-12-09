@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { EdicionConfig } from '../data/festivalData';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { FestivalArtwork } from './FestivalArtwork';
 
 const copy = {
   es: ['Volver a festivales', 'Horarios pendientes de publicación', 'Web oficial'],
@@ -29,6 +30,7 @@ export function FestivalPreviewLayout({ config, language, onBack, website, sched
           <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
         </div>
       </header>
+      <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language} />
       <p>{scheduleLabel ?? schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
       {children}
     </main>

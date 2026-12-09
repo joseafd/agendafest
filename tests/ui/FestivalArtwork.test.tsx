@@ -1,0 +1,39 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { expect, it } from 'vitest';
+import { FestivalArtwork } from '../../src/components/FestivalArtwork';
+import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
+import { getOfficialFestivalPhoto } from '../../src/data/officialFestivalPhotos';
+import { resolveAnnouncedBandProfile } from '../../src/services/announcedBandProfiles';
+import resu from '../../src/data/resurrection2027Lineup.json';
+
+it('muestra el cartel del Resu 2027 y no lo reutiliza para 2026', () => {
+  const { rerender } = render(<FestivalArtwork editionId="resurrection-fest-2027" name="Resurrection Fest" year={2027} language="es" />);
+  const poster = screen.getByRole('img', { name: 'Cartel oficial · Resurrection Fest 2027' });
+  expect(poster.getAttribute('src')).toContain('RF27');
+  expect(poster.getAttribute('loading')).toBe('lazy');
+  rerender(<FestivalArtwork editionId="resurrection-fest-2026" name="Resurrection Fest" year={2026} language="es" />);
+  expect(screen.queryByRole('img')).toBeNull();
+});
+
+it('muestra la foto oficial de Calva Louise al fallar la imagen antigua y mantiene la tarjeta como acceso a la ficha', async () => {
+  const name = 'CALVA LOUISE';
+  const expected = getOfficialFestivalPhoto(name, resu.source)?.image;
+  expect(expected).toContain('graspop.be');
+  render(<AnnouncedBandList artists={[{ name, source: { type: 'announcement', url: resu.source } }]}
+    festival="Resurrection Fest · 2027" language="es" />);
+  const card = screen.getByRole('button', { name, exact: true });
+  expect(card.querySelector('a')).toBeNull();
+  fireEvent.click(card);
+  const panel = within(screen.getByRole('dialog', { name }));
+  await panel.findByText(/Jess Allanic/);
+  const image = panel.getByRole('figure').querySelector('img')!;
+  fireEvent.error(image);
+  expect(image.getAttribute('src')).toBe(expected);
+});
+
+it('no toma una foto de un homónimo ni sustituye una imagen bloqueada en Studio', async () => {
+  expect(getOfficialFestivalPhoto('Calva Louise', 'https://other.example/calva')).toBeUndefined();
+  const profile = await resolveAnnouncedBandProfile('CONVERGE', 'https://hellfest.fr/artiste/converge', undefined, 'https://example.test/artist.jpg');
+  expect(profile?.imageUrl).toBeUndefined();
+  expect(profile?.fallbackImageUrl).toBeUndefined();
+});
