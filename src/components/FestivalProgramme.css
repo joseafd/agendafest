@@ -292,9 +292,9 @@
 }
 .af-programme-heart { display: grid; min-width: 44px; min-height: 44px; place-items: center; color: var(--af-accent); }
 .af-programme-ticket-name {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 7px;
   width: 100%;
   padding: clamp(14px, 5vw, 32px) 0;
@@ -386,8 +386,19 @@
   color: var(--af-mint-light);
 }
 .af-spotlight-art img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.af-programme-ticket-name .af-spotlight-art {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 430px);
+  height: clamp(155px, 60vw, 290px);
+  margin: 8px 0 0;
+  aspect-ratio: auto;
+}
 .af-spotlight-open strong { font-size: clamp(.91rem, 4.2vw, 1.23rem); line-height: 1.12; letter-spacing: -.027em; }
 .af-spotlight-open > span:last-child { color: var(--af-text-secondary); font-size: clamp(.72rem, 3vw, .84rem); line-height: 1.35; }
+.af-saved-card-status { color: var(--af-accent); font-size: .73rem; font-weight: 700; line-height: 1.2; }
+.af-saved-card-status[data-tone='neutral'] { color: var(--af-text-secondary); }
+.af-saved-card-status[data-tone='live'] { color: #a31c41; }
 .af-spotlight-follow {
   position: absolute;
   top: 5px;
@@ -412,19 +423,6 @@
   cursor: pointer;
 }
 .af-explore-cta:hover { background: #60e9ca; }
-.af-programme-home .af-festival-card-content strong,
-.af-programme-home .af-status-chip:not(.af-status-chip--live, .af-status-chip--saved, .af-status-chip--upcoming) { color: #f5f7fa; }
-.af-programme-home .af-festival-card--no-poster .af-festival-card-main { background: #163940; }
-.af-programme-home .af-festival-card-content strong { text-transform: none; line-height: 1.08; }
-.af-programme-home .af-follow-toggle {
-  width: 44px;
-  height: 44px;
-  border-color: var(--af-border);
-  background: var(--af-surface);
-  color: var(--af-accent);
-  box-shadow: none;
-}
-.af-programme-home .af-follow-toggle.is-followed { border-color: var(--af-accent); }
 
 .af-poster-list-dialog {
   width: min(calc(100% - 24px), 540px);

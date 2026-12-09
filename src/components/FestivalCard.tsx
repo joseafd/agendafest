@@ -1,9 +1,9 @@
-import React from 'react';
-import { Calendar, Heart, MapPin } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { storage } from '../services/storage';
+import { FestivalPosterArtwork } from './FestivalPosterArtwork';
 
 interface FestivalCardProps {
   edition: FestivalEdition;
@@ -11,19 +11,21 @@ interface FestivalCardProps {
   onClick: () => void;
   isFollowed?: boolean;
   onToggleFollow?: () => void;
-  variant?: 'standard' | 'featured';
-  featuredLinkLabel?: string;
 }
 
-export const FestivalCard: React.FC<FestivalCardProps> = ({
+const followCopy = {
+  es: ['Seguir', 'Dejar de seguir'],
+  en: ['Follow', 'Unfollow'],
+  fr: ['Suivre', 'Ne plus suivre'],
+};
+
+export function FestivalCard({
   edition,
   language,
   onClick,
   isFollowed = false,
   onToggleFollow,
-  variant = 'standard',
-  featuredLinkLabel,
-}) => {
+}: FestivalCardProps) {
   const { config, days } = edition;
   const hasFavorites = storage.getJson<unknown[]>(`af_${config.edicionId}_favorites`, []).length > 0;
 
@@ -53,43 +55,29 @@ export const FestivalCard: React.FC<FestivalCardProps> = ({
   };
 
   const status = getStatus();
+  const dates = formatDatesByLang(language, config.startDate, config.endDate);
 
   return (
-    <article className={`af-festival-card af-festival-card--${variant}${config.cartel ? '' : ' af-festival-card--no-poster'}`}>
-      <button className="af-festival-card-main" onClick={onClick} aria-label={`${config.visibleName}. ${formatDatesByLang(language, config.startDate, config.endDate)}${featuredLinkLabel ? `. ${featuredLinkLabel}` : ''}`}>
-        {config.cartel && <img className="af-festival-card-poster" src={`./images/${config.cartel}?v=3`} alt="" loading="lazy" decoding="async" />}
-        <span className="af-festival-card-scrim" />
-        {variant !== 'featured' && (
-          <span className={`af-status-chip af-status-chip--${status.tone}`}>{status.label}</span>
-        )}
-
-        <span className="af-festival-card-content">
-          {variant === 'featured' && (
-            <span className={`af-status-chip af-status-chip--featured af-status-chip--${status.tone}`}>
-              {status.label}
-            </span>
-          )}
-          <strong>{config.visibleName}</strong>
-          <span className="af-festival-card-meta">
-            <span><Calendar size={14} />{formatDatesByLang(language, config.startDate, config.endDate)}</span>
-            <span><MapPin size={14} />{config.location}</span>
-          </span>
-          {variant === 'featured' && <span className="af-festival-card-link">{featuredLinkLabel ?? (language === 'es' ? 'Ver festival' : language === 'en' ? 'View festival' : 'Voir le festival')} <span aria-hidden="true">→</span></span>}
-        </span>
+    <article className="af-spotlight-card">
+      <button className="af-spotlight-open" type="button" onClick={onClick}
+        aria-label={`${config.visibleName}. ${dates} · ${config.location}. ${status.label}`}>
+        <FestivalPosterArtwork festival={config} />
+        <strong>{config.visibleName}</strong>
+        <span className="af-saved-card-status" data-tone={status.tone}>{status.label}</span>
+        <span>{dates} · {config.location}</span>
       </button>
 
       {onToggleFollow && (
         <button
-          className={`af-follow-toggle${isFollowed ? ' is-followed' : ''}`}
+          type="button"
+          className="af-explorer-follow af-spotlight-follow"
           onClick={onToggleFollow}
           aria-pressed={isFollowed}
-          aria-label={isFollowed
-            ? `${language === 'es' ? 'Dejar de seguir' : 'Unfollow'} ${config.visibleName}`
-            : `${language === 'es' ? 'Seguir' : 'Follow'} ${config.visibleName}`}
+          aria-label={`${followCopy[language][Number(isFollowed)]} ${config.visibleName}`}
         >
           <Heart size={20} fill={isFollowed ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>
       )}
     </article>
   );
-};
+}

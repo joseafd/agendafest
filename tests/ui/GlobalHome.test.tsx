@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { FestivalEdition } from '../../src/data/festivalData';
 import { GlobalHome } from '../../src/components/GlobalHome';
+import { FestivalPosterContext } from '../../src/data/festivalArtwork';
 import { editions as baseEditions } from './fixtures';
 
 const makeEdition = (
@@ -81,6 +82,32 @@ describe('Explorar y seguir festivales', () => {
     expect(within(document.getElementById('my-festivals-section')!).getByRole('button', { name: /^Roadburn 2027\./ })).toBeTruthy();
     fireEvent.click(preferred.getByRole('button', { name: 'Dejar de seguir Resurrection Fest 2027' }));
     expect(within(screen.getByRole('region', { name: 'Tu festival' })).getByRole('button', { name: /^Roadburn 2027\./ })).toBeTruthy();
+  });
+
+  it('muestra el cartel actualizado en Mis festivales y Tu festival aunque no haya fichero local', () => {
+    const config = { ...resu.config, cartel: '' };
+    const image = 'https://www.resurrectionfest.es/wp-content/uploads/2026/12/RF27-Cartel-Logos-v8-nuevo.jpg';
+    const latest = { editionId: config.edicionId, image, source: 'https://www.resurrectionfest.es/artistas/', detectedOn: '2026-12-10' };
+    const selectEdition = vi.fn();
+    window.localStorage.setItem('af_followed_festivals', JSON.stringify([config.festivalId]));
+    render(
+      <FestivalPosterContext.Provider value={new Map([[latest.editionId, latest]])}>
+        <GlobalHome editions={[{ ...resu, config }]} onSelectEdition={selectEdition} language="es" onChangeLanguage={vi.fn()} />
+      </FestivalPosterContext.Provider>,
+    );
+
+    const saved = within(document.getElementById('my-festivals-section')!);
+    const preferred = within(screen.getByRole('region', { name: 'Tu festival' }));
+    for (const section of [saved, preferred]) {
+      const card = section.getByRole('button', { name: /^Resurrection Fest 2027\./ });
+      const poster = card.querySelector('img')!;
+      expect(poster.getAttribute('src')).toBe(image);
+      expect(poster.getAttribute('loading')).toBe('lazy');
+      fireEvent.error(poster);
+      expect(card.querySelector('img')?.getAttribute('src')).toContain('RF27-Cartel-Logos-v7');
+      fireEvent.click(card);
+      expect(selectEdition).toHaveBeenLastCalledWith(config.edicionId);
+    }
   });
 
   it('cambia de festival y de portada sin perder los filtros ni abrir otra pantalla', () => {
