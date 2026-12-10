@@ -1,0 +1,1 @@
+var e=[],t=(e,t)=>JSON.stringify([e,t]),n=new Map(e.filter(e=>e.presentation===`crop-and-overlay-without-credit`&&e.permissionReference.trim()).map(e=>[t(e.editionId,e.artistUrl),e]));function r(e,r){let i=n.get(t(e,r.url));if(i?.name===r.name)return i}export{r as t};

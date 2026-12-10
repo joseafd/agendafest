@@ -1,0 +1,1 @@
+import{n as e}from"./artistDirectory-BnP48KOk.js";var t=e=>{let t=e.toUpperCase().normalize(`NFD`).replace(/[\u0300-\u036f]/g,``).replace(/[^A-Z0-9\s-]/g,``).trim().replace(/[\s-]+/g,` `);return t?`./images/${t}.jpg`:void 0},n=(n,r,i)=>e(r,`imageUrl`)?[]:[i,r?.locked.includes(`imageUrl`)?void 0:t(n.band)];export{n as t};
