@@ -3,12 +3,18 @@ import type { ReactNode } from 'react';
 import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
 import type { FestivalArtwork as Artwork } from '../data/festivalArtwork';
 import type { Language } from '../utils/translations';
+import { BandDetailExternalLink, BandDetailFrame } from './BandDetailFrame';
 import './FestivalArtwork.css';
 
 const labels = {
   es: { poster: 'Cartel oficial', artwork: 'Ilustración oficial', source: 'Ver en la web del festival' },
   en: { poster: 'Official poster', artwork: 'Official artwork', source: 'View on the festival website' },
   fr: { poster: 'Affiche officielle', artwork: 'Illustration officielle', source: 'Voir sur le site du festival' },
+};
+const viewerCopy = {
+  es: { open: 'Ampliar cartel', zoom: 'Ampliar', reduce: 'Reducir', source: 'Fuente oficial' },
+  en: { open: 'Open poster', zoom: 'Zoom in', reduce: 'Zoom out', source: 'Official source' },
+  fr: { open: 'Agrandir l’affiche', zoom: 'Agrandir', reduce: 'Réduire', source: 'Source officielle' },
 };
 
 interface ArtworkProps {
@@ -18,6 +24,7 @@ interface ArtworkProps {
   language: Language;
   localPoster?: string;
   fallback?: ReactNode;
+  viewer?: boolean;
 }
 
 export function FestivalArtwork(props: ArtworkProps) {
@@ -25,17 +32,36 @@ export function FestivalArtwork(props: ArtworkProps) {
   return <ArtworkForEdition key={JSON.stringify(candidates)} candidates={candidates} {...props} />;
 }
 
-function ArtworkForEdition({ candidates, name, year, language, fallback }: ArtworkProps & { candidates: Artwork[] }) {
+function ArtworkForEdition({ candidates, name, year, language, fallback, viewer }: ArtworkProps & { candidates: Artwork[] }) {
   const [index, setIndex] = useState(0);
+  const [detail, setDetail] = useState(false);
+  const [zoom, setZoom] = useState(false);
   const art = candidates[index];
   if (!art) return fallback ?? null;
   const copy = labels[language];
+  const actions = viewerCopy[language];
+  const alt = `${copy[art.kind]} · ${name} ${year}`;
+  const artworkImage = <img key={art.image} src={art.image} alt={alt} decoding="async" loading="lazy"
+    onError={() => {setDetail(false);setIndex(index + 1);}} />;
   return (
     <figure className="af-festival-artwork">
-      <a href={art.source} aria-label={art.source.startsWith('https:') ? `${copy[art.kind]} · ${copy.source}` : copy[art.kind]} target="_blank" rel="noopener noreferrer">
-        <img key={art.image} src={art.image} alt={`${copy[art.kind]} · ${name} ${year}`} decoding="async" loading="lazy" onError={() => setIndex(index + 1)} />
-      </a>
+      {viewer ? <button type="button" className="af-artwork-open" aria-label={actions.open} aria-haspopup="dialog"
+        onClick={() => {setZoom(false);setDetail(true);}}>
+        {artworkImage}<span>{actions.open}</span>
+      </button> : <a href={art.source} aria-label={art.source.startsWith('https:') ? `${copy[art.kind]} · ${copy.source}` : copy[art.kind]} target="_blank" rel="noopener noreferrer">
+        {artworkImage}
+      </a>}
       {art.kind === 'artwork' && <figcaption>{copy.artwork}</figcaption>}
+      {detail && <BandDetailFrame name={copy[art.kind]} festival={`${name} · ${year}`} language={language} onClose={() => setDetail(false)}>
+        <div className="af-artwork-viewer" data-zoom={zoom}>
+          <img src={art.original ?? art.image} alt={alt}
+            onError={event => { if (art.original && event.currentTarget.getAttribute('src') !== art.image) event.currentTarget.src = art.image; }} />
+        </div>
+        <div className="af-artwork-viewer-actions">
+          <button type="button" className="af-band-detail-link" aria-pressed={zoom} onClick={() => setZoom(!zoom)}>{zoom ? actions.reduce : actions.zoom}</button>
+          {art.source.startsWith('https:') && <BandDetailExternalLink href={art.source}>{actions.source}</BandDetailExternalLink>}
+        </div>
+      </BandDetailFrame>}
     </figure>
   );
 }

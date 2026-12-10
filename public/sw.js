@@ -72,6 +72,9 @@ self.addEventListener('fetch', (event) => {
   // We only cache GET requests from our origin
   if (event.request.method !== 'GET') return;
 
+  // Let the browser handle video and HTTP Range requests natively. The hero has an image fallback.
+  if (event.request.destination === 'video' || requestUrl.pathname.endsWith('.mp4')) return;
+
   const thumbnailRoot = new URL('./images/artist-thumbnails/', self.registration.scope);
   if (requestUrl.origin === thumbnailRoot.origin && requestUrl.pathname.startsWith(thumbnailRoot.pathname) &&
       /^[a-z0-9-]+-v\d+\.jpg$/.test(requestUrl.pathname.slice(thumbnailRoot.pathname.length))) {

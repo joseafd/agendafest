@@ -54,6 +54,19 @@ test('los recursos esenciales precargados por el Service Worker existen', async 
   }
 });
 
+test('el Service Worker deja al navegador las peticiones del vídeo', async () => {
+  const handlers = {};
+  const scope = 'https://example.test/agenda/';
+  runInNewContext(await readProjectFile('public/sw.js'), {
+    URL,
+    self: { registration: { scope }, addEventListener: (event, handler) => { handlers[event] = handler; } },
+  });
+  handlers.fetch({
+    request: { url: scope + 'assets/resu-2027-hero-example.mp4', method: 'GET', destination: 'video', headers: new Headers({ Range: 'bytes=0-1' }) },
+    respondWith: () => assert.fail('El vídeo debe conservar la respuesta parcial del servidor'),
+  });
+});
+
 test('las miniaturas de artista pesan como máximo 30 KB y no se precargan', async () => {
   const dir = path.join(root, 'public/images/artist-thumbnails');
   const index = JSON.parse(await readProjectFile('src/data/catalogArtistPhotos.json'));

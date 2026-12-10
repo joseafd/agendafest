@@ -16,22 +16,25 @@ interface FestivalPreviewLayoutProps {
   onBack: () => void;
   website: string;
   scheduleLabel?: string;
+  editionHeader?: ReactNode;
   children: ReactNode;
 }
 
-export function FestivalPreviewLayout({ config, language, onBack, website, scheduleLabel, children }: FestivalPreviewLayoutProps) {
+export function FestivalPreviewLayout({ config, language, onBack, website, scheduleLabel, editionHeader, children }: FestivalPreviewLayoutProps) {
   const [back, schedule, official] = copy[language];
   return (
-    <main className="af-festival-preview">
+    <main className={editionHeader ? 'af-festival-preview af-edition-preview' : 'af-festival-preview'}>
       <button className="af-text-button" onClick={onBack}>← {back}</button>
-      <header className="af-section-heading">
-        <div>
-          <h1>{config.visibleName}</h1>
-          <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
-        </div>
-      </header>
-      <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language} localPoster={config.cartel} />
-      <p>{scheduleLabel ?? schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
+      {editionHeader ?? <>
+        <header className="af-section-heading">
+          <div>
+            <h1>{config.visibleName}</h1>
+            <p>{formatDatesByLang(language, config.startDate, config.endDate)} · {config.location}</p>
+          </div>
+        </header>
+        <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language} localPoster={config.cartel} />
+        <p>{scheduleLabel ?? schedule} · <a href={website} target="_blank" rel="noopener noreferrer">{official}</a></p>
+      </>}
       {children}
     </main>
   );

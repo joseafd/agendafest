@@ -15,6 +15,7 @@ import type { FestivalEdition } from '../data/festivalData';
 import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
+import { preferredFestivalKey as preferredKey, readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import './FestivalProgramme.css';
@@ -26,19 +27,6 @@ interface GlobalHomeProps {
   onSelectEdition: (id: string) => void;
   language: Language;
   onChangeLanguage: (lang: Language) => void;
-}
-
-const followedKey = 'af_followed_festivals';
-const preferredKey = 'af_preferred_festival';
-
-function readFollowedFestivals(editions: FestivalEdition[]): string[] {
-  const saved = storage.getJson<unknown>(followedKey, null);
-  if (Array.isArray(saved)) return saved.filter(id => typeof id === 'string');
-
-  const legacy = storage.getJson<unknown>('af_followed_editions', []);
-  if (!Array.isArray(legacy)) return [];
-  return [...new Set(editions.filter(edition => legacy.includes(edition.config.edicionId))
-    .map(edition => edition.config.festivalId))];
 }
 
 const tabCopy = {
@@ -158,12 +146,10 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     if (!edition) return;
     const { festivalId } = edition.config;
     const following = followedFestivals.includes(festivalId);
-    const updated = following ? followedFestivals.filter(id => id !== festivalId) : [...followedFestivals, festivalId];
+    const updated = toggleFollowedFestival(festivalId, editions);
     setExplorerOpen(showExplorer);
     setFollowedFestivals(updated);
-    storage.setJson(followedKey, updated);
     if (following && preferredFestival === festivalId) {
-      storage.remove(preferredKey);
       setPreferredFestival(null);
     } else if (!following && !preferredEdition && edition.config.endDate >= todayStr) {
       storage.setString(preferredKey, festivalId);

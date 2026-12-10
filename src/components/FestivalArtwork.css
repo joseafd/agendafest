@@ -27,3 +27,13 @@
   width: 44px;
   height: 55px;
 }
+.af-artwork-open {
+  display: block; width: 100%; padding: 0; overflow: hidden;
+  border: 1px solid var(--af-border); border-radius: var(--af-radius-md);
+  background: var(--af-surface); color: var(--af-text);
+}
+.af-artwork-open span { display: grid; min-height: 44px; place-items: center; }
+.af-artwork-viewer { overflow: auto; }
+.af-artwork-viewer img { display: block; width: 100%; height: auto; }
+.af-artwork-viewer[data-zoom='true'] img { width: 160%; max-width: none; }
+.af-artwork-viewer-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 10px; }

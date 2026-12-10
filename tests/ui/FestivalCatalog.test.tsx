@@ -60,8 +60,10 @@ describe('Catálogo automático', () => {
     expect(watch?.changes).toEqual([change]);
 
     const { unmount } = render(<ResurrectionPreview language="es" watch={watch} onBack={vi.fn()} />);
-    expect(screen.getByRole('heading', { name: '73 artistas anunciados' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     expect(screen.getByRole('link', { name: 'Incorporación: Prueba Ámbar' }).getAttribute('href')).toBe(source);
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    expect(screen.getByRole('heading', { name: '73 artistas anunciados' })).toBeTruthy();
     const list = within(screen.getByRole('region', { name: '73 artistas anunciados' }));
     await act(async () => { fireEvent.click(list.getByRole('button', { name: 'Prueba Ámbar' })); });
     const panel = within(screen.getByRole('dialog', { name: 'Prueba Ámbar' }));

@@ -170,7 +170,8 @@ export default function App() {
   }
 
   if (selectedEdition === roadburnEdition) return showPage(<RoadburnPreview language={language} onBack={() => setSelectedEditionId(null)} />);
-  if (selectedEdition === resurrection2027) return showPage(<ResurrectionPreview language={language} watch={resurrectionWatch} onBack={() => setSelectedEditionId(null)} />);
+  if (selectedEdition === resurrection2027) return showPage(<ResurrectionPreview language={language}
+    watch={resurrectionWatch} editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
 
   return showPage(
     <FestivalDashboard key={selectedEditionId} editionId={selectedEditionId} edition={selectedEdition}
