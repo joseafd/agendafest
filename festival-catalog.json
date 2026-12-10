@@ -848,83 +848,272 @@
           },
           {
             "name": "Korpiklaani",
-            "url": "https://www.graspop.be/en/bands/korpiklaani"
+            "url": "https://www.graspop.be/en/bands/korpiklaani",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Folk / Pagan / Viking",
+              "country": "Finland",
+              "spotifyUrl": "https://open.spotify.com/artist/521Yl3LUvD7G9dMRO4fpCy",
+              "facebookUrl": "https://facebook.com/korpiklaani",
+              "instagramUrl": "https://instagram.com/official_korpiklaani",
+              "xUrl": "https://x.com/_korpiklaani"
+            }
           },
           {
             "name": "Kreator",
-            "url": "https://www.graspop.be/en/bands/kreator"
+            "url": "https://www.graspop.be/en/bands/kreator",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Thrash Metal",
+              "country": "Germany",
+              "officialWebsite": "https://www.kreator-terrorzone.de/",
+              "spotifyUrl": "https://open.spotify.com/artist/3BM0EaYmkKWuPmmHFUTQHv",
+              "facebookUrl": "https://facebook.com/KreatorOfficial",
+              "instagramUrl": "https://instagram.com/kreatorofficial",
+              "xUrl": "https://x.com/kreator",
+              "tiktokUrl": "https://tiktok.com/@kreatorband"
+            }
           },
           {
             "name": "Ladrones",
-            "url": "https://www.graspop.be/en/bands/ladrones"
+            "url": "https://www.graspop.be/en/bands/ladrones",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Nu Metal",
+              "country": "Mexico",
+              "officialWebsite": "https://www.ladrones.mx/",
+              "spotifyUrl": "https://open.spotify.com/artist/5KGNQQzk32VSQv9If4X7A6",
+              "facebookUrl": "https://facebook.com/ladronesmx",
+              "instagramUrl": "https://instagram.com/Ladronesmx",
+              "tiktokUrl": "https://tiktok.com/@ladronesmx"
+            }
           },
           {
             "name": "Legion Of The Damned",
-            "url": "https://www.graspop.be/en/bands/legion-of-the-damned"
+            "url": "https://www.graspop.be/en/bands/legion-of-the-damned",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Death Metal",
+              "country": "Netherlands",
+              "spotifyUrl": "https://open.spotify.com/artist/3tS2n2PiBzG8Mr8nCfLIJy",
+              "instagramUrl": "https://instagram.com/legion_of_the_damned_official",
+              "xUrl": "https://x.com/legionotdamned"
+            }
           },
           {
             "name": "Lorna Shore",
-            "url": "https://www.graspop.be/en/bands/lorna-shore"
+            "url": "https://www.graspop.be/en/bands/lorna-shore",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United States",
+              "officialWebsite": "https://lornashorestore.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/6vXYoy8ouRVib302zxaxFF",
+              "facebookUrl": "https://facebook.com/LornaShore",
+              "xUrl": "https://x.com/lornashore",
+              "tiktokUrl": "https://tiktok.com/@lornashoreofficial"
+            }
           },
           {
             "name": "Maple's Pet Dinosaur",
-            "url": "https://www.graspop.be/en/bands/maple-s-pet-dinosaur"
+            "url": "https://www.graspop.be/en/bands/maple-s-pet-dinosaur",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Alternative, Punkrock",
+              "country": "Australia",
+              "officialWebsite": "https://www.maplespetdinosaur.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/2WwEC6EqMABtVgisqot2Je",
+              "instagramUrl": "https://instagram.com/maplespetdinosaur",
+              "tiktokUrl": "https://tiktok.com/@maplespetdinosaur"
+            }
           },
           {
             "name": "Marilyn Manson",
-            "url": "https://www.graspop.be/en/bands/marilyn-manson"
+            "url": "https://www.graspop.be/en/bands/marilyn-manson",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Nu Metal",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/2VYQTNDsvvKN9wmU5W7xpj",
+              "facebookUrl": "https://facebook.com/marilynmanson",
+              "instagramUrl": "https://instagram.com/marilynmanson",
+              "xUrl": "https://x.com/marilynmanson",
+              "tiktokUrl": "https://tiktok.com/@marilynmanson"
+            }
           },
           {
             "name": "Me And That Man",
-            "url": "https://www.graspop.be/en/bands/me-and-that-man"
+            "url": "https://www.graspop.be/en/bands/me-and-that-man",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Rock",
+              "country": "Poland",
+              "officialWebsite": "https://www.meandthatman.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/3zhMQz4U8XeOPq1Nphrd6a",
+              "facebookUrl": "https://facebook.com/meandthatman",
+              "instagramUrl": "https://instagram.com/meandthatman"
+            }
           },
           {
             "name": "Metal Church",
-            "url": "https://www.graspop.be/en/bands/metal-church"
+            "url": "https://www.graspop.be/en/bands/metal-church",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Heavy Metal",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/0exvkfkATkqWOJgugTjJhP",
+              "facebookUrl": "https://facebook.com/OfficialMetalChurch",
+              "instagramUrl": "https://instagram.com/metalchurchofficial",
+              "xUrl": "https://x.com/metalchurchis1"
+            }
           },
           {
             "name": "Millencolin",
-            "url": "https://www.graspop.be/en/bands/millencolin"
+            "url": "https://www.graspop.be/en/bands/millencolin",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Punkrock",
+              "country": "Sweden",
+              "spotifyUrl": "https://open.spotify.com/artist/74xFFXkvOq9dPDigOWTHiX",
+              "facebookUrl": "https://facebook.com/Millencolin",
+              "instagramUrl": "https://instagram.com/millencolin",
+              "xUrl": "https://x.com/Millencolin"
+            }
           },
           {
             "name": "Motionless In White",
-            "url": "https://www.graspop.be/en/bands/motionless-in-white"
+            "url": "https://www.graspop.be/en/bands/motionless-in-white",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United States",
+              "officialWebsite": "https://www.motionlessinwhite.net/",
+              "spotifyUrl": "https://open.spotify.com/artist/6MwPCCR936cYfM1dLsGVnl",
+              "facebookUrl": "https://facebook.com/motionlessinwhite",
+              "instagramUrl": "https://instagram.com/motionlessinwhite",
+              "xUrl": "https://x.com/miwband"
+            }
           },
           {
             "name": "Mötley Crüe",
-            "url": "https://www.graspop.be/en/bands/motley-crue"
+            "url": "https://www.graspop.be/en/bands/motley-crue",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hard Rock",
+              "country": "United States",
+              "officialWebsite": "https://www.motley.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/0cc6vw3VN8YlIcvr1v7tBL",
+              "facebookUrl": "https://facebook.com/MotleyCrue",
+              "xUrl": "https://x.com/MotleyCrue",
+              "tiktokUrl": "https://tiktok.com/@motleycrue"
+            }
           },
           {
             "name": "Murderdolls",
-            "url": "https://www.graspop.be/en/bands/murderdolls"
+            "url": "https://www.graspop.be/en/bands/murderdolls",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Horror Rock",
+              "country": "United States",
+              "officialWebsite": "https://murderdollsmerch.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/5qrZ4EXMTVH4e6odErsQjb",
+              "facebookUrl": "https://facebook.com/OfficialDeathValleySuperstars",
+              "instagramUrl": "https://instagram.com/murderdollsofficial"
+            }
           },
           {
             "name": "Nailbomb",
-            "url": "https://www.graspop.be/en/bands/nailbomb"
+            "url": "https://www.graspop.be/en/bands/nailbomb",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Thrash Metal",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/4Q6EFOghPrRjdwsF4p7Nzm",
+              "instagramUrl": "https://instagram.com/nailbomb_band_official"
+            }
           },
           {
             "name": "Novelists",
-            "url": "https://www.graspop.be/en/bands/novelists"
+            "url": "https://www.graspop.be/en/bands/novelists",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "France",
+              "officialWebsite": "https://www.novelists.store/",
+              "spotifyUrl": "https://open.spotify.com/artist/6o8sDniHcZPM1SixvjKiYS",
+              "facebookUrl": "https://facebook.com/NovelistsFR",
+              "xUrl": "https://x.com/novelists_fr",
+              "tiktokUrl": "https://tiktok.com/@novelistsmusic"
+            }
           },
           {
             "name": "Orbit Culture",
-            "url": "https://www.graspop.be/en/bands/orbit-culture"
+            "url": "https://www.graspop.be/en/bands/orbit-culture",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Death Metal",
+              "country": "Sweden",
+              "officialWebsite": "https://www.orbitculture.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/7k29FbDq69ju2fe6zTskxY",
+              "facebookUrl": "https://facebook.com/OrbitCulture",
+              "instagramUrl": "https://instagram.com/orbitculture",
+              "xUrl": "https://x.com/orbitculture",
+              "tiktokUrl": "https://tiktok.com/@orbitcultureofficial"
+            }
           },
           {
             "name": "Overkill",
-            "url": "https://www.graspop.be/en/bands/overkill"
+            "url": "https://www.graspop.be/en/bands/overkill",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Thrash Metal",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/0NmYchKQ8JIR9QHYJA0FRe",
+              "facebookUrl": "https://facebook.com/OverkillWreckingCrew",
+              "instagramUrl": "https://instagram.com/overkillofficial",
+              "xUrl": "https://x.com/OverkillBand"
+            }
           },
           {
             "name": "Paradise Lost",
-            "url": "https://www.graspop.be/en/bands/paradise-lost"
+            "url": "https://www.graspop.be/en/bands/paradise-lost",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Gothic",
+              "country": "United Kingdom",
+              "spotifyUrl": "https://open.spotify.com/artist/0gIo6kGl4KsCeIbqtZVHYp",
+              "instagramUrl": "https://instagram.com/officialparadiselost",
+              "xUrl": "https://x.com/officialpl",
+              "tiktokUrl": "https://tiktok.com/@officialparadiselost"
+            }
           },
           {
             "name": "Parkway Drive",
-            "url": "https://www.graspop.be/en/bands/parkway-drive"
+            "url": "https://www.graspop.be/en/bands/parkway-drive",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "Australia",
+              "spotifyUrl": "https://open.spotify.com/artist/159qqlGwzE04xyqpfAwRLo",
+              "facebookUrl": "https://facebook.com/parkwaydrive",
+              "instagramUrl": "https://instagram.com/parkwaydriveofficial",
+              "xUrl": "https://x.com/parkwayofficial",
+              "tiktokUrl": "https://tiktok.com/@parkwaydrive"
+            }
           },
           {
             "name": "Pierce The Veil",
-            "url": "https://www.graspop.be/en/bands/pierce-the-veil"
+            "url": "https://www.graspop.be/en/bands/pierce-the-veil",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "country": "United States",
+              "officialWebsite": "https://ptvmerch.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/4iJLPqClelZOBCBifm8Fzv",
+              "facebookUrl": "https://facebook.com/PierceTheVeil",
+              "instagramUrl": "https://instagram.com/piercetheveil",
+              "xUrl": "https://x.com/piercetheveil",
+              "tiktokUrl": "https://tiktok.com/@piercetheveil"
+            }
           },
           {
             "name": "Pro-Pain",
@@ -1788,83 +1977,239 @@
           },
           {
             "name": "CROVERCOPS",
-            "url": "https://hellfest.fr/artiste/crovercops"
+            "url": "https://hellfest.fr/artiste/crovercops",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PUNK HARDCORE",
+              "country": "FRANCE"
+            }
           },
           {
             "name": "CROWQUILL",
-            "url": "https://hellfest.fr/artiste/crowquill"
+            "url": "https://hellfest.fr/artiste/crowquill",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "METALCORE",
+              "country": "ROYAUME-UNI",
+              "instagramUrl": "https://instagram.com/crowquillhc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=8g4JhNsNo80"
+            }
           },
           {
             "name": "CRUCIFIED BARBARA",
-            "url": "https://hellfest.fr/artiste/crucified-barbara"
+            "url": "https://hellfest.fr/artiste/crucified-barbara",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HARD ROCK",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/crucifiedbarbara",
+              "instagramUrl": "https://instagram.com/crucifiedbarbara_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=tjL5apEyiig"
+            }
           },
           {
             "name": "CRYPTOPSY",
-            "url": "https://hellfest.fr/artiste/cryptopsy"
+            "url": "https://hellfest.fr/artiste/cryptopsy",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BRUTAL DEATH METAL TECHNIQUE",
+              "country": "CANADA",
+              "facebookUrl": "https://facebook.com/cryptopsyofficial",
+              "instagramUrl": "https://instagram.com/cryptopsyofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=MYjdfXLFHqA"
+            }
           },
           {
             "name": "DÄLEK",
-            "url": "https://hellfest.fr/artiste/dalek"
+            "url": "https://hellfest.fr/artiste/dalek",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HIP-HOP ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/dalekmusic",
+              "instagramUrl": "https://instagram.com/daleknwk",
+              "youtubeUrl": "https://www.youtube.com/watch?v=f3gYK2NBTFs"
+            }
           },
           {
             "name": "DAMANTRA",
-            "url": "https://hellfest.fr/artiste/damantra"
+            "url": "https://hellfest.fr/artiste/damantra",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLUES ROCK PSYCHÉ",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/DamantraBand",
+              "instagramUrl": "https://instagram.com/damantra_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Gf4rRtdkcns"
+            }
           },
           {
             "name": "DARK TRANQUILLITY",
-            "url": "https://hellfest.fr/artiste/dark-tranquillity"
+            "url": "https://hellfest.fr/artiste/dark-tranquillity",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATH METAL MELODIQUE",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/dtofficial",
+              "instagramUrl": "https://instagram.com/darktranquillityofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=u9NAqPr40VU"
+            }
           },
           {
             "name": "DARTAGNAN",
-            "url": "https://hellfest.fr/artiste/dartagnan"
+            "url": "https://hellfest.fr/artiste/dartagnan",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "FOLK ROCK",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/dartagnan.de",
+              "instagramUrl": "https://instagram.com/dartagnan_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=egLoz_DPQ8E"
+            }
           },
           {
             "name": "DARVAZA",
-            "url": "https://hellfest.fr/artiste/darvaza"
+            "url": "https://hellfest.fr/artiste/darvaza",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL ORTHODOXE",
+              "country": "ITALIE",
+              "facebookUrl": "https://facebook.com/Darvaza.blackmetal",
+              "instagramUrl": "https://instagram.com/darvaza_bm",
+              "youtubeUrl": "https://www.youtube.com/watch?v=g-4YJjjMrXM"
+            }
           },
           {
             "name": "DAUGHTRY",
-            "url": "https://hellfest.fr/artiste/daughtry"
+            "url": "https://hellfest.fr/artiste/daughtry",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST GRUNGE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/daughtry",
+              "instagramUrl": "https://instagram.com/daughtry",
+              "youtubeUrl": "https://www.youtube.com/watch?v=UztaVpR9UI0"
+            }
           },
           {
             "name": "DAYSEEKER",
-            "url": "https://hellfest.fr/artiste/dayseeker"
+            "url": "https://hellfest.fr/artiste/dayseeker",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "METALCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/dayseeker",
+              "instagramUrl": "https://instagram.com/dayseeker",
+              "youtubeUrl": "https://www.youtube.com/watch?v=k95oDnsCu_8"
+            }
           },
           {
             "name": "DEADLY DUST",
-            "url": "https://hellfest.fr/artiste/deadly-dust"
+            "url": "https://hellfest.fr/artiste/deadly-dust",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY HARD ROCK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/DeadlyDust",
+              "instagramUrl": "https://instagram.com/deadly.dust",
+              "youtubeUrl": "https://www.youtube.com/watch?v=lqiL9yWSBkg"
+            }
           },
           {
             "name": "DEATH TO ALL",
-            "url": "https://hellfest.fr/artiste/death-to-all"
+            "url": "https://hellfest.fr/artiste/death-to-all",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATH METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/Deathtoallofficial",
+              "instagramUrl": "https://instagram.com/deathtoall_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=XADNfMnT7yI"
+            }
           },
           {
             "name": "DEATHBYROMY",
-            "url": "https://hellfest.fr/artiste/deathbyromy"
+            "url": "https://hellfest.fr/artiste/deathbyromy",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DARK POP",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/deathbyromy",
+              "instagramUrl": "https://instagram.com/deathbyromy",
+              "youtubeUrl": "https://www.youtube.com/watch?v=BXfTkmcW9fE"
+            }
           },
           {
             "name": "DECESSUS",
-            "url": "https://hellfest.fr/artiste/decessus"
+            "url": "https://hellfest.fr/artiste/decessus",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATH METAL PROGRESSIF",
+              "country": "CHILI",
+              "facebookUrl": "https://facebook.com/DECESSUS",
+              "instagramUrl": "https://instagram.com/decessus_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=X6r9Gwq82XM"
+            }
           },
           {
             "name": "DECLINE OF THE I",
-            "url": "https://hellfest.fr/artiste/decline-of-the-i"
+            "url": "https://hellfest.fr/artiste/decline-of-the-i",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST BLACK METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/declineofthei",
+              "instagramUrl": "https://instagram.com/declineofthei",
+              "youtubeUrl": "https://www.youtube.com/watch?v=kIvSDdtvBBY"
+            }
           },
           {
             "name": "DÉPÉRIR",
-            "url": "https://hellfest.fr/artiste/deperir"
+            "url": "https://hellfest.fr/artiste/deperir",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL",
+              "country": "CANADA",
+              "facebookUrl": "https://facebook.com/Deperir666",
+              "instagramUrl": "https://instagram.com/deperir_qc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Io3c8jvoFH0"
+            }
           },
           {
             "name": "DER WEG EINER FREIHEIT",
-            "url": "https://hellfest.fr/artiste/der-weg-einer-freiheit"
+            "url": "https://hellfest.fr/artiste/der-weg-einer-freiheit",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL ATMOSPHERIQUE",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/derwegeinerfreiheit",
+              "instagramUrl": "https://instagram.com/derwegeinerfreiheit",
+              "youtubeUrl": "https://www.youtube.com/watch?v=l7WJKrdKq9E"
+            }
           },
           {
             "name": "DESTRUCTION",
-            "url": "https://hellfest.fr/artiste/destruction"
+            "url": "https://hellfest.fr/artiste/destruction",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "THRASH METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/destruction",
+              "instagramUrl": "https://instagram.com/destruction_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=_ctRQ465GLE"
+            }
           },
           {
             "name": "DEVASTATOR",
-            "url": "https://hellfest.fr/artiste/devastator"
+            "url": "https://hellfest.fr/artiste/devastator",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACKENED THRASH",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/devastatoruk",
+              "instagramUrl": "https://instagram.com/devastatoruk",
+              "youtubeUrl": "https://www.youtube.com/watch?v=bLa2CsLyaVI"
+            }
           },
           {
             "name": "DIMMU BORGIR",
@@ -2794,5 +3139,10 @@
       "source": "https://www.resurrectionfest.es/artistas/",
       "detectedOn": "2026-12-09"
     }
-  ]
+  ],
+  "resurrectionLineup": {
+    "editionId": "resurrection-fest-2027",
+    "changes": [],
+    "pending": []
+  }
 }
