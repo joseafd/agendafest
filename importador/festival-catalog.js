@@ -7,6 +7,7 @@ const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
 const { enrichArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
 const { refreshResurrection } = require('./catalog-resurrection');
+const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -27,6 +28,7 @@ const genresFromText = value => {
 const municipalities = {
   'FR:clisson': { region: 'Loire-Atlantique', timezone: 'Europe/Paris', reference: 'https://www.insee.fr/fr/metadonnees/geographie/commune/44043-clisson' },
   'BE:dessel': { region: 'Antwerpen', timezone: 'Europe/Brussels', reference: 'https://www.vlaanderen.be/organisaties/gemeente-dessel' },
+  'DK:copenhagen': { region: 'Hovedstaden', timezone: 'Europe/Copenhagen', reference: 'https://commission.europa.eu/system/files/2023-11/styleguide_english_dgt_country_compendium_en.pdf#page=45' },
 };
 
 const sources = {
@@ -38,6 +40,7 @@ const sources = {
     venuePage: 'https://www.graspop.be/en/info/festival-essentials',
     lineup: 'https://www.graspop.be/en/line-up/list',
   },
+  'copenhell.dk': { id: 'copenhell', source: copenhellUrls.home, lineup: copenhellUrls.program },
 };
 const months = ['jan(?:uary|vier)', 'f(?:e|é)v(?:rier)|february', 'march|mars', 'april|avril', 'may|mai', 'june|juin', 'july|juillet', 'august|août', 'september|septembre', 'october|octobre', 'november|novembre', 'december|décembre'];
 const monthPattern = months.map(month => '(?:' + month + ')').join('|');
@@ -52,6 +55,9 @@ function sourceProfile(value) {
   }
   url.hash = '';
   const host = url.hostname.replace(/^www\./, '');
+  if (host === 'copenhell.dk' && !['/', '/en', '/front-page', '/en/front-page', '/program', '/en/program'].includes(url.pathname.replace(/\/$/, '') || '/')) {
+    throw new Error('Para Copenhell usa la portada o el programa de la edición principal, no la URL de una noticia o un evento paralelo.');
+  }
   if (Object.hasOwn(sources, host)) return sources[host];
   return { id: 'auto-' + slug(host + url.pathname), source: url.href };
 }
@@ -152,26 +158,40 @@ function readStructured($, profile) {
   return unique[0];
 }
 
-async function discoverFestival(url, { download = secureDownload } = {}) {
+function readCopenhell(home, profile) {
+  const { from, to } = readCopenhellEdition(home);
+  return {
+    ...shortRange(from, to, 'June', copenhellYear), name: 'Copenhell', locality: 'Copenhagen', venue: 'Refshaleøen', country: 'DK',
+    genres: genresFromText(home('title').text()), evidence: profile.source, locationEvidence: copenhellUrls.practical,
+    genreSource: profile.source,
+  };
+}
+
+async function describeFestival(url, download) {
   const profile = sourceProfile(url);
   const home = await getPage(profile.source, download);
   const data = profile.id === 'hellfest' ? readHellfest(home, profile)
     : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
-    : readStructured(home, profile);
+    : profile.id === 'copenhell' ? readCopenhell(home, profile) : readStructured(home, profile);
   const place = municipalities[data.country + ':' + slug(data.locality)];
   const region = place?.region || data.region || '';
   const timezone = place?.timezone || '';
   if ([data.name, data.locality, data.venue, region].some(value => value.length > 150)) {
     throw new Error('La fuente devolvió campos de catálogo demasiado largos.');
   }
-  return {
+  const edition = {
     id: profile.id + '-' + data.startDate.slice(0, 4), festivalId: profile.id,
     name: data.name, startDate: data.startDate, endDate: data.endDate,
     locality: data.locality, venue: data.venue, country: data.country, region, timezone,
     genres: data.genres, source: profile.source, lineup: profile.lineup || '',
-    evidence: { dates: data.evidence, location: data.evidence, ...(region && { region: place?.reference || data.evidence }),
+    evidence: { dates: data.evidence, location: data.locationEvidence ?? data.evidence, ...(region && { region: place?.reference || data.evidence }),
       ...(data.genres.length && { genres: data.genreSource }) },
   };
+  return { edition, home };
+}
+
+async function discoverFestival(url, { download = secureDownload } = {}) {
+  return (await describeFestival(url, download)).edition;
 }
 
 async function readCatalog(file) {
@@ -217,10 +237,15 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
   const refreshed = new Set();
   // Consult sources independently without unlimited parallel requests to public sites.
   for (const url of urls) {
-    let discovered;
+    let discovered, home, observed;
     try {
-      discovered = await discoverFestival(url, { download });
+      ({ edition: discovered, home } = await describeFestival(url, download));
       if (refreshed.has(discovered.id)) continue;
+      if (discovered.festivalId === 'copenhell' && discovered.endDate >= today &&
+          !state.editions.some(item => item.id === discovered.id && item.lineupWatch)) {
+        // Never publish the first Copenhell record until its roster is verified.
+        observed = await readLineup(discovered, (page, maxSize) => getPage(page, download, maxSize), { home });
+      }
       state = mergeEdition(state, discovered, today);
       refreshed.add(discovered.id);
     } catch (error) {
@@ -230,7 +255,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     if (!discovered.lineup || !supportsLineup(discovered.festivalId) || discovered.endDate < today) continue;
     const edition = state.editions.find(entry => entry.id === discovered.id);
     try {
-      const observed = await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize));
+      observed ??= await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize), { home, bootstrap: !edition.lineupWatch });
       const { registry, additions } = mergeLineup(edition.lineupWatch, observed, today);
       edition.lineupWatch = registry;
       const stats = { edition: edition.id, artists: registry.artists.length, additions };

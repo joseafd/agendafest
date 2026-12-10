@@ -84,6 +84,37 @@ describe('Catálogo automático', () => {
     expect(explorer.queryByRole('button', { name: /^Graspop / })).toBeNull();
   });
 
+  it('carga Copenhell desde el catálogo público sin avisos históricos y muestra solo la posterior incorporación', async () => {
+    const source = 'https://copenhell.dk/en/front-page/';
+    const parkway = { name: 'PARKWAY DRIVE', url: 'https://copenhell.dk/artist/parkway-drive' };
+    const addition = { name: 'Alta de prueba', url: 'https://copenhell.dk/artist/alta-prueba' };
+    const initial: CatalogEntry = { id: 'copenhell-2027', festivalId: 'copenhell', name: 'Copenhell',
+      startDate: '2027-06-23', endDate: '2027-06-26', locality: 'Copenhagen', venue: 'Refshaleøen', country: 'DK',
+      region: 'Hovedstaden', timezone: 'Europe/Copenhagen', genres: ['metal'], source, lineup: 'https://copenhell.dk/program/',
+      evidence: { dates: source, location: 'https://copenhell.dk/en/practical-information/' },
+      lineupWatch: { artists: [parkway], updates: [] } };
+    const updated: CatalogEntry = { ...initial, lineupWatch: { artists: [parkway, addition],
+      updates: [{ detectedOn: '2026-12-10', urls: [addition.url] }] } };
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json({ version: 1, editions: [initial] }))
+      .mockResolvedValueOnce(Response.json({ version: 1, editions: [updated] })));
+    const signal = new AbortController().signal;
+    const first = (await fetchFestivalCatalog(signal)).find(entry => entry.id === initial.id)!;
+    expect(first.lineupWatch?.updates).toEqual([]);
+    const preview = (entry: CatalogEntry) => <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />;
+    const view = render(preview(first));
+    expect(screen.getByRole('heading', { level: 1, name: 'Copenhell' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
+    const next = (await fetchFestivalCatalog(signal)).find(entry => entry.id === initial.id)!;
+    view.rerender(preview(next));
+    const news = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
+    expect(news.getAllByRole('button', { name: addition.name })).toHaveLength(1);
+    expect(news.queryByRole('button', { name: parkway.name })).toBeNull();
+    await act(async () => { fireEvent.click(news.getByRole('button', { name: addition.name })); });
+    const dialog = within(screen.getByRole('dialog', { name: addition.name }));
+    expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(addition.url);
+    expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
+  });
+
   it('enlaza el cartel sin presentar horarios ni ocultar la procedencia', () => {
     const entry = getInitialFestivalCatalog().find(item => item.festivalId === 'hellfest')!;
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);

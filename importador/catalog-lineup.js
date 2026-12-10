@@ -1,12 +1,13 @@
 // Only named links from the official roster are recorded. No artist profiles
 // are enriched here, and a missing link cannot be interpreted as a cancellation.
+const { readCopenhellLineup } = require('./catalog-copenhell');
 const maxArtists = 600;
 const maxUpdates = 12;
 const maxLineupPage = 4 * 1024 * 1024;
 const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
 const nameKey = name => clean(name).normalize('NFD').replace(/\p{Diacritic}/gu, '')
   .toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, '');
-const supportsLineup = festivalId => festivalId === 'hellfest' || festivalId === 'graspop-metal-meeting';
+const supportsLineup = festivalId => ['hellfest', 'graspop-metal-meeting', 'copenhell'].includes(festivalId);
 
 function readArtists($, url, selector, pathPattern, getName) {
   const origin = new URL(url).origin;
@@ -30,7 +31,7 @@ function readArtists($, url, selector, pathPattern, getName) {
   return [...byUrl.values()].sort((a, b) => a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
 }
 
-async function readLineup(edition, getPage) {
+async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
   const year = edition.startDate.slice(0, 4);
   const $ = await getPage(edition.lineup, maxLineupPage);
   let artists;
@@ -57,6 +58,8 @@ async function readLineup(edition, getPage) {
     if (!homeArtists.length || overlap < Math.ceil(Math.min(homeArtists.length, artists.length) * 0.75)) {
       throw new Error('El listado de Graspop no coincide con los artistas de su portada.');
     }
+  } else if (edition.festivalId === 'copenhell') {
+    artists = await readCopenhellLineup($, home ?? await getPage(edition.source), getPage, bootstrap);
   } else {
     throw new Error('El seguimiento de cartel no está disponible para esta fuente.');
   }

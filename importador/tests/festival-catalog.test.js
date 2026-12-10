@@ -10,6 +10,7 @@ const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-pos
 const { load } = require('cheerio');
 const { archive: resuNews } = require('../catalog-resurrection');
 const resuSeed = require('../../src/data/resurrection2027Lineup.json');
+const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
@@ -27,6 +28,86 @@ const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => pa
 const gmmRoster = (artists = exampleArtists) => page('<title>Graspop Metal Meeting 2026</title>' +
   artists.map(([id, name]) => '<a class="artist__link" href="/en/bands/' + id + '"><span>first time</span><h2 class="artist__name">' + name + '</h2><span>Thursday · Stage</span></a>').join(''));
 const fixturePage = value => load(value.body.toString('utf8'));
+
+const copenhellArticle = (title, date, html) => load(`<main><article class="h-entry"><header><h1>${title}</h1><time datetime="${date}T08:00:00Z"></time></header>${html}</article></main>`);
+const copenhellArtists = [['alfa', 'ALFA'], ['d-a-d', 'D-A-D'], ['gamma', 'GAMMA'], ['wyatt-e', 'WYATT E.']];
+const copenhellHome = (year = 2027) => load(`<title>Copenhell metal festival in Copenhagen</title><section id="hero"><h1>See you</h1><div>REFSHALEØEN 23.-24-.25.-26. JUNE ${year}</div><a href="http://Copenhell.dk/program">Program</a></section>`);
+const copenhellProgram = (artists = copenhellArtists) => load(`<main><div class="sort-lineup">${artists.map(([slug, name]) => `<a href="/artist/${slug}/"><span>Ons</span><h3>${name}</h3></a>`).join('')}<a href="https://example.test/artist/winter/"><h3>WINTER</h3></a></div><a href="/artist/special-event/"><h3>WINTER EVENT</h3></a></main>`);
+const copenhellPages = () => new Map([
+    [copenhellUrls.home, copenhellHome()],
+    [copenhellUrls.program, copenhellProgram()],
+    [copenhellUrls.baseline, copenhellArticle('Tickets', '2026-10-09', '<h2>COPENHELL 2027. These bands have been announced:</h2><p>ALFA – D-A-D</p>')],
+    [copenhellUrls.additions, copenhellArticle('2 new bands ready for COPENHELL 2027', '2026-11-10', '<p>Today, COPENHELL can announce 2 new bands for the 2027 festival poster:</p><p>GAMMA and WYATT E.</p><h3>Full poster</h3><p>ALFA – GAMMA – D-A-D – WYATT E.</p>')],
+    [copenhellUrls.winter, copenhellArticle('WHEN COPENHELL FREEZES OVER 2027 – TICKETS', '2026-11-27', '<h2>COPENHELL 2027. These bands have been announced:</h2><p>WINTER – COLD</p>')],
+  ]);
+
+test('el piloto de Copenhell reutiliza la comparación de carteles sin mezclar la noticia de invierno', async () => {
+  const pages = copenhellPages();
+  const run = () => replayCopenhell(async url => pages.get(url));
+  const report = await run();
+  assert.equal(report.baseline, 2);
+  assert.equal(report.additions, 2);
+  assert.equal(report.total, 4);
+  assert.equal(report.duplicatesOnRepeat, 0);
+  assert.equal(report.otherProgramEntries, 0);
+  assert.equal(report.winterAccepted, false);
+
+  pages.get(copenhellUrls.program)('a[href="/artist/wyatt-e/"]').remove();
+  await assert.rejects(run, /WYATT E\./);
+  assert.equal(readCopenhellAnnouncement(copenhellArticle('2 new bands ready for COPENHELL 2027', '2026-11-10',
+    '<p>Today, COPENHELL can announce 2 new bands for the 2027 festival poster:</p><p>GAMMA.</p>')), null);
+});
+
+test('el catálogo da de alta Copenhell solo con un programa corroborado y distingue la primera carga de las novedades', async t => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'agenda-copenhell-test-'));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const file = path.join(tmp, 'catalog.json');
+  const pages = copenhellPages();
+  const requested = new Set();
+  const download = async url => {
+    requested.add(url);
+    if (!pages.has(url)) throw new Error('Temporalmente fuera de servicio');
+    return page(pages.get(url).html());
+  };
+  const check = (day, inputs = []) => refreshCatalog({ file, inputs, download, today: day });
+  const state = async () => JSON.parse(await fs.readFile(file, 'utf8')).editions[0];
+  assert.throws(() => sourceProfile(copenhellUrls.winter), /evento paralelo/);
+  assert.equal(sourceProfile('https://copenhell.dk/en/').source, copenhellUrls.home);
+
+  pages.set(copenhellUrls.program, copenhellProgram(copenhellArtists.slice(0, 3)));
+  const invalid = await check(today, [copenhellUrls.home]);
+  assert.equal(invalid.count, 0);
+  assert.equal(invalid.changed, false);
+
+  pages.set(copenhellUrls.program, copenhellProgram());
+  const first = await check(today, [copenhellUrls.home]);
+  assert.deepEqual(first.lineups, [{ edition: 'copenhell-2027', artists: 4, additions: 0 }]);
+  const baseline = await state();
+  assert.equal(baseline.startDate, '2027-06-23');
+  assert.equal(baseline.endDate, '2027-06-26');
+  assert.equal(baseline.venue, 'Refshaleøen');
+  assert.equal(baseline.country, 'DK');
+  assert.equal(baseline.timezone, 'Europe/Copenhagen');
+  assert.deepEqual(baseline.lineupWatch.updates, []);
+  assert.deepEqual(baseline.lineupWatch.artists.map(artist => artist.name), ['ALFA', 'D-A-D', 'GAMMA', 'WYATT E.']);
+  assert.equal(requested.has(copenhellUrls.winter), false);
+
+  requested.clear();
+  const next = [...copenhellArtists, ['delta', 'DELTA']];
+  pages.set(copenhellUrls.program, copenhellProgram(next));
+  assert.deepEqual((await check('2026-12-10')).lineups, [{ edition: 'copenhell-2027', artists: 5, additions: 1 }]);
+  assert.deepEqual([...requested], [copenhellUrls.home, copenhellUrls.program]);
+  assert.equal((await check('2026-12-11')).changed, false);
+  const saved = await state();
+  assert.deepEqual(saved.lineupWatch.updates, [{ detectedOn: '2026-12-10', urls: ['https://copenhell.dk/artist/delta'] }]);
+
+  pages.set(copenhellUrls.program, copenhellProgram(next.slice(0, 2)));
+  assert.ok((await check('2026-12-12')).failures.length);
+  assert.deepEqual(await state(), saved);
+  pages.set(copenhellUrls.home, copenhellHome(2028));
+  assert.ok((await check('2026-12-12')).failures.length);
+  assert.deepEqual(await state(), saved);
+});
 
 test('el Resu publica solo cambios inequívocos, los guarda y conserva el cartel si falla la fuente', async t => {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'agenda-resu-test-'));
