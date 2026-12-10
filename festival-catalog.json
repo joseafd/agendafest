@@ -1665,43 +1665,130 @@
           },
           {
             "name": "Therion",
-            "url": "https://www.graspop.be/en/bands/therion"
+            "url": "https://www.graspop.be/en/bands/therion",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Symphonic",
+              "country": "Sweden",
+              "officialWebsite": "https://www.therion.se/",
+              "spotifyUrl": "https://open.spotify.com/artist/5c8Cw62ZYj9XO6iDLRDEsi",
+              "facebookUrl": "https://facebook.com/therion",
+              "instagramUrl": "https://instagram.com/therionband",
+              "xUrl": "https://x.com/_Therion"
+            }
           },
           {
             "name": "Tom Morello",
-            "url": "https://www.graspop.be/en/bands/tom-morello"
+            "url": "https://www.graspop.be/en/bands/tom-morello",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Alternative",
+              "country": "United States",
+              "officialWebsite": "https://tommorello.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/74NBPbyyftqJ4SpDZ4c1Ed",
+              "facebookUrl": "https://facebook.com/TomMorello",
+              "instagramUrl": "https://instagram.com/tommorello",
+              "xUrl": "https://x.com/tmorello",
+              "tiktokUrl": "https://tiktok.com/@tommorello"
+            }
           },
           {
             "name": "Towards The Sinister",
-            "url": "https://www.graspop.be/en/bands/towards-the-sinister"
+            "url": "https://www.graspop.be/en/bands/towards-the-sinister",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Doom Metal",
+              "country": "United Kingdom",
+              "officialWebsite": "https://towardsthesinister.com/",
+              "facebookUrl": "https://facebook.com/towardsthesinister",
+              "instagramUrl": "https://instagram.com/towardsthesinister"
+            }
           },
           {
             "name": "Trash Talk",
-            "url": "https://www.graspop.be/en/bands/trash-talk"
+            "url": "https://www.graspop.be/en/bands/trash-talk",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hardcore",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/4pVWSc4qEC6U3yIjQleh90",
+              "facebookUrl": "https://facebook.com/TRASHTALKHC",
+              "instagramUrl": "https://instagram.com/trashtalkhc",
+              "xUrl": "https://x.com/TRASH_TALK"
+            }
           },
           {
             "name": "Triptykon",
-            "url": "https://www.graspop.be/en/bands/triptykon"
+            "url": "https://www.graspop.be/en/bands/triptykon",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Doom Metal, Gothic",
+              "country": "Switzerland",
+              "officialWebsite": "https://www.triptykon.net/",
+              "spotifyUrl": "https://open.spotify.com/artist/37fG1EQuwb6zBHyFYUGfj8",
+              "instagramUrl": "https://instagram.com/triptykonofficial"
+            }
           },
           {
             "name": "Tygers of Pan Tang",
-            "url": "https://www.graspop.be/en/bands/tygers-of-pan-tang"
+            "url": "https://www.graspop.be/en/bands/tygers-of-pan-tang",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Heavy Metal",
+              "country": "United Kingdom",
+              "spotifyUrl": "https://open.spotify.com/artist/1MZ8NERIuOS610KBhr6yna",
+              "facebookUrl": "https://facebook.com/tygersofpantangofficial",
+              "instagramUrl": "https://instagram.com/tygers_of_pan_tang",
+              "xUrl": "https://x.com/TygersOfPanTang",
+              "tiktokUrl": "https://tiktok.com/@tygersofpantang"
+            }
           },
           {
             "name": "Vio-lence",
-            "url": "https://www.graspop.be/en/bands/vio-lence"
+            "url": "https://www.graspop.be/en/bands/vio-lence",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Thrash Metal",
+              "spotifyUrl": "https://open.spotify.com/artist/0cBWwOJCsZ9RQW9kBBw5df",
+              "instagramUrl": "https://instagram.com/vio_lence_band"
+            }
           },
           {
             "name": "Watain",
-            "url": "https://www.graspop.be/en/bands/watain"
+            "url": "https://www.graspop.be/en/bands/watain",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Black Metal, Metal",
+              "country": "Sweden",
+              "spotifyUrl": "https://open.spotify.com/artist/4OpHsZuhfJMU9PZ3zkyUQX",
+              "facebookUrl": "https://facebook.com/watainofficial",
+              "instagramUrl": "https://instagram.com/watainofficial"
+            }
           },
           {
             "name": "White Lion",
-            "url": "https://www.graspop.be/en/bands/white-lion"
+            "url": "https://www.graspop.be/en/bands/white-lion",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hard Rock",
+              "country": "United States",
+              "officialWebsite": "https://miketrampofficial.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/3nLYJvqbEzs5kg2TlprxIG"
+            }
           },
           {
             "name": "Windwaker",
-            "url": "https://www.graspop.be/en/bands/windwaker"
+            "url": "https://www.graspop.be/en/bands/windwaker",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Alternative",
+              "country": "Australia",
+              "officialWebsite": "https://windwakerband.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/46le9d4IkW3C6zTxhkuxIS",
+              "facebookUrl": "https://facebook.com/windwakerofficial",
+              "xUrl": "https://x.com/windwakertweets",
+              "tiktokUrl": "https://tiktok.com/@windwakerofficial"
+            }
           }
         ],
         "updates": []
@@ -2921,83 +3008,242 @@
           },
           {
             "name": "EVANESCENCE",
-            "url": "https://hellfest.fr/artiste/evanescence"
+            "url": "https://hellfest.fr/artiste/evanescence",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK GOTHIQUE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/Evanescence",
+              "instagramUrl": "https://instagram.com/evanescenceofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ak4Ti54Y6rY"
+            }
           },
           {
             "name": "EXCREMENTORY GRINDFUCKERS",
-            "url": "https://hellfest.fr/artiste/excrementory-grindfuckers"
+            "url": "https://hellfest.fr/artiste/excrementory-grindfuckers",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "GRINDCORE PARODIQUE",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/grindbook",
+              "instagramUrl": "https://instagram.com/excrementorygrindfuckers",
+              "youtubeUrl": "https://www.youtube.com/watch?v=i0W5FI8-yKA"
+            }
           },
           {
             "name": "EXHUMED",
-            "url": "https://hellfest.fr/artiste/exhumed"
+            "url": "https://hellfest.fr/artiste/exhumed",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATHGRIND",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/ExhumedOfficial",
+              "instagramUrl": "https://instagram.com/exhumed_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=SLrh2Pefdao"
+            }
           },
           {
             "name": "EXTERMINATION DISMEMBERMENT",
-            "url": "https://hellfest.fr/artiste/extermination-dismemberment"
+            "url": "https://hellfest.fr/artiste/extermination-dismemberment",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "SLAM",
+              "country": "BIELORUSSIE",
+              "facebookUrl": "https://facebook.com/edsbdm",
+              "instagramUrl": "https://instagram.com/edismemberment",
+              "youtubeUrl": "https://www.youtube.com/watch?v=97XWmkB7OJQ"
+            }
           },
           {
             "name": "FAILURE",
-            "url": "https://hellfest.fr/artiste/failure"
+            "url": "https://hellfest.fr/artiste/failure",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/Failureband",
+              "instagramUrl": "https://instagram.com/failurebandig",
+              "youtubeUrl": "https://www.youtube.com/watch?v=c_Z5OXxLRRQ"
+            }
           },
           {
             "name": "FAITH NO MORE",
-            "url": "https://hellfest.fr/artiste/faith-no-more"
+            "url": "https://hellfest.fr/artiste/faith-no-more",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "FUSION",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/faithnomore",
+              "instagramUrl": "https://instagram.com/faithnomore",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7lvMNLhJrb0"
+            }
           },
           {
             "name": "FINNTROLL",
-            "url": "https://hellfest.fr/artiste/finntroll"
+            "url": "https://hellfest.fr/artiste/finntroll",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "FOLK BLACK METAL",
+              "country": "FINLANDE",
+              "facebookUrl": "https://facebook.com/officialfinntroll",
+              "instagramUrl": "https://instagram.com/finntroll_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ew6syPV1ZOY"
+            }
           },
           {
             "name": "FINSTERFORST",
-            "url": "https://hellfest.fr/artiste/finsterforst"
+            "url": "https://hellfest.fr/artiste/finsterforst",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "FOLK BLACK METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/FinsterforstOfficial",
+              "instagramUrl": "https://instagram.com/finsterforst_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ZY9Cij60l2Q"
+            }
           },
           {
             "name": "FOMIES",
-            "url": "https://hellfest.fr/artiste/fomies"
+            "url": "https://hellfest.fr/artiste/fomies",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY PSYCH",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/fomies",
+              "instagramUrl": "https://instagram.com/fomiesband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=qGotROsm5cw"
+            }
           },
           {
             "name": "FORBIDDEN",
-            "url": "https://hellfest.fr/artiste/forbidden"
+            "url": "https://hellfest.fr/artiste/forbidden",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "THRASH METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/forbiddenofficial",
+              "instagramUrl": "https://instagram.com/official_forbidden",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7i0xY5BYC_M"
+            }
           },
           {
             "name": "FRANKIE AND THE WITCH FINGERS",
-            "url": "https://hellfest.fr/artiste/frankie-and-the-witch-fingers"
+            "url": "https://hellfest.fr/artiste/frankie-and-the-witch-fingers",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PSYCH-PUNK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/FrankieandtheWitchFingers",
+              "instagramUrl": "https://instagram.com/frankieandthewitchfingers",
+              "youtubeUrl": "https://www.youtube.com/watch?v=HhpjtgNyX0A"
+            }
           },
           {
             "name": "FRENZEE",
-            "url": "https://hellfest.fr/artiste/frenzee"
+            "url": "https://hellfest.fr/artiste/frenzee",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PUNK",
+              "country": "GRECE",
+              "facebookUrl": "https://facebook.com/frenzee.band",
+              "instagramUrl": "https://instagram.com/frenzee.band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=I-cKyb47YIo"
+            }
           },
           {
             "name": "FROM ASHES TO NEW",
-            "url": "https://hellfest.fr/artiste/from-ashes-to-new"
+            "url": "https://hellfest.fr/artiste/from-ashes-to-new",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "NU-METALCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/FromAshesToNew",
+              "instagramUrl": "https://instagram.com/fromashestonew",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0xMBbvvO5Uk"
+            }
           },
           {
             "name": "FROM THE VASTLAND",
-            "url": "https://hellfest.fr/artiste/from-the-vastland"
+            "url": "https://hellfest.fr/artiste/from-the-vastland",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL",
+              "country": "IRAN",
+              "facebookUrl": "https://facebook.com/fromthevastland.band",
+              "instagramUrl": "https://instagram.com/sina.fromthevastland",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0xMBbvvO5Uk"
+            }
           },
           {
             "name": "FU MANCHU",
-            "url": "https://hellfest.fr/artiste/fu-manchu"
+            "url": "https://hellfest.fr/artiste/fu-manchu",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "STONER",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/FuManchuBand",
+              "instagramUrl": "https://instagram.com/fumanchuband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=DSKWLvhVgW8"
+            }
           },
           {
             "name": "FUMING MOUTH",
-            "url": "https://hellfest.fr/artiste/fuming-mouth"
+            "url": "https://hellfest.fr/artiste/fuming-mouth",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATH METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/fumingmouth",
+              "instagramUrl": "https://instagram.com/fumingmouth",
+              "youtubeUrl": "https://www.youtube.com/watch?v=o5ub7cyloTc"
+            }
           },
           {
             "name": "GALIBOT",
-            "url": "https://hellfest.fr/artiste/galibot"
+            "url": "https://hellfest.fr/artiste/galibot",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/GalibotBand",
+              "instagramUrl": "https://instagram.com/galibot.band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0OX5qOVllvk"
+            }
           },
           {
             "name": "GANS",
-            "url": "https://hellfest.fr/artiste/gans"
+            "url": "https://hellfest.fr/artiste/gans",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST PUNK",
+              "country": "ROYAUME-UNI",
+              "instagramUrl": "https://instagram.com/gans.brum",
+              "youtubeUrl": "https://www.youtube.com/watch?v=5mpeQei4g00"
+            }
           },
           {
             "name": "GATTA MORTA",
-            "url": "https://hellfest.fr/artiste/gatta-morta"
+            "url": "https://hellfest.fr/artiste/gatta-morta",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "SLUDGE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/gattamortaband",
+              "instagramUrl": "https://instagram.com/gattamortaband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=niYvFdQvGls"
+            }
           },
           {
             "name": "GBH",
-            "url": "https://hellfest.fr/artiste/gbh"
+            "url": "https://hellfest.fr/artiste/gbh",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PUNK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/GBH.official",
+              "instagramUrl": "https://instagram.com/gbhofficialuk",
+              "youtubeUrl": "https://www.youtube.com/watch?v=cJHymIHSaeU"
+            }
           },
           {
             "name": "GHOSTEMANE",
@@ -3772,5 +4018,414 @@
     "editionId": "resurrection-fest-2027",
     "changes": [],
     "pending": []
+  },
+  "wacken2027": {
+    "id": "wacken-open-air-2027",
+    "festivalId": "wacken-open-air",
+    "name": "Wacken Open Air",
+    "startDate": "2027-07-28",
+    "endDate": "2027-07-31",
+    "locality": "Wacken",
+    "venue": "",
+    "country": "DE",
+    "region": "Schleswig-Holstein",
+    "timezone": "Europe/Berlin",
+    "genres": [
+      "metal"
+    ],
+    "source": "https://www.wacken.com/en/tickets-shop/tickets-2027/",
+    "lineup": "https://www.wacken.com/en/line-ups/bands/",
+    "evidence": {
+      "dates": "https://www.wacken.com/en/tickets-shop/tickets-2027/",
+      "location": "https://www.wacken.com/en/tickets-shop/tickets-2027/",
+      "region": "https://www.wacken.com/en/tickets-shop/tickets-2027/",
+      "genres": "https://www.wacken.com/en/tickets-shop/tickets-2027/"
+    },
+    "lineupWatch": {
+      "artists": [
+        {
+          "name": "Avatar",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/avatar#artistdetail"
+        },
+        {
+          "name": "Battlelore",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/battlelore#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Beast In Black",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail"
+        },
+        {
+          "name": "Belphegor",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/belphegor#artistdetail"
+        },
+        {
+          "name": "Between Two Worlds",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/between-two-worlds#artistdetail"
+        },
+        {
+          "name": "Blue Medusa",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/blue-medusa#artistdetail"
+        },
+        {
+          "name": "Bülent Ceylan & Band",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/buelent-ceylan-band#artistdetail"
+        },
+        {
+          "name": "Carnifex",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnifex#artistdetail"
+        },
+        {
+          "name": "Cavalera Conspiracy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cavalera-conspiracy#artistdetail"
+        },
+        {
+          "name": "Celestial Sanctuary",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail"
+        },
+        {
+          "name": "Children Of Bodom",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/children-of-bodom#artistdetail"
+        },
+        {
+          "name": "Cockney Rejects",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cockney-rejects#artistdetail"
+        },
+        {
+          "name": "Corvus Corax",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/corvus-corax#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Creeper",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/creeper#artistdetail"
+        },
+        {
+          "name": "Crypta",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/crypta#artistdetail"
+        },
+        {
+          "name": "Dark Tranquility",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dark-tranquility#artistdetail"
+        },
+        {
+          "name": "Dethklok",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dethklok#artistdetail"
+        },
+        {
+          "name": "Donots",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/donots#artistdetail"
+        },
+        {
+          "name": "Draconian",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/draconian#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "DragonForce",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dragonforce#artistdetail"
+        },
+        {
+          "name": "Edguy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/edguy#artistdetail"
+        },
+        {
+          "name": "Electric Callboy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/electric-callboy#artistdetail"
+        },
+        {
+          "name": "Elvenking",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/elvenking#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Faetooth",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/faetooth#artistdetail"
+        },
+        {
+          "name": "Feuerschwanz",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/feuerschwanz#artistdetail"
+        },
+        {
+          "name": "Fiddler's Green",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fiddlers-green#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Finntroll",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/finntroll#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Firtan",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/firtan#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Five Finger Death Punch",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/five-finger-death-punch#artistdetail"
+        },
+        {
+          "name": "Fulci",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fulci#artistdetail"
+        },
+        {
+          "name": "Gaerea",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/gaerea#artistdetail"
+        },
+        {
+          "name": "Grimner",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/grimner#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Guca meets Wacken",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/guca-meets-wacken#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Haggefugg",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/haggefugg#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Halestorm",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail"
+        },
+        {
+          "name": "Hammerfall",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hammerfall#artistdetail"
+        },
+        {
+          "name": "Heaven Shall Burn",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn#artistdetail"
+        },
+        {
+          "name": "Heavens Gate",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn-1#artistdetail"
+        },
+        {
+          "name": "Helloween",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/helloween#artistdetail"
+        },
+        {
+          "name": "Hiraes",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hiraes#artistdetail"
+        },
+        {
+          "name": "Imminence",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imminence#artistdetail"
+        },
+        {
+          "name": "Imperial Age",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imperial-age#artistdetail"
+        },
+        {
+          "name": "Jinjer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/jinjer#artistdetail"
+        },
+        {
+          "name": "John 5 And The Creatures",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-5-and-the-creatures#artistdetail"
+        },
+        {
+          "name": "John Bush",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-bush#artistdetail"
+        },
+        {
+          "name": "Kanonenfieber",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/kanonenfieber#artistdetail"
+        },
+        {
+          "name": "Karen Dio",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/karen-dio#artistdetail"
+        },
+        {
+          "name": "Killswitch Engage",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/killswitch-engage#artistdetail"
+        },
+        {
+          "name": "Knocked Loose",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail"
+        },
+        {
+          "name": "Left To Suffer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail"
+        },
+        {
+          "name": "Limp Bizkit",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/limp-bizkit#artistdetail"
+        },
+        {
+          "name": "Liv Kristine",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/liv-kristine#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Make Them Suffer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail"
+        },
+        {
+          "name": "Malevolence",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/malevolence#artistdetail"
+        },
+        {
+          "name": "Maunah",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/maunah#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Metal Church",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/metal-church#artistdetail"
+        },
+        {
+          "name": "Mittel Alta",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mittel-alta#artistdetail"
+        },
+        {
+          "name": "Morgarten",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/morgarten#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Mr. Irish Bastard",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mr-irish-bastard#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Napalm Death",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/napalm-death#artistdetail"
+        },
+        {
+          "name": "Norther",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/norther#artistdetail"
+        },
+        {
+          "name": "Overkill",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/overkill#artistdetail"
+        },
+        {
+          "name": "Pirate Queen",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/pirate-queen#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Primal Fear",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail"
+        },
+        {
+          "name": "Primordial",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primordial#artistdetail"
+        },
+        {
+          "name": "Rodeo 5000",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rodeo-5000#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Rumkicks",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rumkicks#artistdetail"
+        },
+        {
+          "name": "Seven Blood",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/seven-blood#artistdetail"
+        },
+        {
+          "name": "Shadow Of Intent",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail"
+        },
+        {
+          "name": "Slash feat. Myles Kennedy and The Conspirators",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slash-feat-myles-kennedy-and-the-conspirators#artistdetail"
+        },
+        {
+          "name": "Slomosa",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slomosa#artistdetail"
+        },
+        {
+          "name": "South Arcade",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/south-arcade#artistdetail"
+        },
+        {
+          "name": "Sylosis",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/sylosis#artistdetail"
+        },
+        {
+          "name": "Tailgunner",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tailgunner#artistdetail"
+        },
+        {
+          "name": "Tanzwut",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tanzwut#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "The Browning",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-browning#artistdetail"
+        },
+        {
+          "name": "The Hebridean Sheep",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-hebridean-sheep#artistdetail"
+        },
+        {
+          "name": "The Narrator",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-narrator#artistdetail"
+        },
+        {
+          "name": "The New Roses",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-news-roses#artistdetail"
+        },
+        {
+          "name": "Towards The Sinister",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/towards-the-sinister#artistdetail"
+        },
+        {
+          "name": "Tyketto",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tyketto#artistdetail"
+        },
+        {
+          "name": "U.D.O.",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/udo#artistdetail"
+        },
+        {
+          "name": "UK Subs",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/uk-subs#artistdetail"
+        },
+        {
+          "name": "Vansind",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/vansind#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Varang Nord",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varang-nord#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Varg",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varg#artistdetail",
+          "area": "wackinger-village"
+        },
+        {
+          "name": "Victorius",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/victorius#artistdetail"
+        },
+        {
+          "name": "Wargasm",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/wargasm#artistdetail"
+        },
+        {
+          "name": "Witch Club Satan",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-club-satan#artistdetail"
+        },
+        {
+          "name": "Witch Fever",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-fever#artistdetail"
+        }
+      ],
+      "updates": []
+    },
+    "dataEventId": 11
   }
 }
