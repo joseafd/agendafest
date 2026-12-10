@@ -2,6 +2,278 @@
   "version": 1,
   "editions": [
     {
+      "id": "copenhell-2027",
+      "festivalId": "copenhell",
+      "name": "Copenhell",
+      "startDate": "2027-06-23",
+      "endDate": "2027-06-26",
+      "locality": "Copenhagen",
+      "venue": "Refshaleøen",
+      "country": "DK",
+      "region": "Hovedstaden",
+      "timezone": "Europe/Copenhagen",
+      "genres": [
+        "metal"
+      ],
+      "source": "https://copenhell.dk/en/front-page/",
+      "lineup": "https://copenhell.dk/program/",
+      "evidence": {
+        "dates": "https://copenhell.dk/en/front-page/",
+        "location": "https://copenhell.dk/en/practical-information/",
+        "region": "https://commission.europa.eu/system/files/2023-11/styleguide_english_dgt_country_compendium_en.pdf#page=45",
+        "genres": "https://copenhell.dk/en/front-page/"
+      },
+      "lineupWatch": {
+        "artists": [
+          {
+            "name": "AMON AMARTH",
+            "url": "https://copenhell.dk/artist/amon-amarth-2"
+          },
+          {
+            "name": "ANGEL DUST",
+            "url": "https://copenhell.dk/artist/angel-dust-2"
+          },
+          {
+            "name": "ASHES OF BILLY",
+            "url": "https://copenhell.dk/artist/ashes-of-billy-2"
+          },
+          {
+            "name": "BABE HAVEN",
+            "url": "https://copenhell.dk/artist/babe-haven-2"
+          },
+          {
+            "name": "BAD BREEDING",
+            "url": "https://copenhell.dk/artist/bad-breeding-2"
+          },
+          {
+            "name": "BAEST",
+            "url": "https://copenhell.dk/artist/baest-2"
+          },
+          {
+            "name": "BIG ASS TRUCK I.E.",
+            "url": "https://copenhell.dk/artist/big-ass-truck-i-e"
+          },
+          {
+            "name": "BLOODSTAIN",
+            "url": "https://copenhell.dk/artist/bloodstain-2"
+          },
+          {
+            "name": "BRUTUS",
+            "url": "https://copenhell.dk/artist/brutus-2"
+          },
+          {
+            "name": "CLUTCH",
+            "url": "https://copenhell.dk/artist/clutch-2"
+          },
+          {
+            "name": "COILGUNS",
+            "url": "https://copenhell.dk/artist/coilguns-2"
+          },
+          {
+            "name": "COLD CULTURE",
+            "url": "https://copenhell.dk/artist/cold-culture-2"
+          },
+          {
+            "name": "CROCELL",
+            "url": "https://copenhell.dk/artist/crocell-2"
+          },
+          {
+            "name": "CRYPTOPSY",
+            "url": "https://copenhell.dk/artist/cryptopsy"
+          },
+          {
+            "name": "D-A-D",
+            "url": "https://copenhell.dk/artist/d-a-d-2"
+          },
+          {
+            "name": "DREAD WITCH",
+            "url": "https://copenhell.dk/artist/dread-witch-2"
+          },
+          {
+            "name": "FAITH NO MORE",
+            "url": "https://copenhell.dk/artist/faith-no-more-2"
+          },
+          {
+            "name": "FERAL NATURE",
+            "url": "https://copenhell.dk/artist/feral-nature-2"
+          },
+          {
+            "name": "FEUERSCHWANZ",
+            "url": "https://copenhell.dk/artist/feuerschwanz"
+          },
+          {
+            "name": "FU MANCHU",
+            "url": "https://copenhell.dk/artist/fu-manchu-2"
+          },
+          {
+            "name": "GUTTURAL DISGORGE",
+            "url": "https://copenhell.dk/artist/guttural-disgorge-2"
+          },
+          {
+            "name": "GWAR",
+            "url": "https://copenhell.dk/artist/gwar-2"
+          },
+          {
+            "name": "HAYWIRE",
+            "url": "https://copenhell.dk/artist/haywire-2"
+          },
+          {
+            "name": "HOME FRONT",
+            "url": "https://copenhell.dk/artist/home-front"
+          },
+          {
+            "name": "HUMANITY’S LAST BREATH",
+            "url": "https://copenhell.dk/artist/humanitys-last-breath-2"
+          },
+          {
+            "name": "I PREVAIL",
+            "url": "https://copenhell.dk/artist/i-prevail-2"
+          },
+          {
+            "name": "JUDAS PRIEST",
+            "url": "https://copenhell.dk/artist/judas-priest-2"
+          },
+          {
+            "name": "KANONENFIEBER",
+            "url": "https://copenhell.dk/artist/kanonenfieber-2"
+          },
+          {
+            "name": "KANSAS",
+            "url": "https://copenhell.dk/artist/kansas"
+          },
+          {
+            "name": "KING YOSEF",
+            "url": "https://copenhell.dk/artist/king-yosef-2"
+          },
+          {
+            "name": "KRØYER",
+            "url": "https://copenhell.dk/artist/kroyer"
+          },
+          {
+            "name": "LADRONES",
+            "url": "https://copenhell.dk/artist/ladrones-2"
+          },
+          {
+            "name": "LYNYRD SKYNYRD",
+            "url": "https://copenhell.dk/artist/lynyrd-skynyrd-2"
+          },
+          {
+            "name": "MARILYN MANSON",
+            "url": "https://copenhell.dk/artist/marilyn-manson"
+          },
+          {
+            "name": "MOTIONLESS IN WHITE",
+            "url": "https://copenhell.dk/artist/motionless-in-white-2"
+          },
+          {
+            "name": "NETHERWILDS",
+            "url": "https://copenhell.dk/artist/netherwilds"
+          },
+          {
+            "name": "NILE",
+            "url": "https://copenhell.dk/artist/nile"
+          },
+          {
+            "name": "ONDT BLOD",
+            "url": "https://copenhell.dk/artist/ondt-blod-2"
+          },
+          {
+            "name": "ONSLAUGHT",
+            "url": "https://copenhell.dk/artist/onslaught"
+          },
+          {
+            "name": "ORBIT CULTURE",
+            "url": "https://copenhell.dk/artist/orbit-culture-2"
+          },
+          {
+            "name": "PARADISE LOST",
+            "url": "https://copenhell.dk/artist/paradise-lost"
+          },
+          {
+            "name": "PARKWAY DRIVE",
+            "url": "https://copenhell.dk/artist/parkway-drive"
+          },
+          {
+            "name": "PIERCE THE VEIL",
+            "url": "https://copenhell.dk/artist/pierce-the-veil-2"
+          },
+          {
+            "name": "PINTGLASS",
+            "url": "https://copenhell.dk/artist/pintglass-2"
+          },
+          {
+            "name": "PRIMUS",
+            "url": "https://copenhell.dk/artist/primus"
+          },
+          {
+            "name": "RAUNCHY",
+            "url": "https://copenhell.dk/artist/raunchy-2"
+          },
+          {
+            "name": "SEVENDUST",
+            "url": "https://copenhell.dk/artist/sevendust"
+          },
+          {
+            "name": "SHOWING TEETH",
+            "url": "https://copenhell.dk/artist/showing-teeth"
+          },
+          {
+            "name": "SPLIT DOGS",
+            "url": "https://copenhell.dk/artist/split-dogs"
+          },
+          {
+            "name": "STATIC-X",
+            "url": "https://copenhell.dk/artist/static-x-2"
+          },
+          {
+            "name": "SUBLIME",
+            "url": "https://copenhell.dk/artist/sublime"
+          },
+          {
+            "name": "SUNKEN",
+            "url": "https://copenhell.dk/artist/sunken-2"
+          },
+          {
+            "name": "TEAR DUNGEON",
+            "url": "https://copenhell.dk/artist/tear-dungeon-2"
+          },
+          {
+            "name": "THE BARBARIANS OF CALIFORNIA",
+            "url": "https://copenhell.dk/artist/the-barbarians-of-california-2"
+          },
+          {
+            "name": "THE DARK.FM",
+            "url": "https://copenhell.dk/artist/the-dark-fm"
+          },
+          {
+            "name": "THE MAINLINERS",
+            "url": "https://copenhell.dk/artist/the-mainliners"
+          },
+          {
+            "name": "VIDNET",
+            "url": "https://copenhell.dk/artist/vidnet-2"
+          },
+          {
+            "name": "WATAIN",
+            "url": "https://copenhell.dk/artist/watain-2"
+          },
+          {
+            "name": "WIND ROSE",
+            "url": "https://copenhell.dk/artist/wind-rose"
+          },
+          {
+            "name": "WYATT E.",
+            "url": "https://copenhell.dk/artist/wyatt-e"
+          },
+          {
+            "name": "XCOMM",
+            "url": "https://copenhell.dk/artist/xcomm"
+          }
+        ],
+        "updates": []
+      }
+    },
+    {
       "id": "graspop-metal-meeting-2027",
       "festivalId": "graspop-metal-meeting",
       "name": "Graspop Metal Meeting",
@@ -1117,83 +1389,279 @@
           },
           {
             "name": "Pro-Pain",
-            "url": "https://www.graspop.be/en/bands/pro-pain"
+            "url": "https://www.graspop.be/en/bands/pro-pain",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hardcore",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/56F64pmwSSCcmS1CxAnPk8",
+              "facebookUrl": "https://facebook.com/propainhardcore",
+              "instagramUrl": "https://instagram.com/propain_official",
+              "xUrl": "https://x.com/propainarmy"
+            }
           },
           {
             "name": "Prong",
-            "url": "https://www.graspop.be/en/bands/prong"
+            "url": "https://www.graspop.be/en/bands/prong",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Groove Metal",
+              "country": "United States",
+              "instagramUrl": "https://instagram.com/prongtheband",
+              "xUrl": "https://x.com/prongmusic"
+            }
           },
           {
             "name": "Psychonaut",
-            "url": "https://www.graspop.be/en/bands/psychonaut"
+            "url": "https://www.graspop.be/en/bands/psychonaut",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Sludge",
+              "country": "Belgium",
+              "officialWebsite": "https://www.psychonautband.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/604HhRLmc5DXNS221XKm3a",
+              "facebookUrl": "https://facebook.com/psychonautband",
+              "instagramUrl": "https://instagram.com/psychonautband",
+              "xUrl": "https://x.com/psychonautband"
+            }
           },
           {
             "name": "Scour",
-            "url": "https://www.graspop.be/en/bands/scour"
+            "url": "https://www.graspop.be/en/bands/scour",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Black Metal",
+              "country": "United States",
+              "officialWebsite": "https://www.scourofficial.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/6SoZi6u1HOTJ33PrXjMxlo",
+              "facebookUrl": "https://facebook.com/scourband",
+              "xUrl": "https://x.com/Scour_official"
+            }
           },
           {
             "name": "Sevendust",
-            "url": "https://www.graspop.be/en/bands/sevendust"
+            "url": "https://www.graspop.be/en/bands/sevendust",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Nu Metal",
+              "country": "United States",
+              "officialWebsite": "https://sevendust.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/35Uu85Pq33mK8x1jYqsHY2",
+              "facebookUrl": "https://facebook.com/sevendustofficial",
+              "instagramUrl": "https://instagram.com/sevendustofficial",
+              "xUrl": "https://x.com/sevendust",
+              "tiktokUrl": "https://tiktok.com/@officialsevendust"
+            }
           },
           {
             "name": "Silverstein",
-            "url": "https://www.graspop.be/en/bands/silverstein"
+            "url": "https://www.graspop.be/en/bands/silverstein",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hardcore",
+              "country": "Canada",
+              "spotifyUrl": "https://open.spotify.com/artist/1Tsag5J854qxeOo2apszug",
+              "facebookUrl": "https://facebook.com/silversteinmusic",
+              "instagramUrl": "https://instagram.com/silverstein",
+              "xUrl": "https://x.com/silverstein",
+              "tiktokUrl": "https://tiktok.com/@silversteinmusic"
+            }
           },
           {
             "name": "Simple Plan",
-            "url": "https://www.graspop.be/en/bands/simple-plan"
+            "url": "https://www.graspop.be/en/bands/simple-plan",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Punkrock",
+              "country": "Canada",
+              "officialWebsite": "https://officialsimpleplan.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/2p4FqHnazRucYQHyDCdBrJ",
+              "facebookUrl": "https://facebook.com/simpleplan",
+              "instagramUrl": "https://instagram.com/simpleplan",
+              "xUrl": "https://x.com/simpleplan",
+              "tiktokUrl": "https://tiktok.com/@simpleplan"
+            }
           },
           {
             "name": "Slash ft. Myles Kennedy & The Conspirators",
-            "url": "https://www.graspop.be/en/bands/slash-ft-myles-kennedy-the-conspirators"
+            "url": "https://www.graspop.be/en/bands/slash-ft-myles-kennedy-the-conspirators",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Hard Rock",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/4Cqia9vrAbm7ANXbJGXsTE",
+              "facebookUrl": "https://facebook.com/Slash",
+              "instagramUrl": "https://instagram.com/slash",
+              "xUrl": "https://x.com/Slash",
+              "tiktokUrl": "https://tiktok.com/@slash"
+            }
           },
           {
             "name": "Soil",
-            "url": "https://www.graspop.be/en/bands/soil"
+            "url": "https://www.graspop.be/en/bands/soil",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Nu Metal",
+              "country": "United States",
+              "officialWebsite": "https://soiltheband.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/4PoYwGOztIrPpBfRIlMSxP",
+              "facebookUrl": "https://facebook.com/SOiLmusic",
+              "instagramUrl": "https://instagram.com/soil_official",
+              "xUrl": "https://x.com/soiltheband",
+              "tiktokUrl": "https://tiktok.com/@soil_official"
+            }
           },
           {
             "name": "Solence",
-            "url": "https://www.graspop.be/en/bands/solence"
+            "url": "https://www.graspop.be/en/bands/solence",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Alternative",
+              "country": "Sweden",
+              "officialWebsite": "https://solencemusic.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/4fnono0JCZFAeeaecrI7kg",
+              "facebookUrl": "https://facebook.com/SolenceOfficial",
+              "instagramUrl": "https://instagram.com/solenceofficial",
+              "xUrl": "https://x.com/SolenceOfficial",
+              "tiktokUrl": "https://tiktok.com/@solenceofficial"
+            }
           },
           {
             "name": "Staind",
-            "url": "https://www.graspop.be/en/bands/staind"
+            "url": "https://www.graspop.be/en/bands/staind",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Alternative",
+              "country": "United States",
+              "officialWebsite": "https://staind.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/5KDIH2gF0VpelTqyQS7udb",
+              "facebookUrl": "https://facebook.com/Staind",
+              "instagramUrl": "https://instagram.com/staindofficial",
+              "xUrl": "https://x.com/staind",
+              "tiktokUrl": "https://tiktok.com/@staind"
+            }
           },
           {
             "name": "Static Dress",
-            "url": "https://www.graspop.be/en/bands/static-dress"
+            "url": "https://www.graspop.be/en/bands/static-dress",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United Kingdom",
+              "officialWebsite": "https://staticdress.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/1Lqdsv7Ff4GNq9PM3Yd0vi",
+              "facebookUrl": "https://facebook.com/staticdress",
+              "instagramUrl": "https://instagram.com/staticdress",
+              "xUrl": "https://x.com/staticdress"
+            }
           },
           {
             "name": "Static-X",
-            "url": "https://www.graspop.be/en/bands/static-x"
+            "url": "https://www.graspop.be/en/bands/static-x",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Industrial Metal",
+              "country": "United States",
+              "officialWebsite": "https://static-x.org/",
+              "spotifyUrl": "https://open.spotify.com/artist/7JDSHlDdVTo7aZKdQZ53Vf",
+              "facebookUrl": "https://facebook.com/staticx",
+              "instagramUrl": "https://instagram.com/staticxofficial",
+              "xUrl": "https://x.com/OfficialStaticX",
+              "tiktokUrl": "https://tiktok.com/@staticxband"
+            }
           },
           {
             "name": "Steel Panther",
-            "url": "https://www.graspop.be/en/bands/steel-panther"
+            "url": "https://www.graspop.be/en/bands/steel-panther",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Glam Metal",
+              "country": "United States",
+              "officialWebsite": "https://steelpanther.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/3l02WF362j1oHOurzuseBv",
+              "facebookUrl": "https://facebook.com/steelpanther",
+              "instagramUrl": "https://instagram.com/steelpanther",
+              "xUrl": "https://x.com/Steel_Panther",
+              "tiktokUrl": "https://tiktok.com/@steelpantherrocks"
+            }
           },
           {
             "name": "Suicidal Tendencies",
-            "url": "https://www.graspop.be/en/bands/suicidal-tendencies"
+            "url": "https://www.graspop.be/en/bands/suicidal-tendencies",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Thrash Metal",
+              "country": "United States",
+              "spotifyUrl": "https://open.spotify.com/artist/3WPKDlucMsXH6FC1XaclZC",
+              "facebookUrl": "https://facebook.com/suicidaltendencies",
+              "instagramUrl": "https://instagram.com/suicidaltendencies",
+              "xUrl": "https://x.com/OFFICIALSTIG"
+            }
           },
           {
             "name": "The Amity Affliction",
-            "url": "https://www.graspop.be/en/bands/the-amity-affliction"
+            "url": "https://www.graspop.be/en/bands/the-amity-affliction",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "Australia",
+              "spotifyUrl": "https://open.spotify.com/artist/6kNKUYGn6VNGsRoXmyoDPK",
+              "facebookUrl": "https://facebook.com/theamityafflictionofficial",
+              "instagramUrl": "https://instagram.com/theamityaffliction",
+              "xUrl": "https://x.com/amityaffliction",
+              "tiktokUrl": "https://tiktok.com/@amityaffliction_official"
+            }
           },
           {
             "name": "The Dark.FM",
-            "url": "https://www.graspop.be/en/bands/the-dark-fm"
+            "url": "https://www.graspop.be/en/bands/the-dark-fm",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United States",
+              "officialWebsite": "https://thedark.fm/",
+              "spotifyUrl": "https://open.spotify.com/artist/4w9QOKrn9Rzx8KiYgjIhZ6",
+              "facebookUrl": "https://facebook.com/thedark.fm",
+              "instagramUrl": "https://instagram.com/thedark.fm",
+              "xUrl": "https://x.com/thedark_fm",
+              "tiktokUrl": "https://tiktok.com/@thedark.fm"
+            }
           },
           {
             "name": "The Devil Wears Prada",
-            "url": "https://www.graspop.be/en/bands/the-devil-wears-prada"
+            "url": "https://www.graspop.be/en/bands/the-devil-wears-prada",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Metalcore",
+              "country": "United States",
+              "instagramUrl": "https://instagram.com/tdwpband",
+              "xUrl": "https://x.com/tdwpband",
+              "tiktokUrl": "https://tiktok.com/@tdwpband"
+            }
           },
           {
             "name": "The Inspector Cluzo",
-            "url": "https://www.graspop.be/en/bands/the-inspector-cluzo"
+            "url": "https://www.graspop.be/en/bands/the-inspector-cluzo",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Rock",
+              "country": "France",
+              "officialWebsite": "https://theinspectorcluzo.com/en/",
+              "spotifyUrl": "https://open.spotify.com/artist/5yxIIqWx8F0NfkXpyycTxg",
+              "facebookUrl": "https://facebook.com/ticluzo",
+              "xUrl": "https://x.com/inspectorcluzo"
+            }
           },
           {
             "name": "The Sisters of Mercy",
-            "url": "https://www.graspop.be/en/bands/the-sisters-of-mercy"
+            "url": "https://www.graspop.be/en/bands/the-sisters-of-mercy",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "Post Punk",
+              "country": "United Kingdom",
+              "officialWebsite": "https://www.the-sisters-of-mercy.com/",
+              "spotifyUrl": "https://open.spotify.com/artist/4HxBVyHaUa60eCSsJWxwWR"
+            }
           },
           {
             "name": "Therion",
@@ -2213,83 +2681,243 @@
           },
           {
             "name": "DIMMU BORGIR",
-            "url": "https://hellfest.fr/artiste/dimmu-borgir"
+            "url": "https://hellfest.fr/artiste/dimmu-borgir",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL SYMPHONIQUE",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/dimmuborgir",
+              "instagramUrl": "https://instagram.com/dimmuborgir",
+              "youtubeUrl": "https://www.youtube.com/watch?v=1oOgpticdu0"
+            }
           },
           {
             "name": "DINOSAUR JR.",
-            "url": "https://hellfest.fr/artiste/dinosaur-jr"
+            "url": "https://hellfest.fr/artiste/dinosaur-jr",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "GRUNGE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/DinosaurJr",
+              "instagramUrl": "https://instagram.com/dinosaurjr",
+              "youtubeUrl": "https://www.youtube.com/watch?v=KMPf5HB4rvM"
+            }
           },
           {
             "name": "DIRTY FONZY",
-            "url": "https://hellfest.fr/artiste/dirty-fonzy"
+            "url": "https://hellfest.fr/artiste/dirty-fonzy",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PUNK ROCK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/dirtyfonzy",
+              "instagramUrl": "https://instagram.com/dirty_fonzy",
+              "youtubeUrl": "https://www.youtube.com/watch?v=llqVefXBxaA"
+            }
           },
           {
             "name": "DISCHARGE",
-            "url": "https://hellfest.fr/artiste/discharge"
+            "url": "https://hellfest.fr/artiste/discharge",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "D-BEAT",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/Dischargeofficial",
+              "instagramUrl": "https://instagram.com/discharge.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=BlGTzVUmEhE"
+            }
           },
           {
             "name": "DIVINE SHADE",
-            "url": "https://hellfest.fr/artiste/divine-shade"
+            "url": "https://hellfest.fr/artiste/divine-shade",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK INDUS",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/DIVINESHADEofficial",
+              "instagramUrl": "https://instagram.com/divineshade",
+              "youtubeUrl": "https://www.youtube.com/watch?v=EYwBoejNbaU"
+            }
           },
           {
             "name": "DOGMA",
-            "url": "https://hellfest.fr/artiste/dogma"
+            "url": "https://hellfest.fr/artiste/dogma",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY METAL",
+              "country": "INTERNATIONAL",
+              "facebookUrl": "https://facebook.com/theofficialdogma",
+              "instagramUrl": "https://instagram.com/officialdogma",
+              "youtubeUrl": "https://www.youtube.com/watch?v=1f6GEWdSz-s"
+            }
           },
           {
             "name": "DOODSESKADER",
-            "url": "https://hellfest.fr/artiste/doodseskader"
+            "url": "https://hellfest.fr/artiste/doodseskader",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ELECTRO HIP-HOP",
+              "country": "BELGIQUE",
+              "facebookUrl": "https://facebook.com/Doodseskader",
+              "instagramUrl": "https://instagram.com/doodseskader",
+              "youtubeUrl": "https://www.youtube.com/watch?v=6JQvvq0hGSg"
+            }
           },
           {
             "name": "DOOL",
-            "url": "https://hellfest.fr/artiste/dool"
+            "url": "https://hellfest.fr/artiste/dool",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "OCCULT DARK ROCK",
+              "country": "PAYS-BAS",
+              "facebookUrl": "https://facebook.com/allthosewhowanderaredool",
+              "instagramUrl": "https://instagram.com/allthosewhowanderaredool",
+              "youtubeUrl": "https://www.youtube.com/watch?v=wIMu_Wui2f0"
+            }
           },
           {
             "name": "DOOM! NOO YELBEK",
-            "url": "https://hellfest.fr/artiste/doom-noo-yelbek"
+            "url": "https://hellfest.fr/artiste/doom-noo-yelbek",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK NEO-PSYCHEDELIQUE",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/doom.nooyelbek",
+              "instagramUrl": "https://instagram.com/doom.nooyelbek",
+              "youtubeUrl": "https://www.youtube.com/watch?v=elUC2fiF8FM"
+            }
           },
           {
             "name": "DOWN",
-            "url": "https://hellfest.fr/artiste/down"
+            "url": "https://hellfest.fr/artiste/down",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "SOUTHERN METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/down",
+              "instagramUrl": "https://instagram.com/down_nola",
+              "youtubeUrl": "https://www.youtube.com/watch?v=551y9o4NEiE"
+            }
           },
           {
             "name": "EARTH",
-            "url": "https://hellfest.fr/artiste/earth"
+            "url": "https://hellfest.fr/artiste/earth",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DRONE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/thronesanddominions",
+              "instagramUrl": "https://instagram.com/earthseattle",
+              "youtubeUrl": "https://www.youtube.com/watch?v=xg1GV-pfCWs"
+            }
           },
           {
             "name": "EARTH TONGUE",
-            "url": "https://hellfest.fr/artiste/earth-tongue"
+            "url": "https://hellfest.fr/artiste/earth-tongue",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY DOOM PSYCHE",
+              "country": "NOUVELLE-ZELANDE",
+              "facebookUrl": "https://facebook.com/earthtongueband",
+              "instagramUrl": "https://instagram.com/earthtongue",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Q7qUjVRe8fs"
+            }
           },
           {
             "name": "ELLENDE",
-            "url": "https://hellfest.fr/artiste/ellende"
+            "url": "https://hellfest.fr/artiste/ellende",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST BLACK METAL",
+              "country": "AUTRICHE",
+              "facebookUrl": "https://facebook.com/ellende.official",
+              "instagramUrl": "https://instagram.com/ellende.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=oPkPqRyc6zs"
+            }
           },
           {
             "name": "EMMA RUTH RUNDLE",
-            "url": "https://hellfest.fr/artiste/emma-ruth-rundle"
+            "url": "https://hellfest.fr/artiste/emma-ruth-rundle",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "INDIE FOLK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/emmaruthrundle",
+              "instagramUrl": "https://instagram.com/emmaruthrundle",
+              "youtubeUrl": "https://www.youtube.com/watch?v=jTfCvMEG8e4"
+            }
           },
           {
             "name": "EMPEROR",
-            "url": "https://hellfest.fr/artiste/emperor"
+            "url": "https://hellfest.fr/artiste/emperor",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL SYMPHONIQUE",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/emperorofficial",
+              "instagramUrl": "https://instagram.com/emperorbandofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=4FYwz2-_G_4"
+            }
           },
           {
             "name": "ENISUM",
-            "url": "https://hellfest.fr/artiste/enisum"
+            "url": "https://hellfest.fr/artiste/enisum",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK METAL",
+              "country": "ITALIE",
+              "facebookUrl": "https://facebook.com/enisum",
+              "instagramUrl": "https://instagram.com/enisum_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ZFunBjKvNgI"
+            }
           },
           {
             "name": "ENSIFERUM",
-            "url": "https://hellfest.fr/artiste/ensiferum"
+            "url": "https://hellfest.fr/artiste/ensiferum",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "EPIC FOLK METAL",
+              "country": "FINLANDE",
+              "facebookUrl": "https://facebook.com/Ensiferum",
+              "instagramUrl": "https://instagram.com/ensiferummetal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7dxUBV5dr_c"
+            }
           },
           {
             "name": "ENSLAVED",
-            "url": "https://hellfest.fr/artiste/enslaved"
+            "url": "https://hellfest.fr/artiste/enslaved",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "VIKING",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/enslaved",
+              "instagramUrl": "https://instagram.com/enslavedofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VwfHfQX6WSw"
+            }
           },
           {
             "name": "ENVY",
-            "url": "https://hellfest.fr/artiste/envy"
+            "url": "https://hellfest.fr/artiste/envy",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST ROCK",
+              "country": "JAPON",
+              "facebookUrl": "https://facebook.com/envyOfficial.jpn",
+              "instagramUrl": "https://instagram.com/envybandofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=p6uY5xG9nng"
+            }
           },
           {
             "name": "EUROPE",
-            "url": "https://hellfest.fr/artiste/europe"
+            "url": "https://hellfest.fr/artiste/europe",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "GLAM METAL",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/europetheband",
+              "instagramUrl": "https://instagram.com/officialeuropetheband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0PVLyBYNFj4"
+            }
           },
           {
             "name": "EVANESCENCE",
