@@ -1,0 +1,109 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AnnouncedBandDetail } from '../../src/components/AnnouncedBandDetail';
+import { GlobalHome } from '../../src/components/GlobalHome';
+import { resurrection2027 } from '../../src/data/resurrection2027';
+import { getResurrectionArtists } from '../../src/services/resurrectionLineup';
+import { catalogEdition } from '../../src/services/festivalCatalog';
+import type { CatalogEntry } from '../../src/services/festivalCatalog';
+import { followedBandsKey } from '../../src/services/bandFollowing';
+
+const graspopId = 'graspop-2027';
+const calvaUrl = 'https://www.graspop.be/en/bands/calva-louise';
+const resuCalva = getResurrectionArtists().find(artist => artist.name === 'CALVA LOUISE')!;
+const graspop: CatalogEntry = {
+  id: graspopId, festivalId: 'graspop', name: 'Graspop Metal Meeting',
+  startDate: '2027-06-17', endDate: '2027-06-20', locality: 'Dessel', venue: '', country: 'BE', region: '', timezone: 'Europe/Brussels',
+  genres: [], source: 'https://www.graspop.be/', lineup: 'https://www.graspop.be/en/line-up', evidence: { dates: '', location: '' },
+  lineupWatch: {
+    artists: [{ name: 'Calva Louise', url: calvaUrl }, { name: 'Cruce', url: 'https://www.graspop.be/en/bands/cruce' }],
+    updates: [{ detectedOn: '2026-12-10', urls: [calvaUrl] }],
+  },
+};
+const second: CatalogEntry = {
+  ...graspop, id: 'segundo-2027', festivalId: 'segundo', name: 'Segundo Festival',
+  lineupWatch: { artists: [{ name: 'Cruce', url: 'https://example.test/artist/cruce' }], updates: [] },
+};
+const openHome = () => render(<GlobalHome editions={[resurrection2027, catalogEdition(graspop), catalogEdition(second)]}
+  catalog={[graspop, second]} onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
+
+describe('Mis bandas', () => {
+  beforeEach(() => vi.setSystemTime(new Date(2026, 11, 11, 12, 0)));
+  afterEach(() => vi.useRealTimers());
+
+  it('guarda una banda sin horarios y la reconoce desde otro festival, sin guardar una actuación', async () => {
+    const ref = render(<AnnouncedBandDetail band={{ name: resuCalva.name, source: { type: 'announcement', url: resuCalva.source } }}
+      festival="Resurrection Fest EG · 2027" editionId="resurrection-fest-2027" language="es" onClose={() => {}} />);
+    const follow = await screen.findByRole('button', { name: 'Seguir banda' });
+    expect(follow.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(follow);
+    expect(follow.getAttribute('aria-pressed')).toBe('true');
+    expect(window.localStorage.getItem('af_resurrection-fest-2027_favorites')).toBeNull();
+    ref.unmount();
+    const other = render(<AnnouncedBandDetail band={{ name: 'Calva Louise', source: { type: 'artist', url: calvaUrl } }}
+      festival="Graspop Metal Meeting · 2027" editionId={graspopId} language="es" onClose={() => {}} />);
+    expect((await screen.findByRole('button', { name: 'Seguir banda' })).getAttribute('aria-pressed')).toBe('true');
+    expect(JSON.parse(window.localStorage.getItem(followedBandsKey) ?? '[]')).toHaveLength(1);
+    other.unmount();
+    openHome();
+    const home = within(screen.getByRole('region', { name: 'Mis bandas' }));
+    fireEvent.click(await home.findByRole('button', { name: /calva louise.*nueva confirmación.*graspop/i }));
+    const dialog = within(screen.getByRole('dialog', { name: /calva louise/i }));
+    expect(dialog.getByRole('button', { name: /resurrection fest/i })).toBeTruthy();
+    expect(dialog.getByRole('button', { name: /graspop/i })).toBeTruthy();
+    expect(dialog.queryByText(/escenario/i)).toBeNull();
+  });
+
+  it('mantiene separados los homónimos y combina búsqueda, festival y género no clasificado', async () => {
+    openHome();
+    fireEvent.click(within(screen.getByRole('region', { name: 'Mis bandas' })).getByRole('button', { name: 'Explorar bandas' }));
+    expect(await screen.findByRole('heading', { name: 'Explorar bandas' })).toBeTruthy();
+    const search = await screen.findByRole('searchbox', { name: 'Buscar banda' });
+    expect(screen.getAllByRole('listitem')).toHaveLength(24);
+    fireEvent.change(search, { target: { value: 'crucé' } });
+    expect(screen.getAllByRole('button', { name: /^Cruce/ })).toHaveLength(2);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Con próximos festivales' }));
+    fireEvent.click(screen.getByText('Filtros', { selector: 'summary' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Festival' }), { target: { value: 'graspop' } });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Género' }), { target: { value: '__af_unknown' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cruce Graspop Metal Meeting' }));
+    let panel = within(screen.getByRole('dialog', { name: 'Cruce' }));
+    fireEvent.click(panel.getByRole('button', { name: 'Seguir banda' }));
+    fireEvent.click(panel.getByRole('button', { name: 'Volver a las bandas' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Festival' }), { target: { value: 'segundo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cruce Segundo Festival' }));
+    panel = within(screen.getByRole('dialog', { name: 'Cruce' }));
+    expect(panel.getByRole('button', { name: 'Seguir banda' }).getAttribute('aria-pressed')).toBe('false');
+    expect(panel.queryByRole('button', { name: /Graspop/ })).toBeNull();
+    fireEvent.click(panel.getByRole('button', { name: 'Volver a las bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mis bandas', exact: true }));
+    expect(screen.getByRole('button', { name: 'Cruce Graspop Metal Meeting' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Cruce Segundo Festival' })).toBeNull();
+  });
+
+  it('ofrece el país con un solo nombre aunque las fuentes lo escriban de formas distintas', async () => {
+    openHome();
+    fireEvent.click(within(screen.getByRole('region', { name: 'Mis bandas' })).getByRole('button', { name: 'Explorar bandas' }));
+    fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
+    const countries = within(screen.getByRole('combobox', { name: 'País de origen' }));
+    expect(countries.getAllByRole('option', { name: 'Estados Unidos' })).toHaveLength(1);
+    expect(countries.queryByRole('option', { name: 'EEUU', exact: true })).toBeNull();
+    expect(countries.getByRole('option', { name: 'Origen sin confirmar' })).toBeTruthy();
+  });
+
+  it('limita el carrusel a seis y mantiene guardadas las bandas sin cartel actual', async () => {
+    const saved = Array.from({ length: 8 }, (_, index) => ({
+      reference: { kind: 'announced', editionId: 'otro-2027', name: `Banda ${index}`, url: `https://example.test/banda-${index}` },
+      savedAt: index + 1,
+    }));
+    window.localStorage.setItem(followedBandsKey, JSON.stringify(saved));
+    openHome();
+    const home = within(screen.getByRole('region', { name: 'Mis bandas' }));
+    expect((await home.findAllByRole('listitem')).map(li => li.textContent)).toEqual(['Banda 7', 'Banda 6', 'Banda 5', 'Banda 4', 'Banda 3', 'Banda 2']);
+    fireEvent.click(home.getByRole('button', { name: 'Ver todas' }));
+    expect(await screen.findByRole('heading', { name: 'Mis bandas' })).toBeTruthy();
+    expect((await screen.findAllByRole('listitem')).map(li => li.textContent)).toEqual(saved.map(item => item.reference.name));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Con próximos festivales' }));
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+  });
+});

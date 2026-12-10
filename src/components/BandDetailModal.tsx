@@ -5,11 +5,18 @@ import { BandProfile } from './BandProfile';
 import { ArtistArtwork } from './ArtistArtwork';
 import { scheduledPhotos } from '../utils/artistArtwork';
 import { applyArtistProfile, loadArtistDirectory } from '../services/artistDirectory';
-import type { ArtistRecord } from '../services/artistDirectory';
+import type { ArtistDirectory, ArtistRecord } from '../services/artistDirectory';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
 import { getArtistSocialLinks } from '../data/artistSocialLinks';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { BandFollowButton } from './BandFollowButton';
+
+const agendaCopy = {
+  es: ['Guardar actuación en Mi agenda', 'Quitar actuación de Mi agenda'],
+  en: ['Save performance to My schedule', 'Remove performance from My schedule'],
+  fr: ['Ajouter le concert à Mon agenda', 'Retirer le concert de Mon agenda'],
+};
 
 interface BandDetailModalProps {
   act: Act | null;
@@ -44,12 +51,12 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   suspended,
   language,
 }) => {
-  const [identity, setIdentity] = useState<{ act: Act; record?: ArtistRecord }>();
+  const [identity, setIdentity] = useState<{ act: Act; record?: ArtistRecord; directory?: ArtistDirectory }>();
   useEffect(() => {
     if (!isOpen || !act) return;
     let active = true;
     void loadArtistDirectory().then(directory => {
-      if (active) setIdentity({ act, record: directory.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id) });
+      if (active) setIdentity({ act, directory, record: directory.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id) });
     }).catch(() => { if (active) setIdentity({ act }); });
     return () => { active = false; };
   }, [act, editionId, isOpen]);
@@ -129,6 +136,9 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
 
   return (
     <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
+      {editionId && identity?.act === act && identity.directory &&
+        <BandFollowButton reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
+          artistId={record?.id} language={language} />}
 
           {/* Gig details row */}
           <div
@@ -297,7 +307,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 filter: isFavorite ? 'none' : 'grayscale(100%) opacity(0.5) brightness(2)' 
               }} 
             />
-            {isFavorite ? t(language, 'removeFavorites') : t(language, 'addFavorites')}
+            {agendaCopy[language][isFavorite ? 1 : 0]}
           </button>
 
           {/* Timing Conflict Alert */}

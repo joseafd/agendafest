@@ -81,7 +81,7 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
         <section aria-labelledby="roadburn-announced-artists">
           <h2 id="roadburn-announced-artists">{labels.artists} · {feed.artists.length}</h2>
           <AnnouncedBandList artists={feed.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } }))}
-            festival={`${config.visibleName} · ${config.year}`} language={language} />
+            festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
         </section>
       )}
     </FestivalPreviewLayout>

@@ -84,6 +84,12 @@
   text-underline-offset: .2em;
 }
 .af-band-detail :is(a, button):focus-visible { outline: 2px solid #eec29b; outline-offset: 3px; }
+.af-band-follow-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  align-self: flex-start; min-height: 44px; padding: 6px 12px; border: 1px solid #a08869;
+  border-radius: 999px; background: transparent; color: #f3ead7; font: inherit; font-weight: 700;
+}
+.af-band-follow-button[aria-pressed='true'] { color: #f5bbaf; border-color: #df9688; }
 
 .af-band-profile {
   display: flex;

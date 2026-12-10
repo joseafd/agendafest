@@ -13,6 +13,7 @@ export interface ArtistRecord {
 }
 
 export function indexArtistDirectory(artists: ArtistRecord[]) {
+  const byId = new Map(artists.map(artist => [artist.id, artist]));
   const announced = new Map<string, ArtistRecord>();
   const scheduled = new Map<string, ArtistRecord>();
   const spotify = new Map<string, ArtistRecord>();
@@ -31,12 +32,16 @@ export function indexArtistDirectory(artists: ArtistRecord[]) {
       .some(alias => alias && normalizeArtistName(alias) === key)) return artist;
   }
   return {
+    all: artists,
+    findById: (id: string) => byId.get(id),
     findAnnounced: (name: string, url: string, spotifyUrl?: string) =>
       announced.get(announcedArtistKey(name, url)) ?? byVerifiedSpotify(name, spotifyUrl),
     findScheduled: (name: string, spotifyUrl?: string, editionId?: string, actId?: string) =>
       scheduled.get(scheduledArtistKey(name, spotifyUrl, editionId, actId)) ?? byVerifiedSpotify(name, spotifyUrl),
   };
 }
+
+export type ArtistDirectory = ReturnType<typeof indexArtistDirectory>;
 
 let index: Promise<ReturnType<typeof indexArtistDirectory>> | undefined;
 export const loadArtistDirectory = () => index ??= import('../data/artistProfiles.json').then(

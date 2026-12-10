@@ -202,7 +202,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
       </details>
       </div>
       {selectedArtist && <AnnouncedBandDetail band={{ name: selectedArtist.name, source: { type: 'artist', url: selectedArtist.url }, profile: selectedArtist.profile }}
-        festival={`${config.visibleName} · ${config.year}`} language={language} onClose={() => setSelectedArtist(null)} />}
+        festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} onClose={() => setSelectedArtist(null)} />}
     </main>
   );
 }

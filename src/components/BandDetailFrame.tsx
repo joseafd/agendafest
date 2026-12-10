@@ -19,10 +19,11 @@ interface BandDetailFrameProps {
   onClose: () => void;
   suspended?: boolean;
   artwork?: ReactNode;
+  backLabel?: string;
   children: ReactNode;
 }
 
-export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, children }: BandDetailFrameProps) {
+export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, backLabel, children }: BandDetailFrameProps) {
   const titleId = useId();
   const panel = useRef<HTMLElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -62,7 +63,7 @@ export function BandDetailFrame({ name, festival, language, onClose, suspended =
         className="af-band-detail" onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
         <header className="af-band-detail-header">
           <button ref={back} type="button" className="af-band-detail-back" onClick={onClose}>
-            <ArrowLeft size={17} aria-hidden="true" /> {copy[language].back}
+            <ArrowLeft size={17} aria-hidden="true" /> {backLabel ?? copy[language].back}
           </button>
           <p>{festival}</p>
           <h2 id={titleId}>{name}</h2>

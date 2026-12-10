@@ -93,7 +93,7 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
           <p className="af-catalog-search"><input type="search" aria-label={text.search}
             placeholder={text.search} value={query} onChange={event => setQuery(event.target.value)} /></p>
           {filteredBands.length === 0 ? <p>{text.noMatch}</p> : <AnnouncedBandList artists={filteredBands}
-            festival={`${config.visibleName} · ${config.year}`} language={language} />}
+            festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />}
         </section>}
         {section === 'agenda' && <section aria-labelledby="resurrection-agenda">
           <h2 id="resurrection-agenda">{text.pending}</h2>

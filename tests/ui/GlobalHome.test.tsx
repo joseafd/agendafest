@@ -314,21 +314,26 @@ describe('Próximos festivales', () => {
     expect(within(upcomingSection!).queryByRole('button', { name: /^Festival finalizado\./ })).toBeNull();
   });
 
-  it('ofrece seis carteles en cada carrusel y deja el resto en Ver todos', () => {
+  it('ofrece seis carteles guardados y conserva la historia en Explorar sin un carrusel de finalizados', () => {
     const saved = Array.from({ length: 7 }, (_, index) =>
       makeEdition(`guardado-${index}-2027`, `Guardado ${index}`, '2027-04-15', '2027-04-18'));
     const past = Array.from({ length: 7 }, (_, index) =>
       makeEdition(`pasado-${index}-2026`, `Pasado ${index}`, '2026-07-01', '2026-07-04'));
     window.localStorage.setItem('af_followed_festivals', JSON.stringify(saved.map(edition => edition.config.festivalId)));
     render(<GlobalHome editions={[...saved, ...past]} onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
-    for (const [id, title] of [['my-festivals-section', 'Mis festivales'], ['finished-festivals-section', 'Festivales finalizados']]) {
-      const section = within(document.getElementById(id)!);
-      expect(section.getAllByRole('article')).toHaveLength(6);
-      fireEvent.click(section.getByRole('button', { name: 'Ver todos' }));
-      const list = within(screen.getByRole('dialog', { name: title }));
-      expect(list.getAllByRole('listitem')).toHaveLength(7);
-      fireEvent.click(list.getByRole('button', { name: 'Cerrar' }));
-    }
+    const section = within(document.getElementById('my-festivals-section')!);
+    expect(section.getAllByRole('article')).toHaveLength(6);
+    fireEvent.click(section.getByRole('button', { name: 'Ver todos' }));
+    const list = within(screen.getByRole('dialog', { name: 'Mis festivales' }));
+    expect(list.getAllByRole('listitem')).toHaveLength(7);
+    fireEvent.click(list.getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('heading', { name: 'Festivales finalizados' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Mis bandas' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Explorar', exact: true }));
+    const explorer = within(screen.getByRole('region', { name: 'Explorar festivales' }));
+    fireEvent.click(explorer.getByRole('checkbox', { name: 'Incluir finalizados' }));
+    fireEvent.change(explorer.getByRole('searchbox'), { target: { value: 'Pasado 0' } });
+    expect(explorer.getByRole('button', { name: /^Pasado 0/ })).toBeTruthy();
   });
 
   it('oculta Ver todos en Mis festivales cuando solo hay festivales finalizados guardados', () => {

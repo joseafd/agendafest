@@ -12,7 +12,8 @@ import { NewsView } from './NewsView';
 import type { Language } from '../utils/translations';
 import { t } from '../utils/translations';
 import type { FestivalEdition } from '../data/festivalData';
-import { FinishedFestivalsSection } from './FinishedFestivalsSection';
+import { MyBandsSection } from './MyBandsSection';
+import type { BandView } from './MyBandsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
 import { preferredFestivalKey as preferredKey, readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
@@ -34,11 +35,6 @@ const tabCopy = {
   en: ['Home', 'Explore', 'Your festival'],
   fr: ['Accueil', 'Explorer', 'Ton festival'],
 };
-const posterListCopy = {
-  es: { finished: 'Festivales finalizados' },
-  en: { finished: 'Past festivals' },
-  fr: { finished: 'Festivals terminés' },
-};
 
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
   editions,
@@ -51,7 +47,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const [isPwaOpen, setIsPwaOpen] = useState(false);
   const [isCreditsOpen, setIsCreditsOpen] = useState(false);
   const [isNewsOpen, setIsNewsOpen] = useState(false);
-  const [activeSelectorModal, setActiveSelectorModal] = useState<'agenda' | 'map' | 'news' | 'finished' | 'myFestivals' | 'upcoming' | null>(null);
+  const [activeSelectorModal, setActiveSelectorModal] = useState<'agenda' | 'map' | 'news' | 'myFestivals' | 'upcoming' | null>(null);
+  const [bandView, setBandView] = useState<BandView | null>(null);
 
   const allGlobalNews = useMemo(() => {
     const parseDDMMYYYY = (dateStr: string): Date => {
@@ -84,12 +81,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   }, []);
-
-  const finishedEditions = useMemo(() => {
-    return editions
-      .filter(ed => ed.config.endDate < todayStr)
-      .sort((a, b) => b.config.endDate.localeCompare(a.config.endDate));
-  }, [editions, todayStr]);
 
   const allMyEditions = useMemo(() => {
     return editions.filter((ed) => {
@@ -237,11 +228,13 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
   const posterList = activeSelectorModal === 'upcoming'
     ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
-    : activeSelectorModal === 'finished'
-      ? { title: posterListCopy[language].finished, editions: finishedEditions }
-      : activeSelectorModal === 'myFestivals'
+    : activeSelectorModal === 'myFestivals'
         ? { title: t(language, 'myFestivals'), editions: allMyEditions }
         : null;
+
+  const bands = <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}
+    today={todayStr} view={bandView} onView={setBandView} onSelectEdition={selectEdition} />;
+  if (bandView) return bands;
 
   return (
     <div className={`af-home-page af-programme-home${preferredEdition ? '' : ' af-home--discovery'} animate-fade-in`}>
@@ -323,14 +316,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           onToggleFollow={handleToggleFollow}
         />
 
-        <FinishedFestivalsSection
-          editions={editions}
-          language={language}
-          onSelectEdition={selectEdition}
-          followedEditions={followedEditions}
-          onToggleFollow={handleToggleFollow}
-          onOpenAllFinishedModal={() => setActiveSelectorModal('finished')}
-        />
+        {bands}
       </div>
 
       {/* PWA Install Modal Guide */}

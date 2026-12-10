@@ -24,7 +24,7 @@ it('presenta la misma ficha interna con datos de actuación y la acción de Spot
   expect(logo.textContent).toBe('');
   expect(logo.querySelector('svg')).toBeTruthy();
   expect(screen.getByRole('figure').querySelectorAll('a')).toHaveLength(0);
-  fireEvent.click(dialog.getByRole('button', { name: 'Añadir a favoritos' }));
+  fireEvent.click(dialog.getByRole('button', { name: 'Guardar actuación en Mi agenda' }));
   expect(favorite).toHaveBeenCalledWith(acts.alpha.id);
   fireEvent.click(dialog.getByRole('button', { name: /Ubicar/ }));
   expect(locate).toHaveBeenCalledWith(acts.alpha.stage);
