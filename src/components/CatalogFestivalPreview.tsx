@@ -34,6 +34,12 @@ const designCopy = {
 
 const pageSize = 40;
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
+const areaCopy = {
+  es: { label: 'Zona del festival', all: 'Todos los artistas' },
+  en: { label: 'Festival area', all: 'All artists' },
+  fr: { label: 'Zone du festival', all: 'Tous les artistes' },
+};
+const village = 'Wackinger Village';
 
 export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   entry: CatalogEntry; config: EdicionConfig; language: Language; onBack: () => void;
@@ -51,6 +57,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(pageSize);
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
+  const [villageOnly, setVillageOnly] = useState(false);
   const [selectedArtist, setSelectedArtist] = useState<CatalogArtist | null>(null);
   const [now, setNow] = useState(() => new Date());
   const lineupHeading = useRef<HTMLHeadingElement>(null);
@@ -68,7 +75,9 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const artists = useMemo(() => [...(watch?.artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [watch, language]);
   const byUrl = useMemo(() => new Map(artists.map(artist => [artist.url, artist])), [artists]);
   const search = normalize(query);
-  const filtered = search ? artists.filter(artist => normalize(artist.name).includes(search)) : artists;
+  const villageCount = artists.filter(artist => artist.area === 'wackinger-village').length;
+  const filtered = artists.filter(artist => (!villageOnly || !villageCount || artist.area === 'wackinger-village') &&
+    (!search || normalize(artist.name).includes(search)));
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
   return (
     <main className="af-catalog-page" data-theme={identity?.theme}>
@@ -147,6 +156,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                   <button type="button" aria-label={design.list} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={20} aria-hidden="true" /></button>
                 </div>
               </div>
+              {villageCount > 0 && <div className="af-catalog-areas af-catalog-layout-switch" role="group" aria-label={areaCopy[language].label}>
+                <button type="button" aria-pressed={!villageOnly} onClick={() => { setVillageOnly(false); setLimit(pageSize); }}>{areaCopy[language].all}</button>
+                <button type="button" aria-pressed={villageOnly} onClick={() => { setVillageOnly(true); setLimit(pageSize); }}>{village} · {villageCount}</button>
+              </div>}
               <p className="af-catalog-count" aria-live="polite">
                 {filtered.length ? `${labels.artists} · ${filtered.length}` : labels.noResults}
               </p>
@@ -159,7 +172,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                       <button type="button" aria-haspopup="dialog" onClick={() => setSelectedArtist(artist)}>
                         {layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.url} profile={artist.profile}
                           src={src} width={photo?.width} height={photo?.height} />}
-                        <span className="af-catalog-artist-name">{artist.name}<ArrowRight size={16} aria-hidden="true" /></span>
+                        <span className="af-catalog-artist-name">
+                          <span>{artist.name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </span>
                       </button>
                     </li>
                   );

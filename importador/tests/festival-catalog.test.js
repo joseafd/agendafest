@@ -11,6 +11,8 @@ const { load } = require('cheerio');
 const { archive: resuNews } = require('../catalog-resurrection');
 const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');
+const { urls: wackenUrls, concertsUrl: wackenConcerts, readAnnouncement: readWackenAnnouncement, replayWacken } = require('../wacken-pilot');
+const { newsUrl: wackenNewsUrl } = require('../catalog-wacken');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
@@ -28,6 +30,98 @@ const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => pa
 const gmmRoster = (artists = exampleArtists) => page('<title>Graspop Metal Meeting 2026</title>' +
   artists.map(([id, name]) => '<a class="artist__link" href="/en/bands/' + id + '"><span>first time</span><h2 class="artist__name">' + name + '</h2><span>Thursday · Stage</span></a>').join(''));
 const fixturePage = value => load(value.body.toString('utf8'));
+
+const wackenNews = (title, date, html) => load(`<section class="news-single"><div class="article"><h1>${title}</h1><time datetime="${date}"></time><div class="news-text-wrap">${html}</div></div></section>`);
+
+const wackenFixtureTickets = (names = ['Alpha', 'Delta', 'Eta', 'Theta'], year = 2027) => load(`<div id="page-content"><div class="video-overlay"><h2>Wacken</h2><p>28–31 July ${year} | Wacken, Germany</p></div><h2 class="woa-bandlist">${names.map(name => `<span class="band">${name} · </span>`).join('')}</h2><p>Metal in Wacken, Schleswig-Holstein.</p></div>`);
+const wackenFixturePages = () => new Map([
+  [wackenUrls.tickets, wackenFixtureTickets()],
+  [wackenUrls.bands, load(`<script>const pString = '1'; t3vue.festival = '10'; if(pString === '1') { t3vue.ajaxUrls.list = '${wackenConcerts}'; }</script>`)],
+  [wackenUrls.baseline, wackenNews('The Bullhead speaks one last time', '2026-08-01', '<p>Already confirmed bands (in alphabetical order):</p><p>Alpha, Beta and many more…</p><p>The Wacken Open Air 2027 will take place in July.</p>')],
+  [wackenUrls.additions, wackenNews('3 New Bands for Wacken Open Air 2027!', '2026-11-17', '<p>Here are a few highlights:</p><p><strong>Gamma:</strong> Details.</p><p><strong>Also joining the line-up:</strong><br>Delta und Epsilon.</p>')],
+  [wackenUrls.wackinger, wackenNews('2 New Acts: Wackinger Village 2027', '2026-12-06', '<p>2 new acts for the Wackinger Village at W:O:A 2027.</p><p><strong>Zeta, Eta</strong> will play.</p><p>See you there.</p><p><strong>Tickets</strong></p>')],
+  [wackenNewsUrl, load('<section class="card-body"><a href="/en/news-details/ticket-sales/"><h3>Tickets</h3></a></section>')],
+]);
+const wackenFixtureRecord = (title, i) => ({
+  artist: { title, uid: i + 1, pathSegment: title.toLowerCase(), events: [{ stage: 'from old edition' }] },
+  festival: { uid: 11 }, performance: [{ uid: 1, title: 'Concert' }], detailLink: `/de/2026/line-up/${i}/`,
+});
+const wackenFixtureRecords = () => ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta', 'Eta', 'Theta'].map(wackenFixtureRecord);
+
+test('Wacken concilia las altas con su catálogo oficial y separa Wackinger Village', async () => {
+  const pages = wackenFixturePages();
+  const records = wackenFixtureRecords();
+  const run = () => replayWacken(async url => pages.get(url), async url => {
+    assert.equal(url, wackenConcerts);
+    return records;
+  });
+  const result = await run();
+  assert.equal(result.baseline, 2);
+  assert.equal(result.additions, 3);
+  assert.equal(result.replayTotal, 5);
+  assert.equal(result.duplicatesOnRepeat, 0);
+  assert.equal(result.separateWackinger, 2);
+  assert.deepEqual(result.withoutCohortInThisCheck, ['Theta']);
+  assert.deepEqual(result.detailLinkYears, ['2026']);
+  assert.equal(result.profileExample.url, `${wackenUrls.bands}#/bandfilter/gamma#artistdetail`);
+
+  assert.equal(readWackenAnnouncement(wackenNews('2 New Bands for Wacken Open Air 2026!', '2026-11-17', '<p>Here are a few highlights:</p><p><strong>Gamma:</strong> Details.</p><p><strong>Also joining the line-up:</strong> Delta.</p>')), null);
+  assert.equal(readWackenAnnouncement(wackenNews('2 New Bands for Wacken Open Air 2027!', '2026-11-17', '<p>Here are a few highlights:</p><p><strong>Gamma:</strong> Details.</p><p><strong>Also joining the line-up:</strong> Delta und Epsilon.</p>')), null);
+  records[0].festival.uid = 12;
+  await assert.rejects(run, /más de una edición/);
+  records[0].festival.uid = 11;
+  records.pop();
+  records.pop();
+  await assert.rejects(run, /no corrobora la ficha de «Eta»/);
+});
+
+test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas corroboradas de la misma edición', async t => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'agenda-wacken-test-'));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const file = path.join(tmp, 'catalog.json');
+  const pages = wackenFixturePages();
+  const records = wackenFixtureRecords();
+  const download = async url => {
+    if (url === wackenConcerts) return { ...page(JSON.stringify(records)), contentType: 'application/json' };
+    if (!pages.has(url)) throw new Error('Temporalmente fuera de servicio');
+    return page(pages.get(url).html());
+  };
+  const run = (today, inputs = []) => refreshCatalog({ file, inputs, download, today });
+  const read = async () => JSON.parse(await fs.readFile(file, 'utf8'));
+  assert.throws(() => sourceProfile(wackenUrls.wackinger), /las entradas de 2027/);
+  assert.equal((await run('2026-12-10', [wackenUrls.tickets])).lineups[0].additions, 0);
+  const state = await read();
+  assert.deepEqual(state.editions, []);
+  assert.equal(state.wacken2027.startDate, '2027-07-28');
+  assert.deepEqual(state.wacken2027.lineupWatch.updates, []);
+  assert.equal(state.wacken2027.lineupWatch.artists.filter(artist => artist.area).length, 2);
+  assert.ok(state.wacken2027.lineupWatch.artists.every(artist => !Object.hasOwn(artist, 'stage') && !artist.url.includes('/2026/')));
+
+  records.push(wackenFixtureRecord('Iota', 8));
+  assert.equal((await run('2026-12-11')).lineups[0].pending, 1);
+  assert.deepEqual(await read(), state);
+  pages.set(wackenUrls.tickets, wackenFixtureTickets(['Alpha', 'Delta', 'Eta', 'Theta', 'Iota']));
+  assert.equal((await run('2026-12-11')).lineups[0].additions, 1);
+  assert.equal((await run('2026-12-12')).changed, false);
+
+  const extraVillage = '/en/news-details/more-wackinger/';
+  pages.set(wackenNewsUrl, load(`<section class="card-body"><a href="${extraVillage}"><h3>2 New Acts: Wackinger Village 2027</h3></a></section>`));
+  pages.set(new URL(extraVillage, wackenUrls.tickets).href, wackenNews('2 New Acts: Wackinger Village 2027', '2026-12-13', '<p>2 new acts for the Wackinger Village at W:O:A 2027.</p><p><strong>Iota, Kappa</strong></p>'));
+  records.push(wackenFixtureRecord('Kappa', 9));
+  const news = (await run('2026-12-13')).lineups[0];
+  assert.equal(news.additions, 1);
+  assert.equal(news.wackinger, 4);
+  const latest = await read();
+  assert.deepEqual(latest.wacken2027.lineupWatch.updates.map(item => item.detectedOn), ['2026-12-13', '2026-12-11']);
+  assert.equal((await run('2026-12-14')).changed, false);
+
+  records.forEach(artist => { artist.festival.uid = 12; });
+  assert.match((await run('2026-12-14')).failures[0].message, /edición interna/);
+  assert.deepEqual(await read(), latest);
+  pages.set(wackenUrls.tickets, wackenFixtureTickets(undefined, 2028));
+  assert.match((await run('2026-12-14')).failures[0].message, /no confirma julio de 2027/);
+  assert.deepEqual(await read(), latest);
+});
 
 const copenhellArticle = (title, date, html) => load(`<main><article class="h-entry"><header><h1>${title}</h1><time datetime="${date}T08:00:00Z"></time></header>${html}</article></main>`);
 const copenhellArtists = [['alfa', 'ALFA'], ['d-a-d', 'D-A-D'], ['gamma', 'GAMMA'], ['wyatt-e', 'WYATT E.']];

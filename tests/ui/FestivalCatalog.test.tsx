@@ -9,6 +9,7 @@ import { loadArtistDirectory } from '../../src/services/artistDirectory';
 import { getInitialResurrectionWatch } from '../../src/services/resurrectionLineup';
 import { ResurrectionPreview } from '../../src/components/ResurrectionPreview';
 import { resurrection2027 } from '../../src/data/resurrection2027';
+import { wackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../../src/data/wackenIdentity.mjs';
 
 vi.mock('../../src/data/catalogArtistPhotos.json', () => ({ default: [
   {
@@ -112,6 +113,39 @@ describe('Catálogo automático', () => {
     await act(async () => { fireEvent.click(news.getByRole('button', { name: addition.name })); });
     const dialog = within(screen.getByRole('dialog', { name: addition.name }));
     expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(addition.url);
+    expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
+  });
+
+  it('carga el programa de Wacken, separa Wackinger y conserva el catálogo ante un enlace inválido', async () => {
+    const park = { name: 'Limp Bizkit', url: wackenArtistUrl('limp-bizkit') };
+    const folk = { name: 'Finntroll', url: wackenArtistUrl('finntroll'), area: 'wackinger-village' } as const;
+    const entry: CatalogEntry = { id: 'wacken-open-air-2027', festivalId: 'wacken-open-air', name: 'Wacken Open Air',
+      startDate: '2027-07-28', endDate: '2027-07-31', locality: 'Wacken', venue: '', country: 'DE',
+      region: 'Schleswig-Holstein', timezone: 'Europe/Berlin', genres: ['metal'], source: wackenTicketsUrl, lineup: wackenBandsUrl,
+      evidence: { dates: wackenTicketsUrl, location: wackenTicketsUrl }, lineupWatch: { artists: [park, folk], updates: [] } };
+    const good = { ...seed, wacken2027: entry };
+    const invalid = (url: string) => ({ ...good, wacken2027: { ...entry, lineupWatch: { artists: [park, { ...folk, url }], updates: [] } } });
+    for (const bad of [wackenArtistUrl('finntroll') + '?go=away', 'https://www.wacken.com/de/2026/line-up/band/finntroll/',
+      'https://evil.example/en/line-ups/bands/#/bandfilter/finntroll#artistdetail', `${wackenBandsUrl}#/bandfilter/../#artistdetail`]) {
+      expect(readFestivalCatalog(invalid(bad))).toEqual(seed.editions);
+    }
+    expect(readFestivalCatalog({ ...seed, editions: [...seed.editions, entry] })).toBeNull();
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(good)).mockResolvedValueOnce(Response.json(invalid('https://evil.example/'))));
+    const signal = new AbortController().signal;
+    await fetchFestivalCatalog(signal);
+    const verified = (await fetchFestivalCatalog(signal)).find(item => item.id === entry.id)!;
+    expect(verified.lineupWatch?.artists.map(artist => artist.area)).toEqual([undefined, 'wackinger-village']);
+    expect(getInitialFestivalCatalog().find(item => item.id === entry.id)?.lineupWatch?.artists).toEqual(verified.lineupWatch?.artists);
+    expect(JSON.parse(localStorage.getItem('af_festival_catalog_v1')!).editions).toEqual(seed.editions);
+
+    render(<CatalogFestivalPreview entry={verified} config={catalogEdition(verified).config} language="es" onBack={vi.fn()} />);
+    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
+    const lineup = within(screen.getByRole('region', { name: 'Cartel oficial · 2' }));
+    fireEvent.click(lineup.getByRole('button', { name: 'Wackinger Village · 1' }));
+    expect(lineup.queryByRole('button', { name: 'Limp Bizkit' })).toBeNull();
+    await act(async () => { fireEvent.click(lineup.getByRole('button', { name: /Finntroll/ })); });
+    const dialog = within(screen.getByRole('dialog', { name: 'Finntroll' }));
+    expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(folk.url);
     expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
   });
 

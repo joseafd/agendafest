@@ -6,6 +6,7 @@ import { resurrectionPosterRevision } from '../data/festivalArtwork';
 import type { WatchedFestivalPoster } from '../data/festivalArtwork';
 import { cacheResurrectionWatch } from './resurrectionLineup';
 import type { ResurrectionLineupWatch } from './resurrectionLineup';
+import { isWackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../data/wackenIdentity.mjs';
 
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
@@ -15,6 +16,7 @@ export interface CatalogArtist {
   name: string;
   url: string;
   profile?: CatalogArtistProfile;
+  area?: 'wackinger-village';
 }
 
 export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
@@ -88,7 +90,7 @@ export function readCatalogArtistProfile(input: unknown): CatalogArtistProfile {
   return profile;
 }
 
-function isLineupWatch(input: unknown, lineupUrl: string): input is CatalogLineupWatch {
+function isLineupWatch(input: unknown, lineupUrl: string, wacken: boolean): input is CatalogLineupWatch {
   if (!input || typeof input !== 'object' || !isHttps(lineupUrl)) return false;
   const { artists, updates } = input as Partial<CatalogLineupWatch>;
   if (!Array.isArray(artists) || !artists.length || artists.length > 600 ||
@@ -99,7 +101,8 @@ function isLineupWatch(input: unknown, lineupUrl: string): input is CatalogLineu
     if (!artist || typeof artist.name !== 'string' || !artist.name.trim() || artist.name.length > 150 ||
         !isHttps(artist.url) || artistUrls.has(artist.url)) return false;
     const url = new URL(artist.url);
-    if (url.origin !== source.origin || url.search || url.hash) return false;
+    if (wacken ? !isWackenArtistUrl(artist.url) : (url.origin !== source.origin || !!url.search || !!url.hash)) return false;
+    if (artist.area !== undefined && (!wacken || artist.area !== 'wackinger-village')) return false;
     artistUrls.add(artist.url);
   }
   const reported = new Set<string>();
@@ -117,9 +120,12 @@ function isLineupWatch(input: unknown, lineupUrl: string): input is CatalogLineu
   return true;
 }
 
-function isCatalogEntry(input: unknown): input is CatalogEntry {
+function isCatalogEntry(input: unknown, wacken = false): input is CatalogEntry {
   if (!input || typeof input !== 'object') return false;
   const entry = input as Partial<CatalogEntry>;
+  if (wacken ? (entry.id !== 'wacken-open-air-2027' || entry.festivalId !== 'wacken-open-air' ||
+      entry.source !== wackenTicketsUrl || entry.lineup !== wackenBandsUrl || !entry.lineupWatch)
+    : entry.festivalId === 'wacken-open-air') return false;
   if (!entry.festivalId || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.festivalId) ||
       typeof entry.startDate !== 'string' || typeof entry.endDate !== 'string' ||
       !dateIsValid(entry.startDate) || !dateIsValid(entry.endDate) ||
@@ -130,7 +136,7 @@ function isCatalogEntry(input: unknown): input is CatalogEntry {
         typeof value === 'string' && value.length <= 150) ||
       !entry.country || !/^[A-Z]{2}$/.test(entry.country) || !isHttps(entry.source) ||
       (entry.lineup !== '' && (!isHttps(entry.lineup) || new URL(entry.lineup).origin !== new URL(entry.source).origin)) ||
-      (entry.lineupWatch !== undefined && !isLineupWatch(entry.lineupWatch, entry.lineup ?? '')) ||
+      (entry.lineupWatch !== undefined && !isLineupWatch(entry.lineupWatch, entry.lineup ?? '', wacken)) ||
       !entry.evidence || !isHttps(entry.evidence.dates) || !isHttps(entry.evidence.location) ||
       (entry.evidence.region !== undefined && !isHttps(entry.evidence.region)) ||
       (entry.evidence.genres !== undefined && !isHttps(entry.evidence.genres)) ||
@@ -141,11 +147,14 @@ function isCatalogEntry(input: unknown): input is CatalogEntry {
 
 export function readFestivalCatalog(input: unknown): CatalogEntry[] | null {
   if (!input || typeof input !== 'object') return null;
-  const record = input as { version?: unknown; editions?: unknown };
+  const record = input as { version?: unknown; editions?: unknown; wacken2027?: unknown };
   if (record.version !== 1 || !Array.isArray(record.editions) || !record.editions.length ||
-      record.editions.length > 1000 || !record.editions.every(isCatalogEntry) ||
+      record.editions.length > 1000 || !record.editions.every(entry => isCatalogEntry(entry)) ||
       new Set(record.editions.map(entry => entry.id)).size !== record.editions.length) return null;
-  return record.editions;
+  // Wacken uses a same-page path with a fragment in the official portal.
+  // Validate this optional slot independently so other festivals (including
+  // older clients) remain usable if Wacken's data is absent or outdated.
+  return isCatalogEntry(record.wacken2027, true) ? [...record.editions, record.wacken2027] : record.editions;
 }
 
 function mergeCatalogs(...lists: CatalogEntry[][]) {
@@ -167,7 +176,8 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
         const observed = fresh?.name === artist.name ? readCatalogArtistProfile(fresh.profile) : {};
         const conflict = stored.spotifyUrl && observed.spotifyUrl && stored.spotifyUrl !== observed.spotifyUrl;
         const profile = { ...(conflict ? {} : stored), ...observed };
-        return { ...artist, profile: Object.keys(profile).length ? profile : undefined };
+        const area = artist.area ?? (old?.name === artist.name ? old?.area : undefined);
+        return { ...artist, ...(area && { area }), profile: Object.keys(profile).length ? profile : undefined };
       });
       byId.set(entry.id, { ...entry, lineupWatch: { ...roster, artists } });
     } else {
@@ -212,7 +222,8 @@ export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (pos
   const feed = readFestivalCatalog(payload);
   if (!feed) throw new Error('El catálogo no es válido.');
   const editions = mergeCatalogs(getInitialFestivalCatalog(), feed);
-  storage.setJson(cacheKey, { version: 1, editions });
+  const wacken2027 = editions.find(entry => entry.id === 'wacken-open-air-2027');
+  storage.setJson(cacheKey, { version: 1, editions: editions.filter(entry => entry !== wacken2027), ...(wacken2027 && { wacken2027 }) });
   const posters = getInitialFestivalPosters();
   for (const [id, poster] of readFestivalPosters(payload.posters)) {
     const previous = posters.get(id);

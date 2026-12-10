@@ -8,6 +8,7 @@ const { enrichArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
 const { refreshResurrection } = require('./catalog-resurrection');
 const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
+const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -41,6 +42,7 @@ const sources = {
     lineup: 'https://www.graspop.be/en/line-up/list',
   },
   'copenhell.dk': { id: 'copenhell', source: copenhellUrls.home, lineup: copenhellUrls.program },
+  'wacken.com': { id: 'wacken-open-air', source: wackenUrls.tickets, lineup: wackenUrls.bands },
 };
 const months = ['jan(?:uary|vier)', 'f(?:e|é)v(?:rier)|february', 'march|mars', 'april|avril', 'may|mai', 'june|juin', 'july|juillet', 'august|août', 'september|septembre', 'october|octobre', 'november|novembre', 'december|décembre'];
 const monthPattern = months.map(month => '(?:' + month + ')').join('|');
@@ -57,6 +59,9 @@ function sourceProfile(value) {
   const host = url.hostname.replace(/^www\./, '');
   if (host === 'copenhell.dk' && !['/', '/en', '/front-page', '/en/front-page', '/program', '/en/program'].includes(url.pathname.replace(/\/$/, '') || '/')) {
     throw new Error('Para Copenhell usa la portada o el programa de la edición principal, no la URL de una noticia o un evento paralelo.');
+  }
+  if (host === 'wacken.com' && !['/', '/en', '/en/tickets-shop/tickets-2027', '/en/line-ups/bands'].includes(url.pathname.replace(/\/$/, '') || '/')) {
+    throw new Error('Para Wacken usa la portada, las entradas de 2027 o el listado oficial de conciertos.');
   }
   if (Object.hasOwn(sources, host)) return sources[host];
   return { id: 'auto-' + slug(host + url.pathname), source: url.href };
@@ -88,6 +93,14 @@ async function getPage(url, download, maxSize = 2 * 1024 * 1024) {
     throw new Error('No se pudo leer una página HTML oficial de esta fuente.');
   }
   return load(response.body.toString('utf8'));
+}
+
+async function getConcertJson(url, download) {
+  const response = await download(url, 4 * 1024 * 1024, 0, new URL(url).origin);
+  if (response.statusCode !== 200 || !/^application\/json\b/i.test(response.contentType)) {
+    throw new Error('Wacken no devolvió un listado de conciertos utilizable.');
+  }
+  return JSON.parse(response.body.toString('utf8'));
 }
 
 function readHellfest($, profile) {
@@ -167,15 +180,26 @@ function readCopenhell(home, profile) {
   };
 }
 
+function readWacken(home, profile) {
+  const { from, to } = readWackenDates(home);
+  const text = clean(home('#page-content').text());
+  return {
+    ...shortRange(from, to, 'July', '2027'), name: 'Wacken Open Air', locality: 'Wacken', venue: '', country: 'DE',
+    region: /\bWacken, Schleswig-Holstein\b/i.test(text) ? 'Schleswig-Holstein' : '', timezone: 'Europe/Berlin',
+    genres: /\bmetal\b/i.test(text) ? ['metal'] : [], evidence: profile.source, genreSource: profile.source,
+  };
+}
+
 async function describeFestival(url, download) {
   const profile = sourceProfile(url);
   const home = await getPage(profile.source, download);
   const data = profile.id === 'hellfest' ? readHellfest(home, profile)
     : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
-    : profile.id === 'copenhell' ? readCopenhell(home, profile) : readStructured(home, profile);
+    : profile.id === 'copenhell' ? readCopenhell(home, profile)
+    : profile.id === 'wacken-open-air' ? readWacken(home, profile) : readStructured(home, profile);
   const place = municipalities[data.country + ':' + slug(data.locality)];
   const region = place?.region || data.region || '';
-  const timezone = place?.timezone || '';
+  const timezone = place?.timezone || data.timezone || '';
   if ([data.name, data.locality, data.venue, region].some(value => value.length > 150)) {
     throw new Error('La fuente devolvió campos de catálogo demasiado largos.');
   }
@@ -228,10 +252,32 @@ function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 
   return { ...previous, editions };
 }
 
+async function refreshWackenEdition(previous, next, home, today, download) {
+  const { editions: [edition] } = mergeEdition({ editions: previous ? [previous] : [] }, next, today);
+  if (edition.endDate < today) return { edition: previous };
+  const observed = await observeWacken({ tickets: home, today, previousEventId: previous?.dataEventId,
+    getPage: url => getPage(url, download), getJson: url => getConcertJson(url, download) });
+  const before = new Map(edition.lineupWatch?.artists.map(artist => [artist.url, artist]));
+  for (const artist of observed.artists) {
+    const saved = before.get(artist.url);
+    if (saved && wackenNameKey(saved.name) !== wackenNameKey(artist.name)) {
+      throw new CatalogConflict('Wacken ha cambiado el artista asociado a una ficha; se conserva el último cartel.');
+    }
+  }
+  const { registry, additions } = mergeLineup(edition.lineupWatch, observed.artists, today);
+  const village = new Set(observed.artists.filter(artist => artist.area === 'wackinger-village').map(artist => artist.url));
+  edition.lineupWatch = { ...registry, artists: registry.artists.map(artist =>
+    !artist.area && village.has(artist.url) ? { ...artist, area: 'wackinger-village' } : artist) };
+  edition.dataEventId = observed.dataEventId;
+  return { edition, stats: { edition: edition.id, artists: registry.artists.length, additions,
+    wackinger: edition.lineupWatch.artists.filter(artist => artist.area === 'wackinger-village').length,
+    pending: observed.pending, announcementsNeedingReview: observed.announcementsNeedingReview } };
+}
+
 async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
-  const urls = [...new Set([...state.editions.map(entry => entry.source), ...inputs])];
+  const urls = [...new Set([...state.editions.map(entry => entry.source), ...(state.wacken2027 ? [state.wacken2027.source] : []), ...inputs])];
   const failures = [];
   const lineups = [];
   const refreshed = new Set();
@@ -241,6 +287,15 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     try {
       ({ edition: discovered, home } = await describeFestival(url, download));
       if (refreshed.has(discovered.id)) continue;
+      if (discovered.festivalId === 'wacken-open-air') {
+        // Keep this roster out of the v1 list: older clients would reject
+        // the entire feed if it included official artist URLs with fragments.
+        const { edition, stats } = await refreshWackenEdition(state.wacken2027, discovered, home, today, download);
+        if (edition) state.wacken2027 = edition;
+        if (stats) lineups.push(stats);
+        refreshed.add(discovered.id);
+        continue;
+      }
       if (discovered.festivalId === 'copenhell' && discovered.endDate >= today &&
           !state.editions.some(item => item.id === discovered.id && item.lineupWatch)) {
         // Never publish the first Copenhell record until its roster is verified.
@@ -289,7 +344,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     await fs.writeFile(next, JSON.stringify(state, null, 2) + '\n', 'utf8');
     await fs.rename(next, file);
   }
-  return { changed, failures, count: state.editions.length, lineups,
+  return { changed, failures, count: state.editions.length + Number(!!state.wacken2027), lineups,
     ...(watchResurrection && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }) };
 }
 
