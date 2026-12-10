@@ -417,6 +417,47 @@ test('Hellfest reconoce nombres de las imágenes y elimina enlaces duplicados o 
   await assert.rejects(readLineup(edition, async () => fixturePage(hellfestRoster(exampleArtists, 2026))), /no confirma el año/);
 });
 
+test('Hellfest vincula las fotos del cartel a la ficha exacta y conserva el registro anterior', async t => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'agenda-hellfest-media-'));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const file = path.join(tmp, 'catalog.json');
+  const photo = 'https://assets.fragolabs.com/signed-token/rs:fit:1000:0:0/plain/upload/362d8ede-7c2a-49e8-b16c-53e3058c26ab.jpg@jpg';
+  const logo = 'https://hellfest-bucket.fra1.digitaloceanspaces.com/small_alpha_123.png';
+  const table = [
+    ['ShallowReactive', 1], { data: 2 }, ['ShallowReactive', 3], { 'page-lineup-fr--': 4 },
+    { subtitle: 5, artist_days: 6 }, 'hellfest 2027', [7], { artists: 8 }, [9, 10, 11],
+    { slug: 12, title: 13, fragolabs_raw: 14, logo: 15 },
+    { slug: 16, title: 17, fragolabs_raw: 14 },
+    { slug: 18, title: 19, fragolabs_raw: 20 },
+    'alpha', 'Alpha', { image: 21 }, { formats: 22 },
+    'beta', 'Un homónimo incorrecto', 'gamma', 'Gamma', { image: 24 },
+    photo, { small: 23 }, { url: 25 }, photo.replace('assets.fragolabs.com', 'other.example'), logo,
+  ];
+  let lineup = hellfestRoster();
+  const run = (inputs = []) => refreshCatalog({ file, inputs, today,
+    download: async url => url === hellfestLineup ? lineup : hellfestPage() });
+  const read = async () => JSON.parse(await fs.readFile(file, 'utf8')).editions[0].lineupWatch;
+  assert.equal((await run([hellfest])).lineups[0].additions, 0);
+  const fixture = () => hellfestRoster(exampleArtists, 2027, '<script id="__NUXT_DATA__" type="application/json" data-ssr="true">' +
+    JSON.stringify(table) + '</script>');
+  table[5] = 'hellfest 2026';
+  lineup = fixture();
+  assert.equal((await run()).changed, false);
+  table[5] = 'hellfest 2027';
+  lineup = fixture();
+  const update = await run();
+  assert.equal(update.lineups[0].additions, 0);
+  assert.equal(update.changed, true);
+  const saved = await read();
+  assert.deepEqual(saved.updates, []);
+  assert.deepEqual(saved.artists[0].profile, { imageUrl: photo, thumbnailUrl: photo, logoUrl: logo });
+  assert.ok(saved.artists.slice(1).every(artist => !artist.profile));
+  assert.equal((await run()).changed, false);
+  lineup = hellfestRoster();
+  assert.equal((await run()).changed, false);
+  assert.deepEqual(await read(), saved);
+});
+
 test('Graspop comprueba el año del cartel y el cruce entre la portada y el listado', async () => {
   const edition = { lineup: graspopLineup, source: graspop, startDate: '2027-06-17', festivalId: 'graspop-metal-meeting' };
   const official = async url => url === graspopPoster

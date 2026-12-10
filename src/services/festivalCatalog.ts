@@ -21,7 +21,7 @@ export interface CatalogArtist {
 }
 
 export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
-  'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl' | 'imageUrl' | 'thumbnailUrl', string>>;
+  'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl' | 'imageUrl' | 'thumbnailUrl' | 'logoUrl', string>>;
 
 export interface CatalogLineupWatch {
   artists: CatalogArtist[];
@@ -88,7 +88,7 @@ export function readCatalogArtistProfile(input: unknown, artistUrl = ''): Catalo
     const url = new URL(website);
     if (!url.port && !url.search && !url.hash) profile.officialWebsite = url.href;
   }
-  for (const field of ['imageUrl', 'thumbnailUrl'] as const) {
+  for (const field of ['imageUrl', 'thumbnailUrl', 'logoUrl'] as const) {
     const url = officialArtistImage(record[field], artistUrl);
     if (url) profile[field] = url;
   }

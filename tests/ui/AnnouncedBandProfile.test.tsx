@@ -92,6 +92,20 @@ it('abre la ficha de Copenhell con su foto incluso sin miniatura ni horario', as
   expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
 });
 
+it('muestra la foto oficial de Hellfest y vuelve al logo de la misma banda si falla', async () => {
+  const url = 'https://hellfest.fr/artiste/banda-nueva';
+  const imageUrl = 'https://assets.fragolabs.com/signed-token/rs:fit:1000:0:0/plain/upload/362d8ede-7c2a-49e8-b16c-53e3058c26ab.jpg@jpg';
+  const logoUrl = 'https://hellfest-bucket.fra1.digitaloceanspaces.com/small_banda.png';
+  render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url },
+    profile: { imageUrl, thumbnailUrl: imageUrl, logoUrl } }}
+    festival="Hellfest · 2027" language="es" onClose={() => {}} />);
+  const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
+  const figure = await panel.findByRole('figure');
+  expect(figure.querySelector('img')?.src).toBe(imageUrl);
+  fireEvent.error(figure.querySelector('img')!);
+  expect(figure.querySelector('img')?.src).toBe(logoUrl);
+});
+
 it('abre la misma ficha para una banda de Wackinger Village con foto, vídeo y enlaces', async () => {
   const url = 'https://www.wacken.com/en/line-ups/bands/#/bandfilter/banda-nueva#artistdetail';
   const imageUrl = 'https://www.wacken.com/fileadmin/_processed_/a/b/banda.jpg';

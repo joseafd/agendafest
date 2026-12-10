@@ -328,9 +328,6 @@ body {
 }
 
 .af-festival-preview .af-announced-artists {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 6px;
   list-style: none;
   padding: 0;
   margin-top: 12px;
@@ -339,6 +336,8 @@ body {
 .af-festival-preview .af-announced-artists li + li {
   margin-top: 0;
 }
+
+.af-festival-preview .af-announced-artists li { min-width: 0; overflow-wrap: anywhere; }
 
 .af-catalog-watch h2 { margin-bottom: 10px; }
 .af-catalog-watch details { margin-top: 10px; }

@@ -163,7 +163,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
               <p className="af-catalog-count" aria-live="polite">
                 {filtered.length ? `${labels.artists} · ${filtered.length}` : labels.noResults}
               </p>
-              {!!filtered.length && <ul className="af-catalog-artists" data-layout={layout} role="list">
+              {!!filtered.length && <ul className={layout === 'grid' ? 'af-catalog-artists af-artist-mosaic' : 'af-catalog-artists'} data-layout={layout} role="list">
                 {filtered.slice(0, limit).map(artist => {
                   const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
                   const src = layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.url)?.image) : undefined;

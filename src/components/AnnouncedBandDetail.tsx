@@ -55,7 +55,7 @@ export function AnnouncedBandList({ artists, festival, language }: {
   const [selected, setSelected] = useState<AnnouncedBand | null>(null);
   return (
     <>
-      <ul className="af-announced-artists" role="list">
+      <ul className="af-announced-artists af-artist-mosaic" role="list">
         {artists.map(artist => {
           const src = getOfficialFestivalPhoto(artist.name, artist.source.url)?.image;
           return <li key={JSON.stringify([artist.name, artist.source.url])} className="af-announced-card-with-photo">

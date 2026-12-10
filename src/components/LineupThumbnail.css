@@ -1,3 +1,13 @@
+.af-artist-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 680px) {
+  .af-artist-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .af-announced-card-with-photo .af-announced-band-button {
   min-height: 120px;
   aspect-ratio: 1.4;

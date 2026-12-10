@@ -1,6 +1,7 @@
-// Only named links from the official roster are recorded. No artist profiles
-// are enriched here, and a missing link cannot be interpreted as a cancellation.
+// The official roster defines the identity of each appearance. A missing
+// link cannot be interpreted as a cancellation.
 const { readCopenhellLineup } = require('./catalog-copenhell');
+const { withHellfestMedia } = require('./catalog-hellfest-media');
 const maxArtists = 600;
 const maxUpdates = 12;
 const maxLineupPage = 4 * 1024 * 1024;
@@ -41,6 +42,7 @@ async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
     if (editions.size !== 1 || !editions.has(year)) throw new Error('El cartel de Hellfest no confirma el año de la ficha.');
     artists = readArtists($, edition.lineup, 'a.lineup__stage-artist-img[href], a.lineup__stage-artist-name[href]',
       /^\/artiste\/[^/]+\/?$/, link => link.find('img[alt]').first().attr('alt') || link.text());
+    artists = withHellfestMedia($, year, artists);
   } else if (edition.festivalId === 'graspop-metal-meeting') {
     // Graspop's global title/footer can be stale. Use its dated poster plus
     // the roster mirrored on the current homepage to corroborate the list.

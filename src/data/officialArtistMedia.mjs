@@ -6,9 +6,17 @@ export function officialArtistImage(value, artistUrl) {
   try {
     const source = new URL(artistUrl);
     const url = new URL(value, source);
-    if (url.protocol !== 'https:' || url.origin !== source.origin || url.username ||
+    if (url.protocol !== 'https:' || url.username ||
         url.password || url.search || url.hash || url.href.length > 300) return '';
     const path = url.pathname;
+    if (source.origin === 'https://hellfest.fr' && !source.username && !source.password &&
+        !source.search && !source.hash && /^\/artiste\/[\w-]+\/?$/.test(source.pathname)) {
+      if (url.origin === 'https://assets.fragolabs.com' &&
+          /^\/[\w-]+\/rs:fit:\d{1,4}:\d{1,4}:0\/plain\/upload\/[\da-f-]{36}\.(?:jpe?g|png|webp)@(?:jpg|png|webp)$/i.test(path)) return url.href;
+      if (['https://hellfest-bucket.fra1.digitaloceanspaces.com', 'https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com'].includes(url.origin) &&
+          /^\/(?:frag-img\/)?[\w.%\-]+\.(?:jpe?g|png|webp|avif)$/i.test(path)) return url.href;
+    }
+    if (url.origin !== source.origin) return '';
     if (isWackenArtistUrl(artistUrl) && /^\/fileadmin\/_processed_\/[\w/%.-]+\.(?:jpe?g|png|webp|avif)$/i.test(path)) return url.href;
     if (source.origin === 'https://copenhell.dk' && !source.username && !source.password &&
         !source.search && !source.hash && /^\/artist\/[\w-]+\/?$/.test(source.pathname) &&

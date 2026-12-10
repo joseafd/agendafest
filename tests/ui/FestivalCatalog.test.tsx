@@ -191,9 +191,11 @@ describe('Catálogo automático', () => {
     expect(lineup.getAllByRole('listitem')).toHaveLength(41);
     fireEvent.change(lineup.getByRole('searchbox', { name: 'Buscar artista' }), { target: { value: 'orbita' } });
     expect(lineup.getByRole('button', { name: 'Mosaico' }).getAttribute('aria-pressed')).toBe('true');
+    expect(lineup.getByRole('list').classList.contains('af-artist-mosaic')).toBe(true);
     fireEvent.click(lineup.getByRole('button', { name: 'Lista' }));
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
     expect(lineup.getByRole('list').getAttribute('data-layout')).toBe('list');
+    expect(lineup.getByRole('list').classList.contains('af-artist-mosaic')).toBe(false);
     expect(lineup.getAllByRole('listitem')).toHaveLength(1);
     const band = lineup.getByRole('button', { name: 'Órbita' });
     band.focus();

@@ -215,11 +215,6 @@
 .af-catalog-artist-area { display: block; font-size: .73rem; font-weight: 500; }
 .af-catalog-count { margin-block: 11px 8px; color: var(--catalog-muted); font: .73rem/1.35 var(--catalog-mono); }
 .af-catalog-artists { padding: 0; list-style: none; }
-.af-catalog-artists[data-layout='grid'] {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(142px, 27%)), 1fr));
-  gap: 5px;
-}
 
 .af-catalog-artists li { min-width: 0; background: #292620; }
 .af-catalog-artists li:nth-child(4n+2), .af-catalog-artists li:nth-child(4n+3) { background: #302b22; }
@@ -288,5 +283,4 @@
   .af-catalog-photo img { position: absolute; inset: 0; }
   .af-catalog-cover h1 { font-size: clamp(3.2rem, 8.3vw, 5.8rem); }
   [data-theme='graspop'] .af-catalog-cover h1 { font-size: clamp(3.2rem, 6.5vw, 5.1rem); }
-  .af-catalog-artists[data-layout='grid'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

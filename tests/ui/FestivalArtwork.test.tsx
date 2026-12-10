@@ -67,6 +67,7 @@ it('prioriza la foto oficial de Calva Louise sobre su logo y mantiene el acceso 
   render(<AnnouncedBandList artists={[{ name, source: { type: 'announcement', url: resu.source } }]}
     festival="Resurrection Fest · 2027" language="es" />);
   const card = screen.getByRole('button', { name, exact: true });
+  expect(screen.getByRole('list').classList.contains('af-artist-mosaic')).toBe(true);
   expect(card.querySelector('a')).toBeNull();
   fireEvent.click(card);
   const panel = within(screen.getByRole('dialog', { name }));
