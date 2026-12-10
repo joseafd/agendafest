@@ -125,4 +125,19 @@ async function enrichArtistProfiles(edition, registry, observed, today, getPage,
     ...result };
 }
 
-module.exports = { readArtistProfile, enrichArtistProfiles };
+function mergeObservedArtistProfiles(registry, observed) {
+  const profiles = new Map(observed.filter(artist => artist.profile).map(artist => [artist.url, artist]));
+  let enriched = 0;
+  const artists = registry.artists.map(artist => {
+    const next = profiles.get(artist.url);
+    if (!next || identity(next.name) !== identity(artist.name) ||
+        (artist.profile?.spotifyUrl && next.profile.spotifyUrl && artist.profile.spotifyUrl !== next.profile.spotifyUrl)) return artist;
+    const additions = Object.entries(next.profile).filter(([field]) => !artist.profile?.[field]);
+    if (!additions.length) return artist;
+    enriched++;
+    return { ...artist, profile: { ...artist.profile, ...Object.fromEntries(additions) } };
+  });
+  return { registry: enriched ? { ...registry, artists } : registry, enriched };
+}
+
+module.exports = { readArtistProfile, enrichArtistProfiles, mergeObservedArtistProfiles, classifyLink, allowedText };

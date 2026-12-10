@@ -4,7 +4,7 @@ const { load } = require('cheerio');
 const { secureDownload } = require('./scraper');
 const { validateUrl } = require('./security');
 const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
-const { enrichArtistProfiles } = require('./catalog-artist-profiles');
+const { enrichArtistProfiles, mergeObservedArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
 const { refreshResurrection } = require('./catalog-resurrection');
 const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
@@ -264,7 +264,8 @@ async function refreshWackenEdition(previous, next, home, today, download) {
       throw new CatalogConflict('Wacken ha cambiado el artista asociado a una ficha; se conserva el último cartel.');
     }
   }
-  const { registry, additions } = mergeLineup(edition.lineupWatch, observed.artists, today);
+  const { registry: lineup, additions } = mergeLineup(edition.lineupWatch, observed.artists, today);
+  const { registry } = mergeObservedArtistProfiles(lineup, observed.artists);
   const village = new Set(observed.artists.filter(artist => artist.area === 'wackinger-village').map(artist => artist.url));
   edition.lineupWatch = { ...registry, artists: registry.artists.map(artist =>
     !artist.area && village.has(artist.url) ? { ...artist, area: 'wackinger-village' } : artist) };
@@ -311,7 +312,8 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     const edition = state.editions.find(entry => entry.id === discovered.id);
     try {
       observed ??= await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize), { home, bootstrap: !edition.lineupWatch });
-      const { registry, additions } = mergeLineup(edition.lineupWatch, observed, today);
+      const { registry: lineup, additions } = mergeLineup(edition.lineupWatch, observed, today);
+      const { registry } = mergeObservedArtistProfiles(lineup, observed);
       edition.lineupWatch = registry;
       const stats = { edition: edition.id, artists: registry.artists.length, additions };
       lineups.push(stats);

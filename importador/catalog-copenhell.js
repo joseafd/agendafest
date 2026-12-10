@@ -1,4 +1,5 @@
 const { normalizeArtistName } = require('../src/data/artistIdentity.mjs');
+const { officialArtistImage } = require('../src/data/officialArtistMedia.mjs');
 
 const origin = 'https://copenhell.dk';
 const year = '2027';
@@ -73,7 +74,15 @@ function readProgram($, home) {
     const href = url.href.replace(/\/$/, '');
     if (links.get(identity)?.url === href) return;
     if (links.has(identity) || seenUrls.has(href)) throw new Error('El programa devuelve dos fichas incompatibles para la misma banda.');
-    links.set(identity, { name, url: href });
+    const img = $(node).find('img').first();
+    const sizes = (img.attr('srcset') || '').split(',').flatMap(item => {
+      const match = /^(\S+)\s+(\d+)w$/.exec(item.trim());
+      const url = match && officialArtistImage(match[1], href);
+      return url ? [{ url, width: Number(match[2]) }] : [];
+    }).sort((a, b) => a.width - b.width);
+    const thumbnailUrl = sizes.find(item => item.width >= 240 && item.width <= 480)?.url;
+    const imageUrl = sizes.find(item => item.width >= 600)?.url || officialArtistImage(img.attr('src'), href) || thumbnailUrl;
+    links.set(identity, { name, url: href, ...(imageUrl && { profile: { imageUrl, ...(thumbnailUrl && { thumbnailUrl }) } }) });
     seenUrls.add(href);
   });
   return links;

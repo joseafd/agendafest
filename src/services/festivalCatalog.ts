@@ -7,6 +7,7 @@ import type { WatchedFestivalPoster } from '../data/festivalArtwork';
 import { cacheResurrectionWatch } from './resurrectionLineup';
 import type { ResurrectionLineupWatch } from './resurrectionLineup';
 import { isWackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../data/wackenIdentity.mjs';
+import { officialArtistImage } from '../data/officialArtistMedia.mjs';
 
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
@@ -20,7 +21,7 @@ export interface CatalogArtist {
 }
 
 export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
-  'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl', string>>;
+  'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl' | 'imageUrl' | 'thumbnailUrl', string>>;
 
 export interface CatalogLineupWatch {
   artists: CatalogArtist[];
@@ -61,7 +62,7 @@ function isHttps(input: unknown): input is string {
   }
 }
 
-export function readCatalogArtistProfile(input: unknown): CatalogArtistProfile {
+export function readCatalogArtistProfile(input: unknown, artistUrl = ''): CatalogArtistProfile {
   if (!input || typeof input !== 'object') return {};
   const record = input as Record<string, unknown>;
   const profile: CatalogArtistProfile = {};
@@ -86,6 +87,10 @@ export function readCatalogArtistProfile(input: unknown): CatalogArtistProfile {
   if (isHttps(website)) {
     const url = new URL(website);
     if (!url.port && !url.search && !url.hash) profile.officialWebsite = url.href;
+  }
+  for (const field of ['imageUrl', 'thumbnailUrl'] as const) {
+    const url = officialArtistImage(record[field], artistUrl);
+    if (url) profile[field] = url;
   }
   return profile;
 }
@@ -172,8 +177,8 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
       const artists = roster.artists.map(artist => {
         const old = before.get(artist.url);
         const fresh = incoming.get(artist.url);
-        const stored = old?.name === artist.name ? readCatalogArtistProfile(old.profile) : {};
-        const observed = fresh?.name === artist.name ? readCatalogArtistProfile(fresh.profile) : {};
+        const stored = old?.name === artist.name ? readCatalogArtistProfile(old.profile, artist.url) : {};
+        const observed = fresh?.name === artist.name ? readCatalogArtistProfile(fresh.profile, artist.url) : {};
         const conflict = stored.spotifyUrl && observed.spotifyUrl && stored.spotifyUrl !== observed.spotifyUrl;
         const profile = { ...(conflict ? {} : stored), ...observed };
         const area = artist.area ?? (old?.name === artist.name ? old?.area : undefined);

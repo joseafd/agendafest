@@ -22,6 +22,8 @@
   flex: 0 0 auto;
   background: #171611;
 }
-.af-programme-home .af-explorer-festival:has(.af-festival-artwork-thumb) {
-  grid-template-columns: minmax(46px, 16%) 44px minmax(0, 1fr);
+.af-festival-artwork-thumb-slot {
+  display: block;
+  width: 44px;
+  height: 55px;
 }

@@ -1,4 +1,6 @@
 const { wackenBandsUrl, wackenTicketsUrl, wackenArtistUrl } = require('../src/data/wackenIdentity.mjs');
+const { officialArtistImage } = require('../src/data/officialArtistMedia.mjs');
+const { classifyLink, allowedText } = require('./catalog-artist-profiles');
 
 const origin = 'https://www.wacken.com';
 const urls = Object.freeze({
@@ -80,6 +82,33 @@ function readConcertSource($) {
   return { source: concertsUrl, pageEventId: pageEventId ? Number(pageEventId) : null };
 }
 
+function readConcertProfile(row, url) {
+  const profile = {};
+  const countries = new Set((Array.isArray(row.artist.country) ? row.artist.country : [])
+    .map(item => clean(item?.shortNameEn)).filter(country => country && allowedText(country)));
+  if (countries.size === 1) [profile.country] = countries;
+  const image = officialArtistImage(row.thumbnail, url);
+  if (image) profile.imageUrl = profile.thumbnailUrl = image;
+  if (typeof row.spotifyartist === 'string' && /^[A-Za-z0-9]{22}$/.test(row.spotifyartist)) {
+    profile.spotifyUrl = 'https://open.spotify.com/artist/' + row.spotifyartist;
+  }
+  const video = classifyLink(row.externalMediaSource, '', { root: origin });
+  if (video?.[0] === 'youtubeUrl') profile.youtubeUrl = video[1];
+  const fields = new Map([['Homepage', 'officialWebsite'], ['Facebook', 'facebookUrl'], ['Instagram', 'instagramUrl'],
+    ['Twitter', 'xUrl'], ['TikTok', 'tiktokUrl']]);
+  const socials = new Map();
+  for (const item of Array.isArray(row.networkuri) ? row.networkuri : []) {
+    const field = fields.get(item?.socialnetwork?.title);
+    if (!field) continue;
+    const link = classifyLink(item.uri, field === 'officialWebsite' ? 'website' : '', { root: origin });
+    if (link?.[0] !== field) continue;
+    if (!socials.has(field)) socials.set(field, new Set());
+    socials.get(field).add(link[1]);
+  }
+  for (const [field, values] of socials) if (values.size === 1) [profile[field]] = values;
+  return Object.keys(profile).length ? profile : undefined;
+}
+
 function readConcerts(input) {
   if (!Array.isArray(input) || !input.length || input.length > 600) throw new Error('El listado de conciertos está vacío o no es utilizable.');
   const artists = new Map();
@@ -102,7 +131,8 @@ function readConcerts(input) {
     const linkYear = /\/((?:20)\d{2})\//.exec(detailLink ?? '')?.[1];
     if (linkYear) linkYears.add(linkYear);
     // The band's public UI uses this link, not the detailLink field (2026).
-    artists.set(key(name), { name, url });
+    const profile = readConcertProfile(row, url);
+    artists.set(key(name), { name, url, ...(profile && { profile }) });
     slugs.add(url);
     ids.add(id);
   }

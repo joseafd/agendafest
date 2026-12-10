@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { FestivalArtwork } from '../../src/components/FestivalArtwork';
+import { FestivalArtwork, FestivalArtworkThumb } from '../../src/components/FestivalArtwork';
 import { FestivalPosterArtwork } from '../../src/components/FestivalPosterArtwork';
 import { FestivalPosterContext } from '../../src/data/festivalArtwork';
 import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
@@ -22,6 +22,22 @@ it('usa el cartel, no el logotipo, en la tarjeta de Graspop', () => {
   const preview = container.querySelector('img')!;
   expect(preview.getAttribute('src')).toContain('graspop.be/media/cache/');
   expect(preview.getAttribute('loading')).toBe('lazy');
+});
+
+it('reserva el mismo espacio para todas las miniaturas, incluso si una imagen falla', () => {
+  const { container } = render(<>
+    <FestivalArtworkThumb editionId="copenhell-2027" />
+    <FestivalArtworkThumb editionId="wacken-open-air-2027" />
+    <FestivalArtworkThumb editionId="copenhell-2026" />
+  </>);
+  const slots = container.querySelectorAll('.af-festival-artwork-thumb-slot');
+  expect(slots).toHaveLength(3);
+  expect(slots[0].querySelector('img')?.src).toContain('COPENHELL27');
+  expect(slots[1].querySelector('img')?.src).toContain('woa_27_bandposter');
+  expect(slots[2].querySelector('img')).toBeNull();
+  fireEvent.error(slots[0].querySelector('img')!);
+  expect(slots[0].querySelector('img')).toBeNull();
+  expect(slots[0]).toBe(container.firstElementChild);
 });
 
 it('usa el nuevo cartel publicado y vuelve al último incluido si la imagen falla', () => {

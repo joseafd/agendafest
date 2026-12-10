@@ -79,6 +79,33 @@ it('abre los datos del seguimiento en una banda que no tiene ficha revisada', as
   expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
 });
 
+it('abre la ficha de Copenhell con su foto incluso sin miniatura ni horario', async () => {
+  const url = 'https://copenhell.dk/artist/banda-nueva';
+  const profile = { imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/banda.jpg',
+    thumbnailUrl: 'https://otro.example/wp-content/uploads/2026/11/banda.jpg' };
+  expect(await resolveAnnouncedBandProfile('Banda nueva', url, profile, undefined, true)).toBeUndefined();
+  render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url }, profile }}
+    festival="Copenhell · 2027" language="es" onClose={() => {}} />);
+  const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
+  expect(await panel.findByText('Biografía aún no disponible en AgendaFest.')).toBeTruthy();
+  expect(panel.getByRole('figure').querySelector('img')?.src).toBe(profile.imageUrl);
+  expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
+});
+
+it('abre la misma ficha para una banda de Wackinger Village con foto, vídeo y enlaces', async () => {
+  const url = 'https://www.wacken.com/en/line-ups/bands/#/bandfilter/banda-nueva#artistdetail';
+  const imageUrl = 'https://www.wacken.com/fileadmin/_processed_/a/b/banda.jpg';
+  render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url },
+    profile: { imageUrl, country: 'Finland', youtubeUrl: 'https://www.youtube.com/watch?v=abcd1234ABC',
+      spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012' } }}
+    festival="Wacken · 2027" language="es" onClose={() => {}} />);
+  const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
+  expect(await panel.findByText('Finland')).toBeTruthy();
+  expect(panel.getByRole('figure').querySelector('img')?.src).toBe(imageUrl);
+  expect(panel.getByRole('link', { name: 'Escuchar en Spotify' })).toBeTruthy();
+  expect(panel.getByRole('button', { name: 'Ver vídeo' })).toBeTruthy();
+});
+
 it('completa un campo vacío sin sobrescribir enlaces revisados ni mezclar identidades', async () => {
   const url = 'https://roadburn.com/band/antropoceno/';
   const enriched = await resolveAnnouncedBandProfile('Antropoceno', url, {

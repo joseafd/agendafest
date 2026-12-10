@@ -40,6 +40,17 @@ const artwork: Record<string, FestivalArtwork> = {
     small: 'https://roadburn.com/wp-content/uploads/2026/11/Malleus4RB_1080x1350_CX-240x300.jpg',
     source: 'https://roadburn.com/the-second-panel-of-malleus-triptych/', kind: 'artwork',
   },
+  'copenhell-2027': {
+    image: 'https://prismic-images.tmol.io/ticketmaster-tm-global/O4LvKQgKjz8fcF9l_COPENHELL27_TM_HEADER.jpg?auto=format,compress&rect=0,0,2479,1046&w=1024',
+    small: 'https://prismic-images.tmol.io/ticketmaster-tm-global/O4LvKQgKjz8fcF9l_COPENHELL27_TM_HEADER.jpg?auto=format,compress&rect=607,0,1265,1046&w=375&h=310',
+    original: 'https://prismic-images.tmol.io/ticketmaster-tm-global/O4LvKQgKjz8fcF9l_COPENHELL27_TM_HEADER.jpg?auto=format,compress&rect=0,0,2479,1046&w=2048&h=864',
+    source: 'https://copenhell.dk/en/tickets/', kind: 'artwork',
+  },
+  'wacken-open-air-2027': {
+    image: 'https://www.wacken.com/fileadmin/_processed_/0/e/csm_woa_27_bandposter_261204_16-9_highlights_19f7813205.jpg',
+    original: 'https://www.wacken.com/fileadmin/_processed_/0/e/csm_woa_27_bandposter_261204_16-9_highlights_3f26c2d5f7.jpg',
+    source: 'https://www.wacken.com/en/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/', kind: 'poster',
+  },
 };
 
 export function useFestivalArtworkCandidates(editionId: string, localPoster?: string): FestivalArtwork[] {

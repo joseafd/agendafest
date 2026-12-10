@@ -49,6 +49,9 @@ export function FestivalArtworkThumb({ editionId }: { editionId: string }) {
 function ArtworkThumbForEdition({ sources }: { sources: string[] }) {
   const [index, setIndex] = useState(0);
   const source = sources[index];
-  if (!source) return null;
-  return <img key={source} className="af-festival-artwork-thumb" src={source} alt="" decoding="async" loading="lazy" onError={() => setIndex(index + 1)} />;
+  return (
+    <span className="af-festival-artwork-thumb-slot" aria-hidden="true">
+      {source && <img key={source} className="af-festival-artwork-thumb" src={source} alt="" decoding="async" loading="lazy" onError={() => setIndex(index + 1)} />}
+    </span>
+  );
 }

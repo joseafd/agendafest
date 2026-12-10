@@ -97,9 +97,28 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   assert.equal(state.wacken2027.lineupWatch.artists.filter(artist => artist.area).length, 2);
   assert.ok(state.wacken2027.lineupWatch.artists.every(artist => !Object.hasOwn(artist, 'stage') && !artist.url.includes('/2026/')));
 
+  Object.assign(records[0], {
+    thumbnail: '/fileadmin/_processed_/a/b/alpha.jpg', spotifyartist: '1234567890123456789012',
+    externalMediaSource: 'https://youtu.be/abcd1234ABC?t=9',
+    networkuri: [
+      { socialnetwork: { title: 'Instagram' }, uri: 'https://www.instagram.com/alpha/' },
+      { socialnetwork: { title: 'Facebook' }, uri: 'https://example.test/alpha' },
+    ],
+  });
+  records[0].artist.country = [{ shortNameEn: 'Finland' }];
+  const enriched = await run('2026-12-10');
+  assert.equal(enriched.changed, true);
+  assert.equal(enriched.lineups[0].additions, 0);
+  const saved = await read();
+  const image = 'https://www.wacken.com/fileadmin/_processed_/a/b/alpha.jpg';
+  assert.deepEqual(saved.wacken2027.lineupWatch.artists.find(artist => artist.name === 'Alpha').profile, {
+    country: 'Finland', imageUrl: image, thumbnailUrl: image, spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012',
+    youtubeUrl: 'https://www.youtube.com/watch?v=abcd1234ABC', instagramUrl: 'https://instagram.com/alpha',
+  });
+  records[0].thumbnail = 'https://other.example/fileadmin/_processed_/alpha.jpg';
   records.push(wackenFixtureRecord('Iota', 8));
   assert.equal((await run('2026-12-11')).lineups[0].pending, 1);
-  assert.deepEqual(await read(), state);
+  assert.deepEqual(await read(), saved);
   pages.set(wackenUrls.tickets, wackenFixtureTickets(['Alpha', 'Delta', 'Eta', 'Theta', 'Iota']));
   assert.equal((await run('2026-12-11')).lineups[0].additions, 1);
   assert.equal((await run('2026-12-12')).changed, false);
@@ -185,6 +204,16 @@ test('el catálogo da de alta Copenhell solo con un programa corroborado y disti
   assert.deepEqual(baseline.lineupWatch.updates, []);
   assert.deepEqual(baseline.lineupWatch.artists.map(artist => artist.name), ['ALFA', 'D-A-D', 'GAMMA', 'WYATT E.']);
   assert.equal(requested.has(copenhellUrls.winter), false);
+
+  const program = pages.get(copenhellUrls.program);
+  program('a[href="/artist/alfa/"]').prepend('<img src="/wp-content/uploads/2026/11/alfa.jpg" srcset="https://other.example/alfa.jpg 250w, /wp-content/uploads/2026/11/alfa-300.jpg 300w, /wp-content/uploads/2026/11/alfa-768.jpg 768w">');
+  const enriched = await check(today);
+  assert.equal(enriched.lineups[0].additions, 0);
+  assert.deepEqual((await state()).lineupWatch.artists[0].profile, {
+    imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/alfa-768.jpg',
+    thumbnailUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/alfa-300.jpg',
+  });
+  assert.equal((await check(today)).changed, false);
 
   requested.clear();
   const next = [...copenhellArtists, ['delta', 'DELTA']];

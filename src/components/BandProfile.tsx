@@ -17,6 +17,11 @@ const copy = {
   en: { info: 'About the band', country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', video: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
   fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', video: 'Voir la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
 };
+const biographyPending = {
+  es: 'Biografía aún no disponible en AgendaFest.',
+  en: 'Biography not yet available in AgendaFest.',
+  fr: 'Biographie pas encore disponible dans AgendaFest.',
+};
 
 function external(value?: string): value is string {
   if (!value || !/^https?:\/\//i.test(value.trim())) return false;
@@ -56,6 +61,8 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
     ['spotify', labels.spotify, profile?.spotifyUrl],
     ['bandcamp', 'Bandcamp', profile?.bandcampUrl],
   ];
+  const hasLinks = links.some(([, , href]) => external(href));
+  const hasDetails = profile?.country || profile?.genre || profile?.title || profile?.imageUrl || profile?.logoUrl || videoId || hasLinks;
   return (
     <div className="af-band-profile">
       <section>
@@ -66,9 +73,9 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
         </dl>}
         {profile?.title && <h4>{profile.title}</h4>}
         {profile?.description && <p className="af-band-detail-note af-band-profile-bio">{profile.description}</p>}
-        {!profile?.description && <p className="af-band-detail-note">{labels.pending}</p>}
+        {!profile?.description && <p className="af-band-detail-note">{hasDetails ? biographyPending[language] : labels.pending}</p>}
       </section>
-      {links.some(([, , href]) => external(href)) && <div className="af-band-profile-links" role="group" aria-label={labels.links}>
+      {hasLinks && <div className="af-band-profile-links" role="group" aria-label={labels.links}>
         {links.map(([icon, label, href]) => external(href) &&
           <BandDetailExternalLink href={href} iconLabel={label} key={icon}><BandProfileIcon name={icon} /></BandDetailExternalLink>)}
       </div>}

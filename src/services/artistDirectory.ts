@@ -17,7 +17,10 @@ export function indexArtistDirectory(artists: ArtistRecord[]) {
   const scheduled = new Map<string, ArtistRecord>();
   const spotify = new Map<string, ArtistRecord>();
   for (const artist of artists) {
-    for (const source of artist.sources) announced.set(announcedArtistKey(source.name, source.url), artist);
+    for (const source of artist.sources) {
+      const key = announcedArtistKey(source.name, source.url);
+      if (key) announced.set(key, artist);
+    }
     for (const key of artist.scheduled) scheduled.set(key, artist);
     if (artist.verifiedSpotify) spotify.set(artist.verifiedSpotify, artist);
   }

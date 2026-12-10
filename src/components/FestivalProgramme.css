@@ -217,7 +217,7 @@
 
 .af-explorer-festival {
   display: grid;
-  grid-template-columns: clamp(58px, 16vw, 78px) minmax(0, 1fr);
+  grid-template-columns: clamp(58px, 13vw, 96px) 44px minmax(0, 1fr);
   align-items: center;
   flex: 1;
   min-width: 0;
