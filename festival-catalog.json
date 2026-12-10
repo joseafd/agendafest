@@ -27,147 +27,257 @@
         "artists": [
           {
             "name": "AMON AMARTH",
-            "url": "https://copenhell.dk/artist/amon-amarth-2"
+            "url": "https://copenhell.dk/artist/amon-amarth-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/7daf664b8e51feb992aae6c4dd1b9d38a4426605-4.jpeg"
+            }
           },
           {
             "name": "ANGEL DUST",
-            "url": "https://copenhell.dk/artist/angel-dust-2"
+            "url": "https://copenhell.dk/artist/angel-dust-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/fa6709553b0ae6b05c74b4a492cfe8aeec21e24e-5.jpeg"
+            }
           },
           {
             "name": "ASHES OF BILLY",
-            "url": "https://copenhell.dk/artist/ashes-of-billy-2"
+            "url": "https://copenhell.dk/artist/ashes-of-billy-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/9c04c947a8cf04ea94740d54eae1ac2546971f49-3.jpeg"
+            }
           },
           {
             "name": "BABE HAVEN",
-            "url": "https://copenhell.dk/artist/babe-haven-2"
+            "url": "https://copenhell.dk/artist/babe-haven-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/de427b674526b2ced443c394f0c218ee72507e4d-4.jpeg"
+            }
           },
           {
             "name": "BAD BREEDING",
-            "url": "https://copenhell.dk/artist/bad-breeding-2"
+            "url": "https://copenhell.dk/artist/bad-breeding-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/5a9c2b197a422532ac3311d7de3975c9be127899-5.jpeg"
+            }
           },
           {
             "name": "BAEST",
-            "url": "https://copenhell.dk/artist/baest-2"
+            "url": "https://copenhell.dk/artist/baest-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/1ecc4f77649058ec967e673576f5842e230c10a3-3.jpeg"
+            }
           },
           {
             "name": "BIG ASS TRUCK I.E.",
-            "url": "https://copenhell.dk/artist/big-ass-truck-i-e"
+            "url": "https://copenhell.dk/artist/big-ass-truck-i-e",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/8b96c0c43c70ae6cc5e47ddfbc9844da6af53888-scaled.png"
+            }
           },
           {
             "name": "BLOODSTAIN",
-            "url": "https://copenhell.dk/artist/bloodstain-2"
+            "url": "https://copenhell.dk/artist/bloodstain-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/b6ce88f6861934757aa8e45da2ec694b6f39ff9c-4.jpeg"
+            }
           },
           {
             "name": "BRUTUS",
-            "url": "https://copenhell.dk/artist/brutus-2"
+            "url": "https://copenhell.dk/artist/brutus-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/839557b99e25de77c37d0b4070d5391ea06e08a1-5.jpeg"
+            }
           },
           {
             "name": "CLUTCH",
-            "url": "https://copenhell.dk/artist/clutch-2"
+            "url": "https://copenhell.dk/artist/clutch-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/b700c2c0f5d4fd291c1b2e5f27ac732c52afb730-4.jpeg"
+            }
           },
           {
             "name": "COILGUNS",
-            "url": "https://copenhell.dk/artist/coilguns-2"
+            "url": "https://copenhell.dk/artist/coilguns-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/e22920eadd8357e02cc6a46c9517d8a47c6d1732-5.jpeg"
+            }
           },
           {
             "name": "COLD CULTURE",
-            "url": "https://copenhell.dk/artist/cold-culture-2"
+            "url": "https://copenhell.dk/artist/cold-culture-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/c6b2b8adbf715a245ceed6e911c5262345a16f34-3.jpeg"
+            }
           },
           {
             "name": "CROCELL",
-            "url": "https://copenhell.dk/artist/crocell-2"
+            "url": "https://copenhell.dk/artist/crocell-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/31a2144aba08cacfc1899ab29ee93da0d8e52ff2-3.jpeg"
+            }
           },
           {
             "name": "CRYPTOPSY",
-            "url": "https://copenhell.dk/artist/cryptopsy"
+            "url": "https://copenhell.dk/artist/cryptopsy",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/fa4e76e210c3053f791b459c3f11d8a9025cfb25-scaled.jpeg"
+            }
           },
           {
             "name": "D-A-D",
-            "url": "https://copenhell.dk/artist/d-a-d-2"
+            "url": "https://copenhell.dk/artist/d-a-d-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/99f440865ac463475baebe7947e38b293d9583c9-3.jpeg"
+            }
           },
           {
             "name": "DREAD WITCH",
-            "url": "https://copenhell.dk/artist/dread-witch-2"
+            "url": "https://copenhell.dk/artist/dread-witch-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/e13ceb2932356ec5e849926ea8483c03979b082e-3.jpeg"
+            }
           },
           {
             "name": "FAITH NO MORE",
-            "url": "https://copenhell.dk/artist/faith-no-more-2"
+            "url": "https://copenhell.dk/artist/faith-no-more-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/SaveClip.App_902591868_18648727834039877_395048665819497062_n-768x550.jpg",
+              "thumbnailUrl": "https://copenhell.dk/wp-content/uploads/2026/10/SaveClip.App_902591868_18648727834039877_395048665819497062_n-300x215.jpg"
+            }
           },
           {
             "name": "FERAL NATURE",
-            "url": "https://copenhell.dk/artist/feral-nature-2"
+            "url": "https://copenhell.dk/artist/feral-nature-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/89cada54328b0521727611b6a952b2b8f173812b-5.jpeg"
+            }
           },
           {
             "name": "FEUERSCHWANZ",
-            "url": "https://copenhell.dk/artist/feuerschwanz"
+            "url": "https://copenhell.dk/artist/feuerschwanz",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/09a6c3f90a4e118384cec70d3c726272e9b4241c-scaled.jpeg"
+            }
           },
           {
             "name": "FU MANCHU",
-            "url": "https://copenhell.dk/artist/fu-manchu-2"
+            "url": "https://copenhell.dk/artist/fu-manchu-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/d8ba63064b9d100b9b7921563aefcb8a8cf05315-5.jpeg"
+            }
           },
           {
             "name": "GUTTURAL DISGORGE",
-            "url": "https://copenhell.dk/artist/guttural-disgorge-2"
+            "url": "https://copenhell.dk/artist/guttural-disgorge-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/b1b4be6aad84a7ae1029922363e59a350ab5a2b5-3.jpeg"
+            }
           },
           {
             "name": "GWAR",
-            "url": "https://copenhell.dk/artist/gwar-2"
+            "url": "https://copenhell.dk/artist/gwar-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/2749ac7b65546f9510e4891ec0e0d3d247b9d9cf-5.jpeg"
+            }
           },
           {
             "name": "HAYWIRE",
-            "url": "https://copenhell.dk/artist/haywire-2"
+            "url": "https://copenhell.dk/artist/haywire-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/595bca6a6d5bf1e9f258ed2c9edb26700e2d9f8c-4.jpeg"
+            }
           },
           {
             "name": "HOME FRONT",
-            "url": "https://copenhell.dk/artist/home-front"
+            "url": "https://copenhell.dk/artist/home-front",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/dd91fae7c5631fa1c667da392def9e1a4aa02fc9-scaled.jpeg"
+            }
           },
           {
             "name": "HUMANITY’S LAST BREATH",
-            "url": "https://copenhell.dk/artist/humanitys-last-breath-2"
+            "url": "https://copenhell.dk/artist/humanitys-last-breath-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/2d20137d92a88141a0effbab06daf41e3daa4821-5.jpeg"
+            }
           },
           {
             "name": "I PREVAIL",
-            "url": "https://copenhell.dk/artist/i-prevail-2"
+            "url": "https://copenhell.dk/artist/i-prevail-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/2ee9f6d1e2ee277c8fb62339790c04c294a34046-4.jpeg"
+            }
           },
           {
             "name": "JUDAS PRIEST",
-            "url": "https://copenhell.dk/artist/judas-priest-2"
+            "url": "https://copenhell.dk/artist/judas-priest-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/326fd0d8b9c7b3d11b516014c1aebacaa6fdd5e7-4.png"
+            }
           },
           {
             "name": "KANONENFIEBER",
-            "url": "https://copenhell.dk/artist/kanonenfieber-2"
+            "url": "https://copenhell.dk/artist/kanonenfieber-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/bc0aae73ea70bbdc992c4d3e5ee6c2125d7f6ca2-4.png"
+            }
           },
           {
             "name": "KANSAS",
-            "url": "https://copenhell.dk/artist/kansas"
+            "url": "https://copenhell.dk/artist/kansas",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/KANSAS-2026-Color-Web-Photo-Credit-EMily-Butler-Photography-768x512.jpeg",
+              "thumbnailUrl": "https://copenhell.dk/wp-content/uploads/2026/11/KANSAS-2026-Color-Web-Photo-Credit-EMily-Butler-Photography-300x200.jpeg"
+            }
           },
           {
             "name": "KING YOSEF",
-            "url": "https://copenhell.dk/artist/king-yosef-2"
+            "url": "https://copenhell.dk/artist/king-yosef-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/1f71482fdb6152f259b408e12dcf67cd00e19c70-5.jpeg"
+            }
           },
           {
             "name": "KRØYER",
-            "url": "https://copenhell.dk/artist/kroyer"
+            "url": "https://copenhell.dk/artist/kroyer",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/2d7083af51cf0c1e4803127d5de79fc888e77e99-3.jpeg"
+            }
           },
           {
             "name": "LADRONES",
-            "url": "https://copenhell.dk/artist/ladrones-2"
+            "url": "https://copenhell.dk/artist/ladrones-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/00f2d4f2c8b5b4bf35e2a988107bb503ce1a6b89-4.jpeg"
+            }
           },
           {
             "name": "LYNYRD SKYNYRD",
-            "url": "https://copenhell.dk/artist/lynyrd-skynyrd-2"
+            "url": "https://copenhell.dk/artist/lynyrd-skynyrd-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/b804452922471ac847e024ca2a993c5a98add140-4.jpeg"
+            }
           },
           {
             "name": "MARILYN MANSON",
-            "url": "https://copenhell.dk/artist/marilyn-manson"
+            "url": "https://copenhell.dk/artist/marilyn-manson",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/0e910fa2e7af661fba1dbe2ef03dbfdef1e71039-scaled.jpeg"
+            }
           },
           {
             "name": "MOTIONLESS IN WHITE",
-            "url": "https://copenhell.dk/artist/motionless-in-white-2"
+            "url": "https://copenhell.dk/artist/motionless-in-white-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/e9223c33af9e0832804922a3a2a1104ccd3eae0b-4.jpeg"
+            }
           },
           {
             "name": "NETHERWILDS",
-            "url": "https://copenhell.dk/artist/netherwilds"
+            "url": "https://copenhell.dk/artist/netherwilds",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/6a46b0779a62065cd1f7827ce8142f21ae479a0c-scaled.jpeg"
+            }
           },
           {
             "name": "NILE",
@@ -175,99 +285,171 @@
           },
           {
             "name": "ONDT BLOD",
-            "url": "https://copenhell.dk/artist/ondt-blod-2"
+            "url": "https://copenhell.dk/artist/ondt-blod-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/47f6b5e2a5bd0467ea3fbd2cf4ef306831842adf-5.jpeg"
+            }
           },
           {
             "name": "ONSLAUGHT",
-            "url": "https://copenhell.dk/artist/onslaught"
+            "url": "https://copenhell.dk/artist/onslaught",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/74a72651c62bf9a6bc6ddf701f9842814ac9c9bf-scaled.jpeg"
+            }
           },
           {
             "name": "ORBIT CULTURE",
-            "url": "https://copenhell.dk/artist/orbit-culture-2"
+            "url": "https://copenhell.dk/artist/orbit-culture-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/63898ba4ac6b7c364f0cdf7a04f6c50b82915d21-4.jpeg"
+            }
           },
           {
             "name": "PARADISE LOST",
-            "url": "https://copenhell.dk/artist/paradise-lost"
+            "url": "https://copenhell.dk/artist/paradise-lost",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/6042510e783a6066ea16569dab125b9218e5936b-scaled.jpeg"
+            }
           },
           {
             "name": "PARKWAY DRIVE",
-            "url": "https://copenhell.dk/artist/parkway-drive"
+            "url": "https://copenhell.dk/artist/parkway-drive",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/5478b031d9bf3ad7ee7ab4b7169dc8c907639a4b-scaled.jpeg"
+            }
           },
           {
             "name": "PIERCE THE VEIL",
-            "url": "https://copenhell.dk/artist/pierce-the-veil-2"
+            "url": "https://copenhell.dk/artist/pierce-the-veil-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/210d2e8b410dddc97625802453d705ec5aa176f4-4.jpeg"
+            }
           },
           {
             "name": "PINTGLASS",
-            "url": "https://copenhell.dk/artist/pintglass-2"
+            "url": "https://copenhell.dk/artist/pintglass-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/dda5c7f59f61ec9cec0a47bf1420b4cca2e91906-5.jpeg"
+            }
           },
           {
             "name": "PRIMUS",
-            "url": "https://copenhell.dk/artist/primus"
+            "url": "https://copenhell.dk/artist/primus",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/bfc8521c4c6095a4cd275bd5b0c4434a7d1550d8.jpeg"
+            }
           },
           {
             "name": "RAUNCHY",
-            "url": "https://copenhell.dk/artist/raunchy-2"
+            "url": "https://copenhell.dk/artist/raunchy-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/0d91c2294a127743cc8c7a6dee64ba1336a68352-3.jpeg"
+            }
           },
           {
             "name": "SEVENDUST",
-            "url": "https://copenhell.dk/artist/sevendust"
+            "url": "https://copenhell.dk/artist/sevendust",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/e6881fdc31afd95792ca08de10e8dd5fc481f657-scaled.jpeg"
+            }
           },
           {
             "name": "SHOWING TEETH",
-            "url": "https://copenhell.dk/artist/showing-teeth"
+            "url": "https://copenhell.dk/artist/showing-teeth",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/99126728610b4fb6b8dab7b924fd1426bb602bae-scaled.jpeg"
+            }
           },
           {
             "name": "SPLIT DOGS",
-            "url": "https://copenhell.dk/artist/split-dogs"
+            "url": "https://copenhell.dk/artist/split-dogs",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/f7aa3609a507f4e4a9371dc22f843aab6871c333-scaled.jpeg"
+            }
           },
           {
             "name": "STATIC-X",
-            "url": "https://copenhell.dk/artist/static-x-2"
+            "url": "https://copenhell.dk/artist/static-x-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/18c4582c697bbaa130ee087b168ed05416fbf2a6-4.jpeg"
+            }
           },
           {
             "name": "SUBLIME",
-            "url": "https://copenhell.dk/artist/sublime"
+            "url": "https://copenhell.dk/artist/sublime",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/ad3c47f2ccdb3899600b010f7a8fb1a7908c2387-scaled.jpeg"
+            }
           },
           {
             "name": "SUNKEN",
-            "url": "https://copenhell.dk/artist/sunken-2"
+            "url": "https://copenhell.dk/artist/sunken-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/bb66cbb4c7f89cd5aae3c702e13e4d18389bb663-3.jpeg"
+            }
           },
           {
             "name": "TEAR DUNGEON",
-            "url": "https://copenhell.dk/artist/tear-dungeon-2"
+            "url": "https://copenhell.dk/artist/tear-dungeon-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/ba70e22631c796845dd062936aad2f268fec9168-5.jpeg"
+            }
           },
           {
             "name": "THE BARBARIANS OF CALIFORNIA",
-            "url": "https://copenhell.dk/artist/the-barbarians-of-california-2"
+            "url": "https://copenhell.dk/artist/the-barbarians-of-california-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/d9cf3e18190a5f5f535b116e7d650f182110e878-4.jpeg"
+            }
           },
           {
             "name": "THE DARK.FM",
-            "url": "https://copenhell.dk/artist/the-dark-fm"
+            "url": "https://copenhell.dk/artist/the-dark-fm",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/10e0e58d0f6c0579e9ecf70491e776cdbf591178-scaled.jpeg"
+            }
           },
           {
             "name": "THE MAINLINERS",
-            "url": "https://copenhell.dk/artist/the-mainliners"
+            "url": "https://copenhell.dk/artist/the-mainliners",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/ac4ab0fcc3890816fbd0cd4f289314b0181b5d13-scaled.jpeg"
+            }
           },
           {
             "name": "VIDNET",
-            "url": "https://copenhell.dk/artist/vidnet-2"
+            "url": "https://copenhell.dk/artist/vidnet-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/955288cdbf1705129fcf9a566b680e4409f49e6c-3.jpeg"
+            }
           },
           {
             "name": "WATAIN",
-            "url": "https://copenhell.dk/artist/watain-2"
+            "url": "https://copenhell.dk/artist/watain-2",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/10/b841ffbad3a918cf735e6d063219734c200c730f-5.jpeg"
+            }
           },
           {
             "name": "WIND ROSE",
-            "url": "https://copenhell.dk/artist/wind-rose"
+            "url": "https://copenhell.dk/artist/wind-rose",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/d47ff8ac95ec2d12ce759b0d44d3c599a087d11e-scaled.jpeg"
+            }
           },
           {
             "name": "WYATT E.",
-            "url": "https://copenhell.dk/artist/wyatt-e"
+            "url": "https://copenhell.dk/artist/wyatt-e",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/77f1f310bd5437e3c12dc7bc5377799301c5b634-scaled.jpeg"
+            }
           },
           {
             "name": "XCOMM",
-            "url": "https://copenhell.dk/artist/xcomm"
+            "url": "https://copenhell.dk/artist/xcomm",
+            "profile": {
+              "imageUrl": "https://copenhell.dk/wp-content/uploads/2026/11/241cef10558993f5c33011d0e75190169a2a5f2c-scaled.jpeg"
+            }
           }
         ],
         "updates": []
@@ -1847,7 +2029,12 @@
           },
           {
             "name": "KANINE",
-            "url": "https://hellfest.fr/artiste/GENRE"
+            "url": "https://hellfest.fr/artiste/GENRE",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "SLAM DEATHCORE",
+              "country": "FRANCE"
+            }
           },
           {
             "name": "A.A. WILLIAMS",
@@ -3247,79 +3434,231 @@
           },
           {
             "name": "GHOSTEMANE",
-            "url": "https://hellfest.fr/artiste/ghostemane"
+            "url": "https://hellfest.fr/artiste/ghostemane",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "TRAP METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/ghostemaneofficial",
+              "instagramUrl": "https://instagram.com/ghostemane",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Ybr-GMNcdr8"
+            }
           },
           {
             "name": "GIDEON",
-            "url": "https://hellfest.fr/artiste/gideon"
+            "url": "https://hellfest.fr/artiste/gideon",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/GideonAL",
+              "instagramUrl": "https://instagram.com/gideonal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=tkWdpXy91gc"
+            }
           },
           {
             "name": "GOJIRA",
-            "url": "https://hellfest.fr/artiste/gojira"
+            "url": "https://hellfest.fr/artiste/gojira",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "DEATH METAL PROGRESSIF",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/GojiraMusic",
+              "instagramUrl": "https://instagram.com/gojiraofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=kl-2GUMijPM"
+            }
           },
           {
             "name": "GRANDSON",
-            "url": "https://hellfest.fr/artiste/grandson"
+            "url": "https://hellfest.fr/artiste/grandson",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/grandsonmusic",
+              "instagramUrl": "https://instagram.com/grandson",
+              "youtubeUrl": "https://www.youtube.com/watch?v=xKH3Hj4lqLs"
+            }
           },
           {
             "name": "GRAVE DIGGER",
-            "url": "https://hellfest.fr/artiste/grave-digger"
+            "url": "https://hellfest.fr/artiste/grave-digger",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/gravediggerofficial",
+              "instagramUrl": "https://instagram.com/gravediggerband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Mt1F-BS_Xng"
+            }
           },
           {
             "name": "GRAVEYARD",
-            "url": "https://hellfest.fr/artiste/graveyard"
+            "url": "https://hellfest.fr/artiste/graveyard",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "STONER",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/graveyardofficial",
+              "instagramUrl": "https://instagram.com/graveyardmusic",
+              "youtubeUrl": "https://www.youtube.com/watch?v=JQ3FnW1CO2I"
+            }
           },
           {
             "name": "GWAR",
-            "url": "https://hellfest.fr/artiste/gwar"
+            "url": "https://hellfest.fr/artiste/gwar",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "THRASH METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/gwar",
+              "instagramUrl": "https://instagram.com/gwar",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Zeg37lRtpYc"
+            }
           },
           {
             "name": "GYASI",
-            "url": "https://hellfest.fr/artiste/gyasi"
+            "url": "https://hellfest.fr/artiste/gyasi",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "GLAM ROCK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/gyasitheband",
+              "instagramUrl": "https://instagram.com/gyasitheband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=spKi2Y821qw"
+            }
           },
           {
             "name": "H2O",
-            "url": "https://hellfest.fr/artiste/h2o"
+            "url": "https://hellfest.fr/artiste/h2o",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "PUNK HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/H2Ogo",
+              "instagramUrl": "https://instagram.com/h2o_nyhc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=c1kgZLgWpb8"
+            }
           },
           {
             "name": "HARAKIRI FOR THE SKY",
-            "url": "https://hellfest.fr/artiste/harakiri-for-the-sky"
+            "url": "https://hellfest.fr/artiste/harakiri-for-the-sky",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST BLACK METAL",
+              "country": "AUTRICHE",
+              "facebookUrl": "https://facebook.com/HarakiriForTheSky",
+              "instagramUrl": "https://instagram.com/harakiriforthesky_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=psYrzpTWlFo"
+            }
           },
           {
             "name": "HEADBUSSA",
-            "url": "https://hellfest.fr/artiste/headbussa"
+            "url": "https://hellfest.fr/artiste/headbussa",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HARDCORE BEATDOWN",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/headbussahc",
+              "instagramUrl": "https://instagram.com/headbussa_hc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Kye_4wcF-N0"
+            }
           },
           {
             "name": "HEART ATTACK",
-            "url": "https://hellfest.fr/artiste/heart-attack"
+            "url": "https://hellfest.fr/artiste/heart-attack",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "THRASH METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/heartattackmetal",
+              "instagramUrl": "https://instagram.com/heartattack__official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=fUI_tukYVU4"
+            }
           },
           {
             "name": "HELLRIPPER",
-            "url": "https://hellfest.fr/artiste/hellripper"
+            "url": "https://hellfest.fr/artiste/hellripper",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "BLACK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/Hellripper1",
+              "instagramUrl": "https://instagram.com/hellrippermetal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=8s4P68HrYNU"
+            }
           },
           {
             "name": "HIGH POWER",
-            "url": "https://hellfest.fr/artiste/high-power"
+            "url": "https://hellfest.fr/artiste/high-power",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "HEAVY METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/highpowerbordeaux",
+              "instagramUrl": "https://instagram.com/high.power.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=cmt6qysk2LM"
+            }
           },
           {
             "name": "HIGH VIS",
-            "url": "https://hellfest.fr/artiste/high-vis"
+            "url": "https://hellfest.fr/artiste/high-vis",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "POST PUNK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/highvispunk",
+              "instagramUrl": "https://instagram.com/highvis",
+              "youtubeUrl": "https://www.youtube.com/watch?v=147BrDp-XuA"
+            }
           },
           {
             "name": "HIGHLY SUSPECT",
-            "url": "https://hellfest.fr/artiste/highly-suspect"
+            "url": "https://hellfest.fr/artiste/highly-suspect",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ROCK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/HighlySuspect",
+              "instagramUrl": "https://instagram.com/highlysuspect",
+              "youtubeUrl": "https://www.youtube.com/watch?v=YoAcSihaRIc"
+            }
           },
           {
             "name": "HIPPIE DEATH CULT",
-            "url": "https://hellfest.fr/artiste/hippie-death-cult"
+            "url": "https://hellfest.fr/artiste/hippie-death-cult",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "STONER",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/hippiedeathcultband",
+              "instagramUrl": "https://instagram.com/hippiedeathcultband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0MLo_RevONg"
+            }
           },
           {
             "name": "HO99O9",
-            "url": "https://hellfest.fr/artiste/ho99o9"
+            "url": "https://hellfest.fr/artiste/ho99o9",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "AFROPUNK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/ho99o9",
+              "instagramUrl": "https://instagram.com/ho99o9",
+              "youtubeUrl": "https://www.youtube.com/watch?v=-cfISSvhztc"
+            }
           },
           {
             "name": "HORSKH",
-            "url": "https://hellfest.fr/artiste/horskh"
+            "url": "https://hellfest.fr/artiste/horskh",
+            "profileCheckedOn": "2026-12-10",
+            "profile": {
+              "genre": "ELECTRO INDUS",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/Horskh",
+              "instagramUrl": "https://instagram.com/horskh.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=JVcaYhv1G-Y"
+            }
           },
           {
             "name": "HOT MILK",
@@ -4045,383 +4384,1192 @@
       "artists": [
         {
           "name": "Avatar",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/avatar#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/avatar#artistdetail",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/f/csm_WOA27_Avatar_d7047c6cc7.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/f/csm_WOA27_Avatar_d7047c6cc7.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4jpaXieuls7LVzG1uma5Rs",
+            "youtubeUrl": "https://www.youtube.com/watch?v=0pJDxS5mXOM",
+            "officialWebsite": "https://avatarmetal.com/",
+            "facebookUrl": "https://facebook.com/avatarmetal",
+            "instagramUrl": "https://instagram.com/avatarmetal"
+          }
         },
         {
           "name": "Battlelore",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/battlelore#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Finland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/e/f/csm_Battlelore_efbe4236be.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/e/f/csm_Battlelore_efbe4236be.png",
+            "spotifyUrl": "https://open.spotify.com/artist/6vDPwpGZIflBoW6Gy3FWFw",
+            "youtubeUrl": "https://www.youtube.com/watch?v=qOk7Rw96Csc",
+            "officialWebsite": "https://www.battlelore.net/",
+            "instagramUrl": "https://instagram.com/battleloreofficial",
+            "facebookUrl": "https://facebook.com/BattleloreOfficial"
+          }
         },
         {
           "name": "Beast In Black",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail",
+          "profile": {
+            "country": "Finland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/f/csm_WOA27_Beast_in_Black_e19a1eeb68.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/f/csm_WOA27_Beast_in_Black_e19a1eeb68.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0rEuaTPLMhlViNCJrg3NEH",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Ui_eoW3BXGI",
+            "officialWebsite": "https://beastinblack.com/",
+            "facebookUrl": "https://facebook.com/beastinblackofficial",
+            "instagramUrl": "https://instagram.com/bib_band"
+          }
         },
         {
           "name": "Belphegor",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/belphegor#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/belphegor#artistdetail",
+          "profile": {
+            "country": "Austria",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/f/csm_WOA27_Belphegor_6e32f47e85.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/f/csm_WOA27_Belphegor_6e32f47e85.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1uPIYn2IU0IuPWSZ58kzyM",
+            "youtubeUrl": "https://www.youtube.com/watch?v=R84svP3mTJo",
+            "officialWebsite": "https://www.belphegor.at/",
+            "facebookUrl": "https://facebook.com/belphegor"
+          }
         },
         {
           "name": "Between Two Worlds",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/between-two-worlds#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/between-two-worlds#artistdetail",
+          "profile": {
+            "country": "Norway",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/5/csm_WOA27_Between_Two_Worlds_e682acf7d1.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/5/csm_WOA27_Between_Two_Worlds_e682acf7d1.jpg"
+          }
         },
         {
           "name": "Blue Medusa",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/blue-medusa#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/blue-medusa#artistdetail",
+          "profile": {
+            "country": "Canada",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/4/csm_WOA27_Blue_Medusa_7319b2669a.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/4/csm_WOA27_Blue_Medusa_7319b2669a.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4BMOQ1GSXhTvuv6a05wk7z",
+            "youtubeUrl": "https://www.youtube.com/watch?v=T21hSKREXGk",
+            "facebookUrl": "https://facebook.com/bluemedusamusic"
+          }
         },
         {
           "name": "Bülent Ceylan & Band",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/buelent-ceylan-band#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/buelent-ceylan-band#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/f/csm_Buelent_94e73314c3.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/f/csm_Buelent_94e73314c3.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/6JlzKPy8g4gA8lj1TRrVVi",
+            "youtubeUrl": "https://www.youtube.com/watch?v=7GB6uss2HzQ",
+            "officialWebsite": "https://buelent-ceylan.de/",
+            "facebookUrl": "https://facebook.com/ceylan.buelent",
+            "instagramUrl": "https://instagram.com/buelent.ceylan"
+          }
         },
         {
           "name": "Carnifex",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnifex#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnifex#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/e/csm_WOA27_Carnifex_db999fa926.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/e/csm_WOA27_Carnifex_db999fa926.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4nqY8hkQNkHaDq4fdVxdYr",
+            "youtubeUrl": "https://www.youtube.com/watch?v=uRYF8aZg6Oo",
+            "officialWebsite": "https://www.carnifexmetal.com/",
+            "facebookUrl": "https://facebook.com/CarnifexMetal",
+            "instagramUrl": "https://instagram.com/Carnifex"
+          }
         },
         {
           "name": "Cavalera Conspiracy",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cavalera-conspiracy#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cavalera-conspiracy#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/0/f/csm_WOA27_Cavaleria-Conspiracy_c0aeb9b30d.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/0/f/csm_WOA27_Cavaleria-Conspiracy_c0aeb9b30d.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7F1K4WlMshx23V2TTz4KwV",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Tpgo2GdHCpQ",
+            "officialWebsite": "https://www.cavaleraconspiracy.net/"
+          }
         },
         {
           "name": "Celestial Sanctuary",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/9/csm_celestialsanctuary_0a492587e3.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/9/csm_celestialsanctuary_0a492587e3.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/3XoDjY6V07YGHB3bw8ux1k",
+            "youtubeUrl": "https://www.youtube.com/watch?v=OHVNj0gTcfc",
+            "officialWebsite": "https://www.celestial-sanctuary.com/",
+            "facebookUrl": "https://facebook.com/CelestialSanctuaryDeathMetal",
+            "instagramUrl": "https://instagram.com/celestialsanctuarydeathmetal"
+          }
         },
         {
           "name": "Children Of Bodom",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/children-of-bodom#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/children-of-bodom#artistdetail",
+          "profile": {
+            "country": "Finland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/8/csm_WOA27_Children_of_Bottom_0755a66d4e.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/8/csm_WOA27_Children_of_Bottom_0755a66d4e.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1xUhNgw4eJDZfvumIpcz1B",
+            "youtubeUrl": "https://www.youtube.com/watch?v=3QSdruaUunc",
+            "officialWebsite": "https://www.cobhc.com/",
+            "facebookUrl": "https://facebook.com/childrenofbodom",
+            "instagramUrl": "https://instagram.com/cobhc"
+          }
         },
         {
           "name": "Cockney Rejects",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cockney-rejects#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cockney-rejects#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/f/csm_cockneyrejects_11e6d5e84d.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/f/csm_cockneyrejects_11e6d5e84d.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4EfSXeVFbCEYIde3E9k4wr",
+            "youtubeUrl": "https://www.youtube.com/watch?v=5GMaXGWH7vA",
+            "officialWebsite": "https://www.cockneyrejects.com/",
+            "facebookUrl": "https://facebook.com/cockneyrejects"
+          }
         },
         {
           "name": "Corvus Corax",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/corvus-corax#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/b/a/csm_corvuscorax24_aff82f039b.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/b/a/csm_corvuscorax24_aff82f039b.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0Qeg2Ytz5AcfvkIO3RYV3z",
+            "youtubeUrl": "https://www.youtube.com/watch?v=tlygY7mLFl4",
+            "officialWebsite": "https://corvuscorax.de/",
+            "facebookUrl": "https://facebook.com/CorvusCoraxBand",
+            "instagramUrl": "https://instagram.com/corvuscoraxofficial"
+          }
         },
         {
           "name": "Creeper",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/creeper#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/creeper#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/7/csm_WOA27_Creeper_7ed47ebeff.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/7/csm_WOA27_Creeper_7ed47ebeff.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0nV7SiEIVtPLTSJ6NwWDGj",
+            "youtubeUrl": "https://www.youtube.com/watch?v=P5K3Vq1TfWQ",
+            "officialWebsite": "https://www.creepercult.com/#",
+            "facebookUrl": "https://facebook.com/creepercult",
+            "instagramUrl": "https://instagram.com/creepercult"
+          }
         },
         {
           "name": "Crypta",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/crypta#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/crypta#artistdetail",
+          "profile": {
+            "country": "Brazil",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/2/4/csm_WOA27_Crypta_082b248bca.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/2/4/csm_WOA27_Crypta_082b248bca.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0w1xNkvjKVskWP7GvbiwRB",
+            "youtubeUrl": "https://www.youtube.com/watch?v=OX9fXrHvbcw"
+          }
         },
         {
           "name": "Dark Tranquility",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dark-tranquility#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dark-tranquility#artistdetail",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/5/csm_WOA27_Dark_Tranquility_be38342cdc.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/5/csm_WOA27_Dark_Tranquility_be38342cdc.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/5EHvXKnNz78jkAVgTQLQ5O",
+            "youtubeUrl": "https://www.youtube.com/watch?v=9BWY5jZHNGg",
+            "officialWebsite": "https://www.darktranquillity.com/",
+            "facebookUrl": "https://facebook.com/dtofficial"
+          }
         },
         {
           "name": "Dethklok",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dethklok#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dethklok#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/9/csm_WOA27_Dethklok_741feb495b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/9/csm_WOA27_Dethklok_741feb495b.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7u12AuhJ5AaJIgZAZe0US8",
+            "youtubeUrl": "https://www.youtube.com/watch?v=mHXjMOmCpfA",
+            "officialWebsite": "https://dethkloklive.com/",
+            "facebookUrl": "https://facebook.com/OfficialDethklok"
+          }
         },
         {
           "name": "Donots",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/donots#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/donots#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/4/e/csm_Untitled_Design_-_2026-11-16T105306.223_4bf797b6d0.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/4/e/csm_Untitled_Design_-_2026-11-16T105306.223_4bf797b6d0.png",
+            "spotifyUrl": "https://open.spotify.com/artist/2gRgzV2ooQwweEr4s7lwsg",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Xw-buUd9xgs",
+            "officialWebsite": "https://www.donots.com/",
+            "facebookUrl": "https://facebook.com/donotsofficial",
+            "instagramUrl": "https://instagram.com/donotsofficial"
+          }
         },
         {
           "name": "Draconian",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/draconian#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/1/csm_Draconian_6f39a92057.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/1/csm_Draconian_6f39a92057.png",
+            "spotifyUrl": "https://open.spotify.com/artist/1TX9g1uSl0B0DQIE9lBqmU",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Nvd8IKYsZ9E",
+            "officialWebsite": "https://draconianofficial.com/",
+            "instagramUrl": "https://instagram.com/draconianhorde",
+            "facebookUrl": "https://facebook.com/draconianofficial",
+            "xUrl": "https://x.com/draconianhorde"
+          }
         },
         {
           "name": "DragonForce",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dragonforce#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dragonforce#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/f/csm_WOA27_Dragon_Force_f587fb37ae.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/f/csm_WOA27_Dragon_Force_f587fb37ae.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2pH3wEn4eYlMMIIQyKPbVR",
+            "youtubeUrl": "https://www.youtube.com/watch?v=y0Th1P3ef5o",
+            "officialWebsite": "https://dragonforce.com/",
+            "facebookUrl": "https://facebook.com/dragonforce",
+            "instagramUrl": "https://instagram.com/dragonforcehq"
+          }
         },
         {
           "name": "Edguy",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/edguy#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/edguy#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/6/csm_WOA27_Edguy_d0dc099d48.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/6/csm_WOA27_Edguy_d0dc099d48.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/3AGFqPP3gt5rMSvhR87Xxu",
+            "youtubeUrl": "https://www.youtube.com/watch?v=lJGItAC09sI",
+            "officialWebsite": "https://www.edguy.net/",
+            "facebookUrl": "https://facebook.com/edguy",
+            "instagramUrl": "https://instagram.com/edguyofficial"
+          }
         },
         {
           "name": "Electric Callboy",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/electric-callboy#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/electric-callboy#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/2/7/csm_WOA27_Electric_Callboy_d3334045f0.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/2/7/csm_WOA27_Electric_Callboy_d3334045f0.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1WNoKxsp715jez1Td4vthc",
+            "youtubeUrl": "https://www.youtube.com/watch?v=UUGGRIaVfds",
+            "officialWebsite": "https://www.electriccallboy.com/",
+            "facebookUrl": "https://facebook.com/electriccallboy",
+            "instagramUrl": "https://instagram.com/electriccallboy"
+          }
         },
         {
           "name": "Elvenking",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/elvenking#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/b/csm_Elvenking_27feec5c6b.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/b/csm_Elvenking_27feec5c6b.png",
+            "spotifyUrl": "https://open.spotify.com/artist/09b5OcuIELTdD7FfzQzcdB",
+            "youtubeUrl": "https://www.youtube.com/watch?v=vJAGvBf94yg",
+            "officialWebsite": "https://www.elvenking.net/",
+            "facebookUrl": "https://facebook.com/elvenking.official",
+            "instagramUrl": "https://instagram.com/elvenking.official",
+            "xUrl": "https://x.com/EK_Official"
+          }
         },
         {
           "name": "Faetooth",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/faetooth#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/faetooth#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/5/csm_Faetooth_Berlin_Flenser_by_Lupus_Lindemann_8_e2f37e5483.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/5/csm_Faetooth_Berlin_Flenser_by_Lupus_Lindemann_8_e2f37e5483.png",
+            "spotifyUrl": "https://open.spotify.com/artist/6bAM7jeIX4pI5lZ0QoSZjt",
+            "youtubeUrl": "https://www.youtube.com/watch?v=nytv1O2yvG8",
+            "facebookUrl": "https://facebook.com/faetoothband",
+            "instagramUrl": "https://instagram.com/faetooth"
+          }
         },
         {
           "name": "Feuerschwanz",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/feuerschwanz#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/feuerschwanz#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/b/csm_WOA27_Feuerschwanz_21ebfb8d83.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/b/csm_WOA27_Feuerschwanz_21ebfb8d83.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2Ct54gNxKnYLnXk9HhviMI",
+            "youtubeUrl": "https://www.youtube.com/watch?v=H4O6LFFyH6o",
+            "officialWebsite": "https://feuerschwanz.de/",
+            "facebookUrl": "https://facebook.com/feuerschwanz",
+            "instagramUrl": "https://instagram.com/feuerschwanzband"
+          }
         },
         {
           "name": "Fiddler's Green",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fiddlers-green#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_fiddlers_green24_6a1f9e5a7f.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_fiddlers_green24_6a1f9e5a7f.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/3EDllPZzA7Ipj53OWeArLe",
+            "youtubeUrl": "https://www.youtube.com/watch?v=0BaDci_C_oQ",
+            "officialWebsite": "https://www.fiddlers.de/de/",
+            "facebookUrl": "https://facebook.com/Speedfolk",
+            "instagramUrl": "https://instagram.com/fiddlersgreen_official"
+          }
         },
         {
           "name": "Finntroll",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/finntroll#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Finland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/c/csm_Finntroll_c41f0f5505.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/c/csm_Finntroll_c41f0f5505.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4ZgkHVHmGPXuRy8zd26ZJX",
+            "youtubeUrl": "https://www.youtube.com/watch?v=zS1LyuY0qmI",
+            "officialWebsite": "https://www.trollhorde.com/",
+            "instagramUrl": "https://instagram.com/finntroll_official",
+            "facebookUrl": "https://facebook.com/officialfinntroll",
+            "xUrl": "https://x.com/finntrollmusic"
+          }
         },
         {
           "name": "Firtan",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/firtan#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/b/csm_WOA27_Firtan_fbb34dcfe8.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/b/csm_WOA27_Firtan_fbb34dcfe8.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1fevQX8HS898wns7GKH3pR",
+            "youtubeUrl": "https://www.youtube.com/watch?v=bfA5-i9Q9Es"
+          }
         },
         {
           "name": "Five Finger Death Punch",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/five-finger-death-punch#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/five-finger-death-punch#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/d/csm_WOA27_Five_Finger_Death_Punch_75da9c0d47.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/d/csm_WOA27_Five_Finger_Death_Punch_75da9c0d47.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/5t28BP42x2axFnqOOMg3CM",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Xe7TOx9mDq0",
+            "officialWebsite": "https://fivefingerdeathpunch.com/",
+            "facebookUrl": "https://facebook.com/fivefingerdeathpunch",
+            "instagramUrl": "https://instagram.com/5fdp"
+          }
         },
         {
           "name": "Fulci",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fulci#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fulci#artistdetail",
+          "profile": {
+            "country": "Italy",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/4/csm_Fulci_dfd3c05a7e.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/4/csm_Fulci_dfd3c05a7e.png",
+            "spotifyUrl": "https://open.spotify.com/artist/5rK5iEoGaC5LtoBCiXpCet",
+            "youtubeUrl": "https://www.youtube.com/watch?v=dgmkqamQfbM",
+            "officialWebsite": "https://www.fulcicult.com/",
+            "facebookUrl": "https://facebook.com/fulciband",
+            "instagramUrl": "https://instagram.com/fulcicult"
+          }
         },
         {
           "name": "Gaerea",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/gaerea#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/gaerea#artistdetail",
+          "profile": {
+            "country": "Portugal",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/b/csm_WOA27_Gaerea_3f648a4599.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/b/csm_WOA27_Gaerea_3f648a4599.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1wXoI3Ajpv4WwQ3LmcrSBw",
+            "youtubeUrl": "https://www.youtube.com/watch?v=LvkyAYIaLdQ"
+          }
         },
         {
           "name": "Grimner",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/grimner#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/2/c/csm_Grimner_c1b719ad7c.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/2/c/csm_Grimner_c1b719ad7c.png",
+            "spotifyUrl": "https://open.spotify.com/artist/3EzUgwy78fPj2HFx8hSvKR",
+            "youtubeUrl": "https://www.youtube.com/watch?v=c9mYGKgGxv0",
+            "officialWebsite": "https://www.grimnerband.com/"
+          }
         },
         {
           "name": "Guca meets Wacken",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/guca-meets-wacken#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Serbia",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/1/csm_GucaMeetsWacken_9066f45007.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/1/csm_GucaMeetsWacken_9066f45007.png",
+            "spotifyUrl": "https://open.spotify.com/artist/3csDhqGft7ujFS4rDn7bCw",
+            "youtubeUrl": "https://www.youtube.com/watch?v=krduvqSX6qQ",
+            "instagramUrl": "https://instagram.com/gucameetswacken",
+            "facebookUrl": "https://facebook.com/GucaMeetsWacken"
+          }
         },
         {
           "name": "Haggefugg",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/haggefugg#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/0/csm_haggefugg-2022_6896f4ec92.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/0/csm_haggefugg-2022_6896f4ec92.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/01rLaRjqHxcXjDVHz79Wqb",
+            "youtubeUrl": "https://www.youtube.com/watch?v=SwJxV1_hgbg",
+            "officialWebsite": "https://www.haggefugg.de/",
+            "facebookUrl": "https://facebook.com/haggefugg",
+            "instagramUrl": "https://instagram.com/haggefuggband"
+          }
         },
         {
           "name": "Halestorm",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/4/csm_WOA27_Halestorm_c5272d1a92.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/4/csm_WOA27_Halestorm_c5272d1a92.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/6om12Ev5ppgoMy3OYSoech",
+            "youtubeUrl": "https://www.youtube.com/watch?v=pBnQw6t12u4",
+            "officialWebsite": "https://www.halestormrocks.com/",
+            "facebookUrl": "https://facebook.com/halestormrocks",
+            "instagramUrl": "https://instagram.com/halestormrocks"
+          }
         },
         {
           "name": "Hammerfall",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hammerfall#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hammerfall#artistdetail",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/2/a/csm_WOA27_Hammerfall_c08ef5eb5b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/2/a/csm_WOA27_Hammerfall_c08ef5eb5b.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2o18h28enlHxj887tATc58",
+            "youtubeUrl": "https://www.youtube.com/watch?v=97PBc6AnKYM",
+            "officialWebsite": "https://hammerfall.net/",
+            "facebookUrl": "https://facebook.com/hammerfall",
+            "instagramUrl": "https://instagram.com/hammerfall_official"
+          }
         },
         {
           "name": "Heaven Shall Burn",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/f/csm_WOA27_Heaven_Shall_Burn_fab6039113.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/f/csm_WOA27_Heaven_Shall_Burn_fab6039113.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4sy5qWfwUwpGYBnCKnwfcW",
+            "youtubeUrl": "https://www.youtube.com/watch?v=XsK9hE7NY4I",
+            "officialWebsite": "https://www.heavenshallburn.com/heaven-shall-burn/",
+            "facebookUrl": "https://facebook.com/officialheavenshallburn",
+            "instagramUrl": "https://instagram.com/heavenshallburnofficial"
+          }
         },
         {
           "name": "Heavens Gate",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn-1#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn-1#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/4/csm_WOA27_Bandfoto-Platzhalter_260911_Heavens-Gate_e9447de908.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/4/csm_WOA27_Bandfoto-Platzhalter_260911_Heavens-Gate_e9447de908.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4bJlNp8kcrWMSIM4NObk2D",
+            "youtubeUrl": "https://www.youtube.com/watch?v=sBW5HmLkddU"
+          }
         },
         {
           "name": "Helloween",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/helloween#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/helloween#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/c/csm_WOA27_Helloween_12dac7f2f0.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/c/csm_WOA27_Helloween_12dac7f2f0.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4pQN0GB0fNEEOfQCaWotsY",
+            "youtubeUrl": "https://www.youtube.com/watch?v=h8dtwzSq9PE",
+            "officialWebsite": "https://www.helloween.org/",
+            "facebookUrl": "https://facebook.com/helloweenofficial",
+            "instagramUrl": "https://instagram.com/helloweenofficial"
+          }
         },
         {
           "name": "Hiraes",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hiraes#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hiraes#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/9/csm_WOA27_Hiraes_049ad3d9e1.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/9/csm_WOA27_Hiraes_049ad3d9e1.jpg",
+            "youtubeUrl": "https://www.youtube.com/watch?v=COqKkqQVSOc",
+            "officialWebsite": "https://www.hiraes.com/",
+            "facebookUrl": "https://facebook.com/hiraes.official",
+            "instagramUrl": "https://instagram.com/hiraes.official"
+          }
         },
         {
           "name": "Imminence",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imminence#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imminence#artistdetail",
+          "profile": {
+            "country": "Sweden",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/1/csm_WOA27_Imminence_b54240c9cc.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/1/csm_WOA27_Imminence_b54240c9cc.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7rqJQQxuUOCk052MK5kLsH",
+            "youtubeUrl": "https://www.youtube.com/watch?v=C-I6KkSRLH8",
+            "facebookUrl": "https://facebook.com/imminenceswe",
+            "instagramUrl": "https://instagram.com/imminenceswe"
+          }
         },
         {
           "name": "Imperial Age",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imperial-age#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imperial-age#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/7/7/csm_WOA27_Imperial-Age_e31b84e978.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/7/7/csm_WOA27_Imperial-Age_e31b84e978.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7jlDQREUVAlJR20Zug4MIV",
+            "youtubeUrl": "https://www.youtube.com/watch?v=HSbVGRk9Z3k",
+            "officialWebsite": "https://imperial-age.com/",
+            "facebookUrl": "https://facebook.com/imperialageofficial",
+            "instagramUrl": "https://instagram.com/imperialagemusic"
+          }
         },
         {
           "name": "Jinjer",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/jinjer#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/jinjer#artistdetail",
+          "profile": {
+            "country": "Ukraine",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/6/csm_WOA27_Jinjer_bf0081f56d.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/6/csm_WOA27_Jinjer_bf0081f56d.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7o6cOczXTB8ioTAAJTbESf",
+            "youtubeUrl": "https://www.youtube.com/watch?v=hobUbWFgZPI",
+            "officialWebsite": "https://jinjer-metal.com/",
+            "facebookUrl": "https://facebook.com/JinjerOfficial",
+            "instagramUrl": "https://instagram.com/jinjer_official"
+          }
         },
         {
           "name": "John 5 And The Creatures",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-5-and-the-creatures#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-5-and-the-creatures#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/0/8/csm_WOA27_John5_8b0dbc0387.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/0/8/csm_WOA27_John5_8b0dbc0387.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7mAqCk75DUBWgcC0sqhzwX",
+            "youtubeUrl": "https://www.youtube.com/watch?v=yQ9BAuakCYw",
+            "officialWebsite": "https://john-5.com/main/",
+            "facebookUrl": "https://facebook.com/John5official",
+            "instagramUrl": "https://instagram.com/john5official"
+          }
         },
         {
           "name": "John Bush",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-bush#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-bush#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/1/csm_WOA27_John_Bush_bb31c0fc1a.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/1/csm_WOA27_John_Bush_bb31c0fc1a.jpg"
+          }
         },
         {
           "name": "Kanonenfieber",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/kanonenfieber#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/kanonenfieber#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/b/7/csm_WOA27_Kanonenfieber_0b322fa9ec.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/b/7/csm_WOA27_Kanonenfieber_0b322fa9ec.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/5VI8SBEX7uSvoHsdI5xNVJ",
+            "youtubeUrl": "https://www.youtube.com/watch?v=4cW0qtMFKs0",
+            "officialWebsite": "https://kanonenfieber.noisebringer.de/"
+          }
         },
         {
           "name": "Karen Dio",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/karen-dio#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/karen-dio#artistdetail",
+          "profile": {
+            "country": "Brazil",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/1/csm_Karen_Dio_94ea10c7b0.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/1/csm_Karen_Dio_94ea10c7b0.png",
+            "spotifyUrl": "https://open.spotify.com/artist/5VVMZArxuM1mO8Qny95inw",
+            "youtubeUrl": "https://www.youtube.com/watch?v=1WWcefz6bIQ",
+            "officialWebsite": "https://karendio.com/",
+            "facebookUrl": "https://facebook.com/karendioxx",
+            "instagramUrl": "https://instagram.com/karendioxx"
+          }
         },
         {
           "name": "Killswitch Engage",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/killswitch-engage#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/killswitch-engage#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/4/d/csm_Killswitch_Engage_3806e1642d.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/4/d/csm_Killswitch_Engage_3806e1642d.png",
+            "spotifyUrl": "https://open.spotify.com/artist/37394IP6uhnjIpsawpMu4l",
+            "youtubeUrl": "https://www.youtube.com/watch?v=MXqx5D2hziM",
+            "officialWebsite": "https://www.killswitchengage.com/",
+            "facebookUrl": "https://facebook.com/killswitchengage",
+            "instagramUrl": "https://instagram.com/killswitchengage"
+          }
         },
         {
           "name": "Knocked Loose",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/b/4/csm_WOA27_Bandfoto-Platzhalter_260911_Knocked-Loose_698618fe7e.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/b/4/csm_WOA27_Bandfoto-Platzhalter_260911_Knocked-Loose_698618fe7e.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4qrHkx5cgWIslciLXUMrYw",
+            "youtubeUrl": "https://www.youtube.com/watch?v=hBn7D3Cxsp0",
+            "facebookUrl": "https://facebook.com/KnockedLoose"
+          }
         },
         {
           "name": "Left To Suffer",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/0/c/csm_Untitled_Design_-_2026-11-16T104108.542_cd3461691a.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/0/c/csm_Untitled_Design_-_2026-11-16T104108.542_cd3461691a.png",
+            "spotifyUrl": "https://open.spotify.com/artist/36d1uVy1ZuZWqfnsPxCUOk",
+            "youtubeUrl": "https://www.youtube.com/watch?v=W1HhzSgX8BI",
+            "officialWebsite": "https://lefttosuffer.com/",
+            "facebookUrl": "https://facebook.com/lefttosuffer",
+            "instagramUrl": "https://instagram.com/lefttosuffer"
+          }
         },
         {
           "name": "Limp Bizkit",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/limp-bizkit#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/limp-bizkit#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/b/csm_limp_bizkit_26_f4d4d0e39b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/b/csm_limp_bizkit_26_f4d4d0e39b.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/165ZgPlLkK7bf5bDoFc6Sb",
+            "youtubeUrl": "https://www.youtube.com/watch?v=ZpUYjpKg9KY",
+            "officialWebsite": "https://limpbizkit.com/",
+            "facebookUrl": "https://facebook.com/limpbizkit",
+            "instagramUrl": "https://instagram.com/limpbizkit"
+          }
         },
         {
           "name": "Liv Kristine",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/liv-kristine#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Norway",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/7/2/csm_Liv_Kristine_3e5ff010aa.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/7/2/csm_Liv_Kristine_3e5ff010aa.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4PZdzBdbnsBMjHipzJlWoA",
+            "youtubeUrl": "https://www.youtube.com/watch?v=ExuwcJzvtH0",
+            "officialWebsite": "https://livkristine.net/",
+            "instagramUrl": "https://instagram.com/liv_kristine_official",
+            "facebookUrl": "https://facebook.com/LivKristineOfficial"
+          }
         },
         {
           "name": "Make Them Suffer",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail",
+          "profile": {
+            "country": "Australia",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/4/0/csm_WOA27_Make-them-Suffer_1f26296087.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/4/0/csm_WOA27_Make-them-Suffer_1f26296087.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0FZcPgWI3BsFQl4rOAGSHT",
+            "youtubeUrl": "https://www.youtube.com/watch?v=vSW5gBfdR_8",
+            "officialWebsite": "https://mtsband.com/",
+            "facebookUrl": "https://facebook.com/makethemsufferau"
+          }
         },
         {
           "name": "Malevolence",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/malevolence#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/malevolence#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/e/csm_malevolence_168679ae0b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/e/csm_malevolence_168679ae0b.jpg",
+            "officialWebsite": "https://www.nuclearblast.com/de/pages/malevolence"
+          }
         },
         {
           "name": "Maunah",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/maunah#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Denmark",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/6/csm_Maunah_8f7a39da3d.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/6/csm_Maunah_8f7a39da3d.png",
+            "spotifyUrl": "https://open.spotify.com/artist/6YFlTePT8sQlRLdhfGKcSk",
+            "youtubeUrl": "https://www.youtube.com/watch?v=3sD-NkSzx60",
+            "officialWebsite": "https://maunah.bandcamp.com/album/hjarta",
+            "facebookUrl": "https://facebook.com/maunahband"
+          }
         },
         {
           "name": "Metal Church",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/metal-church#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/metal-church#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/0/csm_WOA27_Metal_Church_60264ec0b8.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/0/csm_WOA27_Metal_Church_60264ec0b8.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0exvkfkATkqWOJgugTjJhP",
+            "youtubeUrl": "https://www.youtube.com/watch?v=JePZpss27Ec",
+            "officialWebsite": "https://www.metalchurchofficial.com/",
+            "facebookUrl": "https://facebook.com/OfficialMetalChurch"
+          }
         },
         {
           "name": "Mittel Alta",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mittel-alta#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mittel-alta#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_WOA27_Mittel_Alta_c31605eb79.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_WOA27_Mittel_Alta_c31605eb79.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2QjjVXLHTBPbpM18ftwvYV",
+            "youtubeUrl": "https://www.youtube.com/watch?v=kA8XU8VGm3U",
+            "officialWebsite": "https://www.mittel-alta.de/"
+          }
         },
         {
           "name": "Morgarten",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/morgarten#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Switzerland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/3/csm_Morgarten_c6cfc4aa78.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/3/csm_Morgarten_c6cfc4aa78.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4xKJfYRasExH6cgMmWlBpd",
+            "youtubeUrl": "https://www.youtube.com/watch?v=uuE9y_JvdQA",
+            "instagramUrl": "https://instagram.com/morgarten_band"
+          }
         },
         {
           "name": "Mr. Irish Bastard",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mr-irish-bastard#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/5/csm_MrIrishBastard_a563825b6a.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/5/csm_MrIrishBastard_a563825b6a.png",
+            "spotifyUrl": "https://open.spotify.com/artist/5NhSUk5Sygly90DDO78eLK",
+            "youtubeUrl": "https://www.youtube.com/watch?v=iBZKbUmYe-I",
+            "facebookUrl": "https://facebook.com/mririshbastard",
+            "instagramUrl": "https://instagram.com/mririshbastardofficial"
+          }
         },
         {
           "name": "Napalm Death",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/napalm-death#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/napalm-death#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/b/6/csm_WOA27_Napalm_Death_b55cb8c9d3.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/b/6/csm_WOA27_Napalm_Death_b55cb8c9d3.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/3UqRgrDIQ208yNGiWKRMNt",
+            "youtubeUrl": "https://www.youtube.com/watch?v=RCKYm2Gw8JA",
+            "officialWebsite": "https://napalmdeath.org/",
+            "facebookUrl": "https://facebook.com/officialnapalmdeath",
+            "instagramUrl": "https://instagram.com/theofficialnapalmdeath"
+          }
         },
         {
           "name": "Norther",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/norther#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/norther#artistdetail",
+          "profile": {
+            "country": "Finland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/d/csm_norther_2027_b_7877abb34f.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/d/csm_norther_2027_b_7877abb34f.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7FYqu76teK16FSlw4ZYFhW",
+            "youtubeUrl": "https://www.youtube.com/watch?v=KJnxwY6UqA4"
+          }
         },
         {
           "name": "Overkill",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/overkill#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/overkill#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/f/0/csm_WOA27_Overkill_7676d79c75.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/f/0/csm_WOA27_Overkill_7676d79c75.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0NmYchKQ8JIR9QHYJA0FRe",
+            "youtubeUrl": "https://www.youtube.com/watch?v=kWp1ldQUPZk",
+            "facebookUrl": "https://facebook.com/OverkillWreckingCrew"
+          }
         },
         {
           "name": "Pirate Queen",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/pirate-queen#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Bermuda",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/5/csm_PirateQueen_8f21692a86.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/5/csm_PirateQueen_8f21692a86.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4rveiZNSNWb9ny1LJobXpq",
+            "youtubeUrl": "https://www.youtube.com/watch?v=xEV11Y6pccc",
+            "officialWebsite": "https://piratequeen.bandcamp.com/album/travelling-around-the-world"
+          }
         },
         {
           "name": "Primal Fear",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/2/csm_Primal_Fear_d7059fdaa2.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/2/csm_Primal_Fear_d7059fdaa2.png",
+            "spotifyUrl": "https://open.spotify.com/artist/1yfiDL3YUEJlQCgb5Pun6g",
+            "youtubeUrl": "https://www.youtube.com/watch?v=aTcPMtVTElU",
+            "officialWebsite": "https://primalfear.de/",
+            "facebookUrl": "https://facebook.com/PrimalFearOfficial",
+            "instagramUrl": "https://instagram.com/primalfearofficial"
+          }
         },
         {
           "name": "Primordial",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primordial#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primordial#artistdetail",
+          "profile": {
+            "country": "Ireland",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/d/csm_WOA27_Primordial_4ed60c9c59.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/d/csm_WOA27_Primordial_4ed60c9c59.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0BZr6WHaejNA63uhZZZZek",
+            "youtubeUrl": "https://www.youtube.com/watch?v=4wLxlxsqihA",
+            "officialWebsite": "https://www.primordialofficial.com/",
+            "facebookUrl": "https://facebook.com/primordialofficial",
+            "instagramUrl": "https://instagram.com/aa_nemtheanga"
+          }
         },
         {
           "name": "Rodeo 5000",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rodeo-5000#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/2/csm_Rodeo5000_f3ad9ec642.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/2/csm_Rodeo5000_f3ad9ec642.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0MviJln4MNm80NJZqTzkio",
+            "youtubeUrl": "https://www.youtube.com/watch?v=kbB27gOgNnY"
+          }
         },
         {
           "name": "Rumkicks",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rumkicks#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rumkicks#artistdetail",
+          "profile": {
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_DSCF1099-2_3c947d9f33.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/b/csm_DSCF1099-2_3c947d9f33.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0T5WHtmwuKkqfduvDMnWwt",
+            "youtubeUrl": "https://www.youtube.com/watch?v=g1d3oKRQlsY",
+            "facebookUrl": "https://facebook.com/rumkicks",
+            "instagramUrl": "https://instagram.com/rumkicks"
+          }
         },
         {
           "name": "Seven Blood",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/seven-blood#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/seven-blood#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/8/csm_WOA27_Seven_Blood_a2720e003b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/8/csm_WOA27_Seven_Blood_a2720e003b.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0WYN4z4Co3AceuxwU6mFLr",
+            "youtubeUrl": "https://www.youtube.com/watch?v=tBeBqzFRhHk",
+            "officialWebsite": "https://www.sevenblood.com/",
+            "facebookUrl": "https://facebook.com/SevenBloodOfficial"
+          }
         },
         {
           "name": "Shadow Of Intent",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/0/csm_shadow-of-intent_c004ce2344.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/0/csm_shadow-of-intent_c004ce2344.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/76xrrejizyQpKukBIhnf3D",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Dcc3K7XP-_k",
+            "officialWebsite": "https://www.shadowofintent.com/",
+            "facebookUrl": "https://facebook.com/ShadowofIntentCT",
+            "instagramUrl": "https://instagram.com/shadowofintentofficial"
+          }
         },
         {
           "name": "Slash feat. Myles Kennedy and The Conspirators",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slash-feat-myles-kennedy-and-the-conspirators#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slash-feat-myles-kennedy-and-the-conspirators#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/1/7/csm_Slash_Miles_Kennedy_310c4df362.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/1/7/csm_Slash_Miles_Kennedy_310c4df362.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4Cqia9vrAbm7ANXbJGXsTE",
+            "youtubeUrl": "https://www.youtube.com/watch?v=tx4j1-aAbaM",
+            "officialWebsite": "https://www.slashonline.com/",
+            "facebookUrl": "https://facebook.com/Slash",
+            "instagramUrl": "https://instagram.com/slash"
+          }
         },
         {
           "name": "Slomosa",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slomosa#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slomosa#artistdetail",
+          "profile": {
+            "country": "Norway",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/4/csm_Slomosa_06c1c18525.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/4/csm_Slomosa_06c1c18525.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0l7GXb53ndWn97ul8Hpfzd",
+            "officialWebsite": "https://www.slomosamusic.com/",
+            "facebookUrl": "https://facebook.com/slomosaband",
+            "instagramUrl": "https://instagram.com/slomosa"
+          }
         },
         {
           "name": "South Arcade",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/south-arcade#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/south-arcade#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/d/csm_8ae423ea-c5df-477e-8141-805cdbc85213_acaddb6d1d.jpeg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/d/csm_8ae423ea-c5df-477e-8141-805cdbc85213_acaddb6d1d.jpeg",
+            "spotifyUrl": "https://open.spotify.com/artist/3vEL65ycUboLH76pgdtqlF",
+            "officialWebsite": "https://www.southarcade.com/",
+            "facebookUrl": "https://facebook.com/southarcade",
+            "instagramUrl": "https://instagram.com/southarcade"
+          }
         },
         {
           "name": "Sylosis",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/sylosis#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/sylosis#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/b/csm_WOA27_Sylosis_68b85132cf.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/b/csm_WOA27_Sylosis_68b85132cf.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2RiGIRDi4GoJpDbjDnPVJl",
+            "youtubeUrl": "https://www.youtube.com/watch?v=8W7X37zvcN8",
+            "officialWebsite": "https://www.sylosis-band.com/"
+          }
         },
         {
           "name": "Tailgunner",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tailgunner#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tailgunner#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/e/4/csm_WOA27_Bandfoto-Platzhalter_260911_Tailgunner_1e7f60e61b.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/e/4/csm_WOA27_Bandfoto-Platzhalter_260911_Tailgunner_1e7f60e61b.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/6Wl6VXLasmiON3BDiha6e1",
+            "youtubeUrl": "https://www.youtube.com/watch?v=np25HG13BCg",
+            "officialWebsite": "https://www.tailgunner.de/",
+            "facebookUrl": "https://facebook.com/tailgunnerhq"
+          }
         },
         {
           "name": "Tanzwut",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tanzwut#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/5/csm_tanzwut_2023_76b204414d.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/5/csm_tanzwut_2023_76b204414d.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/1lnAE48Ht3fnUDrcnx2nTM",
+            "youtubeUrl": "https://www.youtube.com/watch?v=f8pMFr6-eCI",
+            "officialWebsite": "https://tanzwut.com/",
+            "facebookUrl": "https://facebook.com/TANZWUTOfficial"
+          }
         },
         {
           "name": "The Browning",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-browning#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-browning#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/6/2/csm_WOA27_The_Browning_fb7d80a055.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/6/2/csm_WOA27_The_Browning_fb7d80a055.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4DSNcg40nf6T3eNAObq1Lo",
+            "youtubeUrl": "https://www.youtube.com/watch?v=TTl0YdR5cZ0",
+            "officialWebsite": "https://www.thebrowning.net/",
+            "facebookUrl": "https://facebook.com/TheBrowningOfficial"
+          }
         },
         {
           "name": "The Hebridean Sheep",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-hebridean-sheep#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-hebridean-sheep#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/3/csm_The_Hebridean_Sheep_03c3d44e39.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/3/csm_The_Hebridean_Sheep_03c3d44e39.png",
+            "youtubeUrl": "https://www.youtube.com/watch?v=GYRKUznB5po",
+            "officialWebsite": "https://thehebrideansheep.com/",
+            "instagramUrl": "https://instagram.com/the_hebridean_sheep"
+          }
         },
         {
           "name": "The Narrator",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-narrator#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-narrator#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/a/csm_WOA27_The-Narrator_3f5ffdc4e2.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/a/csm_WOA27_The-Narrator_3f5ffdc4e2.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/7d1ZGbsel9lq6hwvWhPFgk",
+            "youtubeUrl": "https://www.youtube.com/watch?v=rXuFedM-WuU",
+            "officialWebsite": "https://www.thenarrator.de/"
+          }
         },
         {
           "name": "The New Roses",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-news-roses#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-news-roses#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/b/e/csm_WOA27_The_New_Roses_54351b58db.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/b/e/csm_WOA27_The_New_Roses_54351b58db.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2ghTzEV6dCWpF9BDF9Kp3y",
+            "youtubeUrl": "https://www.youtube.com/watch?v=wAhqWd1D15U",
+            "officialWebsite": "https://www.thenewroses.com/"
+          }
         },
         {
           "name": "Towards The Sinister",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/towards-the-sinister#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/towards-the-sinister#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/3/csm_WOA27_Towards_the_Sinister_11d2a7712a.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/3/csm_WOA27_Towards_the_Sinister_11d2a7712a.jpg",
+            "officialWebsite": "https://towardsthesinister.com/",
+            "instagramUrl": "https://instagram.com/towardsthesinister"
+          }
         },
         {
           "name": "Tyketto",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tyketto#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tyketto#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/1/csm_WOA27_Tyketto_6531916820.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/1/csm_WOA27_Tyketto_6531916820.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/0Yf2kOVTtWIw0lJsAkfE5s",
+            "youtubeUrl": "https://www.youtube.com/watch?v=aJRLmQshwdQ",
+            "officialWebsite": "https://www.tyketto.com/"
+          }
         },
         {
           "name": "U.D.O.",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/udo#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/udo#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/5/9/csm_udo-band_0f32ad4d7a.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/5/9/csm_udo-band_0f32ad4d7a.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2aWjaq32aRQo58dw0w8NM6",
+            "youtubeUrl": "https://www.youtube.com/watch?v=4Xksm1X7UHM",
+            "officialWebsite": "https://www.udo-online.com/news-98.html"
+          }
         },
         {
           "name": "UK Subs",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/uk-subs#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/uk-subs#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/3/csm_UK_Subs_b11cb05fd8.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/3/csm_UK_Subs_b11cb05fd8.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4wsg78KGu80m8Xk37PY2uG",
+            "youtubeUrl": "https://www.youtube.com/watch?v=lpGHx6iW0nA",
+            "officialWebsite": "https://www.uksubstimeandmatter.net/",
+            "facebookUrl": "https://facebook.com/UKSubs",
+            "instagramUrl": "https://instagram.com/uksubsofficial"
+          }
         },
         {
           "name": "Vansind",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/vansind#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Denmark",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/a/2/csm_Vansind_f6cf4b52a4.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/a/2/csm_Vansind_f6cf4b52a4.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0Nykhf9j9EMdq4K8LeaDfe",
+            "youtubeUrl": "https://www.youtube.com/watch?v=xSSZ2RF_I_0",
+            "instagramUrl": "https://instagram.com/vansindband",
+            "facebookUrl": "https://facebook.com/VansindOfficial"
+          }
         },
         {
           "name": "Varang Nord",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varang-nord#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Latvia",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/e/csm_VarangNord_277acd7632.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/e/csm_VarangNord_277acd7632.png",
+            "spotifyUrl": "https://open.spotify.com/artist/3ygNOpBpgEmQsKBdcO68li",
+            "youtubeUrl": "https://www.youtube.com/watch?v=IgBnnyhjTls"
+          }
         },
         {
           "name": "Varg",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varg#artistdetail",
-          "area": "wackinger-village"
+          "area": "wackinger-village",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/9/6/csm_WOA27_Varg_997c64b1ca.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/9/6/csm_WOA27_Varg_997c64b1ca.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/4QjcHVaUB35395GeUoRIfZ",
+            "youtubeUrl": "https://www.youtube.com/watch?v=JWxIrYCWRB8",
+            "officialWebsite": "https://www.varg.de/",
+            "facebookUrl": "https://facebook.com/VargOfficial"
+          }
         },
         {
           "name": "Victorius",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/victorius#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/victorius#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/c/e/csm_victorius_27_900150e67e.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/c/e/csm_victorius_27_900150e67e.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/2INeE2VBbawRQNI6ezc4lN",
+            "youtubeUrl": "https://www.youtube.com/watch?v=yfsiJf_oT7o",
+            "officialWebsite": "https://www.victoriusmetal.net/"
+          }
         },
         {
           "name": "Wargasm",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/wargasm#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/wargasm#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/d/b/csm_Wargasm_97078ddca5.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/d/b/csm_Wargasm_97078ddca5.png",
+            "spotifyUrl": "https://open.spotify.com/artist/1NRudBLaT84LXxfsYdFMhB",
+            "youtubeUrl": "https://www.youtube.com/watch?v=73LAMtVg1xs",
+            "officialWebsite": "https://www.wargasm.online/",
+            "facebookUrl": "https://facebook.com/thisiswargasmuk",
+            "instagramUrl": "https://instagram.com/thisiswargasmuk"
+          }
         },
         {
           "name": "Witch Club Satan",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-club-satan#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-club-satan#artistdetail",
+          "profile": {
+            "country": "Norway",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/7/b/csm_WOA27_Witch_Club_Satan_bcbd9dce74.jpg",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/7/b/csm_WOA27_Witch_Club_Satan_bcbd9dce74.jpg",
+            "spotifyUrl": "https://open.spotify.com/artist/395rqoVSDgQIF7fzRfZIoy",
+            "youtubeUrl": "https://www.youtube.com/watch?v=vf63q75qux0",
+            "officialWebsite": "https://www.witchclubsatan.com/",
+            "facebookUrl": "https://facebook.com/witchclubsatan"
+          }
         },
         {
           "name": "Witch Fever",
-          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-fever#artistdetail"
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-fever#artistdetail",
+          "profile": {
+            "country": "United Kingdom",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/7/0/csm_Witch_Fever_0a6c2014c4.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/7/0/csm_Witch_Fever_0a6c2014c4.png",
+            "spotifyUrl": "https://open.spotify.com/artist/1Zdd7fqk5jtuMUwE7agpS1",
+            "youtubeUrl": "https://www.youtube.com/watch?v=bq5EtYiS1BM",
+            "officialWebsite": "https://www.witchfever.com/",
+            "facebookUrl": "https://facebook.com/witchfever",
+            "instagramUrl": "https://instagram.com/WITCHFEVER"
+          }
         }
       ],
       "updates": []
