@@ -8,6 +8,8 @@ const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
 const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
 const { load } = require('cheerio');
+const { archive: resuNews } = require('../catalog-resurrection');
+const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
@@ -25,6 +27,50 @@ const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => pa
 const gmmRoster = (artists = exampleArtists) => page('<title>Graspop Metal Meeting 2026</title>' +
   artists.map(([id, name]) => '<a class="artist__link" href="/en/bands/' + id + '"><span>first time</span><h2 class="artist__name">' + name + '</h2><span>Thursday · Stage</span></a>').join(''));
 const fixturePage = value => load(value.body.toString('utf8'));
+
+test('el Resu publica solo cambios inequívocos, los guarda y conserva el cartel si falla la fuente', async t => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'agenda-resu-test-'));
+  t.after(() => fs.rm(tmp, { recursive: true, force: true }));
+  const file = path.join(tmp, 'catalog.json');
+  const official = 'https://www.resurrectionfest.es';
+  const article = (title, body, date = '2026-12-09') => page(`<meta property="article:published_time" content="${date}T08:30:00Z"><main><h2 class="section__title">${title}</h2><div class="content__wrapper">${body}</div></main>`);
+  const item = (slug, title) => `<a class="section__news-item" href="/${slug}/"><span class="news-item-title">${title}</span></a>`;
+  const archive = (...items) => page(`<main>${items.join('')}</main>`);
+  const title = 'Resurrection Fest EG 2027: 2 nuevas bandas';
+  const seen = new Set();
+  const pages = new Map([
+    [resuNews, archive(item('alta', title), item('imagen', title),
+      item('anterior', 'Resurrection Fest EG 2026: 2 nuevas bandas'),
+      item('gira', 'Route Resurrection Fest EG 2027: 2 nuevas bandas'))],
+    [resuSeed.source, article('Resurrection Fest EG 2027: primeros artistas', resuSeed.artists.map(name => `<p>${name}</p>`).join(''), '2026-11-05')],
+    [official + '/alta/', article(title, '<ul><li>Evanescence</li><li>Prueba Ámbar</li></ul>')],
+    [official + '/imagen/', article(title, '<img alt="Cartel 2027">')],
+  ]);
+  const options = { file, watchResurrection: true, today: '2026-12-10', download: async url => {
+    seen.add(url);
+    if (!pages.has(url)) throw new Error('Temporalmente fuera de servicio');
+    return pages.get(url);
+  } };
+  const read = async () => JSON.parse(await fs.readFile(file, 'utf8')).resurrectionLineup;
+  assert.equal((await refreshCatalog(options)).changed, true);
+  const first = await read();
+  assert.deepEqual(first.changes, [{ kind: 'addition', artist: 'Prueba Ámbar', source: official + '/alta/', publishedOn: '2026-12-09', detectedOn: '2026-12-10' }]);
+  assert.equal(first.pending[0].source, official + '/imagen/');
+  assert.equal(seen.has(official + '/anterior/'), false);
+  assert.equal(seen.has(official + '/gira/'), false);
+  assert.equal((await refreshCatalog(options)).changed, false);
+  pages.delete(resuNews);
+  assert.ok((await refreshCatalog(options)).failures.some(f => f.source === resuNews));
+  assert.deepEqual(await read(), first);
+
+  const cancellation = 'Resurrection Fest EG 2027: Prueba Ámbar cancela su actuación';
+  const vague = 'Resurrection Fest EG 2027: Evanescence no estará solo';
+  pages.set(resuNews, archive(item('baja', cancellation), item('vago', vague)));
+  pages.set(official + '/baja/', article(cancellation, '<p><strong>Prueba Ámbar</strong> cancela su actuación.</p>', '2026-12-10'));
+  assert.equal((await refreshCatalog(options)).changed, true);
+  assert.equal((await read()).changes.at(-1).kind, 'cancellation');
+  assert.equal((await refreshCatalog(options)).changed, false);
+});
 
 test('elige el cartel oficial más reciente del Resu aunque la imagen móvil esté atrasada', async () => {
   const poster = (revision, year = 27) => '/wp-content/uploads/2026/12/RF' + year + '-Cartel-Logos-v' + revision + '-promo.jpg';

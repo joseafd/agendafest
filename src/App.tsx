@@ -8,6 +8,7 @@ import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
+import { getInitialResurrectionWatch } from './services/resurrectionLineup';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
@@ -57,6 +58,7 @@ export default function App() {
   const [loadError, setLoadError] = useState(false);
   const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
   const [posters, setPosters] = useState(getInitialFestivalPosters);
+  const [resurrectionWatch, setResurrectionWatch] = useState(getInitialResurrectionWatch);
   const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
   // Excel editions and the two earlier pilots retain priority over catalog-only previews.
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
@@ -85,7 +87,7 @@ export default function App() {
   useEffect(() => {
     if (!import.meta.env.PROD) return;
     const controller = new AbortController();
-    void fetchFestivalCatalog(controller.signal, setPosters).then(editions => {
+    void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch).then(editions => {
       if (!controller.signal.aborted) setCatalog(editions);
     }).catch(() => { /* Keep the last validated copy if the source is unavailable. */ });
     return () => controller.abort();
@@ -156,7 +158,7 @@ export default function App() {
 
   if (!selectedEditionId || !allEditions[selectedEditionId]) {
     return showPage(
-      <GlobalHome editions={editionsList} catalog={catalog} onSelectEdition={setSelectedEditionId}
+      <GlobalHome editions={editionsList} catalog={catalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
         language={language} onChangeLanguage={setLanguage} />,
     );
   }
@@ -167,11 +169,8 @@ export default function App() {
     return showPage(<CatalogFestivalPreview entry={catalogEntry} config={selectedEdition.config} language={language} onBack={() => setSelectedEditionId(null)} />);
   }
 
-  const Preview = selectedEdition === roadburnEdition ? RoadburnPreview :
-    selectedEdition === resurrection2027 ? ResurrectionPreview : null;
-  if (Preview) {
-    return showPage(<Preview language={language} onBack={() => setSelectedEditionId(null)} />);
-  }
+  if (selectedEdition === roadburnEdition) return showPage(<RoadburnPreview language={language} onBack={() => setSelectedEditionId(null)} />);
+  if (selectedEdition === resurrection2027) return showPage(<ResurrectionPreview language={language} watch={resurrectionWatch} onBack={() => setSelectedEditionId(null)} />);
 
   return showPage(
     <FestivalDashboard key={selectedEditionId} editionId={selectedEditionId} edition={selectedEdition}

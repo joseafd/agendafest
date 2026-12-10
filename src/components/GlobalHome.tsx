@@ -16,11 +16,13 @@ import { FinishedFestivalsSection } from './FinishedFestivalsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
 import type { CatalogEntry } from '../services/festivalCatalog';
+import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import './FestivalProgramme.css';
 
 interface GlobalHomeProps {
   editions: FestivalEdition[];
   catalog?: CatalogEntry[];
+  resurrectionWatch?: ResurrectionLineupWatch;
   onSelectEdition: (id: string) => void;
   language: Language;
   onChangeLanguage: (lang: Language) => void;
@@ -53,6 +55,7 @@ const posterListCopy = {
 export const GlobalHome: React.FC<GlobalHomeProps> = ({
   editions,
   catalog,
+  resurrectionWatch,
   onSelectEdition,
   language,
   onChangeLanguage,
@@ -278,6 +281,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
                 aria-current={!showExplorer ? 'page' : undefined}>{personalLabel}</button>
             </nav>
             <PreferredFestivalSection
+              resurrectionWatch={resurrectionWatch}
               edition={preferredEdition}
               choices={personalChoices}
               catalogEntry={catalog?.find(entry => entry.id === preferredEdition.config.edicionId)}
@@ -294,6 +298,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
         <FestivalExplorer
           editions={editions}
           catalogEntries={catalog}
+          resurrectionWatch={resurrectionWatch}
           language={language}
           today={todayStr}
           open={showExplorer}

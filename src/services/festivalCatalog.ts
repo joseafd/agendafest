@@ -4,6 +4,8 @@ import { storage } from './storage';
 import posterSources from '../data/festivalPosterSources.json';
 import { resurrectionPosterRevision } from '../data/festivalArtwork';
 import type { WatchedFestivalPoster } from '../data/festivalArtwork';
+import { cacheResurrectionWatch } from './resurrectionLineup';
+import type { ResurrectionLineupWatch } from './resurrectionLineup';
 
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
@@ -202,7 +204,8 @@ function readFestivalPosters(raw: unknown) {
 
 export const getInitialFestivalPosters = () => readFestivalPosters(storage.getJson(posterCacheKey, []));
 
-export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (posters: Map<string, WatchedFestivalPoster>) => void): Promise<CatalogEntry[]> {
+export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (posters: Map<string, WatchedFestivalPoster>) => void,
+  onResurrection?: (watch: ResurrectionLineupWatch | undefined) => void): Promise<CatalogEntry[]> {
   const response = await fetch(feedUrl, { signal, cache: 'no-cache' });
   if (!response.ok) throw new Error('No se pudo consultar el catálogo.');
   const payload = await response.json();
@@ -217,7 +220,11 @@ export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (pos
       resurrectionPosterRevision(previous.image) <= resurrectionPosterRevision(poster.image))) posters.set(id, poster);
   }
   if (posters.size) storage.setJson(posterCacheKey, [...posters.values()]);
-  if (!signal.aborted) onPosters?.(posters);
+  if (!signal.aborted) {
+    onPosters?.(posters);
+    const resurrection = cacheResurrectionWatch(payload.resurrectionLineup);
+    onResurrection?.(resurrection);
+  }
   return editions;
 }
 

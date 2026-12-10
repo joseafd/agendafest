@@ -6,6 +6,7 @@ const { validateUrl } = require('./security');
 const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
 const { enrichArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
+const { refreshResurrection } = require('./catalog-resurrection');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -207,7 +208,7 @@ function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 
   return { ...previous, editions };
 }
 
-async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false } = {}) {
+async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
   const urls = [...new Set([...state.editions.map(entry => entry.source), ...inputs])];
@@ -251,6 +252,11 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     if (posters.length) state.posters = posters;
     failures.push(...posterFailures);
   }
+  if (watchResurrection) {
+    const watch = await refreshResurrection(state.resurrectionLineup, today, url => getPage(url, download));
+    state.resurrectionLineup = watch.state;
+    failures.push(...watch.failures);
+  }
   const changed = initial !== JSON.stringify(state);
   if (changed) {
     await fs.mkdir(path.dirname(file), { recursive: true });
@@ -258,13 +264,15 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     await fs.writeFile(next, JSON.stringify(state, null, 2) + '\n', 'utf8');
     await fs.rename(next, file);
   }
-  return { changed, failures, count: state.editions.length, lineups };
+  return { changed, failures, count: state.editions.length, lineups,
+    ...(watchResurrection && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }) };
 }
 
 if (require.main === module) {
   const [file = baselinePath, ...args] = process.argv.slice(2);
   const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
   refreshCatalog({ file, inputs, watchPosters: process.env.CATALOG_POSTERS === '1',
+    watchResurrection: process.env.CATALOG_RESURRECTION === '1',
     profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(result => {
     console.log(JSON.stringify(result, null, 2));
     if (result.failures.some(failure => failure.needsReview) ||

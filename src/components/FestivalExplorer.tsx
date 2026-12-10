@@ -3,7 +3,8 @@ import type { ReactNode, RefObject } from 'react';
 import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { festivalDiscovery } from '../data/festivalDiscovery';
-import resurrectionLineup from '../data/resurrection2027Lineup.json';
+import { getResurrectionArtists } from '../services/resurrectionLineup';
+import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalArtworkThumb } from './FestivalArtwork';
@@ -26,6 +27,7 @@ const discoveryCopy = {
 interface FestivalExplorerProps {
   editions: FestivalEdition[];
   catalogEntries?: CatalogEntry[];
+  resurrectionWatch?: ResurrectionLineupWatch;
   language: Language;
   today: string;
   open: boolean;
@@ -49,7 +51,7 @@ function monthsCovered(start: string, end: string): number[] {
 const uniqueOptions = (values: string[], language: Language) =>
   [...new Set(values)].sort((a, b) => a.localeCompare(b, language));
 
-export function FestivalExplorer({ editions, catalogEntries, language, today, open, searchRef, followedEditions, onSelectEdition, onToggleFollow, spotlight }: FestivalExplorerProps) {
+export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, language, today, open, searchRef, followedEditions, onSelectEdition, onToggleFollow, spotlight }: FestivalExplorerProps) {
   const labels = copy[language];
   const discovery = discoveryCopy[language];
   const [query, setQuery] = useState('');
@@ -63,11 +65,12 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
   const monthNames = useMemo(() => new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' }), [language]);
   const shortMonthNames = useMemo(() => new Intl.DateTimeFormat(language, { month: 'short', timeZone: 'UTC' }), [language]);
   const metadataByEdition = useMemo(() => new Map(catalogEntries?.map(entry => [entry.id, entry])), [catalogEntries]);
+  const resurrectionNames = useMemo(() => getResurrectionArtists(resurrectionWatch).map(artist => artist.name), [resurrectionWatch]);
 
   const catalog = useMemo(() => editions.map(edition => {
     const { config } = edition;
     const metadata = metadataByEdition.get(config.edicionId) ?? festivalDiscovery[config.festivalId];
-    const previewNames = config.edicionId === 'resurrection-fest-2027' ? resurrectionLineup.artists : [];
+    const previewNames = config.edicionId === 'resurrection-fest-2027' ? resurrectionNames : [];
     const bands = edition.days.flatMap(day => day.acts.map(act => act.band));
     const monitored = metadataByEdition.get(config.edicionId)?.lineupWatch?.artists.map(artist => artist.name) ?? [];
     return {
@@ -80,7 +83,7 @@ export function FestivalExplorer({ editions, catalogEntries, language, today, op
       past: config.endDate < today,
     };
   }).sort((a, b) => Number(a.past) - Number(b.past) ||
-    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : a.config.startDate.localeCompare(b.config.startDate))), [editions, metadataByEdition, today]);
+    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : a.config.startDate.localeCompare(b.config.startDate))), [editions, metadataByEdition, resurrectionNames, today]);
 
   const candidates = catalog.filter(entry => includePast || !entry.past);
   const countries = [...new Set(candidates.flatMap(entry => entry.country ? [entry.country] : []))]

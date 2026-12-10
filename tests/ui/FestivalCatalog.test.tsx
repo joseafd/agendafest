@@ -6,6 +6,9 @@ import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getIni
 import type { CatalogEntry } from '../../src/services/festivalCatalog';
 import seed from '../../src/data/festivalCatalogSeed.json';
 import { loadArtistDirectory } from '../../src/services/artistDirectory';
+import { getInitialResurrectionWatch } from '../../src/services/resurrectionLineup';
+import { ResurrectionPreview } from '../../src/components/ResurrectionPreview';
+import { resurrection2027 } from '../../src/data/resurrection2027';
 
 vi.mock('../../src/data/catalogArtistPhotos.json', () => ({ default: [
   {
@@ -39,6 +42,36 @@ describe('Catálogo automático', () => {
     vi.setSystemTime(new Date(2026, 11, 8, 12, 0));
   });
   afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+  it('muestra la incorporación del Resu desde el registro y la conserva al volver a la ficha sin red', async () => {
+    const source = 'https://www.resurrectionfest.es/alta-de-prueba/';
+    const change = { kind: 'addition', artist: 'Prueba Ámbar', source, publishedOn: '2026-12-08', detectedOn: '2026-12-08' };
+    const payload = (changes: unknown[]) => ({ ...seed, resurrectionLineup: { editionId: 'resurrection-fest-2027', changes } });
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(Response.json(payload([change])))
+      .mockResolvedValueOnce(Response.json(payload([])))
+      .mockResolvedValueOnce(Response.json(payload([change, change])))
+      .mockRejectedValueOnce(new Error('Sin red')));
+    const signal = new AbortController().signal;
+    for (let i = 0; i < 3; i++) await fetchFestivalCatalog(signal);
+    await expect(fetchFestivalCatalog(signal)).rejects.toThrow('Sin red');
+    const watch = getInitialResurrectionWatch();
+    expect(watch?.changes).toEqual([change]);
+
+    const { unmount } = render(<ResurrectionPreview language="es" watch={watch} onBack={vi.fn()} />);
+    expect(screen.getByRole('heading', { name: '73 artistas anunciados' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Incorporación: Prueba Ámbar' }).getAttribute('href')).toBe(source);
+    const list = within(screen.getByRole('region', { name: '73 artistas anunciados' }));
+    await act(async () => { fireEvent.click(list.getByRole('button', { name: 'Prueba Ámbar' })); });
+    const panel = within(screen.getByRole('dialog', { name: 'Prueba Ámbar' }));
+    expect(panel.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
+    expect(panel.getByRole('link', { name: /anuncio oficial/i }).getAttribute('href')).toBe(source);
+    unmount();
+    render(<GlobalHome editions={[resurrection2027]} resurrectionWatch={watch} language="es" onSelectEdition={vi.fn()} onChangeLanguage={vi.fn()} />);
+    const explorer = within(screen.getByRole('region', { name: 'Explorar festivales' }));
+    fireEvent.change(explorer.getByRole('searchbox'), { target: { value: 'prueba ámbar' } });
+    expect(explorer.getByRole('button', { name: /^Resurrection Fest EG .*2027.*Viveiro/i })).toBeTruthy();
+  });
 
   it('filtra las fichas que llegan del catálogo sin depender de la lista manual', () => {
     const catalog = getInitialFestivalCatalog();

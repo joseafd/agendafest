@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import resurrectionLineup from '../data/resurrection2027Lineup.json';
 import type { CatalogEntry } from '../services/festivalCatalog';
+import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebsite } from '../services/roadburnFeed';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
@@ -20,6 +21,7 @@ interface PreferredFestivalSectionProps {
   edition: FestivalEdition;
   choices: FestivalEdition[];
   catalogEntry?: CatalogEntry;
+  resurrectionWatch?: ResurrectionLineupWatch;
   language: Language;
   visible: boolean;
   hasSavedAgenda: boolean;
@@ -29,7 +31,7 @@ interface PreferredFestivalSectionProps {
 }
 
 export function PreferredFestivalSection({
-  edition, choices, catalogEntry, language, visible, hasSavedAgenda, onChoose, onOpen, onUnfollow,
+  edition, choices, catalogEntry, resurrectionWatch, language, visible, hasSavedAgenda, onChoose, onOpen, onUnfollow,
 }: PreferredFestivalSectionProps) {
   const { config, days, noticias } = edition;
   const id = config.edicionId;
@@ -41,7 +43,10 @@ export function PreferredFestivalSection({
   const date = formatDatesByLang(language, config.startDate, config.endDate);
   const monitored = catalogEntry?.lineupWatch;
   const latestCatalogUpdate = monitored?.updates[0];
-  const announcement = isResurrection ? { title: labels.announced(resurrectionLineup.artists.length), url: resurrectionLineup.source }
+  const latestResurrection = resurrectionWatch?.changes.at(-1);
+  const announcement = isResurrection ? (latestResurrection
+    ? { title: `${labels.news}: ${latestResurrection.artist}`, url: latestResurrection.source }
+    : { title: labels.announced(resurrectionLineup.artists.length), url: resurrectionLineup.source })
     : isRoadburn ? roadburnFeed?.announcements[0]
     : latestCatalogUpdate && catalogEntry?.lineup ? { title: labels.additions(latestCatalogUpdate.urls.length), url: catalogEntry.lineup } : undefined;
   const hasNews = Boolean(announcement) || isRoadburn || Boolean(monitored) || noticias.length > 0;
@@ -95,7 +100,7 @@ export function PreferredFestivalSection({
           onClick={() => onOpen(id, hasProgram ? 'lineup' : 'overview')}>
           {internalLineup ? labels.lineup : labels.view}<ArrowRight size={17} aria-hidden="true" />
         </button>}
-        {isResurrection ? <a href={resurrectionLineup.source} target="_blank" rel="noopener noreferrer">
+        {isResurrection ? <a href={latestResurrection?.source ?? resurrectionLineup.source} target="_blank" rel="noopener noreferrer">
           {labels.news}<ArrowUpRight size={17} aria-hidden="true" />
         </a> : hasNews && <button type="button" onClick={() => onOpen(id, (isRoadburn || (monitored && !hasProgram)) ? 'overview' : 'news')}>
           {labels.news}<ArrowRight size={17} aria-hidden="true" />
