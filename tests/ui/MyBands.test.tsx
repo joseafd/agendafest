@@ -37,12 +37,12 @@ describe('Mis bandas', () => {
     const follow = await screen.findByRole('button', { name: 'Seguir banda' });
     expect(follow.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(follow);
-    expect(follow.getAttribute('aria-pressed')).toBe('true');
+    expect(await screen.findByRole('button', { name: 'Seguir banda', pressed: true })).toBeTruthy();
     expect(window.localStorage.getItem('af_resurrection-fest-2027_favorites')).toBeNull();
     ref.unmount();
     const other = render(<AnnouncedBandDetail band={{ name: 'Calva Louise', source: { type: 'artist', url: calvaUrl } }}
       festival="Graspop Metal Meeting · 2027" editionId={graspopId} language="es" onClose={() => {}} />);
-    expect((await screen.findByRole('button', { name: 'Seguir banda' })).getAttribute('aria-pressed')).toBe('true');
+    expect(await screen.findByRole('button', { name: 'Seguir banda', pressed: true })).toBeTruthy();
     expect(JSON.parse(window.localStorage.getItem(followedBandsKey) ?? '[]')).toHaveLength(1);
     other.unmount();
     openHome();
