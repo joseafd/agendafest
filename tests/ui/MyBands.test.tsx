@@ -90,7 +90,7 @@ describe('Mis bandas', () => {
     fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
     fireEvent.click(screen.getByText('País de origen', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
     const countries = within(screen.getByRole('group', { name: 'País de origen' }));
-    expect(countries.getAllByRole('checkbox', { name: 'estados unidos' })).toHaveLength(1);
+    expect(countries.getAllByRole('checkbox', { name: 'Estados unidos', exact: true })).toHaveLength(1);
     expect(countries.queryByRole('checkbox', { name: 'EEUU', exact: true })).toBeNull();
     expect(countries.getByRole('checkbox', { name: 'Origen sin confirmar' })).toBeTruthy();
   });
@@ -107,9 +107,9 @@ describe('Mis bandas', () => {
     fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
     fireEvent.click(screen.getByText('Género', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
     const genres = within(screen.getByRole('group', { name: 'Género' }));
-    expect(genres.getAllByRole('checkbox', { name: 'nu metal', exact: true })).toHaveLength(1);
-    expect(genres.queryByRole('checkbox', { name: 'nu-metal', exact: true })).toBeNull();
-    fireEvent.click(genres.getByRole('checkbox', { name: 'nu metal', exact: true }));
+    expect(genres.getAllByRole('checkbox', { name: 'Nu metal', exact: true })).toHaveLength(1);
+    expect(genres.queryByRole('checkbox', { name: 'Nu-metal', exact: true })).toBeNull();
+    fireEvent.click(genres.getByRole('checkbox', { name: 'Nu metal', exact: true }));
     expect(screen.getByRole('button', { name: /^Banda con género A / })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Banda con género B / })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Banda con género C / })).toBeNull();

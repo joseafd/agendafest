@@ -8,7 +8,7 @@ import { BandDetailFrame } from './BandDetailFrame';
 import { BandFollowButton, BandFollowToggle } from './BandFollowButton';
 import { BandMultiFilter } from './BandMultiFilter';
 import { bandCountries, bandGenres, buildBandLibrary, filterLibraryBand, recentBandAppearance, unknownBandFilter, upcomingAppearance } from '../services/bandLibrary';
-import { artistCountryLabel, artistInitial, bandFilterKey } from '../utils/artistLabels';
+import { artistCountryLabel, artistInitial, bandFilterKey, displayArtistLabel } from '../utils/artistLabels';
 import type { BandFilters, LibraryBand } from '../services/bandLibrary';
 import { loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistDirectory } from '../services/artistDirectory';
@@ -134,7 +134,7 @@ function BandList({ bands, language, onOpen, directory, saved }: { bands: Librar
       for (const country of bandCountries(band)) {
         countries.set(country.key, artistCountryLabel(country.label, country.code, language));
       }
-      for (const genre of bandGenres(band)) genres.set(bandFilterKey(genre), genre);
+      for (const genre of bandGenres(band)) genres.set(bandFilterKey(genre), displayArtistLabel(genre, language));
       for (const appearance of band.appearances) if (appearance.upcoming) {
         festivals.set(appearance.config.festivalId, appearance.config.visibleName);
       }

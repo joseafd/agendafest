@@ -5,6 +5,8 @@ export { artistSearchKey } from '../data/artistIdentity.mjs';
 export const bandFilterKey = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 const splitLabels = (value?: string) => value?.split(/[,;|]|\s+\/\s+/).map(item => item.trim()).filter(Boolean) ?? [];
 export const artistInitial = (name: string) => /^[a-z]/.exec(artistSearchKey(name))?.[0].toUpperCase() ?? '#';
+export const displayArtistLabel = (label: string, language: Language) =>
+  label.toLocaleLowerCase(language).replace(/\p{L}/u, initial => initial.toLocaleUpperCase(language));
 
 const genres = new Map([
   ['post rock', 'post-rock'], ['post-rock', 'post-rock'], ['postrock', 'post-rock'],
@@ -48,7 +50,7 @@ export const artistCountries = (value?: string) => splitLabels(value).filter(lab
 });
 
 export const artistCountryLabel = (label: string, code: string | undefined, language: Language) =>
-  ((code && translatedRegions[language].of(code)) || label).toLocaleLowerCase(language);
+  displayArtistLabel((code && translatedRegions[language].of(code)) || label, language);
 
 export const artistOriginLabel = (value: string | undefined, language: Language) => [...new Set(artistCountries(value)
   .map(({ label, code }) => artistCountryLabel(label, code, language)))].join(' · ');

@@ -15,7 +15,7 @@ export function BandMultiFilter({ label, all, clear, options, selected, onChange
         {options.map(([key, text]) => <label key={key}>
           <input type="checkbox" checked={selected.includes(key)} onChange={event => {
             onChange(event.target.checked ? [...selected, key] : selected.filter(item => item !== key));
-          }} />{text}
+          }} /><span>{text}</span>
         </label>)}
         {!!selected.length && <button className="af-my-bands-text" type="button" onClick={() => onChange([])}>{clear}</button>}
       </div>

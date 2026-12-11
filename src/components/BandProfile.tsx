@@ -6,7 +6,7 @@ import type { Language } from '../utils/translations';
 import { BandDetailExternalLink } from './BandDetailFrame';
 import { BandProfileIcon } from './BandProfileIcon';
 import type { BandProfileIconName } from './BandProfileIcon';
-import { artistOriginLabel, genreLabels } from '../utils/artistLabels';
+import { artistOriginLabel, displayArtistLabel, genreLabels } from '../utils/artistLabels';
 
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
   displayName?: string;
@@ -15,16 +15,15 @@ export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> 
 };
 
 const copy = {
-  es: { info: 'Información de la banda', country: 'Origen', genre: 'Género', links: 'Enlaces de la banda', website: 'Web oficial', spotify: 'Escuchar en Spotify', video: 'Ver vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
-  en: { info: 'About the band', country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', video: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
-  fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', video: 'Voir la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
+  es: { info: 'Información de la banda', country: 'Origen', genre: 'Género', links: 'Enlaces de la banda', website: 'Web oficial', spotify: 'Escuchar en Spotify', play: 'Reproducir vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
+  en: { info: 'About the band', country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', play: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
+  fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', play: 'Lire la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
 };
 const biographyPending = {
   es: 'Biografía aún no disponible en AgendaFest.',
   en: 'Biography not yet available in AgendaFest.',
   fr: 'Biographie pas encore disponible dans AgendaFest.',
 };
-const youtubeCopy = { es: ['Reproducir vídeo', 'Abrir en YouTube'], en: ['Play video', 'Open on YouTube'], fr: ['Lire la vidéo', 'Ouvrir sur YouTube'] };
 
 function external(value?: string): value is string {
   if (!value || !/^https?:\/\//i.test(value.trim())) return false;
@@ -54,7 +53,7 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
   const labels = copy[language];
   const videoId = getYouTubeVideo(profile?.youtubeUrl);
   const country = artistOriginLabel(profile?.country, language);
-  const genre = genreLabels(profile?.genre).join(' · ');
+  const genre = genreLabels(profile?.genre).map(label => displayArtistLabel(label, language)).join(' · ');
   const links: [BandProfileIconName, string, string | undefined][] = [
     ['website', labels.website, profile?.officialWebsite],
     ['instagram', 'Instagram', profile?.instagramUrl],
@@ -83,20 +82,16 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
         {links.map(([icon, label, href]) => external(href) &&
           <BandDetailExternalLink href={href} iconLabel={label} key={icon}><BandProfileIcon name={icon} /></BandDetailExternalLink>)}
       </div>}
-      {videoId && <BandVideo key={videoId} videoId={videoId} title={labels.film} language={language} />}
+      {videoId && <BandVideo key={videoId} videoId={videoId} title={labels.film} play={labels.play} />}
     </div>
   );
 }
 
-function BandVideo({ videoId, title, language }: { videoId: string; title: string; language: Language }) {
+function BandVideo({ videoId, title, play }: { videoId: string; title: string; play: string }) {
   const [playing, setPlaying] = useState(false);
   const [missingImage, setMissingImage] = useState(false);
-  const [play, externalLabel] = youtubeCopy[language];
-  if (playing) return <>
-    <iframe className="af-band-profile-video" title={title}
-      src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-    <BandDetailExternalLink href={`https://www.youtube.com/watch?v=${videoId}`}>{externalLabel}</BandDetailExternalLink>
-  </>;
+  if (playing) return <iframe className="af-band-profile-video" title={title}
+    src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />;
   return <button type="button" className="af-band-video-preview" aria-label={play} onClick={() => setPlaying(true)}>
     {!missingImage && <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt="" loading="lazy"
       decoding="async" referrerPolicy="no-referrer" onError={() => setMissingImage(true)} />}

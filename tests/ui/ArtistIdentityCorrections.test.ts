@@ -33,9 +33,9 @@ it('vincula actuaciones concretas sin conservar la biografía ni los enlaces del
   }
 });
 
-it('normaliza variantes de género sin fusionar subgéneros y muestra el país en minúsculas', () => {
+it('normaliza variantes de género sin fusionar subgéneros y muestra el país con la inicial en mayúscula', () => {
   expect(genreLabels('Post Rock / post-rock; Dark Folk')).toEqual(['post-rock', 'dark folk']);
-  expect(artistOriginLabel('ROYAUME-UNI / UK', 'es')).toBe('reino unido');
+  expect(artistOriginLabel('ROYAUME-UNI / UK', 'es')).toBe('Reino unido');
 });
 
 it('agrupa las grafías de los carteles activos sin inferir géneros a partir de etiquetas más amplias', () => {

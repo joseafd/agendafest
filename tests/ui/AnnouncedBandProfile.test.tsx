@@ -41,13 +41,13 @@ it('presenta la ficha de Antropoceno y carga el vídeo solo si se pulsa', async 
   render(<AnnouncedBandDetail band={{ name: 'Antropoceno', source: { type: 'artist', url } }}
     festival="Roadburn · 2027" language="es" onClose={() => {}} />);
   const panel = within(screen.getByRole('dialog', { name: 'Antropoceno' }));
-  expect(await panel.findByText('brasil')).toBeTruthy();
+  expect(await panel.findByText('Brasil')).toBeTruthy();
   expect(panel.queryByTitle('Vídeo de la banda')).toBeNull();
   const preview = panel.getByRole('button', { name: 'Reproducir vídeo' });
   expect(preview.querySelector('img')?.src).toContain('i.ytimg.com/vi/7dXZ86U5hd8/');
   fireEvent.click(preview);
   expect(panel.getByTitle('Vídeo de la banda').getAttribute('src')).toContain('youtube-nocookie.com/embed/7dXZ86U5hd8');
-  expect(panel.getByRole('link', { name: 'Abrir en YouTube' })).toBeTruthy();
+  expect(panel.queryByRole('link', { name: 'Abrir en YouTube' })).toBeNull();
 });
 
 it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
@@ -73,11 +73,11 @@ it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
 it('abre los datos del seguimiento en una banda que no tiene ficha revisada', async () => {
   const url = 'https://hellfest.fr/artiste/banda-nueva';
   render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url },
-    profile: { genre: 'Doom', country: 'France', instagramUrl: 'https://instagram.com/bandanueva' } }}
+    profile: { genre: 'DEATH METAL, POST HARDCORE', country: 'FRANCE, UNITED STATES', instagramUrl: 'https://instagram.com/bandanueva' } }}
     festival="Hellfest · 2027" language="es" onClose={() => {}} />);
   const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
-  expect(await panel.findByText('doom')).toBeTruthy();
-  expect(panel.getByText('francia')).toBeTruthy();
+  expect(await panel.findByText('Death metal · Post-hardcore')).toBeTruthy();
+  expect(panel.getByText('Francia · Estados unidos')).toBeTruthy();
   expect(panel.getByRole('link', { name: 'Instagram' }).getAttribute('href')).toBe('https://instagram.com/bandanueva');
   expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
 });
@@ -117,7 +117,7 @@ it('abre la misma ficha para una banda de Wackinger Village con foto, vídeo y e
       spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012' } }}
     festival="Wacken · 2027" language="es" onClose={() => {}} />);
   const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
-  expect(await panel.findByText('finlandia')).toBeTruthy();
+  expect(await panel.findByText('Finlandia')).toBeTruthy();
   expect(panel.getByRole('figure').querySelector('img')?.src).toBe(imageUrl);
   expect(panel.getByRole('link', { name: 'Escuchar en Spotify' })).toBeTruthy();
   expect(panel.getByRole('button', { name: 'Reproducir vídeo' })).toBeTruthy();
