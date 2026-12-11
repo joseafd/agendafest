@@ -95,6 +95,26 @@ describe('Mis bandas', () => {
     expect(countries.getByRole('checkbox', { name: 'Origen sin confirmar' })).toBeTruthy();
   });
 
+  it('ofrece un solo filtro de género para grafías equivalentes y respeta los subgéneros distintos', async () => {
+    const festival = { ...graspop, lineupWatch: { updates: [], artists: [
+      { name: 'Banda con género A', url: 'https://www.graspop.be/en/bands/ejemplo-a', profile: { genre: 'NU-METAL' } },
+      { name: 'Banda con género B', url: 'https://www.graspop.be/en/bands/ejemplo-b', profile: { genre: 'Nu Metal' } },
+      { name: 'Banda con género C', url: 'https://www.graspop.be/en/bands/ejemplo-c', profile: { genre: 'Nu-Metalcore' } },
+    ] } };
+    render(<GlobalHome editions={[catalogEdition(festival)]} catalog={[festival]}
+      onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Explorar bandas' }));
+    fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
+    fireEvent.click(screen.getByText('Género', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
+    const genres = within(screen.getByRole('group', { name: 'Género' }));
+    expect(genres.getAllByRole('checkbox', { name: 'nu metal', exact: true })).toHaveLength(1);
+    expect(genres.queryByRole('checkbox', { name: 'nu-metal', exact: true })).toBeNull();
+    fireEvent.click(genres.getByRole('checkbox', { name: 'nu metal', exact: true }));
+    expect(screen.getByRole('button', { name: /^Banda con género A / })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Banda con género B / })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Banda con género C / })).toBeNull();
+  });
+
   it('busca variantes de A.A. Williams, filtra por inicial y limpia todas las selecciones', async () => {
     openHome();
     fireEvent.click(within(screen.getByRole('region', { name: 'Mis bandas' })).getByRole('button', { name: 'Explorar bandas' }));

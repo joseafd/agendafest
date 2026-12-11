@@ -38,6 +38,15 @@ it('normaliza variantes de género sin fusionar subgéneros y muestra el país e
   expect(artistOriginLabel('ROYAUME-UNI / UK', 'es')).toBe('reino unido');
 });
 
+it('agrupa las grafías de los carteles activos sin inferir géneros a partir de etiquetas más amplias', () => {
+  expect(genreLabels('Punkrock, PUNK ROCK; Nu-Metal; nu metal; POST HARDCORE, post-hardcore; post black metal, post-black metal'))
+    .toEqual(['punk rock', 'nu metal', 'post-hardcore', 'post-black metal']);
+  expect(genreLabels('DEATH METAL MELODIQUE; death metal mélodique, melodic death metal; death metal; death metal técnico'))
+    .toEqual(['death metal melódico', 'death metal', 'death metal técnico']);
+  expect(genreLabels('METAL ALTERNATIF; ALTERNATIVE METAL; Alternative; rock alternativo; nu-metalcore; metalcore'))
+    .toEqual(['metal alternativo', 'alternative', 'rock alternativo', 'nu-metalcore', 'metalcore']);
+});
+
 it('refleja un seguimiento guardado antes de que se active la suscripción de la ficha', async () => {
   const directory = await loadArtistDirectory();
   const reference = { kind: 'announced' as const, editionId: 'hellfest-2027', name: 'DOGMA', url: 'https://hellfest.fr/artiste/dogma' };

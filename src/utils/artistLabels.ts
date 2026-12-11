@@ -17,11 +17,16 @@ const genres = new Map([
   ['heavy-metal', 'heavy metal'], ['heavymetal', 'heavy metal'],
   ['hard-rock', 'hard rock'], ['hardrock', 'hard rock'], ['rock alternatif', 'rock alternativo'],
   ['alternative rock', 'rock alternativo'], ['rock alternativo', 'rock alternativo'],
+  ['punkrock', 'punk rock'], ['nu-metal', 'nu metal'],
+  ['post hardcore', 'post-hardcore'], ['post black metal', 'post-black metal'],
+  ['alternative metal', 'metal alternativo'], ['metal alternatif', 'metal alternativo'],
+  ['death metal melodique', 'death metal melódico'], ['melodic death metal', 'death metal melódico'],
+  ['death metal melodico', 'death metal melódico'],
 ]);
 
 export const genreLabels = (value?: string) => [...new Set(splitLabels(value).map(raw => {
   const clean = raw.replace(/[–—‐]/gu, '-').replace(/\s+/gu, ' ').toLowerCase();
-  return genres.get(clean) ?? clean;
+  return genres.get(bandFilterKey(clean)) ?? clean;
 }))];
 
 const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TR UA US ZA'.split(' ');

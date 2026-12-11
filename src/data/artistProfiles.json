@@ -1559,10 +1559,24 @@
         {
           "name": "Blue Medusa",
           "url": "https://www.graspop.be/en/bands/blue-medusa"
+        },
+        {
+          "name": "BLUE MEDUSA",
+          "url": "https://hellfest.fr/artiste/blue-medusa"
+        },
+        {
+          "name": "BLUE MEDUSA",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "Blue Medusa",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/blue-medusa#artistdetail"
         }
       ],
       "locked": [],
       "fields": {
+        "displayName": "Blue Medusa",
+        "officialWebsite": "https://bluemedusa.com/",
         "country": "Canada",
         "genre": "Metalcore",
         "spotifyUrl": "https://open.spotify.com/artist/4BMOQ1GSXhTvuv6a05wk7z",
@@ -1571,32 +1585,6 @@
         "tiktokUrl": "https://tiktok.com/@bluemedusamusic",
         "xUrl": "https://x.com/bluemedusamusic"
       }
-    },
-    {
-      "id": "af-5359e274e818279a089e",
-      "name": "BLUE MEDUSA",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BLUE MEDUSA",
-          "url": "https://hellfest.fr/artiste/blue-medusa"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-98a5f64cfef1551ede34",
-      "name": "BLUE MEDUSA",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BLUE MEDUSA",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-4bec442ae0460bcfc96e",
@@ -2891,6 +2879,10 @@
         {
           "name": "Cryptopsy",
           "url": "https://www.graspop.be/en/bands/cryptopsy"
+        },
+        {
+          "name": "CRYPTOPSY",
+          "url": "https://copenhell.dk/artist/cryptopsy"
         }
       ],
       "fields": {
@@ -8446,36 +8438,25 @@
         {
           "name": "Motionless In White",
           "url": "https://www.graspop.be/en/bands/motionless-in-white"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-9b3b2e3d95347abdebb2",
-      "name": "MOTIONLESS IN WHITE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "MOTIONLESS IN WHITE",
           "url": "https://hellfest.fr/artiste/motionless-in-white"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-a055abd225b89d0aa9c7",
-      "name": "MOTIONLESS IN WHITE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "MOTIONLESS IN WHITE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "MOTIONLESS IN WHITE",
+          "url": "https://copenhell.dk/artist/motionless-in-white-2"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "Motionless In White",
+        "officialWebsite": "https://www.motionlessinwhite.net/"
+      }
     },
     {
       "id": "af-a04fcc2f3fcac9b82b1a",
@@ -11772,36 +11753,25 @@
         {
           "name": "The Dark.FM",
           "url": "https://www.graspop.be/en/bands/the-dark-fm"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-67d8e0da9e49355a753f",
-      "name": "THE DARK.FM",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "THE DARK.FM",
           "url": "https://hellfest.fr/artiste/the-dark-fm"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b9df969394ecba4cab57",
-      "name": "THE DARK.FM",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "THE DARK.FM",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "THE DARK.FM",
+          "url": "https://copenhell.dk/artist/the-dark-fm"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "THE DARK.FM",
+        "officialWebsite": "https://thedark.fm/"
+      }
     },
     {
       "id": "af-c7f9883c1ca588d2be01",
