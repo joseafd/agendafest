@@ -12,6 +12,10 @@ import { getFestivalCountdown } from '../utils/festivalCountdown';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { AnnouncedBandDetail } from './AnnouncedBandDetail';
+import { BandFollowToggle } from './BandFollowButton';
+import { useArtistDirectory } from '../hooks/useArtistDirectory';
+import { useFollowedBands } from '../services/bandFollowing';
+import { artistSearchKey } from '../utils/artistLabels';
 import './CatalogFestivalPreview.css';
 
 const copy = {
@@ -33,7 +37,6 @@ const designCopy = {
 };
 
 const pageSize = 40;
-const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 const areaCopy = {
   es: { label: 'Zona del festival', all: 'Todos los artistas' },
   en: { label: 'Festival area', all: 'All artists' },
@@ -54,6 +57,8 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
     <figcaption>{design.archive} · {identity.year}</figcaption>
   </figure>;
   const watch = entry.lineupWatch;
+  const directory = useArtistDirectory(Boolean(watch?.artists.length));
+  const saved = useFollowedBands();
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(pageSize);
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
@@ -74,10 +79,10 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
   const artists = useMemo(() => [...(watch?.artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [watch, language]);
   const byUrl = useMemo(() => new Map(artists.map(artist => [artist.url, artist])), [artists]);
-  const search = normalize(query);
+  const search = artistSearchKey(query);
   const villageCount = artists.filter(artist => artist.area === 'wackinger-village').length;
   const filtered = artists.filter(artist => (!villageOnly || !villageCount || artist.area === 'wackinger-village') &&
-    (!search || normalize(artist.name).includes(search)));
+    (!search || artistSearchKey(artist.name).includes(search)));
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
   return (
     <main className="af-catalog-page" data-theme={identity?.theme}>
@@ -167,16 +172,20 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
                 {filtered.slice(0, limit).map(artist => {
                   const photo = layout === 'grid' ? getCatalogArtistPhoto(entry.id, artist) : undefined;
                   const src = layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.url)?.image) : undefined;
+                  const record = directory?.findAnnounced(artist.name, artist.url, artist.profile?.spotifyUrl);
+                  const visibleName = record?.fields.displayName ?? artist.name;
                   return (
-                    <li key={artist.url} className={layout === 'grid' ? 'af-catalog-artist-with-photo' : undefined}>
+                    <li key={artist.url} className={layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
                       <button type="button" aria-haspopup="dialog" onClick={() => setSelectedArtist(artist)}>
                         {layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.url} profile={artist.profile}
                           src={src} width={photo?.width} height={photo?.height} />}
                         <span className="af-catalog-artist-name">
-                          <span>{artist.name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>
+                          <span>{visibleName}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>
                           <ArrowRight size={16} aria-hidden="true" />
                         </span>
                       </button>
+                      {directory && <BandFollowToggle compact name={visibleName} directory={directory} language={language}
+                        artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId: config.edicionId, name: artist.name, url: artist.url }} />}
                     </li>
                   );
                 })}

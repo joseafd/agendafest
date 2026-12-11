@@ -90,6 +90,29 @@
   border-radius: 999px; background: transparent; color: #f3ead7; font: inherit; font-weight: 700;
 }
 .af-band-follow-button[aria-pressed='true'] { color: #f5bbaf; border-color: #df9688; }
+.af-band-quick-card { position: relative; }
+.af-band-quick-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px; }
+.af-band-quick-follow {
+  display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0;
+  border-radius: 50%; color: inherit; background: transparent; cursor: pointer;
+}
+.af-band-quick-card > .af-band-quick-follow {
+  position: absolute; z-index: 1; inset: 5px 5px auto auto; background: #10191dd9; color: white;
+  box-shadow: inset 0 0 0 1px #ffffff42;
+}
+.lineup-card.af-band-quick-card > .af-band-quick-follow { inset: 5px auto auto 5px; z-index: 4; }
+.af-band-quick-row .af-band-quick-follow[aria-pressed='true'] { color: var(--af-accent, #09746b); }
+.af-band-quick-card .af-band-quick-follow[aria-pressed='true'],
+.af-catalog-artists .af-band-quick-follow[aria-pressed='true'] { color: #f3b39f; }
+.af-band-video-preview {
+  position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 16 / 9;
+  border: 0; border-radius: 9px; background: #171612; color: white; cursor: pointer;
+}
+.af-band-video-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.af-band-video-preview > span {
+  position: relative; display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 50%;
+  background: #161615e8; box-shadow: 0 0 0 1px #ffffff9e;
+}
 
 .af-band-profile {
   display: flex;

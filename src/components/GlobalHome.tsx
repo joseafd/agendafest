@@ -126,8 +126,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     if (destination === 'agenda') {
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
       storage.setString(`af_${edId}_only_favorites`, 'true');
-    } else if (destination !== 'overview') {
-      storage.setString(`af_${edId}_open_${destination}`, 'true');
     }
     selectEdition(edId);
   };

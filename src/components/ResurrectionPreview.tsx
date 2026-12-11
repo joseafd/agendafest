@@ -16,6 +16,7 @@ import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import { readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { formatDatesByLang } from '../utils/translations';
+import { artistSearchKey } from '../utils/artistLabels';
 
 const copy = {
   es: ['Artistas anunciados', 'Primer anuncio del cartel', 'Ver el anuncio oficial', 'Novedades del cartel', 'Incorporación', 'Baja'],
@@ -32,7 +33,6 @@ const labels = {
 const config = resurrection2027.config;
 const festivalWebsite = 'https://www.resurrectionfest.es/';
 const defaultEditions = [resurrection2027];
-const bandSearchKey = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
 interface ResurrectionPreviewProps {
   language: Language;
@@ -62,8 +62,8 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
   const announcedBands: AnnouncedBand[] = getResurrectionArtists(watch).map(({ name, source }) => ({
     name, source: { type: 'announcement', url: source },
   }));
-  const search = bandSearchKey(query);
-  const filteredBands = search ? announcedBands.filter(({ name }) => bandSearchKey(name).includes(search)) : announcedBands;
+  const search = artistSearchKey(query);
+  const filteredBands = search ? announcedBands.filter(({ name }) => artistSearchKey(name).includes(search)) : announcedBands;
   const latest = (watch?.changes ?? []).slice(-12).reverse();
   const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)

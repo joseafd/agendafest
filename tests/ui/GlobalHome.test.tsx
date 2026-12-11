@@ -134,9 +134,10 @@ describe('Explorar y seguir festivales', () => {
     const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
     const announcement = programme.getByRole('link', { name: '72 artistas en el primer anuncio' });
     expect(announcement.getAttribute('href')).toMatch(/^https:\/\/www.resurrectionfest.es\//);
-    expect(programme.getByRole('link', { name: 'Novedades' }).getAttribute('href')).toBe(announcement.getAttribute('href'));
+    expect(programme.queryByRole('link', { name: 'Novedades' })).toBeNull();
+    expect(programme.queryByRole('button', { name: 'Ver cartel' })).toBeNull();
     expect(programme.getByText('Horarios no disponibles en AgendaFest')).toBeTruthy();
-    fireEvent.click(programme.getByRole('button', { name: 'Ver cartel' }));
+    fireEvent.click(programme.getByRole('button', { name: /^Resurrection Fest 2027.*Ver festival/ }));
     expect(onSelectEdition).toHaveBeenLastCalledWith('resurrection-fest-2027');
     expect(window.localStorage.getItem('af_resurrection-fest-2027_open_lineup')).toBeNull();
   });
@@ -150,22 +151,22 @@ describe('Explorar y seguir festivales', () => {
     }));
     showHome([{ ...roadburn, days: [] }], onSelectEdition);
     const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
-    expect(programme.getByRole('link', { name: 'Ver cartel' }).getAttribute('href')).toBe('https://roadburn.com/');
+    expect(programme.queryByRole('link', { name: 'Ver cartel' })).toBeNull();
     expect(programme.getByRole('link', { name: 'NØ MAN joins the line-up' })).toBeTruthy();
-    fireEvent.click(programme.getByRole('button', { name: 'Novedades' }));
+    expect(programme.queryByRole('button', { name: 'Novedades' })).toBeNull();
+    fireEvent.click(programme.getByRole('button', { name: /^Roadburn 2027.*Ver festival/ }));
     expect(onSelectEdition).toHaveBeenLastCalledWith('roadburn-2027');
   });
 
-  it('conserva el acceso directo al cartel y a los favoritos de una agenda con horarios', () => {
+  it('conserva el acceso directo a la ficha y a los favoritos de una agenda con horarios', () => {
     const edition = makeEdition('festival-prueba-2027', 'Festival de prueba', '2027-07-01', '2027-07-02');
     const onSelectEdition = vi.fn();
     window.localStorage.setItem('af_followed_festivals', JSON.stringify(['festival-prueba']));
     window.localStorage.setItem('af_festival-prueba-2027_favorites', JSON.stringify(['favorita']));
     showHome([edition], onSelectEdition);
     const programme = within(screen.getByRole('region', { name: 'Tu festival' }));
-    fireEvent.click(programme.getByRole('button', { name: 'Ver cartel' }));
-    expect(window.localStorage.getItem('af_festival-prueba-2027_open_lineup')).toBe('true');
-    window.localStorage.removeItem('af_festival-prueba-2027_open_lineup');
+    fireEvent.click(programme.getByRole('button', { name: /^Festival de prueba.*Ver festival/ }));
+    expect(window.localStorage.getItem('af_festival-prueba-2027_open_lineup')).toBeNull();
     fireEvent.click(programme.getByRole('button', { name: 'Mi agenda' }));
     expect(onSelectEdition).toHaveBeenLastCalledWith('festival-prueba-2027');
     expect(window.localStorage.getItem('af_festival-prueba-2027_open_agenda_favs')).toBe('true');

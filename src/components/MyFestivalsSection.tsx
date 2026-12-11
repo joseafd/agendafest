@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { ChevronRight } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { FestivalCard } from './FestivalCard';
 import { t } from '../utils/translations';
@@ -66,34 +67,18 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
     >
       {/* Title block */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3
-          style={{
-            fontSize: '1.25rem',
-            fontWeight: '900',
-            color: 'var(--af-text)',
-            margin: 0,
-            letterSpacing: '-0.025em',
-          }}
-        >
+        <h3 className="af-home-saved-heading">
           {t(language, 'myFestivals')}
         </h3>
 
         {myActiveOrFutureEditions.length > 1 && (
           <button
+            type="button"
             onClick={onShowAll}
             aria-haspopup="dialog"
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--accent-red)',
-              fontSize: '0.8rem',
-              fontWeight: '700',
-              cursor: 'pointer',
-              padding: '4px 8px',
-            }}
-            className="btn-interactive"
+            className="af-text-button af-home-section-more"
           >
-            {t(language, 'verTodos')}
+            {t(language, 'verTodos')} <ChevronRight size={17} aria-hidden="true" />
           </button>
         )}
       </div>

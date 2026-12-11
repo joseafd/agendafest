@@ -17,12 +17,12 @@ function readDirectory(file) {
 }
 
 async function findArtists(query, file = directoryFile) {
-  const { normalizeArtistName } = await identity;
+  const { artistSearchKey } = await identity;
   if (typeof query !== 'string' || query.length > 150) throw issue(400, 'La búsqueda no es válida.');
-  const key = normalizeArtistName(query);
+  const key = artistSearchKey(query);
   const { data } = readDirectory(file);
   const matching = data.artists.filter(artist => [artist.name, artist.fields.displayName, ...artist.sources.map(source => source.name)]
-    .some(name => name && normalizeArtistName(name).includes(key)));
+    .some(name => name && artistSearchKey(name).includes(key)));
   return { total: matching.length, artists: matching.slice(0, 60).map(artist => ({
     id: artist.id, name: artist.fields.displayName || artist.name, country: artist.fields.country, genre: artist.fields.genre, locked: artist.locked.length,
   })) };

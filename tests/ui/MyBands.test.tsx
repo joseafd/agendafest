@@ -64,15 +64,18 @@ describe('Mis bandas', () => {
     expect(screen.getAllByRole('button', { name: /^Cruce/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Con próximos festivales' }));
     fireEvent.click(screen.getByText('Filtros', { selector: 'summary' }));
-    fireEvent.change(screen.getByRole('combobox', { name: 'Festival' }), { target: { value: 'graspop' } });
-    fireEvent.change(screen.getByRole('combobox', { name: 'Género' }), { target: { value: '__af_unknown' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Cruce Graspop Metal Meeting' }));
-    let panel = within(screen.getByRole('dialog', { name: 'Cruce' }));
-    fireEvent.click(panel.getByRole('button', { name: 'Seguir banda' }));
-    fireEvent.click(panel.getByRole('button', { name: 'Volver a las bandas' }));
-    fireEvent.change(screen.getByRole('combobox', { name: 'Festival' }), { target: { value: 'segundo' } });
+    fireEvent.click(screen.getByText('Festival', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Graspop Metal Meeting' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Segundo Festival' }));
+    expect(screen.getAllByRole('button', { name: /^Cruce/ })).toHaveLength(2);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Segundo Festival' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Seguir banda: Cruce' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Seguir banda: Cruce' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Segundo Festival' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Graspop Metal Meeting' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cruce Segundo Festival' }));
-    panel = within(screen.getByRole('dialog', { name: 'Cruce' }));
+    const panel = within(screen.getByRole('dialog', { name: 'Cruce' }));
     expect(panel.getByRole('button', { name: 'Seguir banda' }).getAttribute('aria-pressed')).toBe('false');
     expect(panel.queryByRole('button', { name: /Graspop/ })).toBeNull();
     fireEvent.click(panel.getByRole('button', { name: 'Volver a las bandas' }));
@@ -85,10 +88,25 @@ describe('Mis bandas', () => {
     openHome();
     fireEvent.click(within(screen.getByRole('region', { name: 'Mis bandas' })).getByRole('button', { name: 'Explorar bandas' }));
     fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
-    const countries = within(screen.getByRole('combobox', { name: 'País de origen' }));
-    expect(countries.getAllByRole('option', { name: 'Estados Unidos' })).toHaveLength(1);
-    expect(countries.queryByRole('option', { name: 'EEUU', exact: true })).toBeNull();
-    expect(countries.getByRole('option', { name: 'Origen sin confirmar' })).toBeTruthy();
+    fireEvent.click(screen.getByText('País de origen', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
+    const countries = within(screen.getByRole('group', { name: 'País de origen' }));
+    expect(countries.getAllByRole('checkbox', { name: 'estados unidos' })).toHaveLength(1);
+    expect(countries.queryByRole('checkbox', { name: 'EEUU', exact: true })).toBeNull();
+    expect(countries.getByRole('checkbox', { name: 'Origen sin confirmar' })).toBeTruthy();
+  });
+
+  it('busca variantes de A.A. Williams, filtra por inicial y limpia todas las selecciones', async () => {
+    openHome();
+    fireEvent.click(within(screen.getByRole('region', { name: 'Mis bandas' })).getByRole('button', { name: 'Explorar bandas' }));
+    const search = await screen.findByRole('searchbox', { name: 'Buscar banda' });
+    fireEvent.change(search, { target: { value: 'AA WILLIAMS' } });
+    expect(screen.getAllByRole('button', { name: /^A\.A\. Williams/i })).toHaveLength(1);
+    const initials = within(screen.getByRole('group', { name: 'Filtrar por inicial' }));
+    fireEvent.click(initials.getByRole('button', { name: 'C', exact: true }));
+    expect(screen.queryByRole('button', { name: /^A\.A\. Williams/i })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
+    expect((search as HTMLInputElement).value).toBe('');
+    expect(initials.getByRole('button', { name: 'Todos' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('limita el carrusel a seis y mantiene guardadas las bandas sin cartel actual', async () => {

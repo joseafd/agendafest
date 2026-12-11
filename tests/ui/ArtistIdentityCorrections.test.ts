@@ -1,0 +1,37 @@
+import { expect, it } from 'vitest';
+import { agendaFestData } from '../../src/data/festivalData';
+import { applyArtistProfile, loadArtistDirectory } from '../../src/services/artistDirectory';
+import { savedArtistId, toggleFollowedBand, readFollowedBands } from '../../src/services/bandFollowing';
+import { artistOriginLabel, genreLabels } from '../../src/utils/artistLabels';
+
+it('vincula actuaciones concretas sin conservar la biografía ni los enlaces del homónimo', async () => {
+  const directory = await loadArtistDirectory();
+  const editionId = 'resurrection-fest-2026';
+  const acts = agendaFestData[editionId].days.flatMap(day => day.acts);
+  const cases = [
+    { oldName: 'AA WILLIAMS', visible: 'A.A. Williams', source: 'a-a-williams', oldId: 'af-437b71e40e6c6df410eb', spotify: '1D0MStnRzJeelcnDjeBo8O' },
+    { oldName: 'DOGMA', visible: 'DOGMA', source: 'dogma', oldId: 'af-552e23fe35c37d7c73be', spotify: '4R6XPuqGShFESRVkCePaxj' },
+  ];
+  for (const { oldName, visible, source, oldId, spotify } of cases) {
+    const act = acts.find(a => a.band === oldName)!;
+    const byAct = directory.findScheduled(oldName, act.bio?.spotifyUrl, editionId, act.id)!;
+    const url = `https://hellfest.fr/artiste/${source}`;
+    expect(directory.findAnnounced(visible, url)?.id).toBe(byAct.id);
+    expect(directory.findAnnounced(visible, 'https://example.test/other')).toBeUndefined();
+    expect(directory.findScheduled(oldName, act.bio?.spotifyUrl, 'otro-2026', act.id)).toBeUndefined();
+    const profile = applyArtistProfile(act.bio!, byAct);
+    expect(profile.description).toBeUndefined();
+    expect(profile.spotifyUrl).toBe(`https://open.spotify.com/artist/${spotify}`);
+    const saved = { reference: { kind: 'directory' as const, editionId: '', name: oldName, artistId: oldId }, savedAt: 123 };
+    expect(savedArtistId(saved, directory)).toBe(byAct.id);
+    toggleFollowedBand(saved.reference, directory, byAct.id);
+    expect(readFollowedBands()).toHaveLength(1);
+    toggleFollowedBand({ kind: 'announced', editionId: 'hellfest-2027', name: visible, url }, directory, byAct.id);
+    expect(readFollowedBands()).toHaveLength(0);
+  }
+});
+
+it('normaliza variantes de género sin fusionar subgéneros y muestra el país en minúsculas', () => {
+  expect(genreLabels('Post Rock / post-rock; Dark Folk')).toEqual(['post-rock', 'dark folk']);
+  expect(artistOriginLabel('ROYAUME-UNI / UK', 'es')).toBe('reino unido');
+});

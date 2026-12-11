@@ -64,6 +64,7 @@ describe('LINE-UP', () => {
           }}
           onBackToHome={vi.fn()}
           festivalName="Festival de prueba"
+          editionId="prueba-2026"
           language="es"
         />
       );
@@ -71,8 +72,12 @@ describe('LINE-UP', () => {
 
     render(<Harness />);
 
-    await user.click(screen.getByRole('button', { name: 'Añadir Alpha a favoritos' }));
-    expect(screen.getByRole('button', { name: 'Quitar Alpha de favoritos' })).toBeTruthy();
+    const follow = await screen.findByRole('button', { name: 'Seguir banda: Alpha' });
+    await user.click(follow);
+    expect(follow.getAttribute('aria-pressed')).toBe('true');
+    expect(onSelectAct).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Guardar actuación en Mi agenda: Alpha' }));
+    expect(screen.getByRole('button', { name: 'Quitar actuación de Mi agenda: Alpha' })).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: /Alpha, 18:00/ }));
     expect(onSelectAct).toHaveBeenCalledWith(acts.alpha);

@@ -1,0 +1,49 @@
+import type { Language } from './translations';
+import { artistSearchKey } from '../data/artistIdentity.mjs';
+export { artistSearchKey } from '../data/artistIdentity.mjs';
+
+export const bandFilterKey = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
+const splitLabels = (value?: string) => value?.split(/[,;|]|\s+\/\s+/).map(item => item.trim()).filter(Boolean) ?? [];
+export const artistInitial = (name: string) => /^[a-z]/.exec(artistSearchKey(name))?.[0].toUpperCase() ?? '#';
+
+const genres = new Map([
+  ['post rock', 'post-rock'], ['post-rock', 'post-rock'], ['postrock', 'post-rock'],
+  ['post metal', 'post-metal'], ['post-metal', 'post-metal'], ['postmetal', 'post-metal'],
+  ['pop punk', 'pop punk'], ['pop-punk', 'pop punk'],
+  ['metal core', 'metalcore'], ['metal-core', 'metalcore'],
+  ['deathcore', 'deathcore'], ['death core', 'deathcore'], ['death-core', 'deathcore'],
+  ['blackmetal', 'black metal'], ['black-metal', 'black metal'],
+  ['deathmetal', 'death metal'], ['death-metal', 'death metal'],
+  ['heavy-metal', 'heavy metal'], ['heavymetal', 'heavy metal'],
+  ['hard-rock', 'hard rock'], ['hardrock', 'hard rock'], ['rock alternatif', 'rock alternativo'],
+  ['alternative rock', 'rock alternativo'], ['rock alternativo', 'rock alternativo'],
+]);
+
+export const genreLabels = (value?: string) => [...new Set(splitLabels(value).map(raw => {
+  const clean = raw.replace(/[–—‐]/gu, '-').replace(/\s+/gu, ' ').toLowerCase();
+  return genres.get(clean) ?? clean;
+}))];
+
+const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TR UA US ZA'.split(' ');
+const translatedRegions = Object.fromEntries((['es', 'en', 'fr'] as const).map(language =>
+  [language, new Intl.DisplayNames(language, { type: 'region' })])) as Record<Language, Intl.DisplayNames>;
+const countryAliases = new Map<string, string>([
+  ['eeuu', 'US'], ['ee. uu.', 'US'], ['usa', 'US'], ['uk', 'GB'], ['england', 'GB'],
+  ['inglaterra', 'GB'], ['royaume-uni', 'GB'], ['gran bretana', 'GB'], ['republica checa', 'CZ'],
+]);
+for (const display of Object.values(translatedRegions)) for (const code of countryCodes) {
+  countryAliases.set(bandFilterKey(display.of(code) ?? code), code);
+  countryAliases.set(code.toLowerCase(), code);
+}
+
+export const artistCountries = (value?: string) => splitLabels(value).filter(label => !label.includes('�')).map(label => {
+  const normalized = bandFilterKey(label);
+  const code = countryAliases.get(normalized);
+  return { label, code, key: code ? `country:${code}` : normalized };
+});
+
+export const artistCountryLabel = (label: string, code: string | undefined, language: Language) =>
+  ((code && translatedRegions[language].of(code)) || label).toLocaleLowerCase(language);
+
+export const artistOriginLabel = (value: string | undefined, language: Language) => [...new Set(artistCountries(value)
+  .map(({ label, code }) => artistCountryLabel(label, code, language)))].join(' · ');

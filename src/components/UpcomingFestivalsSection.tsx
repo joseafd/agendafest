@@ -28,7 +28,7 @@ export function UpcomingFestivalsSection({
       <div className="af-spotlight-heading">
         <h2 id="af-upcoming-heading">{t(language, 'upcomingFestivals')}</h2>
         {editions.length > 0 && (
-          <button type="button" className="af-text-button" aria-haspopup="dialog" onClick={onShowAll}>
+          <button type="button" className="af-text-button af-home-section-more" aria-haspopup="dialog" onClick={onShowAll}>
             {t(language, 'verTodos')} <ChevronRight size={17} aria-hidden="true" />
           </button>
         )}

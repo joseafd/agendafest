@@ -1,5 +1,6 @@
 import type { BandProfileData } from '../components/BandProfile';
 import { announcedArtistKey, normalizeArtistName, scheduledArtistKey, spotifyArtistId } from '../data/artistIdentity.mjs';
+import artistRedirects from '../data/artistRedirects.json';
 
 type ProfileFields = { [K in keyof BandProfileData]?: string | null };
 export interface ArtistRecord {
@@ -33,10 +34,11 @@ export function indexArtistDirectory(artists: ArtistRecord[]) {
   }
   return {
     all: artists,
-    findById: (id: string) => byId.get(id),
+    findById: (id: string) => byId.get(id) ?? byId.get((artistRedirects as Record<string, string>)[id]),
     findAnnounced: (name: string, url: string, spotifyUrl?: string) =>
       announced.get(announcedArtistKey(name, url)) ?? byVerifiedSpotify(name, spotifyUrl),
     findScheduled: (name: string, spotifyUrl?: string, editionId?: string, actId?: string) =>
+      scheduled.get(scheduledArtistKey(name, undefined, editionId, actId)) ??
       scheduled.get(scheduledArtistKey(name, spotifyUrl, editionId, actId)) ?? byVerifiedSpotify(name, spotifyUrl),
   };
 }

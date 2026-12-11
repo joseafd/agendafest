@@ -4,7 +4,7 @@ import type { FestivalEdition } from '../data/festivalData';
 import resurrectionLineup from '../data/resurrection2027Lineup.json';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
-import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebsite } from '../services/roadburnFeed';
+import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition } from '../services/roadburnFeed';
 import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalPosterArtwork } from './FestivalPosterArtwork';
@@ -15,7 +15,7 @@ const copy = {
   fr: { title: 'Ton festival', choose: 'Changer de festival', unfollow: 'Ne plus suivre', view: 'Voir le festival', lineup: 'Voir le programme', news: 'Nouveautés', agenda: 'Mon agenda', source: 'De la part du festival', schedule: 'Horaires indisponibles dans AgendaFest', announced: (n: number) => `${n} artistes dans la première annonce`, additions: (n: number) => n === 1 ? '1 ajout détecté' : `${n} ajouts détectés` },
 };
 
-export type FestivalHomeDestination = 'overview' | 'lineup' | 'news' | 'agenda';
+export type FestivalHomeDestination = 'overview' | 'agenda';
 
 interface PreferredFestivalSectionProps {
   edition: FestivalEdition;
@@ -33,7 +33,7 @@ interface PreferredFestivalSectionProps {
 export function PreferredFestivalSection({
   edition, choices, catalogEntry, resurrectionWatch, language, visible, hasSavedAgenda, onChoose, onOpen, onUnfollow,
 }: PreferredFestivalSectionProps) {
-  const { config, days, noticias } = edition;
+  const { config, days } = edition;
   const id = config.edicionId;
   const isRoadburn = id === roadburnEdition.config.edicionId;
   const isResurrection = id === 'resurrection-fest-2027';
@@ -49,9 +49,6 @@ export function PreferredFestivalSection({
     : { title: labels.announced(resurrectionLineup.artists.length), url: resurrectionLineup.source })
     : isRoadburn ? roadburnFeed?.announcements[0]
     : latestCatalogUpdate && catalogEntry?.lineup ? { title: labels.additions(latestCatalogUpdate.urls.length), url: catalogEntry.lineup } : undefined;
-  const hasNews = Boolean(announcement) || isRoadburn || Boolean(monitored) || noticias.length > 0;
-  const externalLineup = !hasProgram && !monitored && (catalogEntry?.lineup || (isRoadburn && roadburnWebsite));
-  const internalLineup = hasProgram || isResurrection || Boolean(monitored);
 
   useEffect(() => {
     if (!isRoadburn || !visible) return;
@@ -93,22 +90,11 @@ export function PreferredFestivalSection({
         </button>
         <div className="af-programme-ticket-stub"><span>{date}</span><span>{config.location}</span></div>
       </article>
-      <div className="af-programme-actions">
-        {externalLineup ? <a className="af-programme-primary" href={externalLineup} target="_blank" rel="noopener noreferrer">
-          {labels.lineup}<ArrowUpRight size={17} aria-hidden="true" />
-        </a> : <button type="button" className="af-programme-primary"
-          onClick={() => onOpen(id, hasProgram ? 'lineup' : 'overview')}>
-          {internalLineup ? labels.lineup : labels.view}<ArrowRight size={17} aria-hidden="true" />
-        </button>}
-        {isResurrection ? <a href={latestResurrection?.source ?? resurrectionLineup.source} target="_blank" rel="noopener noreferrer">
-          {labels.news}<ArrowUpRight size={17} aria-hidden="true" />
-        </a> : hasNews && <button type="button" onClick={() => onOpen(id, (isRoadburn || (monitored && !hasProgram)) ? 'overview' : 'news')}>
-          {labels.news}<ArrowRight size={17} aria-hidden="true" />
-        </button>}
-        {hasSavedAgenda && <button type="button" onClick={() => onOpen(id, 'agenda')}>
+      {hasSavedAgenda && <div className="af-programme-actions">
+        <button type="button" onClick={() => onOpen(id, 'agenda')}>
           {labels.agenda}<ArrowRight size={17} aria-hidden="true" />
-        </button>}
-      </div>
+        </button>
+      </div>}
       {announcement && (
         <section className="af-programme-story" aria-labelledby="af-programme-source">
           <h3 id="af-programme-source">{labels.source}</h3>

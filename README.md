@@ -54,6 +54,8 @@ En **Fichas de bandas** consulta el directorio, corrige los datos y marca **Veri
 
 Las fichas propias se guardan en `src/data/artistProfiles.json`, fuera del Excel y del seguimiento automático. Una aparición con horario o un cartel anunciado reutilizan los datos revisados cuando la identidad está vinculada; el día, la hora y el escenario siguen perteneciendo a cada actuación. Si una incorporación no se puede asociar por una referencia verificada, mantiene los datos de su cartel hasta que se vincule a una ficha. Guardar desde Studio escribe en local y no hace commit, push ni despliega: la corrección pasa a la web con la siguiente publicación autorizada. El migrador `tools/init-artist-directory.mjs` solo se ejecuta al inicializar desde los datos anteriores; no debe usarse para sustituir el directorio editado.
 
+`node tools/review-artist-identities.mjs` muestra posibles duplicados de nombre sin editar ni vincular fichas. Para una unión verificada, `src/data/artistRedirects.json` conserva la resolución de los identificadores antiguos usados en Mis bandas; las actuaciones y sus favoritos no se reescriben.
+
 ### Alta de catálogo desde una URL
 
 En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los datos son correctos, pulsa **Publicar y seguir esta fuente**. No hacen falta horarios, imágenes ni una clasificación manual. El género sin respaldo se muestra como «sin clasificar». La publicación requiere `PUBLISH_ENABLED=true` y una sesión local de GitHub CLI con acceso al repositorio, o un `CATALOG_GITHUB_TOKEN` restringido a este repositorio con permiso de escritura en Actions.

@@ -1,6 +1,8 @@
 import { isWackenArtistUrl } from './wackenIdentity.mjs';
 
 export const normalizeArtistName = name => String(name ?? '').normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+// Search and review only: punctuation and diacritics cannot establish identity.
+export const artistSearchKey = name => String(name ?? '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
 export function canonicalArtistSource(value) {
   if (typeof value !== 'string' || value.length > 500) return '';

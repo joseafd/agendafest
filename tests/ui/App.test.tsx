@@ -94,13 +94,16 @@ describe('Carga progresiva de AgendaFest', () => {
     expect(screen.getByText('EVANESCENCE')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Ver el anuncio oficial' })).toBeTruthy();
     expect(screen.queryByText('Panel del festival')).toBeNull();
+    const direct = await screen.findByRole('button', { name: 'Seguir banda: EVANESCENCE' });
+    await user.click(direct);
+    expect(direct.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('dialog')).toBeNull();
     await user.click(screen.getByRole('button', { name: 'EVANESCENCE' }));
     const band = within(screen.getByRole('dialog', { name: 'EVANESCENCE' }));
     expect(band.getByText('Resurrection Fest EG · 2027')).toBeTruthy();
     expect(band.getByRole('link', { name: 'Anuncio oficial del cartel' }).getAttribute('href')).toMatch(/^https:\/\/www\.resurrectionfest\.es\//);
     expect(band.queryByRole('button', { name: 'Añadir a favoritos' })).toBeNull();
     const followBand = await band.findByRole('button', { name: 'Seguir banda' });
-    await user.click(followBand);
     expect(followBand.getAttribute('aria-pressed')).toBe('true');
     expect(window.localStorage.getItem('af_followed_bands_v1')).toContain('EVANESCENCE');
     expect(window.localStorage.getItem('af_resurrection-fest-2027_favorites')).toBeNull();

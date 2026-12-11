@@ -12,6 +12,7 @@ import type { ResurrectionLineupWatch } from './resurrectionLineup';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import { scheduledPhotos } from '../utils/artistArtwork';
+import { artistCountries, artistInitial, artistSearchKey, bandFilterKey, genreLabels } from '../utils/artistLabels';
 
 type Profile = BandProfileData & { fallbackImageUrl?: string };
 export interface BandAppearance {
@@ -144,40 +145,26 @@ function scheduledProfiles(act: Act, artist?: ArtistRecord): [Profile, Profile] 
   return [artwork, artwork];
 }
 
-export const bandFilterKey = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
-const splitLabels = (value?: string) => value?.split(/[,;|]|\s+\/\s+/).map(item => item.trim()).filter(Boolean) ?? [];
-export const bandGenres = (band: LibraryBand) => splitLabels(band.profile.genre);
+export const bandGenres = (band: LibraryBand) => genreLabels(band.profile.genre);
 export const upcomingAppearance = (band: LibraryBand) => band.appearances.find(appearance => appearance.upcoming);
 export const unknownBandFilter = '__af_unknown';
 
-const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TR UA US ZA'.split(' ');
-const locales = ['es', 'en', 'fr'] as const;
-const countryAliases = new Map<string, string>([
-  ['eeuu', 'US'], ['ee. uu.', 'US'], ['usa', 'US'], ['uk', 'GB'], ['england', 'GB'],
-  ['inglaterra', 'GB'], ['royaume-uni', 'GB'], ['gran bretana', 'GB'], ['republica checa', 'CZ'],
-]);
-for (const language of locales) {
-  const display = new Intl.DisplayNames(language, { type: 'region' });
-  for (const code of countryCodes) {
-    countryAliases.set(bandFilterKey(display.of(code) ?? code), code);
-    countryAliases.set(code.toLowerCase(), code);
-  }
-}
-export const bandCountries = (band: LibraryBand) => splitLabels(band.profile.country).filter(label => !label.includes('�')).map(label => {
-  const normalized = bandFilterKey(label);
-  const code = countryAliases.get(normalized);
-  return { label, code, key: code ? `country:${code}` : normalized };
-});
+export const bandCountries = (band: LibraryBand) => artistCountries(band.profile.country);
 
-export function filterLibraryBand(band: LibraryBand, filters: { query: string; upcoming: boolean; festival: string; country: string; genre: string }) {
-  const query = bandFilterKey(filters.query);
-  if (query && ![band.name, ...band.aliases].some(alias => bandFilterKey(alias).includes(query))) return false;
+export interface BandFilters {
+  query: string; initial: string; upcoming: boolean; festival: string[]; country: string[]; genre: string[];
+}
+
+export function filterLibraryBand(band: LibraryBand, filters: BandFilters) {
+  const query = artistSearchKey(filters.query);
+  if (filters.initial && artistInitial(band.name) !== filters.initial) return false;
+  if (query && ![band.name, ...band.aliases].some(alias => artistSearchKey(alias).includes(query))) return false;
   const countries = bandCountries(band).map(country => country.key);
-  if (filters.country && !(countries.length ? countries : [unknownBandFilter]).includes(filters.country)) return false;
+  if (filters.country.length && !(countries.length ? countries : [unknownBandFilter]).some(key => filters.country.includes(key))) return false;
   const genres = bandGenres(band).map(bandFilterKey);
-  if (filters.genre && !(genres.length ? genres : [unknownBandFilter]).includes(filters.genre)) return false;
-  return !(filters.upcoming || filters.festival) ||
-    band.appearances.some(appearance => appearance.upcoming && (!filters.festival || filters.festival === appearance.config.festivalId));
+  if (filters.genre.length && !(genres.length ? genres : [unknownBandFilter]).some(key => filters.genre.includes(key))) return false;
+  return !(filters.upcoming || filters.festival.length) ||
+    band.appearances.some(appearance => appearance.upcoming && (!filters.festival.length || filters.festival.includes(appearance.config.festivalId)));
 }
 
 export function recentBandAppearance(band: LibraryBand, today: string) {

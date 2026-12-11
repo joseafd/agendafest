@@ -4,6 +4,14 @@ import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
 import type { Language } from '../utils/translations';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
+import { BandFollowToggle } from './BandFollowButton';
+import { useFollowedBands } from '../services/bandFollowing';
+
+const agendaCopy = {
+  es: ['Guardar actuación en Mi agenda', 'Quitar actuación de Mi agenda'],
+  en: ['Save performance to My schedule', 'Remove performance from My schedule'],
+  fr: ['Ajouter le concert à Mon agenda', 'Retirer le concert de Mon agenda'],
+};
 
 interface LineupViewProps {
   days: FestivalDay[];
@@ -34,6 +42,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
 }) => {
   const [selectedStage, setSelectedStage] = useState('ALL');
   const directory = useScheduledArtistDirectory();
+  const saved = useFollowedBands();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const selectedDay = days.find((day) => day.id === selectedDayId) || days[0];
 
@@ -123,28 +132,34 @@ export const LineupView: React.FC<LineupViewProps> = ({
       <main className="lineup-grid" aria-live="polite">
         {visibleActs.map((act) => {
           const isFavorite = favorites.includes(act.id);
+          const record = directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id);
+          const visibleName = record?.fields.displayName ?? act.band;
+          const agendaLabel = `${agendaCopy[language][Number(isFavorite)]}: ${visibleName}`;
           return (
-            <article key={act.id} className="lineup-card">
+            <article key={act.id} className="lineup-card af-band-quick-card">
               <button
                 type="button"
                 className="lineup-card-open btn-interactive"
                 onClick={() => onSelectAct(act)}
-                aria-label={`${act.band}, ${act.start}–${act.end}${selectedStage === 'ALL' ? `, ${act.stage}` : ''}`}
+                aria-label={`${visibleName}, ${act.start}–${act.end}${selectedStage === 'ALL' ? `, ${act.stage}` : ''}`}
                 aria-haspopup="dialog"
               >
-                <ScheduledArtistArtwork act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
+                <ScheduledArtistArtwork act={act} record={record} />
                 <span className="lineup-card-shade" />
                 <span className="lineup-card-copy">
-                  <strong>{act.band}</strong>
+                  <strong>{visibleName}</strong>
                   <span>{act.start} · {act.end}</span>
                   {selectedStage === 'ALL' && <span className="lineup-card-stage">{act.stage}</span>}
                 </span>
               </button>
+              {editionId && directory && <BandFollowToggle compact name={visibleName} directory={directory} language={language}
+                artistId={record?.id} saved={saved} reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} />}
               <button
+                type="button"
                 className={`lineup-favorite${isFavorite ? ' active' : ''}`}
                 onClick={(event) => onToggleFavorite(act.id, event)}
                 aria-pressed={isFavorite}
-                aria-label={isFavorite ? `Quitar ${act.band} de favoritos` : `Añadir ${act.band} a favoritos`}
+                aria-label={agendaLabel} title={agendaLabel}
               >
                 <img src="./icon.svg" alt="" aria-hidden="true" />
               </button>

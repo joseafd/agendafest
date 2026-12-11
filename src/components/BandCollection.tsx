@@ -5,9 +5,11 @@ import type { MyBandsProps } from './MyBandsSection';
 import { ArtistArtwork } from './ArtistArtwork';
 import { BandProfile } from './BandProfile';
 import { BandDetailFrame } from './BandDetailFrame';
-import { BandFollowButton } from './BandFollowButton';
-import { bandCountries, bandFilterKey, bandGenres, buildBandLibrary, filterLibraryBand, recentBandAppearance, unknownBandFilter, upcomingAppearance } from '../services/bandLibrary';
-import type { LibraryBand } from '../services/bandLibrary';
+import { BandFollowButton, BandFollowToggle } from './BandFollowButton';
+import { BandMultiFilter } from './BandMultiFilter';
+import { bandCountries, bandGenres, buildBandLibrary, filterLibraryBand, recentBandAppearance, unknownBandFilter, upcomingAppearance } from '../services/bandLibrary';
+import { artistCountryLabel, artistInitial, bandFilterKey } from '../utils/artistLabels';
+import type { BandFilters, LibraryBand } from '../services/bandLibrary';
 import { loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistDirectory } from '../services/artistDirectory';
 import type { FollowedBand } from '../services/bandFollowing';
@@ -19,7 +21,12 @@ const labels = {
   fr: { back: 'Retour à l’accueil', close: 'Retour aux groupes', search: 'Rechercher un groupe', upcoming: 'Avec des festivals à venir', filters: 'Filtres', festival: 'Festival', country: 'Pays d’origine', genre: 'Genre', all: 'Tous', unknownOrigin: 'Origine non confirmée', unknownGenre: 'Non classé', more: 'Afficher plus de groupes', clear: 'Effacer les filtres', results: 'Groupes trouvés', noResults: 'Aucun groupe ne correspond aux filtres.', upcomingShows: 'Festivals à venir', previousShows: 'Éditions précédentes', noShows: 'Aucun prochain festival confirmé dans AgendaFest.', new: 'Nouvelle confirmation', error: 'Impossible de charger les fiches des groupes.', retry: 'Réessayer' },
 };
 const pageSize = 24;
-const initialFilters = { query: '', upcoming: false, festival: '', country: '', genre: '' };
+const initialFilters: BandFilters = { query: '', initial: '', upcoming: false, festival: [], country: [], genre: [] };
+const extraCopy = {
+  es: { initials: 'Filtrar por inicial', clear: 'Limpiar filtro' },
+  en: { initials: 'Filter by initial', clear: 'Clear filter' },
+  fr: { initials: 'Filtrer par initiale', clear: 'Effacer le filtre' },
+};
 const emptyCatalog = [] as const;
 let roadburnRefresh: Promise<ReturnType<typeof getCachedRoadburnFeed>> | undefined;
 
@@ -74,13 +81,14 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
     {!directory ? status : <ul className="af-my-bands-rail" role="list">
       {railBands.map(({ band, recent }) => {
         const event = recent ?? upcomingAppearance(band);
-        return <li key={band.id}><button type="button" aria-haspopup="dialog" className="af-my-band-card" onClick={() => setSelected(band)}>
+        return <li key={band.id} className="af-band-quick-card"><button type="button" aria-haspopup="dialog" className="af-my-band-card" onClick={() => setSelected(band)}>
           <div className="af-my-band-card-media">
             <Artwork band={band} mode="tile" />
             <span>{band.name}</span>
           </div>
           {event && <small>{recent && <strong>{text.new} · </strong>}{event.config.visibleName}</small>}
-        </button></li>;
+        </button><BandFollowToggle compact name={band.name} reference={band.reference} artistId={band.artistId}
+          language={language} directory={directory} saved={saved} /></li>;
       })}
     </ul>}
     {detail}
@@ -96,7 +104,8 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
         <button type="button" aria-pressed={!discover} onClick={() => onView('saved')}>{shared.saved}</button>
         <button type="button" aria-pressed={discover} onClick={() => onView('discover')}>{shared.discover}</button>
       </nav>
-      {!directory ? status : <BandList key={view} bands={discover ? bands : savedBands} language={language} onOpen={setSelected} />}
+      {!directory ? status : <BandList key={view} bands={discover ? bands : savedBands} language={language} onOpen={setSelected}
+        directory={directory} saved={saved} />}
     </div>
     {detail}
   </main>;
@@ -107,21 +116,23 @@ function Artwork({ band, mode }: { band: LibraryBand; mode: 'tile' | 'compact' |
   return <ArtistArtwork mode={mode} photos={[art.imageUrl, art.fallbackImageUrl]} logo={art.logoUrl} />;
 }
 
-function BandList({ bands, language, onOpen }: { bands: LibraryBand[]; language: MyBandsProps['language']; onOpen: (band: LibraryBand) => void }) {
+function BandList({ bands, language, onOpen, directory, saved }: { bands: LibraryBand[]; language: MyBandsProps['language'];
+  onOpen: (band: LibraryBand) => void; directory: ArtistDirectory; saved: readonly FollowedBand[] }) {
   const [filters, setFilters] = useState(initialFilters);
   const [limit, setLimit] = useState(pageSize);
   const text = labels[language];
+  const extra = extraCopy[language];
   const collator = useMemo(() => new Intl.Collator(language, { sensitivity: 'base', numeric: true }), [language]);
   const sorted = useMemo(() => [...bands].sort((a, b) => collator.compare(a.name, b.name)), [bands, collator]);
   const visible = sorted.filter(band => filterLibraryBand(band, filters));
+  const initials = useMemo(() => new Set(sorted.map(band => artistInitial(band.name))), [sorted]);
   const options = useMemo(() => {
     const countries = new Map<string, string>();
-    const regionNames = new Intl.DisplayNames(language, { type: 'region' });
     const genres = new Map<string, string>();
     const festivals = new Map<string, string>();
     for (const band of sorted) {
       for (const country of bandCountries(band)) {
-        countries.set(country.key, (country.code && regionNames.of(country.code)) || country.label);
+        countries.set(country.key, artistCountryLabel(country.label, country.code, language));
       }
       for (const genre of bandGenres(band)) genres.set(bandFilterKey(genre), genre);
       for (const appearance of band.appearances) if (appearance.upcoming) {
@@ -129,38 +140,32 @@ function BandList({ bands, language, onOpen }: { bands: LibraryBand[]; language:
       }
     }
     const byLabel = (entries: Map<string, string>) => [...entries].sort((a, b) => collator.compare(a[1], b[1]));
-    return { countries: byLabel(countries), genres: byLabel(genres), festivals: byLabel(festivals),
-      unknownCountry: sorted.some(band => !bandCountries(band).length), unknownGenre: sorted.some(band => !bandGenres(band).length) };
-  }, [sorted, collator, language]);
+    if (sorted.some(band => !bandCountries(band).length)) countries.set(unknownBandFilter, text.unknownOrigin);
+    if (sorted.some(band => !bandGenres(band).length)) genres.set(unknownBandFilter, text.unknownGenre);
+    return { country: byLabel(countries), genre: byLabel(genres), festival: byLabel(festivals) };
+  }, [sorted, collator, language, text]);
   const change = <K extends keyof typeof filters,>(key: K, value: (typeof filters)[K]) => {
     setFilters(current => ({ ...current, [key]: value })); setLimit(pageSize);
   };
-  const hasFilters = Object.values(filters).some(Boolean);
+  const hasFilters = Boolean(filters.query || filters.initial || filters.upcoming || filters.festival.length || filters.genre.length || filters.country.length);
   if (!bands.length) return <p>{collectionCopy[language].empty}</p>;
   return <>
     <label className="af-library-search"><Search size={20} aria-hidden="true" />
       <input type="search" aria-label={text.search} placeholder={text.search} value={filters.query} onChange={event => change('query', event.target.value)} />
     </label>
+    <div className="af-band-initials" role="group" aria-label={extra.initials}>
+      <button type="button" aria-pressed={!filters.initial} onClick={() => change('initial', '')}>{text.all}</button>
+      {[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].map(letter => <button key={letter} type="button" disabled={!initials.has(letter)}
+        aria-pressed={filters.initial === letter} onClick={() => change('initial', filters.initial === letter ? '' : letter)}>{letter}</button>)}
+    </div>
     <label className="af-library-check">
       <input type="checkbox" checked={filters.upcoming} onChange={event => change('upcoming', event.target.checked)} />{text.upcoming}
     </label>
     <details className="af-library-filters">
       <summary>{text.filters}</summary>
-      <div>
-        <label>{text.festival}<select value={filters.festival} onChange={event => change('festival', event.target.value)}>
-          <option value="">{text.all}</option>
-          {options.festivals.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-        </select></label>
-        <label>{text.country}<select value={filters.country} onChange={event => change('country', event.target.value)}>
-          <option value="">{text.all}</option>
-          {options.countries.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-          {options.unknownCountry && <option value={unknownBandFilter}>{text.unknownOrigin}</option>}
-        </select></label>
-        <label>{text.genre}<select value={filters.genre} onChange={event => change('genre', event.target.value)}>
-          <option value="">{text.all}</option>
-          {options.genres.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-          {options.unknownGenre && <option value={unknownBandFilter}>{text.unknownGenre}</option>}
-        </select></label>
+      <div className="af-explorer-filters af-band-filters">
+        {(['festival', 'country', 'genre'] as const).map(key => <BandMultiFilter key={key} label={text[key]} all={text.all}
+          clear={extra.clear} options={options[key]} selected={filters[key]} onChange={values => change(key, values)} />)}
       </div>
     </details>
     <div className="af-library-result-bar">
@@ -170,11 +175,12 @@ function BandList({ bands, language, onOpen }: { bands: LibraryBand[]; language:
     {!visible.length ? <p>{text.noResults}</p> : <ul className="af-library-list" role="list">
       {visible.slice(0, limit).map(band => {
         const next = upcomingAppearance(band);
-        return <li key={band.id}><button type="button" aria-haspopup="dialog" onClick={() => onOpen(band)}>
+        return <li key={band.id} className="af-band-quick-row"><button type="button" aria-haspopup="dialog" onClick={() => onOpen(band)}>
           <span className="af-library-thumb"><Artwork band={band} mode="compact" /></span>
           <span><strong>{band.name}</strong>{next && <> <small>{next.config.visibleName}</small></>}</span>
           <ArrowRight size={17} aria-hidden="true" />
-        </button></li>;
+        </button><BandFollowToggle compact name={band.name} reference={band.reference} artistId={band.artistId}
+          language={language} directory={directory} saved={saved} /></li>;
       })}
     </ul>}
     {visible.length > limit && <button type="button" className="af-library-more" onClick={() => setLimit(value => value + pageSize)}>{text.more}</button>}

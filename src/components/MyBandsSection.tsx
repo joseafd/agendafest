@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight, ChevronRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
@@ -35,9 +35,9 @@ export function MyBandsSection(props: MyBandsProps) {
 
   return <section className="af-my-bands" id="my-bands-section" aria-labelledby="af-my-bands-heading">
     <div className="af-my-bands-top">
-      <h3 id="af-my-bands-heading">{text.saved}</h3>
-      {!!saved.length && <button type="button" className="af-my-bands-text" onClick={() => props.onView('saved')}>
-        {text.all}<ArrowRight size={16} aria-hidden="true" />
+      <h3 id="af-my-bands-heading" className="af-home-saved-heading">{text.saved}</h3>
+      {!!saved.length && <button type="button" className="af-text-button af-home-section-more" onClick={() => props.onView('saved')}>
+        {text.all}<ChevronRight size={17} aria-hidden="true" />
       </button>}
     </div>
     {!saved.length ? <div className="af-my-bands-empty">

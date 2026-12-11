@@ -113,61 +113,39 @@
     {
       "id": "af-0a5bdaa284c48f692db7",
       "name": "A.A. Williams",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-04-DesertStage-aawilliams-17\"]"
+      ],
       "sources": [
         {
           "name": "A.A. Williams",
           "url": "https://www.graspop.be/en/bands/a-a-williams"
+        },
+        {
+          "name": "A.A. WILLIAMS",
+          "url": "https://hellfest.fr/artiste/a-a-williams"
         }
       ],
-      "locked": [],
+      "locked": [
+        "displayName",
+        "description",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl"
+      ],
+      "verifiedSpotify": "1D0MStnRzJeelcnDjeBo8O",
       "fields": {
-        "country": "United Kingdom",
-        "genre": "Post Rock",
+        "displayName": "A.A. Williams",
+        "country": "GB",
+        "genre": "post-rock",
+        "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-9420d376-c5e1-4509-a691-63ab7653af40-img-724ac182-c763-4227-8e84-f2942fe3a9da.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=nqD7OauxaTo",
         "spotifyUrl": "https://open.spotify.com/artist/1D0MStnRzJeelcnDjeBo8O",
         "officialWebsite": "https://aawilliams.music/",
         "instagramUrl": "https://instagram.com/aawilliamsmusic",
         "facebookUrl": "https://facebook.com/aawilliamsmusic",
         "xUrl": "https://x.com/aawilliamsmusic"
       }
-    },
-    {
-      "id": "af-7686afc3dc69f8c513b5",
-      "name": "A.A. WILLIAMS",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "A.A. WILLIAMS",
-          "url": "https://hellfest.fr/artiste/a-a-williams"
-        }
-      ],
-      "locked": [],
-      "fields": {
-        "country": "ROYAUME-UNI",
-        "genre": "POST ROCK",
-        "youtubeUrl": "https://www.youtube.com/watch?v=nqD7OauxaTo",
-        "instagramUrl": "https://instagram.com/aawilliamsmusic",
-        "facebookUrl": "https://facebook.com/aawilliamsmusic"
-      }
-    },
-    {
-      "id": "af-437b71e40e6c6df410eb",
-      "name": "AA WILLIAMS",
-      "scheduled": [
-        "[\"legacy\",\"3dRfiJ2650SZu6GbydcHNb\",\"aa williams\"]"
-      ],
-      "sources": [],
-      "fields": {
-        "description": "La Asociación Atlética Banda Norte, también conocida por sus siglas AABN, es una entidad polideportiva argentina con sede en la ciudad de Río Cuarto, Córdoba. Pese a su carácter polideportivo, que le lleva a tener secciones de disciplinas como el fútbol, el tenis o la gimnasia artística, su principal sección es la de básquet masculino, de carácter profesional y que compitió en el Torneo Nacional de Ascenso, la segunda competición en importancia del baloncesto argentino desde la temporada 2010/11 hasta el TNA 2013/14 inclusive.",
-        "country": "UK",
-        "genre": "Dark Folk",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517486b13e4d2e65ebf694384ef4",
-        "spotifyUrl": "https://open.spotify.com/artist/3dRfiJ2650SZu6GbydcHNb",
-        "youtubeUrl": "https://www.youtube.com/watch?v=nqD7OauxaTo",
-        "instagramUrl": "124",
-        "facebookUrl": "124"
-      },
-      "locked": []
     },
     {
       "id": "af-8b09e3de017448f1ccf8",
@@ -3773,36 +3751,34 @@
       "locked": []
     },
     {
-      "id": "af-552e23fe35c37d7c73be",
-      "name": "DOGMA",
-      "scheduled": [
-        "[\"legacy\",\"5PxwnAyDeI22zgN023OTFt\",\"dogma\"]"
-      ],
-      "sources": [],
-      "fields": {
-        "description": "Dogma SS fue una banda de hardcore metal originaria de la ciudad de Lima (Perú), que existió entre los años 1993 y 1996, es decir, durante los años de transición inmediatamente posteriores al fin de la movida del rock subterráneo en septiembre de 1992.",
-        "country": "EEUU",
-        "genre": "Heavy Metal",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e3a9da7263d60cde3e4c4442",
-        "spotifyUrl": "https://open.spotify.com/artist/5PxwnAyDeI22zgN023OTFt",
-        "youtubeUrl": "https://www.youtube.com/watch?v=1f6GEWdSz-s",
-        "instagramUrl": "124",
-        "facebookUrl": "https://www.facebook.com/DOGMA.am"
-      },
-      "locked": []
-    },
-    {
       "id": "af-d36be0e04e5f92e27251",
       "name": "DOGMA",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-04-RitualStage-dogma-18\"]"
+      ],
       "sources": [
         {
           "name": "DOGMA",
           "url": "https://hellfest.fr/artiste/dogma"
         }
       ],
-      "locked": [],
-      "fields": {}
+      "locked": [
+        "description",
+        "country",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl"
+      ],
+      "verifiedSpotify": "4R6XPuqGShFESRVkCePaxj",
+      "fields": {
+        "genre": "heavy metal",
+        "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b0381c3b-53a6-4149-b9c8-a6848c00ef0b-img-fb66b516-14c3-481e-81fe-8552d88bf695.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/4R6XPuqGShFESRVkCePaxj",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1f6GEWdSz-s",
+        "officialWebsite": "https://officialdogma.com/",
+        "instagramUrl": "https://www.instagram.com/officialdogma/",
+        "facebookUrl": "https://www.facebook.com/theofficialdogma"
+      }
     },
     {
       "id": "af-f870648ace98665ab009",
