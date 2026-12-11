@@ -4258,16 +4258,28 @@
             "url": "https://hellfest.fr/artiste/komodor",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/cKZZaJxVn3dZozgOOzaTdeLWjhl1RnnxOzW3v4EcPLI/rs:fit:1000:0:0/plain/upload/953c23cf-ee1f-47f7-b0ef-ed2cb3514924.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/cKZZaJxVn3dZozgOOzaTdeLWjhl1RnnxOzW3v4EcPLI/rs:fit:1000:0:0/plain/upload/953c23cf-ee1f-47f7-b0ef-ed2cb3514924.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/cKZZaJxVn3dZozgOOzaTdeLWjhl1RnnxOzW3v4EcPLI/rs:fit:1000:0:0/plain/upload/953c23cf-ee1f-47f7-b0ef-ed2cb3514924.jpg@jpg",
+              "genre": "ROCK PSYCHEDELIQUE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/KOMODORBAND",
+              "instagramUrl": "https://instagram.com/komodor_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Zo4CkNxSFvU"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "KRAV BOCA",
             "url": "https://hellfest.fr/artiste/krav-boca",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/14wzROzCXtb2JLJwqUZLMnmcHY3DixLrKqkwbyeKFUk/rs:fit:1000:0:0/plain/upload/9a14d663-9489-484d-874a-54493b99e83e.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/14wzROzCXtb2JLJwqUZLMnmcHY3DixLrKqkwbyeKFUk/rs:fit:1000:0:0/plain/upload/9a14d663-9489-484d-874a-54493b99e83e.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/14wzROzCXtb2JLJwqUZLMnmcHY3DixLrKqkwbyeKFUk/rs:fit:1000:0:0/plain/upload/9a14d663-9489-484d-874a-54493b99e83e.jpg@jpg",
+              "genre": "PUNK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/kravboca",
+              "instagramUrl": "https://instagram.com/kravboca",
+              "youtubeUrl": "https://www.youtube.com/watch?v=xjA_GmhofhM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "KREATOR",
@@ -4275,16 +4287,27 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/AhxX_9zTsxS-XZnkkRGWwcEKf0QGdGNJUx-1bJd5I_A/rs:fit:1000:0:0/plain/upload/d1e5ba5b-2baa-4ff6-a528-21062e17eb46.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/AhxX_9zTsxS-XZnkkRGWwcEKf0QGdGNJUx-1bJd5I_A/rs:fit:1000:0:0/plain/upload/d1e5ba5b-2baa-4ff6-a528-21062e17eb46.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_kreator_6a260585c5.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_kreator_6a260585c5.png",
+              "genre": "THRASH METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/KreatorOfficial",
+              "instagramUrl": "https://instagram.com/kreatorofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=xPRvLYHKD-I"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "KRIMEWATCH",
             "url": "https://hellfest.fr/artiste/krimewatch",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/K7i3LeUlrx-Jzjf8UySKA29O-pHJS83N4y-sckttjpE/rs:fit:1000:0:0/plain/upload/595d80c5-7337-4cf8-8aa5-f8ec2a832ccb.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/K7i3LeUlrx-Jzjf8UySKA29O-pHJS83N4y-sckttjpE/rs:fit:1000:0:0/plain/upload/595d80c5-7337-4cf8-8aa5-f8ec2a832ccb.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/K7i3LeUlrx-Jzjf8UySKA29O-pHJS83N4y-sckttjpE/rs:fit:1000:0:0/plain/upload/595d80c5-7337-4cf8-8aa5-f8ec2a832ccb.jpg@jpg",
+              "genre": "PUNK HARDCORE",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/krimewatchcrew",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Fr-zvexYPb4"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "KYLESA",
@@ -4292,16 +4315,28 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/z1PF5hglKzV8nE9rEEsCf_dIBNETtS1H8QzFF7MOziU/rs:fit:1000:0:0/plain/upload/6843a145-7920-42ab-ad50-3acc2f2ef486.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/z1PF5hglKzV8nE9rEEsCf_dIBNETtS1H8QzFF7MOziU/rs:fit:1000:0:0/plain/upload/6843a145-7920-42ab-ad50-3acc2f2ef486.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_kylesa_3cf467f15d.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_kylesa_3cf467f15d.png",
+              "genre": "SLUDGE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/KYLESAmusic",
+              "instagramUrl": "https://instagram.com/kylesa_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VlbC-hk25Aw"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LA RUDA",
             "url": "https://hellfest.fr/artiste/la-ruda",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/m8Q5TH0OGPvn2fCsMUYu4kpGCbZX5U8bMc0NLxiSgAM/rs:fit:1000:0:0/plain/upload/d065d80f-d6b3-4011-ba3e-8b6a094bb5e9.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/m8Q5TH0OGPvn2fCsMUYu4kpGCbZX5U8bMc0NLxiSgAM/rs:fit:1000:0:0/plain/upload/d065d80f-d6b3-4011-ba3e-8b6a094bb5e9.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/m8Q5TH0OGPvn2fCsMUYu4kpGCbZX5U8bMc0NLxiSgAM/rs:fit:1000:0:0/plain/upload/d065d80f-d6b3-4011-ba3e-8b6a094bb5e9.jpg@jpg",
+              "genre": "SKA PUNK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/larudaofficielle",
+              "instagramUrl": "https://instagram.com/larudaofficiel",
+              "youtubeUrl": "https://www.youtube.com/watch?v=GQL9lTnyK7g"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LANDMVRKS",
@@ -4309,32 +4344,54 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/ENtXKurjTLtrIkud21eRgA-7i-6bQCjC1O689qRh45w/rs:fit:1000:0:0/plain/upload/45c1b924-fb59-42c2-b509-37a46a2fd5cb.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/ENtXKurjTLtrIkud21eRgA-7i-6bQCjC1O689qRh45w/rs:fit:1000:0:0/plain/upload/45c1b924-fb59-42c2-b509-37a46a2fd5cb.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_landmvrks_8685f3b9c8.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_landmvrks_8685f3b9c8.png",
+              "genre": "METALCORE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/LANDMVRKS",
+              "instagramUrl": "https://instagram.com/landmvrks",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Y6MdUdLNfaM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LEBANON HANOVER",
             "url": "https://hellfest.fr/artiste/lebanon-hanover",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/OO35Sxm6XaLCpxKYGTPGLL6b2hgPrTKgvwKpTJTSftU/rs:fit:1000:0:0/plain/upload/e13951db-cb2d-48df-b456-253e08a84352.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/OO35Sxm6XaLCpxKYGTPGLL6b2hgPrTKgvwKpTJTSftU/rs:fit:1000:0:0/plain/upload/e13951db-cb2d-48df-b456-253e08a84352.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/OO35Sxm6XaLCpxKYGTPGLL6b2hgPrTKgvwKpTJTSftU/rs:fit:1000:0:0/plain/upload/e13951db-cb2d-48df-b456-253e08a84352.jpg@jpg",
+              "genre": "DARK WAVE",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/lebanonhanover",
+              "instagramUrl": "https://instagram.com/lebanonhanover",
+              "youtubeUrl": "https://www.youtube.com/watch?v=mkR4wjPC_0c"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LES BÂTARDS DU ROI",
             "url": "https://hellfest.fr/artiste/les-batards-du-roi",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/oNE2MnwuuxtIe-bybHaBOX-ToEzLvgkb0lh4ViFlvWs/rs:fit:1000:0:0/plain/upload/8ee6ec16-8c96-48c0-a265-f3762bbc7a41.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/oNE2MnwuuxtIe-bybHaBOX-ToEzLvgkb0lh4ViFlvWs/rs:fit:1000:0:0/plain/upload/8ee6ec16-8c96-48c0-a265-f3762bbc7a41.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/oNE2MnwuuxtIe-bybHaBOX-ToEzLvgkb0lh4ViFlvWs/rs:fit:1000:0:0/plain/upload/8ee6ec16-8c96-48c0-a265-f3762bbc7a41.jpg@jpg",
+              "genre": "BLACK METAL MELODIQUE",
+              "country": "FRANCE",
+              "instagramUrl": "https://instagram.com/lesbatardsduroi",
+              "youtubeUrl": "https://www.youtube.com/watch?v=bSJoTOo5lrs"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LES SHERIFF",
             "url": "https://hellfest.fr/artiste/les-sheriff",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/7KNmbr8g4d_OtrFvk8BftIrmtt1CPrq98xJT6m-3xXI/rs:fit:1000:0:0/plain/upload/0233e9a4-b4a5-4422-8a11-03ed837e96a1.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/7KNmbr8g4d_OtrFvk8BftIrmtt1CPrq98xJT6m-3xXI/rs:fit:1000:0:0/plain/upload/0233e9a4-b4a5-4422-8a11-03ed837e96a1.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/7KNmbr8g4d_OtrFvk8BftIrmtt1CPrq98xJT6m-3xXI/rs:fit:1000:0:0/plain/upload/0233e9a4-b4a5-4422-8a11-03ed837e96a1.jpg@jpg",
+              "genre": "PUNK ROCK",
+              "country": "FRANCE",
+              "instagramUrl": "https://instagram.com/lessheriffofficiel",
+              "youtubeUrl": "https://www.youtube.com/watch?v=e92dayYLj9k"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LES WAMPAS",
@@ -4342,40 +4399,69 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/BDYqel_eSn3aWVlXopk5n7uPf1i1aJd-nIwJd6sT5Ng/rs:fit:1000:0:0/plain/upload/caa32bd1-7602-4f59-bb69-29f759e68b47.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/BDYqel_eSn3aWVlXopk5n7uPf1i1aJd-nIwJd6sT5Ng/rs:fit:1000:0:0/plain/upload/caa32bd1-7602-4f59-bb69-29f759e68b47.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_les_wampas_94a9083be5.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_les_wampas_94a9083be5.png",
+              "genre": "PUNK ROCK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/LesWampasVousAiment",
+              "instagramUrl": "https://instagram.com/leswampaslesseuls",
+              "youtubeUrl": "https://www.youtube.com/watch?v=NegeiWzaegY"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LIV SIN",
             "url": "https://hellfest.fr/artiste/liv-sin",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/qm-vAuw1aRPEmZCzRPxICZ6G0j701QR7Wj6zrlYnGHc/rs:fit:1000:0:0/plain/upload/de3a3877-908f-47c6-a61a-2f3d851b5f0e.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/qm-vAuw1aRPEmZCzRPxICZ6G0j701QR7Wj6zrlYnGHc/rs:fit:1000:0:0/plain/upload/de3a3877-908f-47c6-a61a-2f3d851b5f0e.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/qm-vAuw1aRPEmZCzRPxICZ6G0j701QR7Wj6zrlYnGHc/rs:fit:1000:0:0/plain/upload/de3a3877-908f-47c6-a61a-2f3d851b5f0e.jpg@jpg",
+              "genre": "HEAVY METAL",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/livsinofficial",
+              "instagramUrl": "https://instagram.com/livsinofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=winavDE0lhM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LOCKED SHUT",
             "url": "https://hellfest.fr/artiste/locked-shut",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/HV6MchLIxnUlpZlQu_zZvUhPJ1jjRPse7FQVAhiFe7o/rs:fit:1000:0:0/plain/upload/47e24aa9-2531-48a2-a2db-cd1d44ff6a2c.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/HV6MchLIxnUlpZlQu_zZvUhPJ1jjRPse7FQVAhiFe7o/rs:fit:1000:0:0/plain/upload/47e24aa9-2531-48a2-a2db-cd1d44ff6a2c.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/HV6MchLIxnUlpZlQu_zZvUhPJ1jjRPse7FQVAhiFe7o/rs:fit:1000:0:0/plain/upload/47e24aa9-2531-48a2-a2db-cd1d44ff6a2c.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/lockedshutmo",
+              "youtubeUrl": "https://www.youtube.com/watch?v=KYq_fL0lPQc"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LOMOR",
             "url": "https://hellfest.fr/artiste/lomor",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/jNE19nzetIg9DfjW5CffTGqBVNnW6lm5RnHICpR6_3U/rs:fit:1000:0:0/plain/upload/ab19f63c-83db-44ef-b1f9-56ab91aa6316.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/jNE19nzetIg9DfjW5CffTGqBVNnW6lm5RnHICpR6_3U/rs:fit:1000:0:0/plain/upload/ab19f63c-83db-44ef-b1f9-56ab91aa6316.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/jNE19nzetIg9DfjW5CffTGqBVNnW6lm5RnHICpR6_3U/rs:fit:1000:0:0/plain/upload/ab19f63c-83db-44ef-b1f9-56ab91aa6316.jpg@jpg",
+              "genre": "THRASH METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/lomormusic",
+              "instagramUrl": "https://instagram.com/lomor.music",
+              "youtubeUrl": "https://www.youtube.com/watch?v=3jdD1TDJpt8"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LORD OF THE LOST",
             "url": "https://hellfest.fr/artiste/lord-of-the-lost",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/hW47lbl4HSe3IXN2Cb8Ydn-uKD4rlZrsrhNdw5RbYY8/rs:fit:1000:0:0/plain/upload/f8dd8539-a07c-4583-b5d3-53460da217db.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/hW47lbl4HSe3IXN2Cb8Ydn-uKD4rlZrsrhNdw5RbYY8/rs:fit:1000:0:0/plain/upload/f8dd8539-a07c-4583-b5d3-53460da217db.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/hW47lbl4HSe3IXN2Cb8Ydn-uKD4rlZrsrhNdw5RbYY8/rs:fit:1000:0:0/plain/upload/f8dd8539-a07c-4583-b5d3-53460da217db.jpg@jpg",
+              "genre": "METAL GOTHIQUE",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/lordofthelost",
+              "instagramUrl": "https://instagram.com/officiallordofthelost",
+              "youtubeUrl": "https://www.youtube.com/watch?v=QNRTEJYCXGM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LORNA SHORE",
@@ -4383,32 +4469,56 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/oYGqjITNdJpBjiDuPzec9OHXTqQ_pZkvKvtzaJuLuaI/rs:fit:1000:0:0/plain/upload/f8f126a3-b7a3-431f-ab3f-fd5759335d32.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/oYGqjITNdJpBjiDuPzec9OHXTqQ_pZkvKvtzaJuLuaI/rs:fit:1000:0:0/plain/upload/f8f126a3-b7a3-431f-ab3f-fd5759335d32.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_lorna_shore_16f32d1b57.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_lorna_shore_16f32d1b57.png",
+              "genre": "DEATHCORE SYMPHONIQUE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/LornaShore",
+              "instagramUrl": "https://instagram.com/lornashore",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VyS8EESMILM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LOST IN KYIV",
             "url": "https://hellfest.fr/artiste/lost-in-kyiv",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/SqDKAXkWKjzDjTD7fRGMfeUIUAnBsNHzFJqa7zErRqY/rs:fit:1000:0:0/plain/upload/ba1c3f7b-c2cd-4eae-841f-778712747564.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/SqDKAXkWKjzDjTD7fRGMfeUIUAnBsNHzFJqa7zErRqY/rs:fit:1000:0:0/plain/upload/ba1c3f7b-c2cd-4eae-841f-778712747564.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/SqDKAXkWKjzDjTD7fRGMfeUIUAnBsNHzFJqa7zErRqY/rs:fit:1000:0:0/plain/upload/ba1c3f7b-c2cd-4eae-841f-778712747564.jpg@jpg",
+              "genre": "POST ROCK INSTRUMENTAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/lostinkyiv",
+              "instagramUrl": "https://instagram.com/lostinkyiv_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=fgN6jOg06_w"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "LOUDBLAST",
             "url": "https://hellfest.fr/artiste/loudblast",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Ydr24ZU0X4K8LnayQB1xDVkghws_qF1dBGyfsePB_Dc/rs:fit:1000:0:0/plain/upload/1580b486-b180-4b15-8de9-ce154b6a9941.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/Ydr24ZU0X4K8LnayQB1xDVkghws_qF1dBGyfsePB_Dc/rs:fit:1000:0:0/plain/upload/1580b486-b180-4b15-8de9-ce154b6a9941.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/Ydr24ZU0X4K8LnayQB1xDVkghws_qF1dBGyfsePB_Dc/rs:fit:1000:0:0/plain/upload/1580b486-b180-4b15-8de9-ce154b6a9941.jpg@jpg",
+              "genre": "DEATH METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/Loudblast.official",
+              "instagramUrl": "https://instagram.com/loudblastofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=drUy1xO2GGM"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "MADBALL",
             "url": "https://hellfest.fr/artiste/madball",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/nsVj6xiMMK0xzOnMsr4i-1X-sWP8_XeiVCMpw9tSrIQ/rs:fit:1000:0:0/plain/upload/15382005-4e83-48bd-9d85-4e53c5033448.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/nsVj6xiMMK0xzOnMsr4i-1X-sWP8_XeiVCMpw9tSrIQ/rs:fit:1000:0:0/plain/upload/15382005-4e83-48bd-9d85-4e53c5033448.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/nsVj6xiMMK0xzOnMsr4i-1X-sWP8_XeiVCMpw9tSrIQ/rs:fit:1000:0:0/plain/upload/15382005-4e83-48bd-9d85-4e53c5033448.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/madballNYC",
+              "instagramUrl": "https://instagram.com/madballnyc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7s5AxLeUOsE"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "MAGMA",
@@ -4416,8 +4526,13 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/nzllOGe1bk9N0Z1KK7XF51hQvPXN8xMotq3oaqfou-0/rs:fit:1000:0:0/plain/upload/e033ca5c-ba6f-4427-a141-a74c05e7d534.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/nzllOGe1bk9N0Z1KK7XF51hQvPXN8xMotq3oaqfou-0/rs:fit:1000:0:0/plain/upload/e033ca5c-ba6f-4427-a141-a74c05e7d534.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_MAGMA_e7c8070c8e.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_MAGMA_e7c8070c8e.png",
+              "genre": "ZEUHL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/zeuhlwortzmekanik",
+              "instagramUrl": "https://instagram.com/magma.officiel"
+            },
+            "profileCheckedOn": "2026-12-11"
           },
           {
             "name": "MALPHAS",
