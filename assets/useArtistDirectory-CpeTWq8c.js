@@ -1,0 +1,1 @@
+import{C as e,S as t}from"./index-DJVFYTXR.js";import{r as n}from"./artistDirectory-czOIsHBP.js";var r=e(t(),1);function i(e=!0){let[t,i]=(0,r.useState)();return(0,r.useEffect)(()=>{if(!e)return;let t=!0;return n().then(e=>{t&&i(e)}).catch(()=>{}),()=>{t=!1}},[e]),t}export{i as t};
