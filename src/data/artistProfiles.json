@@ -1894,10 +1894,19 @@
         {
           "name": "Brutus",
           "url": "https://www.graspop.be/en/bands/brutus"
+        },
+        {
+          "name": "BRUTUS",
+          "url": "https://hellfest.fr/artiste/brutus"
+        },
+        {
+          "name": "BRUTUS",
+          "url": "https://copenhell.dk/artist/brutus-2"
         }
       ],
       "locked": [],
       "fields": {
+        "displayName": "Brutus",
         "country": "Belgium",
         "genre": "Mathrock",
         "spotifyUrl": "https://open.spotify.com/artist/7m63GptZSke3jGqCxR4rom",
@@ -1905,19 +1914,6 @@
         "instagramUrl": "https://instagram.com/wearebrutus",
         "facebookUrl": "https://facebook.com/wearebrutus"
       }
-    },
-    {
-      "id": "af-2cde1fcb6275205ef358",
-      "name": "BRUTUS",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BRUTUS",
-          "url": "https://hellfest.fr/artiste/brutus"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-bffc38c5cda7ebf1e9c9",
@@ -5507,42 +5503,31 @@
     },
     {
       "id": "af-8e08aaf959b4713463e2",
-      "name": "Gwar",
+      "name": "GWAR",
       "scheduled": [],
       "sources": [
         {
           "name": "Gwar",
           "url": "https://www.graspop.be/en/bands/gwar"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f28883be01984392c5d6",
-      "name": "GWAR",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "GWAR",
           "url": "https://hellfest.fr/artiste/gwar"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f8c43aaeb492287b27ad",
-      "name": "GWAR",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "GWAR",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "GWAR",
+          "url": "https://copenhell.dk/artist/gwar-2"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "GWAR",
+        "officialWebsite": "https://gwar.net/"
+      }
     },
     {
       "id": "af-211de76b00c4fe73617f",
@@ -9418,36 +9403,25 @@
         {
           "name": "Parkway Drive",
           "url": "https://www.graspop.be/en/bands/parkway-drive"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-36c052c62a54d9b53fdf",
-      "name": "PARKWAY DRIVE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "PARKWAY DRIVE",
           "url": "https://hellfest.fr/artiste/parkway-drive"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f94bf9f2516e30796d08",
-      "name": "PARKWAY DRIVE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "PARKWAY DRIVE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "PARKWAY DRIVE",
+          "url": "https://copenhell.dk/artist/parkway-drive"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "Parkway Drive",
+        "officialWebsite": "https://www.parkwaydriverock.com/"
+      }
     },
     {
       "id": "af-e62a2f5e40dc533452e3",
