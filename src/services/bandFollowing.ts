@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { announcedArtistKey } from '../data/artistIdentity.mjs';
 import type { ArtistDirectory } from './artistDirectory';
 import { storage } from './storage';
@@ -17,8 +17,13 @@ export function bandReferenceKey(ref: BandReference) {
   return ref.editionId && link ? JSON.stringify(['source', ref.editionId, link]) : '';
 }
 
-export function readFollowedBands(): FollowedBand[] {
-  const raw = storage.getJson<unknown>(followedBandsKey, []);
+const readFollowedBandsSnapshot = () => storage.getString(followedBandsKey);
+const emptyFollowedBandsSnapshot = () => null;
+
+function parseFollowedBands(snapshot: string | null): FollowedBand[] {
+  if (!snapshot) return [];
+  let raw: unknown;
+  try { raw = JSON.parse(snapshot); } catch { return []; }
   if (!Array.isArray(raw)) return [];
   return raw.filter((item): item is FollowedBand => {
     const ref = item?.reference;
@@ -28,6 +33,10 @@ export function readFollowedBands(): FollowedBand[] {
         (ref.kind === 'scheduled' && typeof ref.actId === 'string') ||
         (ref.kind === 'directory' && typeof ref.artistId === 'string')) && !!bandReferenceKey(ref);
   });
+}
+
+export function readFollowedBands() {
+  return parseFollowedBands(readFollowedBandsSnapshot());
 }
 
 export function savedArtistId(saved: FollowedBand, directory: ArtistDirectory) {
@@ -52,17 +61,17 @@ export function toggleFollowedBand(ref: BandReference, directory: ArtistDirector
   window.dispatchEvent(new Event(changeEvent));
 }
 
+function subscribeToFollowedBands(refresh: () => void) {
+  const onStorage = (event: StorageEvent) => { if (!event.key || event.key === followedBandsKey) refresh(); };
+  window.addEventListener(changeEvent, refresh);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    window.removeEventListener(changeEvent, refresh);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
 export function useFollowedBands() {
-  const [bands, setBands] = useState(readFollowedBands);
-  useEffect(() => {
-    const refresh = () => setBands(readFollowedBands());
-    const onStorage = (event: StorageEvent) => { if (!event.key || event.key === followedBandsKey) refresh(); };
-    window.addEventListener(changeEvent, refresh);
-    window.addEventListener('storage', onStorage);
-    return () => {
-      window.removeEventListener(changeEvent, refresh);
-      window.removeEventListener('storage', onStorage);
-    };
-  }, []);
-  return bands;
+  const snapshot = useSyncExternalStore(subscribeToFollowedBands, readFollowedBandsSnapshot, emptyFollowedBandsSnapshot);
+  return useMemo(() => parseFollowedBands(snapshot), [snapshot]);
 }

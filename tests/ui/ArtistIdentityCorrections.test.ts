@@ -1,7 +1,9 @@
 import { expect, it } from 'vitest';
+import { createElement, useLayoutEffect } from 'react';
+import { render, screen } from '@testing-library/react';
 import { agendaFestData } from '../../src/data/festivalData';
 import { applyArtistProfile, loadArtistDirectory } from '../../src/services/artistDirectory';
-import { savedArtistId, toggleFollowedBand, readFollowedBands } from '../../src/services/bandFollowing';
+import { savedArtistId, toggleFollowedBand, readFollowedBands, useFollowedBands } from '../../src/services/bandFollowing';
 import { artistOriginLabel, genreLabels } from '../../src/utils/artistLabels';
 
 it('vincula actuaciones concretas sin conservar la biografía ni los enlaces del homónimo', async () => {
@@ -34,4 +36,16 @@ it('vincula actuaciones concretas sin conservar la biografía ni los enlaces del
 it('normaliza variantes de género sin fusionar subgéneros y muestra el país en minúsculas', () => {
   expect(genreLabels('Post Rock / post-rock; Dark Folk')).toEqual(['post-rock', 'dark folk']);
   expect(artistOriginLabel('ROYAUME-UNI / UK', 'es')).toBe('reino unido');
+});
+
+it('refleja un seguimiento guardado antes de que se active la suscripción de la ficha', async () => {
+  const directory = await loadArtistDirectory();
+  const reference = { kind: 'announced' as const, editionId: 'hellfest-2027', name: 'DOGMA', url: 'https://hellfest.fr/artiste/dogma' };
+  function EarlyUpdate() {
+    const saved = useFollowedBands();
+    useLayoutEffect(() => { toggleFollowedBand(reference, directory); }, []);
+    return createElement('output', null, saved.length);
+  }
+  render(createElement(EarlyUpdate));
+  expect(screen.getByRole('status').textContent).toBe('1');
 });
