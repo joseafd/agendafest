@@ -4539,16 +4539,28 @@
             "url": "https://hellfest.fr/artiste/malphas",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/5JbC8_VxG6tUBmjwtsTd-QuhvyW9J4qAoTD6RocW7yM/rs:fit:1000:0:0/plain/upload/333d3361-4b9c-4674-a70a-6f9546782cb9.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/5JbC8_VxG6tUBmjwtsTd-QuhvyW9J4qAoTD6RocW7yM/rs:fit:1000:0:0/plain/upload/333d3361-4b9c-4674-a70a-6f9546782cb9.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/5JbC8_VxG6tUBmjwtsTd-QuhvyW9J4qAoTD6RocW7yM/rs:fit:1000:0:0/plain/upload/333d3361-4b9c-4674-a70a-6f9546782cb9.jpg@jpg",
+              "genre": "BLACK METAL",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/Malphasoccult",
+              "instagramUrl": "https://instagram.com/malphasoccult",
+              "youtubeUrl": "https://www.youtube.com/watch?v=jP0SXTqsF3o"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MANNEQUIN DEATH SQUAD",
             "url": "https://hellfest.fr/artiste/mannequin-death-squad",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/A2rQtlMoX4sFy3JL0yqJFptV2bl6UzK_ospJTJJl_So/rs:fit:1000:0:0/plain/upload/937ae90b-3508-4797-a797-21e3d3e6293e.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/A2rQtlMoX4sFy3JL0yqJFptV2bl6UzK_ospJTJJl_So/rs:fit:1000:0:0/plain/upload/937ae90b-3508-4797-a797-21e3d3e6293e.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/A2rQtlMoX4sFy3JL0yqJFptV2bl6UzK_ospJTJJl_So/rs:fit:1000:0:0/plain/upload/937ae90b-3508-4797-a797-21e3d3e6293e.jpg@jpg",
+              "genre": "THRASH POP",
+              "country": "AUSTRALIE",
+              "facebookUrl": "https://facebook.com/mannequindeathsquad",
+              "instagramUrl": "https://instagram.com/mannequindeathsquad",
+              "youtubeUrl": "https://www.youtube.com/watch?v=PhNBthQ1b6Y"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MARILYN MANSON",
@@ -4556,8 +4568,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/HFGMWN5iBCrgyPlaokkBg6Hfz3FWjumb5LodDZuSAwY/rs:fit:1000:0:0/plain/upload/cd62c7fe-34bf-4481-a634-6109a4c24e87.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/HFGMWN5iBCrgyPlaokkBg6Hfz3FWjumb5LodDZuSAwY/rs:fit:1000:0:0/plain/upload/cd62c7fe-34bf-4481-a634-6109a4c24e87.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_marilyn_manson_f000619012.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_marilyn_manson_f000619012.png",
+              "genre": "METAL INDUSTRIEL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/MarilynManson",
+              "instagramUrl": "https://instagram.com/marilynmanson",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Sp7cdmzpjP0"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MASS HYSTERIA",
@@ -4565,56 +4583,97 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/IXelQlEAA_DjqzL6zCBDN-tJ7v2jqpi7KneJnMhw3z4/rs:fit:1000:0:0/plain/upload/77927e50-52d4-4ae8-bbed-fca10443371b.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/IXelQlEAA_DjqzL6zCBDN-tJ7v2jqpi7KneJnMhw3z4/rs:fit:1000:0:0/plain/upload/77927e50-52d4-4ae8-bbed-fca10443371b.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_mass_hysteria_b20207fcb5.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_mass_hysteria_b20207fcb5.png",
+              "genre": "METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/masshysteriaofficiel",
+              "instagramUrl": "https://instagram.com/masshysteria_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=mTA4C8smJ3c"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MASTER'S HAMMER",
             "url": "https://hellfest.fr/artiste/master-s-hammer",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/nAd-fxCM-z9sV8vm_wKOPPqFUZLqTFcKur4rD_Lhv4c/rs:fit:1000:0:0/plain/upload/abc1d232-fa4d-4e1d-9797-768792320d1f.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/nAd-fxCM-z9sV8vm_wKOPPqFUZLqTFcKur4rD_Lhv4c/rs:fit:1000:0:0/plain/upload/abc1d232-fa4d-4e1d-9797-768792320d1f.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/nAd-fxCM-z9sV8vm_wKOPPqFUZLqTFcKur4rD_Lhv4c/rs:fit:1000:0:0/plain/upload/abc1d232-fa4d-4e1d-9797-768792320d1f.jpg@jpg",
+              "genre": "BLACK METAL EXPERIMENTAL",
+              "country": "REPUBLIQUE TCHEQUE",
+              "facebookUrl": "https://facebook.com/MastersHammerOfficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=cWKwuqu2gns"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "ME AND THAT MAN",
             "url": "https://hellfest.fr/artiste/me-and-that-man",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/z4Q_QHrWznUfqCooC6kjgyF8KsnLnSXoqVa11sq8VHQ/rs:fit:1000:0:0/plain/upload/b6f3c43f-a62a-4fb7-9ac8-507c99eeccca.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/z4Q_QHrWznUfqCooC6kjgyF8KsnLnSXoqVa11sq8VHQ/rs:fit:1000:0:0/plain/upload/b6f3c43f-a62a-4fb7-9ac8-507c99eeccca.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/z4Q_QHrWznUfqCooC6kjgyF8KsnLnSXoqVa11sq8VHQ/rs:fit:1000:0:0/plain/upload/b6f3c43f-a62a-4fb7-9ac8-507c99eeccca.jpg@jpg",
+              "genre": "DARK FOLK",
+              "country": "POLOGNE",
+              "facebookUrl": "https://facebook.com/meandthatman",
+              "instagramUrl": "https://instagram.com/meandthatman",
+              "youtubeUrl": "https://www.youtube.com/watch?v=zyoR7QwMh0E"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MELECHESH",
             "url": "https://hellfest.fr/artiste/melechesh",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/ht7xDLBEEMLTsDMLaLqLpTbR8K4FRah6Em2AKdiyxRo/rs:fit:1000:0:0/plain/upload/f08b0613-1983-47d9-a359-e2f5afcd605a.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/ht7xDLBEEMLTsDMLaLqLpTbR8K4FRah6Em2AKdiyxRo/rs:fit:1000:0:0/plain/upload/f08b0613-1983-47d9-a359-e2f5afcd605a.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/ht7xDLBEEMLTsDMLaLqLpTbR8K4FRah6Em2AKdiyxRo/rs:fit:1000:0:0/plain/upload/f08b0613-1983-47d9-a359-e2f5afcd605a.jpg@jpg",
+              "genre": "FOLK BLACK DEATH",
+              "country": "PAYS-BAS",
+              "facebookUrl": "https://facebook.com/melechesh",
+              "instagramUrl": "https://instagram.com/melechesh",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0O5D0A-YHxg"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MERVILLE",
             "url": "https://hellfest.fr/artiste/merville",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/rGczK1UZ-KUAl-z5IkEsmYO9eP2g8gIWM8bCmsB_34U/rs:fit:1000:0:0/plain/upload/79847013-5085-491e-8b74-0b8a5248d9c0.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/rGczK1UZ-KUAl-z5IkEsmYO9eP2g8gIWM8bCmsB_34U/rs:fit:1000:0:0/plain/upload/79847013-5085-491e-8b74-0b8a5248d9c0.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/rGczK1UZ-KUAl-z5IkEsmYO9eP2g8gIWM8bCmsB_34U/rs:fit:1000:0:0/plain/upload/79847013-5085-491e-8b74-0b8a5248d9c0.jpg@jpg",
+              "genre": "INDIE HARDCORE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/mervilleband",
+              "instagramUrl": "https://instagram.com/mervilleband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=-7h6-7DoaNc"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MESSA",
             "url": "https://hellfest.fr/artiste/messa",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Q_k_NE4uxdSiWulr6yPxaFz47_9YVucJ9IGLOQztYJw/rs:fit:1000:0:0/plain/upload/a2b005df-c744-424a-b093-982df70b37d6.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/Q_k_NE4uxdSiWulr6yPxaFz47_9YVucJ9IGLOQztYJw/rs:fit:1000:0:0/plain/upload/a2b005df-c744-424a-b093-982df70b37d6.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/Q_k_NE4uxdSiWulr6yPxaFz47_9YVucJ9IGLOQztYJw/rs:fit:1000:0:0/plain/upload/a2b005df-c744-424a-b093-982df70b37d6.jpg@jpg",
+              "genre": "DOOM",
+              "country": "ITALIE",
+              "facebookUrl": "https://facebook.com/MESSAproject",
+              "instagramUrl": "https://instagram.com/messa_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VgJk2-ddU6M"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "METAL CHURCH",
             "url": "https://hellfest.fr/artiste/metal-church",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/ghADd2n2dAbJ_FejBSOQMgIvgfXNFooAKKIRObiWpbw/rs:fit:1000:0:0/plain/upload/1e026b95-923c-49b7-be5b-03d393406fd2.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/ghADd2n2dAbJ_FejBSOQMgIvgfXNFooAKKIRObiWpbw/rs:fit:1000:0:0/plain/upload/1e026b95-923c-49b7-be5b-03d393406fd2.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/ghADd2n2dAbJ_FejBSOQMgIvgfXNFooAKKIRObiWpbw/rs:fit:1000:0:0/plain/upload/1e026b95-923c-49b7-be5b-03d393406fd2.jpg@jpg",
+              "genre": "HEAVY METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/OfficialMetalChurch",
+              "instagramUrl": "https://instagram.com/metalchurchofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=r0wNX7SrwlE"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MICHAEL SCHENKER",
@@ -4622,16 +4681,28 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/0xMpweuMQ-72VjhKR_0ZbLK-Qn6ddW5Y344OHeQFzMk/rs:fit:1000:0:0/plain/upload/e179356d-6ff5-441b-b664-995028d4f7a4.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/0xMpweuMQ-72VjhKR_0ZbLK-Qn6ddW5Y344OHeQFzMk/rs:fit:1000:0:0/plain/upload/e179356d-6ff5-441b-b664-995028d4f7a4.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_michael_schenker_01e9e23037.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_michael_schenker_01e9e23037.png",
+              "genre": "HARD ROCK",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/MichaelSchenkerRocks",
+              "instagramUrl": "https://instagram.com/michaelschenkerrocks",
+              "youtubeUrl": "https://www.youtube.com/watch?v=t5ib9xwpaWk"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MIDSUMMER BLAZE",
             "url": "https://hellfest.fr/artiste/midsummer-blaze",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/74pLiq4AkZwnczz54FKCbEViTH-14ckT7Y5MzG2R76o/rs:fit:1000:0:0/plain/upload/b1d2aee3-4c0c-463b-b7b0-8f97c68c926e.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/74pLiq4AkZwnczz54FKCbEViTH-14ckT7Y5MzG2R76o/rs:fit:1000:0:0/plain/upload/b1d2aee3-4c0c-463b-b7b0-8f97c68c926e.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/74pLiq4AkZwnczz54FKCbEViTH-14ckT7Y5MzG2R76o/rs:fit:1000:0:0/plain/upload/b1d2aee3-4c0c-463b-b7b0-8f97c68c926e.jpg@jpg",
+              "genre": "BLACKGAZE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/midsummerblaze",
+              "instagramUrl": "https://instagram.com/midsummerblaze",
+              "youtubeUrl": "https://www.youtube.com/watch?v=onF8eksibbM"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MILLENCOLIN",
@@ -4639,32 +4710,55 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/VJBMkyX0HMcxmq1bO2YOnh-qcdw5Zk54CYpZbLOiltU/rs:fit:1000:0:0/plain/upload/3fa930c5-124e-49e9-ad6f-22894c56b211.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/VJBMkyX0HMcxmq1bO2YOnh-qcdw5Zk54CYpZbLOiltU/rs:fit:1000:0:0/plain/upload/3fa930c5-124e-49e9-ad6f-22894c56b211.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_millencolin_6fa197b459.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_millencolin_6fa197b459.png",
+              "genre": "PUNK ROCK",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/Millencolin",
+              "instagramUrl": "https://instagram.com/millencolin",
+              "youtubeUrl": "https://www.youtube.com/watch?v=EE1PPzauVKg"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MIRACLE OF SOUND",
             "url": "https://hellfest.fr/artiste/miracle-of-sound",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/bKNWGoBWZ74Ljx0tkCgWeU1SK50L_RkEYS-MzAj4hX0/rs:fit:1000:0:0/plain/upload/59fdaec6-8fda-431c-97f4-d4e903508f16.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/bKNWGoBWZ74Ljx0tkCgWeU1SK50L_RkEYS-MzAj4hX0/rs:fit:1000:0:0/plain/upload/59fdaec6-8fda-431c-97f4-d4e903508f16.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/bKNWGoBWZ74Ljx0tkCgWeU1SK50L_RkEYS-MzAj4hX0/rs:fit:1000:0:0/plain/upload/59fdaec6-8fda-431c-97f4-d4e903508f16.jpg@jpg",
+              "genre": "GEEK METAL",
+              "country": "IRLANDE",
+              "facebookUrl": "https://facebook.com/MiracleOfSound",
+              "instagramUrl": "https://instagram.com/miracleofsound",
+              "youtubeUrl": "https://www.youtube.com/watch?v=y2q5R9HU7C0"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MISANTHROPE",
             "url": "https://hellfest.fr/artiste/misanthrope",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/j2te2jEpS4etwYdp9Su9BbogGT7rqJZQLLMbsLkSfcg/rs:fit:1000:0:0/plain/upload/512c6e1c-be7e-4cc6-9b0c-d46d968b2386.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/j2te2jEpS4etwYdp9Su9BbogGT7rqJZQLLMbsLkSfcg/rs:fit:1000:0:0/plain/upload/512c6e1c-be7e-4cc6-9b0c-d46d968b2386.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/j2te2jEpS4etwYdp9Su9BbogGT7rqJZQLLMbsLkSfcg/rs:fit:1000:0:0/plain/upload/512c6e1c-be7e-4cc6-9b0c-d46d968b2386.jpg@jpg",
+              "genre": "DEATH METAL PROGRESSIF",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/misanthrope.official",
+              "instagramUrl": "https://instagram.com/misanthrope.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=4g4sKotr8Pg"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MONKEYS ON MARS",
             "url": "https://hellfest.fr/artiste/monkeys-on-mars",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/54yCjJlkVlCS2yilmcrnrtK0-wJzTDOTbhfdY40ui4k/rs:fit:1000:0:0/plain/upload/c74e4d34-485f-4ef6-a445-1439d7ef760e.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/54yCjJlkVlCS2yilmcrnrtK0-wJzTDOTbhfdY40ui4k/rs:fit:1000:0:0/plain/upload/c74e4d34-485f-4ef6-a445-1439d7ef760e.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/54yCjJlkVlCS2yilmcrnrtK0-wJzTDOTbhfdY40ui4k/rs:fit:1000:0:0/plain/upload/c74e4d34-485f-4ef6-a445-1439d7ef760e.jpg@jpg",
+              "genre": "HEAVY PSYCHEDELIC",
+              "country": "FRANCE",
+              "instagramUrl": "https://instagram.com/monkeys.on.mars",
+              "youtubeUrl": "https://www.youtube.com/watch?v=nTywDH6lI2Q"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MONO",
@@ -4672,24 +4766,42 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/4MNr7ivKyvBZ5F8nvk9hkInNczIbtpTUm6dYQAjBltU/rs:fit:1000:0:0/plain/upload/9fd01971-94be-42a7-adfe-1c24991e4953.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/4MNr7ivKyvBZ5F8nvk9hkInNczIbtpTUm6dYQAjBltU/rs:fit:1000:0:0/plain/upload/9fd01971-94be-42a7-adfe-1c24991e4953.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_mono_dba7bcd9ac.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_mono_dba7bcd9ac.png",
+              "genre": "POST ROCK INSTRUMENTAL",
+              "country": "JAPON",
+              "facebookUrl": "https://facebook.com/monoofjapan",
+              "instagramUrl": "https://instagram.com/monoofjapan",
+              "youtubeUrl": "https://www.youtube.com/watch?v=k39o7_UaFpY"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MONOLORD",
             "url": "https://hellfest.fr/artiste/monolord",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/UTdtt-yOBaHUUmymkApON6Xn8NNzvzMLKAjzc9OR4jY/rs:fit:1000:0:0/plain/upload/0949e34e-d61d-4df8-80fd-0ed2ff012389.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/UTdtt-yOBaHUUmymkApON6Xn8NNzvzMLKAjzc9OR4jY/rs:fit:1000:0:0/plain/upload/0949e34e-d61d-4df8-80fd-0ed2ff012389.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/UTdtt-yOBaHUUmymkApON6Xn8NNzvzMLKAjzc9OR4jY/rs:fit:1000:0:0/plain/upload/0949e34e-d61d-4df8-80fd-0ed2ff012389.jpg@jpg",
+              "genre": "DOOM",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/monolordsweden",
+              "instagramUrl": "https://instagram.com/monolordofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=N-dfIpmX-xo"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MOONSPELL",
             "url": "https://hellfest.fr/artiste/moonspell",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/CJXIWg6v9lN4AAwyIZuLL4baCKpSk-CenxqyVkbfPwI/rs:fit:1000:0:0/plain/upload/b9a0ee90-818f-43b5-bff0-a2e8a48609d9.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/CJXIWg6v9lN4AAwyIZuLL4baCKpSk-CenxqyVkbfPwI/rs:fit:1000:0:0/plain/upload/b9a0ee90-818f-43b5-bff0-a2e8a48609d9.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/CJXIWg6v9lN4AAwyIZuLL4baCKpSk-CenxqyVkbfPwI/rs:fit:1000:0:0/plain/upload/b9a0ee90-818f-43b5-bff0-a2e8a48609d9.jpg@jpg",
+              "genre": "METAL GOTHIQUE",
+              "country": "PORTUGAL",
+              "facebookUrl": "https://facebook.com/moonspellband",
+              "instagramUrl": "https://instagram.com/moonspellofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=hLPVuLzlJPs"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MOTIONLESS IN WHITE",
@@ -4697,8 +4809,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/ej9OOqkWldrsJ53eEJ8_jooEW8vt_6520QNwkihlrq4/rs:fit:1000:0:0/plain/upload/88661c90-d36a-4dc8-9966-3972b4084193.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/ej9OOqkWldrsJ53eEJ8_jooEW8vt_6520QNwkihlrq4/rs:fit:1000:0:0/plain/upload/88661c90-d36a-4dc8-9966-3972b4084193.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_motionless_in_white_d868c5f89e.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_motionless_in_white_d868c5f89e.png",
+              "genre": "METALCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/motionlessinwhite",
+              "instagramUrl": "https://instagram.com/motionlessinwhite",
+              "youtubeUrl": "https://www.youtube.com/watch?v=OeRIoWmQA6k"
+            },
+            "profileCheckedOn": "2026-12-12"
           },
           {
             "name": "MÖTLEY CRÜE",
