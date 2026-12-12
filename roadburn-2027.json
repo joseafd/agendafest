@@ -2,7 +2,7 @@
   "version": 1,
   "edition": "roadburn-2027",
   "source": "https://roadburn.com/",
-  "checkedAt": "2026-12-11T00:35:04.568Z",
+  "checkedAt": "2026-12-12T00:47:20.117Z",
   "artists": [
     {
       "title": "A Hawk and a Hacksaw",
@@ -212,52 +212,7 @@
     }
   ],
   "changes": {
-    "artists": [
-      {
-        "title": "A Hawk and a Hacksaw",
-        "url": "https://roadburn.com/band/a-hawk-and-a-hacksaw"
-      },
-      {
-        "title": "Divide and Dissolve",
-        "url": "https://roadburn.com/band/divide-and-dissolve"
-      },
-      {
-        "title": "Erosion",
-        "url": "https://roadburn.com/band/erosion"
-      },
-      {
-        "title": "Hedonist",
-        "url": "https://roadburn.com/band/hedonist"
-      },
-      {
-        "title": "Karla Kvlt",
-        "url": "https://roadburn.com/band/karla-kvlt"
-      },
-      {
-        "title": "KILAT",
-        "url": "https://roadburn.com/band/kilat"
-      },
-      {
-        "title": "Maddie Ashman",
-        "url": "https://roadburn.com/band/maddie-ashman"
-      },
-      {
-        "title": "Munly J Munly",
-        "url": "https://roadburn.com/band/munly-j-munly"
-      },
-      {
-        "title": "Sandy Chamoun",
-        "url": "https://roadburn.com/band/sandy-chamoun"
-      },
-      {
-        "title": "TEST",
-        "url": "https://roadburn.com/band/test"
-      },
-      {
-        "title": "Wayfarer",
-        "url": "https://roadburn.com/band/wayfarer"
-      }
-    ],
+    "artists": [],
     "announcements": []
   }
 }
