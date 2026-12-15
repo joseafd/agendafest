@@ -5394,32 +5394,55 @@
             "url": "https://hellfest.fr/artiste/seth",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/B59xsRPhoq8gXt-rdKbS6P-hgFrw13WmKcIcjxDpbnY/rs:fit:1000:0:0/plain/upload/58e83416-2336-4507-b5df-6dee5949d4ba.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/B59xsRPhoq8gXt-rdKbS6P-hgFrw13WmKcIcjxDpbnY/rs:fit:1000:0:0/plain/upload/58e83416-2336-4507-b5df-6dee5949d4ba.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/B59xsRPhoq8gXt-rdKbS6P-hgFrw13WmKcIcjxDpbnY/rs:fit:1000:0:0/plain/upload/58e83416-2336-4507-b5df-6dee5949d4ba.jpg@jpg",
+              "genre": "BLACK METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/innomineseth",
+              "instagramUrl": "https://instagram.com/sethblackmetal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=WbB179PHAks"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SEVENDUST",
             "url": "https://hellfest.fr/artiste/sevendust",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/0iu5CAey_kQzyjwkCPPvGo0m5-VsoD1YVbu36BpFHNw/rs:fit:1000:0:0/plain/upload/af2ce973-cbe5-41a2-a0fa-d742882d27dc.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/0iu5CAey_kQzyjwkCPPvGo0m5-VsoD1YVbu36BpFHNw/rs:fit:1000:0:0/plain/upload/af2ce973-cbe5-41a2-a0fa-d742882d27dc.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/0iu5CAey_kQzyjwkCPPvGo0m5-VsoD1YVbu36BpFHNw/rs:fit:1000:0:0/plain/upload/af2ce973-cbe5-41a2-a0fa-d742882d27dc.jpg@jpg",
+              "genre": "NU METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/sevendustofficial",
+              "instagramUrl": "https://instagram.com/sevendustofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=6mHugmtnsiI"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SHOWING TEETH",
             "url": "https://hellfest.fr/artiste/showing-teeth",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/qMQmeR8qdnjzpg6gNqouj6hDgZBmHK3FZk6lXMZk3-E/rs:fit:1000:0:0/plain/upload/ba79bbd2-a3ab-47a2-ab0b-dc70cf484c03.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/qMQmeR8qdnjzpg6gNqouj6hDgZBmHK3FZk6lXMZk3-E/rs:fit:1000:0:0/plain/upload/ba79bbd2-a3ab-47a2-ab0b-dc70cf484c03.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/qMQmeR8qdnjzpg6gNqouj6hDgZBmHK3FZk6lXMZk3-E/rs:fit:1000:0:0/plain/upload/ba79bbd2-a3ab-47a2-ab0b-dc70cf484c03.jpg@jpg",
+              "genre": "METALCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/showingteeth",
+              "instagramUrl": "https://instagram.com/showing.teeth",
+              "youtubeUrl": "https://www.youtube.com/watch?v=vI7Odq9grfk"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SHUTDOWN",
             "url": "https://hellfest.fr/artiste/shutdown",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/dxLYlLxGLDNZ7EpK3zLsIeWFLest8tGONibdY3lq6rg/rs:fit:1000:0:0/plain/upload/19418d4b-bd13-4f1d-bb46-71bb0f9740ee.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/dxLYlLxGLDNZ7EpK3zLsIeWFLest8tGONibdY3lq6rg/rs:fit:1000:0:0/plain/upload/19418d4b-bd13-4f1d-bb46-71bb0f9740ee.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/dxLYlLxGLDNZ7EpK3zLsIeWFLest8tGONibdY3lq6rg/rs:fit:1000:0:0/plain/upload/19418d4b-bd13-4f1d-bb46-71bb0f9740ee.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/shutdownnyhc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=5UtTHiTUbTk"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SICK OF IT ALL",
@@ -5427,24 +5450,42 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/TyNQCjO2iYVmif1cJpVf8O9izRqXMMfE6FpNHg-t3K0/rs:fit:1000:0:0/plain/upload/0fa28066-a990-4e01-a5d8-5cda4068908b.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/TyNQCjO2iYVmif1cJpVf8O9izRqXMMfE6FpNHg-t3K0/rs:fit:1000:0:0/plain/upload/0fa28066-a990-4e01-a5d8-5cda4068908b.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_sick_of_it_all_44e528914d.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_sick_of_it_all_44e528914d.png",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/sickofitallny",
+              "instagramUrl": "https://instagram.com/sickofitallnyc",
+              "youtubeUrl": "https://www.youtube.com/watch?v=x_Fe-UdPvoU"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SIGH",
             "url": "https://hellfest.fr/artiste/sigh",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/HEXmNeDh9yDFQ_1G9BArzsxN_wpQoLGxHKSvIqbGYDA/rs:fit:1000:0:0/plain/upload/094e1f13-24eb-4a2f-a7a7-2c26b9aef45b.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/HEXmNeDh9yDFQ_1G9BArzsxN_wpQoLGxHKSvIqbGYDA/rs:fit:1000:0:0/plain/upload/094e1f13-24eb-4a2f-a7a7-2c26b9aef45b.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/HEXmNeDh9yDFQ_1G9BArzsxN_wpQoLGxHKSvIqbGYDA/rs:fit:1000:0:0/plain/upload/094e1f13-24eb-4a2f-a7a7-2c26b9aef45b.jpg@jpg",
+              "genre": "AVANT-GARDE",
+              "country": "JAPON",
+              "facebookUrl": "https://facebook.com/227550909275",
+              "instagramUrl": "https://instagram.com/sighofficialjapan",
+              "youtubeUrl": "https://www.youtube.com/watch?v=C6ldkEzbH1o"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SILVER DUST",
             "url": "https://hellfest.fr/artiste/silver-dust",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/XPOpMbKnEdsM4BZtesz0ZBwaoSqoOXukiDZEsWUOXDE/rs:fit:1000:0:0/plain/upload/507c602c-93c3-42f2-81b0-16bd68b670c5.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/XPOpMbKnEdsM4BZtesz0ZBwaoSqoOXukiDZEsWUOXDE/rs:fit:1000:0:0/plain/upload/507c602c-93c3-42f2-81b0-16bd68b670c5.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/XPOpMbKnEdsM4BZtesz0ZBwaoSqoOXukiDZEsWUOXDE/rs:fit:1000:0:0/plain/upload/507c602c-93c3-42f2-81b0-16bd68b670c5.jpg@jpg",
+              "genre": "METAL GOTHIQUE",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/SilverDustOnline",
+              "instagramUrl": "https://instagram.com/silverdust_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=UfGz9903VLc"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SIMPLE PLAN",
@@ -5452,24 +5493,40 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/i3fU-OSBBuqGNci6gwfbv8U6bZR0BimK8gkWaPVbq9E/rs:fit:1000:0:0/plain/upload/3564075c-4175-484d-a171-b38c1e5287e6.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/i3fU-OSBBuqGNci6gwfbv8U6bZR0BimK8gkWaPVbq9E/rs:fit:1000:0:0/plain/upload/3564075c-4175-484d-a171-b38c1e5287e6.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_simple_plan_c48b8c962d.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_simple_plan_c48b8c962d.png",
+              "genre": "POP PUNK",
+              "country": "CANADA",
+              "facebookUrl": "https://facebook.com/simpleplan",
+              "instagramUrl": "https://instagram.com/simpleplan",
+              "youtubeUrl": "https://www.youtube.com/watch?v=B4ngPxPhST8"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SINISTER 90",
             "url": "https://hellfest.fr/artiste/sinister-90",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Xm55eD1hcS2Bvbb3IK3r86oWhWfd_aOb2JDXjxeHEJM/rs:fit:1000:0:0/plain/upload/74f30331-5acb-4f5f-862a-bb314bf86c19.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/Xm55eD1hcS2Bvbb3IK3r86oWhWfd_aOb2JDXjxeHEJM/rs:fit:1000:0:0/plain/upload/74f30331-5acb-4f5f-862a-bb314bf86c19.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/Xm55eD1hcS2Bvbb3IK3r86oWhWfd_aOb2JDXjxeHEJM/rs:fit:1000:0:0/plain/upload/74f30331-5acb-4f5f-862a-bb314bf86c19.jpg@jpg",
+              "genre": "DEATH METAL",
+              "country": "PAYS-BAS",
+              "facebookUrl": "https://facebook.com/14162294410",
+              "instagramUrl": "https://instagram.com/sinister_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=CYKoKR9kBiY"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SKINHEAD",
             "url": "https://hellfest.fr/artiste/skinhead",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/D0zK4WNfHIzcg-2SPfXH6e5RvUEfYPQkbO_G58GXakM/rs:fit:1000:0:0/plain/upload/ab400e72-e4a1-4327-b08e-74ac7db17270.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/D0zK4WNfHIzcg-2SPfXH6e5RvUEfYPQkbO_G58GXakM/rs:fit:1000:0:0/plain/upload/ab400e72-e4a1-4327-b08e-74ac7db17270.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/D0zK4WNfHIzcg-2SPfXH6e5RvUEfYPQkbO_G58GXakM/rs:fit:1000:0:0/plain/upload/ab400e72-e4a1-4327-b08e-74ac7db17270.jpg@jpg",
+              "genre": "PUNK",
+              "country": "USA",
+              "youtubeUrl": "https://www.youtube.com/watch?v=JkU_2NhUPus"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SLASH",
@@ -5477,8 +5534,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/RnEiFPmkshti50BsVpEYQuxx51rEWdx9x7tDMK3eG6s/rs:fit:1000:0:0/plain/upload/add7b1c2-7733-49b1-9264-287bad6a8e75.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/RnEiFPmkshti50BsVpEYQuxx51rEWdx9x7tDMK3eG6s/rs:fit:1000:0:0/plain/upload/add7b1c2-7733-49b1-9264-287bad6a8e75.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_slash_3070c8e521.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_slash_3070c8e521.png",
+              "genre": "HARD ROCK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/slash",
+              "instagramUrl": "https://instagram.com/slash",
+              "youtubeUrl": "https://www.youtube.com/watch?v=DjWzLqvOiMY"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SLOMOSA",
@@ -5486,8 +5549,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/isCXe50VRvRzqTFJAC7bXOjIhJ2DfTVulnbMRaSA4Fs/rs:fit:1000:0:0/plain/upload/16004056-9a3f-463d-9067-d3ec2b59f64d.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/isCXe50VRvRzqTFJAC7bXOjIhJ2DfTVulnbMRaSA4Fs/rs:fit:1000:0:0/plain/upload/16004056-9a3f-463d-9067-d3ec2b59f64d.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_slomosa_56cfc28baa.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_slomosa_56cfc28baa.png",
+              "genre": "STONER",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/slomosaband",
+              "instagramUrl": "https://instagram.com/slomosa",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Y9v6PAJCiLI"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SÓLSTAFIR",
@@ -5495,8 +5564,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/pBBIf4GJX_kqYKKafLyA6-U4KLNPGYWCmI1BrXGDO3s/rs:fit:1000:0:0/plain/upload/f195031b-eb63-4ba6-96f3-ff9ab84a83f8.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/pBBIf4GJX_kqYKKafLyA6-U4KLNPGYWCmI1BrXGDO3s/rs:fit:1000:0:0/plain/upload/f195031b-eb63-4ba6-96f3-ff9ab84a83f8.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_solstafir_2fbc9a4036.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_solstafir_2fbc9a4036.png",
+              "genre": "POST METAL",
+              "country": "ISLANDE",
+              "facebookUrl": "https://facebook.com/solstafirice",
+              "instagramUrl": "https://instagram.com/solstafir_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=qlDOokjBApo"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SPEED",
@@ -5504,16 +5579,28 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/n8LKRpnb3gBWzETeG8wUz9j6UKjP0hFm94-HVc98fno/rs:fit:1000:0:0/plain/upload/e87e0a30-dc49-4a65-abb7-2c1b35f01a73.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/n8LKRpnb3gBWzETeG8wUz9j6UKjP0hFm94-HVc98fno/rs:fit:1000:0:0/plain/upload/e87e0a30-dc49-4a65-abb7-2c1b35f01a73.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_speed_627ec66141.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_speed_627ec66141.png",
+              "genre": "HARDCORE",
+              "country": "AUSTRALIE",
+              "facebookUrl": "https://facebook.com/gangcalledspeed",
+              "instagramUrl": "https://instagram.com/gangcalledspeed",
+              "youtubeUrl": "https://www.youtube.com/watch?v=OO4TZcWDUO0"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SPLEEN",
             "url": "https://hellfest.fr/artiste/spleen",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/kx2oIegQCfO1uzR7pFLjkZIK9lLjUXMOiK4jTL_Na0o/rs:fit:1000:0:0/plain/upload/82047439-422b-4f03-bf72-163c645f45af.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/kx2oIegQCfO1uzR7pFLjkZIK9lLjUXMOiK4jTL_Na0o/rs:fit:1000:0:0/plain/upload/82047439-422b-4f03-bf72-163c645f45af.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/kx2oIegQCfO1uzR7pFLjkZIK9lLjUXMOiK4jTL_Na0o/rs:fit:1000:0:0/plain/upload/82047439-422b-4f03-bf72-163c645f45af.jpg@jpg",
+              "genre": "METALCORE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/spleencvlt",
+              "instagramUrl": "https://instagram.com/spleencvlt",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ATTSLm9IjbQ"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "STAIND",
@@ -5521,40 +5608,67 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/tW_duo1cz7VAt5Fs_dpQYTYaTPYwK23QHVF1cjH4KhU/rs:fit:1000:0:0/plain/upload/b299fc66-3a06-43c2-b70a-96044886bdf7.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/tW_duo1cz7VAt5Fs_dpQYTYaTPYwK23QHVF1cjH4KhU/rs:fit:1000:0:0/plain/upload/b299fc66-3a06-43c2-b70a-96044886bdf7.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_staind_c20d9c438c.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_staind_c20d9c438c.png",
+              "genre": "METAL ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/Staind",
+              "youtubeUrl": "https://www.youtube.com/watch?v=CiMMFk5PhaU"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "STATIC DRESS",
             "url": "https://hellfest.fr/artiste/static-dress",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/lWhqvoU9_lP3hXxjUhNRedowEKa_r7UDQzJ8idKnbmA/rs:fit:1000:0:0/plain/upload/9459aeef-15d6-44ee-82c3-49cec699a0ce.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/lWhqvoU9_lP3hXxjUhNRedowEKa_r7UDQzJ8idKnbmA/rs:fit:1000:0:0/plain/upload/9459aeef-15d6-44ee-82c3-49cec699a0ce.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/lWhqvoU9_lP3hXxjUhNRedowEKa_r7UDQzJ8idKnbmA/rs:fit:1000:0:0/plain/upload/9459aeef-15d6-44ee-82c3-49cec699a0ce.jpg@jpg",
+              "genre": "POST HARDCORE",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/staticdress",
+              "instagramUrl": "https://instagram.com/staticdress",
+              "youtubeUrl": "https://www.youtube.com/watch?v=t7AIL1PGB4Y"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "STATIC-X",
             "url": "https://hellfest.fr/artiste/static-x",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/yeILKd-BniLNT14DOEANGtQP9Rsor8wR33kggYr7DCg/rs:fit:1000:0:0/plain/upload/41939192-95c5-4838-a51c-e3a2cac31e8c.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/yeILKd-BniLNT14DOEANGtQP9Rsor8wR33kggYr7DCg/rs:fit:1000:0:0/plain/upload/41939192-95c5-4838-a51c-e3a2cac31e8c.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/yeILKd-BniLNT14DOEANGtQP9Rsor8wR33kggYr7DCg/rs:fit:1000:0:0/plain/upload/41939192-95c5-4838-a51c-e3a2cac31e8c.jpg@jpg",
+              "genre": "NU METAL INDUS",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/staticx",
+              "instagramUrl": "https://instagram.com/staticxofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=oq_M1EY1Ei8"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "STINKY TOYS",
             "url": "https://hellfest.fr/artiste/stinky-toys",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/pEeCphqik4oDBh35iYk1RuzXuIelouGhxdsZrF9f2Cg/rs:fit:1000:0:0/plain/upload/9c0d89ed-6cdc-4b58-97ba-2ec2ee973cd1.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/pEeCphqik4oDBh35iYk1RuzXuIelouGhxdsZrF9f2Cg/rs:fit:1000:0:0/plain/upload/9c0d89ed-6cdc-4b58-97ba-2ec2ee973cd1.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/pEeCphqik4oDBh35iYk1RuzXuIelouGhxdsZrF9f2Cg/rs:fit:1000:0:0/plain/upload/9c0d89ed-6cdc-4b58-97ba-2ec2ee973cd1.jpg@jpg",
+              "genre": "PUNK ROCK",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/StinkyToys",
+              "youtubeUrl": "https://www.youtube.com/watch?v=kcqT2Kicsbo"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SUNAMI",
             "url": "https://hellfest.fr/artiste/sunami",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/T2cZWrtP0FRXbQIDXQjt0-woi5kRojYbdT8aEfK1XII/rs:fit:1000:0:0/plain/upload/0dd4312d-973e-4432-844b-22fb73c6e697.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/T2cZWrtP0FRXbQIDXQjt0-woi5kRojYbdT8aEfK1XII/rs:fit:1000:0:0/plain/upload/0dd4312d-973e-4432-844b-22fb73c6e697.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/T2cZWrtP0FRXbQIDXQjt0-woi5kRojYbdT8aEfK1XII/rs:fit:1000:0:0/plain/upload/0dd4312d-973e-4432-844b-22fb73c6e697.jpg@jpg",
+              "genre": "HARDCORE BEATDOWN",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/sunami.408",
+              "youtubeUrl": "https://www.youtube.com/watch?v=5dXP2XIPUEc"
+            },
+            "profileCheckedOn": "2026-12-15"
           },
           {
             "name": "SUPERSOBRE",
