@@ -5954,16 +5954,28 @@
             "url": "https://hellfest.fr/artiste/truck-violence",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/gRS-4nSP6OS4YPn8L7ZQ3QrySzcvZPh8h-_BJwYs3Hw/rs:fit:1000:0:0/plain/upload/5f80937f-426b-480e-8077-2693758454cb.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/gRS-4nSP6OS4YPn8L7ZQ3QrySzcvZPh8h-_BJwYs3Hw/rs:fit:1000:0:0/plain/upload/5f80937f-426b-480e-8077-2693758454cb.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/gRS-4nSP6OS4YPn8L7ZQ3QrySzcvZPh8h-_BJwYs3Hw/rs:fit:1000:0:0/plain/upload/5f80937f-426b-480e-8077-2693758454cb.jpg@jpg",
+              "genre": "FOLK HARDCORE",
+              "country": "CANADA",
+              "facebookUrl": "https://facebook.com/truckviolence",
+              "instagramUrl": "https://instagram.com/truckviolence",
+              "youtubeUrl": "https://www.youtube.com/watch?v=XkLG5OolBdk"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TSS",
             "url": "https://hellfest.fr/artiste/tss",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/WRSz4-va-Nxq919HI8RA2FlEoglNPSVHyGr17s-ZrJ0/rs:fit:1000:0:0/plain/upload/1f1f8eea-9256-42d2-a1b5-2f66dec95188.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/WRSz4-va-Nxq919HI8RA2FlEoglNPSVHyGr17s-ZrJ0/rs:fit:1000:0:0/plain/upload/1f1f8eea-9256-42d2-a1b5-2f66dec95188.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/WRSz4-va-Nxq919HI8RA2FlEoglNPSVHyGr17s-ZrJ0/rs:fit:1000:0:0/plain/upload/1f1f8eea-9256-42d2-a1b5-2f66dec95188.jpg@jpg",
+              "genre": "EMOROCK ALTERNATIF",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/TheSundaySadness",
+              "instagramUrl": "https://instagram.com/thesundaysadness",
+              "youtubeUrl": "https://www.youtube.com/watch?v=EBAdqbbioZ8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TURNSTILE",
@@ -5971,8 +5983,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Q7dY8w3s9kwx9Y1gqoUK2dkILSfiQMSac83695XX8JA/rs:fit:1000:0:0/plain/upload/902d8647-51ab-4881-81da-c0f2beecd096.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/Q7dY8w3s9kwx9Y1gqoUK2dkILSfiQMSac83695XX8JA/rs:fit:1000:0:0/plain/upload/902d8647-51ab-4881-81da-c0f2beecd096.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_turnstile_6b6e999864.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_turnstile_6b6e999864.png",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/turnstilehc",
+              "instagramUrl": "https://instagram.com/turnstileluvconnection",
+              "youtubeUrl": "https://www.youtube.com/watch?v=-4PqfyMA968"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "U.D.O",
@@ -5980,16 +5998,27 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/amKYQ-V_HZnAJIvdf6I49tREscZDdiiSIxfwZPghs6Q/rs:fit:1000:0:0/plain/upload/851f72c1-1dac-4066-9d3e-3e627fb0cd81.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/amKYQ-V_HZnAJIvdf6I49tREscZDdiiSIxfwZPghs6Q/rs:fit:1000:0:0/plain/upload/851f72c1-1dac-4066-9d3e-3e627fb0cd81.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_udo_fb875edd8f.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_udo_fb875edd8f.png",
+              "genre": "HEAVY METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/udoonline",
+              "instagramUrl": "https://instagram.com/u.d.o.official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=3UR2iGAh05E"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VED BUENS ENDE",
             "url": "https://hellfest.fr/artiste/ved-buens-ende",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/RKZBeKSSTPa0TV9CNVsUTk3VWcmwIxP-JbOI8hj2Yn8/rs:fit:1000:0:0/plain/upload/8c01e742-d95d-43c9-9b1c-887dfa5d1fc9.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/RKZBeKSSTPa0TV9CNVsUTk3VWcmwIxP-JbOI8hj2Yn8/rs:fit:1000:0:0/plain/upload/8c01e742-d95d-43c9-9b1c-887dfa5d1fc9.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/RKZBeKSSTPa0TV9CNVsUTk3VWcmwIxP-JbOI8hj2Yn8/rs:fit:1000:0:0/plain/upload/8c01e742-d95d-43c9-9b1c-887dfa5d1fc9.jpg@jpg",
+              "genre": "AVANT-GARDE",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/vedbuensende1",
+              "youtubeUrl": "https://www.youtube.com/watch?v=DKSUrRPnXis"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VENOM",
@@ -5997,20 +6026,33 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/AZhlQuQPQzgwYhCM8HstHt0KY4X6WVlfrbpSTqVu8gU/rs:fit:1000:0:0/plain/upload/1476455b-29fb-4172-a5ca-173a020d66a1.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/AZhlQuQPQzgwYhCM8HstHt0KY4X6WVlfrbpSTqVu8gU/rs:fit:1000:0:0/plain/upload/1476455b-29fb-4172-a5ca-173a020d66a1.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_venom_43fc7df464.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_venom_43fc7df464.png",
+              "genre": "HEAVY METAL",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/officialvenomband",
+              "instagramUrl": "https://instagram.com/venom_band_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=VfI2dNWp7p0"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VERDUN",
             "url": "https://hellfest.fr/artiste/verdun",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/I00Wie-2S_g0R79fzBF0eH3kzNOp5PoekHTKc387GHc/rs:fit:1000:0:0/plain/upload/65ce1c2e-3d4f-424e-8bce-b62bb95a810d.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/I00Wie-2S_g0R79fzBF0eH3kzNOp5PoekHTKc387GHc/rs:fit:1000:0:0/plain/upload/65ce1c2e-3d4f-424e-8bce-b62bb95a810d.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/I00Wie-2S_g0R79fzBF0eH3kzNOp5PoekHTKc387GHc/rs:fit:1000:0:0/plain/upload/65ce1c2e-3d4f-424e-8bce-b62bb95a810d.jpg@jpg",
+              "genre": "SLUDGE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/weareverdun",
+              "instagramUrl": "https://instagram.com/we_are_verdun",
+              "youtubeUrl": "https://www.youtube.com/watch?v=gFCcZVfhQpc"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VERY SPECIAL GUEST",
-            "url": "https://hellfest.fr/artiste/very-special-guest"
+            "url": "https://hellfest.fr/artiste/very-special-guest",
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VIAGRA BOYS",
@@ -6018,64 +6060,108 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/GqVjOJ-Q-Ncxli2w1xUzcyZl7POHEce_BFjue8T6A0Q/rs:fit:1000:0:0/plain/upload/f4042d2f-c515-4d10-bcbb-393ee5db07b0.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/GqVjOJ-Q-Ncxli2w1xUzcyZl7POHEce_BFjue8T6A0Q/rs:fit:1000:0:0/plain/upload/f4042d2f-c515-4d10-bcbb-393ee5db07b0.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_viagra_boys_621c95d66f.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_viagra_boys_621c95d66f.png",
+              "genre": "POST PUNK",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/viagraboys",
+              "instagramUrl": "https://instagram.com/viagraboys",
+              "youtubeUrl": "https://www.youtube.com/watch?v=BFhMRvnj0n4"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VINDICTA",
             "url": "https://hellfest.fr/artiste/vindicta",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Ej3J5mCqMGhx5HCjVnLvIamlpYnI9XGZhCBQ8yY15BY/rs:fit:1000:0:0/plain/upload/91048ad7-17e9-4e95-9b00-64191b4821eb.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/Ej3J5mCqMGhx5HCjVnLvIamlpYnI9XGZhCBQ8yY15BY/rs:fit:1000:0:0/plain/upload/91048ad7-17e9-4e95-9b00-64191b4821eb.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/Ej3J5mCqMGhx5HCjVnLvIamlpYnI9XGZhCBQ8yY15BY/rs:fit:1000:0:0/plain/upload/91048ad7-17e9-4e95-9b00-64191b4821eb.jpg@jpg",
+              "genre": "HEAVY METAL",
+              "country": "ITALIE",
+              "facebookUrl": "https://facebook.com/officialvindictaband",
+              "instagramUrl": "https://instagram.com/officialvindicta",
+              "youtubeUrl": "https://www.youtube.com/watch?v=J4xnP2K4Bjw"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VIO-LENCE",
             "url": "https://hellfest.fr/artiste/vio-lence",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/NszIK5KZR-jUG0R7ZJgB73MoaRhpJcYYZ-t51PiRLd0/rs:fit:1000:0:0/plain/upload/ed7ba982-8f0d-4e3e-b70c-1b7759c08566.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/NszIK5KZR-jUG0R7ZJgB73MoaRhpJcYYZ-t51PiRLd0/rs:fit:1000:0:0/plain/upload/ed7ba982-8f0d-4e3e-b70c-1b7759c08566.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/NszIK5KZR-jUG0R7ZJgB73MoaRhpJcYYZ-t51PiRLd0/rs:fit:1000:0:0/plain/upload/ed7ba982-8f0d-4e3e-b70c-1b7759c08566.jpg@jpg",
+              "genre": "THRASH METAL",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/vioofficialpage",
+              "instagramUrl": "https://instagram.com/vio_lence_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=NvE_1rOofgc"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VIOLENT VIRA",
             "url": "https://hellfest.fr/artiste/violent-vira",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/yp6VYNq5xN9Z_cSbO6DQuxhCdkKLSCeyUBMpjwswjj8/rs:fit:1000:0:0/plain/upload/c1c6806a-26a0-4b8c-b1a5-9adbbf9609b2.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/yp6VYNq5xN9Z_cSbO6DQuxhCdkKLSCeyUBMpjwswjj8/rs:fit:1000:0:0/plain/upload/c1c6806a-26a0-4b8c-b1a5-9adbbf9609b2.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/yp6VYNq5xN9Z_cSbO6DQuxhCdkKLSCeyUBMpjwswjj8/rs:fit:1000:0:0/plain/upload/c1c6806a-26a0-4b8c-b1a5-9adbbf9609b2.jpg@jpg",
+              "genre": "METAL ALTERNATIF",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/violentvira",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Rp-iKUrFDos"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VITRIOL",
             "url": "https://hellfest.fr/artiste/vitriol",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/r5MH9gm-PoBq3Hhw0-HNZ2gdM94pRi5imnV1XLne-6I/rs:fit:1000:0:0/plain/upload/7eed6dd7-4fc3-4e57-b012-0ed923ab66b1.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/r5MH9gm-PoBq3Hhw0-HNZ2gdM94pRi5imnV1XLne-6I/rs:fit:1000:0:0/plain/upload/7eed6dd7-4fc3-4e57-b012-0ed923ab66b1.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/r5MH9gm-PoBq3Hhw0-HNZ2gdM94pRi5imnV1XLne-6I/rs:fit:1000:0:0/plain/upload/7eed6dd7-4fc3-4e57-b012-0ed923ab66b1.jpg@jpg",
+              "genre": "DEATH METAL TECHNIQUE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/vitriolwarfare",
+              "instagramUrl": "https://instagram.com/vitriolwarfare",
+              "youtubeUrl": "https://www.youtube.com/watch?v=gXFetvmGQrE"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "VOID",
             "url": "https://hellfest.fr/artiste/void",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/TdO1rHLoLWpW0Gqv2duZ3eS16Yud4xSp0d0eIGFs7WM/rs:fit:1000:0:0/plain/upload/fc823dc5-0472-487e-ba45-7a3f30129574.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/TdO1rHLoLWpW0Gqv2duZ3eS16Yud4xSp0d0eIGFs7WM/rs:fit:1000:0:0/plain/upload/fc823dc5-0472-487e-ba45-7a3f30129574.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/TdO1rHLoLWpW0Gqv2duZ3eS16Yud4xSp0d0eIGFs7WM/rs:fit:1000:0:0/plain/upload/fc823dc5-0472-487e-ba45-7a3f30129574.jpg@jpg",
+              "genre": "THRASH METAL",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/void_lafayette",
+              "youtubeUrl": "https://www.youtube.com/watch?v=0S8eR84Eaic"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WALLS OF JERICHO",
             "url": "https://hellfest.fr/artiste/walls-of-jericho",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/vVNxkC6M5VHSQTNcPxdayLWzDBlxJs1Vrnvci6YJjvc/rs:fit:1000:0:0/plain/upload/a24ed3cf-f6fe-4f7b-967d-76c601cc6cf1.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/vVNxkC6M5VHSQTNcPxdayLWzDBlxJs1Vrnvci6YJjvc/rs:fit:1000:0:0/plain/upload/a24ed3cf-f6fe-4f7b-967d-76c601cc6cf1.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/vVNxkC6M5VHSQTNcPxdayLWzDBlxJs1Vrnvci6YJjvc/rs:fit:1000:0:0/plain/upload/a24ed3cf-f6fe-4f7b-967d-76c601cc6cf1.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/WallsofJericho",
+              "instagramUrl": "https://instagram.com/wojofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=Fo79kDjDQzk"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WARZONE",
             "url": "https://hellfest.fr/artiste/warzone",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/Bxl9HDW_Khl4wTXAycMr6TYapszx6KUkcuMU1W-TYjE/rs:fit:1000:0:0/plain/upload/b8a70290-364e-403e-b945-459e8857fc67.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/Bxl9HDW_Khl4wTXAycMr6TYapszx6KUkcuMU1W-TYjE/rs:fit:1000:0:0/plain/upload/b8a70290-364e-403e-b945-459e8857fc67.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/Bxl9HDW_Khl4wTXAycMr6TYapszx6KUkcuMU1W-TYjE/rs:fit:1000:0:0/plain/upload/b8a70290-364e-403e-b945-459e8857fc67.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "youtubeUrl": "https://www.youtube.com/watch?v=3PPANEgny8A"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WATAIN",
@@ -6083,32 +6169,56 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/C4mA2VB176T0S0VHl_9ivqChi-6vhqL6cQBAMwW27F4/rs:fit:1000:0:0/plain/upload/2abe0943-8e3c-4aeb-8009-0451af87b8ca.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/C4mA2VB176T0S0VHl_9ivqChi-6vhqL6cQBAMwW27F4/rs:fit:1000:0:0/plain/upload/2abe0943-8e3c-4aeb-8009-0451af87b8ca.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_watain_54c7d325d4.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_watain_54c7d325d4.png",
+              "genre": "BLACK METAL",
+              "country": "SUEDE",
+              "facebookUrl": "https://facebook.com/watainofficial",
+              "instagramUrl": "https://instagram.com/watainofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=u-bNl58mAY8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WE LOST THE SEA",
             "url": "https://hellfest.fr/artiste/we-lost-the-sea",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/O2fyuK1OKb9fqr2PVNs2LjD7qZAS_XVq45aZbvyi4xo/rs:fit:1000:0:0/plain/upload/d36d3b30-96ff-41e2-99e6-29df5f374db0.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/O2fyuK1OKb9fqr2PVNs2LjD7qZAS_XVq45aZbvyi4xo/rs:fit:1000:0:0/plain/upload/d36d3b30-96ff-41e2-99e6-29df5f374db0.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/O2fyuK1OKb9fqr2PVNs2LjD7qZAS_XVq45aZbvyi4xo/rs:fit:1000:0:0/plain/upload/d36d3b30-96ff-41e2-99e6-29df5f374db0.jpg@jpg",
+              "genre": "POST ROCK INSTRUMENTAL",
+              "country": "AUSTRALIE",
+              "facebookUrl": "https://facebook.com/welostthesea",
+              "instagramUrl": "https://instagram.com/welostthesea",
+              "youtubeUrl": "https://www.youtube.com/watch?v=SbFPwdcFHGQ"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WITCH FEVER",
             "url": "https://hellfest.fr/artiste/witch-fever",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/A2IZfOUvtRwPek-U6gQptEtfqD5YCPRdMekLxY1eGfc/rs:fit:1000:0:0/plain/upload/02b20e31-a14a-43a0-b994-f5e75223cede.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/A2IZfOUvtRwPek-U6gQptEtfqD5YCPRdMekLxY1eGfc/rs:fit:1000:0:0/plain/upload/02b20e31-a14a-43a0-b994-f5e75223cede.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/A2IZfOUvtRwPek-U6gQptEtfqD5YCPRdMekLxY1eGfc/rs:fit:1000:0:0/plain/upload/02b20e31-a14a-43a0-b994-f5e75223cede.jpg@jpg",
+              "genre": "DOOM PUNK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/witchfever",
+              "instagramUrl": "https://instagram.com/witchfever",
+              "youtubeUrl": "https://www.youtube.com/watch?v=LIyl9Ka83sI"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WITCHES",
             "url": "https://hellfest.fr/artiste/witches",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/HCpHl0gQVjxritMyzfPVTKeTwb_Dl0AVLOMPcoym6tU/rs:fit:1000:0:0/plain/upload/4a4e26b7-2518-4259-b371-081d5a658027.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/HCpHl0gQVjxritMyzfPVTKeTwb_Dl0AVLOMPcoym6tU/rs:fit:1000:0:0/plain/upload/4a4e26b7-2518-4259-b371-081d5a658027.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/HCpHl0gQVjxritMyzfPVTKeTwb_Dl0AVLOMPcoym6tU/rs:fit:1000:0:0/plain/upload/4a4e26b7-2518-4259-b371-081d5a658027.jpg@jpg",
+              "genre": "THRASH DEATH METAL",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/witches.fr",
+              "instagramUrl": "https://instagram.com/witches.fr",
+              "youtubeUrl": "https://www.youtube.com/watch?v=v35O2h44SBg"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "WITCHORIOUS",
