@@ -5675,24 +5675,39 @@
             "url": "https://hellfest.fr/artiste/supersobre",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/BjlyM6umRLQ72RnTaA1YsMcdWET5ltVi-q5n3lmlaNY/rs:fit:1000:0:0/plain/upload/5684aa99-3155-41e6-a37d-2c5f515b247a.png@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/BjlyM6umRLQ72RnTaA1YsMcdWET5ltVi-q5n3lmlaNY/rs:fit:1000:0:0/plain/upload/5684aa99-3155-41e6-a37d-2c5f515b247a.png@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/BjlyM6umRLQ72RnTaA1YsMcdWET5ltVi-q5n3lmlaNY/rs:fit:1000:0:0/plain/upload/5684aa99-3155-41e6-a37d-2c5f515b247a.png@jpg",
+              "genre": "POST PUNK",
+              "country": "FRANCE"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "SVARTTJERN",
             "url": "https://hellfest.fr/artiste/svarttjern",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/mwsB_2GhNQ9W2HaTbBt9848DCV0HA99z4BF_QB_Q85U/rs:fit:1000:0:0/plain/upload/afc4e1a2-08c0-4d05-a690-c734047d7825.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/mwsB_2GhNQ9W2HaTbBt9848DCV0HA99z4BF_QB_Q85U/rs:fit:1000:0:0/plain/upload/afc4e1a2-08c0-4d05-a690-c734047d7825.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/mwsB_2GhNQ9W2HaTbBt9848DCV0HA99z4BF_QB_Q85U/rs:fit:1000:0:0/plain/upload/afc4e1a2-08c0-4d05-a690-c734047d7825.jpg@jpg",
+              "genre": "BLACK METAL",
+              "country": "NORVEGE",
+              "facebookUrl": "https://facebook.com/svarttjern",
+              "instagramUrl": "https://instagram.com/svarttjernofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=AZNziX5sL_k"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "SWALLOW THE SUN",
             "url": "https://hellfest.fr/artiste/swallow-the-sun",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/bOilYt2SYN18cTBqhhPT_RWdbaasINHiYC2li7CSZSg/rs:fit:1000:0:0/plain/upload/2f56ad97-56a9-41c8-a579-d3a956e06070.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/bOilYt2SYN18cTBqhhPT_RWdbaasINHiYC2li7CSZSg/rs:fit:1000:0:0/plain/upload/2f56ad97-56a9-41c8-a579-d3a956e06070.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/bOilYt2SYN18cTBqhhPT_RWdbaasINHiYC2li7CSZSg/rs:fit:1000:0:0/plain/upload/2f56ad97-56a9-41c8-a579-d3a956e06070.jpg@jpg",
+              "genre": "DEATH DOOM",
+              "country": "FINLANDE",
+              "facebookUrl": "https://facebook.com/swallowthesun",
+              "instagramUrl": "https://instagram.com/swallowthesunofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=yq5Ho6NkqH8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "SYMPHONY X",
@@ -5700,8 +5715,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/IX2S5irzXA5AXiRxrdt5cfkHCcFoUfOZQ6CvYgVygms/rs:fit:1000:0:0/plain/upload/0469d5c9-4851-4048-9f01-94ca0fe206b9.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/IX2S5irzXA5AXiRxrdt5cfkHCcFoUfOZQ6CvYgVygms/rs:fit:1000:0:0/plain/upload/0469d5c9-4851-4048-9f01-94ca0fe206b9.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_symphony_x_11ceac0c6d.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_symphony_x_11ceac0c6d.png",
+              "genre": "METAL PROGRESSIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/symphonyx",
+              "instagramUrl": "https://instagram.com/symphonyxofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7QtLbXeQkV8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TAGADA JONES",
@@ -5709,40 +5730,69 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/h5CSOLsr2aVhZai1NlEcJOpWB5PKPl41-thoCDvnHvY/rs:fit:1000:0:0/plain/upload/805f40f8-16ea-4a12-b5a5-57c30095cd3a.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/h5CSOLsr2aVhZai1NlEcJOpWB5PKPl41-thoCDvnHvY/rs:fit:1000:0:0/plain/upload/805f40f8-16ea-4a12-b5a5-57c30095cd3a.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_tagada_jones_171baaaa2f.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_tagada_jones_171baaaa2f.png",
+              "genre": "PUNK HARDCORE",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/tagadajonesofficiel",
+              "instagramUrl": "https://instagram.com/tagadajones_officiel",
+              "youtubeUrl": "https://www.youtube.com/watch?v=QaIHVw4Mrzw"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TANORK",
             "url": "https://hellfest.fr/artiste/tanork",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/VXe-FQo4DK87trZytklPWtstStb8ZbxGfNTKwrrDDVc/rs:fit:1000:0:0/plain/upload/6cc75326-aa05-4d08-8320-35039bf66e5c.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/VXe-FQo4DK87trZytklPWtstStb8ZbxGfNTKwrrDDVc/rs:fit:1000:0:0/plain/upload/6cc75326-aa05-4d08-8320-35039bf66e5c.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/VXe-FQo4DK87trZytklPWtstStb8ZbxGfNTKwrrDDVc/rs:fit:1000:0:0/plain/upload/6cc75326-aa05-4d08-8320-35039bf66e5c.jpg@jpg",
+              "genre": "DEATH METAL",
+              "country": "FRANCE",
+              "instagramUrl": "https://instagram.com/tanork_band",
+              "youtubeUrl": "https://www.youtube.com/watch?v=g2eIHSacbl8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TERROR",
             "url": "https://hellfest.fr/artiste/terror",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/yZvOy70qNA85BwhIFS6iCOgXtE-HARmb5P9TJBtC5CA/rs:fit:1000:0:0/plain/upload/309c2d70-740d-4434-a450-424e1f490332.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/yZvOy70qNA85BwhIFS6iCOgXtE-HARmb5P9TJBtC5CA/rs:fit:1000:0:0/plain/upload/309c2d70-740d-4434-a450-424e1f490332.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/yZvOy70qNA85BwhIFS6iCOgXtE-HARmb5P9TJBtC5CA/rs:fit:1000:0:0/plain/upload/309c2d70-740d-4434-a450-424e1f490332.jpg@jpg",
+              "genre": "HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/terrorhardcore",
+              "instagramUrl": "https://instagram.com/terrorhardcore",
+              "youtubeUrl": "https://www.youtube.com/watch?v=5TLgDb7-cyY"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE BARBARIANS OF CALIFORNIA",
             "url": "https://hellfest.fr/artiste/the-barbarians-of-california",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/34ASaIu4hq3ChaA2qi6d0KQKgWFATvP7g9BnYKI7DVo/rs:fit:1000:0:0/plain/upload/a132b551-15b2-43c1-88a8-5052bcb4c4cb.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/34ASaIu4hq3ChaA2qi6d0KQKgWFATvP7g9BnYKI7DVo/rs:fit:1000:0:0/plain/upload/a132b551-15b2-43c1-88a8-5052bcb4c4cb.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/34ASaIu4hq3ChaA2qi6d0KQKgWFATvP7g9BnYKI7DVo/rs:fit:1000:0:0/plain/upload/a132b551-15b2-43c1-88a8-5052bcb4c4cb.jpg@jpg",
+              "genre": "GNARLYCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/BarbariansOfCA",
+              "instagramUrl": "https://instagram.com/barbariansofca",
+              "youtubeUrl": "https://www.youtube.com/watch?v=4cELJ30pzjs"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE DARK.FM",
             "url": "https://hellfest.fr/artiste/the-dark-fm",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/IdLBefYg2vRurGmTP9GZI7p3yjRwXIbYJ15-7LslLzI/rs:fit:1000:0:0/plain/upload/b21f9e2f-9ebb-4867-a03a-95d2b05d79e6.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/IdLBefYg2vRurGmTP9GZI7p3yjRwXIbYJ15-7LslLzI/rs:fit:1000:0:0/plain/upload/b21f9e2f-9ebb-4867-a03a-95d2b05d79e6.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/IdLBefYg2vRurGmTP9GZI7p3yjRwXIbYJ15-7LslLzI/rs:fit:1000:0:0/plain/upload/b21f9e2f-9ebb-4867-a03a-95d2b05d79e6.jpg@jpg",
+              "genre": "METALCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/thedark.fm",
+              "instagramUrl": "https://instagram.com/thedark.fm",
+              "youtubeUrl": "https://www.youtube.com/watch?v=jwhSvg2TVPc"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE EXPLOITED",
@@ -5750,16 +5800,28 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/-_M5R-bPTI0MTqARh3tYPDjb1JnSTKHF6ojPke66pxo/rs:fit:1000:0:0/plain/upload/2c17bc6d-e9fe-4a70-909f-8e1fffc8849b.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/-_M5R-bPTI0MTqARh3tYPDjb1JnSTKHF6ojPke66pxo/rs:fit:1000:0:0/plain/upload/2c17bc6d-e9fe-4a70-909f-8e1fffc8849b.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_exploited_8e87bc0f5a.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_exploited_8e87bc0f5a.png",
+              "genre": "PUNK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/theexploitedofficial",
+              "instagramUrl": "https://instagram.com/the_exploited_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=7Ybjj50dRHc"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE INTERRUPTERS",
             "url": "https://hellfest.fr/artiste/the-interrupters",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/ypGDw9XsTkuPOE4lvRaxk9d6kxqUm1sl_okj9ei0HjM/rs:fit:1000:0:0/plain/upload/3774dd27-82a5-41a1-a9bb-1a122affa154.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/ypGDw9XsTkuPOE4lvRaxk9d6kxqUm1sl_okj9ei0HjM/rs:fit:1000:0:0/plain/upload/3774dd27-82a5-41a1-a9bb-1a122affa154.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/ypGDw9XsTkuPOE4lvRaxk9d6kxqUm1sl_okj9ei0HjM/rs:fit:1000:0:0/plain/upload/3774dd27-82a5-41a1-a9bb-1a122affa154.jpg@jpg",
+              "genre": "SKA PUNK",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/wearetheinterrupters",
+              "instagramUrl": "https://instagram.com/theinterrupters",
+              "youtubeUrl": "https://www.youtube.com/watch?v=dnF2O-4irMo"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE MARS VOLTA",
@@ -5767,24 +5829,41 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/JpKseuGD6icVpAtN4TyKBTgoVbP1s1jvVbRtb-KP4vM/rs:fit:1000:0:0/plain/upload/f8842ad2-1d9a-498e-8404-d40742d8c9c7.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/JpKseuGD6icVpAtN4TyKBTgoVbP1s1jvVbRtb-KP4vM/rs:fit:1000:0:0/plain/upload/f8842ad2-1d9a-498e-8404-d40742d8c9c7.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_mars_volta_267ce2eae3.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_mars_volta_267ce2eae3.png",
+              "genre": "ROCK PROGRESSIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/TheMarsVolta",
+              "instagramUrl": "https://instagram.com/themarsvolta",
+              "youtubeUrl": "https://www.youtube.com/watch?v=LRpuMifVK-M"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE NIGHT ETERNAL",
             "url": "https://hellfest.fr/artiste/the-night-eternal",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/StxBS6QuDj5qhVWyCbXapBKrjOriUZcKGCFJmfbae7g/rs:fit:1000:0:0/plain/upload/cb397d65-6839-49bf-a7bb-d03089c51bc4.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/StxBS6QuDj5qhVWyCbXapBKrjOriUZcKGCFJmfbae7g/rs:fit:1000:0:0/plain/upload/cb397d65-6839-49bf-a7bb-d03089c51bc4.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/StxBS6QuDj5qhVWyCbXapBKrjOriUZcKGCFJmfbae7g/rs:fit:1000:0:0/plain/upload/cb397d65-6839-49bf-a7bb-d03089c51bc4.jpg@jpg",
+              "genre": "HEAVY METAL",
+              "country": "ALLEMAGNE",
+              "facebookUrl": "https://facebook.com/thenighteternal",
+              "instagramUrl": "https://instagram.com/thenighteternal_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=W31_5nc2gGk"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE PARADOX",
             "url": "https://hellfest.fr/artiste/the-paradox",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/a1-GYlGk_bonJdJNy1zsHBXnlVPp82-jUIEmShemKiA/rs:fit:1000:0:0/plain/upload/5c8ce5cb-2f80-4b2c-9a78-bd8011270e1f.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/a1-GYlGk_bonJdJNy1zsHBXnlVPp82-jUIEmShemKiA/rs:fit:1000:0:0/plain/upload/5c8ce5cb-2f80-4b2c-9a78-bd8011270e1f.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/a1-GYlGk_bonJdJNy1zsHBXnlVPp82-jUIEmShemKiA/rs:fit:1000:0:0/plain/upload/5c8ce5cb-2f80-4b2c-9a78-bd8011270e1f.jpg@jpg",
+              "genre": "POP PUNK",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/theparadoxband",
+              "youtubeUrl": "https://www.youtube.com/watch?v=p635dYh_hgE"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE PRODIGY",
@@ -5792,8 +5871,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/P0SgzqvgNXYNpNhXufHBq1oo94SH0E3MODVmM1q6c1s/rs:fit:1000:0:0/plain/upload/71512771-4d49-4ce9-96de-cabe95c78e29.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/P0SgzqvgNXYNpNhXufHBq1oo94SH0E3MODVmM1q6c1s/rs:fit:1000:0:0/plain/upload/71512771-4d49-4ce9-96de-cabe95c78e29.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_prodigy_9bb342020b.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_prodigy_9bb342020b.png",
+              "genre": "BIG BEAT",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/theprodigyofficial",
+              "instagramUrl": "https://instagram.com/theprodigyofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=-5tHiZACxbI"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE TOY DOLLS",
@@ -5801,16 +5886,26 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/J07k5sejI0yPrqnzZaOxb8JY3LUn9rqNOs2KgRIrupM/rs:fit:1000:0:0/plain/upload/8fff5325-5a19-4f44-8d10-83f754152b5c.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/J07k5sejI0yPrqnzZaOxb8JY3LUn9rqNOs2KgRIrupM/rs:fit:1000:0:0/plain/upload/8fff5325-5a19-4f44-8d10-83f754152b5c.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_toy_dolls_4eedb5e547.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_the_toy_dolls_4eedb5e547.png",
+              "genre": "PUNK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/TheToyDollsOfficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=u_tpqOr7JiY"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THE VIRGOS",
             "url": "https://hellfest.fr/artiste/the-virgos",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/PE1iBVho16XNmuA3jym-vgyVnpz_U-9Zq_uWa48uXnI/rs:fit:1000:0:0/plain/upload/981acb1f-8cd0-4eb7-b13b-9b215fa326d0.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/PE1iBVho16XNmuA3jym-vgyVnpz_U-9Zq_uWa48uXnI/rs:fit:1000:0:0/plain/upload/981acb1f-8cd0-4eb7-b13b-9b215fa326d0.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/PE1iBVho16XNmuA3jym-vgyVnpz_U-9Zq_uWa48uXnI/rs:fit:1000:0:0/plain/upload/981acb1f-8cd0-4eb7-b13b-9b215fa326d0.jpg@jpg",
+              "genre": "GOTHIC METAL",
+              "country": "USA",
+              "instagramUrl": "https://instagram.com/theevirgos",
+              "youtubeUrl": "https://www.youtube.com/watch?v=nLPvBv9HoUY"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "THERION",
@@ -5818,16 +5913,26 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/lp2bcZZb_BhobkKilF8UQvGF4vW4a0_KqqdSSggiL9Q/rs:fit:1000:0:0/plain/upload/7c624e70-1fa2-4bf7-84dd-612036a73a10.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/lp2bcZZb_BhobkKilF8UQvGF4vW4a0_KqqdSSggiL9Q/rs:fit:1000:0:0/plain/upload/7c624e70-1fa2-4bf7-84dd-612036a73a10.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_therion_1630515986.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_therion_1630515986.png",
+              "genre": "METAL SYMPHONIQUE",
+              "country": "SUEDE",
+              "youtubeUrl": "https://www.youtube.com/watch?v=BlX1m7kwsE8"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TOM MORELLO",
             "url": "https://hellfest.fr/artiste/tom-morello",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/-ohcuPYEfpXztJUt789F7IPLIkCB4zkvIKJ58hAX0Zo/rs:fit:1000:0:0/plain/upload/51bdc500-c3d9-41aa-a00b-eff90e4480ad.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/-ohcuPYEfpXztJUt789F7IPLIkCB4zkvIKJ58hAX0Zo/rs:fit:1000:0:0/plain/upload/51bdc500-c3d9-41aa-a00b-eff90e4480ad.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/-ohcuPYEfpXztJUt789F7IPLIkCB4zkvIKJ58hAX0Zo/rs:fit:1000:0:0/plain/upload/51bdc500-c3d9-41aa-a00b-eff90e4480ad.jpg@jpg",
+              "genre": "METAL ALTERNATIF",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/TomMorello",
+              "instagramUrl": "https://instagram.com/tommorello",
+              "youtubeUrl": "https://www.youtube.com/watch?v=F-xJV9aHzIw"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TRIPTYKON",
@@ -5835,8 +5940,14 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/j4T6NIfNTshBmOcMX5UEqNJWFW7VensZNwhyVYrNXe0/rs:fit:1000:0:0/plain/upload/420a2c1d-2c23-4b61-811f-981724443e08.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/j4T6NIfNTshBmOcMX5UEqNJWFW7VensZNwhyVYrNXe0/rs:fit:1000:0:0/plain/upload/420a2c1d-2c23-4b61-811f-981724443e08.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_triptykon_710cddb000.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_triptykon_710cddb000.png",
+              "genre": "DOOM",
+              "country": "SUISSE",
+              "facebookUrl": "https://facebook.com/triptykonofficial",
+              "instagramUrl": "https://instagram.com/triptykonofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=oMamBKqz_8U"
+            },
+            "profileCheckedOn": "2026-12-16"
           },
           {
             "name": "TRUCK VIOLENCE",
