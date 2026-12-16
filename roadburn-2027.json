@@ -2,7 +2,7 @@
   "version": 1,
   "edition": "roadburn-2027",
   "source": "https://roadburn.com/",
-  "checkedAt": "2026-12-16T03:07:25.343Z",
+  "checkedAt": "2026-12-16T18:19:02.226Z",
   "artists": [
     {
       "title": "SETTING",
@@ -216,12 +216,7 @@
     }
   ],
   "changes": {
-    "artists": [
-      {
-        "title": "SETTING",
-        "url": "https://roadburn.com/band/setting"
-      }
-    ],
+    "artists": [],
     "announcements": []
   }
 }
