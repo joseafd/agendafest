@@ -626,12 +626,12 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           logo={edicionConfig.logo ? `./images/${edicionConfig.logo}` : undefined}
           country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
           onOpenSection={section => {
-            if (!days.length || (section !== 'bandas' && section !== 'agenda')) return false;
+            if (!days.length) return false;
             setActiveTab(section === 'bandas' ? 'lineup' : 'agenda');
             return true;
           }}
-          panels={{ novedades: <NewsView embedded noticias={localNewsSorted}
-            onBackToHome={() => setActiveTab('home')} festivalName={edicionConfig.visibleName} language={language} /> }}
+          savedNews={<NewsView embedded noticias={localNewsSorted}
+            onBackToHome={() => setActiveTab('home')} festivalName={edicionConfig.visibleName} language={language} />}
           posterExtra={<>
             {isFestivalOver && <p className="af-edition-subtitle">{t(language, 'festivalFinished')}</p>}
             {nextFavoriteAct && <p className="af-edition-subtitle">

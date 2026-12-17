@@ -24,6 +24,14 @@ it('usa el cartel, no el logotipo, en la tarjeta de Graspop', () => {
   expect(preview.getAttribute('loading')).toBe('lazy');
 });
 
+it.each(['roadburn-2027', 'copenhell-2027'])('muestra la imagen de %s sin el rótulo de ilustración oficial', (editionId) => {
+  render(<FestivalArtwork editionId={editionId} name="Festival" year={2027} language="es" viewer />);
+  expect(screen.queryByText('Ilustración oficial')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Ampliar imagen' }));
+  expect(screen.getByRole('dialog', { name: 'Imagen' })).toBeTruthy();
+  expect(screen.queryByText('Ilustración oficial')).toBeNull();
+});
+
 it('abre el cartel original al tocarlo, amplía en dos ejes sin salir de AgendaFest y vuelve a ajustar al cerrar', () => {
   render(<FestivalArtwork editionId="hellfest-2027" name="Hellfest" year={2027} language="es" viewer />);
   const opener = screen.getByRole('button', { name: 'Ampliar cartel' });

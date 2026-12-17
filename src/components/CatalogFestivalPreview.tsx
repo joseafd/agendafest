@@ -43,7 +43,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
       place={[entry.locality, entry.region].filter(Boolean).join(', ')} country={country} website={entry.source}
       venuePlace={[entry.venue, entry.locality, entry.region].filter(Boolean).join(' · ')} venueInfo={entry.evidence.location}
-      tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined} schedulePending
+      tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
       announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={{ groups: updates, status: watch ? 'ready' : catalogStatus }}
       venueDetails={<details className="af-catalog-sources">
         <summary>{labels.sources}</summary>

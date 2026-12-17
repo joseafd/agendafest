@@ -33,7 +33,7 @@ export function RoadburnPreview({ language, onBack, editions, onOpenEdition }: {
     <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite}
       editions={editions} onOpenEdition={onOpenEdition} place="Tilburg"
       country={new Intl.DisplayNames(language, { type: 'region' }).of('NL') ?? 'NL'}
-      tickets="https://roadburn.com/tickets/" schedulePending
+      tickets="https://roadburn.com/tickets/"
       announcedLineup={{
         artists: feed?.artists.length ? feed.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } })) : undefined,
         status: failed || feed ? 'error' : 'loading', onRetry: retry,

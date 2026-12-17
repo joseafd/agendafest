@@ -8,14 +8,14 @@ import { BandDetailFrame } from './BandDetailFrame';
 import './FestivalArtwork.css';
 
 const labels = {
-  es: { poster: 'Cartel oficial', artwork: 'Ilustración oficial', source: 'Ver en la web del festival' },
-  en: { poster: 'Official poster', artwork: 'Official artwork', source: 'View on the festival website' },
-  fr: { poster: 'Affiche officielle', artwork: 'Illustration officielle', source: 'Voir sur le site du festival' },
+  es: { poster: 'Cartel oficial', artwork: 'Imagen', source: 'Ver en la web del festival' },
+  en: { poster: 'Official poster', artwork: 'Image', source: 'View on the festival website' },
+  fr: { poster: 'Affiche officielle', artwork: 'Image', source: 'Voir sur le site du festival' },
 };
 const viewerCopy = {
-  es: { open: 'Ampliar cartel', artwork: 'Ampliar ilustración', zoom: 'Ampliar', reduce: 'Reducir', area: 'Visor de imagen ampliable' },
-  en: { open: 'Open poster', artwork: 'Open artwork', zoom: 'Zoom in', reduce: 'Zoom out', area: 'Zoomable image viewer' },
-  fr: { open: 'Agrandir l’affiche', artwork: 'Agrandir l’illustration', zoom: 'Agrandir', reduce: 'Réduire', area: 'Visionneuse d’image agrandissable' },
+  es: { open: 'Ampliar cartel', artwork: 'Ampliar imagen', zoom: 'Ampliar', reduce: 'Reducir', area: 'Visor de imagen ampliable' },
+  en: { open: 'Open poster', artwork: 'Open image', zoom: 'Zoom in', reduce: 'Zoom out', area: 'Zoomable image viewer' },
+  fr: { open: 'Agrandir l’affiche', artwork: 'Agrandir l’image', zoom: 'Agrandir', reduce: 'Réduire', area: 'Visionneuse d’image agrandissable' },
 };
 
 interface ArtworkProps {
@@ -58,7 +58,6 @@ function ArtworkForEdition({ candidates, name, year, language, fallback, viewer 
       </button> : <a href={art.source} aria-label={art.source.startsWith('https:') ? `${copy[art.kind]} · ${copy.source}` : copy[art.kind]} target="_blank" rel="noopener noreferrer">
         {artworkImage}
       </a>}
-      {art.kind === 'artwork' && <figcaption>{copy.artwork}</figcaption>}
       {detail && <BandDetailFrame variant="poster" name={copy[art.kind]} festival={`${name} · ${year}`} language={language} onClose={() => setDetail(false)}>
         <ArtworkViewer key={source} source={source} alt={alt} language={language} onImageError={onImageError} />
       </BandDetailFrame>}

@@ -43,9 +43,9 @@ interface FestivalPreviewLayoutProps {
   onBack: () => void;
   editions?: readonly FestivalEdition[];
   onOpenEdition?: (id: string) => void;
-  onOpenSection?: (section: FestivalSection) => boolean;
+  onOpenSection?: (section: 'bandas' | 'agenda') => boolean;
   initialSection?: FestivalSection;
-  panels?: Partial<Record<FestivalSection, ReactNode | ((openSection: (section: FestivalSection) => void) => ReactNode)>>;
+  savedNews?: ReactNode;
   country?: string;
   place?: string;
   website?: string;
@@ -60,7 +60,6 @@ interface FestivalPreviewLayoutProps {
   video?: string;
   artworkFallback?: ReactNode;
   posterExtra?: ReactNode;
-  schedulePending?: boolean;
 }
 
 export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
@@ -68,7 +67,7 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  panels, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, heroImage, video, artworkFallback, posterExtra, schedulePending }: FestivalPreviewLayoutProps) {
+  savedNews, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, heroImage, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.length ? editions : [{ config, days: [], stages: [], noticias: [] }];
@@ -81,24 +80,23 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
     .sort((a, b) => b.config.year - a.config.year);
   const start = festivalStartInstant(config.startDate, config.timezone);
   const open = (next: FestivalSection) => {
-    if (!onOpenSection?.(next)) setSection(next);
+    // Only the real, scheduled programme may open its dedicated views.
+    // The remaining sections are always rendered by this shared template.
+    if ((next === 'bandas' || next === 'agenda') && onOpenSection?.(next)) return;
+    setSection(next);
   };
-  const panel = panels?.[section];
   const defaults = () => {
     switch (section) {
       case 'cartel':
         return <>
-          {schedulePending && <p className="af-edition-subtitle">{text.pending}</p>}
           <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language}
             localPoster={config.cartel} viewer fallback={artworkFallback ?? <p className="af-edition-subtitle">{text.poster}</p>} />
           {posterExtra}
         </>;
       case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
-      case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
-        {schedulePending && <button type="button" className="af-text-button" onClick={() => open('bandas')}>{language === 'es' ? 'Ver bandas' : language === 'fr' ? 'Voir les artistes' : 'View artists'}</button>}
-      </section>;
-      case 'novedades': return <FestivalNewsPanel news={news} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} />;
+      case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
+      case 'novedades': return savedNews ?? <FestivalNewsPanel news={news} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} />;
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>
@@ -130,7 +128,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
         aria-controls={panelId} onClick={() => open(key)}>{text.sections[index]}</button>)}
     </nav>
     <div id={panelId} className="af-edition-panel">
-      {typeof panel === 'function' ? panel(open) : panel ?? defaults()}
+      {defaults()}
     </div>
   </main>;
 }

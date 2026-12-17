@@ -54,7 +54,6 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
       heroImage={poster}
       video={video}
       tickets="https://tickets.resurrectionfest.es/es/resurrection-fest-2027"
-      schedulePending
       announcedLineup={{ artists: announcedBands }}
       news={{
         items: [...latest.map(({ artist, kind, source, publishedOn }) => ({ title: `${kind === 'addition' ? addition : cancellation}: ${artist}`, url: source, date: publishedOn })),

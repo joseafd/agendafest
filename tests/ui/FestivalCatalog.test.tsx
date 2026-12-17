@@ -157,9 +157,8 @@ describe('Catálogo automático', () => {
   it('enlaza el cartel sin presentar horarios ni ocultar la procedencia', () => {
     const entry = getInitialFestivalCatalog().find(item => item.festivalId === 'hellfest')!;
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
-    const notice = screen.getByText('Horarios no disponibles');
-    const artwork = screen.getByRole('button', { name: 'Ampliar cartel' });
-    expect(notice.compareDocumentPosition(artwork) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText('Horarios no disponibles')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Ampliar cartel' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
     expect(screen.queryByRole('link', { name: 'Consultar cartel en la web del festival' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));

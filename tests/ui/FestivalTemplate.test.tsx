@@ -62,6 +62,8 @@ it('gives saved editions the same entry screen and retains an existing real venu
   const view = { ...earlier, config: { ...earlier.config, mapa: 'mapa-resu.jpg' } };
   render(<FestivalDashboard editionId={view.config.edicionId} edition={view} language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
   expect(within(screen.getByRole('navigation', { name: 'Apartados del festival' })).getAllByRole('button').map(b => b.textContent)).toEqual(sections);
+  expect(screen.queryByText('Horarios no disponibles')).toBeNull();
+  expect(screen.queryByText('Ilustración oficial')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
   expect(screen.getByRole('img', { name: /Recinto · Resurrection/ }).getAttribute('src')).toContain('mapa-resu.jpg');
 });
@@ -79,6 +81,7 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: /volver al inicio/i }));
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual([saved]);
 });
 
@@ -122,9 +125,9 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
       isResu ? <ResurrectionPreview language="es" onBack={back} editions={[earlier]} onOpenEdition={vi.fn()} /> : <RoadburnPreview language="es" onBack={back} />);
     const nav = within(screen.getByRole('navigation', { name: 'Apartados del festival' }));
     expect(nav.getAllByRole('button').map(button => button.textContent)).toEqual(sections);
-    const notice = screen.getByText('Horarios no disponibles');
-    const poster = screen.getByRole('button', { name: /Ampliar (cartel|ilustración)/ });
-    expect(notice.compareDocumentPosition(poster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText('Horarios no disponibles')).toBeNull();
+    expect(screen.queryByText('Ilustración oficial')).toBeNull();
+    const poster = screen.getByRole('button', { name: /Ampliar (cartel|imagen)/ });
     fireEvent.click(poster);
     expect(within(screen.getByRole('dialog')).queryByRole('link')).toBeNull();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Volver al cartel' }));
@@ -144,7 +147,8 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
 
     fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
     const agenda = within(screen.getByRole('region', { name: 'Horarios no disponibles' }));
-    fireEvent.click(agenda.getByRole('button', { name: 'Ver bandas' }));
+    expect(agenda.queryByRole('button')).toBeNull();
+    fireEvent.click(nav.getByRole('button', { name: 'Bandas' }));
     expect(within(screen.getByRole('region', { name: title })).getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(within(screen.getByRole('region', { name: title })).getAllByRole('listitem')).toHaveLength(1);
     fireEvent.click(nav.getByRole('button', { name: 'Novedades' }));
@@ -158,3 +162,19 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     if (isResu) expect(history.getByRole('button', { name: /Resurrection Fest EG/ })).toBeTruthy();
     else expect(history.getByText('No hay ediciones anteriores guardadas.')).toBeTruthy();
   });
+
+it('aplica la plantilla simplificada a cualquier festival futuro sin configuración especial', () => {
+  const config = { ...resurrection2027.config, festivalId: 'festival-nuevo', edicionId: 'festival-nuevo-2028', festivalName: 'Festival nuevo', visibleName: 'Festival nuevo', year: 2028,
+    startDate: '2028-07-04', endDate: '2028-07-06', cartel: 'cartel-nuevo.jpg' };
+  const openSection = vi.fn(() => false);
+  render(<FestivalPreviewLayout config={config} language="es" onBack={vi.fn()} onOpenSection={openSection} />);
+  const nav = within(screen.getByRole('navigation', { name: 'Apartados del festival' }));
+  expect(nav.getAllByRole('button').map(button => button.textContent)).toEqual(sections);
+  expect(screen.queryByText('Horarios no disponibles')).toBeNull();
+  expect(screen.getByRole('img', { name: 'Cartel oficial · Festival nuevo 2028' }).getAttribute('src')).toContain('cartel-nuevo.jpg');
+  fireEvent.click(nav.getByRole('button', { name: 'Recinto' }));
+  expect(openSection).not.toHaveBeenCalled();
+  fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
+  expect(openSection).toHaveBeenCalledWith('agenda');
+  expect(within(screen.getByRole('region', { name: 'Horarios no disponibles' })).queryByRole('button')).toBeNull();
+});
