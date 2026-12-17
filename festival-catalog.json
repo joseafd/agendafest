@@ -6225,40 +6225,69 @@
             "url": "https://hellfest.fr/artiste/witchorious",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/iHzQtuTMGG9fTBAvZnnQiMeMHXYfO8cwH-qeuOJ_f00/rs:fit:1000:0:0/plain/upload/713502d4-dcb0-4688-ba16-bd8b3cab353b.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/iHzQtuTMGG9fTBAvZnnQiMeMHXYfO8cwH-qeuOJ_f00/rs:fit:1000:0:0/plain/upload/713502d4-dcb0-4688-ba16-bd8b3cab353b.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/iHzQtuTMGG9fTBAvZnnQiMeMHXYfO8cwH-qeuOJ_f00/rs:fit:1000:0:0/plain/upload/713502d4-dcb0-4688-ba16-bd8b3cab353b.jpg@jpg",
+              "genre": "DOOM",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/Witchorious",
+              "instagramUrl": "https://instagram.com/_witchorious_"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "WITCHTHROAT SERPENT",
             "url": "https://hellfest.fr/artiste/witchthroat-serpent",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/O8pbHegdqfgpOpblmHhOSlkcP9p8DHpr6qJE0b8HGLE/rs:fit:1000:0:0/plain/upload/abb1fbe9-d96d-4774-bab1-547afcbca2cb.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/O8pbHegdqfgpOpblmHhOSlkcP9p8DHpr6qJE0b8HGLE/rs:fit:1000:0:0/plain/upload/abb1fbe9-d96d-4774-bab1-547afcbca2cb.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/O8pbHegdqfgpOpblmHhOSlkcP9p8DHpr6qJE0b8HGLE/rs:fit:1000:0:0/plain/upload/abb1fbe9-d96d-4774-bab1-547afcbca2cb.jpg@jpg",
+              "genre": "DOOM",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/WitchthroatSerpent",
+              "instagramUrl": "https://instagram.com/witchthroatserpent",
+              "youtubeUrl": "https://www.youtube.com/watch?v=jtfO1aorSug"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "XCOMM",
             "url": "https://hellfest.fr/artiste/xcomm",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/U1JhdXnpWNwhf_E58BFCS_P3Pzy6RowfMCTD-FvDO28/rs:fit:1000:0:0/plain/upload/8956dd5e-b845-4706-9bad-9b0232ce5b64.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/U1JhdXnpWNwhf_E58BFCS_P3Pzy6RowfMCTD-FvDO28/rs:fit:1000:0:0/plain/upload/8956dd5e-b845-4706-9bad-9b0232ce5b64.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/U1JhdXnpWNwhf_E58BFCS_P3Pzy6RowfMCTD-FvDO28/rs:fit:1000:0:0/plain/upload/8956dd5e-b845-4706-9bad-9b0232ce5b64.jpg@jpg",
+              "genre": "PUNK HARDCORE",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/XCOMMPUNX",
+              "instagramUrl": "https://instagram.com/xcommpunx",
+              "youtubeUrl": "https://www.youtube.com/watch?v=AcJbiofWvV0"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "YOB",
             "url": "https://hellfest.fr/artiste/yob",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/clnkowtWnBsNsGu_o5JWfr0HpXS5Ae8M1KctlhwF3_w/rs:fit:1000:0:0/plain/upload/07d73285-c364-49c1-9021-d136ab5661d1.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/clnkowtWnBsNsGu_o5JWfr0HpXS5Ae8M1KctlhwF3_w/rs:fit:1000:0:0/plain/upload/07d73285-c364-49c1-9021-d136ab5661d1.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/clnkowtWnBsNsGu_o5JWfr0HpXS5Ae8M1KctlhwF3_w/rs:fit:1000:0:0/plain/upload/07d73285-c364-49c1-9021-d136ab5661d1.jpg@jpg",
+              "genre": "DOOM",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/quantumyob",
+              "instagramUrl": "https://instagram.com/quantumyob",
+              "youtubeUrl": "https://www.youtube.com/watch?v=2hUM3gEg2Uk"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "YOUR INLAND EMPIRE",
             "url": "https://hellfest.fr/artiste/your-inland-empire",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/_4Cn8WzZOtMV9XHTY2TIq6AO2ZLw2ZoDbSCLk1xm1Xw/rs:fit:1000:0:0/plain/upload/a7fc9a78-93a9-4df6-9c3f-a7074dbd963a.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/_4Cn8WzZOtMV9XHTY2TIq6AO2ZLw2ZoDbSCLk1xm1Xw/rs:fit:1000:0:0/plain/upload/a7fc9a78-93a9-4df6-9c3f-a7074dbd963a.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/_4Cn8WzZOtMV9XHTY2TIq6AO2ZLw2ZoDbSCLk1xm1Xw/rs:fit:1000:0:0/plain/upload/a7fc9a78-93a9-4df6-9c3f-a7074dbd963a.jpg@jpg",
+              "genre": "ROCK INDUS",
+              "country": "FRANCE",
+              "facebookUrl": "https://facebook.com/YourInlandEmpireMusic",
+              "instagramUrl": "https://instagram.com/yourinlandempire_official",
+              "youtubeUrl": "https://www.youtube.com/watch?v=MChWDd4j4BU"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "YOUTH OF TODAY",
@@ -6266,16 +6295,27 @@
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/FgggmyvcjpUy9VSBoPMJY39oMjvvCOsRL8IH1e5pPVc/rs:fit:1000:0:0/plain/upload/f41655f1-c27f-4c63-994b-e78496ccb6ea.jpg@jpg",
               "thumbnailUrl": "https://assets.fragolabs.com/FgggmyvcjpUy9VSBoPMJY39oMjvvCOsRL8IH1e5pPVc/rs:fit:1000:0:0/plain/upload/f41655f1-c27f-4c63-994b-e78496ccb6ea.jpg@jpg",
-              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_youth_of_today_136c24899d.png"
-            }
+              "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_youth_of_today_136c24899d.png",
+              "genre": "HARDCORE YOUTH CREW",
+              "country": "USA",
+              "facebookUrl": "https://facebook.com/youthoftodayofficial",
+              "youtubeUrl": "https://www.youtube.com/watch?v=tvAMceG2ZxE"
+            },
+            "profileCheckedOn": "2026-12-17"
           },
           {
             "name": "ZETRA",
             "url": "https://hellfest.fr/artiste/zetra",
             "profile": {
               "imageUrl": "https://assets.fragolabs.com/G7gBxDRUbwJDK62eHBsspxj5jXvHIJF1u01Ux8gQeV8/rs:fit:1000:0:0/plain/upload/c4fde35c-8ba0-4e05-a76e-b865caa43726.jpg@jpg",
-              "thumbnailUrl": "https://assets.fragolabs.com/G7gBxDRUbwJDK62eHBsspxj5jXvHIJF1u01Ux8gQeV8/rs:fit:1000:0:0/plain/upload/c4fde35c-8ba0-4e05-a76e-b865caa43726.jpg@jpg"
-            }
+              "thumbnailUrl": "https://assets.fragolabs.com/G7gBxDRUbwJDK62eHBsspxj5jXvHIJF1u01Ux8gQeV8/rs:fit:1000:0:0/plain/upload/c4fde35c-8ba0-4e05-a76e-b865caa43726.jpg@jpg",
+              "genre": "SYNTHROCK",
+              "country": "ROYAUME-UNI",
+              "facebookUrl": "https://facebook.com/wearezetra",
+              "instagramUrl": "https://instagram.com/wearezetra",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ugdf9xMH3FU"
+            },
+            "profileCheckedOn": "2026-12-17"
           }
         ],
         "updates": []
@@ -6331,6 +6371,32 @@
     },
     "lineupWatch": {
       "artists": [
+        {
+          "name": "1914",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/1914#artistdetail",
+          "profile": {
+            "country": "Ukraine",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/4/b/csm_1914_93007ce027.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/4/b/csm_1914_93007ce027.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0IpKWttPlwhd7Cevxsh1Bz",
+            "youtubeUrl": "https://www.youtube.com/watch?v=n-QDGBnCqoQ",
+            "officialWebsite": "https://x1914x.bandcamp.com/music",
+            "instagramUrl": "https://instagram.com/1914_official_page",
+            "facebookUrl": "https://facebook.com/1914OfficialPage"
+          }
+        },
+        {
+          "name": "Agrypnie",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/agrypnie#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/8/a/csm_Agrypnie_1144974c64.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/8/a/csm_Agrypnie_1144974c64.png",
+            "spotifyUrl": "https://open.spotify.com/artist/4LlCwMETPUiwsRxEHYUM4p",
+            "youtubeUrl": "https://www.youtube.com/watch?v=KNgLKxwjuLo",
+            "instagramUrl": "https://instagram.com/agrypnie"
+          }
+        },
         {
           "name": "Avatar",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/avatar#artistdetail",
@@ -6434,6 +6500,18 @@
             "officialWebsite": "https://www.carnifexmetal.com/",
             "facebookUrl": "https://facebook.com/CarnifexMetal",
             "instagramUrl": "https://instagram.com/Carnifex"
+          }
+        },
+        {
+          "name": "Carnivore A.D.",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnivore-ad#artistdetail",
+          "profile": {
+            "country": "United States",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/7/a/csm_Carnivore_97d4712733.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/7/a/csm_Carnivore_97d4712733.png",
+            "spotifyUrl": "https://open.spotify.com/artist/7Clan2VtR25BwXJiZJ0R1i",
+            "youtubeUrl": "https://www.youtube.com/watch?v=G10HY-UCFKY",
+            "officialWebsite": "https://carnivoread.bandcamp.com/album/transmutation"
           }
         },
         {
@@ -6724,6 +6802,19 @@
             "officialWebsite": "https://fivefingerdeathpunch.com/",
             "facebookUrl": "https://facebook.com/fivefingerdeathpunch",
             "instagramUrl": "https://instagram.com/5fdp"
+          }
+        },
+        {
+          "name": "Fleshcrawl",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fleshcrawl#artistdetail",
+          "profile": {
+            "country": "Germany",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/f/8/csm_Fleshcrawl_93ce2c2485.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/f/8/csm_Fleshcrawl_93ce2c2485.png",
+            "spotifyUrl": "https://open.spotify.com/artist/0twjYtmupRm0bI8UxhGd0S",
+            "youtubeUrl": "https://www.youtube.com/watch?v=mYSaRVAL4mc",
+            "officialWebsite": "https://fleshcrawl.net/",
+            "instagramUrl": "https://instagram.com/fleshcrawl_official"
           }
         },
         {
@@ -7428,6 +7519,18 @@
           }
         },
         {
+          "name": "Undercroft",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/undercroft#artistdetail",
+          "profile": {
+            "country": "Chile",
+            "thumbnailUrl": "https://www.wacken.com/fileadmin/_processed_/3/1/csm_Undercroft_f444897f65.png",
+            "imageUrl": "https://www.wacken.com/fileadmin/_processed_/3/1/csm_Undercroft_f444897f65.png",
+            "spotifyUrl": "https://open.spotify.com/artist/649VGpGBnAg8BxjQmx5fB6",
+            "youtubeUrl": "https://www.youtube.com/watch?v=Cxee1jYyh2w",
+            "instagramUrl": "https://instagram.com/undercroft.official"
+          }
+        },
+        {
           "name": "Vansind",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/vansind#artistdetail",
           "area": "wackinger-village",
@@ -7521,7 +7624,18 @@
           }
         }
       ],
-      "updates": []
+      "updates": [
+        {
+          "detectedOn": "2026-12-17",
+          "urls": [
+            "https://www.wacken.com/en/line-ups/bands/#/bandfilter/1914#artistdetail",
+            "https://www.wacken.com/en/line-ups/bands/#/bandfilter/agrypnie#artistdetail",
+            "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnivore-ad#artistdetail",
+            "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fleshcrawl#artistdetail",
+            "https://www.wacken.com/en/line-ups/bands/#/bandfilter/undercroft#artistdetail"
+          ]
+        }
+      ]
     },
     "dataEventId": 11
   }
