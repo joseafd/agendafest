@@ -63,8 +63,9 @@ describe('Catálogo automático', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     expect(screen.getByRole('link', { name: 'Incorporación: Prueba Ámbar' }).getAttribute('href')).toBe(source);
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
-    expect(screen.getByRole('heading', { name: '73 artistas anunciados' })).toBeTruthy();
-    const list = within(screen.getByRole('region', { name: '73 artistas anunciados' }));
+    expect(screen.getByRole('heading', { name: '73 bandas anunciadas' })).toBeTruthy();
+    const list = within(screen.getByRole('region', { name: '73 bandas anunciadas' }));
+    fireEvent.change(list.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'prueba ambar' } });
     await act(async () => { fireEvent.click(list.getByRole('button', { name: 'Prueba Ámbar' })); });
     const panel = within(screen.getByRole('dialog', { name: 'Prueba Ámbar' }));
     expect(panel.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
@@ -107,10 +108,10 @@ describe('Catálogo automático', () => {
     const view = render(preview(first));
     expect(screen.getByRole('heading', { level: 1, name: 'Copenhell' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
-    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
+    expect(within(screen.getByRole('region', { name: 'Novedades' })).getByText('No hay novedades registradas.')).toBeTruthy();
     const next = (await fetchFestivalCatalog(signal)).find(entry => entry.id === initial.id)!;
     view.rerender(preview(next));
-    const news = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
+    const news = within(screen.getByRole('region', { name: 'Novedades' }));
     expect(news.getAllByRole('button', { name: addition.name })).toHaveLength(1);
     expect(news.queryByRole('button', { name: parkway.name })).toBeNull();
     await act(async () => { fireEvent.click(news.getByRole('button', { name: addition.name })); });
@@ -142,9 +143,9 @@ describe('Catálogo automático', () => {
     expect(JSON.parse(localStorage.getItem('af_festival_catalog_v1')!).editions).toEqual(seed.editions);
 
     render(<CatalogFestivalPreview entry={verified} config={catalogEdition(verified).config} language="es" onBack={vi.fn()} />);
-    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Novedades' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
-    const lineup = within(screen.getByRole('region', { name: 'Artistas anunciados · 2' }));
+    const lineup = within(screen.getByRole('region', { name: '2 bandas anunciadas' }));
     fireEvent.click(lineup.getByRole('button', { name: 'Wackinger Village · 1' }));
     expect(lineup.queryByRole('button', { name: 'Limp Bizkit' })).toBeNull();
     await act(async () => { fireEvent.click(lineup.getByRole('button', { name: /Finntroll/ })); });
@@ -156,9 +157,11 @@ describe('Catálogo automático', () => {
   it('enlaza el cartel sin presentar horarios ni ocultar la procedencia', () => {
     const entry = getInitialFestivalCatalog().find(item => item.festivalId === 'hellfest')!;
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
-    expect(screen.getByText(/Horarios no disponibles en AgendaFest/)).toBeTruthy();
+    const notice = screen.getByText('Horarios no disponibles');
+    const artwork = screen.getByRole('button', { name: 'Ampliar cartel' });
+    expect(notice.compareDocumentPosition(artwork) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
-    expect(screen.getByRole('link', { name: 'Consultar cartel en la web del festival' }).getAttribute('href')).toBe(entry.lineup);
+    expect(screen.queryByRole('link', { name: 'Consultar cartel en la web del festival' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
     fireEvent.click(screen.getByText('Fuentes de la ficha'));
     expect(screen.getByRole('link', { name: /Loire-Atlantique/ }).getAttribute('href')).toBe(entry.evidence.region);
@@ -173,6 +176,8 @@ describe('Catálogo automático', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ampliar cartel' }));
     expect(screen.getByRole('dialog', { name: 'Cartel oficial' })).toBeTruthy();
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Hellfest 2027' }));
+    expect(screen.getByRole('img', { name: 'Cartel oficial · Hellfest 2027' }).getAttribute('src')).toContain('medium_');
     fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Hellfest 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/hellfest-archive.jpg');
     expect(screen.getByRole('timer')).toBeTruthy();
@@ -192,14 +197,15 @@ describe('Catálogo automático', () => {
   it('muestra la primera lectura como cartel, permite paginar y buscar, y no la anuncia como incorporación', () => {
     const entry = hellfestWithLineup();
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
-    expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
+    expect(within(screen.getByRole('region', { name: 'Novedades' })).getByText('No hay novedades registradas.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
-    const lineup = within(screen.getByRole('region', { name: 'Artistas anunciados · 41' }));
+    const lineup = within(screen.getByRole('region', { name: '41 bandas anunciadas' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(40);
-    fireEvent.click(lineup.getByRole('button', { name: 'Ver más artistas' }));
+    fireEvent.click(lineup.getByRole('button', { name: 'Ver más bandas' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(41);
-    fireEvent.change(lineup.getByRole('searchbox', { name: 'Buscar artista' }), { target: { value: 'orbita' } });
-    expect(lineup.getByRole('button', { name: 'Mosaico' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.change(lineup.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'orbita' } });
+    expect(lineup.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
     expect(lineup.getByRole('list').classList.contains('af-artist-mosaic')).toBe(true);
     fireEvent.click(lineup.getByRole('button', { name: 'Lista' }));
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
@@ -221,7 +227,7 @@ describe('Catálogo automático', () => {
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(band);
-    expect(lineup.getByRole('searchbox', { name: 'Buscar artista' })).toHaveProperty('value', 'orbita');
+    expect(lineup.getByRole('searchbox', { name: 'Buscar banda' })).toHaveProperty('value', 'orbita');
     expect(lineup.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
   });
 
@@ -282,7 +288,7 @@ describe('Catálogo automático', () => {
     const entry = hellfestWithLineup(true);
     const preview = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
-    const updates = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
+    const updates = within(screen.getByRole('region', { name: 'Novedades' }));
     fireEvent.click(updates.getByRole('button', { name: 'Órbita' }));
     const detail = within(screen.getByRole('dialog', { name: 'Órbita' }));
     expect(detail.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);

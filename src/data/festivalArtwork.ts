@@ -33,11 +33,13 @@ const artwork: Record<string, FestivalArtwork> = {
   'hellfest-2027': {
     image: 'https://hellfest-bucket.fra1.digitaloceanspaces.com/medium_FULL_LINE_UP_ABSOLUTE_EDITION_2027_2160x2880px_1_26e79b64d6.jpg',
     small: 'https://hellfest-bucket.fra1.digitaloceanspaces.com/small_FULL_LINE_UP_ABSOLUTE_EDITION_2027_2160x2880px_1_26e79b64d6.jpg',
+    original: 'https://hellfest-bucket.fra1.digitaloceanspaces.com/FULL_LINE_UP_ABSOLUTE_EDITION_2027_2160x2880px_1_26e79b64d6.jpg',
     source: 'https://hellfest.fr/', kind: 'poster',
   },
   'roadburn-2027': {
     image: 'https://roadburn.com/wp-content/uploads/2026/11/Malleus4RB_1080x1350_CX-350x438.jpg',
     small: 'https://roadburn.com/wp-content/uploads/2026/11/Malleus4RB_1080x1350_CX-240x300.jpg',
+    original: 'https://roadburn.com/wp-content/uploads/2026/11/Malleus4RB_1080x1350_CX.jpg',
     source: 'https://roadburn.com/the-second-panel-of-malleus-triptych/', kind: 'artwork',
   },
   'copenhell-2027': {

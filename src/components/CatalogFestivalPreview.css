@@ -5,8 +5,6 @@
 .af-catalog-lineup h2, .af-catalog-updates h2 { margin-bottom: 6px; }
 
 .af-catalog-lineup h2 { scroll-margin-block-start: calc(66px + var(--safe-top)); }
-.af-catalog-lineup-total { color: var(--af-accent); white-space: nowrap; }
-.af-catalog-lineup > a { color: var(--af-text-secondary); font-size: .8rem; }
 .af-catalog-controls { display: flex; gap: 8px; margin-top: 15px; }
 .af-catalog-find {
   display: flex;
@@ -53,8 +51,7 @@
 .af-catalog-areas { display: inline-flex; flex-wrap: wrap; margin-top: 10px; }
 .af-catalog-areas button { min-width: 0; width: auto; padding-inline: 10px; }
 .af-catalog-artist-area { display: block; font-size: .73rem; font-weight: 500; }
-.af-catalog-count { margin-block: 11px 8px; color: var(--af-text-secondary); font-size: .79rem; }
-.af-edition-preview .af-catalog-artists { padding: 0; list-style: none; }
+.af-edition-preview .af-catalog-artists { margin-top: 12px; padding: 0; list-style: none; }
 
 .af-edition-preview .af-catalog-artists li + li { margin-top: 0; }
 .af-catalog-artists li { min-width: 0; background: var(--af-surface-raised); }

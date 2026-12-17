@@ -31,9 +31,38 @@
   display: block; width: 100%; padding: 0; overflow: hidden;
   border: 1px solid var(--af-border); border-radius: var(--af-radius-md);
   background: var(--af-surface); color: var(--af-text);
+  cursor: zoom-in;
 }
-.af-artwork-open span { display: grid; min-height: 44px; place-items: center; }
-.af-artwork-viewer { overflow: auto; }
-.af-artwork-viewer img { display: block; width: 100%; height: auto; }
-.af-artwork-viewer[data-zoom='true'] img { width: 160%; max-width: none; }
-.af-artwork-viewer-actions { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 10px; }
+.af-festival-artwork:has(.af-artwork-open) { width: min(100%, 48rem); }
+.af-artwork-open img { max-height: none; }
+
+.af-artwork-overlay .af-artwork-dialog {
+  display: flex; flex-direction: column; width: min(100%, 64rem);
+  height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+  overflow: hidden;
+}
+.af-artwork-dialog .af-band-detail-header { flex: 0 0 auto; padding-block: 4px 8px; }
+.af-artwork-dialog .af-band-detail-header h2 { font-size: clamp(1.05rem, 4vw, 1.4rem); line-height: 1.2; }
+.af-artwork-dialog .af-band-detail-body { flex: 1; min-height: 0; min-width: 0; padding: 0; gap: 0; }
+.af-artwork-viewer-actions {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 4px 8px; border-bottom: 1px solid #625748;
+}
+.af-artwork-viewer-actions button {
+  display: grid; place-items: center; width: 44px; min-height: 44px;
+  background: transparent; color: inherit; border: 1px solid #625748; border-radius: 6px; cursor: pointer;
+}
+.af-artwork-viewer-actions button:disabled { opacity: .4; cursor: default; }
+.af-artwork-viewer-actions output { min-width: 4.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.af-artwork-viewer {
+  flex: 1; min-width: 0; min-height: 0; width: 100%; overflow: auto;
+  overscroll-behavior: contain; touch-action: pan-x pan-y; background: #171611;
+}
+.af-artwork-viewer:focus-visible { outline: 2px solid #eec29b; outline-offset: -2px; }
+.af-artwork-viewer img { display: block; max-width: none; max-height: none; height: auto; user-select: none; }
+@media (width < 680px) {
+  .af-artwork-overlay { padding: var(--safe-top) 0 var(--safe-bottom); }
+  .af-artwork-overlay .af-artwork-dialog {
+    width: 100%; height: calc(100dvh - var(--safe-top) - var(--safe-bottom)); max-height: none; border: 0;
+  }
+}

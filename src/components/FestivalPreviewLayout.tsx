@@ -10,14 +10,18 @@ import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalArtwork } from './FestivalArtwork';
 import { FestivalEditionHero } from './FestivalEditionHero';
+import { AnnouncedBandList, initialBandListView } from './AnnouncedBandDetail';
+import type { AnnouncedLineup } from './AnnouncedBandDetail';
+import { FestivalNewsPanel } from './FestivalNewsPanel';
+import type { FestivalNews } from './FestivalNewsPanel';
 import './FestivalProgramme.css';
 
 const sections = ['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico'] as const;
 export type FestivalSection = typeof sections[number];
 export const editionLabels = {
-  es: { sections: ['Cartel', 'Bandas', 'Agenda', 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios pendientes de publicación', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
-  en: { sections: ['Poster', 'Artists', 'Schedule', 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times are pending', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
-  fr: { sections: ['Affiche', 'Artistes', 'Horaires', 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires en attente de publication', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
+  es: { sections: ['Cartel', 'Bandas', 'Agenda', 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios no disponibles', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
+  en: { sections: ['Poster', 'Artists', 'Schedule', 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times unavailable', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
+  fr: { sections: ['Affiche', 'Artistes', 'Horaires', 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
 };
 
 const shortcuts = { lineup: 'bandas', agenda_favs: 'agenda', news: 'novedades', map: 'recinto' } as const;
@@ -46,12 +50,17 @@ interface FestivalPreviewLayoutProps {
   place?: string;
   website?: string;
   venueInfo?: string;
+  venuePlace?: string;
+  venueDetails?: ReactNode;
+  announcedLineup?: AnnouncedLineup;
+  news?: FestivalNews;
   tickets?: string;
   logo?: string;
   heroImage?: string;
   video?: string;
   artworkFallback?: ReactNode;
   posterExtra?: ReactNode;
+  schedulePending?: boolean;
 }
 
 export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
@@ -59,12 +68,13 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  panels, country, place, website, venueInfo, tickets, logo, heroImage, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
+  panels, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, heroImage, video, artworkFallback, posterExtra, schedulePending }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.length ? editions : [{ config, days: [], stages: [], noticias: [] }];
   const [section, setSection] = useState(() => initialSection ?? readFestivalSection(config.edicionId));
   const [followed, setFollowed] = useState(() => readFollowedFestivals(followingEditions).includes(config.festivalId));
+  const [bandView, setBandView] = useState(initialBandListView);
   const artwork = useFestivalArtworkCandidates(config.edicionId, config.cartel);
   const background = heroImage ?? (artwork[0]?.small ?? artwork[0]?.image);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
@@ -78,25 +88,30 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
     switch (section) {
       case 'cartel':
         return <>
+          {schedulePending && <p className="af-edition-subtitle">{text.pending}</p>}
           <FestivalArtwork editionId={config.edicionId} name={config.visibleName} year={config.year} language={language}
             localPoster={config.cartel} viewer fallback={artworkFallback ?? <p className="af-edition-subtitle">{text.poster}</p>} />
           {posterExtra}
         </>;
-      case 'bandas': return <p>{text.artists}</p>;
-      case 'agenda': return <section><h2>{text.pending}</h2></section>;
-      case 'novedades': return <section><h2>{text.sections[3]}</h2><p>{text.updates}</p></section>;
+      case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
+        editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
+      case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
+        {schedulePending && <button type="button" className="af-text-button" onClick={() => open('bandas')}>{language === 'es' ? 'Ver bandas' : language === 'fr' ? 'Voir les artistes' : 'View artists'}</button>}
+      </section>;
+      case 'novedades': return <FestivalNewsPanel news={news} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} />;
       case 'recinto':
-        return <section>
-          <h2>{text.sections[4]}</h2>
-          <p>{[place ?? config.location, country].filter(Boolean).join(' · ')}</p>
+        return <section aria-labelledby={`${panelId}-venue`}>
+          <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>
+          <p>{[venuePlace ?? place ?? config.location, country].filter(Boolean).join(' · ')}</p>
           {config.mapa ? <img className="af-edition-map" src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
             : <p>{text.pendingMap}</p>}
-          {venueInfo ? <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>
-            : website && <a href={website} target="_blank" rel="noopener noreferrer">{text.website}</a>}
+          {venueInfo && <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>}
+          {website && website !== venueInfo && <>{venueInfo && ' · '}<a href={website} target="_blank" rel="noopener noreferrer">{text.website}</a></>}
+          {venueDetails}
         </section>;
       case 'historico':
-        return <section>
-          <h2>{text.sections[5]}</h2>
+        return <section aria-labelledby={`${panelId}-history`}>
+          <h2 id={`${panelId}-history`}>{text.sections[5]}</h2>
           {onOpenEdition && archive.length ? <ul>
             {archive.map(({ config: past }) => <li key={past.edicionId}><button className="af-text-button" type="button"
               onClick={() => onOpenEdition(past.edicionId)}>{past.visibleName} · {formatDatesByLang(language, past.startDate, past.endDate)}</button></li>)}

@@ -20,10 +20,11 @@ interface BandDetailFrameProps {
   suspended?: boolean;
   artwork?: ReactNode;
   backLabel?: string;
+  variant?: 'poster';
   children: ReactNode;
 }
 
-export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, backLabel, children }: BandDetailFrameProps) {
+export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, backLabel, variant, children }: BandDetailFrameProps) {
   const titleId = useId();
   const panel = useRef<HTMLElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -58,9 +59,9 @@ export function BandDetailFrame({ name, festival, language, onClose, suspended =
   }
 
   return createPortal(
-    <div className="af-band-detail-overlay" onClick={onClose} inert={suspended}>
+    <div className={`af-band-detail-overlay${variant === 'poster' ? ' af-artwork-overlay' : ''}`} onClick={onClose} inert={suspended}>
       <section ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId}
-        className="af-band-detail" onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
+        className={`af-band-detail${variant === 'poster' ? ' af-artwork-dialog' : ''}`} onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
         <header className="af-band-detail-header">
           <button ref={back} type="button" className="af-band-detail-back" onClick={onClose}>
             <ArrowLeft size={17} aria-hidden="true" /> {backLabel ?? copy[language].back}

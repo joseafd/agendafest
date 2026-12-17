@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useId, useMemo, useState } from 'react';
+import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { announcedProfile } from '../services/announcedBandProfiles';
 import { useArtistDirectory } from '../hooks/useArtistDirectory';
 import { readCatalogArtistProfile } from '../services/festivalCatalog';
@@ -11,13 +11,17 @@ import { BandFollowButton, BandFollowToggle } from './BandFollowButton';
 import { useFollowedBands } from '../services/bandFollowing';
 import type { CatalogArtistProfile } from '../services/festivalCatalog';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
+import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
+import { artistSearchKey } from '../utils/artistLabels';
 import { LineupThumbnail } from './LineupThumbnail';
 import './LineupThumbnail.css';
+import './CatalogFestivalPreview.css';
 
 export interface AnnouncedBand {
   name: string;
   source: { type: 'artist' | 'announcement'; url: string };
   profile?: CatalogArtistProfile;
+  area?: 'wackinger-village';
 }
 
 const copy = {
@@ -50,30 +54,82 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
   );
 }
 
-export function AnnouncedBandList({ artists, festival, editionId, language }: {
-  artists: readonly AnnouncedBand[]; festival: string; editionId?: string; language: Language;
+const bandListCopy = {
+  es: { title: 'Bandas anunciadas', count: (n: number) => `${n} ${n === 1 ? 'banda anunciada' : 'bandas anunciadas'}`, search: 'Buscar banda', grid: 'Cuadrícula', list: 'Lista', more: 'Ver más bandas', noResults: 'No hay bandas con ese nombre.', loading: 'Cargando las bandas anunciadas…', error: 'No se ha podido cargar el cartel de bandas.', pending: 'Aún no hay una lista de bandas disponible.', retry: 'Volver a intentar', area: 'Zona del festival', all: 'Todas las bandas' },
+  en: { title: 'Announced artists', count: (n: number) => `${n} announced ${n === 1 ? 'artist' : 'artists'}`, search: 'Find an artist', grid: 'Grid', list: 'List', more: 'Show more artists', noResults: 'No artists match your search.', loading: 'Loading announced artists…', error: 'Unable to load the artist lineup.', pending: 'No artist lineup is available yet.', retry: 'Try again', area: 'Festival area', all: 'All artists' },
+  fr: { title: 'Artistes annoncés', count: (n: number) => `${n} ${n === 1 ? 'artiste annoncé' : 'artistes annoncés'}`, search: 'Rechercher un groupe', grid: 'Mosaïque', list: 'Liste', more: 'Voir plus d’artistes', noResults: 'Aucun groupe ne correspond à la recherche.', loading: 'Chargement des artistes annoncés…', error: 'Impossible de charger la programmation.', pending: 'La liste des artistes n’est pas encore disponible.', retry: 'Réessayer', area: 'Zone du festival', all: 'Tous les artistes' },
+};
+const pageSize = 40;
+const village = 'Wackinger Village';
+export interface AnnouncedLineup {
+  artists?: readonly AnnouncedBand[];
+  status?: 'loading' | 'ready' | 'error';
+  onRetry?: () => void;
+}
+export interface BandListView {
+  query: string;
+  limit: number;
+  layout: 'grid' | 'list';
+  villageOnly: boolean;
+}
+export const initialBandListView: BandListView = { query: '', limit: pageSize, layout: 'grid', villageOnly: false };
+
+export function AnnouncedBandList({ artists, festival, editionId, language, status = 'ready', onRetry, view, onChangeView }: AnnouncedLineup & {
+  festival: string; editionId?: string; language: Language; view?: BandListView; onChangeView?: (next: BandListView) => void;
 }) {
+  const titleId = useId();
+  const labels = bandListCopy[language];
   const [selected, setSelected] = useState<AnnouncedBand | null>(null);
-  const directory = useArtistDirectory(Boolean(editionId && artists.length));
+  const [localView, setLocalView] = useState(initialBandListView);
+  const current = view ?? localView;
+  const update = (next: Partial<BandListView>) => (onChangeView ?? setLocalView)({ ...current, ...next });
+  const directory = useArtistDirectory(Boolean(editionId && artists?.length));
   const saved = useFollowedBands();
+  const sorted = useMemo(() => [...(artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [artists, language]);
+  const villageCount = sorted.filter(artist => artist.area === 'wackinger-village').length;
+  const search = artistSearchKey(current.query);
+  const filtered = sorted.filter(artist => (!current.villageOnly || !villageCount || artist.area === 'wackinger-village') &&
+    (!search || artistSearchKey(artist.name).includes(search) || artistSearchKey(directory?.findAnnounced(artist.name, artist.source.url, artist.profile?.spotifyUrl)?.fields.displayName ?? '').includes(search)));
   return (
-    <>
-      <ul className="af-announced-artists af-artist-mosaic" role="list">
-        {artists.map(artist => {
-          const src = getOfficialFestivalPhoto(artist.name, artist.source.url)?.image;
+    <section className="af-catalog-lineup" aria-labelledby={titleId}>
+      <h2 id={titleId}>{artists ? labels.count(artists.length) : labels.title}</h2>
+      <div className="af-catalog-controls">
+        <label className="af-catalog-find">
+          <Search size={19} aria-hidden="true" />
+          <input type="search" aria-label={labels.search} placeholder={labels.search} value={current.query}
+            onChange={event => update({ query: event.target.value, limit: pageSize })} />
+        </label>
+        <div className="af-catalog-layout-switch">
+          <button type="button" aria-label={labels.grid} aria-pressed={current.layout === 'grid'} onClick={() => update({ layout: 'grid' })}><LayoutGrid size={18} aria-hidden="true" /></button>
+          <button type="button" aria-label={labels.list} aria-pressed={current.layout === 'list'} onClick={() => update({ layout: 'list' })}><List size={20} aria-hidden="true" /></button>
+        </div>
+      </div>
+      {villageCount > 0 && <div className="af-catalog-areas af-catalog-layout-switch" role="group" aria-label={labels.area}>
+        <button type="button" aria-pressed={!current.villageOnly} onClick={() => update({ villageOnly: false, limit: pageSize })}>{labels.all}</button>
+        <button type="button" aria-pressed={current.villageOnly} onClick={() => update({ villageOnly: true, limit: pageSize })}>{village} · {villageCount}</button>
+      </div>}
+      {!artists ? <>
+        <p role="status">{status === 'ready' ? labels.pending : labels[status]}</p>
+        {status === 'error' && onRetry && <button className="af-catalog-load" type="button" onClick={onRetry}>{labels.retry}</button>}
+      </> : !filtered.length ? <p role="status">{labels.noResults}</p> :
+      <ul className={current.layout === 'grid' ? 'af-catalog-artists af-artist-mosaic' : 'af-catalog-artists'} data-layout={current.layout} role="list">
+        {filtered.slice(0, current.limit).map(artist => {
+          const photo = current.layout === 'grid' && editionId ? getCatalogArtistPhoto(editionId, { ...artist, url: artist.source.url }) : undefined;
+          const src = current.layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.source.url)?.image) : undefined;
           const record = directory?.findAnnounced(artist.name, artist.source.url, artist.profile?.spotifyUrl);
           const name = record?.fields.displayName ?? artist.name;
-          return <li key={JSON.stringify([artist.name, artist.source.url])} className="af-announced-card-with-photo af-band-quick-card">
-            <button type="button" className="af-announced-band-button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
-              <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} />
-              <span className="af-announced-card-name">{name}<ArrowRight size={16} aria-hidden="true" /></span>
+          return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
+            <button type="button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
+              {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
+              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span><ArrowRight size={16} aria-hidden="true" /></span>
             </button>
             {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
               artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}
           </li>;
         })}
-      </ul>
+      </ul>}
+      {filtered.length > current.limit && <button className="af-catalog-load" type="button" onClick={() => update({ limit: current.limit + pageSize })}>{labels.more}</button>}
       {selected && <AnnouncedBandDetail band={selected} festival={festival} editionId={editionId} language={language} onClose={() => setSelected(null)} />}
-    </>
+    </section>
   );
 }

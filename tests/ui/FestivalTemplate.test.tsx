@@ -4,6 +4,11 @@ import { FestivalPreviewLayout } from '../../src/components/FestivalPreviewLayou
 import { FestivalDashboard } from '../../src/components/FestivalDashboard';
 import { ResurrectionPreview } from '../../src/components/ResurrectionPreview';
 import { RoadburnPreview } from '../../src/components/RoadburnPreview';
+import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
+import { catalogEdition } from '../../src/services/festivalCatalog';
+import type { CatalogEntry } from '../../src/services/festivalCatalog';
+import seed from '../../src/data/festivalCatalogSeed.json';
+import { wackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../../src/data/wackenIdentity.mjs';
 import { resurrection2027 } from '../../src/data/resurrection2027';
 import { agendaFestData } from '../../src/data/festivalData';
 import { editionHeroVideo, editionTicketPage } from '../../src/data/festivalEditionPresentation';
@@ -93,3 +98,63 @@ it('associates the official background clip only with its own edition', () => {
   expect(editionHeroVideo('graspop-metal-meeting-2027')).toBeUndefined();
   expect(editionHeroVideo('wacken-open-air-2027')).toBeUndefined();
 });
+
+const testCatalog: CatalogEntry[] = [
+  ...seed.editions.map(entry => ({ ...entry, lineupWatch: {
+    artists: [{ name: 'Banda de prueba', url: new URL('/artiste/prueba', entry.source).href }], updates: [],
+  } })),
+  { id: 'copenhell-2027', festivalId: 'copenhell', name: 'Copenhell', startDate: '2027-06-23', endDate: '2027-06-26', locality: 'Copenhagen', venue: 'Refshaleøen', country: 'DK', region: 'Hovedstaden', timezone: 'Europe/Copenhagen', genres: ['metal'],
+    source: 'https://copenhell.dk/en/front-page/', lineup: 'https://copenhell.dk/program/', evidence: { dates: 'https://copenhell.dk/en/front-page/', location: 'https://copenhell.dk/en/practical-information/' },
+    lineupWatch: { artists: [{ name: 'Banda de prueba', url: 'https://copenhell.dk/artist/prueba' }], updates: [] } },
+  { id: 'wacken-open-air-2027', festivalId: 'wacken-open-air', name: 'Wacken Open Air', startDate: '2027-07-28', endDate: '2027-07-31', locality: 'Wacken', venue: '', country: 'DE', region: 'Schleswig-Holstein', timezone: 'Europe/Berlin', genres: ['metal'],
+    source: wackenTicketsUrl, lineup: wackenBandsUrl, evidence: { dates: wackenTicketsUrl, location: wackenTicketsUrl },
+    lineupWatch: { artists: [{ name: 'Banda de prueba', url: wackenArtistUrl('prueba') }], updates: [] } },
+];
+
+it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-metal-meeting-2027', 'copenhell-2027', 'wacken-open-air-2027'])(
+  'usa los seis apartados y la misma cabecera de Bandas en %s', async editionId => {
+    const back = vi.fn();
+    const entry = testCatalog.find(edition => edition.id === editionId);
+    const isResu = editionId === 'resurrection-fest-2027';
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ version: 1, edition: 'roadburn-2027', checkedAt: '2026-12-17T10:00:00Z',
+      announcements: [{ title: 'Noticia de prueba', url: 'https://roadburn.com/noticia/' }], artists: [{ title: 'Banda de prueba', url: 'https://roadburn.com/band/prueba/' }] })));
+    render(entry ? <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={back} /> :
+      isResu ? <ResurrectionPreview language="es" onBack={back} editions={[earlier]} onOpenEdition={vi.fn()} /> : <RoadburnPreview language="es" onBack={back} />);
+    const nav = within(screen.getByRole('navigation', { name: 'Apartados del festival' }));
+    expect(nav.getAllByRole('button').map(button => button.textContent)).toEqual(sections);
+    const notice = screen.getByText('Horarios no disponibles');
+    const poster = screen.getByRole('button', { name: /Ampliar (cartel|ilustración)/ });
+    expect(notice.compareDocumentPosition(poster) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(poster);
+    expect(within(screen.getByRole('dialog')).queryByRole('link')).toBeNull();
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Volver al cartel' }));
+
+    fireEvent.click(nav.getByRole('button', { name: 'Bandas' }));
+    const title = isResu ? '72 bandas anunciadas' : '1 banda anunciada';
+    const region = await screen.findByRole('region', { name: title });
+    const bands = within(region);
+    expect(bands.getAllByRole('heading')).toHaveLength(1);
+    expect(bands.queryByRole('link')).toBeNull();
+    expect(bands.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
+    expect(bands.getByRole('list').getAttribute('data-layout')).toBe('grid');
+    fireEvent.click(bands.getByRole('button', { name: 'Lista' }));
+    fireEvent.change(bands.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: isResu ? 'evanescence' : 'prueba' } });
+    expect(bands.getByRole('list').getAttribute('data-layout')).toBe('list');
+    expect(bands.getAllByRole('listitem')).toHaveLength(1);
+
+    fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
+    const agenda = within(screen.getByRole('region', { name: 'Horarios no disponibles' }));
+    fireEvent.click(agenda.getByRole('button', { name: 'Ver bandas' }));
+    expect(within(screen.getByRole('region', { name: title })).getByRole('list').getAttribute('data-layout')).toBe('list');
+    expect(within(screen.getByRole('region', { name: title })).getAllByRole('listitem')).toHaveLength(1);
+    fireEvent.click(nav.getByRole('button', { name: 'Novedades' }));
+    expect(screen.getByRole('region', { name: 'Novedades' })).toBeTruthy();
+    fireEvent.click(nav.getByRole('button', { name: 'Recinto' }));
+    const venue = within(screen.getByRole('region', { name: 'Recinto' }));
+    expect(venue.getByText('Plano de esta edición no disponible en AgendaFest')).toBeTruthy();
+    expect(venue.getAllByRole('link').length).toBeGreaterThan(0);
+    fireEvent.click(nav.getByRole('button', { name: 'Histórico' }));
+    const history = within(screen.getByRole('region', { name: 'Histórico' }));
+    if (isResu) expect(history.getByRole('button', { name: /Resurrection Fest EG/ })).toBeTruthy();
+    else expect(history.getByText('No hay ediciones anteriores guardadas.')).toBeTruthy();
+  });

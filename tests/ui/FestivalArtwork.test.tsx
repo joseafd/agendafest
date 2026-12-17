@@ -24,6 +24,30 @@ it('usa el cartel, no el logotipo, en la tarjeta de Graspop', () => {
   expect(preview.getAttribute('loading')).toBe('lazy');
 });
 
+it('abre el cartel original al tocarlo, amplía en dos ejes sin salir de AgendaFest y vuelve a ajustar al cerrar', () => {
+  render(<FestivalArtwork editionId="hellfest-2027" name="Hellfest" year={2027} language="es" viewer />);
+  const opener = screen.getByRole('button', { name: 'Ampliar cartel' });
+  expect(opener.textContent).toBe('');
+  expect(opener.querySelector('img')?.getAttribute('src')).toContain('/FULL_LINE_UP_');
+  fireEvent.click(opener);
+  const dialog = within(screen.getByRole('dialog', { name: 'Cartel oficial' }));
+  expect(dialog.queryByRole('link')).toBeNull();
+  const region = dialog.getByRole('region', { name: 'Visor de imagen ampliable' });
+  const image = within(region).getByRole('img');
+  expect(image.style.width).toBe('100%');
+  fireEvent.click(dialog.getByRole('button', { name: 'Ampliar' }));
+  expect(image.style.width).toBe('150%');
+  fireEvent.touchStart(region, { touches: [{ clientX: 50, clientY: 100 }, { clientX: 150, clientY: 100 }] });
+  fireEvent.touchMove(region, { touches: [{ clientX: 0, clientY: 100 }, { clientX: 200, clientY: 100 }] });
+  expect(image.style.width).toBe('300%');
+  fireEvent.touchEnd(region, { touches: [] });
+  fireEvent.click(dialog.getByRole('button', { name: 'Reducir' }));
+  expect(image.style.width).toBe('250%');
+  fireEvent.click(dialog.getByRole('button', { name: 'Volver al cartel' }));
+  fireEvent.click(opener);
+  expect(within(screen.getByRole('dialog')).getByRole('img').style.width).toBe('100%');
+});
+
 it('reserva el mismo espacio para todas las miniaturas, incluso si una imagen falla', () => {
   const { container } = render(<>
     <FestivalArtworkThumb editionId="copenhell-2027" />

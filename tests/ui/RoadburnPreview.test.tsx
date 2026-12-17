@@ -18,7 +18,7 @@ it('muestra la novedad oficial y conserva la última consulta si falla la red', 
   vi.stubGlobal('fetch', fetch);
   const firstView = render(<RoadburnPreview language="es" onBack={() => {}} />);
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
-  expect(screen.getByText('Horarios pendientes de publicación')).toBeTruthy();
+  expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   const link = await screen.findByRole('link', { name: feed.announcements[0].title });
   expect(link.getAttribute('href')).toBe(feed.announcements[0].url);
