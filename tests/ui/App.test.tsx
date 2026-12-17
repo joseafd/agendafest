@@ -1,7 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../src/App';
+import catalogSeed from '../../src/data/festivalCatalogSeed.json';
 
 vi.mock('../../src/data/festivalData', () => ({
   agendaFestData: {
@@ -26,6 +27,9 @@ vi.mock('../../src/components/GlobalHome', () => ({
       <button onClick={() => onSelectEdition('resurrection-fest-2027')}>
         Abrir Resurrection Fest 2027
       </button>
+      <button onClick={() => onSelectEdition('hellfest-2027')}>
+        Abrir Hellfest 2027
+      </button>
     </>
   ),
 }));
@@ -43,6 +47,26 @@ describe('Carga progresiva de AgendaFest', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.history.replaceState({}, '', '/');
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(catalogSeed)));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('carga el registro también en desarrollo y recupera Bandas al reintentar sin salir de la ficha', async () => {
+    const hellfest = catalogSeed.editions.find(entry => entry.id === 'hellfest-2027')!;
+    const payload = { version: 1, editions: [{ ...hellfest, lineupWatch: {
+      artists: [{ name: 'Artista de prueba', url: 'https://hellfest.fr/artiste/prueba' }], updates: [],
+    } }] };
+    const request = vi.fn().mockRejectedValueOnce(new Error('Sin conexión')).mockResolvedValueOnce(Response.json(payload));
+    vi.stubGlobal('fetch', request);
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole('button', { name: 'Abrir Hellfest 2027' }));
+    await user.click(await screen.findByRole('button', { name: 'Bandas' }));
+    expect(await screen.findByText('No se ha podido cargar el cartel de bandas.')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Volver a intentar' }));
+    expect(await screen.findByRole('button', { name: 'Artista de prueba' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Bandas' }).getAttribute('aria-pressed')).toBe('true');
+    expect(request).toHaveBeenCalledTimes(2);
   });
 
   it('carga la portada y abre el panel del festival bajo demanda', async () => {

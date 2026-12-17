@@ -84,6 +84,8 @@ export async function fetchRoadburnFeed(signal: AbortSignal): Promise<RoadburnFe
   if (!feed) throw new Error('El registro de Roadburn no es válido.');
   const cached = getCachedRoadburnFeed();
   if (cached && Date.parse(cached.checkedAt) > Date.parse(feed.checkedAt)) return cached;
-  storage.setJson(cacheKey, value);
-  return feed;
+  // Older or incomplete news-only records must not wipe a validated lineup.
+  const result = cached?.artists.length && !feed.artists.length ? { ...feed, artists: cached.artists } : feed;
+  storage.setJson(cacheKey, { version: 1, edition: roadburnEdition.config.edicionId, ...result });
+  return result;
 }

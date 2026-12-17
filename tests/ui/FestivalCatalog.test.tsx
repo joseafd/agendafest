@@ -106,6 +106,7 @@ describe('Catálogo automático', () => {
     const preview = (entry: CatalogEntry) => <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />;
     const view = render(preview(first));
     expect(screen.getByRole('heading', { level: 1, name: 'Copenhell' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
     const next = (await fetchFestivalCatalog(signal)).find(entry => entry.id === initial.id)!;
     view.rerender(preview(next));
@@ -142,7 +143,8 @@ describe('Catálogo automático', () => {
 
     render(<CatalogFestivalPreview entry={verified} config={catalogEdition(verified).config} language="es" onBack={vi.fn()} />);
     expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
-    const lineup = within(screen.getByRole('region', { name: 'Cartel oficial · 2' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    const lineup = within(screen.getByRole('region', { name: 'Artistas anunciados · 2' }));
     fireEvent.click(lineup.getByRole('button', { name: 'Wackinger Village · 1' }));
     expect(lineup.queryByRole('button', { name: 'Limp Bizkit' })).toBeNull();
     await act(async () => { fireEvent.click(lineup.getByRole('button', { name: /Finntroll/ })); });
@@ -155,7 +157,9 @@ describe('Catálogo automático', () => {
     const entry = getInitialFestivalCatalog().find(item => item.festivalId === 'hellfest')!;
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     expect(screen.getByText(/Horarios no disponibles en AgendaFest/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
     expect(screen.getByRole('link', { name: 'Consultar cartel en la web del festival' }).getAttribute('href')).toBe(entry.lineup);
+    fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
     fireEvent.click(screen.getByText('Fuentes de la ficha'));
     expect(screen.getByRole('link', { name: /Loire-Atlantique/ }).getAttribute('href')).toBe(entry.evidence.region);
   });
@@ -166,11 +170,12 @@ describe('Catálogo automático', () => {
     const renderEntry = (entry: CatalogEntry) => <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={back} />;
     const { container, rerender } = render(renderEntry(hellfest));
     expect(screen.getByRole('heading', { name: 'Hellfest', level: 1 })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ampliar cartel' }));
+    expect(screen.getByRole('dialog', { name: 'Cartel oficial' })).toBeTruthy();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Hellfest 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/hellfest-archive.jpg');
-    expect(screen.getByText('191')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Ir al cartel' }));
-    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Cartel oficial' }));
+    expect(screen.getByRole('timer')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Volver a festivales' }));
     expect(back).toHaveBeenCalledOnce();
     rerender(renderEntry(graspop));
@@ -178,6 +183,7 @@ describe('Catálogo automático', () => {
     fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Graspop Metal Meeting 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/graspop-archive.jpg');
     expect(screen.getByText('Foto de archivo · 2014')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
     fireEvent.click(screen.getByText('Fuentes de la ficha'));
     expect(screen.getByRole('link', { name: /DirkVE/ }).getAttribute('href')).toContain('commons.wikimedia.org');
     expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/3.0/');
@@ -187,7 +193,8 @@ describe('Catálogo automático', () => {
     const entry = hellfestWithLineup();
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     expect(screen.queryByRole('region', { name: 'Novedades del cartel' })).toBeNull();
-    const lineup = within(screen.getByRole('region', { name: 'Cartel oficial · 41' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    const lineup = within(screen.getByRole('region', { name: 'Artistas anunciados · 41' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(40);
     fireEvent.click(lineup.getByRole('button', { name: 'Ver más artistas' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(41);
@@ -234,6 +241,7 @@ describe('Catálogo automático', () => {
       { name: 'Calva Louise', url: 'https://www.graspop.be/en/bands/calva-louise' },
     ], updates: [] } };
     const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
     const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
     const reportVisibility = (ratio: number, index = 0) => act(async () => {
       callbacks[index]([{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry], {} as IntersectionObserver);
@@ -273,6 +281,7 @@ describe('Catálogo automático', () => {
   it('muestra las incorporaciones fechadas con su enlace oficial y deja encontrarlas desde la portada', () => {
     const entry = hellfestWithLineup(true);
     const preview = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     const updates = within(screen.getByRole('region', { name: 'Novedades del cartel' }));
     fireEvent.click(updates.getByRole('button', { name: 'Órbita' }));
     const detail = within(screen.getByRole('dialog', { name: 'Órbita' }));

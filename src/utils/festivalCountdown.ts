@@ -11,6 +11,25 @@ function civilDay(date: string): number {
   return timestamp / millisecondsPerDay;
 }
 
+// Turn an official date (not a gate-opening time) into midnight at the venue.
+export function festivalStartInstant(date: string, timeZone: string): string | undefined {
+  const day = civilDay(date);
+  if (!Number.isFinite(day) || !timeZone) return;
+  const target = day * millisecondsPerDay;
+  try {
+    const clock = new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    let instant = target;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const parts = clock.formatToParts(instant);
+      const value = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find(part => part.type === type)?.value);
+      const wall = Date.UTC(value('year'), value('month') - 1, value('day'), value('hour'), value('minute'), value('second'));
+      if (target === wall) return new Date(instant).toISOString();
+      instant += target - wall;
+    }
+  } catch { /* No countdown without a valid local date. */ }
+}
+
 export function getFestivalCountdown(start: string, end: string, timeZone: string, now: Date): FestivalCountdown | null {
   const first = civilDay(start);
   const last = civilDay(end);

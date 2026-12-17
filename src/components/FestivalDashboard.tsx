@@ -7,11 +7,11 @@ import { FilterDrawer } from './FilterDrawer';
 import { BandDetailModal } from './BandDetailModal';
 import { NewsView } from './NewsView';
 import { LineupView } from './LineupView';
-import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
 import { FavoriteConflictDialog } from './FavoriteConflictDialog';
-import { FestivalArtwork } from './FestivalArtwork';
+import { FestivalPreviewLayout } from './FestivalPreviewLayout';
+import type { FestivalSection } from './FestivalPreviewLayout';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import { Calendar, Map, ArrowLeft, Share2, Music, Image } from 'lucide-react';
+import { Share2 } from 'lucide-react';
 import type { Act, FestivalEdition } from '../data/festivalData';
 import { PwaInstallModal } from './PwaInstallModal';
 import { t, tFormat } from '../utils/translations';
@@ -26,19 +26,14 @@ import {
 } from '../services/scheduleConflicts';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
 
-const getYoutubeId = (url: string) => {
-  if (!url) return '';
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : '';
-};
-
 interface FestivalDashboardProps {
   editionId: string;
   edition: FestivalEdition;
   onBackToSelector: () => void;
   language: Language;
   onChangeLanguage: (lang: Language) => void;
+  editions?: readonly FestivalEdition[];
+  onOpenEdition?: (id: string) => void;
 }
 
 export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
@@ -47,6 +42,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   onBackToSelector,
   language,
   onChangeLanguage,
+  editions,
+  onOpenEdition,
 }) => {
   const edicionConfig = edition.config;
   const days = edition.days;
@@ -91,7 +88,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [days, edicionConfig]);
 
   // 1. App Navigation State
-  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup' | 'map' | 'news' | 'poster'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup'>('home');
+  const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
   const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
   // 2. Persistent State
@@ -176,12 +174,12 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const openMap = storage.getString(`af_${editionId}_open_map`);
     if (openMap === 'true') {
       storage.remove(`af_${editionId}_open_map`);
-      setActiveTab('map');
+      setOverviewSection('recinto');
     }
     const openNews = storage.getString(`af_${editionId}_open_news`);
     if (openNews === 'true') {
       storage.remove(`af_${editionId}_open_news`);
-      setActiveTab('news');
+      setOverviewSection('novedades');
     }
     if (storage.getString(`af_${editionId}_open_lineup`) === 'true') {
       storage.remove(`af_${editionId}_open_lineup`);
@@ -227,35 +225,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [edicionConfig]);
 
   const [currentFestivalMinutes, setCurrentFestivalMinutes] = useState<number>(getFestivalMinutes());
-
-  // 1.1 Countdown Timer State & Effect (based on edicionConfig.startDate)
-  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number } | null>(null);
-
-  useEffect(() => {
-    const [y, m, d] = edicionConfig.startDate.split('-').map(Number);
-    const targetDate = new Date(y, m - 1, d, edicionConfig.dayStartHour, 0, 0); // Opening gates at dayStartHour
-    
-    const updateCountdown = () => {
-      const now = new Date();
-      const diff = targetDate.getTime() - now.getTime();
-      
-      if (diff <= 0) {
-        setTimeLeft(null); // Festival started
-        return;
-      }
-      
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-      
-      setTimeLeft({ days, hours, minutes, seconds });
-    };
-    
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-    return () => clearInterval(timer);
-  }, [edicionConfig]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -465,7 +434,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
   // 11. Locate Stage in Map Handler
   const handleLocateStage = (stageName: string) => {
-    setActiveTab('map');
+    setOverviewSection('recinto');
+    setActiveTab('home');
     setToastMessage(`📍 Escenario ${stageName} ubicado en el mapa`);
     setTimeout(() => setToastMessage(null), 3000);
   };
@@ -585,7 +555,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         actsPool = [...actsPool, ...d.acts];
       });
     } else {
-      actsPool = currentDay.acts;
+      actsPool = currentDay?.acts ?? [];
     }
 
     return actsPool.filter((act) => {
@@ -648,661 +618,30 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   };
 
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+    <div style={{ width: '100%', height: '100dvh', display: 'flex', flexDirection: 'column', overflow: activeTab === 'home' ? 'auto' : 'hidden', position: 'relative' }}>
       
-      {/* VIEW 1: HOME PAGE (PORTADA) */}
       {activeTab === 'home' && (
-        <div
-          className="app-container animate-fade-in"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-            background: 'var(--bg-primary)',
-            overflowY: 'auto',
-            position: 'relative',
+        <FestivalPreviewLayout key={overviewSection} config={edicionConfig} language={language} onBack={onBackToSelector}
+          editions={editions} onOpenEdition={onOpenEdition} initialSection={overviewSection}
+          logo={edicionConfig.logo ? `./images/${edicionConfig.logo}` : undefined}
+          country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
+          onOpenSection={section => {
+            if (!days.length || (section !== 'bandas' && section !== 'agenda')) return false;
+            setActiveTab(section === 'bandas' ? 'lineup' : 'agenda');
+            return true;
           }}
-        >
-          {/* Ambient Video Background */}
-          {edicionConfig.aftermovieUrl && (
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                width: '100%',
-                height: '100%',
-                overflow: 'hidden',
-                zIndex: 0,
-                pointerEvents: 'none',
-              }}
-            >
-              <iframe
-                title="Aftermovie Background"
-                src={`https://www.youtube.com/embed/${getYoutubeId(edicionConfig.aftermovieUrl)}?autoplay=1&mute=1&loop=1&playlist=${getYoutubeId(edicionConfig.aftermovieUrl)}&controls=0&showinfo=0&rel=0&playsinline=1&modestbranding=1`}
-                frameBorder="0"
-                allow="autoplay; encrypted-media"
-                style={{
-                  width: '100vw',
-                  height: '56.25vw',
-                  minHeight: '100vh',
-                  minWidth: '177.77vh',
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  opacity: 0.25,
-                  filter: 'blur(8px) saturate(1.5)',
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  background: 'radial-gradient(circle, rgba(13,15,20,0.5) 0%, rgba(13,15,20,0.95) 100%)',
-                }}
-              />
-            </div>
-          )}
-
-          {/* Content Wrapper */}
-          <div
-            style={{
-              position: 'relative',
-              zIndex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '100%',
-              height: 'auto',
-            }}
-          >
-          {/* Back to Selector Menu Button */}
-          <button
-            onClick={onBackToSelector}
-            style={{
-              position: 'absolute',
-              top: '20px',
-              left: '20px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid var(--border-color)',
-              color: 'var(--text-primary)',
-              padding: '10px',
-              borderRadius: '12px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              zIndex: 10,
-              transition: 'background 0.2s',
-            }}
-            className="btn-interactive"
-            title={t(language, 'backToSelector')}
-          >
-            <ArrowLeft size={18} />
-          </button>
-
-          <div style={{ textAlign: 'center', marginBottom: '20px', paddingLeft: '40px', paddingRight: '40px' }}>
-            <h1 className="font-metal neon-text-glow" style={{ fontSize: '1.8rem', lineHeight: 1.1, textTransform: 'uppercase' }}>
-              {edicionConfig.festivalName}
-            </h1>
-            <span style={{ fontSize: '0.8rem', letterSpacing: '3px', color: 'var(--text-secondary)', fontWeight: 800, textTransform: 'uppercase' }}>
-              {edicionConfig.location} {edicionConfig.year}
-            </span>
-          </div>
-
-          {/* Countdown Timer */}
-          {timeLeft ? (
-            <div
-              style={{
-                marginBottom: '20px',
-                padding: '10px 16px',
-                background: 'rgba(15, 17, 24, 0.65)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid rgba(255, 214, 0, 0.25)',
-                borderRadius: '12px',
-                color: '#ffffff',
-                textAlign: 'center',
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 214, 0, 0.05)',
-                maxWidth: '320px',
-                width: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '4px',
-              }}
-            >
-              <div style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '1.5px', color: '#ffd600', fontWeight: '800' }}>
-                {t(language, 'countdownTitle')}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', lineHeight: 1.1 }}>{timeLeft.days}</span>
-                  <span style={{ fontSize: '0.5rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>{t(language, 'daysLabel')}</span>
-                </div>
-                <span style={{ fontSize: '1.25rem', fontWeight: '900', color: 'rgba(255,255,255,0.4)', lineHeight: 1.1 }}>:</span>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', lineHeight: 1.1 }}>{String(timeLeft.hours).padStart(2, '0')}</span>
-                  <span style={{ fontSize: '0.5rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>{t(language, 'hoursLabel')}</span>
-                </div>
-                <span style={{ fontSize: '1.25rem', fontWeight: '900', color: 'rgba(255,255,255,0.4)', lineHeight: 1.1 }}>:</span>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ffffff', lineHeight: 1.1 }}>{String(timeLeft.minutes).padStart(2, '0')}</span>
-                  <span style={{ fontSize: '0.5rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>{t(language, 'minutesLabel')}</span>
-                </div>
-                <span style={{ fontSize: '1.25rem', fontWeight: '900', color: 'rgba(255,255,255,0.4)', lineHeight: 1.1 }}>:</span>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '1.25rem', fontWeight: '900', color: '#ff2a85', lineHeight: 1.1 }}>{String(timeLeft.seconds).padStart(2, '0')}</span>
-                  <span style={{ fontSize: '0.5rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>{t(language, 'secondsLabel')}</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div
-              style={{
-                marginBottom: '20px',
-                padding: '6px 12px',
-                background: isFestivalOver ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 42, 133, 0.08)',
-                border: isFestivalOver ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(255, 42, 133, 0.3)',
-                borderRadius: '10px',
-                color: '#ffffff',
-                fontSize: '0.78rem',
-                fontWeight: '800',
-                letterSpacing: '0.5px',
-                boxShadow: isFestivalOver ? '0 0 10px rgba(255, 255, 255, 0.05)' : '0 0 10px rgba(255, 42, 133, 0.1)',
-                animation: 'pulseYellow 2s infinite ease-in-out',
-                maxWidth: '320px',
-                textAlign: 'center',
-                width: '100%',
-              }}
-            >
-              {isFestivalOver ? t(language, 'festivalFinished') : t(language, 'festivalStarted')}
-            </div>
-          )}
-
-          {/* Next Favorite Band Card */}
-          {nextFavoriteAct && (
-            <div
-              onClick={() => handleSelectAct(nextFavoriteAct.act)}
-              style={{
-                marginBottom: '20px',
-                padding: '12px 14px',
-                background: nextFavoriteAct.status === 'live'
-                  ? 'linear-gradient(135deg, rgba(255, 42, 133, 0.25) 0%, rgba(13, 15, 20, 0.75) 100%)'
-                  : 'rgba(15, 17, 24, 0.65)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                border: nextFavoriteAct.status === 'live'
-                  ? '1px solid rgba(255, 42, 133, 0.6)'
-                  : '1px solid var(--border-color)',
-                borderRadius: '16px',
-                color: '#ffffff',
-                cursor: 'pointer',
-                textAlign: 'left',
-                boxShadow: nextFavoriteAct.status === 'live'
-                  ? '0 8px 24px rgba(255, 42, 133, 0.2), 0 0 12px rgba(255, 42, 133, 0.1)'
-                  : '0 4px 16px rgba(0, 0, 0, 0.3)',
-                maxWidth: '320px',
-                width: '100%',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                animation: 'fadeIn 0.3s ease-out',
-                transition: 'transform 0.15s, border-color 0.15s',
-              }}
-              className="btn-interactive news-card"
-            >
-              <div
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  background: 'rgba(0, 0, 0, 0.25)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  position: 'relative',
-                }}
-              >
-                <ScheduledArtworkForAct act={nextFavoriteAct.act} editionId={edicionConfig.edicionId} />
-              </div>
-
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px', flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      fontSize: '0.6rem',
-                      background: nextFavoriteAct.status === 'live' ? 'var(--accent-red)' : 'rgba(255, 255, 255, 0.08)',
-                      color: '#ffffff',
-                      padding: '2px 6px',
-                      borderRadius: '4px',
-                      fontWeight: '800',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.5px',
-                    }}
-                  >
-                    {nextFavoriteAct.status === 'live' 
-                      ? (language === 'en' ? '● LIVE' : language === 'fr' ? '● EN DIRECT' : '● EN DIRECTO')
-                      : (language === 'en' ? 'NEXT FAVORITE' : language === 'fr' ? 'PROCHAIN FAVORIS' : 'SIGUIENTE FAVORITO')
-                    }
-                  </span>
-                  {nextFavoriteAct.status === 'upcoming' && (
-                    <span style={{ fontSize: '0.68rem', color: '#ffd600', fontWeight: '800' }}>
-                      {nextFavoriteAct.minutesToStart <= 120 
-                        ? (language === 'en' ? `In ${nextFavoriteAct.minutesToStart} min` : language === 'fr' ? `Dans ${nextFavoriteAct.minutesToStart} min` : `En ${nextFavoriteAct.minutesToStart} min`)
-                        : nextFavoriteAct.minutesToStart >= 1440
-                        ? (language === 'en' 
-                            ? `${Math.round(nextFavoriteAct.minutesToStart / 1440)} days left` 
-                            : language === 'fr' 
-                            ? `Dans ${Math.round(nextFavoriteAct.minutesToStart / 1440)} jours` 
-                            : `Faltan ${Math.round(nextFavoriteAct.minutesToStart / 1440)} días`)
-                        : getActLocalizedDayNameAndHour(nextFavoriteAct.act, language)
-                      }
-                    </span>
-                  )}
-                </div>
-                <h4 style={{ fontSize: '0.95rem', fontWeight: '800', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {nextFavoriteAct.act.band}
-                </h4>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: '700' }}>{nextFavoriteAct.act.start} - {nextFavoriteAct.act.end}</span>
-                  <span>•</span>
-                  <span style={{ color: nextFavoriteAct.stageColor, fontWeight: '600' }}>{nextFavoriteAct.act.stage}</span>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Portada Cover Container with Overlaid Buttons */}
-          <div
-            className="glass-gradient-border-portada neon-glow af-festival-dashboard-cover"
-            style={{
-              maxWidth: '320px',
-              width: '100%',
-              position: 'relative',
-              overflow: 'hidden',
-              aspectRatio: edicionConfig.aftermovieUrl ? '16/9' : 'auto',
-              background: '#0d0f14',
-            }}
-          >
-            {edicionConfig.aftermovieUrl ? (
-              <div style={{ width: '100%', height: '100%', pointerEvents: 'none' }}>
-                <iframe
-                  title="Aftermovie Card"
-                  src={`https://www.youtube.com/embed/${getYoutubeId(edicionConfig.aftermovieUrl)}?autoplay=1&mute=1&loop=1&playlist=${getYoutubeId(edicionConfig.aftermovieUrl)}&controls=0&showinfo=0&rel=0&playsinline=1&modestbranding=1`}
-                  frameBorder="0"
-                  allow="autoplay; encrypted-media"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                  }}
-                />
-              </div>
-            ) : (
-              <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
-                language={language} localPoster={edicionConfig.cartel} />
-            )}
-
-            <div aria-hidden="true"
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: edicionConfig.aftermovieUrl ? '70px' : '110px',
-                background: 'linear-gradient(to top, rgba(10, 11, 16, 0.95) 0%, rgba(10, 11, 16, 0.7) 40%, rgba(10, 11, 16, 0) 100%)',
-                zIndex: 5,
-                pointerEvents: 'none',
-              }}
-            />
-
-            <div
-              style={{
-                position: 'absolute',
-                bottom: '20px',
-                left: 0,
-                right: 0,
-                display: 'flex',
-                justifyContent: 'center',
-                gap: '16px',
-                zIndex: 10,
-              }}
-            >
-              {/* Cartel Icon */}
-              <button
-                onClick={() => setActiveTab('poster')}
-                aria-label="Cartel"
-                title="Cartel"
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  background: 'rgba(0, 230, 118, 0.15)',
-                  border: '2px solid rgba(0, 230, 118, 0.8)',
-                  color: '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(0, 230, 118, 0.4)',
-                  transition: 'transform 0.1s, background-color 0.2s',
-                }}
-                className="btn-interactive"
-              >
-                <Image size={20} color="#00e676" />
+          panels={{ novedades: <NewsView embedded noticias={localNewsSorted}
+            onBackToHome={() => setActiveTab('home')} festivalName={edicionConfig.visibleName} language={language} /> }}
+          posterExtra={<>
+            {isFestivalOver && <p className="af-edition-subtitle">{t(language, 'festivalFinished')}</p>}
+            {nextFavoriteAct && <p className="af-edition-subtitle">
+              <button type="button" className="af-text-button" onClick={() => handleSelectAct(nextFavoriteAct.act)}>
+                {nextFavoriteAct.act.band} · {getActLocalizedDayNameAndHour(nextFavoriteAct.act, language)} · {nextFavoriteAct.act.stage}
               </button>
-
-              {/* Line-up Icon */}
-              <button
-                onClick={() => setActiveTab('lineup')}
-                aria-label="Line-up"
-                title="Line-up"
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  background: 'rgba(0, 198, 255, 0.15)',
-                  border: '2px solid rgba(0, 198, 255, 0.8)',
-                  color: '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(0, 198, 255, 0.4)',
-                  transition: 'transform 0.1s, background-color 0.2s',
-                }}
-                className="btn-interactive"
-              >
-                <Music size={20} color="#00c6ff" />
-              </button>
-
-              {/* Agenda Icon */}
-              <button
-                onClick={() => setActiveTab('agenda')}
-                aria-label="Agenda"
-                title="Agenda"
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  background: 'rgba(255, 42, 133, 0.15)',
-                  border: '2px solid rgba(255, 42, 133, 0.8)',
-                  color: '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(255, 42, 133, 0.4)',
-                  transition: 'transform 0.1s, background-color 0.2s',
-                }}
-                className="btn-interactive"
-              >
-                <Calendar size={20} color="#ff2a85" />
-              </button>
-
-              {/* Mapa Icon */}
-              <button
-                onClick={() => setActiveTab('map')}
-                aria-label="Mapa"
-                title="Mapa"
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '50%',
-                  background: 'rgba(255, 214, 0, 0.15)',
-                  border: '2px solid rgba(255, 214, 0, 0.8)',
-                  color: '#ffffff',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 0 12px rgba(255, 214, 0, 0.4)',
-                  transition: 'transform 0.1s, background-color 0.2s',
-                }}
-                className="btn-interactive"
-              >
-                <Map size={20} color="#ffd600" />
-              </button>
-            </div>
-          </div>
-
-          {edicionConfig.aftermovieUrl && (
-            <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
-              language={language} localPoster={edicionConfig.cartel} />
-          )}
-
-          {/* Cambiar de festival button at bottom */}
-          <button
-            onClick={onBackToSelector}
-            style={{
-              marginTop: '16px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
-              color: 'var(--text-secondary)',
-              borderRadius: '12px',
-              padding: '10px 20px',
-              fontSize: '0.82rem',
-              fontWeight: '700',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              transition: 'background 0.2s',
-              maxWidth: '320px',
-              width: '100%',
-            }}
-            className="btn-interactive"
-          >
-            {t(language, 'backToSelector')}
-          </button>
-
-
-
-          {/* Visitor Counter Badge */}
-          {visitCount !== null && (
-            <div
-              style={{
-                marginTop: '16px',
-                fontSize: '0.78rem',
-                color: 'var(--text-muted)',
-                fontWeight: '600',
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                borderRadius: '8px',
-                padding: '6px 12px',
-                letterSpacing: '0.5px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-              }}
-            >
-              <span
-                style={{
-                  display: 'inline-block',
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  background: '#ff2a85',
-                  boxShadow: '0 0 8px #ff2a85',
-                  animation: 'pulseYellow 2s infinite ease-in-out',
-                }}
-              />
-              <span>Visitas: {visitCount.toLocaleString()}</span>
-            </div>
-          )}
-          </div>
-        </div>
-      )}
-
-      {/* VIEW 2: MAP VIEWER */}
-      {activeTab === 'map' && (
-        <div className="app-container animate-fade-in" style={{ background: 'var(--bg-primary)' }}>
-          <header
-            style={{
-              position: 'sticky',
-              top: 0,
-              zIndex: 50,
-              padding: '12px 16px',
-              background: 'rgba(13, 15, 20, 0.75)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              borderBottom: '1px solid var(--border-color)',
-              borderTop: 'var(--safe-top) solid transparent',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <button
-              onClick={() => setActiveTab('home')}
-              aria-label="Volver al inicio"
-              style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid var(--border-color)',
-                color: 'var(--text-primary)',
-                padding: '10px',
-                borderRadius: '12px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'background 0.2s',
-              }}
-              className="btn-interactive"
-            >
-              <ArrowLeft size={18} />
-            </button>
-
-            <div style={{ textAlign: 'center' }}>
-              <h1 className="font-metal neon-text-glow" style={{ fontSize: '1.25rem', lineHeight: 1.1 }}>MAPA DEL RECINTO</h1>
-              <span style={{ fontSize: '0.62rem', letterSpacing: '2px', color: 'var(--text-secondary)', fontWeight: 800, textTransform: 'uppercase' }}>{edicionConfig.festivalName}</span>
-            </div>
-
-            <div style={{ width: '38px' }} />
-          </header>
-
-          <main
-            style={{
-              flex: 1,
-              overflow: 'auto',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '24px',
-              background: 'var(--bg-primary)',
-            }}
-          >
-            <div className="glass-gradient-border-portada neon-glow" style={{ maxWidth: '600px', width: '100%', overflow: 'hidden' }}>
-              <img
-                src={`./images/${edicionConfig.mapa}?v=2`}
-                alt={`Mapa del ${edicionConfig.festivalName} ${edicionConfig.year}`}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  display: 'block',
-                }}
-              />
-            </div>
-          </main>
-        </div>
-      )}
-
-
-
-      {/* VIEW 6: POSTER VIEWER */}
-      {activeTab === 'poster' && (
-        <div className="app-container animate-fade-in" style={{ background: 'var(--bg-primary)', display: 'flex', flexDirection: 'column', height: '100%' }}>
-          <header
-            style={{
-              position: 'sticky',
-              top: 0,
-              zIndex: 50,
-              padding: '12px 16px',
-              background: 'rgba(13, 15, 20, 0.75)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
-              borderBottom: '1px solid var(--border-color)',
-              borderTop: 'var(--safe-top) solid transparent',
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <button
-              onClick={() => setActiveTab('home')}
-              aria-label={language === 'es' ? 'Volver al inicio' : 'Back to home'}
-              style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid var(--border-color)',
-                color: 'var(--text-primary)',
-                padding: '10px',
-                borderRadius: '12px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'background 0.2s',
-              }}
-              className="btn-interactive"
-            >
-              <ArrowLeft size={18} />
-            </button>
-
-            <div style={{ textAlign: 'center' }}>
-              <h1 className="font-metal neon-text-glow" style={{ fontSize: '1.15rem', lineHeight: 1.1, textTransform: 'uppercase' }}>
-                {language === 'es' ? 'Cartel Oficial' : language === 'en' ? 'Official Poster' : 'Affiche Officielle'}
-              </h1>
-              <span style={{ fontSize: '0.62rem', letterSpacing: '2px', color: 'var(--text-secondary)', fontWeight: 800 }}>
-                {edicionConfig.visibleName}
-              </span>
-            </div>
-
-            <div style={{ width: '38px' }} />
-          </header>
-
-          <main
-            style={{
-              flex: 1,
-              overflow: 'auto',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              padding: '24px',
-              background: 'var(--bg-primary)',
-            }}
-          >
-            <FestivalArtwork editionId={editionId} name={edicionConfig.visibleName} year={edicionConfig.year}
-              language={language} localPoster={edicionConfig.cartel} />
-          </main>
-        </div>
-      )}
-
-
-
-      {/* VIEW 5: NEWS VIEWER */}
-      {activeTab === 'news' && (
-        <NewsView
-          noticias={localNewsSorted}
-          onBackToHome={() => setActiveTab('home')}
-          festivalName={edicionConfig.visibleName}
-          language={language}
+            </p>}
+            {edicionConfig.aftermovieUrl && <p><a href={edicionConfig.aftermovieUrl} target="_blank" rel="noopener noreferrer">Aftermovie</a></p>}
+            {visitCount !== null && <p className="af-edition-subtitle">{new Intl.NumberFormat(language).format(visitCount)} {language === 'es' ? 'visitas' : 'visits'}</p>}
+          </>}
         />
       )}
 

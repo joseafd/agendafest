@@ -57,6 +57,8 @@ export default function App() {
   const [agendaFestData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [posters, setPosters] = useState(getInitialFestivalPosters);
   const [resurrectionWatch, setResurrectionWatch] = useState(getInitialResurrectionWatch);
   const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
@@ -85,13 +87,24 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!import.meta.env.PROD) return;
     const controller = new AbortController();
+    let active = true;
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
     void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch).then(editions => {
-      if (!controller.signal.aborted) setCatalog(editions);
-    }).catch(() => { /* Keep the last validated copy if the source is unavailable. */ });
-    return () => controller.abort();
-  }, []);
+      if (active && !controller.signal.aborted) {
+        setCatalog(editions);
+        setCatalogStatus('ready');
+      }
+    }).catch(() => {
+      // Keep any already visible, validated lineup when the request fails.
+      if (active) setCatalogStatus('error');
+    }).finally(() => window.clearTimeout(timeout));
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [catalogAttempt]);
 
   useEffect(() => {
     storage.setString('af_language', language);
@@ -166,15 +179,18 @@ export default function App() {
   const selectedEdition = allEditions[selectedEditionId];
   const catalogEntry = !agendaFestData[selectedEditionId] && catalog.find(entry => entry.id === selectedEditionId);
   if (catalogEntry) {
-    return showPage(<CatalogFestivalPreview entry={catalogEntry} config={selectedEdition.config} language={language} onBack={() => setSelectedEditionId(null)} />);
+    return showPage(<CatalogFestivalPreview key={selectedEditionId} entry={catalogEntry} config={selectedEdition.config} language={language}
+      catalogStatus={catalogStatus} onRetryCatalog={() => { setCatalogStatus('loading'); setCatalogAttempt(attempt => attempt + 1); }}
+      editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
   }
 
-  if (selectedEdition === roadburnEdition) return showPage(<RoadburnPreview language={language} onBack={() => setSelectedEditionId(null)} />);
+  if (selectedEdition === roadburnEdition) return showPage(<RoadburnPreview language={language} editions={editionsList}
+    onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
   if (selectedEdition === resurrection2027) return showPage(<ResurrectionPreview language={language}
     watch={resurrectionWatch} editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
 
   return showPage(
-    <FestivalDashboard key={selectedEditionId} editionId={selectedEditionId} edition={selectedEdition}
+    <FestivalDashboard key={selectedEditionId} editionId={selectedEditionId} edition={selectedEdition} editions={editionsList} onOpenEdition={setSelectedEditionId}
       onBackToSelector={() => setSelectedEditionId(null)} language={language} onChangeLanguage={setLanguage} />,
   );
 }

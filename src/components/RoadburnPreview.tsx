@@ -3,12 +3,16 @@ import { fetchRoadburnFeed, getCachedRoadburnFeed, roadburnEdition, roadburnWebs
 import type { Language } from '../utils/translations';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
 import { AnnouncedBandList } from './AnnouncedBandDetail';
+import type { FestivalEdition } from '../data/festivalData';
 
 const copy = {
   es: {
     artists: 'Artistas anunciados',
     updates: 'Novedades del cartel',
     loading: 'Consultando las novedades…',
+    loadingArtists: 'Cargando las bandas anunciadas…',
+    unavailableArtists: 'No se ha podido cargar el cartel de bandas.',
+    retry: 'Volver a intentar',
     unavailable: 'No se han podido consultar las novedades.',
     empty: 'Aún no hay incorporaciones en el seguimiento.',
     latest: 'Última consulta',
@@ -18,6 +22,9 @@ const copy = {
     artists: 'Announced artists',
     updates: 'Line-up updates',
     loading: 'Checking for updates…',
+    loadingArtists: 'Loading announced artists…',
+    unavailableArtists: 'Unable to load the artist lineup.',
+    retry: 'Try again',
     unavailable: 'Unable to load updates.',
     empty: 'No additions have been tracked yet.',
     latest: 'Last checked',
@@ -27,6 +34,9 @@ const copy = {
     artists: 'Artistes annoncés',
     updates: 'Nouveautés de la programmation',
     loading: 'Recherche des nouveautés…',
+    loadingArtists: 'Chargement des artistes annoncés…',
+    unavailableArtists: 'Impossible de charger la programmation.',
+    retry: 'Réessayer',
     unavailable: 'Impossible de charger les nouveautés.',
     empty: 'Aucun ajout détecté pour le moment.',
     latest: 'Dernière consultation',
@@ -34,9 +44,12 @@ const copy = {
   },
 };
 
-export function RoadburnPreview({ language, onBack }: { language: Language; onBack: () => void }) {
+export function RoadburnPreview({ language, onBack, editions, onOpenEdition }: {
+  language: Language; onBack: () => void; editions?: readonly FestivalEdition[]; onOpenEdition?: (id: string) => void;
+}) {
   const [feed, setFeed] = useState(getCachedRoadburnFeed);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const { config } = roadburnEdition;
   const labels = copy[language];
 
@@ -53,11 +66,16 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
       window.clearTimeout(timeout);
       request.abort();
     };
-  }, []);
+  }, [attempt]);
+
+  const retry = () => { setFailed(false); setAttempt(value => value + 1); };
 
   return (
-    <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite}>
-      <section aria-labelledby="roadburn-updates">
+    <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite}
+      editions={editions} onOpenEdition={onOpenEdition} place="Tilburg"
+      country={new Intl.DisplayNames(language, { type: 'region' }).of('NL') ?? 'NL'}
+      tickets="https://roadburn.com/tickets/" panels={{
+      novedades: <section aria-labelledby="roadburn-updates">
         <h2 id="roadburn-updates">{labels.updates}</h2>
         {feed ? (
           <>
@@ -76,14 +94,16 @@ export function RoadburnPreview({ language, onBack }: { language: Language; onBa
             ) : <p>{labels.empty}</p>}
           </>
         ) : <p role="status">{failed ? labels.unavailable : labels.loading}</p>}
-      </section>
-      {!!feed?.artists.length && (
-        <section aria-labelledby="roadburn-announced-artists">
+      </section>,
+      bandas: feed?.artists.length ? <section aria-labelledby="roadburn-announced-artists">
           <h2 id="roadburn-announced-artists">{labels.artists} · {feed.artists.length}</h2>
           <AnnouncedBandList artists={feed.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } }))}
             festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
-        </section>
-      )}
-    </FestivalPreviewLayout>
+        </section> : <section aria-labelledby="roadburn-announced-artists">
+          <h2 id="roadburn-announced-artists">{labels.artists}</h2>
+          <p role="status">{failed || feed ? labels.unavailableArtists : labels.loadingArtists}</p>
+          {(failed || feed) && <button className="af-catalog-load" type="button" onClick={retry}>{labels.retry}</button>}
+        </section>,
+      }} />
   );
 }

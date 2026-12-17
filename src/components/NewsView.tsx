@@ -9,9 +9,10 @@ interface NewsViewProps {
   onBackToHome: () => void;
   festivalName: string;
   language: Language;
+  embedded?: boolean;
 }
 
-export function NewsView({ noticias, onBackToHome, festivalName, language }: NewsViewProps) {
+export function NewsView({ noticias, onBackToHome, festivalName, language, embedded = false }: NewsViewProps) {
   const [selectedNews, setSelectedNews] = useState<NoticiaItem | null>(null);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
   const [detailImageFailed, setDetailImageFailed] = useState(false);
@@ -21,9 +22,11 @@ export function NewsView({ noticias, onBackToHome, festivalName, language }: New
     setSelectedNews(item);
   };
 
+  const Feed = embedded ? 'div' : 'main';
   return (
-    <div className="app-container animate-fade-in" style={{ background: 'var(--bg-primary)', display: 'flex', flexDirection: 'column', height: '100%' }}>
-      {/* Header */}
+    <div className={embedded ? 'af-edition-news' : 'app-container animate-fade-in'}
+      style={embedded ? undefined : { background: 'var(--bg-primary)', display: 'flex', flexDirection: 'column', height: '100%' }}>
+      {embedded ? <h2>{t(language, 'newsTitle')}</h2> :
       <header
         style={{
           position: 'sticky',
@@ -73,10 +76,10 @@ export function NewsView({ noticias, onBackToHome, festivalName, language }: New
         </div>
 
         <div style={{ width: '38px' }} />
-      </header>
+      </header>}
 
       {/* Main Content: News Feed */}
-      <main style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <Feed style={{ flex: 1, overflowY: embedded ? 'visible' : 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {noticias.length === 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--text-muted)', gap: '12px', padding: '32px' }}>
             <Newspaper size={48} style={{ opacity: 0.3 }} />
@@ -154,7 +157,7 @@ export function NewsView({ noticias, onBackToHome, festivalName, language }: New
             </div>
           ))
         )}
-      </main>
+      </Feed>
 
       {/* Detail Modal */}
       {selectedNews && (

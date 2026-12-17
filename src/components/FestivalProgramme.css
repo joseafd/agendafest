@@ -1,4 +1,4 @@
-.af-programme-home {
+:is(.af-programme-home, .af-programme-palette) {
   --af-bg: #fbfcfc;
   --af-surface: #fff;
   --af-surface-raised: #eef6f5;

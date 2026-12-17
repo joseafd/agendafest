@@ -400,19 +400,17 @@ async function runRemediationTests() {
     assert.ok(socialDataContent.includes('xUrl?: string'), 'El modelo generado debe incluir X');
   });
 
-  await runTestAsync('La ficha del festival sustituye Noticias por un Line-up filtrable', async () => {
+  await runTestAsync('La ficha usa la plantilla común y conserva el Line-up filtrable', async () => {
     const projectRoot = path.join(__dirname, '..', '..');
     const dashboardContent = fs.readFileSync(path.join(projectRoot, 'src', 'components', 'FestivalDashboard.tsx'), 'utf8');
+    const templateContent = fs.readFileSync(path.join(projectRoot, 'src', 'components', 'FestivalPreviewLayout.tsx'), 'utf8');
     const lineupContent = fs.readFileSync(path.join(projectRoot, 'src', 'components', 'LineupView.tsx'), 'utf8');
     const cssContent = fs.readFileSync(path.join(projectRoot, 'src', 'index.css'), 'utf8');
 
-    assert.ok(dashboardContent.includes("setActiveTab('lineup')"), 'La portada debe abrir el Line-up');
+    assert.ok(dashboardContent.includes('<FestivalPreviewLayout'), 'La ficha con horarios debe entrar por la plantilla común');
+    assert.ok(dashboardContent.includes("setActiveTab(section === 'bandas' ? 'lineup' : 'agenda')"), 'La ficha debe abrir el Line-up o la agenda');
     assert.ok(dashboardContent.includes("activeTab === 'lineup'"), 'Debe renderizarse una vista propia de Line-up');
-    assert.ok(!dashboardContent.includes('onClick={() => setActiveTab(\'news\')}\n                aria-label="Noticias"'), 'Noticias no debe aparecer entre los iconos de la ficha');
-    const iconOrder = ['aria-label="Cartel"', 'aria-label="Line-up"', 'aria-label="Agenda"', 'aria-label="Mapa"']
-      .map((label) => dashboardContent.indexOf(label));
-    assert.ok(iconOrder.every((position) => position >= 0), 'Deben existir los cuatro accesos de la ficha');
-    assert.deepStrictEqual([...iconOrder].sort((a, b) => a - b), iconOrder, 'El orden debe ser Cartel, Line-up, Agenda y Mapa');
+    assert.ok(templateContent.includes("['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico']"), 'La navegación debe conservar los seis apartados del Resu');
     assert.ok(lineupContent.includes("useState('ALL')"), 'Debe existir el filtro TODOS');
     assert.ok(lineupContent.includes('handleDayChange(day.id)'), 'Debe permitir filtrar por día');
     assert.ok(lineupContent.includes('setSelectedStage(\'ALL\')'), 'Cambiar de día debe restaurar el filtro TODOS');

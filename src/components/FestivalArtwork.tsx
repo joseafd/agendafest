@@ -12,9 +12,9 @@ const labels = {
   fr: { poster: 'Affiche officielle', artwork: 'Illustration officielle', source: 'Voir sur le site du festival' },
 };
 const viewerCopy = {
-  es: { open: 'Ampliar cartel', zoom: 'Ampliar', reduce: 'Reducir', source: 'Fuente oficial' },
-  en: { open: 'Open poster', zoom: 'Zoom in', reduce: 'Zoom out', source: 'Official source' },
-  fr: { open: 'Agrandir l’affiche', zoom: 'Agrandir', reduce: 'Réduire', source: 'Source officielle' },
+  es: { open: 'Ampliar cartel', artwork: 'Ampliar ilustración', zoom: 'Ampliar', reduce: 'Reducir', source: 'Fuente oficial' },
+  en: { open: 'Open poster', artwork: 'Open artwork', zoom: 'Zoom in', reduce: 'Zoom out', source: 'Official source' },
+  fr: { open: 'Agrandir l’affiche', artwork: 'Agrandir l’illustration', zoom: 'Agrandir', reduce: 'Réduire', source: 'Source officielle' },
 };
 
 interface ArtworkProps {
@@ -40,14 +40,15 @@ function ArtworkForEdition({ candidates, name, year, language, fallback, viewer 
   if (!art) return fallback ?? null;
   const copy = labels[language];
   const actions = viewerCopy[language];
+  const viewerLabel = art.kind === 'artwork' ? actions.artwork : actions.open;
   const alt = `${copy[art.kind]} · ${name} ${year}`;
   const artworkImage = <img key={art.image} src={art.image} alt={alt} decoding="async" loading="lazy"
     onError={() => {setDetail(false);setIndex(index + 1);}} />;
   return (
     <figure className="af-festival-artwork">
-      {viewer ? <button type="button" className="af-artwork-open" aria-label={actions.open} aria-haspopup="dialog"
+      {viewer ? <button type="button" className="af-artwork-open" aria-label={viewerLabel} aria-haspopup="dialog"
         onClick={() => {setZoom(false);setDetail(true);}}>
-        {artworkImage}<span>{actions.open}</span>
+        {artworkImage}<span>{viewerLabel}</span>
       </button> : <a href={art.source} aria-label={art.source.startsWith('https:') ? `${copy[art.kind]} · ${copy.source}` : copy[art.kind]} target="_blank" rel="noopener noreferrer">
         {artworkImage}
       </a>}

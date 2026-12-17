@@ -1,15 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowRight, LayoutGrid, List, Search } from 'lucide-react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
-import { FestivalArtwork } from './FestivalArtwork';
-import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
+import { FestivalPreviewLayout, editionLabels } from './FestivalPreviewLayout';
+import { editionTicketPage } from '../data/festivalEditionPresentation';
 import { LineupThumbnail } from './LineupThumbnail';
-import type { EdicionConfig } from '../data/festivalData';
+import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
-import { getFestivalCountdown } from '../utils/festivalCountdown';
-import { formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { AnnouncedBandDetail } from './AnnouncedBandDetail';
 import { BandFollowToggle } from './BandFollowButton';
@@ -31,9 +29,15 @@ const watchCopy = {
 };
 
 const designCopy = {
-  es: { back: 'Volver a festivales', edition: 'Edición', official: 'Web oficial', archive: 'Foto de archivo', seeLineup: 'Ir al cartel', grid: 'Mosaico', list: 'Lista', days: (n: number) => n === 1 ? 'día para el festival' : 'días para el festival', today: 'Empieza hoy', ongoing: 'En marcha', finished: 'Edición finalizada' },
-  en: { back: 'Back to festivals', edition: 'Edition', official: 'Official website', archive: 'Archive photo', seeLineup: 'Go to lineup', grid: 'Grid', list: 'List', days: (n: number) => n === 1 ? 'day to go' : 'days to go', today: 'Starts today', ongoing: 'Underway', finished: 'Edition ended' },
-  fr: { back: 'Retour aux festivals', edition: 'Édition', official: 'Site officiel', archive: 'Photo d’archive', seeLineup: 'Voir la programmation', grid: 'Mosaïque', list: 'Liste', days: (n: number) => n === 1 ? 'jour avant le festival' : 'jours avant le festival', today: 'Commence aujourd’hui', ongoing: 'En cours', finished: 'Édition terminée' },
+  es: { archive: 'Foto de archivo', grid: 'Mosaico', list: 'Lista' },
+  en: { archive: 'Archive photo', grid: 'Grid', list: 'List' },
+  fr: { archive: 'Photo d’archive', grid: 'Mosaïque', list: 'Liste' },
+};
+
+const rosterCopy = {
+  es: { loading: 'Cargando las bandas anunciadas…', error: 'No se ha podido cargar el cartel de bandas.', retry: 'Volver a intentar', pending: 'Aún no hay una lista de bandas disponible en AgendaFest.' },
+  en: { loading: 'Loading announced artists…', error: 'Unable to load the artist lineup.', retry: 'Try again', pending: 'There is no artist lineup available in AgendaFest yet.' },
+  fr: { loading: 'Chargement des artistes annoncés…', error: 'Impossible de charger la programmation.', retry: 'Réessayer', pending: 'La liste des artistes n’est pas encore disponible dans AgendaFest.' },
 };
 
 const pageSize = 40;
@@ -44,14 +48,16 @@ const areaCopy = {
 };
 const village = 'Wackinger Village';
 
-export function CatalogFestivalPreview({ entry, config, language, onBack }: {
+export function CatalogFestivalPreview({ entry, config, language, onBack, editions, onOpenEdition, catalogStatus = 'ready', onRetryCatalog }: {
   entry: CatalogEntry; config: EdicionConfig; language: Language; onBack: () => void;
+  editions?: readonly FestivalEdition[]; onOpenEdition?: (id: string) => void;
+  catalogStatus?: 'loading' | 'ready' | 'error'; onRetryCatalog?: () => void;
 }) {
   const [lineup, view, sources, dates, region, genres, unknown, schedule] = copy[language];
   const labels = watchCopy[language];
+  const roster = rosterCopy[language];
   const design = designCopy[language];
   const identity = getCatalogFestivalIdentity(entry.festivalId);
-  const hasArtwork = useFestivalArtworkCandidates(entry.id).length > 0;
   const archive = identity && <figure className="af-catalog-photo">
     <img src={`./images/${identity.photo}`} alt="" loading="lazy" decoding="async" />
     <figcaption>{design.archive} · {identity.year}</figcaption>
@@ -64,18 +70,6 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
   const [villageOnly, setVillageOnly] = useState(false);
   const [selectedArtist, setSelectedArtist] = useState<CatalogArtist | null>(null);
-  const [now, setNow] = useState(() => new Date());
-  const lineupHeading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => {
-    const refresh = () => setNow(new Date());
-    const timer = window.setInterval(refresh, 60_000);
-    document.addEventListener('visibilitychange', refresh);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', refresh);
-    };
-  }, []);
-  const countdown = getFestivalCountdown(entry.startDate, entry.endDate, entry.timezone, now);
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
   const artists = useMemo(() => [...(watch?.artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [watch, language]);
   const byUrl = useMemo(() => new Map(artists.map(artist => [artist.url, artist])), [artists]);
@@ -85,48 +79,13 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
     (!search || artistSearchKey(artist.name).includes(search)));
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
   return (
-    <main className="af-catalog-page" data-theme={identity?.theme}>
-      <header className="af-catalog-top">
-        <div className="af-catalog-shell">
-          <button type="button" className="af-catalog-back" aria-label={design.back} onClick={onBack}>
-            <ArrowLeft size={19} aria-hidden="true" />
-          </button>
-          <span className="af-catalog-top-name">{config.visibleName}</span>
-          <span className="af-catalog-top-year">{config.year}</span>
-        </div>
-      </header>
-      <div className="af-catalog-shell af-catalog-body">
-        <header className="af-catalog-cover">
-          {!hasArtwork && archive}
-          <div className="af-catalog-cover-copy">
-            <p className="af-catalog-kicker">{design.edition} {config.year}</p>
-            <h1>{config.visibleName}</h1>
-            <p className="af-catalog-cover-date">{formatDatesByLang(language, config.startDate, config.endDate)}</p>
-            <p className="af-catalog-place">{entry.locality}, {country}</p>
-            {entry.venue && <p className="af-catalog-venue">{entry.venue}</p>}
-          </div>
-        </header>
-        {hasArtwork && <FestivalArtwork editionId={entry.id} name={config.visibleName} year={config.year} language={language} fallback={archive} />}
-        <div className="af-catalog-band">
-          {countdown && (
-            <p className="af-catalog-countdown">
-              {countdown.status === 'upcoming'
-                ? <><strong>{new Intl.NumberFormat(language).format(countdown.days)}</strong> {design.days(countdown.days)}</>
-                : <strong>{design[countdown.status]}</strong>}
-            </p>
-          )}
-          {entry.lineup && <button className="af-catalog-jump" type="button" onClick={() => {
-            lineupHeading.current?.focus({ preventScroll: true });
-            lineupHeading.current?.scrollIntoView?.({ block: 'start' });
-          }}>
-            {design.seeLineup} <ArrowDown size={17} aria-hidden="true" />
-          </button>}
-        </div>
-        <p className="af-catalog-status">
-          <span>{schedule}</span>
-          <a href={entry.source} target="_blank" rel="noopener noreferrer">{design.official} <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </p>
-      {watch && watch.updates.length > 0 && (
+    <>
+    <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
+      place={[entry.locality, entry.region].filter(Boolean).join(', ')} country={country} website={entry.source}
+      tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
+      posterExtra={<p className="af-edition-subtitle">{schedule}</p>}
+      panels={{
+      novedades: watch && watch.updates.length > 0 ? (
         <section className="af-catalog-updates" aria-labelledby="af-catalog-updates">
           <h2 id="af-catalog-updates">{labels.updates}</h2>
           {watch.updates.map((batch, index) => (
@@ -144,11 +103,15 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
             </details>
           ))}
         </section>
-      )}
-      {entry.lineup && (
+      ) : undefined,
+      bandas: (
         <section className="af-catalog-lineup" aria-labelledby="af-catalog-lineup">
-          <h2 ref={lineupHeading} id="af-catalog-lineup" tabIndex={-1}>{lineup}{watch && <> {' '}<span className="af-catalog-lineup-total">· {artists.length}</span></>}</h2>
-          <a href={entry.lineup} target="_blank" rel="noopener noreferrer">{view}</a>
+          <h2 id="af-catalog-lineup">{watch ? labels.artists : lineup}{watch && <> {' '}<span className="af-catalog-lineup-total">· {artists.length}</span></>}</h2>
+          {entry.lineup && <a href={entry.lineup} target="_blank" rel="noopener noreferrer">{view}</a>}
+          {!watch && <>
+            <p role="status">{catalogStatus === 'ready' ? roster.pending : roster[catalogStatus]}</p>
+            {catalogStatus === 'error' && onRetryCatalog && <button className="af-catalog-load" type="button" onClick={onRetryCatalog}>{roster.retry}</button>}
+          </>}
           {watch && (
             <>
               <div className="af-catalog-controls">
@@ -196,7 +159,13 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
             </>
           )}
         </section>
-      )}
+      ),
+      recinto: <section>
+      <h2>{editionLabels[language].sections[4]}</h2>
+      <p>{[entry.venue, entry.locality, entry.region, country].filter(Boolean).join(' · ')}</p>
+      <p>{editionLabels[language].pendingMap}</p>
+      <a href={entry.evidence.location} target="_blank" rel="noopener noreferrer">{editionLabels[language].info}</a>
+      {' · '}<a href={entry.source} target="_blank" rel="noopener noreferrer">{editionLabels[language].website}</a>
       <details className="af-catalog-sources">
         <summary>{sources}</summary>
         <ul>
@@ -209,9 +178,11 @@ export function CatalogFestivalPreview({ entry, config, language, onBack }: {
           {identity && <li>{design.archive} · {identity.year} · <a href={identity.source} target="_blank" rel="noopener noreferrer">{identity.author} (Wikimedia Commons)</a> · <a href={identity.license} target="_blank" rel="noopener noreferrer">{identity.licenseName}</a></li>}
         </ul>
       </details>
-      </div>
+      </section>,
+      }}
+    />
       {selectedArtist && <AnnouncedBandDetail band={{ name: selectedArtist.name, source: { type: 'artist', url: selectedArtist.url }, profile: selectedArtist.profile }}
         festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} onClose={() => setSelectedArtist(null)} />}
-    </main>
+    </>
   );
 }
