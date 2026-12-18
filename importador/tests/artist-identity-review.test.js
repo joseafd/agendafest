@@ -1,0 +1,140 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { canonicalSocial, collectAppearances, reviewArtistIdentities } = require('../artist-identity-review');
+
+const make = (edition, name, profile) => ({ edition, name, url: `https://${edition}.example/artist`, profile });
+const record = (id, artist, fields = {}, locked = []) => ({
+  id, name: artist.name, sources: [{ name: artist.name, url: artist.url }], scheduled: [], fields, locked,
+});
+const insta = 'https://instagram.com/theband';
+const facebook = 'https://facebook.com/thebandmusic';
+const x = 'https://x.com/thebandrocks';
+const official = { instagramUrl: insta, facebookUrl: facebook };
+
+test('canonicalizes only artist profiles, not videos, login pages or generic URLs', () => {
+  assert.equal(canonicalSocial('instagramUrl', 'https://www.instagram.com/TheBand/?igsh=abc#tag'), insta);
+  assert.equal(canonicalSocial('facebookUrl', 'https://m.facebook.com/profile.php?id=123&ref=xyz'), 'https://facebook.com/profile.php?id=123');
+  assert.equal(canonicalSocial('xUrl', 'https://twitter.com/TheBandRocks/'), x);
+  for (const [field, url] of [
+    ['instagramUrl', 'https://instagram.com/p/ABC/'],
+    ['instagramUrl', 'https://instagram.com/accounts'],
+    ['instagramUrl', 'https://instagram.com.evil.example/theband'],
+    ['instagramUrl', 'https://instagram.com@evil.example/theband'],
+    ['facebookUrl', 'https://facebook.com/profile.php?id=123&id=456'],
+    ['bandcampUrl', 'https://theband.bandcamp.com/track/one'],
+    ['youtubeUrl', 'https://www.youtube.com/watch?v=abcdefghijk'],
+  ]) assert.equal(canonicalSocial(field, url), '');
+});
+
+test('proposes two independent social profiles despite punctuation, case and accents without writing or mutating inputs', async () => {
+  const a = make('one', 'Mötley Crüe', official);
+  const b = make('two', 'MÖTLEY-CRÜE', { instagramUrl: 'https://www.instagram.com/TheBand/?igsh=abc', facebookUrl: facebook, country: 'USA', genre: 'Rock' });
+  const keep = record('verified', a, { description: 'Verified biography' }, ['description']);
+  keep.scheduled.push('2026-unchanged');
+  const sources = [a, b], directory = [keep, record('richer', b)];
+  const before = structuredClone({ sources, directory });
+  const result = await reviewArtistIdentities(sources, directory);
+  assert.deepEqual({ sources, directory }, before);
+  assert.equal(result.mode, 'proposal-only');
+  assert.equal(result.summary.strong, 1);
+  assert.deepEqual(result.proposals[0].sharedProfiles, [facebook, insta]);
+  assert.equal(result.proposals[0].recommended.id, 'verified');
+  assert.deepEqual(result.proposals[0].recommended.lockedFields, ['description']);
+  assert.equal(result.proposals[0].recommended.scheduledReferences, 1);
+  assert.deepEqual(result.proposals[0].identities.flatMap(i => i.appearances.map(a => a.edition)), ['one', 'two']);
+  assert.equal((await reviewArtistIdentities([b, a], directory)).proposals[0].recommended.id, 'verified');
+});
+
+test('keeps homonyms and protected differences pending even when they share another account', async () => {
+  const a = make('one', 'DOGMA', official);
+  const b = make('two', 'DOGMA', { ...official, instagramUrl: 'https://instagram.com/otherdogma' });
+  const result = await reviewArtistIdentities([a, b], []);
+  assert.equal(result.proposals.length, 0);
+  assert.deepEqual(result.pending[0].conflicts, ['instagramUrl']);
+  assert.deepEqual(result.pending[0].identities.map(i => i.appearances[0].observedProfiles.instagramUrl),
+    [insta, 'https://instagram.com/otherdogma']);
+  const suppression = record('kept', a, { instagramUrl: null }, ['instagramUrl']);
+  const other = record('other', b, { description: 'alternate' }, ['description']);
+  const protectedLinks = await reviewArtistIdentities([a, make('two', 'DOGMA', official)], [suppression, other]);
+  assert.deepEqual(protectedLinks.pending[0].conflicts, ['instagramUrl']);
+  const locked = await reviewArtistIdentities([a, make('two', 'DOGMA', official)],
+    [record('kept', a, { description: 'approved' }, ['description']), other]);
+  assert.deepEqual(locked.pending[0].conflicts, ['description']);
+});
+
+test('never links announcements by name only, ignores unlocked historic social links and separates one link from two', async () => {
+  const a = make('one', 'Artist', { instagramUrl: insta });
+  const b = make('two', 'ARTIST');
+  const legacy = record('legacy', b, official);
+  const absent = await reviewArtistIdentities([a, b], [legacy]);
+  assert.equal(absent.summary.insufficient, 1);
+  const verified = { ...legacy, locked: ['instagramUrl'] };
+  const single = await reviewArtistIdentities([a, b], [verified]);
+  assert.equal(single.summary.single, 1);
+  assert.equal(single.proposals.length, 0);
+});
+
+test('an opposite Spotify identity vetoes two matching social profiles; a shared Spotify ID alone never corroborates', async () => {
+  const first = 'https://open.spotify.com/artist/1D0MStnRzJeelcnDjeBo8O';
+  const second = 'https://open.spotify.com/artist/0cc6vw3VN8YlIcvr1v7tBL';
+  const a = make('one', 'Artist', { ...official, spotifyUrl: first });
+  const b = make('two', 'Artist', { ...official, spotifyUrl: second });
+  const result = await reviewArtistIdentities([a, b], []);
+  assert.deepEqual(result.pending[0].conflicts, ['spotifyUrl']);
+  const same = await reviewArtistIdentities([make('one', 'Artist', { spotifyUrl: first }), make('two', 'Artist', { spotifyUrl: first })], []);
+  assert.equal(same.summary.insufficient, 1);
+});
+
+test('sets aside reused accounts, partial matches and chains without a profile shared by all', async () => {
+  const a = make('one', 'Artist', official);
+  const b = make('two', 'Artist', official);
+  const c = make('three', 'ARTIST');
+  const d = make('three', 'Different billing', official);
+  const partial = await reviewArtistIdentities([a, b, c], []);
+  assert.equal(partial.summary.partial, 1);
+  assert.deepEqual(partial.pending[0].identities.map(i => i.corroborated), [true, true, false]);
+  const reused = await reviewArtistIdentities([a, b, c, d], []);
+  assert.equal(reused.summary.insufficient, 1);
+  assert.deepEqual(reused.pending[0].discardedSharedProfiles, [facebook, insta]);
+  const chain = await reviewArtistIdentities([
+    a,
+    { ...b, profile: { ...official, xUrl: x } },
+    { ...c, profile: { xUrl: x } },
+  ], []);
+  assert.deepEqual(chain.pending[0].conflicts, ['coincidencias-no-transitivas']);
+});
+
+test('does not propose aliases already using one identity or compare names within a single festival', async () => {
+  const a = make('one', 'A.A. Williams', official);
+  const b = make('two', 'A.A WILLIAMS', official);
+  const artist = record('existing', a);
+  artist.sources.push({ name: b.name, url: b.url });
+  const sameId = await reviewArtistIdentities([a, b], [artist]);
+  assert.equal(sameId.summary.alreadyLinked, 1);
+  assert.equal(sameId.proposals.length, 0);
+  assert.equal((await reviewArtistIdentities([a, { ...b, edition: a.edition }], [])).proposals.length, 0);
+});
+
+test('only includes active tracked editions and honors explicit changes to the Resurrection lineup', async () => {
+  const a = make('wacken', 'VERY SPECIAL GUEST');
+  const old = make('old', 'Historical');
+  const modern = {
+    id: 'modern-2027', endDate: '2027-06-08', lineup: a.url,
+    lineupWatch: { artists: [a, make('other-origin', 'Not this festival')] },
+  };
+  const catalog = {
+    version: 1,
+    editions: [{ id: 'old-2026', endDate: '2026-07-03', lineup: old.url, lineupWatch: { artists: [old] } }],
+    wacken2027: modern,
+    resurrectionLineup: { editionId: 'resurrection-fest-2027', changes: [
+      { kind: 'cancellation', artist: 'Mötley Crüe', source: 'https://www.resurrectionfest.es/cancellation/' },
+      { kind: 'addition', artist: 'New addition', source: 'https://www.resurrectionfest.es/announcement/' },
+    ] },
+  };
+  const roadburn = { version: 1, edition: 'roadburn-2027', artists: [{ title: 'Roadburn Artist', url: 'https://roadburn.com/band/test/' }] };
+  const rows = await collectAppearances(catalog, roadburn, '2026-12-16');
+  assert.equal(rows.some(row => row.name === 'Historical' || row.name === 'Not this festival' || /mötley/i.test(row.name)), false);
+  assert.equal(rows.some(row => row.name === 'New addition'), true);
+  assert.equal(rows.some(row => row.edition === roadburn.edition), true);
+  assert.equal((await reviewArtistIdentities(rows, [])).excluded, 1);
+});

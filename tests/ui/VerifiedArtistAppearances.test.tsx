@@ -2,13 +2,14 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { AnnouncedBandDetail } from '../../src/components/AnnouncedBandDetail';
 import { resurrection2027 } from '../../src/data/resurrection2027';
-import { applyArtistProfile, loadArtistDirectory } from '../../src/services/artistDirectory';
+import { applyArtistProfile, indexArtistDirectory, loadArtistDirectory } from '../../src/services/artistDirectory';
 import { followedBandsKey, readFollowedBands } from '../../src/services/bandFollowing';
 import type { BandReference, FollowedBand } from '../../src/services/bandFollowing';
 import { buildBandLibrary } from '../../src/services/bandLibrary';
 import { catalogEdition } from '../../src/services/festivalCatalog';
 import type { CatalogEntry } from '../../src/services/festivalCatalog';
 import { getResurrectionArtists } from '../../src/services/resurrectionLineup';
+import { roadburnEdition } from '../../src/services/roadburnFeed';
 
 const cases: { name: string; website: string; graspop: string; copenhell?: string; wacken?: boolean; slug?: string;
   resu: boolean; id: string; oldIds: string[] }[] = [
@@ -105,4 +106,113 @@ it('vincula Copenhell a la ficha existente de Cryptopsy sin cambiar la identidad
   expect(record.locked).toEqual(['spotifyUrl', 'youtubeUrl']);
   expect(applyArtistProfile({ spotifyUrl: 'https://example.test/otro', youtubeUrl: 'https://example.test/video' }, record, true))
     .toMatchObject({ spotifyUrl, youtubeUrl });
+});
+
+it('vincula Roadburn a Anna von Hausswolff sin perder la ficha, las dos apariciones ni los favoritos anteriores', async () => {
+  const directory = await loadArtistDirectory();
+  const id = 'af-d07d58081d73033fcc2d';
+  const name = 'Anna von Hausswolff';
+  const hellfest: CatalogEntry = {
+    id: 'hellfest-2027', festivalId: 'hellfest', name: 'Hellfest', source: 'https://hellfest.fr/',
+    startDate: '2027-06-17', endDate: '2027-06-20', locality: 'Clisson', venue: '', region: '', country: 'FR',
+    timezone: 'Europe/Paris', genres: [], lineup: 'https://hellfest.fr/', evidence: { dates: '', location: '' },
+    lineupWatch: { artists: [{ name: 'ANNA VON HAUSSWOLFF', url: 'https://hellfest.fr/artiste/anna-von-hausswolff' }], updates: [] },
+  };
+  const hellfestRef = { kind: 'announced', editionId: hellfest.id, ...hellfest.lineupWatch!.artists[0] } as const;
+  const roadburnRef = { kind: 'announced', editionId: roadburnEdition.config.edicionId, name,
+    url: 'https://roadburn.com/band/anna-von-hausswolff' } as const;
+  const unrelated = { kind: 'announced', editionId: 'otro-2027', name, url: 'https://example.test/anna' } as const;
+  const record = directory.findById(id)!;
+  expect(record.fields).toEqual({ displayName: name, country: 'SUEDE', genre: 'DARKWAVE NEO CLASSIQUE',
+    youtubeUrl: 'https://www.youtube.com/watch?v=Nre0hcDz5TI', instagramUrl: 'https://instagram.com/annavonhausswolff',
+    facebookUrl: 'https://facebook.com/annavonhausswolff' });
+  expect(record.locked).toEqual([]);
+  expect(record.scheduled).toEqual([]);
+  expect(directory.findAnnounced(hellfestRef.name, hellfestRef.url)).toBe(record);
+  expect(directory.findAnnounced(roadburnRef.name, roadburnRef.url)).toBe(record);
+  expect(directory.findAnnounced(unrelated.name, unrelated.url)).toBeUndefined();
+  expect(directory.findAnnounced('Otra banda', roadburnRef.url)).toBeUndefined();
+
+  // Recover the state before the link using the same two published appearances.
+  const previous = indexArtistDirectory(directory.all.map(artist => artist.id === id ? {
+    ...artist, sources: artist.sources.filter(source => source.url !== roadburnRef.url),
+  } : artist));
+  const saved: FollowedBand[] = [{ reference: roadburnRef, savedAt: 123 },
+    { reference: { kind: 'directory', editionId: '', name, artistId: id }, savedAt: 456 },
+    { reference: unrelated, savedAt: 789 }];
+  const options = { editions: [roadburnEdition, catalogEdition(hellfest)], catalog: [hellfest],
+    roadburn: [{ title: name, url: roadburnRef.url }], today: '2026-12-18', discover: false };
+  const before = buildBandLibrary({ ...options, directory: previous, saved: [] });
+  expect(before).toHaveLength(2);
+  const after = buildBandLibrary({ ...options, directory, saved: [] });
+  expect(after).toHaveLength(1);
+  expect(after[0].artistId).toBe(id);
+  expect(after[0].name).toBe(name);
+  expect(after[0].appearances.map(appearance => appearance.reference)).toEqual([roadburnRef, hellfestRef]);
+  expect(after[0].appearances.every(appearance => !appearance.show)).toBe(true);
+  for (const previousFavorite of saved.slice(0, 2)) {
+    const library = buildBandLibrary({ ...options, directory, saved: [previousFavorite] });
+    expect(library).toHaveLength(1);
+    expect(library[0].savedAt).toBe(previousFavorite.savedAt);
+    expect(library[0].appearances).toHaveLength(2);
+  }
+  window.localStorage.setItem(followedBandsKey, JSON.stringify(saved));
+  const library = buildBandLibrary({ ...options, directory, saved: readFollowedBands() });
+  expect(library).toHaveLength(2);
+  expect(library.filter(band => band.artistId === id)).toHaveLength(1);
+  expect(library.find(band => band.artistId === id)?.savedAt).toBe(456);
+  const homonym = library.find(band => band.reference.kind === 'announced' && band.reference.url === unrelated.url);
+  expect(homonym).toBeTruthy();
+  expect(homonym?.artistId).toBeUndefined();
+  for (const ref of [roadburnRef, hellfestRef]) {
+    const view = render(<AnnouncedBandDetail band={{ name: ref.name, source: { type: 'artist', url: ref.url } }}
+      festival={ref.editionId} editionId={ref.editionId} language="es" onClose={() => {}} />);
+    const dialog = within(screen.getByRole('dialog'));
+    const heart = await dialog.findByRole('button', { name: 'Seguir banda' });
+    expect(dialog.getByRole('heading', { name })).toBeTruthy();
+    expect(heart.getAttribute('aria-pressed')).toBe('true');
+    expect(dialog.getByRole('link', { name: 'Instagram' }).getAttribute('href')).toBe(record.fields.instagramUrl);
+    expect(dialog.getByRole('link', { name: 'Facebook' }).getAttribute('href')).toBe(record.fields.facebookUrl);
+    expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(ref.url);
+    if (ref === hellfestRef) fireEvent.click(heart);
+    view.unmount();
+  }
+  expect(readFollowedBands().map(entry => entry.reference)).toEqual([unrelated]);
+});
+
+const reconciledBetweenFestivals = [
+  ['Armored Saint', 'ARMORED SAINT', 'armored-saint', 'af-c7e87287c8ed404b7955', 'af-c5f592eeef4fdf5b7467'],
+  ['blink-182', 'BLINK-182', 'blink-182', 'af-a0691d03afec1d4bd7fb', 'af-982c9b63255ad69655b0'],
+  ['Body Count Feat. Ice-T', 'BODY COUNT FEAT ICE-T', 'body-count-feat-ice-t', 'af-059867a1e1e49badd649', 'af-11f14740b81d7dbc4c20'],
+  ['British Lion', 'BRITISH LION', 'british-lion', 'af-5a09c942a6d16b01b3df', 'af-50c25fe26d6d02cb9dce'],
+  ['Dimmu Borgir', 'DIMMU BORGIR', 'dimmu-borgir', 'af-b55dd602f52da34d57cf', 'af-c53d1d520d626c7fde12'],
+  ['Down', 'DOWN', 'down', 'af-297d9b2028b2f4e1bd35', 'af-9fd6293533501c39f109'],
+  ['Forbidden', 'FORBIDDEN', 'forbidden', 'af-d50faadbe051a9b83564', 'af-2950e81c67a7fa1b2d4e'],
+  ['Ghostemane', 'GHOSTEMANE', 'ghostemane', 'af-9e00d23cf5cd5dd434c7', 'af-53dbae7ebfe9a3b38bac'],
+  ['Hot Milk', 'HOT MILK', 'hot-milk', 'af-a11200b35389f49888d1', 'af-a2d6c229065de50a7a56'],
+  ['John Garcia', 'JOHN GARCIA', 'john-garcia', 'af-b6bea280eb8a4df11278', 'af-719127feb497675e5087'],
+  ['Me And That Man', 'ME AND THAT MAN', 'me-and-that-man', 'af-874940df98674d4c9a5f', 'af-ff13d1bb64983f62b226'],
+  ['Millencolin', 'MILLENCOLIN', 'millencolin', 'af-ac8c5f8c985f7cb66a9d', 'af-f0765a4c1a0c804e674b'],
+  ['Simple Plan', 'SIMPLE PLAN', 'simple-plan', 'af-1b8a62e1d4f487459832', 'af-6f593e5de7f15757e813'],
+  ['Tom Morello', 'TOM MORELLO', 'tom-morello', 'af-9b8133d2ef3aa92f091f', 'af-b71e2e96c249b54b1e7c'],
+];
+
+it('las 15 conciliaciones reales mantienen las dos fuentes y resuelven los identificadores retirados', async () => {
+  const directory = await loadArtistDirectory();
+  const cases = reconciledBetweenFestivals.map(([graspopName, hellfestName, slug, id, oldId]) => ({ id, oldId, refs: [
+    { name: graspopName, url: `https://www.graspop.be/en/bands/${slug}` },
+    { name: hellfestName, url: `https://hellfest.fr/artiste/${slug}` },
+  ] }));
+  cases.push({ id: 'af-0dae04e42c3c294bfdde', oldId: 'af-3dc6d402fd2b36572f1a', refs: [
+    { name: 'Emma Ruth Rundle', url: 'https://roadburn.com/band/emmaruthrundle' },
+    { name: 'EMMA RUTH RUNDLE', url: 'https://hellfest.fr/artiste/emma-ruth-rundle' },
+  ] });
+  for (const { id, oldId, refs } of cases) {
+    const record = directory.findById(id)!;
+    expect(directory.findById(oldId)).toBe(record);
+    expect(directory.all.some(a => a.id === oldId)).toBe(false);
+    expect(record.sources).toHaveLength(2);
+    for (const ref of refs) expect(directory.findAnnounced(ref.name, ref.url)).toBe(record);
+    expect(directory.findAnnounced(refs[0].name, 'https://another.example/artist')).toBeUndefined();
+  }
 });

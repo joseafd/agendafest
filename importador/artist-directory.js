@@ -1,20 +1,12 @@
-const fs = require('node:fs');
 const path = require('node:path');
-const { createHash, randomUUID } = require('node:crypto');
+const { randomUUID } = require('node:crypto');
+const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
 
 const directoryFile = path.resolve(__dirname, '../src/data/artistProfiles.json');
 const identity = import('../src/data/artistIdentity.mjs');
-const hash = text => createHash('sha256').update(text).digest('hex');
 const idPattern = /^af-[a-f0-9]{20,32}$/;
 const isRecord = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const issue = (status, message) => Object.assign(new Error(message), { status });
-
-function readDirectory(file) {
-  const text = fs.readFileSync(file, 'utf8');
-  const data = JSON.parse(text);
-  if (data.version !== 1 || !Array.isArray(data.artists)) throw Error('El directorio no es válido.');
-  return { data, revision: hash(text) };
-}
 
 async function findArtists(query, file = directoryFile) {
   const { artistSearchKey } = await identity;
@@ -104,18 +96,7 @@ async function saveArtist(id, input, file = directoryFile) {
   data.artists.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 
   const text = JSON.stringify(data, null, 2) + '\n';
-  const tmp = file + '.' + randomUUID() + '.tmp';
-  let written = false;
-  try {
-    fs.writeFileSync(tmp, text, { flag: 'wx' });
-    written = true;
-    // Protect both concurrent Studio edits and an intervening external edit.
-    if (readDirectory(file).revision !== revision) throw issue(409, 'El directorio cambió mientras guardabas. Abre otra vez la ficha.');
-    fs.renameSync(tmp, file);
-    written = false;
-  } finally {
-    if (written) fs.unlinkSync(tmp);
-  }
+  replaceDirectory(file, revision, text);
   return { artist, revision: hash(text), fields: artistFields };
 }
 

@@ -671,10 +671,15 @@
         {
           "name": "ANNA VON HAUSSWOLFF",
           "url": "https://hellfest.fr/artiste/anna-von-hausswolff"
+        },
+        {
+          "name": "Anna von Hausswolff",
+          "url": "https://roadburn.com/band/anna-von-hausswolff"
         }
       ],
       "locked": [],
       "fields": {
+        "displayName": "Anna von Hausswolff",
         "country": "SUEDE",
         "genre": "DARKWAVE NEO CLASSIQUE",
         "youtubeUrl": "https://www.youtube.com/watch?v=Nre0hcDz5TI",
@@ -838,6 +843,10 @@
         {
           "name": "Armored Saint",
           "url": "https://www.graspop.be/en/bands/armored-saint"
+        },
+        {
+          "name": "ARMORED SAINT",
+          "url": "https://hellfest.fr/artiste/armored-saint"
         }
       ],
       "locked": [],
@@ -848,26 +857,9 @@
         "officialWebsite": "https://armoredsaint.com/",
         "instagramUrl": "https://instagram.com/thearmoredsaint",
         "facebookUrl": "https://facebook.com/thearmoredsaint",
-        "xUrl": "https://x.com/thearmoredsaint"
-      }
-    },
-    {
-      "id": "af-c5f592eeef4fdf5b7467",
-      "name": "ARMORED SAINT",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "ARMORED SAINT",
-          "url": "https://hellfest.fr/artiste/armored-saint"
-        }
-      ],
-      "locked": [],
-      "fields": {
-        "country": "USA",
-        "genre": "HEAVY METAL",
+        "xUrl": "https://x.com/thearmoredsaint",
         "youtubeUrl": "https://www.youtube.com/watch?v=tc2Sh94w78E",
-        "instagramUrl": "https://instagram.com/thearmoredsaint",
-        "facebookUrl": "https://facebook.com/thearmoredsaint"
+        "displayName": "Armored Saint"
       }
     },
     {
@@ -1440,6 +1432,10 @@
         {
           "name": "blink-182",
           "url": "https://www.graspop.be/en/bands/blink-182"
+        },
+        {
+          "name": "BLINK-182",
+          "url": "https://hellfest.fr/artiste/blink-182"
         }
       ],
       "locked": [],
@@ -1451,21 +1447,9 @@
         "instagramUrl": "https://instagram.com/blink182",
         "facebookUrl": "https://facebook.com/blink182",
         "tiktokUrl": "https://tiktok.com/@blink182",
-        "xUrl": "https://x.com/blink182"
+        "xUrl": "https://x.com/blink182",
+        "displayName": "blink-182"
       }
-    },
-    {
-      "id": "af-982c9b63255ad69655b0",
-      "name": "BLINK-182",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BLINK-182",
-          "url": "https://hellfest.fr/artiste/blink-182"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-c35b5d3fadf7490076a3",
@@ -1619,19 +1603,6 @@
       "locked": []
     },
     {
-      "id": "af-11f14740b81d7dbc4c20",
-      "name": "BODY COUNT FEAT ICE-T",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BODY COUNT FEAT ICE-T",
-          "url": "https://hellfest.fr/artiste/body-count-feat-ice-t"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-059867a1e1e49badd649",
       "name": "Body Count Feat. Ice-T",
       "scheduled": [],
@@ -1639,6 +1610,10 @@
         {
           "name": "Body Count Feat. Ice-T",
           "url": "https://www.graspop.be/en/bands/body-count-feat-ice-t"
+        },
+        {
+          "name": "BODY COUNT FEAT ICE-T",
+          "url": "https://hellfest.fr/artiste/body-count-feat-ice-t"
         }
       ],
       "locked": [],
@@ -1650,7 +1625,8 @@
         "instagramUrl": "https://instagram.com/bodycountofficial",
         "facebookUrl": "https://facebook.com/bodycountofficial",
         "tiktokUrl": "https://tiktok.com/@bodycountband",
-        "xUrl": "https://x.com/BodyCountBand"
+        "xUrl": "https://x.com/BodyCountBand",
+        "displayName": "Body Count Feat. Ice-T"
       }
     },
     {
@@ -1790,6 +1766,10 @@
         {
           "name": "British Lion",
           "url": "https://www.graspop.be/en/bands/british-lion"
+        },
+        {
+          "name": "BRITISH LION",
+          "url": "https://hellfest.fr/artiste/british-lion"
         }
       ],
       "locked": [],
@@ -1799,21 +1779,9 @@
         "spotifyUrl": "https://open.spotify.com/artist/5z5jrGRiONDfGvQydFriQh",
         "officialWebsite": "https://britishlionuk.com/",
         "instagramUrl": "https://instagram.com/britishlionuk",
-        "facebookUrl": "https://facebook.com/BritishLionUK"
+        "facebookUrl": "https://facebook.com/BritishLionUK",
+        "displayName": "British Lion"
       }
-    },
-    {
-      "id": "af-50c25fe26d6d02cb9dce",
-      "name": "BRITISH LION",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BRITISH LION",
-          "url": "https://hellfest.fr/artiste/british-lion"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-8fc3cab165c0532f238d",
@@ -2767,7 +2735,9 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": ["logoUrl"],
+      "locked": [
+        "logoUrl"
+      ],
       "fields": {
         "logoUrl": "https://www.crisixband.com/wp-content/uploads/2026/05/crisix-logotip2.png"
       }
@@ -3610,23 +3580,18 @@
         {
           "name": "Dimmu Borgir",
           "url": "https://www.graspop.be/en/bands/dimmu-borgir"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-c53d1d520d626c7fde12",
-      "name": "DIMMU BORGIR",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "DIMMU BORGIR",
           "url": "https://hellfest.fr/artiste/dimmu-borgir"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/dimmuborgir",
+        "instagramUrl": "https://instagram.com/dimmuborgir",
+        "displayName": "Dimmu Borgir"
+      }
     },
     {
       "id": "af-33df1fa4eae070e5d39d",
@@ -3840,19 +3805,6 @@
       "fields": {}
     },
     {
-      "id": "af-9fd6293533501c39f109",
-      "name": "Down",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Down",
-          "url": "https://www.graspop.be/en/bands/down"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-297d9b2028b2f4e1bd35",
       "name": "DOWN",
       "scheduled": [],
@@ -3860,10 +3812,18 @@
         {
           "name": "DOWN",
           "url": "https://hellfest.fr/artiste/down"
+        },
+        {
+          "name": "Down",
+          "url": "https://www.graspop.be/en/bands/down"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/down",
+        "instagramUrl": "https://instagram.com/down_nola",
+        "displayName": "DOWN"
+      }
     },
     {
       "id": "af-f8fbcde249772b15769e",
@@ -4186,13 +4146,20 @@
         {
           "name": "Emma Ruth Rundle",
           "url": "https://roadburn.com/band/emmaruthrundle"
+        },
+        {
+          "name": "EMMA RUTH RUNDLE",
+          "url": "https://hellfest.fr/artiste/emma-ruth-rundle"
         }
       ],
       "fields": {
         "genre": "Rock alternativo",
         "description": "Compositora y guitarrista que cruza pasajes acústicos e íntimos con arreglos de rock de mayor intensidad. Además de su carrera en solitario, formó parte de Marriages.",
         "officialWebsite": "https://www.emmaruthrundle.com/",
-        "youtubeUrl": "https://www.youtube.com/watch?v=jTfCvMEG8e4"
+        "youtubeUrl": "https://www.youtube.com/watch?v=jTfCvMEG8e4",
+        "facebookUrl": "https://facebook.com/emmaruthrundle",
+        "instagramUrl": "https://instagram.com/emmaruthrundle",
+        "displayName": "Emma Ruth Rundle"
       },
       "locked": [
         "genre",
@@ -4200,19 +4167,6 @@
         "officialWebsite",
         "youtubeUrl"
       ]
-    },
-    {
-      "id": "af-3dc6d402fd2b36572f1a",
-      "name": "EMMA RUTH RUNDLE",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "EMMA RUTH RUNDLE",
-          "url": "https://hellfest.fr/artiste/emma-ruth-rundle"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-aefd294320807f3cf8c3",
@@ -4883,23 +4837,18 @@
         {
           "name": "Forbidden",
           "url": "https://www.graspop.be/en/bands/forbidden"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-2950e81c67a7fa1b2d4e",
-      "name": "FORBIDDEN",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "FORBIDDEN",
           "url": "https://hellfest.fr/artiste/forbidden"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/forbiddenofficial",
+        "instagramUrl": "https://instagram.com/official_forbidden",
+        "displayName": "Forbidden"
+      }
     },
     {
       "id": "af-c19e87987d609031fec6",
@@ -5204,23 +5153,18 @@
         {
           "name": "Ghostemane",
           "url": "https://www.graspop.be/en/bands/ghostemane"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-53dbae7ebfe9a3b38bac",
-      "name": "GHOSTEMANE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "GHOSTEMANE",
           "url": "https://hellfest.fr/artiste/ghostemane"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/ghostemaneofficial",
+        "instagramUrl": "https://instagram.com/ghostemane",
+        "displayName": "Ghostemane"
+      }
     },
     {
       "id": "af-026f5a001ace044fbdc6",
@@ -6083,23 +6027,18 @@
         {
           "name": "Hot Milk",
           "url": "https://www.graspop.be/en/bands/hot-milk"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-a2d6c229065de50a7a56",
-      "name": "HOT MILK",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "HOT MILK",
           "url": "https://hellfest.fr/artiste/hot-milk"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/youlikehotmilk",
+        "instagramUrl": "https://instagram.com/hotmilkhotmilk",
+        "displayName": "Hot Milk"
+      }
     },
     {
       "id": "af-19fc27fe67e3b1ebb943",
@@ -6665,19 +6604,6 @@
       "fields": {}
     },
     {
-      "id": "af-719127feb497675e5087",
-      "name": "John Garcia",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "John Garcia",
-          "url": "https://www.graspop.be/en/bands/john-garcia"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-b6bea280eb8a4df11278",
       "name": "JOHN GARCIA",
       "scheduled": [],
@@ -6685,10 +6611,18 @@
         {
           "name": "JOHN GARCIA",
           "url": "https://hellfest.fr/artiste/john-garcia"
+        },
+        {
+          "name": "John Garcia",
+          "url": "https://www.graspop.be/en/bands/john-garcia"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/johngarciaofficial",
+        "instagramUrl": "https://instagram.com/johngarciasolo",
+        "displayName": "JOHN GARCIA"
+      }
     },
     {
       "id": "af-f082267187372fe9ad6a",
@@ -7025,7 +6959,9 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": ["logoUrl"],
+      "locked": [
+        "logoUrl"
+      ],
       "fields": {
         "logoUrl": "https://images.squarespace-cdn.com/content/v1/61b1dc33e789b041e8bcf970/a820b99e-1305-45f2-bf62-f93d13461893/LOGO+copy.png?format=500w"
       }
@@ -7426,7 +7362,9 @@
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
-      "locked": ["logoUrl"],
+      "locked": [
+        "logoUrl"
+      ],
       "fields": {
         "logoUrl": "https://cdn.cspt.io/leprous.net/uploads/2024/05/04115747/LEPROUS-logo-2024-NEW.png"
       }
@@ -8155,19 +8093,6 @@
       "locked": []
     },
     {
-      "id": "af-ff13d1bb64983f62b226",
-      "name": "Me And That Man",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Me And That Man",
-          "url": "https://www.graspop.be/en/bands/me-and-that-man"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-874940df98674d4c9a5f",
       "name": "ME AND THAT MAN",
       "scheduled": [],
@@ -8175,10 +8100,18 @@
         {
           "name": "ME AND THAT MAN",
           "url": "https://hellfest.fr/artiste/me-and-that-man"
+        },
+        {
+          "name": "Me And That Man",
+          "url": "https://www.graspop.be/en/bands/me-and-that-man"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/meandthatman",
+        "instagramUrl": "https://instagram.com/meandthatman",
+        "displayName": "ME AND THAT MAN"
+      }
     },
     {
       "id": "af-e12439e45f015b7d3a12",
@@ -8294,19 +8227,6 @@
       "fields": {}
     },
     {
-      "id": "af-f0765a4c1a0c804e674b",
-      "name": "Millencolin",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Millencolin",
-          "url": "https://www.graspop.be/en/bands/millencolin"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-ac8c5f8c985f7cb66a9d",
       "name": "MILLENCOLIN",
       "scheduled": [],
@@ -8314,10 +8234,18 @@
         {
           "name": "MILLENCOLIN",
           "url": "https://hellfest.fr/artiste/millencolin"
+        },
+        {
+          "name": "Millencolin",
+          "url": "https://www.graspop.be/en/bands/millencolin"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/millencolin",
+        "instagramUrl": "https://instagram.com/millencolin",
+        "displayName": "MILLENCOLIN"
+      }
     },
     {
       "id": "af-a170343584273134b215",
@@ -10779,23 +10707,18 @@
         {
           "name": "Simple Plan",
           "url": "https://www.graspop.be/en/bands/simple-plan"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-6f593e5de7f15757e813",
-      "name": "SIMPLE PLAN",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "SIMPLE PLAN",
           "url": "https://hellfest.fr/artiste/simple-plan"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/simpleplan",
+        "instagramUrl": "https://instagram.com/simpleplan",
+        "displayName": "Simple Plan"
+      }
     },
     {
       "id": "af-2061045e2b528ab36ec4",
@@ -12316,23 +12239,18 @@
         {
           "name": "Tom Morello",
           "url": "https://www.graspop.be/en/bands/tom-morello"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b71e2e96c249b54b1e7c",
-      "name": "TOM MORELLO",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "TOM MORELLO",
           "url": "https://hellfest.fr/artiste/tom-morello"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/tommorello",
+        "instagramUrl": "https://instagram.com/tommorello",
+        "displayName": "Tom Morello"
+      }
     },
     {
       "id": "af-85d301920e58ffbd52b0",
@@ -13223,5 +13141,22 @@
       "locked": [],
       "fields": {}
     }
-  ]
+  ],
+  "redirects": {
+    "af-c5f592eeef4fdf5b7467": "af-c7e87287c8ed404b7955",
+    "af-982c9b63255ad69655b0": "af-a0691d03afec1d4bd7fb",
+    "af-11f14740b81d7dbc4c20": "af-059867a1e1e49badd649",
+    "af-50c25fe26d6d02cb9dce": "af-5a09c942a6d16b01b3df",
+    "af-c53d1d520d626c7fde12": "af-b55dd602f52da34d57cf",
+    "af-9fd6293533501c39f109": "af-297d9b2028b2f4e1bd35",
+    "af-3dc6d402fd2b36572f1a": "af-0dae04e42c3c294bfdde",
+    "af-2950e81c67a7fa1b2d4e": "af-d50faadbe051a9b83564",
+    "af-53dbae7ebfe9a3b38bac": "af-9e00d23cf5cd5dd434c7",
+    "af-a2d6c229065de50a7a56": "af-a11200b35389f49888d1",
+    "af-719127feb497675e5087": "af-b6bea280eb8a4df11278",
+    "af-ff13d1bb64983f62b226": "af-874940df98674d4c9a5f",
+    "af-f0765a4c1a0c804e674b": "af-ac8c5f8c985f7cb66a9d",
+    "af-6f593e5de7f15757e813": "af-1b8a62e1d4f487459832",
+    "af-b71e2e96c249b54b1e7c": "af-9b8133d2ef3aa92f091f"
+  }
 }

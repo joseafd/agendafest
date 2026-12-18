@@ -13,8 +13,9 @@ export interface ArtistRecord {
   verifiedSpotify?: string;
 }
 
-export function indexArtistDirectory(artists: ArtistRecord[]) {
+export function indexArtistDirectory(artists: ArtistRecord[], batchRedirects: Record<string, string> = {}) {
   const byId = new Map(artists.map(artist => [artist.id, artist]));
+  const redirects: Record<string, string> = { ...artistRedirects, ...batchRedirects };
   const announced = new Map<string, ArtistRecord>();
   const scheduled = new Map<string, ArtistRecord>();
   const spotify = new Map<string, ArtistRecord>();
@@ -32,9 +33,19 @@ export function indexArtistDirectory(artists: ArtistRecord[]) {
     if (artist && [artist.name, artist.fields.displayName, ...artist.sources.map(source => source.name)]
       .some(alias => alias && normalizeArtistName(alias) === key)) return artist;
   }
+  function findById(id: string) {
+    const visited = new Set<string>();
+    while (!visited.has(id)) {
+      const artist = byId.get(id);
+      if (artist) return artist;
+      if (!Object.hasOwn(redirects, id)) return;
+      visited.add(id);
+      id = redirects[id];
+    }
+  }
   return {
     all: artists,
-    findById: (id: string) => byId.get(id) ?? byId.get((artistRedirects as Record<string, string>)[id]),
+    findById,
     findAnnounced: (name: string, url: string, spotifyUrl?: string) =>
       announced.get(announcedArtistKey(name, url)) ?? byVerifiedSpotify(name, spotifyUrl),
     findScheduled: (name: string, spotifyUrl?: string, editionId?: string, actId?: string) =>
@@ -47,7 +58,10 @@ export type ArtistDirectory = ReturnType<typeof indexArtistDirectory>;
 
 let index: Promise<ReturnType<typeof indexArtistDirectory>> | undefined;
 export const loadArtistDirectory = () => index ??= import('../data/artistProfiles.json').then(
-  ({ default: dir }) => indexArtistDirectory(dir.artists as ArtistRecord[]),
+  ({ default: raw }) => {
+    const dir = raw as { artists: ArtistRecord[]; redirects?: Record<string, string> };
+    return indexArtistDirectory(dir.artists, dir.redirects);
+  },
 ).catch(error => { index = undefined; throw error; });
 
 export const isArtistFieldSuppressed = (artist: ArtistRecord | undefined, field: keyof ProfileFields) =>

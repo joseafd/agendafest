@@ -82,7 +82,7 @@ function readConcertSource($) {
   return { source: concertsUrl, pageEventId: pageEventId ? Number(pageEventId) : null };
 }
 
-function readConcertProfile(row, url) {
+function readConcertProfile(row, url, identityEvidence = false) {
   const profile = {};
   const countries = new Set((Array.isArray(row.artist.country) ? row.artist.country : [])
     .map(item => clean(item?.shortNameEn)).filter(country => country && allowedText(country)));
@@ -106,10 +106,11 @@ function readConcertProfile(row, url) {
     socials.get(field).add(link[1]);
   }
   for (const [field, values] of socials) if (values.size === 1) [profile[field]] = values;
+  if (identityEvidence) return { profile, conflicts: [...socials].filter(([, values]) => values.size > 1).map(([field]) => field) };
   return Object.keys(profile).length ? profile : undefined;
 }
 
-function readConcerts(input) {
+function readConcerts(input, { identityEvidence = false } = {}) {
   if (!Array.isArray(input) || !input.length || input.length > 600) throw new Error('El listado de conciertos está vacío o no es utilizable.');
   const artists = new Map();
   const slugs = new Set();
@@ -131,8 +132,9 @@ function readConcerts(input) {
     const linkYear = /\/((?:20)\d{2})\//.exec(detailLink ?? '')?.[1];
     if (linkYear) linkYears.add(linkYear);
     // The band's public UI uses this link, not the detailLink field (2026).
-    const profile = readConcertProfile(row, url);
-    artists.set(key(name), { name, url, ...(profile && { profile }) });
+    const result = readConcertProfile(row, url, identityEvidence);
+    const profile = identityEvidence ? result.profile : result;
+    artists.set(key(name), { name, url, ...(profile && { profile }), ...(identityEvidence && { identityConflicts: result.conflicts }) });
     slugs.add(url);
     ids.add(id);
   }
@@ -173,12 +175,12 @@ function readNewsCandidates(archive) {
   return [...items.keys()].slice(0, 4);
 }
 
-async function observeWacken({ tickets, getPage, getJson, today, previousEventId }) {
+async function observeWacken({ tickets, getPage, getJson, today, previousEventId, identityEvidence = false }) {
   readWackenDates(tickets);
   const [bands, base, main, village, archive] = await Promise.all(
     [urls.bands, urls.baseline, urls.additions, urls.wackinger, newsUrl].map(url => getPage(url)));
   const { source } = readConcertSource(bands);
-  const { artists, dataEventId } = readConcerts(await getJson(source));
+  const { artists, dataEventId } = readConcerts(await getJson(source), { identityEvidence });
   if (previousEventId !== undefined && dataEventId !== previousEventId) {
     throw new Error('El listado de conciertos ha cambiado de edición interna; se conserva el último cartel.');
   }

@@ -49,7 +49,7 @@ function classifyLink(href, label, site) {
   if (label === 'website' && !social && !url.search && !url.hash) return ['officialWebsite', url.href];
 }
 
-function readArtistProfile(edition, artist, $) {
+function readArtistProfile(edition, artist, $, { identityEvidence = false } = {}) {
   const site = sites[edition.festivalId];
   if (!site || !artistPage(site, artist.url)) return;
   const title = $(site.title);
@@ -80,6 +80,7 @@ function readArtistProfile(edition, artist, $) {
     if (item) add(...item);
   });
   const profile = Object.fromEntries([...values].filter(([, links]) => links.size === 1).map(([field, links]) => [field, [...links][0]]));
+  if (identityEvidence) return { profile, conflicts: [...values].filter(([, links]) => links.size > 1).map(([field]) => field) };
   // Two different Spotify IDs on the same page mean we cannot safely attach media.
   if (values.get('spotifyUrl')?.size > 1) return;
   return Object.keys(profile).length ? profile : undefined;

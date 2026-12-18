@@ -2,6 +2,11 @@ import { expect, it } from 'vitest';
 import { applyArtistProfile, indexArtistDirectory, loadArtistDirectory } from '../../src/services/artistDirectory';
 import { scheduledArtistKey } from '../../src/data/artistIdentity.mjs';
 import resurrection from '../../src/data/resurrection2027Lineup.json';
+import { savedArtistId, toggleFollowedBand, readFollowedBands, followedBandsKey } from '../../src/services/bandFollowing';
+import { buildBandLibrary } from '../../src/services/bandLibrary';
+import { roadburnEdition } from '../../src/services/roadburnFeed';
+import { catalogEdition } from '../../src/services/festivalCatalog';
+import type { CatalogEntry } from '../../src/services/festivalCatalog';
 
 it('Calva Louise tiene el mismo identificador en Graspop, Resu y en una edición con horarios', async () => {
   const directory = await loadArtistDirectory();
@@ -29,4 +34,33 @@ it('aplica las correcciones y los borrados bloqueados a ambas apariciones y no u
   }
   expect(dir.findAnnounced('Alpha', 'https://b.example/alpha', spotify)?.id).toBe('af-b');
   expect(dir.findAnnounced('Otra banda', 'https://c.example/band', spotify)).toBeUndefined();
+});
+
+it('resuelve identificadores retirados y redirecciones encadenadas sin perder favoritos ni apariciones', () => {
+  const name = 'Alpha', id = 'af-primary';
+  const roadburn = { title: name, url: 'https://roadburn.com/band/alpha' };
+  const hellfest: CatalogEntry = { id: 'hellfest-2027', festivalId: 'hellfest', name: 'Hellfest', source: 'https://hellfest.fr/',
+    startDate: '2027-06-17', endDate: '2027-06-20', locality: 'Clisson', venue: '', region: '', country: 'FR',
+    timezone: 'Europe/Paris', genres: [], lineup: 'https://hellfest.fr/', evidence: { dates: '', location: '' },
+    lineupWatch: { artists: [{ name: 'ALPHA', url: 'https://hellfest.fr/artiste/alpha' }], updates: [] } };
+  const reference = { kind: 'announced', editionId: roadburnEdition.config.edicionId, name, url: roadburn.url } as const;
+  const other = { kind: 'announced', editionId: 'other-2027', name, url: 'https://example.test/alpha' } as const;
+  const record = { id, name, sources: [{ name, url: roadburn.url }, hellfest.lineupWatch!.artists[0]], scheduled: [], fields: {}, locked: [] };
+  const dir = indexArtistDirectory([record], { 'af-retired': id, 'af-older': 'af-retired', 'af-cycle-a': 'af-cycle-b', 'af-cycle-b': 'af-cycle-a' });
+  const old = { reference: { kind: 'directory' as const, editionId: '', name, artistId: 'af-older' }, savedAt: 123 };
+  const previous = { reference, artistId: 'af-retired', savedAt: 456 };
+  expect(savedArtistId(old, dir)).toBe(id);
+  expect(savedArtistId(previous, dir)).toBe(id);
+  expect(dir.findById('af-cycle-a')).toBeUndefined();
+  expect(dir.findAnnounced(name, other.url)).toBeUndefined();
+  window.localStorage.setItem(followedBandsKey, JSON.stringify([old, previous, { reference: other, savedAt: 789 }]));
+  const result = buildBandLibrary({ editions: [roadburnEdition, catalogEdition(hellfest)], catalog: [hellfest], roadburn: [roadburn],
+    directory: dir, saved: readFollowedBands(), today: '2026-12-18', discover: false });
+  const linked = result.filter(band => band.artistId === id);
+  expect(linked).toHaveLength(1);
+  expect(linked[0].appearances.map(a => a.config.edicionId)).toEqual(['roadburn-2027', 'hellfest-2027']);
+  expect(linked[0].savedAt).toBe(456);
+  expect(result).toHaveLength(2);
+  toggleFollowedBand({ kind: 'announced', editionId: hellfest.id, ...hellfest.lineupWatch!.artists[0] }, dir, id);
+  expect(readFollowedBands().map(entry => entry.reference)).toEqual([other]);
 });
