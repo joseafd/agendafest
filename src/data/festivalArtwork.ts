@@ -51,7 +51,7 @@ const artwork: Record<string, FestivalArtwork> = {
   'wacken-open-air-2027': {
     image: 'https://www.wacken.com/fileadmin/_processed_/0/e/csm_woa_27_bandposter_261204_16-9_highlights_19f7813205.jpg',
     original: 'https://www.wacken.com/fileadmin/_processed_/0/e/csm_woa_27_bandposter_261204_16-9_highlights_3f26c2d5f7.jpg',
-    source: 'https://www.wacken.com/en/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/', kind: 'poster',
+    source: 'https://www.wacken.com/en/news-infos/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/', kind: 'poster',
   },
 };
 

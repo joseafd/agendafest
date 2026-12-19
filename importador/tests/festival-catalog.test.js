@@ -51,6 +51,7 @@ const wackenFixtureRecords = () => ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'
 test('Wacken concilia las altas con su catálogo oficial y separa Wackinger Village', async () => {
   const pages = wackenFixturePages();
   const records = wackenFixtureRecords();
+  for (const kind of ['baseline', 'additions', 'wackinger']) assert.match(wackenUrls[kind], /\/en\/news-infos\/news-details\//);
   const run = () => replayWacken(async url => pages.get(url), async url => {
     assert.equal(url, wackenConcerts);
     return records;
@@ -84,6 +85,7 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   const download = async url => {
     if (url === wackenConcerts) return { ...page(JSON.stringify(records)), contentType: 'application/json' };
     if (!pages.has(url)) throw new Error('Temporalmente fuera de servicio');
+    if (pages.get(url) === null) return { ...page('Not Found'), statusCode: 404 };
     return page(pages.get(url).html());
   };
   const run = (today, inputs = []) => refreshCatalog({ file, inputs, download, today });
@@ -123,7 +125,7 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   assert.equal((await run('2026-12-11')).lineups[0].additions, 1);
   assert.equal((await run('2026-12-12')).changed, false);
 
-  const extraVillage = '/en/news-details/more-wackinger/';
+  const extraVillage = '/en/news-infos/news-details/more-wackinger/';
   pages.set(wackenNewsUrl, load(`<section class="card-body"><a href="${extraVillage}"><h3>2 New Acts: Wackinger Village 2027</h3></a></section>`));
   pages.set(new URL(extraVillage, wackenUrls.tickets).href, wackenNews('2 New Acts: Wackinger Village 2027', '2026-12-13', '<p>2 new acts for the Wackinger Village at W:O:A 2027.</p><p><strong>Iota, Kappa</strong></p>'));
   records.push(wackenFixtureRecord('Kappa', 9));
@@ -133,6 +135,14 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   const latest = await read();
   assert.deepEqual(latest.wacken2027.lineupWatch.updates.map(item => item.detectedOn), ['2026-12-13', '2026-12-11']);
   assert.equal((await run('2026-12-14')).changed, false);
+
+  const baselinePage = pages.get(wackenUrls.baseline);
+  pages.set(wackenUrls.baseline, null);
+  const failedAnchor = (await run('2026-12-14')).failures[0];
+  assert.ok(failedAnchor.message.includes(wackenUrls.baseline));
+  assert.match(failedAnchor.message, /HTTP 404/);
+  assert.deepEqual(await read(), latest);
+  pages.set(wackenUrls.baseline, baselinePage);
 
   records.forEach(artist => { artist.festival.uid = 12; });
   assert.match((await run('2026-12-14')).failures[0].message, /edición interna/);

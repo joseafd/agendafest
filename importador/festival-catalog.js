@@ -91,7 +91,7 @@ function shortRange(first, last, name, year) {
 async function getPage(url, download, maxSize = 2 * 1024 * 1024) {
   const response = await download(url, maxSize, 0, new URL(url).origin);
   if (response.statusCode !== 200 || !/^(?:text\/html|application\/xhtml\+xml)\b/i.test(response.contentType)) {
-    throw new Error('No se pudo leer una página HTML oficial de esta fuente.');
+    throw new Error(`No se pudo leer una página HTML oficial de esta fuente: ${new URL(url).origin + new URL(url).pathname} (HTTP ${response.statusCode}).`);
   }
   return load(response.body.toString('utf8'));
 }
