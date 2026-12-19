@@ -79,10 +79,8 @@
   width: 100%;
   max-height: min(29dvh, 185px);
   object-fit: contain;
-  background: var(--af-surface-raised);
+  background: var(--af-petrol);
 }
-
-.af-band-detail-artwork img[data-artwork-kind="logo"] { background: var(--af-petrol); }
 
 .af-band-detail-note { color: var(--af-text-secondary); font-size: .93rem; line-height: 1.45; }
 .af-band-detail-link {
@@ -100,7 +98,7 @@
   border-radius: 999px; background: transparent; color: var(--af-text); font: inherit; font-weight: 700;
 }
 .af-band-follow-button[aria-pressed='true'] { color: var(--af-accent); border-color: var(--af-accent); }
-.af-band-detail-artwork { margin: 0; overflow: hidden; border-radius: var(--af-radius-md); }
+.af-band-detail-artwork { margin: 0; overflow: hidden; border-radius: var(--af-radius-md); background: var(--af-petrol); }
 .af-band-quick-card { position: relative; }
 .af-band-quick-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px; }
 .af-band-quick-follow {

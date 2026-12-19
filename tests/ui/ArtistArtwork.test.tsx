@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { ArtistArtwork } from '../../src/components/ArtistArtwork';
 import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
 import resu from '../../src/data/resurrection2027Lineup.json';
@@ -34,4 +35,11 @@ it('usa el logo oficial de Leprous sin foto y el rayo en una ficha sin material 
   fireEvent.click(screen.getByRole('button', { name: 'KEEPERS' }));
   const keepers = within(screen.getByRole('dialog', { name: 'KEEPERS' }));
   expect((await keepers.findByRole('figure')).querySelector('img')?.getAttribute('src')).toBe('./icon.svg');
+});
+
+it('mantiene el fondo verde petróleo de la imagen de detalle independientemente del tipo de recurso', () => {
+  const detailStyles = readFileSync('src/components/BandDetailFrame.css', 'utf8');
+  expect(detailStyles).toMatch(/\.af-band-detail-artwork img\s*\{[^}]*background: var\(--af-petrol\)/);
+  expect(detailStyles).toMatch(/\.af-band-detail-artwork\s*\{[^}]*background: var\(--af-petrol\)/);
+  expect(detailStyles).not.toMatch(/\.af-band-detail-artwork img\[data-artwork-kind/);
 });
