@@ -114,7 +114,7 @@ AgendaFest sigue el protocolo de colaboración documentado en [AGENTS.md](AGENTS
 
 `.github/workflows/verify.yml` ejecuta la auditoría y `npm run verify` en Node 22 al subir a `develop` y en pull requests dirigidas a `main` o `develop`. Solo solicita permisos de lectura, no conserva las credenciales del checkout y no despliega. Los dos monitores solo ejecutan sus trabajos cuando la referencia es `refs/heads/main`, incluso si se solicitan manualmente desde otra rama.
 
-La promoción se prepara mediante una pull request de `develop` a `main`, con verificación satisfactoria y autorización explícita del usuario antes de fusionar. La protección de rama en GitHub debe comprobarse por separado; estas normas y workflows no la sustituyen.
+La promoción se prepara mediante una pull request de `develop` a `main`, con verificación satisfactoria y autorización explícita del usuario antes de fusionar. La [regla de protección de producción](https://github.com/joseafd/agendafest/rules/29993023) está activa exclusivamente en `main`: exige pull request, `Verificar AgendaFest` de GitHub Actions y rama actualizada; impide el borrado y el force push y no tiene actores exentos. No exige una segunda cuenta revisora, para permitir el trabajo del propietario; la aprobación explícita del usuario antes de fusionar sigue siendo obligatoria por protocolo.
 
 Cada cambio enviado a `main` activa `.github/workflows/deploy.yml`. El flujo instala las dependencias, audita producción, ejecuta la verificación completa y publica `dist/` en `gh-pages`.
 
