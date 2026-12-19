@@ -6,7 +6,7 @@ import type { Language } from '../utils/translations';
 import { BandDetailExternalLink } from './BandDetailFrame';
 import { BandProfileIcon } from './BandProfileIcon';
 import type { BandProfileIconName } from './BandProfileIcon';
-import { artistOriginLabel, displayArtistLabel, genreLabels } from '../utils/artistLabels';
+import { artistOriginLabel, displayArtistLabel, profileGenreLabels } from '../utils/artistLabels';
 
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
   displayName?: string;
@@ -53,7 +53,7 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
   const labels = copy[language];
   const videoId = getYouTubeVideo(profile?.youtubeUrl);
   const country = artistOriginLabel(profile?.country, language);
-  const genre = genreLabels(profile?.genre).map(label => displayArtistLabel(label, language)).join(' · ');
+  const genre = profileGenreLabels(profile?.genre).map(label => displayArtistLabel(label, language)).join(' · ');
   const links: [BandProfileIconName, string, string | undefined][] = [
     ['website', labels.website, profile?.officialWebsite],
     ['instagram', 'Instagram', profile?.instagramUrl],

@@ -12,7 +12,7 @@ import type { ResurrectionLineupWatch } from './resurrectionLineup';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import { scheduledPhotos } from '../utils/artistArtwork';
-import { artistCountries, artistInitial, artistSearchKey, bandFilterKey, genreLabels } from '../utils/artistLabels';
+import { artistCountries, artistInitial, artistSearchKey, bandFilterKey, profileGenreLabels } from '../utils/artistLabels';
 
 type Profile = BandProfileData & { fallbackImageUrl?: string };
 export interface BandAppearance {
@@ -145,7 +145,7 @@ function scheduledProfiles(act: Act, artist?: ArtistRecord): [Profile, Profile] 
   return [artwork, artwork];
 }
 
-export const bandGenres = (band: LibraryBand) => genreLabels(band.profile.genre);
+export const bandGenres = (band: LibraryBand) => profileGenreLabels(band.profile.genre);
 export const upcomingAppearance = (band: LibraryBand) => band.appearances.find(appearance => appearance.upcoming);
 export const unknownBandFilter = '__af_unknown';
 
