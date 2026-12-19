@@ -71,6 +71,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 16. **Controles de colaboración y promoción** — *19 de diciembre de 2026; verificación comprobada en `develop` y protección de `main` activa*
     Verificación automática con permisos de lectura y sin despliegue al subir a `develop` o abrir una pull request a `main` o `develop`. Los monitores solo ejecutan sus trabajos desde `main`. La promoción se realiza mediante pull request, verificación satisfactoria y autorización expresa antes de fusionar. La regla [29993023](https://github.com/joseafd/agendafest/rules/29993023) exige pull request, comprobación `Verificar AgendaFest` de GitHub Actions y rama actualizada; bloquea force push y borrado en `main`, sin exenciones. No exige otro revisor para permitir la gestión por el propietario; la autorización expresa del usuario sigue siendo obligatoria. Los controles de código están pendientes de promoción a `main`.
 
+17. **Traspaso simplificado entre asistentes** — *19 de diciembre de 2026; vigente*
+    No se trabaja simultáneamente. «Me paso a ChatGPT» o «Me paso a Antigravity» activa el protocolo de cierre y transferencia de `AGENTS.md` y autoriza exclusivamente sincronizar en `develop` los cambios ya acordados y comprobados. El asistente receptor retoma desde GitHub; la promoción a producción sigue requiriendo autorización expresa.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

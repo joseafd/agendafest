@@ -49,3 +49,12 @@ GitHub es la referencia común del código sincronizado. La documentación vigen
 - No ejecutar monitores de producción desde `develop` ni otras ramas. La verificación de desarrollo no publica ni escribe en las ramas de estado.
 - No incorporar credenciales, archivos `.env`, copias de seguridad ni configuraciones privadas al repositorio.
 - Cualquier discrepancia no resoluble con seguridad deberá trasladarse al usuario antes de continuar.
+
+### 7. Cambio de asistente con una sola frase
+
+El usuario trabaja con un único asistente cada vez. Las frases **«Me paso a ChatGPT»** y **«Me paso a Antigravity»** activan el cambio de sesión, sin solicitar instrucciones técnicas adicionales.
+
+- Si la frase anuncia la salida del asistente actual, este cierra el trabajo en curso: comprueba rama y divergencias, preserva íntegramente los cambios, ejecuta las verificaciones pertinentes, actualiza `docs/ESTADO.md` y registra decisiones nuevas. La frase autoriza únicamente el commit y push a `develop` de los cambios propios ya acordados y comprobados necesarios para el traspaso. No autoriza publicar en `main`, fusionar pull requests ni ejecutar monitores.
+- Si no hay cambios que transferir, no se crean commits vacíos ni se repiten pruebas sin necesidad; se comprueba la referencia remota y la situación pendiente.
+- Se confirma «Traspaso listo» únicamente cuando el trabajo está sincronizado con `origin/develop` y no quedan cambios locales sin recoger. Si existen cambios ajenos, pruebas fallidas, divergencias, información no disponible o imposibilidad de sincronizar, se conserva todo y se informa del bloqueo; no se declara listo ni se sobrescribe nada.
+- El asistente que recibe el trabajo consulta el último `develop` remoto y las normas y documentación vigentes. Si dispone de copia local, comprueba el estado antes de actualizarla y solo usa avance rápido si está limpia. Si el usuario indica la frase al asistente de destino, este la interpreta como reanudación, sin asumir que cambios no sincronizados existan en GitHub. No es necesario volver a relatar el contexto ni copiar resultados.

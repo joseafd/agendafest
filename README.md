@@ -110,6 +110,8 @@ AgendaFest sigue el protocolo de colaboración documentado en [AGENTS.md](AGENTS
 - `main`: versión estable de producción (no se publica en ella sin autorización expresa).
 - Ramas de estado automático (`festival-catalog-state`, `roadburn-monitor-state`): independientes del desarrollo; no deben ejecutarse monitores de producción desde `develop`.
 
+**Cambio de asistente:** al finalizar, basta con decir «Me paso a ChatGPT» o «Me paso a Antigravity» al asistente actual. Este aplica el procedimiento de traspaso de [AGENTS.md](AGENTS.md), sincroniza los cambios autorizados y comprobados en `develop` y confirma que está listo; el asistente de destino retoma desde GitHub. Nunca implica publicar en producción.
+
 ## Publicación
 
 `.github/workflows/verify.yml` ejecuta la auditoría y `npm run verify` en Node 22 al subir a `develop` y en pull requests dirigidas a `main` o `develop`. Solo solicita permisos de lectura, no conserva las credenciales del checkout y no despliega. Los dos monitores solo ejecutan sus trabajos cuando la referencia es `refs/heads/main`, incluso si se solicitan manualmente desde otra rama.
