@@ -44,8 +44,8 @@ GitHub es la referencia común del código sincronizado. La documentación vigen
 - Dejar identificado el siguiente paso de trabajo.
 
 ### 6. Seguridad y publicación
-- No publicar en `main` sin autorización expresa.
+- No publicar en `main` sin autorización expresa. Preparar una pull request desde `develop`, esperar la verificación `Verificar AgendaFest` y solicitar autorización antes de fusionarla; no sustituirla por un push directo.
 - No utilizar force push, reset destructivo ni eliminar ramas sin autorización.
-- No ejecutar monitores de producción desde `develop`.
+- No ejecutar monitores de producción desde `develop` ni otras ramas. La verificación de desarrollo no publica ni escribe en las ramas de estado.
 - No incorporar credenciales, archivos `.env`, copias de seguridad ni configuraciones privadas al repositorio.
 - Cualquier discrepancia no resoluble con seguridad deberá trasladarse al usuario antes de continuar.

@@ -68,6 +68,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 15. **Protocolo de colaboración entre asistentes de IA** — *Registrado en `develop` (`AGENTS.md`), sin cambios en `main`*
     AgendaFest puede desarrollarse indistintamente mediante ChatGPT, Antigravity u otros asistentes autorizados. GitHub y la documentación vigente del repositorio prevalecen sobre el historial de conversaciones. `main` es producción estable, `develop` es la rama compartida de desarrollo y las ramas de estado automático son independientes. No se publica en `main`, no se ejecutan monitores de producción desde `develop`, no se usan operaciones destructivas de Git ni se hace commit/push sin autorización expresa.
 
+16. **Controles de colaboración y promoción** — *19 de diciembre de 2026; implementados en `develop`, pendientes de verificación remota y protección de rama*
+    Verificación automática con permisos de lectura y sin despliegue al subir a `develop` o abrir una pull request a `main` o `develop`. Los monitores solo ejecutan sus trabajos desde `main`. La promoción se realiza mediante pull request, verificación satisfactoria y autorización expresa antes de fusionar. La protección formal en GitHub se comprueba por separado.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
