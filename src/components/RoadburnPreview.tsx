@@ -38,6 +38,6 @@ export function RoadburnPreview({ language, onBack, editions, onOpenEdition }: {
         artists: feed?.artists.length ? feed.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } })) : undefined,
         status: failed || feed ? 'error' : 'loading', onRetry: retry,
       }}
-      news={{ items: feed?.announcements, lineupItems: feed?.announcements, checkedAt: feed?.checkedAt, cached: Boolean(feed && failed), status: feed ? 'ready' : failed ? 'error' : 'loading' }} />
+      news={{ items: feed?.announcements, checkedAt: feed?.checkedAt, cached: Boolean(feed && failed), status: feed ? 'ready' : failed ? 'error' : 'loading' }} />
   );
 }

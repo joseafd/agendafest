@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { RoadburnPreview } from '../../src/components/RoadburnPreview';
+import { FestivalNewsContext } from '../../src/services/festivalNews';
+import { officialNewsArchives } from '../../src/data/festivalNewsSources.mjs';
 
 const feed = {
   version: 1,
@@ -12,6 +14,23 @@ const feed = {
 
 beforeEach(() => window.localStorage.clear());
 afterEach(() => vi.unstubAllGlobals());
+
+it('muestra exclusivamente las tres noticias oficiales aunque haya anuncios anteriores del cartel', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(feed)));
+  const archive = officialNewsArchives.roadburn;
+  const items = [1, 2, 3].map(n => ({ title: `Noticia ${n}`, url: new URL(`/noticia-${n}/`, archive).href }));
+  render(<FestivalNewsContext.Provider value={new Map([[feed.edition, { editionId: feed.edition, archive, items, checkedAt: feed.checkedAt }]])}>
+    <RoadburnPreview language="es" onBack={() => {}} />
+  </FestivalNewsContext.Provider>);
+  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  expect(await screen.findByRole('button', { name: 'New Artist' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
+  const news = within(screen.getByRole('region', { name: 'Novedades' }));
+  expect(news.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([...items.map(item => item.url), archive]);
+  expect(news.queryByText('Anuncios del cartel')).toBeNull();
+  expect(news.queryByText(feed.announcements[0].title)).toBeNull();
+  expect(news.getByRole('link', { name: 'Ver todas las noticias oficiales' }).nextElementSibling).toBeNull();
+});
 
 it('muestra la novedad oficial y conserva la última consulta si falla la red', async () => {
   const fetch = vi.fn().mockResolvedValueOnce(Response.json(feed)).mockRejectedValueOnce(new Error('Offline'));
