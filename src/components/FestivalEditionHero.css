@@ -33,7 +33,7 @@
   border: 1px solid #a7e8dc85; border-radius: 999px; background: #092d32ab; color: #f3fffb; text-decoration: none;
 }
 .af-edition-hero .af-edition-follow { width: 44px; padding: 0; }
-.af-edition-hero .af-edition-follow[aria-pressed='true'] { color: #84eed5; }
+.af-edition-hero .af-edition-follow[aria-pressed='true'] { color: var(--af-follow-active-on-image, #84eed5); }
 .af-edition-hero .af-edition-tickets { margin-inline-start: auto; padding: 4px 14px; font-size: .83rem; font-weight: 730; }
 .af-edition-hero :is(.af-edition-follow,.af-edition-tickets):hover { background: #123d42; }
 

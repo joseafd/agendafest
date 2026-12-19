@@ -89,6 +89,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 22. **Coherencia de tarjetas gráficas** — *20 de diciembre de 2026; publicada por PR 6 y comprobada en escritorio*
     En cuadrículas y carrusel de bandas, separar nombre de imagen, marco redondeado en verde petróleo para todo recurso, corazón arriba a la derecha y eliminar flecha de apertura en cuadrícula. Dos columnas en móvil, tres desde 680 px; preservar lista y carrusel como tales. En tarjetas de actuaciones con horarios, conservar escenario, hora y rayo para guardar actuación, situado a la izquierda. En tarjetas de Próximos festivales y Mis festivales, corazón sobre el cartel arriba a la derecha y área táctil de 44 px; lista de Explorar festivales sin cambios. No modifica datos ni comportamiento del seguimiento.
 
+23. **Color unificado de favoritos** — *20 de diciembre de 2026; aprobado para desarrollo, pendiente de publicación*
+    Verde menta de la cabecera del festival en corazones activos sobre imágenes de bandas y festivales, verde oscuro de acento sobre fondo claro en listas. Sin rosa, cambios de posición, área táctil ni comportamiento. Mantener el fondo fijo de cabecera donde no exista vídeo directo adecuado hasta disponer de recurso verificado.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

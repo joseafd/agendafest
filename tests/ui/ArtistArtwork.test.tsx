@@ -55,3 +55,16 @@ it('define una cuadrícula de dos y tres columnas y un marco común verde sin te
   expect(catalog).not.toMatch(/\.af-catalog-artist-with-photo \.af-catalog-artist-name\s*\{[^}]*linear-gradient/);
   expect(home).toMatch(/\.af-spotlight-follow\s*\{[^}]*inset: 5px 5px auto auto;[^}]*width: 44px/);
 });
+
+it('usa el mismo verde de favorito activo sobre imágenes de bandas y festivales y un verde oscuro en lista', () => {
+  const frame = readFileSync('src/components/BandDetailFrame.css', 'utf8');
+  const home = readFileSync('src/components/FestivalProgramme.css', 'utf8');
+  const hero = readFileSync('src/components/FestivalEditionHero.css', 'utf8');
+  expect(home).toContain('--af-follow-active-on-image: #84eed5');
+  for (const css of [frame, home, hero]) {
+    expect(css).toMatch(/aria-pressed='true'\]\s*\{ color: var\(--af-follow-active-on-image/);
+    expect(css).not.toContain('#f3b39f');
+  }
+  expect(frame).toMatch(/\.af-band-quick-row \.af-band-quick-follow\[aria-pressed='true'\]\s*\{ color: var\(--af-accent/);
+  expect(frame).not.toMatch(/\.af-catalog-artists \.af-band-quick-follow\[aria-pressed='true'\]/);
+});
