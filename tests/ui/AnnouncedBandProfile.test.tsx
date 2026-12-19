@@ -80,7 +80,9 @@ it('abre los datos del seguimiento en una banda que no tiene ficha revisada', as
   expect(await panel.findByText('Death metal · Post-hardcore')).toBeTruthy();
   expect(element.closest('.af-programme-palette')).toBeTruthy();
   const heart = await panel.findByRole('button', { name: 'Seguir banda' });
-  expect(heart.closest('.af-band-detail-header-action')).toBeTruthy();
+  expect(heart.closest('figure.af-band-detail-artwork.af-band-quick-card')).toBeTruthy();
+  expect(heart.classList.contains('af-band-quick-follow')).toBe(true);
+  expect(heart.closest('header')).toBeNull();
   expect(heart.textContent).toBe('');
   expect(panel.queryByText('Información de la banda')).toBeNull();
   expect(panel.queryByText(/Post-hardcore · Rock/)).toBeNull();

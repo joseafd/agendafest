@@ -205,7 +205,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
   </ul>;
   return <BandDetailFrame name={band.name} festival={festivalLabel} language={language} onClose={onClose} backLabel={text.close}
     artwork={<Artwork band={band} mode="detail" />}
-    headerAction={<BandFollowButton compact reference={band.reference} artistId={band.artistId} directory={directory} language={language} />}>
+    artworkAction={<BandFollowButton compact reference={band.reference} artistId={band.artistId} directory={directory} language={language} />}>
     <section className="af-library-show-section">
       <h3>{text.upcomingShows}</h3>
       {upcoming.length ? renderAppearances(upcoming) : <p>{text.noShows}</p>}

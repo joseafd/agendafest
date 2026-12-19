@@ -165,7 +165,9 @@ it('oculta las ediciones anteriores de la ficha sin eliminar las próximas ni el
     expect(dialog.queryByText('Ediciones anteriores')).toBeNull();
     expect(dialog.queryByRole('button', { name: /Graspop Metal Meeting · 2025/i })).toBeNull();
     const heart = dialog.getByRole('button', { name: 'Seguir banda' });
-    expect(heart.closest('.af-band-detail-header-action')).toBeTruthy();
+    expect(heart.closest('figure.af-band-detail-artwork.af-band-quick-card')).toBeTruthy();
+    expect(heart.classList.contains('af-band-quick-follow')).toBe(true);
+    expect(heart.closest('header')).toBeNull();
     fireEvent.click(heart);
     expect(heart.getAttribute('aria-pressed')).toBe('true');
   } finally { vi.useRealTimers(); }

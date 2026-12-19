@@ -20,13 +20,13 @@ interface BandDetailFrameProps {
   onClose: () => void;
   suspended?: boolean;
   artwork?: ReactNode;
-  headerAction?: ReactNode;
+  artworkAction?: ReactNode;
   backLabel?: string;
   variant?: 'poster';
   children: ReactNode;
 }
 
-export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, headerAction, backLabel, variant, children }: BandDetailFrameProps) {
+export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, artworkAction, backLabel, variant, children }: BandDetailFrameProps) {
   const titleId = useId();
   const panel = useRef<HTMLElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -64,16 +64,15 @@ export function BandDetailFrame({ name, festival, language, onClose, suspended =
     <div className={`af-band-detail-overlay af-programme-palette${variant === 'poster' ? ' af-artwork-overlay' : ''}`} onClick={onClose} inert={suspended}>
       <section ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId}
         className={`af-band-detail${variant === 'poster' ? ' af-artwork-dialog' : ''}`} onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
-        <header className={`af-band-detail-header${headerAction ? " af-band-detail-header--action" : ""}`}>
+        <header className="af-band-detail-header">
           <button ref={back} type="button" className="af-band-detail-back" onClick={onClose}>
             <ArrowLeft size={17} aria-hidden="true" /> {backLabel ?? copy[language].back}
           </button>
-          {headerAction && <div className="af-band-detail-header-action">{headerAction}</div>}
           <p>{festival}</p>
           <h2 id={titleId}>{name}</h2>
         </header>
         <div className="af-band-detail-body">
-          {artwork && <figure className="af-band-detail-artwork">{artwork}</figure>}
+          {artwork && <figure className={`af-band-detail-artwork${artworkAction ? " af-band-quick-card" : ""}`}>{artwork}{artworkAction}</figure>}
           {children}
         </div>
       </section>
