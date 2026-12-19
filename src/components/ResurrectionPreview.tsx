@@ -40,6 +40,7 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
     name, source: { type: 'announcement', url: source },
   }));
   const latest = (watch?.changes ?? []).slice(-12).reverse();
+  const lineupItems = latest.map(({ artist, kind, source, publishedOn }) => ({ title: `${kind === 'addition' ? addition : cancellation}: ${artist}`, url: source, date: publishedOn }));
   return (
     <FestivalPreviewLayout
       config={config}
@@ -56,9 +57,10 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
       tickets="https://tickets.resurrectionfest.es/es/resurrection-fest-2027"
       announcedLineup={{ artists: announcedBands }}
       news={{
-        items: [...latest.map(({ artist, kind, source, publishedOn }) => ({ title: `${kind === 'addition' ? addition : cancellation}: ${artist}`, url: source, date: publishedOn })),
+        items: [...lineupItems,
           { title: text.guide, url: festivalWebsite + 'guia-de-compra-abonos-resurrection-fest-eg-2027/' },
           { title: announcement, url: lineup.source }],
+        lineupItems,
         archive: { title: text.organizer, url: festivalWebsite + 'category/resurrection-fest/' },
       }}
     />

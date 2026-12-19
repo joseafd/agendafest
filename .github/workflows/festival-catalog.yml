@@ -28,6 +28,7 @@ jobs:
       CATALOG_ARTIST_PROFILES: '1'
       CATALOG_POSTERS: '1'
       CATALOG_RESURRECTION: '1'
+      CATALOG_NEWS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

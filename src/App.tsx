@@ -9,6 +9,7 @@ import { resurrection2027 } from './data/resurrection2027';
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
 import { getInitialResurrectionWatch } from './services/resurrectionLineup';
+import { FestivalNewsContext, getInitialFestivalNews } from './services/festivalNews';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
@@ -61,6 +62,7 @@ export default function App() {
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [posters, setPosters] = useState(getInitialFestivalPosters);
   const [resurrectionWatch, setResurrectionWatch] = useState(getInitialResurrectionWatch);
+  const [festivalNews, setFestivalNews] = useState(() => getInitialFestivalNews(catalog));
   const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
   // Excel editions and the two earlier pilots retain priority over catalog-only previews.
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
@@ -90,7 +92,7 @@ export default function App() {
     const controller = new AbortController();
     let active = true;
     const timeout = window.setTimeout(() => controller.abort(), 8000);
-    void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch).then(editions => {
+    void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch, setFestivalNews).then(editions => {
       if (active && !controller.signal.aborted) {
         setCatalog(editions);
         setCatalogStatus('ready');
@@ -163,10 +165,10 @@ export default function App() {
 
   const editionsList = Object.values(allEditions);
   const showPage = (page: ReactNode) => (
-    <FestivalPosterContext.Provider value={posters}>
+    <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <Suspense fallback={<LoadingScreen />}>{page}</Suspense>
-    </FestivalPosterContext.Provider>
+    </FestivalPosterContext.Provider></FestivalNewsContext.Provider>
   );
 
   if (!selectedEditionId || !allEditions[selectedEditionId]) {

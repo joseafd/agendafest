@@ -8,6 +8,8 @@ import { cacheResurrectionWatch } from './resurrectionLineup';
 import type { ResurrectionLineupWatch } from './resurrectionLineup';
 import { isWackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../data/wackenIdentity.mjs';
 import { officialArtistImage } from '../data/officialArtistMedia.mjs';
+import { cacheFestivalNews } from './festivalNews';
+import type { OfficialFestivalNews } from '../data/festivalNewsSources.mjs';
 
 const feedUrl = 'https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/festival-catalog.json';
 const cacheKey = 'af_festival_catalog_v1';
@@ -220,7 +222,8 @@ function readFestivalPosters(raw: unknown) {
 export const getInitialFestivalPosters = () => readFestivalPosters(storage.getJson(posterCacheKey, []));
 
 export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (posters: Map<string, WatchedFestivalPoster>) => void,
-  onResurrection?: (watch: ResurrectionLineupWatch | undefined) => void): Promise<CatalogEntry[]> {
+  onResurrection?: (watch: ResurrectionLineupWatch | undefined) => void,
+  onNews?: (news: Map<string, OfficialFestivalNews>) => void): Promise<CatalogEntry[]> {
   const response = await fetch(feedUrl, { signal, cache: 'no-cache' });
   if (!response.ok) throw new Error('No se pudo consultar el catálogo.');
   const payload = await response.json();
@@ -240,6 +243,8 @@ export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (pos
     onPosters?.(posters);
     const resurrection = cacheResurrectionWatch(payload.resurrectionLineup);
     onResurrection?.(resurrection);
+    const news = cacheFestivalNews(payload.news, editions);
+    onNews?.(news);
   }
   return editions;
 }

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
 import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
@@ -14,6 +14,7 @@ import { AnnouncedBandList, initialBandListView } from './AnnouncedBandDetail';
 import type { AnnouncedLineup } from './AnnouncedBandDetail';
 import { FestivalNewsPanel } from './FestivalNewsPanel';
 import type { FestivalNews } from './FestivalNewsPanel';
+import { FestivalNewsContext } from '../services/festivalNews';
 import './FestivalProgramme.css';
 
 const sections = ['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico'] as const;
@@ -75,6 +76,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const [followed, setFollowed] = useState(() => readFollowedFestivals(followingEditions).includes(config.festivalId));
   const [bandView, setBandView] = useState(initialBandListView);
   const artwork = useFestivalArtworkCandidates(config.edicionId, config.cartel);
+  const officialNews = useContext(FestivalNewsContext).get(config.edicionId);
   const background = heroImage ?? (artwork[0]?.small ?? artwork[0]?.image);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
     .sort((a, b) => b.config.year - a.config.year);
@@ -96,7 +98,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
       case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
       case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
-      case 'novedades': return savedNews ?? <FestivalNewsPanel news={news} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} />;
+      case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} /> : savedNews;
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>

@@ -7,6 +7,7 @@ const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
 const { enrichArtistProfiles, mergeObservedArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
 const { refreshResurrection } = require('./catalog-resurrection');
+const { refreshFestivalNews } = require('./catalog-news');
 const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
 const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
@@ -275,13 +276,14 @@ async function refreshWackenEdition(previous, next, home, today, download) {
     pending: observed.pending, announcementsNeedingReview: observed.announcementsNeedingReview } };
 }
 
-async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false } = {}) {
+async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false, watchNews = false } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
   const urls = [...new Set([...state.editions.map(entry => entry.source), ...(state.wacken2027 ? [state.wacken2027.source] : []), ...inputs])];
   const failures = [];
   const lineups = [];
   const refreshed = new Set();
+  const homes = new Map();
   // Consult sources independently without unlimited parallel requests to public sites.
   for (const url of urls) {
     let discovered, home, observed;
@@ -304,6 +306,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       }
       state = mergeEdition(state, discovered, today);
       refreshed.add(discovered.id);
+      if (watchNews) homes.set(discovered.id, home);
     } catch (error) {
       failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict });
       continue;
@@ -339,6 +342,12 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     state.resurrectionLineup = watch.state;
     failures.push(...watch.failures);
   }
+  if (watchNews) {
+    const news = await refreshFestivalNews([...state.editions, ...(state.wacken2027 ? [state.wacken2027] : [])], state.news, today,
+      url => getPage(url, download), { homes });
+    if (news.news.length) state.news = news.news;
+    failures.push(...news.failures);
+  }
   const changed = initial !== JSON.stringify(state);
   if (changed) {
     await fs.mkdir(path.dirname(file), { recursive: true });
@@ -347,7 +356,8 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     await fs.rename(next, file);
   }
   return { changed, failures, count: state.editions.length + Number(!!state.wacken2027), lineups,
-    ...(watchResurrection && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }) };
+    ...(watchResurrection && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }),
+    ...(watchNews && { news: (state.news ?? []).map(snapshot => ({ edition: snapshot.editionId, checkedAt: snapshot.checkedAt, count: snapshot.items.length })) }) };
 }
 
 if (require.main === module) {
@@ -355,6 +365,7 @@ if (require.main === module) {
   const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
   refreshCatalog({ file, inputs, watchPosters: process.env.CATALOG_POSTERS === '1',
     watchResurrection: process.env.CATALOG_RESURRECTION === '1',
+    watchNews: process.env.CATALOG_NEWS === '1',
     profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(result => {
     console.log(JSON.stringify(result, null, 2));
     if (result.failures.some(failure => failure.needsReview) ||
