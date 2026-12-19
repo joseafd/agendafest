@@ -80,6 +80,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 19. **Segundo lote de seis identidades del piloto** — *19 de diciembre de 2026; aprobado y aplicado en `develop`, sin publicar*
     Conciliar Children of Bodom, Finntroll, Jinjer, Napalm Death, Slomosa y Witch Fever, corroboradas en dos plataformas sociales idénticas por cada aparición oficial y sin bloqueos del planificador. Mantener redirecciones y referencias previas, copia de recuperación fuera de Git y verificación de reversibilidad. No incluye las cinco excepciones específicas, las 68 coincidencias sin evidencia ni una conciliación recurrente. La publicación exige autorización separada.
 
+20. **Revisión manual de excepciones de identidad** — *19 de diciembre de 2026; aprobada y aplicada en `develop`, sin publicar*
+    Resolver Bad Religion, Neurosis, Cage Fight y Primordial con evidencia oficial específica; conciliar Novelists exclusivamente entre Graspop y Hellfest. Preservar la aparición de Novelists en Resu como identidad independiente hasta acreditar la referencia exacta. La excepción manual no relaja reglas automáticas ni permite fusionar por nombre, retirar referencias de actuaciones o modificar bloqueos. Publicación conjunta con el lote 19 mediante PR y autorización separada.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
@@ -90,7 +93,7 @@ Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomen
 - **Avisos push de bandas favoritas y novedades de festivales seguidos:** aplazados hasta completar la validación de identidades y del piloto (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
 - **Sincronización de favoritos entre dispositivos, agenda utilizable sin cobertura y beta nativa iOS/Android:** aplazados.
 - **Studio remoto, reorganización del histórico, comunidad/experiencia compartida, favicon y promoción:** aplazados.
-- **Uniones de las 5 excepciones específicas (Bad Religion, Neurosis, Cage Fight, Novelists y Primordial):** pendientes de revisión específica; no aprobadas. Las seis propuestas de Wacken verificadas quedan aprobadas para conciliación en desarrollo según la decisión 19.
+- **Vinculación de Novelists en Resurrection Fest (Viveiro):** pendiente de referencia inequívoca; no aprobada. Los demás casos revisados quedan aprobados únicamente en el alcance de la decisión 20.
 - **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
 - **Ampliación del piloto más allá de los seis festivales actuales:** no autorizada.
 - **Activar conciliación de identidades como tarea recurrente:** no autorizado.

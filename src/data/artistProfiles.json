@@ -1061,22 +1061,7 @@
         {
           "name": "Bad Religion",
           "url": "https://www.graspop.be/en/bands/bad-religion"
-        }
-      ],
-      "locked": [],
-      "fields": {
-        "country": "United States",
-        "genre": "Punk",
-        "instagramUrl": "https://instagram.com/badreligionband",
-        "facebookUrl": "https://facebook.com/badreligion",
-        "xUrl": "https://x.com/badreligion"
-      }
-    },
-    {
-      "id": "af-5389ec9bd25268ba92c5",
-      "name": "BAD RELIGION",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "BAD RELIGION",
           "url": "https://hellfest.fr/artiste/bad-religion"
@@ -1084,11 +1069,13 @@
       ],
       "locked": [],
       "fields": {
-        "country": "USA",
-        "genre": "PUNK ROCK",
-        "youtubeUrl": "https://www.youtube.com/watch?v=v-D-fn-Z04w",
+        "country": "United States",
+        "genre": "Punk rock",
         "instagramUrl": "https://instagram.com/badreligionband",
-        "facebookUrl": "https://facebook.com/badreligion"
+        "facebookUrl": "https://facebook.com/badreligion",
+        "xUrl": "https://x.com/badreligion",
+        "youtubeUrl": "https://www.youtube.com/watch?v=v-D-fn-Z04w",
+        "displayName": "Bad Religion"
       }
     },
     {
@@ -1978,6 +1965,10 @@
         {
           "name": "Cage Fight",
           "url": "https://www.graspop.be/en/bands/cage-fight"
+        },
+        {
+          "name": "CAGE FIGHT",
+          "url": "https://hellfest.fr/artiste/cage-fight"
         }
       ],
       "locked": [],
@@ -1986,21 +1977,9 @@
         "genre": "Metalcore",
         "spotifyUrl": "https://open.spotify.com/artist/35GpJabAKuETXnWsWQbTjr",
         "instagramUrl": "https://instagram.com/cagefightldn",
-        "facebookUrl": "https://facebook.com/cagefighthc"
+        "facebookUrl": "https://facebook.com/cagefightldn",
+        "displayName": "Cage Fight"
       }
-    },
-    {
-      "id": "af-f7498c9450ae86574929",
-      "name": "CAGE FIGHT",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "CAGE FIGHT",
-          "url": "https://hellfest.fr/artiste/cage-fight"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-d5f6b265ac3273875fda",
@@ -8731,32 +8710,6 @@
       "fields": {}
     },
     {
-      "id": "af-51f214e14ef01b8e1773",
-      "name": "Neurosis",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Neurosis",
-          "url": "https://roadburn.com/band/neurosis-sat"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-526c0887bf1ad6b333f3",
-      "name": "Neurosis",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Neurosis",
-          "url": "https://roadburn.com/band/neurosis-fri"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-cc8ef88eff9f1cab07a8",
       "name": "NEUROSIS",
       "scheduled": [],
@@ -8764,10 +8717,23 @@
         {
           "name": "NEUROSIS",
           "url": "https://hellfest.fr/artiste/neurosis"
+        },
+        {
+          "name": "Neurosis",
+          "url": "https://roadburn.com/band/neurosis-sat"
+        },
+        {
+          "name": "Neurosis",
+          "url": "https://roadburn.com/band/neurosis-fri"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "Neurosis",
+        "facebookUrl": "https://facebook.com/officialneurosis",
+        "instagramUrl": "https://instagram.com/neurosisoakland",
+        "spotifyUrl": "https://open.spotify.com/artist/1KHydwFySZY3YcWyo2q2dF"
+      }
     },
     {
       "id": "af-07600b2fa4993abd803d",
@@ -8943,23 +8909,20 @@
         {
           "name": "Novelists",
           "url": "https://www.graspop.be/en/bands/novelists"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-69f23b7761ed465f057d",
-      "name": "NOVELISTS",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "NOVELISTS",
           "url": "https://hellfest.fr/artiste/novelists"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "Novelists",
+        "facebookUrl": "https://facebook.com/novelistfr",
+        "instagramUrl": "https://instagram.com/novelists",
+        "tiktokUrl": "https://www.tiktok.com/@novelistsmusic",
+        "spotifyUrl": "https://open.spotify.com/artist/6o8sDniHcZPM1SixvjKiYS"
+      }
     },
     {
       "id": "af-d5910949e444e945cadf",
@@ -9687,10 +9650,20 @@
         {
           "name": "PRIMORDIAL",
           "url": "https://hellfest.fr/artiste/primordial"
+        },
+        {
+          "name": "Primordial",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primordial#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "Primordial",
+        "facebookUrl": "https://facebook.com/primordialofficial",
+        "instagramUrl": "https://instagram.com/primordial_official",
+        "spotifyUrl": "https://open.spotify.com/artist/0BZr6WHaejNA63uhZZZZek",
+        "officialWebsite": "https://www.primordialofficial.com/"
+      }
     },
     {
       "id": "af-83627a9ee923a61ac9d7",
@@ -13189,6 +13162,11 @@
     "af-6f593e5de7f15757e813": "af-1b8a62e1d4f487459832",
     "af-b71e2e96c249b54b1e7c": "af-9b8133d2ef3aa92f091f",
     "af-943a3f460eb958614e30": "af-f6c4a15caf1eb1d4b2fb",
-    "af-b697970743f6e37842b7": "af-e3e54b812c2050e23ee2"
+    "af-b697970743f6e37842b7": "af-e3e54b812c2050e23ee2",
+    "af-5389ec9bd25268ba92c5": "af-b3d0dc22d7460cbcff89",
+    "af-51f214e14ef01b8e1773": "af-cc8ef88eff9f1cab07a8",
+    "af-526c0887bf1ad6b333f3": "af-cc8ef88eff9f1cab07a8",
+    "af-f7498c9450ae86574929": "af-3b4f2ef4b6d0c8a1fb1a",
+    "af-69f23b7761ed465f057d": "af-86b0467bb6b54ef573a0"
   }
 }
