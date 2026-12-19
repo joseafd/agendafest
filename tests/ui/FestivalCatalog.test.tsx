@@ -10,6 +10,8 @@ import { getInitialResurrectionWatch } from '../../src/services/resurrectionLine
 import { ResurrectionPreview } from '../../src/components/ResurrectionPreview';
 import { resurrection2027 } from '../../src/data/resurrection2027';
 import { wackenArtistUrl, wackenBandsUrl, wackenTicketsUrl } from '../../src/data/wackenIdentity.mjs';
+import { FestivalNewsContext } from '../../src/services/festivalNews';
+import { officialNewsArchives } from '../../src/data/festivalNewsSources.mjs';
 
 vi.mock('../../src/data/catalogArtistPhotos.json', () => ({ default: [
   {
@@ -88,7 +90,7 @@ describe('Catálogo automático', () => {
     expect(explorer.queryByRole('button', { name: /^Graspop / })).toBeNull();
   });
 
-  it('carga Copenhell desde el catálogo público sin avisos históricos y muestra solo la posterior incorporación', async () => {
+  it('carga Copenhell desde el catálogo público y muestra la incorporación en Bandas, no en Novedades', async () => {
     const source = 'https://copenhell.dk/en/front-page/';
     const parkway = { name: 'PARKWAY DRIVE', url: 'https://copenhell.dk/artist/parkway-drive' };
     const addition = { name: 'Alta de prueba', url: 'https://copenhell.dk/artist/alta-prueba' };
@@ -112,9 +114,13 @@ describe('Catálogo automático', () => {
     const next = (await fetchFestivalCatalog(signal)).find(entry => entry.id === initial.id)!;
     view.rerender(preview(next));
     const news = within(screen.getByRole('region', { name: 'Novedades' }));
-    expect(news.getAllByRole('button', { name: addition.name })).toHaveLength(1);
+    expect(next.lineupWatch?.updates).toEqual(updated.lineupWatch?.updates);
+    expect(news.getByText('No hay novedades registradas.')).toBeTruthy();
+    expect(news.queryByRole('button', { name: addition.name })).toBeNull();
     expect(news.queryByRole('button', { name: parkway.name })).toBeNull();
-    await act(async () => { fireEvent.click(news.getByRole('button', { name: addition.name })); });
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    const bands = within(screen.getByRole('region', { name: '2 bandas anunciadas' }));
+    await act(async () => { fireEvent.click(bands.getByRole('button', { name: addition.name })); });
     const dialog = within(screen.getByRole('dialog', { name: addition.name }));
     expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(addition.url);
     expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
@@ -283,19 +289,43 @@ describe('Catálogo automático', () => {
     expect(screen.getAllByRole('button', { name: 'Arch Enemy' })).toHaveLength(2);
   });
 
-  it('muestra las incorporaciones fechadas con su enlace oficial y deja encontrarlas desde la portada', () => {
+  it('mantiene la incorporación y su enlace oficial en Bandas y deja encontrarla desde la portada', () => {
     const entry = hellfestWithLineup(true);
     const preview = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     const updates = within(screen.getByRole('region', { name: 'Novedades' }));
-    fireEvent.click(updates.getByRole('button', { name: 'Órbita' }));
+    expect(updates.getByText('No hay novedades registradas.')).toBeTruthy();
+    expect(updates.queryByRole('button', { name: 'Órbita' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'orbita' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Órbita' }));
     const detail = within(screen.getByRole('dialog', { name: 'Órbita' }));
     expect(detail.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(entry.lineupWatch!.artists[0].url);
-    expect(updates.getByText('8 dic 2026').getAttribute('datetime')).toBe('2026-12-08');
     preview.unmount();
     render(<GlobalHome editions={[catalogEdition(entry)]} catalog={[entry]} language="es" onSelectEdition={vi.fn()} onChangeLanguage={vi.fn()} />);
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'orbita' } });
     expect(within(screen.getByRole('region', { name: 'Explorar festivales' })).getByRole('button', { name: /^Hellfest / })).toBeTruthy();
+  });
+
+  it('termina las noticias de Wacken con el enlace al archivo aunque existan cinco incorporaciones detectadas', () => {
+    const artists = Array.from({ length: 5 }, (_, i) => ({ name: `Banda nueva ${i}`, url: wackenArtistUrl(`banda-nueva-${i}`) }));
+    const entry: CatalogEntry = { id: 'wacken-open-air-2027', festivalId: 'wacken-open-air', name: 'Wacken Open Air',
+      startDate: '2027-07-28', endDate: '2027-07-31', locality: 'Wacken', venue: '', country: 'DE',
+      region: 'Schleswig-Holstein', timezone: 'Europe/Berlin', genres: ['metal'], source: wackenTicketsUrl, lineup: wackenBandsUrl,
+      evidence: { dates: wackenTicketsUrl, location: wackenTicketsUrl },
+      lineupWatch: { artists, updates: [{ detectedOn: '2026-12-17', urls: artists.map(artist => artist.url) }] } };
+    const archive = officialNewsArchives['wacken-open-air'];
+    const items = [1, 2, 3].map(n => ({ title: `Noticia ${n}`, url: new URL(`/news-details/noticia-${n}/`, archive).href }));
+    render(<FestivalNewsContext.Provider value={new Map([[entry.id, { editionId: entry.id, archive, items, checkedAt: '2026-12-19T10:00:00Z' }]])}>
+      <CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />
+    </FestivalNewsContext.Provider>);
+    fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
+    const news = within(screen.getByRole('region', { name: 'Novedades' }));
+    expect(news.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([...items.map(item => item.url), archive]);
+    expect(news.queryByText(/incorporaciones|Detectadas el/)).toBeNull();
+    expect(news.getByRole('link', { name: 'Ver todas las noticias oficiales' }).nextElementSibling).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    expect(screen.getByRole('heading', { name: '5 bandas anunciadas' })).toBeTruthy();
   });
 
   it('mantiene el cartel local si la copia remota es antigua y rechaza enlaces que no sean del festival', async () => {

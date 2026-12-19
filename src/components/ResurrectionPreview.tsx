@@ -60,7 +60,6 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
         items: [...lineupItems,
           { title: text.guide, url: festivalWebsite + 'guia-de-compra-abonos-resurrection-fest-eg-2027/' },
           { title: announcement, url: lineup.source }],
-        lineupItems,
         archive: { title: text.organizer, url: festivalWebsite + 'category/resurrection-fest/' },
       }}
     />

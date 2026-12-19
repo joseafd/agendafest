@@ -109,8 +109,7 @@
 
 .af-catalog-updates { margin-top: 24px; padding: 12px 14px; border-inline-start: 3px solid var(--af-accent); background: var(--af-surface-raised); }
 .af-catalog-updates h2 { font-size: clamp(1.25rem, 5vw, 1.8rem); margin-bottom: 10px; }
-.af-catalog-updates details, .af-catalog-sources { color: var(--af-text-secondary); font-size: .87rem; line-height: 1.5; }
-.af-catalog-updates details + details { margin-top: 6px; }
+.af-catalog-sources { color: var(--af-text-secondary); font-size: .87rem; line-height: 1.5; }
 .af-catalog-sources { margin-top: 25px; padding-block: 12px; border-top: 1px solid var(--af-border); }
 .af-edition-preview .af-catalog-sources summary { cursor: pointer; }
 .af-edition-preview :is(.af-catalog-updates, .af-catalog-sources) ul { margin-block: 7px 0; padding-inline-start: 19px; }

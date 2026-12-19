@@ -98,7 +98,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
       case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
       case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
-      case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} /> : savedNews;
+      case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : savedNews;
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>

@@ -27,6 +27,8 @@ it.each(Object.entries(officialNewsArchives))('muestra en la plantilla común la
   expect(panel.getByText(/Última consulta/)).toBeTruthy();
   expect(view.container.querySelector(`time[datetime="${checkedAt}"]`)).toBeTruthy();
   expect(panel.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([...news.items.map(item => item.url), archive]);
+  expect(panel.getByRole('link', { name: 'Ver todas las noticias oficiales' }).nextElementSibling).toBeNull();
+  expect(view.container.querySelector('.af-catalog-updates details')).toBeNull();
   expect(panel.queryByText('Anuncio anterior')).toBeNull();
   const photos = view.container.querySelectorAll<HTMLImageElement>('.af-official-news-photo');
   expect(photos).toHaveLength(2);
@@ -48,16 +50,17 @@ it('usa la misma plantilla para un festival nuevo, y no mezcla las noticias de o
   expect(screen.queryByRole('link', { name: 'Noticia oficial 1' })).toBeNull();
 });
 
-it('conserva los anuncios de cartel en un bloque separado, sin repetir una noticia que ya esté visible', () => {
+it('no añade anuncios de cartel anteriores al archivo de noticias oficiales', () => {
   const news = snapshot('resurrection-fest', officialNewsArchives['resurrection-fest']);
   const other = { title: 'Incorporación confirmada', url: news.items[0].url };
   render(<FestivalNewsContext.Provider value={new Map([[news.editionId, news]])}>
     <FestivalPreviewLayout config={resurrection2027.config} language="es" initialSection="novedades" onBack={vi.fn()}
-      news={{ lineupItems: [news.items[0], other] }} />
+      news={{ items: [news.items[0], other] }} />
   </FestivalNewsContext.Provider>);
   expect(screen.getAllByRole('link', { name: news.items[0].title })).toHaveLength(1);
-  fireEvent.click(screen.getByText('Anuncios del cartel'));
-  expect(screen.getByRole('link', { name: other.title })).toBeTruthy();
+  expect(screen.queryByText('Anuncios del cartel')).toBeNull();
+  expect(screen.queryByRole('link', { name: other.title })).toBeNull();
+  expect(screen.getByRole('link', { name: 'Ver todas las noticias oficiales' }).nextElementSibling).toBeNull();
 });
 
 it('conserva el último registro válido si el catálogo está atrasado, incompleto o sin conexión', async () => {

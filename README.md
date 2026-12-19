@@ -76,7 +76,7 @@ Para estos festivales se vigila también el cartel oficial. La primera consulta 
 
 El mismo seguimiento consulta diariamente la **imagen oficial del cartel** para Resurrection Fest 2027, Hellfest y Graspop. La imagen se asocia a la edición exacta y se publica en el catálogo sin volver a desplegar la web. Se conserva la última referencia válida si la fuente falla, no confirma el año o, en el caso del Resu, vuelve a una revisión anterior. Si la imagen no carga, las fichas vuelven a la copia incluida o al cartel local de esa edición. Roadburn muestra su ilustración oficial identificada como tal, separada del cartel.
 
-**Novedades:** el seguimiento diario consulta también los archivos oficiales de noticias de los seis festivales piloto y publica en el bloque opcional `news` del catálogo las tres noticias más recientes, sus títulos y enlaces originales, la foto de la tarjeta si existe y la fecha y hora de la última consulta válida. La plantilla común las muestra en cada edición; las fotos se cargan solo al consultar este apartado y se prefieren las miniaturas disponibles. Si falla o devuelve información parcial una página, se conservan las noticias anteriores y su fecha. Para un nuevo festival, el lector puede descubrir un enlace inequívoco a noticias desde su navegación oficial y leer artículos estructurados con fecha; no inventa noticias cuando la fuente no es reconocible. Las noticias generales no modifican carteles ni horarios; siguen disponibles los anuncios de cambios del cartel. La recuperación de las noticias no requiere volver a desplegar la web cada día.
+**Novedades:** el seguimiento diario consulta también los archivos oficiales de noticias de los seis festivales piloto y publica en el bloque opcional `news` del catálogo las tres noticias más recientes, sus títulos y enlaces originales, la foto de la tarjeta si existe y la fecha y hora de la última consulta válida. La plantilla común las muestra en cada edición y termina con el enlace al archivo oficial; las fotos se cargan solo al consultar este apartado y se prefieren las miniaturas disponibles. Si falla o devuelve información parcial una página, se conservan las noticias anteriores y su fecha. Para un nuevo festival, el lector puede descubrir un enlace inequívoco a noticias desde su navegación oficial y leer artículos estructurados con fecha; no inventa noticias cuando la fuente no es reconocible. Las noticias generales no modifican carteles ni horarios; las altas y bajas se conservan en el seguimiento, sin añadir bloques de incorporaciones ni anuncios del cartel a Novedades. La recuperación de las noticias no requiere volver a desplegar la web cada día.
 
 Para **Resurrection Fest 2027** se vigilan, además, los anuncios de artistas publicados como texto en el [archivo de noticias del festival](https://www.resurrectionfest.es/category/resurrection-fest/). Los 72 artistas iniciales están incluidos en la app; el registro del catálogo añade las incorporaciones inequívocas y solo retira artistas ante bajas explícitas de esa edición. El registro conserva la fuente oficial y no requiere editar Excel, abrir Studio ni volver a desplegar la web. Una lista incompleta, un cartel sin texto o un fallo de consulta no borran artistas; los anuncios ambiguos se señalan en el resultado del seguimiento. No se asignan horas, días ni escenarios a partir de este registro.
 
@@ -88,7 +88,7 @@ La vista de desarrollo consulta el mismo catálogo publicado que la web instalad
 
 **Mis bandas** guarda el seguimiento en este navegador o instalación, separado de los conciertos de Mi agenda. Se usa la identidad del directorio cuando hay una asociación verificable; si falta, se guarda la referencia exacta de la edición y la fuente, sin unir homónimos. Inicio muestra hasta seis bandas y prioriza las altas recientes del catálogo. La lista completa y el explorador buscan por nombre y filtran por próximas ediciones, festival, país de origen y género. Los carteles sin horarios muestran las fechas del festival, no un supuesto día de actuación. El antiguo carrusel de festivales finalizados sale de Inicio; sus ediciones siguen en Explorar → Incluir finalizados.
 
-Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md) y el [estado y prioridades](docs/ESTADO.md).
+Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md), el [estado y prioridades](docs/ESTADO.md) y las [decisiones aprobadas](docs/DECISIONES.md).
 
 La primera consulta de **Copenhell 2027** corrobora su [programa oficial](https://copenhell.dk/program/) con dos anuncios de la edición principal, ya que el listado no muestra el año. No toma artistas de *When Copenhell Freezes Over*. Las siguientes consultas leen la portada y el programa; si la web cambia de edición o deja de confirmar el programa, se conserva la última copia. La ficha de la banda usa la foto de su tarjeta exacta en el programa; las miniaturas solo se usan si la fuente ofrece una versión ligera. `node importador/copenhell-pilot.js` permite reproducir los anuncios sin guardar datos ni publicar.
 
@@ -102,7 +102,21 @@ Los carteles e ilustraciones piloto se registran por edición en `src/data/festi
 
 `src/data/festivalCatalogSeed.json` es la copia inicial generada por `importador/festival-catalog.js`; no se edita a mano. Si existe una edición con agenda en Excel, se sigue mostrando la edición de Excel.
 
+## Ramas y colaboración
+
+AgendaFest sigue el protocolo de colaboración documentado en [AGENTS.md](AGENTS.md) para trabajar de forma indistinta entre ChatGPT, Antigravity u otros asistentes autorizados:
+
+- `develop`: rama compartida de desarrollo.
+- `main`: versión estable de producción (no se publica en ella sin autorización expresa).
+- Ramas de estado automático (`festival-catalog-state`, `roadburn-monitor-state`): independientes del desarrollo; no deben ejecutarse monitores de producción desde `develop`.
+
+**Cambio de asistente:** al finalizar, basta con decir «Me paso a ChatGPT» o «Me paso a Antigravity» al asistente actual. Este aplica el procedimiento de traspaso de [AGENTS.md](AGENTS.md), sincroniza los cambios autorizados y comprobados en `develop` y confirma que está listo; el asistente de destino retoma desde GitHub. Nunca implica publicar en producción.
+
 ## Publicación
+
+`.github/workflows/verify.yml` ejecuta la auditoría y `npm run verify` en Node 22 al subir a `develop` y en pull requests dirigidas a `main` o `develop`. Solo solicita permisos de lectura, no conserva las credenciales del checkout y no despliega. Los dos monitores solo ejecutan sus trabajos cuando la referencia es `refs/heads/main`, incluso si se solicitan manualmente desde otra rama.
+
+La promoción se prepara mediante una pull request de `develop` a `main`, con verificación satisfactoria y autorización explícita del usuario antes de fusionar. La [regla de protección de producción](https://github.com/joseafd/agendafest/rules/29993023) está activa exclusivamente en `main`: exige pull request, `Verificar AgendaFest` de GitHub Actions y rama actualizada; impide el borrado y el force push y no tiene actores exentos. No exige una segunda cuenta revisora, para permitir el trabajo del propietario; la aprobación explícita del usuario antes de fusionar sigue siendo obligatoria por protocolo.
 
 Cada cambio enviado a `main` activa `.github/workflows/deploy.yml`. El flujo instala las dependencias, audita producción, ejecuta la verificación completa y publica `dist/` en `gh-pages`.
 
