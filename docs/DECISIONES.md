@@ -77,6 +77,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 18. **Desarrollo por bloques y reducción de trámites** — *19 de diciembre de 2026; vigente en `develop`*
     La aprobación de un bloque comprende sus pasos técnicos ordinarios y la sincronización de cambios propios acordados y comprobados en `develop`; consultar cambios de alcance, riesgos, bloqueos y publicación. Pruebas dirigidas durante el trabajo y verificación integral al cierre funcional, local o CI sin duplicación manual. Actualizar ESTADO.md en hitos o traspasos materiales; registrar solo decisiones nuevas. No repetir comprobaciones sin motivo. Se mantienen los checks automáticos, las reglas de protección, la autorización explícita de fusión a `main`, la independencia de los monitores y el traspaso de una sola frase. No cambia la prioridad funcional ni autoriza la beta o ampliación del piloto.
 
+19. **Segundo lote de seis identidades del piloto** — *19 de diciembre de 2026; aprobado y aplicado en `develop`, sin publicar*
+    Conciliar Children of Bodom, Finntroll, Jinjer, Napalm Death, Slomosa y Witch Fever, corroboradas en dos plataformas sociales idénticas por cada aparición oficial y sin bloqueos del planificador. Mantener redirecciones y referencias previas, copia de recuperación fuera de Git y verificación de reversibilidad. No incluye las cinco excepciones específicas, las 68 coincidencias sin evidencia ni una conciliación recurrente. La publicación exige autorización separada.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
@@ -87,7 +90,7 @@ Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomen
 - **Avisos push de bandas favoritas y novedades de festivales seguidos:** aplazados hasta completar la validación de identidades y del piloto (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
 - **Sincronización de favoritos entre dispositivos, agenda utilizable sin cobertura y beta nativa iOS/Android:** aplazados.
 - **Studio remoto, reorganización del histórico, comunidad/experiencia compartida, favicon y promoción:** aplazados.
-- **Uniones de las 5 excepciones específicas (Bad Religion, Neurosis, Cage Fight, Novelists y Primordial) y las 6 propuestas retenidas por Wacken:** pendientes de revisión o reintento con evidencia; no aprobadas.
+- **Uniones de las 5 excepciones específicas (Bad Religion, Neurosis, Cage Fight, Novelists y Primordial):** pendientes de revisión específica; no aprobadas. Las seis propuestas de Wacken verificadas quedan aprobadas para conciliación en desarrollo según la decisión 19.
 - **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
 - **Ampliación del piloto más allá de los seis festivales actuales:** no autorizada.
 - **Activar conciliación de identidades como tarea recurrente:** no autorizado.

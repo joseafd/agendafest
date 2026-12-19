@@ -2339,19 +2339,6 @@
       "locked": []
     },
     {
-      "id": "af-943a3f460eb958614e30",
-      "name": "Children Of Bodom",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Children Of Bodom",
-          "url": "https://www.graspop.be/en/bands/children-of-bodom"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-f6c4a15caf1eb1d4b2fb",
       "name": "CHILDREN OF BODOM",
       "scheduled": [],
@@ -2359,10 +2346,22 @@
         {
           "name": "CHILDREN OF BODOM",
           "url": "https://hellfest.fr/artiste/children-of-bodom"
+        },
+        {
+          "name": "Children Of Bodom",
+          "url": "https://www.graspop.be/en/bands/children-of-bodom"
+        },
+        {
+          "name": "Children Of Bodom",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/children-of-bodom#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/childrenofbodom",
+        "instagramUrl": "https://instagram.com/cobhc",
+        "displayName": "CHILDREN OF BODOM"
+      }
     },
     {
       "id": "af-009dcc4e019d20003c2b",
@@ -4724,23 +4723,22 @@
         {
           "name": "Finntroll",
           "url": "https://www.graspop.be/en/bands/finntroll"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b697970743f6e37842b7",
-      "name": "FINNTROLL",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "FINNTROLL",
           "url": "https://hellfest.fr/artiste/finntroll"
+        },
+        {
+          "name": "Finntroll",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/finntroll#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/officialfinntroll",
+        "instagramUrl": "https://instagram.com/finntroll_official",
+        "displayName": "Finntroll"
+      }
     },
     {
       "id": "af-1ab4fd7b448786fffc72",
@@ -6598,10 +6596,18 @@
         {
           "name": "Jinjer",
           "url": "https://www.graspop.be/en/bands/jinjer"
+        },
+        {
+          "name": "Jinjer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/jinjer#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/jinjerofficial",
+        "instagramUrl": "https://instagram.com/jinjer_official",
+        "displayName": "Jinjer"
+      }
     },
     {
       "id": "af-b6bea280eb8a4df11278",
@@ -8584,10 +8590,18 @@
         {
           "name": "NAPALM DEATH",
           "url": "https://hellfest.fr/artiste/napalm-death"
+        },
+        {
+          "name": "Napalm Death",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/napalm-death#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/officialnapalmdeath",
+        "instagramUrl": "https://instagram.com/theofficialnapalmdeath",
+        "displayName": "NAPALM DEATH"
+      }
     },
     {
       "id": "af-8fbfa98d9302bd936cde",
@@ -10881,10 +10895,18 @@
         {
           "name": "SLOMOSA",
           "url": "https://hellfest.fr/artiste/slomosa"
+        },
+        {
+          "name": "Slomosa",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slomosa#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/slomosaband",
+        "instagramUrl": "https://instagram.com/slomosa",
+        "displayName": "SLOMOSA"
+      }
     },
     {
       "id": "af-9a20812d670d39d977ba",
@@ -12978,10 +13000,18 @@
         {
           "name": "WITCH FEVER",
           "url": "https://hellfest.fr/artiste/witch-fever"
+        },
+        {
+          "name": "Witch Fever",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-fever#artistdetail"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "facebookUrl": "https://facebook.com/witchfever",
+        "instagramUrl": "https://instagram.com/witchfever",
+        "displayName": "WITCH FEVER"
+      }
     },
     {
       "id": "af-67d15373c363c6a9a33e",
@@ -13157,6 +13187,8 @@
     "af-ff13d1bb64983f62b226": "af-874940df98674d4c9a5f",
     "af-f0765a4c1a0c804e674b": "af-ac8c5f8c985f7cb66a9d",
     "af-6f593e5de7f15757e813": "af-1b8a62e1d4f487459832",
-    "af-b71e2e96c249b54b1e7c": "af-9b8133d2ef3aa92f091f"
+    "af-b71e2e96c249b54b1e7c": "af-9b8133d2ef3aa92f091f",
+    "af-943a3f460eb958614e30": "af-f6c4a15caf1eb1d4b2fb",
+    "af-b697970743f6e37842b7": "af-e3e54b812c2050e23ee2"
   }
 }
