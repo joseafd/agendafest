@@ -74,6 +74,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 17. **Traspaso simplificado entre asistentes** — *19 de diciembre de 2026; vigente*
     No se trabaja simultáneamente. «Me paso a ChatGPT» o «Me paso a Antigravity» activa el protocolo de cierre y transferencia de `AGENTS.md` y autoriza exclusivamente sincronizar en `develop` los cambios ya acordados y comprobados. El asistente receptor retoma desde GitHub; la promoción a producción sigue requiriendo autorización expresa.
 
+18. **Desarrollo por bloques y reducción de trámites** — *19 de diciembre de 2026; vigente en `develop`*
+    La aprobación de un bloque comprende sus pasos técnicos ordinarios y la sincronización de cambios propios acordados y comprobados en `develop`; consultar cambios de alcance, riesgos, bloqueos y publicación. Pruebas dirigidas durante el trabajo y verificación integral al cierre funcional, local o CI sin duplicación manual. Actualizar ESTADO.md en hitos o traspasos materiales; registrar solo decisiones nuevas. No repetir comprobaciones sin motivo. Se mantienen los checks automáticos, las reglas de protección, la autorización explícita de fusión a `main`, la independencia de los monitores y el traspaso de una sola frase. No cambia la prioridad funcional ni autoriza la beta o ampliación del piloto.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
