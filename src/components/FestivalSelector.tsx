@@ -3,6 +3,7 @@ import { Calendar, MapPin, Search, List, LayoutGrid, ArrowRight } from 'lucide-r
 import type { FestivalEdition } from '../data/festivalData';
 import { t, formatDatesByLang } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { LanguageFlag } from './LanguageFlag';
 
 interface FestivalSelectorProps {
   editions: FestivalEdition[];
@@ -234,7 +235,7 @@ export const FestivalSelector: React.FC<FestivalSelectorProps> = ({
               onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
               onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
             >
-              {language === 'es' ? '🇪🇸' : language === 'en' ? '🇬🇧' : '🇫🇷'}
+              <LanguageFlag language={language} />
             </button>
 
             {/* Layout Mode Button */}
