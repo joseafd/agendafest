@@ -50,6 +50,7 @@
       input.id = `artist-field-${key}`;
       input.maxLength = limit;
       input.value = artist?.fields[key] ?? '';
+      if (key === 'genre') input.placeholder = 'Ej.: Metal progresivo, Post-metal';
       label.htmlFor = input.id;
       label.textContent = title;
       group.append(label, input);

@@ -31,6 +31,9 @@ export const genreLabels = (value?: string) => [...new Set(splitLabels(value).ma
   return genres.get(bandFilterKey(clean)) ?? clean;
 }))];
 
+// Limit the public profile and its filters, not normalization of source metadata.
+export const profileGenreLabels = (value?: string) => genreLabels(value).slice(0, 2);
+
 const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TR UA US ZA'.split(' ');
 const translatedRegions = Object.fromEntries((['es', 'en', 'fr'] as const).map(language =>
   [language, new Intl.DisplayNames(language, { type: 'region' })])) as Record<Language, Intl.DisplayNames>;

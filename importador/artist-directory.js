@@ -79,6 +79,7 @@ async function saveArtist(id, input, file = directoryFile) {
     const [label, limit] = artistFields[field];
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
     const value = raw === null ? null : raw.trim() || null;
+    if (value && field === 'genre' && value.split(/[,;|]|\s+\/\s+/).filter(part => part.trim()).length > 2) throw issue(400, 'Indica como máximo dos géneros separados por coma.');
     if (value && field.endsWith('Url') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
     artist.fields[field] = value;
   }

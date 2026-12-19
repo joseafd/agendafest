@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { LanguageFlag } from './LanguageFlag';
 import { platform } from '../services/platform';
 
 interface HomeHeaderProps {
@@ -61,7 +62,6 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
     action();
   };
 
-  const languageFlag = language === 'es' ? '🇪🇸' : language === 'en' ? '🇬🇧' : '🇫🇷';
   const languageLabel = language === 'es' ? 'Idioma: Español' : language === 'en' ? 'Language: English' : 'Langue : Français';
 
   return (
@@ -78,7 +78,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             onClick={cycleLanguage}
             aria-label={language === 'es' ? 'Cambiar idioma' : language === 'en' ? 'Change language' : 'Changer de langue'}
           >
-            {languageFlag}
+            <LanguageFlag language={language} />
           </button>
           <button className="af-install-button" onClick={onOpenPwaGuide}>
             <Smartphone size={17} />
@@ -147,7 +147,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
                   });
                 })}
               />
-              <MenuAction icon={<span className="af-language-icon">{languageFlag}</span>} label={languageLabel} onClick={cycleLanguage} />
+              <MenuAction icon={<LanguageFlag language={language} />} label={languageLabel} onClick={cycleLanguage} />
               <MenuAction
                 icon={<Send size={19} />}
                 label={t(language, 'suggestions')}

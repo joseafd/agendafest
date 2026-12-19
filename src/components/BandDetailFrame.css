@@ -1,22 +1,27 @@
 .af-band-detail-overlay {
+  --text-primary: var(--af-text);
+  --text-secondary: var(--af-text-secondary);
+  --text-muted: var(--af-text-muted);
   position: fixed;
   inset: 0;
   z-index: 110;
   display: grid;
   place-items: center;
   padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom));
-  background: rgb(10 9 8 / 78%);
+  background: rgb(16 43 52 / 64%);
 }
 
 .af-band-detail {
   width: min(100%, 29rem);
   max-height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
   overflow: auto;
+  border-radius: var(--af-radius-lg);
+  font-family: var(--font-sans);
   overscroll-behavior: contain;
-  border: 1px solid #625748;
-  background: #201e1a;
-  color: #f3ead7;
-  box-shadow: 0 20px 50px #100e0b;
+  border: 1px solid var(--af-border);
+  background: var(--af-bg);
+  color: var(--af-text);
+  box-shadow: var(--af-shadow);
 }
 
 .af-band-detail-header {
@@ -24,8 +29,9 @@
   top: 0;
   z-index: 1;
   padding: 8px clamp(14px, 5vw, 22px) 14px;
-  border-bottom: 1px solid #625748;
-  background: #28241e;
+  color: var(--af-text);
+  border-bottom: 1px solid var(--af-border);
+  background: var(--af-surface);
 }
 
 .af-band-detail-back, .af-band-detail-link {
@@ -33,7 +39,7 @@
   align-items: center;
   gap: 7px;
   min-height: 44px;
-  color: #f3ead7;
+  color: var(--af-text);
   font: inherit;
   font-size: .86rem;
   font-weight: 700;
@@ -48,16 +54,17 @@
 
 .af-band-detail-header p {
   margin: 4px 0;
-  color: #eec29b;
-  font: 700 .71rem/1.3 ui-monospace, 'Courier New', monospace;
+  color: var(--af-accent);
+  font: 700 .76rem/1.3 var(--font-sans);
   text-transform: uppercase;
   letter-spacing: .08em;
 }
 
 .af-band-detail-header h2 {
-  font: 700 clamp(1.7rem, 8vw, 3rem)/.98 Georgia, serif;
-  letter-spacing: -.045em;
+  font: 780 clamp(1.5rem, 6vw, 2.15rem)/1.12 var(--font-display);
+  letter-spacing: -.025em;
   overflow-wrap: anywhere;
+  margin: 0;
 }
 
 .af-band-detail-body {
@@ -72,24 +79,33 @@
   width: 100%;
   max-height: min(29dvh, 185px);
   object-fit: contain;
-  background: #171612;
+  background: var(--af-surface-raised);
 }
 
-.af-band-detail-note { color: #e6d8bd; font-size: .93rem; line-height: 1.45; }
+.af-band-detail-artwork img[data-artwork-kind="logo"] { background: var(--af-petrol); }
+
+.af-band-detail-note { color: var(--af-text-secondary); font-size: .93rem; line-height: 1.45; }
 .af-band-detail-link {
   align-self: flex-start;
-  border: 1px solid #625748;
+  border: 1px solid var(--af-border);
   padding: 6px 11px;
+  border-radius: var(--af-radius-sm);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.af-band-detail :is(a, button):focus-visible { outline: 2px solid #eec29b; outline-offset: 3px; }
+.af-band-detail :is(a, button):focus-visible { outline: 2px solid var(--af-accent); outline-offset: 3px; }
 .af-band-follow-button {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
-  align-self: flex-start; min-height: 44px; padding: 6px 12px; border: 1px solid #a08869;
-  border-radius: 999px; background: transparent; color: #f3ead7; font: inherit; font-weight: 700;
+  align-self: flex-start; min-height: 44px; padding: 6px 12px; border: 1px solid var(--af-border);
+  border-radius: 999px; background: transparent; color: var(--af-text); font: inherit; font-weight: 700;
 }
-.af-band-follow-button[aria-pressed='true'] { color: #f5bbaf; border-color: #df9688; }
+.af-band-follow-button[aria-pressed='true'] { color: var(--af-accent); border-color: var(--af-accent); }
+.af-band-detail-header--action { padding-inline-end: 72px; }
+.af-band-detail-header-action { position: absolute; top: 8px; right: 12px; }
+.af-band-detail-header-action .af-band-quick-follow { color: var(--af-accent); border: 1px solid var(--af-border); background: var(--af-surface); }
+.af-band-detail-header-action .af-band-quick-follow[aria-pressed='true'] { background: var(--af-surface-raised); }
+.af-band-detail-header-action .af-band-quick-follow:hover { background: var(--af-surface-raised); }
+.af-band-detail-artwork { margin: 0; overflow: hidden; border-radius: var(--af-radius-md); }
 .af-band-quick-card { position: relative; }
 .af-band-quick-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 4px; }
 .af-band-quick-follow {
@@ -126,7 +142,7 @@
   flex-direction: column;
   gap: 12px;
 }
-.af-band-profile h3 { font: 700 1.15rem/1.2 Georgia, serif; margin-bottom: 8px; }
+.af-band-profile h3 { font: 750 1.15rem/1.2 var(--font-display); margin-bottom: 8px; }
 .af-band-profile h4 { font-size: .99rem; margin-block: 8px 4px; }
 .af-band-profile-facts, .af-band-profile-links { display: flex; flex-wrap: wrap; gap: 7px; }
 .af-band-profile-icon {
@@ -135,12 +151,12 @@
   justify-content: center;
   padding: 0;
   border-radius: 50%;
-  background: #302a22;
+  background: var(--af-surface-raised);
 }
-.af-band-profile-icon:hover { background: #45392c; color: #ffdeba; }
+.af-band-profile-icon:hover { background: var(--af-programme-paper); color: var(--af-accent); }
 .af-band-profile-facts { margin-bottom: 8px; }
-.af-band-profile-facts div { min-width: 90px; padding: 6px 8px; background: #302a22; }
-.af-band-profile-facts dt { color: #eec29b; font-size: .72rem; }
+.af-band-profile-facts div { min-width: 90px; max-width: 100%; overflow-wrap: anywhere; padding: 8px 12px; border-radius: var(--af-radius-sm); background: var(--af-surface-raised); }
+.af-band-profile-facts dt { color: var(--af-accent); font-size: .72rem; }
 .af-band-profile-facts dd { font-size: .88rem; line-height: 1.35; }
 .af-band-profile-bio { white-space: pre-line; }
 .af-band-profile button.af-band-detail-link { background: transparent; cursor: pointer; }
@@ -154,9 +170,9 @@
   width: 100%;
   min-height: 44px;
   padding: 8px;
-  border: 1px solid #625748;
-  background: #28241e;
-  color: #f3ead7;
+  border: 1px solid var(--af-border);
+  background: var(--af-surface);
+  color: var(--af-text);
   font: inherit;
   font-size: .88rem;
   font-weight: 700;
@@ -164,6 +180,6 @@
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.af-announced-band-button svg { flex: 0 0 auto; color: #eec29b; }
+.af-announced-band-button svg { flex: 0 0 auto; color: var(--af-accent); }
 .af-announced-band-button:hover { text-decoration: underline; }
-.af-announced-band-button:focus-visible { outline: 2px solid #eec29b; outline-offset: 2px; }
+.af-announced-band-button:focus-visible { outline: 2px solid var(--af-accent); outline-offset: 2px; }

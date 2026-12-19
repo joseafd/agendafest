@@ -38,7 +38,9 @@ it('abre el cartel original al tocarlo, amplía en dos ejes sin salir de AgendaF
   expect(opener.textContent).toBe('');
   expect(opener.querySelector('img')?.getAttribute('src')).toContain('/FULL_LINE_UP_');
   fireEvent.click(opener);
-  const dialog = within(screen.getByRole('dialog', { name: 'Cartel oficial' }));
+  const panel = screen.getByRole('dialog', { name: 'Cartel oficial' });
+  expect(panel.closest('.af-band-detail-overlay')?.classList.contains('af-programme-palette')).toBe(true);
+  const dialog = within(panel);
   expect(dialog.queryByRole('link')).toBeNull();
   const region = dialog.getByRole('region', { name: 'Visor de imagen ampliable' });
   const image = within(region).getByRole('img');

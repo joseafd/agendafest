@@ -3,6 +3,7 @@ import { Clock, LayoutGrid, SlidersHorizontal, Home, Share2, HelpCircle } from '
 import type { FestivalDay } from '../data/festivalData';
 import { t, getLocalizedDayLabel } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { LanguageFlag } from './LanguageFlag';
 
 interface HeaderProps {
   days: FestivalDay[];
@@ -147,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
               onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
               onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
             >
-              {language === 'es' ? '🇪🇸' : language === 'en' ? '🇬🇧' : '🇫🇷'}
+              <LanguageFlag language={language} />
             </button>
 
             {/* Help/PWA Install Button */}

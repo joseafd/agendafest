@@ -43,11 +43,10 @@
 .af-library-list small { display: block; color: var(--af-text-secondary); }
 .af-library-thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 7px; }
 .af-library-appearances { padding: 0; margin: 6px 0 0; list-style: none; }
-.af-library-appearances li { padding: 3px 0 8px; border-bottom: 1px solid #625748; }
+.af-library-appearances li { padding: 3px 0 8px; border-bottom: 1px solid var(--af-border); }
 .af-library-appearances button { text-align: left; color: inherit; }
 .af-library-appearances small { display: block; }
 .af-library-show-section h3 { margin: 0 0 8px; }
-.af-library-show-section summary { cursor: pointer; font-weight: 750; }
 @media (max-width: 640px) {
   .af-my-bands-rail { grid-auto-columns: minmax(7.5rem, 44%); }
 }

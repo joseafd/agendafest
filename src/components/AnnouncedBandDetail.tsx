@@ -42,9 +42,9 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
   const profile = directory && announcedProfile(official, artist, photo);
   const artwork = directory && <ArtistArtwork mode="detail" photos={[profile?.imageUrl, profile?.fallbackImageUrl]} logo={profile?.logoUrl} />;
   return (
-    <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}>
-      {editionId && directory && <BandFollowButton reference={{ kind: 'announced', editionId, name, url }}
-        directory={directory} artistId={artist?.id} language={language} />}
+    <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}
+      headerAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
+        directory={directory} artistId={artist?.id} language={language} />}>
       <BandProfile profile={profile} language={language} />
       <p className="af-band-detail-note">{labels.schedule}</p>
       <BandDetailExternalLink href={url}>

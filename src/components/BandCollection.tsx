@@ -16,9 +16,9 @@ import type { FollowedBand } from '../services/bandFollowing';
 import { fetchRoadburnFeed, getCachedRoadburnFeed } from '../services/roadburnFeed';
 
 const labels = {
-  es: { back: 'Volver a Inicio', close: 'Volver a las bandas', search: 'Buscar banda', upcoming: 'Con próximos festivales', filters: 'Filtros', festival: 'Festival', country: 'País de origen', genre: 'Género', all: 'Todos', unknownOrigin: 'Origen sin confirmar', unknownGenre: 'Sin clasificar', more: 'Ver más bandas', clear: 'Limpiar filtros', results: 'Bandas encontradas', noResults: 'No hay bandas con estos filtros.', upcomingShows: 'Próximos festivales', previousShows: 'Ediciones anteriores', noShows: 'Sin próximos festivales confirmados en AgendaFest.', new: 'Nueva confirmación', error: 'No se pudieron cargar las fichas de bandas.', retry: 'Reintentar' },
-  en: { back: 'Back to Home', close: 'Back to artists', search: 'Find an artist', upcoming: 'With upcoming festivals', filters: 'Filters', festival: 'Festival', country: 'Country of origin', genre: 'Genre', all: 'All', unknownOrigin: 'Origin not confirmed', unknownGenre: 'Unclassified', more: 'Show more artists', clear: 'Clear filters', results: 'Artists found', noResults: 'No artists match these filters.', upcomingShows: 'Upcoming festivals', previousShows: 'Past editions', noShows: 'No upcoming festivals confirmed in AgendaFest.', new: 'New lineup addition', error: 'Unable to load artist profiles.', retry: 'Try again' },
-  fr: { back: 'Retour à l’accueil', close: 'Retour aux groupes', search: 'Rechercher un groupe', upcoming: 'Avec des festivals à venir', filters: 'Filtres', festival: 'Festival', country: 'Pays d’origine', genre: 'Genre', all: 'Tous', unknownOrigin: 'Origine non confirmée', unknownGenre: 'Non classé', more: 'Afficher plus de groupes', clear: 'Effacer les filtres', results: 'Groupes trouvés', noResults: 'Aucun groupe ne correspond aux filtres.', upcomingShows: 'Festivals à venir', previousShows: 'Éditions précédentes', noShows: 'Aucun prochain festival confirmé dans AgendaFest.', new: 'Nouvelle confirmation', error: 'Impossible de charger les fiches des groupes.', retry: 'Réessayer' },
+  es: { back: 'Volver a Inicio', close: 'Volver a las bandas', search: 'Buscar banda', upcoming: 'Con próximos festivales', filters: 'Filtros', festival: 'Festival', country: 'País de origen', genre: 'Género', all: 'Todos', unknownOrigin: 'Origen sin confirmar', unknownGenre: 'Sin clasificar', more: 'Ver más bandas', clear: 'Limpiar filtros', results: 'Bandas encontradas', noResults: 'No hay bandas con estos filtros.', upcomingShows: 'Próximos festivales', noShows: 'Sin próximos festivales confirmados en AgendaFest.', new: 'Nueva confirmación', error: 'No se pudieron cargar las fichas de bandas.', retry: 'Reintentar' },
+  en: { back: 'Back to Home', close: 'Back to artists', search: 'Find an artist', upcoming: 'With upcoming festivals', filters: 'Filters', festival: 'Festival', country: 'Country of origin', genre: 'Genre', all: 'All', unknownOrigin: 'Origin not confirmed', unknownGenre: 'Unclassified', more: 'Show more artists', clear: 'Clear filters', results: 'Artists found', noResults: 'No artists match these filters.', upcomingShows: 'Upcoming festivals', noShows: 'No upcoming festivals confirmed in AgendaFest.', new: 'New lineup addition', error: 'Unable to load artist profiles.', retry: 'Try again' },
+  fr: { back: 'Retour à l’accueil', close: 'Retour aux groupes', search: 'Rechercher un groupe', upcoming: 'Avec des festivals à venir', filters: 'Filtres', festival: 'Festival', country: 'Pays d’origine', genre: 'Genre', all: 'Tous', unknownOrigin: 'Origine non confirmée', unknownGenre: 'Non classé', more: 'Afficher plus de groupes', clear: 'Effacer les filtres', results: 'Groupes trouvés', noResults: 'Aucun groupe ne correspond aux filtres.', upcomingShows: 'Festivals à venir', noShows: 'Aucun prochain festival confirmé dans AgendaFest.', new: 'Nouvelle confirmation', error: 'Impossible de charger les fiches des groupes.', retry: 'Réessayer' },
 };
 const pageSize = 24;
 const initialFilters: BandFilters = { query: '', initial: '', upcoming: false, festival: [], country: [], genre: [] };
@@ -193,7 +193,6 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
 }) {
   const text = labels[language];
   const upcoming = band.appearances.filter(appearance => appearance.upcoming);
-  const previous = band.appearances.filter(appearance => !appearance.upcoming);
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const renderAppearances = (items: LibraryBand['appearances']) => <ul className="af-library-appearances">
     {items.map(({ reference, config, show }) => <li key={JSON.stringify(reference)}>
@@ -205,13 +204,12 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
     </li>)}
   </ul>;
   return <BandDetailFrame name={band.name} festival={festivalLabel} language={language} onClose={onClose} backLabel={text.close}
-    artwork={<Artwork band={band} mode="detail" />}>
-    <BandFollowButton reference={band.reference} artistId={band.artistId} directory={directory} language={language} />
+    artwork={<Artwork band={band} mode="detail" />}
+    headerAction={<BandFollowButton compact reference={band.reference} artistId={band.artistId} directory={directory} language={language} />}>
     <section className="af-library-show-section">
       <h3>{text.upcomingShows}</h3>
       {upcoming.length ? renderAppearances(upcoming) : <p>{text.noShows}</p>}
     </section>
     <BandProfile profile={band.profile} language={language} />
-    {!!previous.length && <details className="af-library-show-section"><summary>{text.previousShows}</summary>{renderAppearances(previous)}</details>}
   </BandDetailFrame>;
 }

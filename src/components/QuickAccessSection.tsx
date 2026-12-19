@@ -3,6 +3,7 @@ import { Calendar, Search, Map, Newspaper, Smartphone, MoreHorizontal, X, HelpCi
 import { QuickAccessCard } from './QuickAccessCard';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { LanguageFlag } from './LanguageFlag';
 import { platform } from '../services/platform';
 
 interface QuickAccessSectionProps {
@@ -204,7 +205,7 @@ export const QuickAccessSection: React.FC<QuickAccessSectionProps> = ({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>
-                    {language === 'es' ? '🇪🇸' : language === 'en' ? '🇬🇧' : '🇫🇷'}
+                    <LanguageFlag language={language} />
                   </span>
                   <span>
                     {language === 'es' ? 'Idioma' : language === 'en' ? 'Language' : 'Langue'}
