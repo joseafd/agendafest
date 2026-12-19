@@ -810,24 +810,24 @@ h1, h2, h3 {
 .lineup-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  padding: 10px;
   width: min(100%, 1180px);
   margin: 0 auto;
 }
 .lineup-card {
   position: relative;
-  aspect-ratio: 1 / 1.08;
   min-width: 0;
-  overflow: hidden;
-  border-radius: 0;
-  background: #11141a;
 }
 .lineup-card-open {
-  position: absolute;
-  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
   width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
+  border-radius: 12px;
   background: #11141a;
   color: white;
   cursor: pointer;
@@ -836,13 +836,13 @@ h1, h2, h3 {
 .lineup-favorite {
   position: absolute;
   z-index: 4;
-  top: 10px;
-  right: 10px;
+  top: 5px;
+  left: 5px;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 7px;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
   background: rgba(5, 7, 11, 0.78);
@@ -861,30 +861,19 @@ h1, h2, h3 {
   box-shadow: 0 0 16px rgba(255, 0, 60, 0.65);
 }
 .lineup-favorite.active img { filter: none; opacity: 1; }
-.lineup-card-shade {
-  position: absolute;
-  inset: 32% 0 0;
-  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.94));
-  pointer-events: none;
-}
 .lineup-card-copy {
-  position: absolute;
-  z-index: 2;
-  left: 12px;
-  right: 10px;
-  bottom: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  text-shadow: 0 2px 5px black;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 10px 10px;
+  overflow-wrap: anywhere;
 }
 .lineup-card-copy strong {
-  font-family: var(--font-display);
-  font-size: clamp(0.82rem, 3.7vw, 1.2rem);
-  line-height: 1.08;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: clamp(.85rem, 2.4vw, 1rem);
+  line-height: 1.25;
 }
-.lineup-card-copy span { font-size: clamp(0.76rem, 3.3vw, 1rem); font-weight: 650; }
+.lineup-card-copy span { font-size: .82rem; font-weight: 650; }
 .lineup-card-copy .lineup-card-stage { color: #e5e7eb; }
 .lineup-empty {
   grid-column: 1 / -1;
@@ -892,17 +881,9 @@ h1, h2, h3 {
   color: var(--text-secondary);
   text-align: center;
 }
-
-@media (min-width: 700px) {
+@media (min-width: 680px) {
   .lineup-day-tabs { justify-content: center; }
-  .lineup-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; }
-  .lineup-card { aspect-ratio: 1.08 / 1; border-radius: 4px; }
-  .lineup-card-copy strong { font-size: 1.1rem; }
-  .lineup-card-copy span { font-size: 0.92rem; }
-}
-
-@media (min-width: 1050px) {
-  .lineup-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lineup-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Stage color helper classes */

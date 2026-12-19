@@ -143,6 +143,8 @@ describe('Mis bandas', () => {
     openHome();
     const home = within(screen.getByRole('region', { name: 'Mis bandas' }));
     expect((await home.findAllByRole('listitem')).map(li => li.textContent)).toEqual(['Banda 7', 'Banda 6', 'Banda 5', 'Banda 4', 'Banda 3', 'Banda 2']);
+    const card = home.getAllByRole('listitem')[0];
+    expect(card.querySelector('.af-artist-card-media')?.nextElementSibling?.textContent).toBe('Banda 7');
     fireEvent.click(home.getByRole('button', { name: 'Ver todas' }));
     expect(await screen.findByRole('heading', { name: 'Mis bandas' })).toBeTruthy();
     expect((await screen.findAllByRole('listitem')).map(li => li.textContent)).toEqual(saved.map(item => item.reference.name));

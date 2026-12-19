@@ -29,7 +29,7 @@ export function LineupThumbnail(props: ThumbnailProps) {
   }, []);
 
   return (
-    <span ref={ref} className="af-catalog-artist-photo" aria-hidden="true">
+    <span ref={ref} className="af-catalog-artist-photo af-artist-card-media" aria-hidden="true">
       {shouldLoad && <VisibleLineupArtwork {...props} />}
     </span>
   );

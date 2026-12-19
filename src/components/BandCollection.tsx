@@ -82,10 +82,10 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
       {railBands.map(({ band, recent }) => {
         const event = recent ?? upcomingAppearance(band);
         return <li key={band.id} className="af-band-quick-card"><button type="button" aria-haspopup="dialog" className="af-my-band-card" onClick={() => setSelected(band)}>
-          <div className="af-my-band-card-media">
+          <div className="af-my-band-card-media af-artist-card-media">
             <Artwork band={band} mode="tile" />
-            <span>{band.name}</span>
           </div>
+          <span className="af-my-band-card-name">{band.name}</span>
           {event && <small>{recent && <strong>{text.new} · </strong>}{event.config.visibleName}</small>}
         </button><BandFollowToggle compact name={band.name} reference={band.reference} artistId={band.artistId}
           language={language} directory={directory} saved={saved} /></li>;

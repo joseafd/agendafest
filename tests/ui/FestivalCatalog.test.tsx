@@ -266,6 +266,10 @@ describe('Catálogo automático', () => {
     expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/fixture-approved-v1.jpg');
     const tile = thumbnail()?.closest('button');
     expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
+    const media = tile?.querySelector('.af-artist-card-media');
+    const caption = tile?.querySelector('.af-catalog-artist-name');
+    expect(media?.nextElementSibling).toBe(caption);
+    expect(caption?.querySelector('svg')).toBeNull();
     expect(tile?.parentElement?.querySelectorAll('a')).toHaveLength(0);
     fireEvent.click(thumbnail()!);
     const dialog = within(screen.getByRole('dialog', { name: 'Arch Enemy' }));

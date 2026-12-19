@@ -144,8 +144,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 aria-label={`${visibleName}, ${act.start}–${act.end}${selectedStage === 'ALL' ? `, ${act.stage}` : ''}`}
                 aria-haspopup="dialog"
               >
-                <ScheduledArtistArtwork act={act} record={record} />
-                <span className="lineup-card-shade" />
+                <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
                 <span className="lineup-card-copy">
                   <strong>{visibleName}</strong>
                   <span>{act.start} · {act.end}</span>

@@ -109,7 +109,7 @@
   position: absolute; z-index: 1; inset: 5px 5px auto auto; background: #10191dd9; color: white;
   box-shadow: inset 0 0 0 1px #ffffff42;
 }
-.lineup-card.af-band-quick-card > .af-band-quick-follow { inset: 5px auto auto 5px; z-index: 4; }
+.lineup-card.af-band-quick-card > .af-band-quick-follow { z-index: 4; }
 .af-band-quick-row .af-band-quick-follow[aria-pressed='true'] { color: var(--af-accent, #09746b); }
 .af-band-quick-card .af-band-quick-follow[aria-pressed='true'],
 .af-catalog-artists .af-band-quick-follow[aria-pressed='true'] { color: #f3b39f; }

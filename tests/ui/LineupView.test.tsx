@@ -75,6 +75,8 @@ describe('LINE-UP', () => {
     const follow = await screen.findByRole('button', { name: 'Seguir banda: Alpha' });
     await user.click(follow);
     expect(follow.getAttribute('aria-pressed')).toBe('true');
+    const card = follow.closest('article');
+    expect(card?.querySelector('.af-artist-card-media')?.nextElementSibling?.classList.contains('lineup-card-copy')).toBe(true);
     expect(onSelectAct).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: 'Guardar actuación en Mi agenda: Alpha' }));
     expect(screen.getByRole('button', { name: 'Quitar actuación de Mi agenda: Alpha' })).toBeTruthy();
