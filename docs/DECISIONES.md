@@ -1,0 +1,84 @@
+# Decisiones de AgendaFest
+
+Este documento reúne únicamente las **decisiones aprobadas** respaldadas por [ESTADO.md](ESTADO.md) y [AGENTS.md](../AGENTS.md). Las propuestas recomendadas, casos pendientes de evidencia y funcionalidades aplazadas se listan por separado para evitar confundirlas con decisiones aprobadas.
+
+Al aprobar una decisión relevante en una sesión posterior, regístrala aquí con su fecha, alcance y estado (local, publicada o comprobada en producción).
+
+## Decisiones aprobadas
+
+### Producto y arquitectura
+
+1. **Enfoque del producto y entrega final** — *Vigente*
+   AgendaFest ayuda a quien asiste al festival a descubrir un festival, seguirlo y organizar su agenda. La entrega final son aplicaciones para iOS y Android; la PWA web es un canal adicional. Principio: máximo rendimiento y mínimo esfuerzo, automatizando la alimentación desde fuentes oficiales y reservando al administrador las excepciones reales.
+
+2. **Separación de entidades de dominio** — *Vigente*
+   Se separan festival, edición, actuación e identidad de banda. Las fichas de bandas son independientes de las actuaciones. Seguir una banda (**Mis bandas**) no añade ninguna actuación a **Mi agenda** ni equivale a guardar una actuación. Los datos históricos y el seguimiento de fuentes no se mezclan entre ediciones.
+
+3. **Fuentes oficiales, Excel y protección de datos** — *Vigente*
+   La entrada de datos parte de fuentes oficiales verificables. `AgendaFest.xlsx` sigue siendo la fuente de verdad para agendas con horarios, y no se editan a mano los archivos generados desde Excel ni el catálogo inicial generado (`src/data/festivalCatalogSeed.json`). No se inventan horarios, días, escenarios ni bajas; una baja requiere un anuncio explícito. Ante fallo de fuente, consulta incompleta o copia atrasada, se conserva el último dato válido.
+
+4. **Studio local y campos bloqueados** — *Vigente*
+   AgendaFest Studio permanece en local en esta fase. Los campos verificados y bloqueados en Studio tienen prioridad y la automatización no debe sobrescribirlos.
+
+### Plantilla común e interfaz
+
+5. **Plantilla común basada en Resurrection Fest 2027** — *Publicada y comprobada (`c58859a`, `bfe716d`, `44f9476`)*
+   El usuario eligió Resurrection Fest 2027 como modelo de plantilla común para todas las ediciones presentes, históricas y futuras (no se usa Roadburn como modelo alternativo). Cada festival aporta datos y recursos propios sin duplicar la interfaz por festival. La cabecera incluye logotipo, sede y país, cuenta atrás local al primer día, corazón compartido con Inicio y enlace oficial de entradas cuando está comprobado, junto con seis pestañas: **Cartel**, **Bandas**, **Agenda**, **Novedades**, **Recinto** e **Histórico**. Solo se conservan vistas específicas para programas con horarios reales y noticias históricas.
+
+6. **Cartel, visor interno y Agenda** — *Publicada y comprobada (`bfe716d`, `44f9476`)*
+   - La pestaña **Cartel** abre el cartel o ilustración en un visor interno con ampliación del 100 % al 400 %, sin texto «Ampliar cartel», sin enlaces externos y sin los rótulos «Horarios no disponibles» ni «Ilustración oficial». El visor identifica la imagen como «Imagen» cuando no es un cartel.
+   - «Horarios no disponibles» se muestra exclusivamente en **Agenda** cuando faltan horarios, sin el botón redundante «Ver bandas».
+
+7. **Cabeceras de vídeo ligeras y diferidas** — *Publicada y comprobada (`c58859a`)*
+   Las cabeceras reproducen clips propios en bucle y sin audio (~10 s, < 750 KB) solo cuando la cabecera está visible y el dispositivo lo permite, sin precarga desde Inicio y manteniendo imagen fija de respaldo (Resurrection Fest, Roadburn, Hellfest y Copenhell). No se ocultan reproductores de YouTube bajo la cabecera; Graspop y Wacken mantienen fondo fijo mientras no se disponga de un clip directo apropiado.
+
+8. **Pestaña Bandas unificada y mosaico** — *Publicada y comprobada (`48652061314`, `bfe716d`)*
+   `FestivalPreviewLayout` usa un único componente `AnnouncedBandList` (recuento total, búsqueda, selector Cuadrícula/Lista, paginación de 40 tarjetas, sin enlaces externos en la cabecera; conserva filtros confirmados por fuente como la zona en Wacken). El mosaico muestra dos columnas por debajo de 680 px y cuatro a partir de 680 px. En móvil, el corazón superpuesto no lleva disco de fondo y conserva 44 px de área táctil.
+
+9. **Presentación de fichas de bandas y medios** — *Publicada y comprobada (`48827943293`, `48879511390`)*
+   - Prioridad visual de medios: `foto oficial → logo de la banda → rayo de AgendaFest`.
+   - El vídeo de la ficha muestra una miniatura y solo monta el reproductor al pulsarlo, sin botón externo «Abrir en YouTube» cuando existe reproductor.
+   - Los países de origen y géneros se muestran con la inicial en mayúscula y el resto en minúsculas, sin alterar equivalencias ni datos guardados.
+
+10. **Mis bandas, Explorar e Inicio** — *Publicada y comprobada (`48672831577`, `48827943293`, `48841036353`)*
+    - Inicio muestra hasta seis bandas (priorizando altas recientes cuando el catálogo aporta fecha de detección) y hasta seis tarjetas por carrusel. Se retiran los botones duplicados del festival preferido y el carrusel de finalizados de Inicio (las ediciones finalizadas siguen accesibles en **Explorar → Incluir finalizados** y en **Histórico**).
+    - El corazón funciona de forma directa en Inicio, Explorar bandas y carteles, separado de guardar actuaciones en Mi agenda.
+    - Los filtros de bandas admiten selección múltiple (cualquiera dentro del mismo filtro, todas entre filtros), índice A–Z/# y seis equivalencias básicas de género comprobadas (`punk rock`, `nu metal`, `post-hardcore`, `post-black metal`, `metal alternativo`, `death metal melódico`), sin transformar `alternative` genérico ni mezclar `nu-metalcore`.
+
+### Identidades y automatización
+
+11. **Criterio estricto de identidad de bandas y conciliación** — *Publicada y comprobada (lote `687cdeb`)*
+    - Nunca se fusionan fichas solo por coincidencia de nombre.
+    - Una propuesta fuerte o conciliación automática requiere dos plataformas sociales distintas e idénticas en fuentes oficiales exactas, sin contradicciones, cuentas reutilizadas ni campos incompatibles.
+    - No se retiran fichas con bloqueos en Studio, Spotify verificado o actuaciones históricas. Se conservan las redirecciones de identificadores antiguos (incluidas encadenadas) en el propio `src/data/artistProfiles.json` junto con las redirecciones históricas de `src/data/artistRedirects.json`.
+    - La conciliación por lotes es local, requiere copia de seguridad previa fuera de Git y no es una tarea recurrente activa. Las excepciones se clasifican en `review`, `awaiting-evidence` o `retry`.
+
+12. **Piloto de seis festivales e independencia del catálogo** — *Publicada y comprobada*
+    El piloto automático actual cubre seis ediciones de 2027: Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken. La actualización del cartel y datos del catálogo se publica en ramas de estado independientes (`festival-catalog-state` y `roadburn-monitor-state`) sin necesidad de redesplegar la web. No se mezclan eventos paralelos (p. ej. *When Copenhell Freezes Over*) ni rutas de años anteriores.
+
+13. **Noticias oficiales en Novedades** — *Parcialmente publicada (`11f53f2`)*
+    - *Publicado y comprobado:* el seguimiento diario guarda hasta tres noticias oficiales por festival en el bloque opcional `news` del catálogo, separado del registro de altas/bajas de bandas, sin copiar imágenes al repositorio y mostrando fecha de publicación solo si la fuente aporta año o fecha completa.
+    - *Local, pendiente de autorización para publicar:* la plantilla común elimina los bloques finales «Anuncios del cartel» y las incorporaciones agrupadas por fecha de detección cuando hay un archivo oficial disponible, terminando con «Ver todas las noticias oficiales». El registro de altas y bajas se conserva en el seguimiento.
+
+### Prioridades y colaboración
+
+14. **Secuencia de prioridades vigente** — *Vigente*
+    Primero se consolida el piloto de seis festivales, la calidad de las identidades y la validación en dispositivos reales (iPhone y Android). No se inicia la beta nativa, no se amplía masivamente el catálogo y no se activan avisos push antes de cerrar el piloto.
+
+15. **Protocolo de colaboración entre asistentes de IA** — *Registrado en `develop` (`AGENTS.md`), sin cambios en `main`*
+    AgendaFest puede desarrollarse indistintamente mediante ChatGPT, Antigravity u otros asistentes autorizados. GitHub y la documentación vigente del repositorio prevalecen sobre el historial de conversaciones. `main` es producción estable, `develop` es la rama compartida de desarrollo y las ramas de estado automático son independientes. No se publica en `main`, no se ejecutan monitores de producción desde `develop`, no se usan operaciones destructivas de Git ni se hace commit/push sin autorización expresa.
+
+---
+
+## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
+
+Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
+
+- **Contador y orden «Seguidores en AgendaFest»:** registrado como criterio recomendado, sin implementar ni aprobar como entrega activa. No debe depender de la API de seguidores de Spotify ni mostrarse como ceros sin medición real.
+- **Avisos push de bandas favoritas y novedades de festivales seguidos:** aplazados hasta completar la validación de identidades y del piloto (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
+- **Sincronización de favoritos entre dispositivos, agenda utilizable sin cobertura y beta nativa iOS/Android:** aplazados.
+- **Studio remoto, reorganización del histórico, comunidad/experiencia compartida, favicon y promoción:** aplazados.
+- **Uniones de las 5 excepciones específicas (Bad Religion, Neurosis, Cage Fight, Novelists y Primordial) y las 6 propuestas retenidas por Wacken:** pendientes de revisión o reintento con evidencia; no aprobadas.
+- **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
+- **Ampliación del piloto más allá de los seis festivales actuales:** no autorizada.
+- **Activar conciliación de identidades como tarea recurrente:** no autorizado.

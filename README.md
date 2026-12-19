@@ -88,7 +88,7 @@ La vista de desarrollo consulta el mismo catálogo publicado que la web instalad
 
 **Mis bandas** guarda el seguimiento en este navegador o instalación, separado de los conciertos de Mi agenda. Se usa la identidad del directorio cuando hay una asociación verificable; si falta, se guarda la referencia exacta de la edición y la fuente, sin unir homónimos. Inicio muestra hasta seis bandas y prioriza las altas recientes del catálogo. La lista completa y el explorador buscan por nombre y filtran por próximas ediciones, festival, país de origen y género. Los carteles sin horarios muestran las fechas del festival, no un supuesto día de actuación. El antiguo carrusel de festivales finalizados sale de Inicio; sus ediciones siguen en Explorar → Incluir finalizados.
 
-Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md) y el [estado y prioridades](docs/ESTADO.md).
+Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md), el [estado y prioridades](docs/ESTADO.md) y las [decisiones aprobadas](docs/DECISIONES.md).
 
 La primera consulta de **Copenhell 2027** corrobora su [programa oficial](https://copenhell.dk/program/) con dos anuncios de la edición principal, ya que el listado no muestra el año. No toma artistas de *When Copenhell Freezes Over*. Las siguientes consultas leen la portada y el programa; si la web cambia de edición o deja de confirmar el programa, se conserva la última copia. La ficha de la banda usa la foto de su tarjeta exacta en el programa; las miniaturas solo se usan si la fuente ofrece una versión ligera. `node importador/copenhell-pilot.js` permite reproducir los anuncios sin guardar datos ni publicar.
 
@@ -101,6 +101,14 @@ El seguimiento completa hasta 20 fichas de bandas por festival y pasada: recuper
 Los carteles e ilustraciones piloto se registran por edición en `src/data/festivalArtwork.ts`. El mosaico de artistas usa dos columnas en pantallas estrechas y cuatro a partir de 680 px. En **Hellfest**, el seguimiento obtiene las referencias de las fotos y los logos de los datos que la propia página del cartel utiliza, contrastando edición, nombre y ficha oficial. También se usa una selección de imágenes publicadas por los festivales (`src/data/officialFestivalPhotos.json`) vinculadas a cada aparición. Las tarjetas y las fichas muestran primero la foto; si falta o falla, el logo oficial y, por último, el rayo de AgendaFest. Studio gestiona la foto y el logo como campos independientes. Las miniaturas cargan solo al entrar en pantalla, y las imágenes bloqueadas no se sustituyen por otra foto.
 
 `src/data/festivalCatalogSeed.json` es la copia inicial generada por `importador/festival-catalog.js`; no se edita a mano. Si existe una edición con agenda en Excel, se sigue mostrando la edición de Excel.
+
+## Ramas y colaboración
+
+AgendaFest sigue el protocolo de colaboración documentado en [AGENTS.md](AGENTS.md) para trabajar de forma indistinta entre ChatGPT, Antigravity u otros asistentes autorizados:
+
+- `develop`: rama compartida de desarrollo.
+- `main`: versión estable de producción (no se publica en ella sin autorización expresa).
+- Ramas de estado automático (`festival-catalog-state`, `roadburn-monitor-state`): independientes del desarrollo; no deben ejecutarse monitores de producción desde `develop`.
 
 ## Publicación
 

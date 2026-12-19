@@ -8,3 +8,44 @@ Al empezar o retomar cualquier sesión de trabajo, lee [ESTADO.md](docs/ESTADO.m
 - Toda modificación de diseño de una ficha se implementa en la plantilla o componente compartido para todas las ediciones presentes, históricas y futuras. Los festivales aportan datos y recursos propios; no dupliques la interfaz por festival. Conserva las vistas específicas de programas con horarios reales y comprueba la plantilla con ediciones actuales, históricas y una edición nueva de prueba.
 - Comprueba `git status -sb` y el remoto antes de publicar; no sobrescribas, reviertas ni incluyas cambios ajenos de Antigravity. No hagas commit, push ni despliegues sin autorización expresa, incluida la instrucción vigente del usuario cuando corresponda al alcance actual.
 - Al terminar un avance que cambie el estado del proyecto, actualiza **ESTADO.md** dentro del mismo cambio: resultado verificado, límites, pendiente exacto y criterio de cierre. Distingue probado en local, publicado y comprobado en producción. No hagas cambios solo para actualizar una fecha ni abras fases nuevas por iniciativa propia.
+
+## Protocolo de colaboración entre asistentes de IA
+
+### 1. Independencia del asistente
+AgendaFest es un proyecto único que puede desarrollarse indistintamente mediante ChatGPT, Antigravity u otros asistentes autorizados.
+
+### 2. Fuente de referencia
+GitHub es la referencia común del código sincronizado. La documentación vigente del repositorio prevalece sobre el contexto histórico de cualquier conversación.
+
+- `main`: versión estable de producción.
+- `develop`: rama compartida de desarrollo.
+- Las ramas de estado automático conservan su independencia.
+
+### 3. Inicio de cada sesión
+- Comprobar la rama y el estado del repositorio.
+- Consultar el remoto y detectar divergencias.
+- Leer `AGENTS.md`, `README.md`, `docs/ESTADO.md` y `docs/DECISIONES.md`.
+- Identificar las tareas pendientes y las decisiones aprobadas.
+- No sobrescribir modificaciones locales ni ajenas.
+
+### 4. Durante el desarrollo
+- Trabajar sobre `develop`.
+- Respetar las funcionalidades y decisiones aprobadas.
+- No ampliar el alcance sin autorización.
+- No trabajar simultáneamente sobre los mismos archivos desde diferentes asistentes.
+- Usar ramas independientes si se requiere trabajo paralelo.
+
+### 5. Finalización de cada sesión
+- Ejecutar las pruebas correspondientes al cambio.
+- Actualizar `docs/ESTADO.md` con los avances y pendientes.
+- Registrar en `docs/DECISIONES.md` las decisiones relevantes.
+- Mostrar los archivos modificados y los resultados de pruebas.
+- Hacer commit y push a `develop` cuando estén autorizados.
+- Dejar identificado el siguiente paso de trabajo.
+
+### 6. Seguridad y publicación
+- No publicar en `main` sin autorización expresa.
+- No utilizar force push, reset destructivo ni eliminar ramas sin autorización.
+- No ejecutar monitores de producción desde `develop`.
+- No incorporar credenciales, archivos `.env`, copias de seguridad ni configuraciones privadas al repositorio.
+- Cualquier discrepancia no resoluble con seguridad deberá trasladarse al usuario antes de continuar.
