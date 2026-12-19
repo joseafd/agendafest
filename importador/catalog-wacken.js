@@ -6,9 +6,9 @@ const origin = 'https://www.wacken.com';
 const urls = Object.freeze({
   tickets: wackenTicketsUrl,
   bands: wackenBandsUrl,
-  baseline: `${origin}/en/news-details/der-bullhead-spricht-ein-letztes-mal/`,
-  additions: `${origin}/en/news-details/20-new-bands-for-wacken-open-air-2027/`,
-  wackinger: `${origin}/en/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/`,
+  baseline: `${origin}/en/news-infos/news-details/der-bullhead-spricht-ein-letztes-mal/`,
+  additions: `${origin}/en/news-infos/news-details/20-new-bands-for-wacken-open-air-2027/`,
+  wackinger: `${origin}/en/news-infos/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/`,
 });
 const newsUrl = `${origin}/en/news-infos/all-news/`;
 const concertsUrl = `${origin}/fileadmin/Json/bandlist-concert.json`;
@@ -168,8 +168,8 @@ function readNewsCandidates(archive) {
     let url;
     try { url = new URL(archive(node).attr('href'), origin); } catch { return; }
     if (url.origin !== origin || url.username || url.password || url.search || url.hash ||
-        !/^\/en\/news-details\/[a-z0-9-]+\/$/.test(url.pathname) ||
-        [urls.baseline, urls.additions, urls.wackinger].includes(url.href)) return;
+        !/^\/en\/(?:news-infos\/)?news-details\/[a-z0-9-]+\/$/.test(url.pathname) ||
+        [urls.baseline, urls.additions, urls.wackinger].includes(url.href.replace('/en/news-details/', '/en/news-infos/news-details/'))) return;
     items.set(url.href, title);
   });
   return [...items.keys()].slice(0, 4);

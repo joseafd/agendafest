@@ -54,7 +54,7 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
     - La conciliación por lotes es local, requiere copia de seguridad previa fuera de Git y no es una tarea recurrente activa. Las excepciones se clasifican en `review`, `awaiting-evidence` o `retry`.
 
 12. **Piloto de seis festivales e independencia del catálogo** — *Publicada y comprobada*
-    El piloto automático actual cubre seis ediciones de 2027: Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken. La actualización del cartel y datos del catálogo se publica en ramas de estado independientes (`festival-catalog-state` y `roadburn-monitor-state`) sin necesidad de redesplegar la web. No se mezclan eventos paralelos (p. ej. *When Copenhell Freezes Over*) ni rutas de años anteriores.
+    El piloto automático actual cubre seis ediciones de 2027: Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken. La actualización del cartel y datos del catálogo se publica en ramas de estado independientes (`festival-catalog-state` y `roadburn-monitor-state`) sin necesidad de redesplegar la web. No se mezclan eventos paralelos (p. ej. *When Copenhell Freezes Over*) ni rutas de años anteriores. La reparación de rutas oficiales de Wacken en desarrollo mantiene el mismo criterio de corroboración y no autoriza altas, fusiones ni publicación por sí sola.
 
 13. **Noticias oficiales en Novedades** — *Publicada y comprobada (`11f53f2`, `d52e562`)*
     - *Publicado y comprobado:* el seguimiento diario guarda hasta tres noticias oficiales por festival en el bloque opcional `news` del catálogo, separado del registro de altas/bajas de bandas, sin copiar imágenes al repositorio y mostrando fecha de publicación solo si la fuente aporta año o fecha completa.
