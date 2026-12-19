@@ -136,7 +136,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
 
   return (
     <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}
-      headerAction={editionId && identity?.act === act && identity.directory &&
+      artworkAction={editionId && identity?.act === act && identity.directory &&
         <BandFollowButton compact reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
           artistId={record?.id} language={language} />}>
 
