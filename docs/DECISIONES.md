@@ -74,14 +74,14 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 17. **Traspaso simplificado entre asistentes** — *19 de diciembre de 2026; vigente*
     No se trabaja simultáneamente. «Me paso a ChatGPT» o «Me paso a Antigravity» activa el protocolo de cierre y transferencia de `AGENTS.md` y autoriza exclusivamente sincronizar en `develop` los cambios ya acordados y comprobados. El asistente receptor retoma desde GitHub; la promoción a producción sigue requiriendo autorización expresa.
 
-18. **Desarrollo por bloques y reducción de trámites** — *19 de diciembre de 2026; vigente en `develop`*
+18. **Desarrollo por bloques y reducción de trámites** — *19 de diciembre de 2026; publicado y vigente*
     La aprobación de un bloque comprende sus pasos técnicos ordinarios y la sincronización de cambios propios acordados y comprobados en `develop`; consultar cambios de alcance, riesgos, bloqueos y publicación. Pruebas dirigidas durante el trabajo y verificación integral al cierre funcional, local o CI sin duplicación manual. Actualizar ESTADO.md en hitos o traspasos materiales; registrar solo decisiones nuevas. No repetir comprobaciones sin motivo. Se mantienen los checks automáticos, las reglas de protección, la autorización explícita de fusión a `main`, la independencia de los monitores y el traspaso de una sola frase. No cambia la prioridad funcional ni autoriza la beta o ampliación del piloto.
 
-19. **Segundo lote de seis identidades del piloto** — *19 de diciembre de 2026; aprobado y aplicado en `develop`, sin publicar*
-    Conciliar Children of Bodom, Finntroll, Jinjer, Napalm Death, Slomosa y Witch Fever, corroboradas en dos plataformas sociales idénticas por cada aparición oficial y sin bloqueos del planificador. Mantener redirecciones y referencias previas, copia de recuperación fuera de Git y verificación de reversibilidad. No incluye las cinco excepciones específicas, las 68 coincidencias sin evidencia ni una conciliación recurrente. La publicación exige autorización separada.
+19. **Segundo lote de seis identidades del piloto** — *19 de diciembre de 2026; publicado y comprobado por PR 3*
+    Conciliar Children of Bodom, Finntroll, Jinjer, Napalm Death, Slomosa y Witch Fever, corroboradas en dos plataformas sociales idénticas por cada aparición oficial y sin bloqueos del planificador. Mantener redirecciones y referencias previas, copia de recuperación fuera de Git y verificación de reversibilidad. No incluye las cinco excepciones específicas, las 68 coincidencias sin evidencia ni una conciliación recurrente. Publicado con autorización expresa mediante PR 3.
 
-20. **Revisión manual de excepciones de identidad** — *19 de diciembre de 2026; aprobada y aplicada en `develop`, sin publicar*
-    Resolver Bad Religion, Neurosis, Cage Fight y Primordial con evidencia oficial específica; conciliar Novelists exclusivamente entre Graspop y Hellfest. Preservar la aparición de Novelists en Resu como identidad independiente hasta acreditar la referencia exacta. La excepción manual no relaja reglas automáticas ni permite fusionar por nombre, retirar referencias de actuaciones o modificar bloqueos. Publicación conjunta con el lote 19 mediante PR y autorización separada.
+20. **Revisión manual de excepciones de identidad** — *19 de diciembre de 2026; publicada y comprobada por PR 3*
+    Resolver Bad Religion, Neurosis, Cage Fight y Primordial con evidencia oficial específica; conciliar Novelists exclusivamente entre Graspop y Hellfest. Preservar la aparición de Novelists en Resu como identidad independiente hasta acreditar la referencia exacta. La excepción manual no relaja reglas automáticas ni permite fusionar por nombre, retirar referencias de actuaciones o modificar bloqueos. Publicado conjuntamente con el lote 19 mediante PR 3 y autorización expresa.
 
 ---
 
