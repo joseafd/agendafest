@@ -73,10 +73,17 @@ it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
 it('abre los datos del seguimiento en una banda que no tiene ficha revisada', async () => {
   const url = 'https://hellfest.fr/artiste/banda-nueva';
   render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url },
-    profile: { genre: 'DEATH METAL, POST HARDCORE', country: 'FRANCE, UNITED STATES', instagramUrl: 'https://instagram.com/bandanueva' } }}
-    festival="Hellfest · 2027" language="es" onClose={() => {}} />);
-  const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));
+    profile: { genre: 'DEATH METAL, POST HARDCORE, ROCK', country: 'FRANCE, UNITED STATES', instagramUrl: 'https://instagram.com/bandanueva' } }}
+    festival="Hellfest · 2027" editionId="hellfest-2027" language="es" onClose={() => {}} />);
+  const element = screen.getByRole('dialog', { name: 'Banda nueva' });
+  const panel = within(element);
   expect(await panel.findByText('Death metal · Post-hardcore')).toBeTruthy();
+  expect(element.closest('.af-programme-palette')).toBeTruthy();
+  const heart = await panel.findByRole('button', { name: 'Seguir banda' });
+  expect(heart.closest('.af-band-detail-header-action')).toBeTruthy();
+  expect(heart.textContent).toBe('');
+  expect(panel.queryByText('Información de la banda')).toBeNull();
+  expect(panel.queryByText(/Post-hardcore · Rock/)).toBeNull();
   expect(panel.getByText('Francia · Estados unidos')).toBeTruthy();
   expect(panel.getByRole('link', { name: 'Instagram' }).getAttribute('href')).toBe('https://instagram.com/bandanueva');
   expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);

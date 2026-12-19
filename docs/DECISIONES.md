@@ -83,6 +83,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 20. **Revisión manual de excepciones de identidad** — *19 de diciembre de 2026; publicada y comprobada por PR 3*
     Resolver Bad Religion, Neurosis, Cage Fight y Primordial con evidencia oficial específica; conciliar Novelists exclusivamente entre Graspop y Hellfest. Preservar la aparición de Novelists en Resu como identidad independiente hasta acreditar la referencia exacta. La excepción manual no relaja reglas automáticas ni permite fusionar por nombre, retirar referencias de actuaciones o modificar bloqueos. Publicado conjuntamente con el lote 19 mediante PR 3 y autorización expresa.
 
+21. **Coherencia visual de los visores y fichas de bandas** — *19 de diciembre de 2026; aprobada para desarrollo, pendiente de publicación*
+    Reutilizar la paleta clara y tipografía de AgendaFest en el visor del cartel y ficha de artista; favorito de banda en la esquina superior derecha, sin encabezado «Información de la banda» ni sección «Ediciones anteriores». Conservar las actuaciones históricas y las vistas de festival. Admitir hasta dos géneros por ficha y filtro, editables en Studio sin reescribir datos anteriores. Mantener separada la acción de guardar una actuación.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

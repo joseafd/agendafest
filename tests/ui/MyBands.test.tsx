@@ -97,7 +97,7 @@ describe('Mis bandas', () => {
 
   it('ofrece un solo filtro de género para grafías equivalentes y respeta los subgéneros distintos', async () => {
     const festival = { ...graspop, lineupWatch: { updates: [], artists: [
-      { name: 'Banda con género A', url: 'https://www.graspop.be/en/bands/ejemplo-a', profile: { genre: 'NU-METAL' } },
+      { name: 'Banda con género A', url: 'https://www.graspop.be/en/bands/ejemplo-a', profile: { genre: 'NU-METAL, Death metal, Género de prueba tercero' } },
       { name: 'Banda con género B', url: 'https://www.graspop.be/en/bands/ejemplo-b', profile: { genre: 'Nu Metal' } },
       { name: 'Banda con género C', url: 'https://www.graspop.be/en/bands/ejemplo-c', profile: { genre: 'Nu-Metalcore' } },
     ] } };
@@ -109,10 +109,15 @@ describe('Mis bandas', () => {
     const genres = within(screen.getByRole('group', { name: 'Género' }));
     expect(genres.getAllByRole('checkbox', { name: 'Nu metal', exact: true })).toHaveLength(1);
     expect(genres.queryByRole('checkbox', { name: 'Nu-metal', exact: true })).toBeNull();
+    expect(genres.queryByRole('checkbox', { name: 'Género de prueba tercero', exact: true })).toBeNull();
     fireEvent.click(genres.getByRole('checkbox', { name: 'Nu metal', exact: true }));
     expect(screen.getByRole('button', { name: /^Banda con género A / })).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Banda con género B / })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /^Banda con género C / })).toBeNull();
+    fireEvent.click(genres.getByRole('checkbox', { name: 'Nu metal', exact: true }));
+    fireEvent.click(genres.getByRole('checkbox', { name: 'Death metal', exact: true }));
+    expect(screen.getByRole('button', { name: /^Banda con género A / })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Banda con género B / })).toBeNull();
   });
 
   it('busca variantes de A.A. Williams, filtra por inicial y limpia todas las selecciones', async () => {
@@ -144,4 +149,24 @@ describe('Mis bandas', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Con próximos festivales' }));
     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
   });
+});
+
+it('oculta las ediciones anteriores de la ficha sin eliminar las próximas ni el favorito', async () => {
+  vi.setSystemTime(new Date(2026, 11, 11, 12, 0));
+  try {
+    const past: CatalogEntry = { ...graspop, id: 'graspop-2025', startDate: '2025-06-19', endDate: '2025-06-22' };
+    render(<GlobalHome editions={[catalogEdition(graspop), catalogEdition(past)]} catalog={[graspop, past]}
+      onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Explorar bandas' }));
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'Calva Louise' } });
+    fireEvent.click(await screen.findByRole('button', { name: /^Calva Louise Graspop/i }));
+    const dialog = within(screen.getByRole('dialog', { name: /Calva Louise/i }));
+    expect(dialog.getByRole('button', { name: /Graspop Metal Meeting · 2027/i })).toBeTruthy();
+    expect(dialog.queryByText('Ediciones anteriores')).toBeNull();
+    expect(dialog.queryByRole('button', { name: /Graspop Metal Meeting · 2025/i })).toBeNull();
+    const heart = dialog.getByRole('button', { name: 'Seguir banda' });
+    expect(heart.closest('.af-band-detail-header-action')).toBeTruthy();
+    fireEvent.click(heart);
+    expect(heart.getAttribute('aria-pressed')).toBe('true');
+  } finally { vi.useRealTimers(); }
 });

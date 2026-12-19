@@ -135,10 +135,10 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
   const artwork = ready && <ArtistArtwork mode="detail" photos={scheduledPhotos(act, record, profile.imageUrl)} logo={record?.fields.logoUrl ?? undefined} />;
 
   return (
-    <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}>
-      {editionId && identity?.act === act && identity.directory &&
-        <BandFollowButton reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
-          artistId={record?.id} language={language} />}
+    <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}
+      headerAction={editionId && identity?.act === act && identity.directory &&
+        <BandFollowButton compact reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
+          artistId={record?.id} language={language} />}>
 
           {/* Gig details row */}
           <div
@@ -146,7 +146,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '14px',
-              background: 'rgba(255,255,255,0.02)',
+              background: 'var(--af-surface-raised)',
               padding: '14px',
               borderRadius: '12px',
               border: '1px solid var(--border-color)',
@@ -156,7 +156,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
               <Calendar size={16} color="var(--accent-red)" />
               <div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '600' }}>{t(language, 'dayLabel')}</div>
-                <div style={{ fontWeight: '800', color: '#fff', fontSize: '0.85rem' }}>{getLocalizedDayDescription(act.id, language)}</div>
+                <div style={{ fontWeight: '800', color: 'var(--af-text)', fontSize: '0.85rem' }}>{getLocalizedDayDescription(act.id, language)}</div>
               </div>
             </div>
             
@@ -164,7 +164,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
               <Clock size={16} color="var(--accent-red)" />
               <div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '600' }}>{t(language, 'timeLabel')}</div>
-                <div style={{ fontWeight: '800', color: '#fff', fontSize: '0.85rem' }}>
+                <div style={{ fontWeight: '800', color: 'var(--af-text)', fontSize: '0.85rem' }}>
                   {act.start} - {act.end} <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>({act.duration}m)</span>
                 </div>
               </div>
@@ -180,7 +180,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 color: 'var(--text-secondary)',
                 gridColumn: 'span 2',
                 marginTop: '4px',
-                borderTop: '1px solid rgba(255, 255, 255, 0.04)',
+                borderTop: '1px solid var(--af-border)',
                 paddingTop: '10px',
               }}
             >
@@ -188,7 +188,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 <MapPin size={16} color={stageColor} />
                 <div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: '600' }}>{t(language, 'stageLabel')}</div>
-                  <div style={{ fontWeight: '800', color: stageColor, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                  <div style={{ fontWeight: '800', color: 'var(--af-text)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     {language === 'en' ? `${act.stage} Stage` : language === 'fr' ? `Scène ${act.stage}` : `Escenario ${act.stage}`}
                   </div>
                 </div>
@@ -201,9 +201,9 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                     onClose();
                   }}
                   style={{
-                    background: 'rgba(255, 42, 133, 0.08)',
-                    border: '1px solid rgba(255, 42, 133, 0.35)',
-                    color: '#ff2a85',
+                    background: 'var(--af-surface)',
+                    border: '1px solid var(--af-border)',
+                    color: 'var(--af-accent)',
                     borderRadius: '8px',
                     padding: '6px 12px',
                     fontSize: '0.72rem',
@@ -251,7 +251,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 <div
                   style={{
                     fontSize: '0.68rem',
-                    color: '#e67e22',
+                    color: '#87501a',
                     fontWeight: '800',
                     letterSpacing: '1.2px',
                     textTransform: 'uppercase',
@@ -262,7 +262,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 <div
                   style={{
                     fontSize: '0.88rem',
-                    color: '#ffffff',
+                    color: 'var(--af-text)',
                     fontWeight: '700',
                     marginTop: '2px',
                   }}
@@ -278,9 +278,9 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             onClick={() => onToggleFavorite(act.id)}
             style={{
               width: '100%',
-              background: isFavorite ? 'rgba(255, 42, 133, 0.08)' : 'var(--gradient-accent)',
-              color: '#ffffff',
-              border: isFavorite ? '1px solid rgba(255, 42, 133, 0.45)' : 'none',
+              background: isFavorite ? 'var(--af-surface-raised)' : 'var(--af-accent)',
+              color: isFavorite ? 'var(--af-accent)' : 'white',
+              border: isFavorite ? '1px solid var(--af-accent)' : 'none',
               borderRadius: '14px',
               padding: '14px',
               fontSize: '1.05rem',
@@ -290,7 +290,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '10px',
-              boxShadow: isFavorite ? 'none' : '0 4px 15px rgba(255, 42, 133, 0.3)',
+              boxShadow: 'none',
               transition: 'background 0.2s, border-color 0.2s, transform 0.1s',
             }}
             className="btn-interactive"
@@ -329,7 +329,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             >
               <span style={{ fontSize: '1.25rem', lineHeight: 1 }}>⚠️</span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'left' }}>
-                <span style={{ color: '#ffd600', fontWeight: '900', fontSize: '0.82rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+                <span style={{ color: '#795500', fontWeight: '900', fontSize: '0.82rem', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
                   {t(language, 'conflictTitle')}
                 </span>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>

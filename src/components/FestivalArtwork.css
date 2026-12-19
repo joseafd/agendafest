@@ -9,7 +9,7 @@
   height: auto;
   max-height: min(72svh, 36rem);
   object-fit: contain;
-  background: #171611;
+  background: var(--af-surface-raised);
 }
 .af-festival-artwork figcaption { margin-top: 6px; font-size: .78rem; opacity: .8; text-align: center; }
 .af-festival-dashboard-cover .af-festival-artwork { margin: 0; }
@@ -20,7 +20,7 @@
   height: 55px;
   object-fit: contain;
   flex: 0 0 auto;
-  background: #171611;
+  background: var(--af-surface-raised);
 }
 .af-festival-artwork-thumb-slot {
   display: block;
@@ -46,23 +46,23 @@
 .af-artwork-dialog .af-band-detail-body { flex: 1; min-height: 0; min-width: 0; padding: 0; gap: 0; }
 .af-artwork-viewer-actions {
   flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
-  gap: 12px; padding: 4px 8px; border-bottom: 1px solid #625748;
+  gap: 12px; padding: 4px 8px; border-bottom: 1px solid var(--af-border);
 }
 .af-artwork-viewer-actions button {
   display: grid; place-items: center; width: 44px; min-height: 44px;
-  background: transparent; color: inherit; border: 1px solid #625748; border-radius: 6px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid var(--af-border); border-radius: var(--af-radius-sm); cursor: pointer;
 }
 .af-artwork-viewer-actions button:disabled { opacity: .4; cursor: default; }
 .af-artwork-viewer-actions output { min-width: 4.5ch; text-align: center; font-variant-numeric: tabular-nums; }
 .af-artwork-viewer {
   flex: 1; min-width: 0; min-height: 0; width: 100%; overflow: auto;
-  overscroll-behavior: contain; touch-action: pan-x pan-y; background: #171611;
+  overscroll-behavior: contain; touch-action: pan-x pan-y; background: var(--af-surface-raised);
 }
-.af-artwork-viewer:focus-visible { outline: 2px solid #eec29b; outline-offset: -2px; }
+.af-artwork-viewer:focus-visible { outline: 2px solid var(--af-accent); outline-offset: -2px; }
 .af-artwork-viewer img { display: block; max-width: none; max-height: none; height: auto; user-select: none; }
 @media (width < 680px) {
   .af-artwork-overlay { padding: var(--safe-top) 0 var(--safe-bottom); }
   .af-artwork-overlay .af-artwork-dialog {
-    width: 100%; height: calc(100dvh - var(--safe-top) - var(--safe-bottom)); max-height: none; border: 0;
+    width: 100%; height: calc(100dvh - var(--safe-top) - var(--safe-bottom)); max-height: none; border: 0; border-radius: 0;
   }
 }

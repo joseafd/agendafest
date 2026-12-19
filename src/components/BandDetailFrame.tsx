@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { ArrowLeft } from 'lucide-react';
 import { platform } from '../services/platform';
 import type { Language } from '../utils/translations';
+import './FestivalProgramme.css';
 import './BandDetailFrame.css';
 
 const copy = {
@@ -19,12 +20,13 @@ interface BandDetailFrameProps {
   onClose: () => void;
   suspended?: boolean;
   artwork?: ReactNode;
+  headerAction?: ReactNode;
   backLabel?: string;
   variant?: 'poster';
   children: ReactNode;
 }
 
-export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, backLabel, variant, children }: BandDetailFrameProps) {
+export function BandDetailFrame({ name, festival, language, onClose, suspended = false, artwork, headerAction, backLabel, variant, children }: BandDetailFrameProps) {
   const titleId = useId();
   const panel = useRef<HTMLElement>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -59,13 +61,14 @@ export function BandDetailFrame({ name, festival, language, onClose, suspended =
   }
 
   return createPortal(
-    <div className={`af-band-detail-overlay${variant === 'poster' ? ' af-artwork-overlay' : ''}`} onClick={onClose} inert={suspended}>
+    <div className={`af-band-detail-overlay af-programme-palette${variant === 'poster' ? ' af-artwork-overlay' : ''}`} onClick={onClose} inert={suspended}>
       <section ref={panel} role="dialog" aria-modal="true" aria-labelledby={titleId}
         className={`af-band-detail${variant === 'poster' ? ' af-artwork-dialog' : ''}`} onClick={event => event.stopPropagation()} onKeyDown={onKeyDown}>
-        <header className="af-band-detail-header">
+        <header className={`af-band-detail-header${headerAction ? " af-band-detail-header--action" : ""}`}>
           <button ref={back} type="button" className="af-band-detail-back" onClick={onClose}>
             <ArrowLeft size={17} aria-hidden="true" /> {backLabel ?? copy[language].back}
           </button>
+          {headerAction && <div className="af-band-detail-header-action">{headerAction}</div>}
           <p>{festival}</p>
           <h2 id={titleId}>{name}</h2>
         </header>

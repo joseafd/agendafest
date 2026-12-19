@@ -15,9 +15,9 @@ export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> 
 };
 
 const copy = {
-  es: { info: 'Información de la banda', country: 'Origen', genre: 'Género', links: 'Enlaces de la banda', website: 'Web oficial', spotify: 'Escuchar en Spotify', play: 'Reproducir vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
-  en: { info: 'About the band', country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', play: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
-  fr: { info: 'À propos du groupe', country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', play: 'Lire la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
+  es: { country: 'Origen', genre: 'Género', links: 'Enlaces de la banda', website: 'Web oficial', spotify: 'Escuchar en Spotify', play: 'Reproducir vídeo', film: 'Vídeo de la banda', pending: 'Ficha de la banda pendiente de completar.' },
+  en: { country: 'Origin', genre: 'Genre', links: 'Band links', website: 'Official website', spotify: 'Listen on Spotify', play: 'Play video', film: 'Band video', pending: 'More band information is not yet available.' },
+  fr: { country: 'Origine', genre: 'Genre', links: 'Liens du groupe', website: 'Site officiel', spotify: 'Écouter sur Spotify', play: 'Lire la vidéo', film: 'Vidéo du groupe', pending: 'La fiche du groupe reste à compléter.' },
 };
 const biographyPending = {
   es: 'Biografía aún no disponible en AgendaFest.',
@@ -69,7 +69,6 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
   return (
     <div className="af-band-profile">
       <section>
-        <h3>{labels.info}</h3>
         {(country || genre) && <dl className="af-band-profile-facts">
           {country && <div><dt>{labels.country}</dt><dd>{country}</dd></div>}
           {genre && <div><dt>{labels.genre}</dt><dd>{genre}</dd></div>}

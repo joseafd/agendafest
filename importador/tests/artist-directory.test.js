@@ -52,3 +52,18 @@ test('prohíbe duplicar una aparición o un identificador verificado pero permit
   assert.notEqual(added.artist.id, original.id);
   assert.equal((await findArtists('Alpha', file)).total, 2);
 });
+
+test('Studio acepta dos géneros, rechaza tres y conserva los datos y bloqueos existentes', async t => {
+  const file = await fixture(t);
+  const first = await getArtist(original.id, file);
+  await assert.rejects(saveArtist(original.id, {
+    revision: first.revision, patch: { genre: 'Metal, Rock, Punk' }, locked: original.locked,
+  }, file), { status: 400 });
+  const saved = await saveArtist(original.id, {
+    revision: first.revision, patch: { genre: 'Post-metal, Doom metal' }, locked: [...original.locked, 'genre'],
+  }, file);
+  assert.equal(saved.artist.fields.genre, 'Post-metal, Doom metal');
+  assert.deepEqual(saved.artist.scheduled, original.scheduled);
+  assert.deepEqual(saved.artist.sources, original.sources);
+  assert.deepEqual(saved.artist.locked, ['spotifyUrl', 'genre']);
+});
