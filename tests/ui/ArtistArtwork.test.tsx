@@ -43,3 +43,15 @@ it('mantiene el fondo verde petróleo de la imagen de detalle independientemente
   expect(detailStyles).toMatch(/\.af-band-detail-artwork\s*\{[^}]*background: var\(--af-petrol\)/);
   expect(detailStyles).not.toMatch(/\.af-band-detail-artwork img\[data-artwork-kind/);
 });
+
+it('define una cuadrícula de dos y tres columnas y un marco común verde sin texto superpuesto', () => {
+  const grid = readFileSync('src/components/LineupThumbnail.css', 'utf8');
+  const media = readFileSync('src/components/ArtistArtwork.css', 'utf8');
+  const catalog = readFileSync('src/components/CatalogFestivalPreview.css', 'utf8');
+  const home = readFileSync('src/components/FestivalProgramme.css', 'utf8');
+  expect(grid).toMatch(/\.af-artist-mosaic\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  expect(grid).toMatch(/@media \(min-width: 680px\)\s*\{\s*\.af-artist-mosaic\s*\{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
+  expect(media).toMatch(/\.af-artist-card-media\s*\{[^}]*border-radius:[^}]*background: var\(--af-petrol/);
+  expect(catalog).not.toMatch(/\.af-catalog-artist-with-photo \.af-catalog-artist-name\s*\{[^}]*linear-gradient/);
+  expect(home).toMatch(/\.af-spotlight-follow\s*\{[^}]*inset: 5px 5px auto auto;[^}]*width: 44px/);
+});

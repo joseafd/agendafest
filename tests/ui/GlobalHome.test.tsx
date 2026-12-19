@@ -212,7 +212,10 @@ describe('Explorar y seguir festivales', () => {
     const onSelectEdition = vi.fn();
     showHome(undefined, onSelectEdition);
     const spotlight = within(screen.getByRole('region', { name: 'Próximos festivales' }));
-    fireEvent.click(spotlight.getByRole('button', { name: 'Añadir a mis festivales: Resurrection Fest 2027' }));
+    const follow = spotlight.getByRole('button', { name: 'Añadir a mis festivales: Resurrection Fest 2027' });
+    expect(follow.classList.contains('af-spotlight-follow')).toBe(true);
+    expect(follow.parentElement?.querySelector('.af-spotlight-art')).toBeTruthy();
+    fireEvent.click(follow);
     expect(onSelectEdition).not.toHaveBeenCalled();
     expect(window.localStorage.getItem('af_preferred_festival')).toBe('resurrection-fest');
   });

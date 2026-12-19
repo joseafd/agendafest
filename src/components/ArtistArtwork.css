@@ -6,3 +6,15 @@
 .af-artist-artwork[data-artwork-mode='compact']:not([data-artwork-kind='photo']) { padding: 4px; }
 .af-band-detail-artwork .af-artist-artwork[data-artwork-kind='logo'],
 .af-band-detail-artwork .af-artist-artwork[data-artwork-kind='bolt'] { height: 108px; }
+
+/* Shared artwork frame: the caption lives outside the image. */
+.af-artist-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--af-radius-md, 12px);
+  background: var(--af-petrol, #075e64);
+}
+.af-artist-card-media .af-artist-artwork { background: var(--af-petrol, #075e64); }
+.af-artist-card-media .af-artist-artwork[data-artwork-kind='bolt'][data-artwork-mode='tile'] { padding: 14% 30%; }

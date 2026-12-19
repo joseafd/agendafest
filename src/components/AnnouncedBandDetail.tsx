@@ -121,7 +121,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
             <button type="button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
-              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span><ArrowRight size={16} aria-hidden="true" /></span>
+              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>
             {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
               artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}

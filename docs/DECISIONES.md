@@ -86,6 +86,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 21. **Coherencia visual de los visores y fichas de bandas** — *19 de diciembre de 2026; publicada y comprobada por PR 4 y PR 5*
     Reutilizar la paleta clara y tipografía de AgendaFest en el visor del cartel y ficha de artista; favorito de banda en la esquina superior derecha del marco de su imagen (mismas clases y estética de las tarjetas; publicado por PR 5), fondo verde petróleo de la imagen de detalle para foto, logotipo o rayo de sustitución (publicado y comprobado por PR 5), sin encabezado «Información de la banda» ni sección «Ediciones anteriores». Conservar las actuaciones históricas y las vistas de festival. Admitir hasta dos géneros por ficha y filtro, editables en Studio sin reescribir datos anteriores. Mantener separada la acción de guardar una actuación. Mostrar banderas gráficas locales de España, Reino Unido y Francia en el selector de idioma, sin dependencia de emojis y conservando la interacción accesible.
 
+22. **Coherencia de tarjetas gráficas** — *19 de diciembre de 2026; aprobada para desarrollo, pendiente de publicación*
+    En cuadrículas y carrusel de bandas, separar nombre de imagen, marco redondeado en verde petróleo para todo recurso, corazón arriba a la derecha y eliminar flecha de apertura en cuadrícula. Dos columnas en móvil, tres desde 680 px; preservar lista y carrusel como tales. En tarjetas de actuaciones con horarios, conservar escenario, hora y rayo para guardar actuación, situado a la izquierda. En tarjetas de Próximos festivales y Mis festivales, corazón sobre el cartel arriba a la derecha y área táctil de 44 px; lista de Explorar festivales sin cambios. No modifica datos ni comportamiento del seguimiento.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
