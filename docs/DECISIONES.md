@@ -92,6 +92,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 23. **Color unificado de favoritos** — *20 de diciembre de 2026; aprobado para desarrollo, pendiente de publicación*
     Verde menta de la cabecera del festival en corazones activos sobre imágenes de bandas y festivales, verde oscuro de acento sobre fondo claro en listas. Sin rosa, cambios de posición, área táctil ni comportamiento. Mantener el fondo fijo de cabecera donde no exista vídeo directo adecuado hasta disponer de recurso verificado.
 
+24. **Uso de aftermovies de ediciones anteriores en cabeceras** — *20 de diciembre de 2026; aprobado por el usuario, pendiente de obtener los archivos de Graspop y Wacken*
+    El usuario confirma autorización para usar aftermovies de festivales con una edición anterior. Extraer clips de 10 segundos sin sonido, comprimidos, en bucle, con imagen fija de respaldo, carga diferida y respeto al ahorro de datos y movimiento reducido. Priorizar metraje real del festival, evitando rótulos. Registrar fuente y edición; no incorporar un reproductor de YouTube oculto. No se modifica la cabecera sin un recurso auténtico verificado.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
