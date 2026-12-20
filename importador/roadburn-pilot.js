@@ -1,5 +1,6 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
 const { load } = require('cheerio');
 const { secureDownload } = require('./scraper');
 
@@ -59,9 +60,38 @@ function compareEntries(previous, current) {
   return { seen, additions };
 }
 
+// Only repeat transient transport/availability failures. Validation errors and
+// security restrictions must still stop the monitor without updating state.
+const retryDelays = [1000, 3000];
+const retryableStatus = new Set([502, 503, 504]);
+
+function isTransient(error) {
+  return /^(Error de conexión: (?:socket hang up|read ECONNRESET|connect ETIMEDOUT|read ETIMEDOUT)|Timeout de conexión \(30s\)\.)$/i.test(error.message);
+}
+
+async function downloadRoadburn(download, wait) {
+  for (let attempt = 0; ; attempt++) {
+    let response;
+    try {
+      response = await download(source, 500 * 1024);
+    } catch (error) {
+      if (!isTransient(error) || attempt >= retryDelays.length) throw error;
+      await wait(retryDelays[attempt]);
+      continue;
+    }
+    const status = response.statusCode;
+    if (status >= 200 && status < 300) return response.body;
+    if (!retryableStatus.has(status) || attempt >= retryDelays.length) {
+      throw new Error(`Roadburn devolvió HTTP ${status}.`);
+    }
+    await wait(retryDelays[attempt]);
+  }
+}
+
 async function checkRoadburn({
   statePath = defaultStatePath,
   download = secureDownload,
+  wait = delay,
 } = {}) {
   await fs.mkdir(path.dirname(statePath), { recursive: true });
   const lockPath = `${statePath}.lock`;
@@ -69,7 +99,7 @@ async function checkRoadburn({
   const lock = await fs.open(lockPath, 'wx');
   try {
     const previous = await readState(statePath);
-    const { body } = await download(source, 500 * 1024);
+    const body = await downloadRoadburn(download, wait);
     const snapshot = readRoadburnSnapshot(body);
     const artists = compareEntries(previous?.artists ?? [], snapshot.artists);
     const announcements = compareEntries(previous?.announcements ?? [], snapshot.announcements);
