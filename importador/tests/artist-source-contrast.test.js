@@ -114,3 +114,26 @@ test('checking newly improved candidates reuses previous reads and only queries 
   assert.equal(read.get(ref(a)).state, 'read');
   assert.equal(previous.size, 1);
 });
+
+test('Copenhell proposal adapter validates identity and extracts only explicit, unambiguous fields', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <dl><dt>Country</dt><dd>United States</dd><dt>Genre</dt><dd>Rock, Stoner rock</dd></dl>
+    <p>${link('https://instagram.com/clutchband')}</p><aside><dl><dt>Genre</dt><dd>Jazz</dd></dl></aside>
+    </article></main>`;
+  assert.deepEqual(await readCopenhellProfile(clutch, html), { state: 'read', profile: {
+    country: 'United States', genre: 'Rock, Stoner rock', instagramUrl: 'https://instagram.com/clutchband'
+  }, conflicts: [] });
+  assert.equal((await readCopenhellProfile({...clutch, name:'Another band'}, html)).state, 'unconfirmed');
+  assert.equal((await readCopenhellProfile({...clutch, url:'https://example.test/artist/clutch/'}, html)).state, 'unsupported');
+  assert.equal((await readCopenhellProfile(clutch, html.replace(canonical(clutch), ''))).state, 'unconfirmed');
+});
+
+test('Copenhell proposal adapter abstains on conflicting, missing or overly broad metadata', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <p>American rock band</p><dl><dt>Country</dt><dd>US</dd><dt>Country</dt><dd>France</dd>
+    <dt>Genre</dt><dd>Rock, Metal, Jazz</dd></dl></article></main>`;
+  assert.deepEqual(await readCopenhellProfile(clutch, html), {state:'read', profile:{}, conflicts:['country']});
+  assert.equal((await readCopenhellProfile(clutch, 'x'.repeat(2*1024*1024+1))).state, 'unsupported');
+});

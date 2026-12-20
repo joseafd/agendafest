@@ -1,6 +1,6 @@
 # Enriquecimiento automático de fichas de bandas — propuesta técnica
 
-Fecha: 20 de diciembre de 2026. **Diseño revisado; pendiente de aprobación de implementación.** No autoriza activar monitores, ampliar el piloto, conciliar identidades recurrentemente ni publicar.
+Fecha: 20 de diciembre de 2026. **Primer bloque A aprobado e implementado en develop en modo propuesta local.** No autoriza activar monitores, ampliar el piloto, conciliar identidades recurrentemente ni publicar.
 
 ## Objetivo y alcance
 
@@ -32,6 +32,16 @@ Completar únicamente campos ausentes y correctamente identificados para las sei
 **C. Wacken y Resurrection**: conservar el perfil actual y usar únicamente fuentes oficiales inequívocas. Wacken depende de recuperar su consulta principal; no buscar alternativas por nombre. En Resu, una noticia común de cartel identifica la aparición pero no valida datos biográficos: exigir una ficha o referencia específica confirmada. Hellfest y Graspop ya obtienen género/país; priorizar ausencias puntuales y respetar los límites existentes.
 
 **D. Fuentes abiertas y biografías**, si siguen faltando datos: valorar MusicBrainz/Wikidata solo con identificadores inequívocos y corroboración de la propia aparición, sin coincidencias ambiguas, y condiciones de uso y límites comprobados. No activar búsquedas genéricas ni confiar automáticamente en resultados múltiples.
+
+## Uso del primer bloque (sin red)
+
+Desde la raíz, con dependencias de desarrollo e importador instaladas y copias guardadas de los estados:
+
+```bash
+node tools/review-artist-coverage.mjs catalogo.json roadburn.json 2026-12-20
+```
+
+El cuarto argumento opcional es el fichero JSON local `[{ "url": "URL exacta del cartel Copenhell guardado", "html": "HTML de la ficha" }]`. La fecha es la revisión, no una fecha de descarga verificada. El informe se emite por stdout; no consulta Internet, no aplica propuestas, no escribe las ramas de estado. El lector de hechos de género/país se limita a etiquetas explícitas de un listado de definiciones de la ficha, probado con HTML sintético, pendiente de comprobar con muestras oficiales reales. Los candidatos y los motivos de retención son propuestas, no datos publicados. Métricas de cobertura calculadas con el mismo resolvedor de ficha (no prueba de carga de enlaces o imágenes).
 
 ## Aceptación y métricas
 

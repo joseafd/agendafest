@@ -99,6 +99,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 25. **Obtención automática de vídeo y logotipo como respaldo** — *20 de diciembre de 2026; aprobada por el usuario, implementada en desarrollo, pendiente de publicar*
     No pedir al administrador archivos MP4. Buscar automáticamente aftermovies de ediciones anteriores en las fuentes oficiales; generar clips ligeros de 10 segundos sin audio cuando haya un archivo directo autorizado e inequívoco. Si no se localiza o no puede reproducirse, mostrar el logotipo del festival sobre el fondo corporativo, no su cartel; si no hay logotipo verificable, mostrar el nombre. Conservar los clips válidos y registrar la fuente. Primera automatización adicional limitada a Graspop y Wacken, los únicos del piloto sin clip; sin reproductores externos ni extracción de plataformas cerradas. No se autoriza ampliar el piloto ni publicar en producción.
 
+26. **Primer bloque de enriquecimiento de Copenhell** — *20 de diciembre de 2026; aprobado para desarrollo local*
+    Inventario combinado de las seis ediciones y adaptador Copenhell en modo propuesta sobre copias de estado y fixtures locales, sin modificar datos, identidades, Excel, Studio ni monitores. No autoriza consulta adicional real, activación recurrente ni publicación. Véase [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
