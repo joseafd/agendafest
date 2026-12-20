@@ -9,6 +9,7 @@ import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalArtworkThumb } from './FestivalArtwork';
 import { GlobalSearchBar } from './GlobalSearchBar';
+import { getCatalogArtists } from '../services/festivalCatalog';
 import type { CatalogEntry } from '../services/festivalCatalog';
 
 const pageSize = 12;
@@ -72,7 +73,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
     const metadata = metadataByEdition.get(config.edicionId) ?? festivalDiscovery[config.festivalId];
     const previewNames = config.edicionId === 'resurrection-fest-2027' ? resurrectionNames : [];
     const bands = edition.days.flatMap(day => day.acts.map(act => act.band));
-    const monitored = metadataByEdition.get(config.edicionId)?.lineupWatch?.artists.map(artist => artist.name) ?? [];
+    const monitored = getCatalogArtists(metadataByEdition.get(config.edicionId))?.map(artist => artist.name) ?? [];
     return {
       config,
       country: metadata?.country ?? '',

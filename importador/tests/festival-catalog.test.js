@@ -663,3 +663,56 @@ test('El resumen distingue la cobertura observada de los días conservados en la
   assert.match(summary, /Programación parcial: día confirmado \(sin horarios\)/);
   assert.match(summary, /hellfest-2027 \| 298 \| 307/);
 });
+
+test('Spanish reviewed posters register 90 assignments once, then retain the whole snapshot on a changed image', async () => {
+  const { profiles, inputs } = require('../catalog-spanish');
+  const { createHash } = require('node:crypto');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'af-spanish-'));
+  const file = path.join(dir, 'catalog.json');
+  const z = profiles['zliverock.com'], l = profiles['leyendasdelrockfestival.com'];
+  const originalHashes = [z.hash, l.hash];
+  const fixture = Buffer.from('89504e470d0a1a0a00000000', 'hex');
+  z.hash = l.hash = createHash('sha256').update(fixture).digest('hex');
+  let changed = false;
+  const zNames = z.groups.flatMap(group => group[2].split('|'));
+  const pages = new Map([
+    [z.source, page(`<title>Z! Live 2027</title><img src="${z.image}">`)],
+    [z.lineup, page('<title>Artistas Z! live 2027</title>' + zNames.map((name, i) =>
+      `<a rel="bookmark" title="Más info ${name}" href="https://zliverock.com/artistas/probe-${i}/">Más info</a>`).join(''))],
+    [l.source, page('<title>Leyendas del Rock 2027</title>')],
+    [l.lineup, page(`<title>Line up 2027</title><img src="${l.image}">`)],
+  ]);
+  let requests = 0;
+  const download = async url => {
+    requests++;
+    if (pages.has(url)) return pages.get(url);
+    if (url === z.image || url === l.image) return { statusCode: 200, contentType: 'image/png',
+      body: changed && url === l.image ? Buffer.concat([fixture, Buffer.from('changed')]) : fixture };
+    throw new Error('Unplanned source: ' + url);
+  };
+  try {
+    const first = await refreshCatalog({ file, inputs, download, today: '2026-12-20' });
+    assert.equal(first.count, 2);
+    assert.deepEqual(first.failures, []);
+    assert.deepEqual(first.lineups.map(item => item.artists), [30, 60]);
+    assert.equal(requests, 6);
+    const saved = await fs.readFile(file, 'utf8');
+    const entries = JSON.parse(saved).editions;
+    const zEdition = entries.find(e => e.id === 'z-live-2027');
+    const lEdition = entries.find(e => e.id === 'leyendas-del-rock-2027');
+    assert.equal(zEdition.lineupWatch.artists.find(a => a.name === 'Amon Amarth').programme.stage, 'Silver Stage');
+    assert.equal(lEdition.posterLineup.artists.filter(a => a.programme.stage === 'New Rock Stage').length, 28);
+    assert.equal(lEdition.posterLineup.artists.filter(a => a.programme.date === '2027-08-14').length, 15);
+    assert.equal(lEdition.posterLineup.artists.find(a => a.name === 'Saxon').programme.stage, undefined);
+    const again = await refreshCatalog({ file, inputs, download, today: '2026-12-21' });
+    assert.equal(again.changed, false);
+    changed = true;
+    const altered = await refreshCatalog({ file, inputs, download, today: '2026-12-22' });
+    assert.equal(altered.failures.length, 1);
+    assert.equal(altered.failures[0].needsReview, true);
+    assert.equal(await fs.readFile(file, 'utf8'), saved);
+  } finally {
+    [z.hash, l.hash] = originalHashes;
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

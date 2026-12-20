@@ -5,7 +5,7 @@ import { applyArtistProfile } from './artistDirectory';
 import { announcedProfile } from './announcedBandProfiles';
 import { bandReferenceKey, savedArtistId } from './bandFollowing';
 import type { BandReference, FollowedBand } from './bandFollowing';
-import { readCatalogArtistProfile } from './festivalCatalog';
+import { getCatalogArtists, readCatalogArtistProfile } from './festivalCatalog';
 import type { CatalogArtistProfile, CatalogEntry, CatalogProgramme } from './festivalCatalog';
 import { getResurrectionArtists } from './resurrectionLineup';
 import type { ResurrectionLineupWatch } from './resurrectionLineup';
@@ -99,7 +99,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
   for (const artist of roadburn) addAnnouncement('roadburn-2027', artist.title, artist.url);
   for (const entry of catalog) {
     const dates = new Map(entry.lineupWatch?.updates.flatMap(batch => batch.urls.map(url => [url, batch.detectedOn] as const)));
-    for (const artist of entry.lineupWatch?.artists ?? []) addAnnouncement(entry.id, artist.name, artist.url, artist.profile, dates.get(artist.url), artist.programme);
+    for (const artist of getCatalogArtists(entry) ?? []) addAnnouncement(entry.id, artist.name, artist.url, artist.profile, dates.get(artist.url), artist.programme);
   }
   for (const { config, days } of editions) {
     for (const day of days ?? []) for (const act of day.acts) {

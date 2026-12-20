@@ -3,6 +3,7 @@ import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
 import { editionTicketPage, watchedHeroVideo } from '../data/festivalEditionPresentation';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
+import { getCatalogArtists } from '../services/festivalCatalog';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
 import type { Language } from '../utils/translations';
 import type { AnnouncedBand } from './AnnouncedBandDetail';
@@ -15,7 +16,7 @@ const copy = {
 };
 
 const announced = (artist: CatalogArtist): AnnouncedBand => ({
-  name: artist.name, source: { type: 'artist', url: artist.url }, profile: artist.profile, area: artist.area, programme: artist.programme,
+  name: artist.name, source: { type: artist.sourceType ?? 'artist', url: artist.url }, profile: artist.profile, area: artist.area, programme: artist.programme,
 });
 
 export function CatalogFestivalPreview({ entry, config, language, onBack, editions, onOpenEdition, catalogStatus = 'ready', onRetryCatalog }: {
@@ -31,13 +32,13 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
   </figure>;
   const watch = entry.lineupWatch;
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
-  const artists = useMemo(() => watch?.artists.map(announced), [watch]);
+  const artists = useMemo(() => getCatalogArtists(entry)?.map(announced), [entry]);
 
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
       place={[entry.locality, entry.region].filter(Boolean).join(', ')} country={country} website={entry.source}
       venuePlace={[entry.venue, entry.locality, entry.region].filter(Boolean).join(' · ')} venueInfo={entry.evidence.location}
       video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
-      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={{ status: watch ? 'ready' : catalogStatus }}
+      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={{ status: watch || entry.posterLineup ? 'ready' : catalogStatus }}
       venueDetails={<details className="af-catalog-sources">
         <summary>{labels.sources}</summary>
         <ul>

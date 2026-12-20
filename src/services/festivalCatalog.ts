@@ -21,6 +21,7 @@ export interface CatalogArtist {
   profile?: CatalogArtistProfile;
   area?: 'wackinger-village';
   programme?: CatalogProgramme;
+  sourceType?: 'announcement';
 }
 
 // An assignment is not a set time. It must not be turned into a timed Act.
@@ -49,6 +50,7 @@ export interface CatalogEntry {
   source: string;
   lineup: string;
   lineupWatch?: CatalogLineupWatch;
+  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme }[] };
   heroClip?: boolean;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
@@ -71,12 +73,36 @@ export function readCatalogProgramme(input: unknown, startDate: string, endDate:
 
 // An unreadable optional assignment must not invalidate an otherwise valid cartel.
 function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
+  const { posterLineup, ...rest } = entry;
+  const source = 'https://www.leyendasdelrockfestival.com/line-up/';
+  const names = new Set<string>();
+  if (entry.id === 'leyendas-del-rock-2027' && entry.lineup === source &&
+      posterLineup?.source === source && typeof posterLineup.reviewedOn === 'string' &&
+      dateIsValid(posterLineup.reviewedOn) && Array.isArray(posterLineup.artists) &&
+      posterLineup.artists.length > 0 && posterLineup.artists.length <= 600 &&
+      posterLineup.artists.every(artist => {
+        if (!artist || typeof artist.name !== 'string' || !artist.name.trim() || artist.name.length > 150) return false;
+        const key = artist.name.trim().normalize('NFC').toLowerCase();
+        if (names.has(key)) return false;
+        names.add(key);
+        return readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)?.updatedOn === posterLineup.reviewedOn;
+      })) {
+    entry = { ...rest, posterLineup: { source, reviewedOn: posterLineup.reviewedOn,
+      artists: posterLineup.artists.map(artist => ({ name: artist.name,
+        programme: readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)! })) } };
+  } else entry = rest;
   if (!entry.lineupWatch) return entry;
   return { ...entry, lineupWatch: { ...entry.lineupWatch, artists: entry.lineupWatch.artists.map(artist => {
-    const { programme, ...rest } = artist;
+    const { programme, sourceType: _sourceType, ...rest } = artist;
     const valid = readCatalogProgramme(programme, entry.startDate, entry.endDate);
     return valid ? { ...rest, programme: valid } : rest;
   }) } };
+}
+
+// The organiser provides a shared poster, not individual artist pages.
+export function getCatalogArtists(entry?: CatalogEntry): CatalogArtist[] | undefined {
+  if (entry?.lineupWatch) return entry.lineupWatch.artists;
+  return entry?.posterLineup?.artists.map(artist => ({ ...artist, url: entry.posterLineup!.source, sourceType: 'announcement' }));
 }
 
 function isHttps(input: unknown): input is string {
@@ -193,6 +219,13 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
   const byId = new Map<string, CatalogEntry>();
   for (const entry of lists.flat()) {
     const previous = byId.get(entry.id);
+    if (previous?.posterLineup && previous.lineup === entry.lineup &&
+        (!entry.posterLineup || entry.posterLineup.reviewedOn < previous.posterLineup.reviewedOn ||
+          (entry.posterLineup.reviewedOn === previous.posterLineup.reviewedOn &&
+            entry.posterLineup.artists.length < previous.posterLineup.artists.length))) {
+      byId.set(entry.id, { ...entry, posterLineup: previous.posterLineup });
+      continue;
+    }
     const savedWatch = previous?.lineupWatch;
     // The pilot never removes an artist because of an incomplete consultation.
     // Keep a newer local roster if the feed briefly serves a previous copy.

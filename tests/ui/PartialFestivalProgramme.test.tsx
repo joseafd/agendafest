@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
-import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, readFestivalCatalog } from '../../src/services/festivalCatalog';
+import { catalogEdition, fetchFestivalCatalog, getCatalogArtists, getInitialFestivalCatalog, readFestivalCatalog } from '../../src/services/festivalCatalog';
 import type { CatalogArtist, CatalogEntry } from '../../src/services/festivalCatalog';
 import seed from '../../src/data/festivalCatalogSeed.json';
 import { followedBandsKey } from '../../src/services/bandFollowing';
@@ -93,4 +93,37 @@ it('muestra la fecha confirmada en Mis bandas sin guardar una actuación con hor
   const dialog = within(screen.getByRole('dialog', { name: 'Probe A' }));
   expect(dialog.getByText(/17 jun.*Metal Dome/)).toBeTruthy();
   expect(localStorage.getItem(`af_${base.id}_favorites`)).toBeNull();
+});
+
+it('acepta un cartel compartido, distingue las bandas y conserva el último cartel revisado', async () => {
+  const source = 'https://www.leyendasdelrockfestival.com/line-up/';
+  const item: CatalogEntry = {
+    ...base, id: 'leyendas-del-rock-2027', festivalId: 'leyendas-del-rock', name: 'Leyendas del Rock',
+    source: 'https://www.leyendasdelrockfestival.com/', lineup: source,
+    startDate: '2027-08-11', endDate: '2027-08-14', lineupWatch: undefined,
+    posterLineup: { source, reviewedOn: '2026-12-20', artists: [
+      { name: 'Probe A', programme: { date: '2027-08-11', stage: 'New Rock Stage', updatedOn: '2026-12-20' } },
+      { name: 'Probe B', programme: { date: '2027-08-11', updatedOn: '2026-12-20' } },
+    ] },
+  };
+  const raw = (entry: CatalogEntry) => ({ version: 1, editions: [entry] });
+  const valid = readFestivalCatalog(raw(item))![0];
+  expect(getCatalogArtists(valid)?.map(artist => [artist.name, artist.url, artist.sourceType])).toEqual([
+    ['Probe A', source, 'announcement'], ['Probe B', source, 'announcement'],
+  ]);
+  const invalid = { ...item, posterLineup: { ...item.posterLineup!, source: 'https://example.com/' } };
+  expect(getCatalogArtists(readFestivalCatalog(raw(invalid))![0])).toBeUndefined();
+  render(preview(valid));
+  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
+  fireEvent.click(await panel.findByRole('button', { name: 'Seguir banda: Probe A' }));
+  fireEvent.click(await panel.findByRole('button', { name: 'Seguir banda: Probe B' }));
+  expect(JSON.parse(localStorage.getItem(followedBandsKey)!)).toHaveLength(2);
+  fireEvent.click(panel.getByRole('button', { name: /Probe A.*New Rock Stage/ }));
+  expect(within(screen.getByRole('dialog', { name: 'Probe A' })).getByRole('link', { name: /Anuncio oficial del cartel/ }).getAttribute('href')).toBe(source);
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(raw(item))).mockResolvedValueOnce(Response.json(raw(invalid))));
+  const signal = new AbortController().signal;
+  await fetchFestivalCatalog(signal);
+  await fetchFestivalCatalog(signal);
+  expect(getCatalogArtists(getInitialFestivalCatalog().find(entry => entry.id === item.id))).toHaveLength(2);
 });

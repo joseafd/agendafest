@@ -11,6 +11,8 @@ const { refreshFestivalNews } = require('./catalog-news');
 const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
 const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
+const spanish = require('./catalog-spanish');
+
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
 const clean = value => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -64,6 +66,7 @@ function sourceProfile(value) {
   if (host === 'wacken.com' && !['/', '/en', '/en/tickets-shop/tickets-2027', '/en/line-ups/bands'].includes(url.pathname.replace(/\/$/, '') || '/')) {
     throw new Error('Para Wacken usa la portada, las entradas de 2027 o el listado oficial de conciertos.');
   }
+  if (Object.hasOwn(spanish.profiles, host)) return spanish.profiles[host];
   if (Object.hasOwn(sources, host)) return sources[host];
   return { id: 'auto-' + slug(host + url.pathname), source: url.href };
 }
@@ -194,6 +197,9 @@ function readWacken(home, profile) {
 async function describeFestival(url, download) {
   const profile = sourceProfile(url);
   const home = await getPage(profile.source, download);
+  if (Object.values(spanish.profiles).includes(profile)) {
+    return { edition: await spanish.readSpanishEdition(profile, home, page => getPage(page, download), download), home };
+  }
   const data = profile.id === 'hellfest' ? readHellfest(home, profile)
     : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
     : profile.id === 'copenhell' ? readCopenhell(home, profile)
@@ -289,8 +295,30 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
   for (const url of urls) {
     let discovered, home, observed;
     try {
+      const knownSpanish = state.editions.find(entry => entry.source === url &&
+        Object.values(spanish.profiles).some(profile => profile.id === entry.festivalId));
+      if (knownSpanish && knownSpanish.endDate < today) continue;
       ({ edition: discovered, home } = await describeFestival(url, download));
       if (refreshed.has(discovered.id)) continue;
+      if (Object.values(spanish.profiles).some(profile => profile.id === discovered.festivalId)) {
+        const previous = state.editions.find(item => item.id === discovered.id);
+        const next = mergeEdition(state, discovered, today);
+        const saved = next.editions.find(item => item.id === discovered.id);
+        if (discovered.lineupWatch) {
+          const { registry, additions } = mergeLineup(previous?.lineupWatch, discovered.lineupWatch.artists, today);
+          saved.lineupWatch = registry;
+          lineups.push({ edition: saved.id, artists: registry.artists.length, additions,
+            programme: { observed: discovered.lineupWatch.artists.length, retained: registry.artists.filter(a => a.programme).length } });
+        } else {
+          saved.posterLineup = discovered.posterLineup;
+          const count = saved.posterLineup.artists.length;
+          lineups.push({ edition: saved.id, artists: count, additions: 0, programme: { observed: count, retained: count } });
+        }
+        state = next;
+        refreshed.add(discovered.id);
+        if (watchNews) homes.set(discovered.id, home);
+        continue;
+      }
       if (discovered.festivalId === 'wacken-open-air') {
         // Keep this roster out of the v1 list: older clients would reject
         // the entire feed if it included official artist URLs with fragments.
@@ -309,7 +337,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       refreshed.add(discovered.id);
       if (watchNews) homes.set(discovered.id, home);
     } catch (error) {
-      failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict });
+      failures.push({ source: url, message: error.message, needsReview: error instanceof CatalogConflict || error instanceof spanish.PosterReviewRequired });
       continue;
     }
     if (!discovered.lineup || !supportsLineup(discovered.festivalId) || discovered.endDate < today) continue;
@@ -416,7 +444,7 @@ function formatConsultationSummary(result) {
 
 if (require.main === module) {
   const [file = baselinePath, ...args] = process.argv.slice(2);
-  const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
+  const inputs = [...args, ...(process.env.CATALOG_SCHEDULED === '1' ? spanish.inputs : []), ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
   refreshCatalog({ file, inputs, watchPosters: process.env.CATALOG_POSTERS === '1',
     watchResurrection: process.env.CATALOG_RESURRECTION === '1',
     watchNews: process.env.CATALOG_NEWS === '1',
