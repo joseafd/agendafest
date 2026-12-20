@@ -7643,7 +7643,7 @@
     {
       "editionId": "copenhell-2027",
       "archive": "https://copenhell.dk/en/news/",
-      "checkedAt": "2026-12-19T14:17:06.514Z",
+      "checkedAt": "2026-12-20T14:38:12.514Z",
       "items": [
         {
           "title": "Schedule change: Marilyn Manson moves to K.B. Hallen, Copenhagen",
@@ -7668,7 +7668,7 @@
     {
       "editionId": "graspop-metal-meeting-2027",
       "archive": "https://www.graspop.be/en/news",
-      "checkedAt": "2026-12-19T14:17:06.735Z",
+      "checkedAt": "2026-12-20T14:38:12.954Z",
       "items": [
         {
           "title": "Tickets for GMM 2027 now on sale!",
@@ -7690,7 +7690,7 @@
     {
       "editionId": "hellfest-2027",
       "archive": "https://hellfest.fr/news",
-      "checkedAt": "2026-12-19T14:17:07.376Z",
+      "checkedAt": "2026-12-20T14:38:14.755Z",
       "items": [
         {
           "title": "EXTREME ZONE - REVENTE OFFICIELLE",
@@ -7715,7 +7715,7 @@
     {
       "editionId": "resurrection-fest-2027",
       "archive": "https://www.resurrectionfest.es/category/resurrection-fest/",
-      "checkedAt": "2026-12-19T14:17:05.666Z",
+      "checkedAt": "2026-12-20T14:38:11.303Z",
       "items": [
         {
           "title": "Ya puedes reservar tu plaza en los viajes organizados para Resurrection Fest EG 2027",
@@ -7737,7 +7737,7 @@
     {
       "editionId": "roadburn-2027",
       "archive": "https://roadburn.com/news/",
-      "checkedAt": "2026-12-19T14:17:05.343Z",
+      "checkedAt": "2026-12-20T14:38:10.728Z",
       "items": [
         {
           "title": "Disfear added to the line-up",
@@ -7759,8 +7759,14 @@
     {
       "editionId": "wacken-open-air-2027",
       "archive": "https://www.wacken.com/en/news-infos/all-news/",
-      "checkedAt": "2026-12-19T14:17:08.064Z",
+      "checkedAt": "2026-12-20T14:38:15.439Z",
       "items": [
+        {
+          "title": "Obituary: Manfred Lack",
+          "url": "https://www.wacken.com/en/news-infos/news-details/obituary-manfred-lack/",
+          "image": "https://www.wacken.com/fileadmin/_processed_/b/9/csm_manfred_lack_sw_1e09018fef.jpg",
+          "date": "2026-12-19"
+        },
         {
           "title": "The Night to Dismember opens its door!",
           "url": "https://www.wacken.com/en/news-infos/news-details/the-night-to-dismember-opens-its-door/",
@@ -7772,12 +7778,6 @@
           "url": "https://www.wacken.com/en/news-infos/news-details/wacken-open-air-pours-more-its-own-beer-becks-spaten-and-the-brewery/",
           "image": "https://www.wacken.com/fileadmin/_processed_/4/4/csm_WOA27_Spaten-Announcement_261214_Web-Banner-16-9_1d8673fb07.jpg",
           "date": "2026-12-14"
-        },
-        {
-          "title": "20 Heavy-Hitting Acts in Your St. Nicholas Boot: The Wackinger Village 2027 grows!",
-          "url": "https://www.wacken.com/en/news-infos/news-details/20-heavy-hitting-acts-in-your-st-nicholas-boot-the-wackinger-village-2027-grows/",
-          "image": "https://www.wacken.com/fileadmin/_processed_/0/e/csm_woa_27_bandposter_261204_16-9_highlights_b56124e5b9.jpg",
-          "date": "2026-12-06"
         }
       ]
     }
