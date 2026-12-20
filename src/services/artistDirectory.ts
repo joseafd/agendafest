@@ -76,6 +76,8 @@ export function applyArtistProfile(fallback: BandProfileData, artist: ArtistReco
   const profile = { ...fallback };
   for (const [field, value] of Object.entries(artist.fields)) {
     const key = field as keyof BandProfileData;
+    // Legacy spreadsheet placeholders are not evidence and must not hide official links.
+    if (value === '124' && (key.endsWith('Url') || key === 'officialWebsite') && !artist.locked.includes(key)) continue;
     // Historic Spotify IDs or covers are not corroborated simply by an official lineup association.
     if (value !== null && isAnnounced && !artist.verifiedSpotify && artist.scheduled.length && !artist.locked.includes(key)) {
       if (key === 'spotifyUrl' || (key === 'imageUrl' && value && isSpotifyImage(value))) continue;
