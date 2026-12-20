@@ -351,6 +351,7 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
 }
 
 module.exports = {
+  reviewOpenMetadata: (...args) => require('./open-metadata-review').reviewOpenMetadata(...args),
   enrichArtistsWithOpenMetadata,
   fetchWikidataMetadata,
   parseWikidataResponse,

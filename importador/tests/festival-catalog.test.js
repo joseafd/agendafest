@@ -599,3 +599,120 @@ test('el resumen distingue consulta parcial de éxito y muestra la última consu
   assert.match(review, /&lt;html&gt; fallo/);
   assert.doesNotMatch(review, /<html>/);
 });
+
+test('Hellfest conserva día y escenario por columna oficial, sin inventar horas ni aceptar encabezados incoherentes', async () => {
+  const edition = { lineup: hellfestLineup, startDate: '2027-06-17', endDate: '2027-06-18', festivalId: 'hellfest' };
+  const link = (slug, name) => `<a class="lineup__stage-artist-name" href="/artiste/${slug}">${name}</a>`;
+  const row = (stage, html) => `<div class="lineup__stage-day"><div class="lineup__stage-title"><span>${stage}</span></div>${html}</div>`;
+  const fixture = (first = 'jeudi 17 juin', second = 'vendredi 18 juin', year = 2027, conflict = false) => load(
+    `<div class="device-content"><div class="subtitle">hellfest ${year}</div></div>
+    <div class="lineup__stages-container"><div class="lineup__stages_days"><div>${first}</div><div>${second}</div></div>
+    <div class="lineup__stage">${row('MAINSTAGE 1', link('alpha', 'Alpha'))}${row('MAINSTAGE 1', link('beta', 'Béta'))}</div>
+    <div class="lineup__stage">${row('VALLEY', link('gamma', 'Gamma'))}${row('VALLEY', conflict ? link('alpha', 'Alpha') : '')}</div></div>`);
+  const result = await readLineup(edition, async () => fixture());
+  assert.deepEqual(result.map(a => [a.name, a.programme]), [
+    ['Alpha', { date: '2027-06-17', stage: 'MAINSTAGE 1' }],
+    ['Béta', { date: '2027-06-18', stage: 'MAINSTAGE 1' }],
+    ['Gamma', { date: '2027-06-17', stage: 'VALLEY' }],
+  ]);
+  assert.equal((await readLineup(edition, async () => fixture('vendredi 18 juin', 'jeudi 17 juin'))).some(a => a.programme), false);
+  assert.equal((await readLineup(edition, async () => fixture(undefined, undefined, 2027, true)))[0].programme, undefined);
+  await assert.rejects(readLineup(edition, async () => fixture(undefined, undefined, 2026)), /no confirma el año/);
+});
+
+test('Graspop usa día y escenario de la ficha exacta y permite un día sin escenario', async () => {
+  const edition = { lineup: graspopLineup, source: graspop, startDate: '2027-06-17', endDate: '2027-06-20', festivalId: 'graspop-metal-meeting' };
+  const roster = (timings) => load(exampleArtists.map(([id, name], i) =>
+    `<a class="artist__link" href="/en/bands/${id}"><h2 class="artist__name">${name}</h2><span class="artist__timing">${timings[i]}</span></a>`).join(''));
+  const list = roster(['Thursday • Metal Dome', 'Sunday', 'Monday • Marquee', 'Friday • <span>North Stage</span>']);
+  const pages = async url => url === graspopPoster ? load('<meta property="og:title" content="2027">') : list;
+  const result = await readLineup(edition, pages);
+  assert.deepEqual(result.map(a => a.programme), [
+    { date: '2027-06-17', stage: 'Metal Dome' }, { date: '2027-06-20' },
+    { date: '2027-06-18', stage: 'North Stage' }, undefined,
+  ]);
+  const { mergeLineup } = require('../catalog-lineup');
+  const first = mergeLineup(undefined, result, '2026-12-20');
+  const existing = { ...first.registry, artists: first.registry.artists.map(a => ({ ...a, profile: { country: 'Belgium' } })) };
+  const repeated = mergeLineup(existing, result, '2026-12-21');
+  assert.equal(repeated.registry, existing);
+  assert.equal(repeated.additions, 0);
+  const missing = result.map(({ programme, ...artist }) => artist);
+  assert.equal(mergeLineup(existing, missing, '2026-12-22').registry, existing);
+  const changed = result.map((a, i) => i === 0 ? { ...a, programme: { date: '2027-06-18', stage: 'Marquee' } } : a);
+  const updated = mergeLineup(existing, changed, '2026-12-22');
+  assert.equal(updated.additions, 0);
+  assert.deepEqual(updated.registry.updates, []);
+  assert.deepEqual(updated.registry.artists[0].programme, { date: '2027-06-18', stage: 'Marquee', updatedOn: '2026-12-22' });
+  assert.equal(updated.registry.artists[0].profile.country, 'Belgium');
+  assert.equal(mergeLineup(updated.registry, result, '2026-12-21').registry, updated.registry);
+});
+
+test('Una actualización parcial de la programación conserva escenario del mismo día, pero no lo arrastra a otro día', () => {
+  const { mergeProgramme } = require('../catalog-programme');
+  const previous = { date: '2027-06-17', stage: 'Marquee', updatedOn: '2026-12-20' };
+  assert.equal(mergeProgramme(previous, { date: previous.date }, '2026-12-21'), previous);
+  assert.deepEqual(mergeProgramme(previous, { date: '2027-06-19' }, '2026-12-21'),
+    { date: '2027-06-19', updatedOn: '2026-12-21' });
+});
+
+test('El resumen distingue la cobertura observada de los días conservados en la programación parcial', () => {
+  const summary = formatConsultationSummary({ failures: [], count: 1, lineups: [
+    { edition: 'hellfest-2027', artists: 307, additions: 0, programme: { observed: 298, retained: 307 } },
+  ] });
+  assert.match(summary, /Programación parcial: día confirmado \(sin horarios\)/);
+  assert.match(summary, /hellfest-2027 \| 298 \| 307/);
+});
+
+test('Spanish reviewed posters register 90 assignments once, then retain the whole snapshot on a changed image', async () => {
+  const { profiles, inputs } = require('../catalog-spanish');
+  const { createHash } = require('node:crypto');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'af-spanish-'));
+  const file = path.join(dir, 'catalog.json');
+  const z = profiles['zliverock.com'], l = profiles['leyendasdelrockfestival.com'];
+  const originalHashes = [z.hash, l.hash];
+  const fixture = Buffer.from('89504e470d0a1a0a00000000', 'hex');
+  z.hash = l.hash = createHash('sha256').update(fixture).digest('hex');
+  let changed = false;
+  const zNames = z.groups.flatMap(group => group[2].split('|'));
+  const pages = new Map([
+    [z.source, page(`<title>Z! Live 2027</title><img src="${z.image}">`)],
+    [z.lineup, page('<title>Artistas Z! live 2027</title>' + zNames.map((name, i) =>
+      `<a rel="bookmark" title="Más info ${name}" href="https://zliverock.com/artistas/probe-${i}/">Más info</a>`).join(''))],
+    [l.source, page('<title>Leyendas del Rock 2027</title>')],
+    [l.lineup, page(`<title>Line up 2027</title><img src="${l.image}">`)],
+  ]);
+  let requests = 0;
+  const download = async url => {
+    requests++;
+    if (pages.has(url)) return pages.get(url);
+    if (url === z.image || url === l.image) return { statusCode: 200, contentType: 'image/png',
+      body: changed && url === l.image ? Buffer.concat([fixture, Buffer.from('changed')]) : fixture };
+    throw new Error('Unplanned source: ' + url);
+  };
+  try {
+    const first = await refreshCatalog({ file, inputs, download, today: '2026-12-20' });
+    assert.equal(first.count, 2);
+    assert.deepEqual(first.failures, []);
+    assert.deepEqual(first.lineups.map(item => item.artists), [30, 60]);
+    assert.equal(requests, 6);
+    const saved = await fs.readFile(file, 'utf8');
+    const entries = JSON.parse(saved).editions;
+    const zEdition = entries.find(e => e.id === 'z-live-2027');
+    const lEdition = entries.find(e => e.id === 'leyendas-del-rock-2027');
+    assert.equal(zEdition.lineupWatch.artists.find(a => a.name === 'Amon Amarth').programme.stage, 'Silver Stage');
+    assert.equal(lEdition.posterLineup.artists.filter(a => a.programme.stage === 'New Rock Stage').length, 28);
+    assert.equal(lEdition.posterLineup.artists.filter(a => a.programme.date === '2027-08-14').length, 15);
+    assert.equal(lEdition.posterLineup.artists.find(a => a.name === 'Saxon').programme.stage, undefined);
+    const again = await refreshCatalog({ file, inputs, download, today: '2026-12-21' });
+    assert.equal(again.changed, false);
+    changed = true;
+    const altered = await refreshCatalog({ file, inputs, download, today: '2026-12-22' });
+    assert.equal(altered.failures.length, 1);
+    assert.equal(altered.failures[0].needsReview, true);
+    assert.equal(await fs.readFile(file, 'utf8'), saved);
+  } finally {
+    [z.hash, l.hash] = originalHashes;
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});

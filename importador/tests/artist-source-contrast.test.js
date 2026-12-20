@@ -114,3 +114,61 @@ test('checking newly improved candidates reuses previous reads and only queries 
   assert.equal(read.get(ref(a)).state, 'read');
   assert.equal(previous.size, 1);
 });
+
+test('Copenhell proposal adapter validates identity and extracts only explicit, unambiguous fields', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <dl><dt>Country</dt><dd>United States</dd><dt>Genre</dt><dd>Rock, Stoner rock</dd></dl>
+    <p>${link('https://instagram.com/clutchband')}</p><aside><dl><dt>Genre</dt><dd>Jazz</dd></dl></aside>
+    </article></main>`;
+  assert.deepEqual(await readCopenhellProfile(clutch, html), { state: 'read', profile: {
+    country: 'United States', genre: 'Rock, Stoner rock', instagramUrl: 'https://instagram.com/clutchband'
+  }, conflicts: [] });
+  assert.equal((await readCopenhellProfile({...clutch, name:'Another band'}, html)).state, 'unconfirmed');
+  assert.equal((await readCopenhellProfile({...clutch, url:'https://example.test/artist/clutch/'}, html)).state, 'unsupported');
+  assert.equal((await readCopenhellProfile(clutch, html.replace(canonical(clutch), ''))).state, 'unconfirmed');
+});
+
+test('Copenhell proposal adapter abstains on conflicting, missing or overly broad metadata', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <p>American rock band</p><dl><dt>Country</dt><dd>US</dd><dt>Country</dt><dd>France</dd>
+    <dt>Genre</dt><dd>Rock, Metal, Jazz</dd></dl></article></main>`;
+  assert.deepEqual(await readCopenhellProfile(clutch, html), {state:'read', profile:{}, conflicts:['country']});
+  assert.equal((await readCopenhellProfile(clutch, 'x'.repeat(2*1024*1024+1))).state, 'unsupported');
+});
+
+test('Copenhell extracts explicit narrative facts from the observed text block and constructs a short original biography', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <div class="wysiwyg grid"><div><p>Amerikanske Clutch spiller rock og hardcore.</p>
+    <p>Bandet blev dannet i Maryland i 1991.</p><aside><p>Danske Clutch spiller metalcore.</p></aside></div></div></article></main>`;
+  const result = await readCopenhellProfile(clutch, html);
+  assert.deepEqual(result.narrative.facts, {
+    country: {value:'Estados Unidos', paragraph:1, rule:'nationality-before-exact-name'},
+    genre: {value:'Rock, Hardcore', paragraph:1, rule:'explicit-controlled-genre-list'},
+    formedYear: {value:'1991', paragraph:2, rule:'explicit-formation-year'},
+  });
+  assert.equal(result.narrative.description, 'Clutch es una banda originaria de Estados Unidos. Su música se encuadra en Rock, Hardcore. La formación se constituyó en 1991.');
+  assert.deepEqual(result.profile,{});
+});
+
+test('Copenhell narrative abstains on ambiguous facts, other named subjects and non-primary prose', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <p>Amerikanske Clutch spiller rock.</p><div class="wysiwyg"><p>Danske Other Band spiller rock.</p>
+    <p>Lyden blander post-hardcore, post-metal og post-rock.</p><p>Bandet blev dannet i 1991.</p><p>Bandet blev dannet i 1992.</p></div></article></main>`;
+  const result = await readCopenhellProfile(clutch,html);
+  assert.deepEqual(result.conflicts,['formedYear','genre']);
+  assert.equal(result.narrative,undefined);
+});
+
+test('Copenhell does not produce a biography using narrative fields conflicting with structured facts', async () => {
+  const { readCopenhellProfile } = require('../copenhell-profile-review');
+  const html = `${canonical(clutch)}<main><article><header><h1>Clutch</h1></header>
+    <dl><dt>Country</dt><dd>France</dd></dl><div class="wysiwyg"><p>Amerikanske Clutch spiller rock.</p></div></article></main>`;
+  const result=await readCopenhellProfile(clutch,html);
+  assert.ok(result.conflicts.includes('country'));
+  assert.equal(result.narrative.facts.country,undefined);
+  assert.equal(result.narrative.description,undefined);
+});

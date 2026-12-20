@@ -13,6 +13,7 @@ import { FestivalEditionHero } from './FestivalEditionHero';
 import { AnnouncedBandList, initialBandListView } from './AnnouncedBandDetail';
 import type { AnnouncedLineup } from './AnnouncedBandDetail';
 import { FestivalNewsPanel } from './FestivalNewsPanel';
+import { PartialFestivalProgramme } from './PartialFestivalProgramme';
 import type { FestivalNews } from './FestivalNewsPanel';
 import { FestivalNewsContext } from '../services/festivalNews';
 import './FestivalProgramme.css';
@@ -94,7 +95,10 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
         </>;
       case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
-      case 'agenda': return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
+      case 'agenda': return announcedLineup?.artists?.some(artist => artist.programme)
+        ? <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`}
+            editionId={config.edicionId} language={language} />
+        : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
       case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : savedNews;
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>

@@ -20,7 +20,12 @@ export interface CatalogArtist {
   url: string;
   profile?: CatalogArtistProfile;
   area?: 'wackinger-village';
+  programme?: CatalogProgramme;
+  sourceType?: 'announcement';
 }
+
+// An assignment is not a set time. It must not be turned into a timed Act.
+export interface CatalogProgramme { date: string; stage?: string; updatedOn: string }
 
 export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
   'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl' | 'imageUrl' | 'thumbnailUrl' | 'logoUrl', string>>;
@@ -45,6 +50,7 @@ export interface CatalogEntry {
   source: string;
   lineup: string;
   lineupWatch?: CatalogLineupWatch;
+  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme }[] };
   heroClip?: boolean;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
@@ -54,6 +60,50 @@ const dateIsValid = (date: string) => {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(parsed.getTime()) &&
     parsed.toISOString().slice(0, 10) === date;
 };
+
+export function readCatalogProgramme(input: unknown, startDate: string, endDate: string): CatalogProgramme | undefined {
+  if (!input || typeof input !== 'object') return;
+  const { date, stage, updatedOn } = input as Partial<CatalogProgramme>;
+  if (typeof date !== 'string' || !dateIsValid(date) || date < startDate || date > endDate ||
+      typeof updatedOn !== 'string' || !dateIsValid(updatedOn) ||
+      (stage !== undefined && (typeof stage !== 'string' || !stage.trim() || stage.length > 100 ||
+        !/^[\p{L}\p{M}\p{N}\s&()+.'’/–-]+$/u.test(stage)))) return;
+  return { date, ...(stage && { stage }), updatedOn };
+}
+
+// An unreadable optional assignment must not invalidate an otherwise valid cartel.
+function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
+  const { posterLineup, ...rest } = entry;
+  const source = 'https://www.leyendasdelrockfestival.com/line-up/';
+  const names = new Set<string>();
+  if (entry.id === 'leyendas-del-rock-2027' && entry.lineup === source &&
+      posterLineup?.source === source && typeof posterLineup.reviewedOn === 'string' &&
+      dateIsValid(posterLineup.reviewedOn) && Array.isArray(posterLineup.artists) &&
+      posterLineup.artists.length > 0 && posterLineup.artists.length <= 600 &&
+      posterLineup.artists.every(artist => {
+        if (!artist || typeof artist.name !== 'string' || !artist.name.trim() || artist.name.length > 150) return false;
+        const key = artist.name.trim().normalize('NFC').toLowerCase();
+        if (names.has(key)) return false;
+        names.add(key);
+        return readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)?.updatedOn === posterLineup.reviewedOn;
+      })) {
+    entry = { ...rest, posterLineup: { source, reviewedOn: posterLineup.reviewedOn,
+      artists: posterLineup.artists.map(artist => ({ name: artist.name,
+        programme: readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)! })) } };
+  } else entry = rest;
+  if (!entry.lineupWatch) return entry;
+  return { ...entry, lineupWatch: { ...entry.lineupWatch, artists: entry.lineupWatch.artists.map(artist => {
+    const { programme, sourceType: _sourceType, ...rest } = artist;
+    const valid = readCatalogProgramme(programme, entry.startDate, entry.endDate);
+    return valid ? { ...rest, programme: valid } : rest;
+  }) } };
+}
+
+// The organiser provides a shared poster, not individual artist pages.
+export function getCatalogArtists(entry?: CatalogEntry): CatalogArtist[] | undefined {
+  if (entry?.lineupWatch) return entry.lineupWatch.artists;
+  return entry?.posterLineup?.artists.map(artist => ({ ...artist, url: entry.posterLineup!.source, sourceType: 'announcement' }));
+}
 
 function isHttps(input: unknown): input is string {
   if (typeof input !== 'string' || input.length > 300) return false;
@@ -162,13 +212,20 @@ export function readFestivalCatalog(input: unknown): CatalogEntry[] | null {
   // Wacken uses a same-page path with a fragment in the official portal.
   // Validate this optional slot independently so other festivals (including
   // older clients) remain usable if Wacken's data is absent or outdated.
-  return isCatalogEntry(record.wacken2027, true) ? [...record.editions, record.wacken2027] : record.editions;
+  return (isCatalogEntry(record.wacken2027, true) ? [...record.editions, record.wacken2027] : record.editions).map(sanitizeProgramme);
 }
 
 function mergeCatalogs(...lists: CatalogEntry[][]) {
   const byId = new Map<string, CatalogEntry>();
   for (const entry of lists.flat()) {
     const previous = byId.get(entry.id);
+    if (previous?.posterLineup && previous.lineup === entry.lineup &&
+        (!entry.posterLineup || entry.posterLineup.reviewedOn < previous.posterLineup.reviewedOn ||
+          (entry.posterLineup.reviewedOn === previous.posterLineup.reviewedOn &&
+            entry.posterLineup.artists.length < previous.posterLineup.artists.length))) {
+      byId.set(entry.id, { ...entry, posterLineup: previous.posterLineup });
+      continue;
+    }
     const savedWatch = previous?.lineupWatch;
     // The pilot never removes an artist because of an incomplete consultation.
     // Keep a newer local roster if the feed briefly serves a previous copy.
@@ -185,7 +242,11 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
         const conflict = stored.spotifyUrl && observed.spotifyUrl && stored.spotifyUrl !== observed.spotifyUrl;
         const profile = { ...(conflict ? {} : stored), ...observed };
         const area = artist.area ?? (old?.name === artist.name ? old?.area : undefined);
-        return { ...artist, ...(area && { area }), profile: Object.keys(profile).length ? profile : undefined };
+        const savedProgramme = old?.name === artist.name ? readCatalogProgramme(old.programme, entry.startDate, entry.endDate) : undefined;
+        const observedProgramme = fresh?.name === artist.name ? readCatalogProgramme(fresh.programme, entry.startDate, entry.endDate) : undefined;
+        const programme = observedProgramme && (!savedProgramme || observedProgramme.updatedOn >= savedProgramme.updatedOn)
+          ? observedProgramme : savedProgramme;
+        return { ...artist, ...(area && { area }), programme, profile: Object.keys(profile).length ? profile : undefined };
       });
       byId.set(entry.id, { ...entry, lineupWatch: { ...roster, artists } });
     } else {

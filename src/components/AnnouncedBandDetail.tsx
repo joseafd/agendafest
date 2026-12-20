@@ -9,7 +9,7 @@ import { BandProfile } from './BandProfile';
 import { ArtistArtwork } from './ArtistArtwork';
 import { BandFollowButton, BandFollowToggle } from './BandFollowButton';
 import { useFollowedBands } from '../services/bandFollowing';
-import type { CatalogArtistProfile } from '../services/festivalCatalog';
+import type { CatalogArtistProfile, CatalogProgramme } from '../services/festivalCatalog';
 import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { artistSearchKey } from '../utils/artistLabels';
@@ -22,12 +22,16 @@ export interface AnnouncedBand {
   source: { type: 'artist' | 'announcement'; url: string };
   profile?: CatalogArtistProfile;
   area?: 'wackinger-village';
+  programme?: CatalogProgramme;
 }
 
+export const formatProgrammeDay = (date: string, language: Language) =>
+  new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'));
+
 const copy = {
-  es: { schedule: 'Horario y escenario aún no disponibles en AgendaFest.', artist: 'Perfil oficial en el festival', announcement: 'Anuncio oficial del cartel' },
-  en: { schedule: 'Set time and stage are not yet available in AgendaFest.', artist: 'Official festival profile', announcement: 'Official lineup announcement' },
-  fr: { schedule: 'Horaire et scène pas encore disponibles dans AgendaFest.', artist: 'Fiche officielle du festival', announcement: 'Annonce officielle de la programmation' },
+  es: { schedule: 'Horario y escenario aún no disponibles en AgendaFest.', timePending: 'Horario pendiente de publicación', artist: 'Perfil oficial en el festival', announcement: 'Anuncio oficial del cartel' },
+  en: { schedule: 'Set time and stage are not yet available in AgendaFest.', timePending: 'Set time not yet published', artist: 'Official festival profile', announcement: 'Official lineup announcement' },
+  fr: { schedule: 'Horaire et scène pas encore disponibles dans AgendaFest.', timePending: 'Horaire non encore publié', artist: 'Fiche officielle du festival', announcement: 'Annonce officielle de la programmation' },
 };
 
 export function AnnouncedBandDetail({ band, festival, editionId, language, onClose }: {
@@ -46,7 +50,9 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
       artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
         directory={directory} artistId={artist?.id} language={language} />}>
       <BandProfile profile={profile} language={language} />
-      <p className="af-band-detail-note">{labels.schedule}</p>
+      <p className="af-band-detail-note">{band.programme
+        ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && ` · ${band.programme.stage}`}<br />{labels.timePending}</>
+        : labels.schedule}</p>
       <BandDetailExternalLink href={url}>
         {labels[type]} <ArrowUpRight size={16} aria-hidden="true" />
       </BandDetailExternalLink>
@@ -121,7 +127,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
             <button type="button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
-              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
+              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}{artist.programme && <small className="af-catalog-artist-area">{formatProgrammeDay(artist.programme.date, language)}{artist.programme.stage && ` · ${artist.programme.stage}`}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>
             {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
               artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}

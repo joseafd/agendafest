@@ -20,6 +20,15 @@ export const FestivalPosterContext = createContext<ReadonlyMap<string, WatchedFe
 export const resurrectionPosterRevision = (image: string) => Number(/\/RF\d{2}[-_]Cartel[-_]Logos[-_]v(\d+)[-_]/i.exec(image)?.[1]) || 0;
 
 const artwork: Record<string, FestivalArtwork> = {
+  'z-live-2027': {
+    image: 'https://zliverock.com/wp-content/uploads/escenarios_zlive_1350_1080-1.jpg',
+    source: 'https://zliverock.com/', kind: 'poster',
+  },
+  'leyendas-del-rock-2027': {
+    image: 'https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/11/Leyendas-Final-Poster-819x1024.png',
+    original: 'https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/12/Leyendas-Final-Poster.png',
+    source: 'https://www.leyendasdelrockfestival.com/line-up/', kind: 'poster',
+  },
   'resurrection-fest-2027': {
     image: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2-1024x576.jpg',
     small: 'https://www.resurrectionfest.es/wp-content/uploads/2026/11/RF27-Cartel-Logos-v7-1920x1080-WEB-16.9-V2-768x432.jpg',

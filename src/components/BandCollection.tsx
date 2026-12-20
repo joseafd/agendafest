@@ -194,11 +194,12 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
   const upcoming = band.appearances.filter(appearance => appearance.upcoming);
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const renderAppearances = (items: LibraryBand['appearances']) => <ul className="af-library-appearances">
-    {items.map(({ reference, config, show }) => <li key={JSON.stringify(reference)}>
+    {items.map(({ reference, config, show, programme }) => <li key={JSON.stringify(reference)}>
       <button type="button" className="af-my-bands-text" onClick={() => onSelectEdition(config.edicionId)}>
         {config.visibleName} · {config.year}<ArrowRight size={15} aria-hidden="true" />
       </button>
-      <small>{show ? `${date.format(new Date(show.day + 'T00:00:00Z'))} · ${show.start}–${show.end} · ${show.stage}` :
+      <small>{show ? `${date.format(new Date(show.day + 'T00:00:00Z'))} · ${show.start}–${show.end} · ${show.stage}` : programme ?
+        `${date.format(new Date(programme.date + 'T00:00:00Z'))}${programme.stage ? ` · ${programme.stage}` : ''}` :
         `${text.festival}: ${date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}`}</small>
     </li>)}
   </ul>;
