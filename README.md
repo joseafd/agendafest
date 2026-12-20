@@ -1,6 +1,6 @@
 # AgendaFest
 
-AgendaFest es una PWA responsive para consultar festivales, line-ups y agendas, marcar artistas favoritos y recibir avisos. Está pensada para funcionar con conexión limitada y mantener una navegación coherente en ordenador y móvil.
+AgendaFest es una aplicación para acompañar al aficionado antes, durante y después de un festival. Sus tres pilares de producto son **Mis festivales**, **Mis bandas** y **Mis amigos**. La PWA responsive actual permite consultar festivales, carteles y agendas y seguir favoritos; la comunidad, los avisos push, la experiencia sin cobertura y las aplicaciones nativas iOS/Android son objetivos pendientes o parciales, no funcionalidades ya verificadas. Véase la [hoja de ruta vigente](docs/HOJA_DE_RUTA.md).
 
 ## Requisitos
 
@@ -88,7 +88,7 @@ La vista de desarrollo consulta el mismo catálogo publicado que la web instalad
 
 **Mis bandas** guarda el seguimiento en este navegador o instalación, separado de los conciertos de Mi agenda. Se usa la identidad del directorio cuando hay una asociación verificable; si falta, se guarda la referencia exacta de la edición y la fuente, sin unir homónimos. Inicio muestra hasta seis bandas y prioriza las altas recientes del catálogo. La lista completa y el explorador buscan por nombre y filtran por próximas ediciones, festival, país de origen y género. Los carteles sin horarios muestran las fechas del festival, no un supuesto día de actuación. El antiguo carrusel de festivales finalizados sale de Inicio; sus ediciones siguen en Explorar → Incluir finalizados.
 
-Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md), el [estado y prioridades](docs/ESTADO.md) y las [decisiones aprobadas](docs/DECISIONES.md).
+Para retomar el proyecto, consulta [AGENTS.md](AGENTS.md), el [estado y prioridades](docs/ESTADO.md), las [decisiones aprobadas](docs/DECISIONES.md) y la [hoja de ruta vigente](docs/HOJA_DE_RUTA.md).
 
 La primera consulta de **Copenhell 2027** corrobora su [programa oficial](https://copenhell.dk/program/) con dos anuncios de la edición principal, ya que el listado no muestra el año. No toma artistas de *When Copenhell Freezes Over*. Las siguientes consultas leen la portada y el programa; si la web cambia de edición o deja de confirmar el programa, se conserva la última copia. La ficha de la banda usa la foto de su tarjeta exacta en el programa; las miniaturas solo se usan si la fuente ofrece una versión ligera. `node importador/copenhell-pilot.js` permite reproducir los anuncios sin guardar datos ni publicar.
 

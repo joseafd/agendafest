@@ -8,7 +8,7 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 ### Producto y arquitectura
 
-1. **Enfoque del producto y entrega final** — *Vigente*
+1. **Enfoque del producto y entrega final** — *Ampliado por decisión 31*
    AgendaFest ayuda a quien asiste al festival a descubrir un festival, seguirlo y organizar su agenda. La entrega final son aplicaciones para iOS y Android; la PWA web es un canal adicional. Principio: máximo rendimiento y mínimo esfuerzo, automatizando la alimentación desde fuentes oficiales y reservando al administrador las excepciones reales.
 
 2. **Separación de entidades de dominio** — *Vigente*
@@ -62,7 +62,7 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 ### Prioridades y colaboración
 
-14. **Secuencia de prioridades vigente** — *Vigente*
+14. **Secuencia de prioridades anterior** — *Sustituida el 20 de diciembre de 2026 por decisión 31*
     Primero se consolida el piloto de seis festivales, la calidad de las identidades y la validación en dispositivos reales (iPhone y Android). No se inicia la beta nativa, no se amplía masivamente el catálogo y no se activan avisos push antes de cerrar el piloto.
 
 15. **Protocolo de colaboración entre asistentes de IA** — *Publicado en `main` (`d52e562`)*
@@ -112,6 +112,13 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 30. **Descubrimiento automático de identificadores** — *20 de diciembre de 2026; aprobado para desarrollo local.* Descubrir QID/MBID por anclas sociales exactas de una aparición elegible (dos plataformas), sin búsquedas por nombre; verificar la entidad y discrepancias antes de emitir propuestas. Reutilizar caché, presupuesto y bloqueo vigentes. Sin consultas programadas ni cambios de datos. Ver [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
 
+31. **Reorientación estratégica y hoja de ruta** — *20 de diciembre de 2026; aprobada para documentación y planificación; implementación por bloques.*
+    - Tres ejes de producto principales: **Mis festivales, Mis bandas y Mis amigos**; comunidad y experiencia compartida son parte del objetivo de beta, no un añadido posterior. Diseñar cuentas, sincronización, relaciones, intereses, asistencia y encuentros en paralelo con la agenda. Localización exclusivamente voluntaria, temporal, revocable y dirigida a personas elegidas. El diseño técnico, proveedores, alcance exacto de beta y costes deberán validarse antes de implementar.
+    - Simplificar fichas: identidad y participación correctas, priorizar fotografía/logo, hasta dos géneros y enlace musical válido; país y redes verificadas cuando existan; biografía breve (2–3 frases), sin exigirla a todos; año de formación descartado como objetivo. No ampliar enriquecimiento ni resolver coincidencias ambiguas sin necesidad y evidencia; mantener código, bloqueos y datos existentes, sin activar el flujo experimental.
+    - Los seis festivales del piloto son referencia de fiabilidad, no límite. Priorizar nuevas ediciones de 2027 con distribución oficial de bandas por día o, mejor, horarios y escenarios; evaluar una primera tanda de 2–3 candidatos. No inventar días, escenarios ni horas, ni confundir una lista diaria con un horario. Ampliación selectiva, no masiva; altas y cambios de monitores requieren bloque aprobado.
+    - La futura monetización se tendrá en cuenta desde el diseño, especialmente enlaces oficiales de entradas compatibles con eventual afiliación o acuerdos (ninguno confirmado). No se activa publicidad, pago, atribución ni comercialización en este bloque documental.
+    - Secuencia, criterios y pendientes en [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md). Sustituye la decisión 14 y los aplazamientos generales de comunidad y ampliación selectiva; no modifica los controles de colaboración o publicación, ni autoriza una beta o despliegue por sí sola.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
@@ -119,10 +126,10 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
 
 - **Contador y orden «Seguidores en AgendaFest»:** registrado como criterio recomendado, sin implementar ni aprobar como entrega activa. No debe depender de la API de seguidores de Spotify ni mostrarse como ceros sin medición real.
-- **Avisos push de bandas favoritas y novedades de festivales seguidos:** aplazados hasta completar la validación de identidades y del piloto (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
-- **Sincronización de favoritos entre dispositivos, agenda utilizable sin cobertura y beta nativa iOS/Android:** aplazados.
-- **Studio remoto, reorganización del histórico, comunidad/experiencia compartida, favicon y promoción:** aplazados.
+- **Avisos push de bandas favoritas y novedades de festivales seguidos:** pendientes de su bloque funcional (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
+- **Sincronización de favoritos, agenda sin cobertura, comunidad/Mis amigos y beta nativa iOS/Android:** objetivos activos de la hoja de ruta; pendientes de diseño, aprobación de bloques y validación, no implementados por la decisión 31.
+- **Studio remoto, reorganización del histórico, favicon y promoción:** aplazados.
 - **Vinculación de Novelists en Resurrection Fest (Viveiro):** pendiente de referencia inequívoca; no aprobada. Los demás casos revisados quedan aprobados únicamente en el alcance de la decisión 20.
 - **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
-- **Ampliación del piloto más allá de los seis festivales actuales:** no autorizada.
+- **Ampliación masiva del catálogo:** no autorizada. La evaluación selectiva de candidatos avanzados de 2027 es una prioridad de la decisión 31; ninguna alta concreta se ejecuta en este bloque.
 - **Activar conciliación de identidades como tarea recurrente:** no autorizado.

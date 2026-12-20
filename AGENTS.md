@@ -2,10 +2,10 @@
 
 ## 1. Objetivo y límites
 
-- Una app para **quien asiste al festival**, en iOS y Android; la PWA es un canal adicional. Máximo rendimiento, mínimo esfuerzo: automatizar la alimentación y reservar la revisión humana para excepciones reales.
+- Una app para **quien asiste al festival**, antes, durante y después, con tres pilares principales: **Mis festivales, Mis bandas y Mis amigos**. iOS y Android son la entrega final; la PWA es un canal adicional. Máximo rendimiento, mínimo esfuerzo: automatizar la alimentación y reservar la revisión humana para excepciones reales. Seguir la [hoja de ruta vigente](docs/HOJA_DE_RUTA.md), que prioriza el valor para el asistente frente al enriquecimiento exhaustivo.
 - Conservar diseño, favoritos y funciones existentes. Separar festival, edición, actuación e identidad de banda; no inventar horarios, fusionar por nombre ni sobrescribir campos bloqueados en Studio. No editar a mano los archivos generados desde Excel ni el catálogo inicial generado.
 - Las fichas comparten una plantilla para todas las ediciones presentes, históricas y futuras. Conservar las vistas específicas de programas con horarios reales. Cuando cambie la plantilla, comprobar ediciones actuales, históricas y una nueva de prueba.
-- No ampliar alcance, cambiar prioridades o iniciar fases aplazadas sin autorización del usuario.
+- No ampliar alcance, cambiar prioridades o iniciar nuevos bloques de implementación sin autorización del usuario. La hoja de ruta permite preparar una ampliación selectiva del catálogo de 2027: los seis festivales originales son referencia de fiabilidad, no límite. No activar servicios externos, monitores o publicar sin la autorización correspondiente.
 
 ## 2. Inicio y trabajo por bloques
 

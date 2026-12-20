@@ -2,6 +2,8 @@
 
 Fecha: 20 de diciembre de 2026. **Primer bloque A aprobado e implementado en develop en modo propuesta local.** No autoriza activar monitores, ampliar el piloto, conciliar identidades recurrentemente ni publicar.
 
+**Estado estratégico vigente (decisión 31):** se conserva este trabajo experimental en develop, pero queda pausada su ampliación. El año de formación deja de ser un objetivo de producto; las biografías serán breves y opcionales. No activar ni publicar el flujo por el hecho de superar CI. Retomar únicamente ante una necesidad funcional demostrada y un bloque aprobado. Los seis festivales son referencia de fiabilidad del piloto, no límite del catálogo general. Véase [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
+
 ## Objetivo y alcance
 
 Completar únicamente campos ausentes y correctamente identificados para las seis ediciones activas. La intervención humana se reserva para conflictos relevantes; falta de información no equivale a error ni obliga a introducirla a mano. Los 696 registros auditados son apariciones, no bandas únicas. La auditoría inicial de fuentes no mide la ficha final combinada.
