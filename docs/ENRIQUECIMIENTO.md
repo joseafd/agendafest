@@ -51,6 +51,20 @@ El mismo comando local admite los HTML como antes. El nuevo lector solo analiza 
 
 El informe etiqueta las nuevas propuestas narrativas como `candidate-review`; distingue bloqueos, conflictos y datos anteriores y usa las equivalencias existentes del usuario. La descripción nunca se añade al catálogo ni a Studio desde esta herramienta. No se confunde una prueba con HTML mínimo reconstruido con una ejecución sobre HTML original. La automatización de consulta y la aplicación de propuestas siguen pendientes de aprobación explícita.
 
+## Tercer bloque: contraste de fuentes abiertas (simulación aprobada)
+
+Se incorpora `reviewOpenMetadata` a `open-metadata.js`, mediante un adaptador aislado del flujo antiguo. No usa su selección por nombre ni SAMPLE, no se conecta a APIs, no escribe caché ni datos. El comando existente admite en cada entrada del manifiesto una propiedad opcional `openMetadata`:
+
+- `musicbrainz`: lista de cero o un objeto artista de respuesta MusicBrainz (id, type Group, relations URL, country, genres, life-span).
+- `wikidata`: lista de cero o una entidad con id y claims (P2003, P2013, P2002, P7085, P495, P136, P571, P2031, P434, P1902).
+- `wikidataLabels`: mapa opcional de entidades de género consultadas por QID, con id coincidente y labels.en.value. Los vocabularios de país y género son acotados, no un catálogo universal.
+
+Se exige HTML oficial validado y referencia exacta a una única ficha existente (no se crean vínculos), al menos dos redes diferentes coincidentes por proveedor, sin conflictos de Spotify, identificadores cruzados o cuentas compartidas en el directorio. La corroboración es evidencia para revisión, no prueba de independencia entre proveedores, ni convierte Spotify heredado en verificado. Se detiene ante resultados múltiples o inválidos. Si todos los campos efectivos ya existen o están protegidos no se procesan fuentes externas. Se conservan datos previos y fuente oficial, no se eligen dos estilos arbitrarios de una lista mayor. Una fecha de inicio de actividad no establece por sí sola el año de formación; si discrepa de la fecha de creación se retiene el resultado para revisar.
+
+El informe opcional `openMetadata` incluye identificadores, enlaces, evidencias por campo, valores discrepantes y estados. Las biografías son frases propias; una contradicción externa puede retener una propuesta narrativa local, nunca promoverla. Las propuestas quedan sin aplicar. La simulación se limita a país, género y biografía; las redes son evidencia de identidad, no nuevas propuestas de enlaces, y no incluye vídeos ni fotos. Adquisición de respuestas originales, selección incremental y caché por identificador con límites de consulta, condiciones de uso y validación de cobertura siguen pendientes; no activar búsquedas ni monitores.
+
+Pruebas: 16/16 del importador, incluidas las cuatro anteriores. CLI en copias guardadas (696 apariciones) con HTML mínimo y entidad Wikidata reconstruidos a partir de evidencias públicas de Brutus, no descargas API originales: dos perfiles sociales coincidentes, país disponible, género y fechas discrepantes, biografía retenida. No se consultó MusicBrainz en directo. Sin cambios de catálogo ni producción.
+
 ## Aceptación y métricas
 
 - 100 % de valores aplicados vinculados a una fuente oficial exacta y con procedencia registrada; cero escrituras en bloqueados/suprimidos, cero fusiones y cero cambios en actuaciones o altas.

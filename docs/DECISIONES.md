@@ -105,6 +105,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 27. **Extracción narrativa y propuestas de biografías de Copenhell** — *20 de diciembre de 2026; aprobada para desarrollo local*
     Leer exclusivamente la descripción de la ficha oficial inequívoca y extraer hechos explícitos para preparar género, país y biografías breves propias. No inventar, copiar prosa promocional ni aplicar automáticamente propuestas; conservar bloqueos, identidad y datos anteriores. Esta fase local usa reglas deterministas y plantillas sin API externa; no autoriza activar monitores o publicar.
 
+28. **Contraste de fuentes abiertas en modo simulación** — *20 de diciembre de 2026; aprobado para desarrollo local*
+    Reutilizar el importador existente; validar candidatos de MusicBrainz y Wikidata para apariciones de Copenhell ya vinculadas, con evidencia de dos redes por fuente, sin considerar referencias cruzadas como independencia. Priorizar información oficial, preservar bloqueos y discrepancias y proponer únicamente datos ausentes, hasta dos géneros y biografía factual. No activar APIs, consultas recurrentes ni aplicar propuestas, no ampliar piloto ni publicar.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
