@@ -1,7 +1,6 @@
 import { resurrection2027 } from '../data/resurrection2027';
 import lineup from '../data/resurrection2027Lineup.json';
 import wordmark from '../assets/resu-wordmark.png';
-import poster from '../assets/resu-2027-hero-poster.jpg';
 import video from '../assets/resu-2027-hero.mp4';
 import type { FestivalEdition } from '../data/festivalData';
 import type { Language } from '../utils/translations';
@@ -52,7 +51,6 @@ export function ResurrectionPreview({ language, onBack, watch, editions = defaul
       country={country}
       venueInfo={festivalWebsite + 'info/'}
       logo={wordmark}
-      heroImage={poster}
       video={video}
       tickets="https://tickets.resurrectionfest.es/es/resurrection-fest-2027"
       announcedLineup={{ artists: announcedBands }}

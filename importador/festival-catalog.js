@@ -247,6 +247,7 @@ function mergeEdition(previous, next, today = new Date().toISOString().slice(0, 
     timezone: next.timezone || current.timezone, genres: next.genres.length ? next.genres : current.genres,
     evidence: { ...current.evidence, ...next.evidence },
     ...(current.lineupWatch && { lineupWatch: current.lineupWatch }),
+    ...(current.heroClip === true && current.heroClipSource && { heroClip: true, heroClipSource: current.heroClipSource }),
   } : next;
   const editions = [...previous.editions.filter(entry => entry.id !== saved.id), saved].sort((a, b) => a.id.localeCompare(b.id));
   if (editions.length > maxEntries) throw new Error('El catálogo ha alcanzado su capacidad configurada.');

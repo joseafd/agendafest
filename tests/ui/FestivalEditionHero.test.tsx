@@ -1,17 +1,26 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FestivalEditionHero } from '../../src/components/FestivalEditionHero';
+import { watchedHeroVideo, festivalHeroLogo } from '../../src/data/festivalEditionPresentation';
 import { resurrection2027 } from '../../src/data/resurrection2027';
 
 function renderHero() {
   return render(<FestivalEditionHero config={resurrection2027.config} country="España" language="es"
-    video="/hero.mp4" poster="/fallback.jpg" followed={false} onFollow={() => {}} />);
+    video="/hero.mp4" logo="/logo.webp" followed={false} onFollow={() => {}} />);
 }
 
 describe('Vídeo de la cabecera de edición', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('solo monta el vídeo al entrar en pantalla y conserva la imagen si falla', () => {
+  it('usa recursos oficiales del piloto y solo acepta clips publicados por el monitor', () => {
+    expect(festivalHeroLogo('graspop-metal-meeting')).toBeTruthy();
+    expect(festivalHeroLogo('wacken-open-air')).toBeTruthy();
+    expect(watchedHeroVideo('wacken-open-air-2027', true)).toContain('/festival-catalog-state/hero-media/wacken-open-air-2027.mp4');
+    expect(watchedHeroVideo('wacken-open-air-2027', 'https://otro.example/video.mp4')).toBeUndefined();
+    expect(watchedHeroVideo('../otro', true)).toBeUndefined();
+  });
+
+  it('solo monta el vídeo al entrar en pantalla y conserva el logotipo si falla', () => {
     let updateVisibility: (visible: boolean) => void = () => { throw new Error('Cabecera no observada'); };
     vi.stubGlobal('matchMedia', () => new EventTarget());
     vi.stubGlobal('IntersectionObserver', class {
@@ -36,7 +45,16 @@ describe('Vídeo de la cabecera de edición', () => {
     expect(resumed.dataset.playing).toBe('false');
     fireEvent.error(resumed);
     expect(container.querySelector('video')).toBeNull();
-    expect(container.querySelector('img')?.getAttribute('src')).toBe('/fallback.jpg');
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/logo.webp');
+    expect(screen.getByRole('heading', { name: resurrection2027.config.festivalName })).toBeTruthy();
+  });
+
+  it('sin clip muestra el logotipo y si falla muestra el nombre', () => {
+    const { container } = render(<FestivalEditionHero config={resurrection2027.config} language="es"
+      logo="/logo.webp" followed={false} onFollow={() => {}} />);
+    expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    fireEvent.error(container.querySelector('img')!);
     expect(screen.getByRole('heading', { name: resurrection2027.config.visibleName })).toBeTruthy();
   });
 
@@ -45,6 +63,6 @@ describe('Vídeo de la cabecera de edición', () => {
     vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: true }));
     const { container } = renderHero();
     expect(container.querySelector('video')).toBeNull();
-    expect(container.querySelector('img')?.getAttribute('src')).toBe('/fallback.jpg');
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/logo.webp');
   });
 });
