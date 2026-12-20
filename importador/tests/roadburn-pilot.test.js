@@ -13,7 +13,7 @@ const announcement = `
 `;
 
 function sourcePage(content, year = 2027) {
-  return async () => ({ body: `<p>April 15–18, ${year}</p>${content}` });
+  return async () => ({ statusCode: 200, body: `<p>April 15–18, ${year}</p>${content}` });
 }
 
 async function useState(t) {
@@ -60,4 +60,51 @@ test('conserva el estado válido si la fuente falla, cambia de edición o devuel
   await assert.rejects(check(sourcePage('')), /cartel reconocible/);
   assert.equal(await fs.readFile(statePath, 'utf8'), before);
   assert.equal((await check(sourcePage(existingAct + newAct))).changes.artists.length, 1);
+});
+
+test('recupera un corte de conexión y un HTTP 503 sin duplicar altas', async t => {
+  const statePath = await useState(t);
+  await checkRoadburn({ statePath, download: sourcePage(existingAct) });
+  const delays = [];
+  let attempts = 0;
+  const result = await checkRoadburn({
+    statePath,
+    wait: async ms => { delays.push(ms); },
+    download: async () => {
+      attempts++;
+      if (attempts === 1) throw new Error('Error de conexión: socket hang up');
+      if (attempts === 2) return { statusCode: 503, body: 'Unavailable' };
+      return sourcePage(existingAct + newAct)();
+    },
+  });
+  assert.equal(attempts, 3);
+  assert.deepEqual(delays, [1000, 3000]);
+  assert.deepEqual(result.changes.artists.map(entry => entry.title), ['New Artist']);
+  assert.deepEqual((await checkRoadburn({ statePath, download: sourcePage(existingAct + newAct) })).changes.artists, []);
+});
+
+test('limita los reintentos y conserva el último estado ante errores persistentes o no transitorios', async t => {
+  const statePath = await useState(t);
+  await checkRoadburn({ statePath, download: sourcePage(existingAct) });
+  const before = await fs.readFile(statePath, 'utf8');
+  let attempts = 0;
+  const wait = async () => {};
+  await assert.rejects(checkRoadburn({ statePath, wait, download: async () => {
+    attempts++;
+    throw new Error('Error de conexión: socket hang up');
+  } }), /socket hang up/);
+  assert.equal(attempts, 3);
+  attempts = 0;
+  await assert.rejects(checkRoadburn({ statePath, wait, download: async () => {
+    attempts++;
+    throw new Error('SSRF / DNS Rebinding bloqueado: IP privada');
+  } }), /SSRF/);
+  assert.equal(attempts, 1);
+  attempts = 0;
+  await assert.rejects(checkRoadburn({ statePath, wait, download: async () => {
+    attempts++;
+    return { statusCode: 403, body: 'Forbidden' };
+  } }), /HTTP 403/);
+  assert.equal(attempts, 1);
+  assert.equal(await fs.readFile(statePath, 'utf8'), before);
 });
