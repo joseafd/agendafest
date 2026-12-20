@@ -54,6 +54,7 @@
 }
 body:has(.af-edition-preview) { background: #fbfcfc; }
 .af-edition-preview .af-edition-hero { margin-top: 10px; }
+.af-edition-preview .af-edition-back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: var(--af-accent); font-size: .92rem; }
 .af-edition-preview .af-edition-map { display: block; max-width: 100%; height: auto; margin-top: 12px; }
 .af-edition-preview :is(a, button, input):focus-visible { outline: 2px solid var(--af-accent); outline-offset: 3px; }
 .af-edition-tabs {

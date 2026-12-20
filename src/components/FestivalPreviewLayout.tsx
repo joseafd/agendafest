@@ -1,5 +1,6 @@
 import { useContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
 import { editionHeroVideo, festivalHeroLogo } from '../data/festivalEditionPresentation';
 import { readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
@@ -117,7 +118,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   };
 
   return <main className="af-programme-palette af-festival-preview af-edition-preview">
-    <button className="af-text-button" type="button" onClick={onBack}><span aria-hidden="true">←</span> {text.back}</button>
+    <button className="af-text-button af-edition-back" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{text.back}</button>
     <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
       video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
       onFollow={() => setFollowed(toggleFollowedFestival(config.festivalId, followingEditions).includes(config.festivalId))} />
