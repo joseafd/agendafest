@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { ArrowRight, ChevronRight, Heart } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
+import { HomeSavedEmpty } from './HomeSavedEmpty';
 import type { FestivalEdition } from '../data/festivalData';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
@@ -40,13 +41,7 @@ export function MyBandsSection(props: MyBandsProps) {
         {text.all}<ChevronRight size={17} aria-hidden="true" />
       </button>}
     </div>
-    {!saved.length ? <div className="af-my-bands-empty">
-      <Heart size={20} aria-hidden="true" />
-      <p>{text.empty}</p>
-      <button type="button" className="af-my-bands-text" onClick={() => props.onView('discover')}>
-        {text.discover}<ArrowRight size={16} aria-hidden="true" />
-      </button>
-    </div> : <Suspense fallback={<p role="status">{text.loading}</p>}>
+    {!saved.length ? <HomeSavedEmpty message={text.empty} action={text.discover} onAction={() => props.onView('discover')} /> : <Suspense fallback={<p role="status">{text.loading}</p>}>
       <BandCollection {...props} saved={saved} />
     </Suspense>}
   </section>;

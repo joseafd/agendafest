@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { FestivalCard } from './FestivalCard';
+import { HomeSavedEmpty } from './HomeSavedEmpty';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { storage } from '../services/storage';
@@ -84,44 +85,10 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
       </div>
 
       {myActiveOrFutureEditions.length === 0 ? (
-        /* Empty State */
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '32px 20px',
-            background: 'var(--af-surface)',
-            border: '1px dashed var(--border-color)',
-            borderRadius: '16px',
-            textAlign: 'center',
-            gap: '16px',
-          }}
-        >
-          <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-            {t(language, 'noSavedFestivals')}
-          </span>
-          <button
-            onClick={onScrollToUpcoming}
-            style={{
-              background: 'var(--af-surface-raised)',
-              border: '1px solid var(--af-border)',
-              color: 'var(--af-accent)',
-              fontSize: '0.8rem',
-              fontWeight: '800',
-              padding: '10px 18px',
-              borderRadius: '999px',
-              cursor: 'pointer',
-              transition: 'background 0.2s',
-            }}
-            className="btn-interactive"
-          >
-            {t(language, 'viewUpcomingFestivals')}
-          </button>
-        </div>
+        <HomeSavedEmpty message={t(language, 'noSavedFestivals')}
+          action={t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
       ) : (
-        <div className="af-home-poster-rail af-home-poster-grid">
+        <div className="af-home-poster-rail af-spotlight-grid">
           {displayedMyFestivals.map(ed => (
             <FestivalCard
               key={ed.config.edicionId}
