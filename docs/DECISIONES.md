@@ -110,6 +110,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 29. **Adquisición incremental del enriquecimiento Copenhell** — *20 de diciembre de 2026; aprobada para desarrollo local.* Separar adquisición de revisión, usar caché persistente por QID/MBID, presupuesto y pausas, sin consultas repetidas, búsquedas por nombre ni aplicación automática de propuestas. Mantener el piloto y las comprobaciones exactas, sin activar monitores ni publicar en producción. Política inicial y límites en [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
 
+30. **Descubrimiento automático de identificadores** — *20 de diciembre de 2026; aprobado para desarrollo local.* Descubrir QID/MBID por anclas sociales exactas de una aparición elegible (dos plataformas), sin búsquedas por nombre; verificar la entidad y discrepancias antes de emitir propuestas. Reutilizar caché, presupuesto y bloqueo vigentes. Sin consultas programadas ni cambios de datos. Ver [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

@@ -37,7 +37,7 @@ function parseMusicBrainz(artist, maxYear) {
   const links=(artist.relations ?? []).map(r=>r?.url?.resource);
   return { source:'MusicBrainz', id:artist.id, url:'https://musicbrainz.org/artist/'+artist.id,
     socials:Object.fromEntries(Object.keys(socialProps).map(f=>[f,profileUrls(f,links)])),
-    spotify:links, country:artist.country ? [artist.country] : [], genre:(artist.genres ?? []).map(g=>g.name),
+    spotify:links, qids:distinct(links.flatMap(link=>{try {const u=new URL(link);return u.protocol==='https:'&&u.hostname==='www.wikidata.org'&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&/^\/wiki\/Q[1-9]\d{0,14}$/.test(u.pathname)?[u.pathname.split('/').pop()]:[];} catch{return [];}})), country:artist.country ? [artist.country] : [], genre:(artist.genres ?? []).map(g=>g.name),
     formedYear:artist['life-span']?.begin ? [year(artist['life-span'].begin,maxYear)] : [] };
 }
 function parseWikidata(entity, labels, maxYear) {
@@ -98,7 +98,7 @@ async function reviewOpenMetadata({appearance, directory, observation, responses
   const spotifyIds=distinct([record.verifiedSpotify,spotifyArtistId(previous.spotifyUrl),spotifyArtistId(official.spotifyUrl),spotifyArtistId(fresh.spotifyUrl)].filter(Boolean));
   if(spotifyIds.length>1) return stop('official-spotify-conflict');
   if(Object.keys(anchors).length<2) return stop('insufficient-social-evidence');
-  if(eligibilityOnly) return {...report,state:'eligible'};
+  if(eligibilityOnly) return {...report,state:'eligible',anchors};
   const mb=responses.musicbrainz ?? [], wd=responses.wikidata ?? [];
   if(!Array.isArray(mb)||!Array.isArray(wd)||mb.length>1||wd.length>1) return stop('ambiguous-provider-results');
   const maxYear=Number(reviewedOn.slice(0,4));
@@ -106,7 +106,7 @@ async function reviewOpenMetadata({appearance, directory, observation, responses
   try { parsed=[...mb.map(v=>parseMusicBrainz(v,maxYear)),...wd.map(v=>parseWikidata(v,responses.wikidataLabels,maxYear))]; }
   catch { return stop('invalid-provider-result'); }
   if(!parsed.length || parsed.some(v=>!v)) return stop('invalid-provider-result');
-  if(mb.length&&wd.length&&parsed[1].mbids.length&&distinct(parsed[1].mbids).some(id=>id!==parsed[0].id)) return stop('cross-provider-id-conflict');
+  if(mb.length&&wd.length&&(parsed[1].mbids.some(id=>id!==parsed[0].id)||parsed[0].qids.some(id=>id!==parsed[1].id))) return stop('cross-provider-id-conflict');
   const externalSpotify=distinct(parsed.flatMap(item=>item.spotify.map(spotifyArtistId).filter(Boolean)));
   if(externalSpotify.length>1||(spotifyIds.length&&externalSpotify.some(id=>id!==spotifyIds[0]))) return stop('provider-spotify-conflict');
   for(const item of parsed) {

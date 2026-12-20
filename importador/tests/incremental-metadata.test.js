@@ -116,3 +116,110 @@ test('endpoints fixed, no arbitrary URLs or name cache keys',()=>{
   assert.match(sourceUrl('musicbrainz',mbid),/^https:\/\/musicbrainz\.org\/ws\/2\/artist\//);
   assert.throws(()=>sourceUrl('wikidata','Brutus'));
 });
+
+const {discoveryQuery}=require('../metadata-discovery');
+const autoManifest=[{url:appearance.url,html}];
+function discoveryTransport({wdIds=['Q123'],mbIds=[mbid],wdEntity=wd(),mbEntity=mb,fail=null}={}) {
+  return async url=>{
+    if(url.includes('query.wikidata.org')) {
+      if(fail==='wdqs') return {status:429,retryAfter:'86400'};
+      return {status:200,body:{results:{bindings:wdIds.map(id=>({item:{type:'uri',value:'http://www.wikidata.org/entity/'+id}}))}}};
+    }
+    if(url.includes('/ws/2/url?')) return {status:200,body:{'url-list':['https://www.instagram.com/exampleband/','https://facebook.com/exampleband'].map(resource=>({resource,relations:mbIds.map(id=>({'target-type':'artist',artist:{id}}))}))}};
+    if(url.includes('/ws/2/artist/')) return {status:200,body:mbEntity};
+    return {status:200,body:{entities:{Q123:wdEntity}}};
+  };
+}
+test('automatic exact discovery, full corroboration, no repeat requests',async t=>{
+  const f=await fixture(t),transport=discoveryTransport();
+  const first=await f.run({manifest:autoManifest,transport}),second=await f.run({manifest:autoManifest,transport});
+  assert.equal(first.metrics.requests,4);
+  assert.equal(second.metrics.requests,0);
+  assert.equal(second.metrics.cacheHits,4);
+  assert.deepEqual(first.status[0].discoveredIdentifiers,{wikidata:'Q123',musicbrainz:mbid});
+  assert.equal(first.status[0].state,'ready-for-review');
+  assert.deepEqual(first.manifest,second.manifest);
+  assert.equal(Object.keys((await loadCache(f.data.cacheFile)).discoveries).length,2);
+});
+test('ambiguous discovery does not select or fetch a candidate for that provider',async t=>{
+  const f=await fixture(t),calls=[];
+  const base=discoveryTransport({wdIds:['Q123','Q456']});
+  const result=await f.run({manifest:autoManifest,transport:async url=>{calls.push(url);return base(url);}});
+  assert.equal(result.status[0].discovery.find(x=>x.provider==='wikidata').state,'ambiguous');
+  assert.equal(result.status[0].state,'incomplete');
+  assert.equal(Object.hasOwn(result.manifest[0],'openMetadata'),false);
+  assert.ok(calls.every(url=>!url.includes('Special:EntityData')));
+});
+test('negative discovery cached; a corroborated single provider can be reviewed',async t=>{
+  const f=await fixture(t),transport=discoveryTransport({wdIds:[],mbIds:[mbid]});
+  const first=await f.run({manifest:autoManifest,transport}),second=await f.run({manifest:autoManifest,transport});
+  assert.equal(first.metrics.requests,3);
+  assert.deepEqual(first.status[0].discoveredIdentifiers,{musicbrainz:mbid});
+  assert.equal(second.metrics.negativeHits,1);
+  assert.equal(second.metrics.requests,0);
+});
+test('two absent discovery results are explicit not-found, no entity request',async t=>{
+  const f=await fixture(t),result=await f.run({manifest:autoManifest,transport:discoveryTransport({wdIds:[],mbIds:[]})});
+  assert.equal(result.metrics.requests,2);
+  assert.equal(result.status[0].state,'no-identifiers');
+  assert.equal(Object.hasOwn(result.manifest[0],'openMetadata'),false);
+});
+test('discovery and entity lookups consume same incremental budget',async t=>{
+  const f=await fixture(t),transport=discoveryTransport();
+  for(let i=0;i<3;i++) {
+    const result=await f.run({manifest:autoManifest,transport,maxRequests:1});
+    assert.equal(result.metrics.requests,1);
+    assert.equal(result.status[0].state,'incomplete');
+  }
+  const last=await f.run({manifest:autoManifest,transport,maxRequests:1});
+  assert.equal(last.metrics.requests,1);
+  assert.equal(last.status[0].state,'ready-for-review');
+});
+test('provider cooldown shared by discovery and direct entity lookup',async t=>{
+  const f=await fixture(t),result=await f.run({manifest:autoManifest,transport:discoveryTransport({fail:'wdqs'})});
+  assert.equal(result.status[0].state,'incomplete');
+  assert.equal(result.metrics.failures,1);
+  const retry=await f.run();
+  assert.equal(retry.metrics.requests,0);
+  assert.equal(retry.status[0].state,'incomplete');
+});
+test('discovery candidate with social mismatch withheld',async t=>{
+  const f=await fixture(t),entity=wd();
+  entity.claims.P2003=[claim('anotherband')];
+  const result=await f.run({manifest:autoManifest,transport:discoveryTransport({wdEntity:entity})});
+  assert.equal(result.status[0].state,'incomplete');
+  assert.equal(Object.hasOwn(result.status[0],'discoveredIdentifiers'),false);
+  assert.equal(Object.hasOwn(result.manifest[0],'openMetadata'),false);
+});
+test('provider cross-ID contradiction withheld',async t=>{
+  const f=await fixture(t),entity=wd();
+  entity.claims.P434=[claim('00000000-0000-0000-0000-000000000001')];
+  const result=await f.run({manifest:autoManifest,transport:discoveryTransport({wdEntity:entity})});
+  assert.equal(result.status[0].state,'incomplete');
+  assert.equal(result.status[0].reason,'cross-provider-id-conflict');
+});
+test('MusicBrainz lookup requires two distinct platform matches; rejects foreign resource',()=>{
+  const query=discoveryQuery('musicbrainz',{instagramUrl:'https://instagram.com/exampleband',facebookUrl:'https://facebook.com/exampleband'});
+  const relation={'target-type':'artist',artist:{id:mbid}};
+  assert.deepEqual(query.extract({'url-list':[{'resource':'https://instagram.com/exampleband',relations:[relation,relation]}]}),[]);
+  assert.throws(()=>query.extract({'url-list':[{'resource':'https://instagram.com/otherband',relations:[relation]}]}));
+});
+test('discovery has fixed hosts and exact handles, no names or arbitrary query',()=>{
+  const query=discoveryQuery('wikidata',{instagramUrl:'https://instagram.com/exampleband',facebookUrl:'https://facebook.com/exampleband'});
+  assert.equal(new URL(query.url).hostname,'query.wikidata.org');
+  assert.match(new URL(query.url).searchParams.get('query'),/wdt:P2003 "exampleband"/);
+  assert.match(new URL(query.url).searchParams.get('query'),/wdt:P2013 "exampleband"/);
+  assert.equal(discoveryQuery('wikidata',{instagramUrl:'https://instagram.com/exampleband',facebookUrl:'https://evil.example/x'}),null);
+});
+test('automatic mode cache-only and gate invalid official data never call APIs',async t=>{
+  const f=await fixture(t);
+  assert.equal((await f.run({manifest:autoManifest,fetchEnabled:false})).metrics.requests,0);
+  assert.equal((await f.run({manifest:[{url:appearance.url,html:'<html>invalid</html>'}]})).metrics.requests,0);
+  assert.equal(f.calls.length,0);
+});
+test('MusicBrainz Wikidata link contradiction also withholds automatic result',async t=>{
+  const f=await fixture(t),entity={...mb,relations:[...mb.relations,{url:{resource:'https://www.wikidata.org/wiki/Q456'}}]};
+  const result=await f.run({manifest:autoManifest,transport:discoveryTransport({mbEntity:entity})});
+  assert.equal(result.status[0].state,'incomplete');
+  assert.equal(result.status[0].reason,'cross-provider-id-conflict');
+});

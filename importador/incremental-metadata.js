@@ -5,6 +5,7 @@ const { randomUUID } = require('node:crypto');
 const { setTimeout: sleep } = require('node:timers/promises');
 const { readCopenhellProfile } = require('./copenhell-profile-review');
 const { reviewOpenMetadata } = require('./open-metadata-review');
+const { discoveryQuery, validDiscoveryEntry } = require('./metadata-discovery');
 
 const DAY = 86_400_000;
 const LIMIT = 2 * 1024 * 1024;
@@ -64,6 +65,7 @@ async function loadCache(file) {
   }
   if (raw?.version !== 1 || !record(raw.entries) || !record(raw.cooldowns) || !Number.isSafeInteger(raw.lastRequestAt) || raw.lastRequestAt<0 ||
       Object.entries(raw.entries).some(([k,v])=>!validateCached(k,v)) ||
+      (raw.discoveries!==undefined && (!record(raw.discoveries)||Object.entries(raw.discoveries).some(([k,v])=>!validDiscoveryEntry(k,v,policy)))) ||
       Object.entries(raw.cooldowns).some(([k,v])=>!providers.includes(k)||!Number.isSafeInteger(v)||v<0)) {
     throw new Error('Formato de caché no válido; se conserva sin sobrescribir');
   }
@@ -71,7 +73,7 @@ async function loadCache(file) {
 }
 async function saveCache(file, cache, now) {
   // Remove only long-expired entries; never discard unexpired evidence to make space.
-  for (const [k,v] of Object.entries(cache.entries)) if (v.expiresAt < now-90*DAY) delete cache.entries[k];
+  for (const table of [cache.entries,cache.discoveries??{}]) for (const [k,v] of Object.entries(table)) if (v.expiresAt < now-90*DAY) delete table[k];
   const body = JSON.stringify(cache);
   if (Buffer.byteLength(body)>CACHE_LIMIT) throw new Error('Caché llena; no se sustituye el archivo anterior');
   const temp = file+'.'+randomUUID()+'.tmp';
@@ -123,9 +125,8 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
   for (const entry of manifest) {
     const matches=appearances.filter(a=>a.edition==='copenhell-2027'&&a.url===entry?.url);
     if (matches.length!==1 || selected.has(entry.url) || typeof entry.html!=='string' || Buffer.byteLength(entry.html)>LIMIT ||
-        !record(entry.identifiers) || Object.keys(entry.identifiers).some(k=>!providers.includes(k)) ||
-        !Object.keys(entry.identifiers).length || Object.hasOwn(entry,'openMetadata')) throw new Error('Manifiesto de adquisición no válido');
-    const ids=Object.entries(entry.identifiers).map(([p,id])=>keyFor(p,id));
+        (entry.identifiers!==undefined && (!record(entry.identifiers)||Object.keys(entry.identifiers).some(k=>!providers.includes(k)))) || Object.hasOwn(entry,'openMetadata')) throw new Error('Manifiesto de adquisición no válido');
+    const ids=Object.entries(entry.identifiers??{}).map(([p,id])=>keyFor(p,id));
     selected.set(entry.url,{appearance:matches[0],entry,ids});
   }
   // Acquire the lock before loading the cache to avoid concurrent writer races.
@@ -138,13 +139,15 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
   }
   try {
     const cache=await loadCache(cacheFile);
+    cache.discoveries??={};
     if (cache.lastRequestAt>now()) throw new Error('Reloj anterior al último intento; no se realizan consultas');
     const metrics={requests:0, cacheHits:0, negativeHits:0, deferred:0, failures:0, bytes:0};
     const results=[];
     let nextAt=cache.lastRequestAt+INTERVAL;
-    async function get(key) {
+    async function get(key,discovery=null) {
       const [provider,id]=key.split(':');
-      const existing=own(cache.entries,key), at=now();
+      const table=discovery?cache.discoveries:cache.entries;
+      const existing=own(table,key), at=now();
       if(existing && existing.fetchedAt<=at && at<existing.expiresAt) {
         metrics[existing.state==='success'?'cacheHits':'negativeHits']++;
         return {...existing,from:'cache'};
@@ -160,17 +163,17 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
       await saveCache(cacheFile,cache,now());
       let result;
       try {
-        result=await transport(sourceUrl(provider,id),userAgent);
+        result=await transport(discovery?discovery.url:sourceUrl(provider,id),userAgent);
         if(result.status>=200&&result.status<300) {
-          const value=extract(provider,id,result.body);
+          const value=discovery?{ids:discovery.extract(result.body)}:extract(provider,id,result.body);
           const size=Buffer.byteLength(JSON.stringify(value));
           if(size>LIMIT) throw new Error('Respuesta demasiado grande');
           metrics.bytes+=size;
           const timestamp=now();
-          cache.entries[key]={state:'success',value,fetchedAt:timestamp,expiresAt:timestamp+policy.success};
-        } else if(result.status===404) {
+          table[key]=discovery&&!value.ids.length?{state:'absent',fetchedAt:timestamp,expiresAt:timestamp+policy.absent}:{state:'success',value,fetchedAt:timestamp,expiresAt:timestamp+policy.success};
+        } else if(result.status===404&&(!discovery||provider==='musicbrainz')) {
           const timestamp=now();
-          cache.entries[key]={state:'absent',fetchedAt:timestamp,expiresAt:timestamp+policy.absent};
+          table[key]={state:'absent',fetchedAt:timestamp,expiresAt:timestamp+policy.absent};
         } else throw new Error('HTTP '+result.status);
       } catch {
         const timestamp=now();
@@ -181,7 +184,7 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
         return {state:'unavailable',reason:blocked?'provider-blocked':'provider-error',retryAt:cache.cooldowns[provider]};
       } finally { nextAt=now()+INTERVAL; }
       await saveCache(cacheFile,cache,now());
-      return {...cache.entries[key],from:'network'};
+      return {...table[key],from:'network'};
     }
 
     for(const {appearance,entry,ids} of selected.values()) {
@@ -198,13 +201,30 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
       };
       if(gate.state==='eligible') {
         let complete=true;
-        for(const key of ids.sort()) {
+        const automaticallyDiscover=ids.length===0;
+        const resolvedIds=[...ids];
+        if(automaticallyDiscover) {
+          status.discovery=[];
+          for(const provider of providers) {
+            const query=discoveryQuery(provider,gate.anchors);
+            if(!query) {status.discovery.push({provider,state:'unsupported-anchors'}); continue;}
+            const result=await get(query.key,query);
+            const {value,...metadata}=result;
+            const candidates=value?.ids??[];
+            const state=result.state==='success'?(candidates.length===1?'candidate':'ambiguous'):result.state;
+            status.discovery.push({provider,...metadata,state,candidates});
+            if(state==='candidate') resolvedIds.push(keyFor(provider,candidates[0]));
+            else if(state!=='absent') complete=false;
+          }
+        }
+        for(const key of resolvedIds.sort()) {
           const result=await lookup(key);
           const provider=key.split(':')[0];
           if (result.state!=='success') {complete=false;continue;}
           responses[provider]=[result.value];
           // Avoid additional entity lookups unless the first provider response corroborates this band.
           const single=await reviewOpenMetadata({appearance,directory,observation,reviewedOn,responses:{[provider]:[result.value]}});
+          if(automaticallyDiscover&&single.state!=='reviewed') {complete=false;status.reason=single.reason;}
           if(provider==='wikidata' && single.state==='reviewed') for(const id of genreIds(result.value)) {
             const label=await lookup(keyFor('wikidata',id));
             if(label.state!=='success') complete=false;
@@ -213,11 +233,16 @@ async function acquireMetadata({ appearances, directory, manifest, reviewedOn, c
         }
         // Never promote partial/failed refreshes to evidence. Keep previous valid cache,
         // but do not use expired responses in the new report.
-        if(complete) {
+        if(automaticallyDiscover&&complete&&resolvedIds.length) {
+          const check=await reviewOpenMetadata({appearance,directory,observation,reviewedOn,responses:{...responses,wikidataLabels:labels}});
+          if(check.state!=='reviewed') {complete=false;status.reason=check.reason;}
+          else status.discoveredIdentifiers=Object.fromEntries(resolvedIds.map(key=>key.split(':')));
+        }
+        if(complete&&resolvedIds.length) {
           responses.wikidataLabels=labels;
           fixture.openMetadata=responses;
           status.state='ready-for-review';
-        } else status.state='incomplete';
+        } else status.state=complete?'no-identifiers':'incomplete';
       }
       results.push({fixture,status});
     }
