@@ -64,3 +64,21 @@ it('resuelve identificadores retirados y redirecciones encadenadas sin perder fa
   toggleFollowedBand({ kind: 'announced', editionId: hellfest.id, ...hellfest.lineupWatch!.artists[0] }, dir, id);
   expect(readFollowedBands().map(entry => entry.reference)).toEqual([other]);
 });
+
+it('un marcador de enlace heredado no oculta un enlace oficial válido ni altera los bloqueos', () => {
+  const artist = {
+    id: 'af-legacy', name: 'Alpha', sources: [], scheduled: [],
+    fields: { tiktokUrl: '124', officialWebsite: '124', xUrl: '124', youtubeUrl: null },
+    locked: ['xUrl', 'youtubeUrl'] as ('xUrl' | 'youtubeUrl')[],
+  };
+  const official = {
+    tiktokUrl: 'https://www.tiktok.com/@alpha',
+    officialWebsite: 'https://alpha.example/',
+    xUrl: 'https://x.com/alpha',
+    youtubeUrl: 'https://www.youtube.com/@alpha',
+  };
+  expect(applyArtistProfile(official, artist, true)).toEqual({
+    tiktokUrl: official.tiktokUrl, officialWebsite: official.officialWebsite, xUrl: '124',
+  });
+  expect(applyArtistProfile({}, artist, true)).toEqual({ xUrl: '124' });
+});
