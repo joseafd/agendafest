@@ -31,6 +31,17 @@ describe('Mis bandas', () => {
   beforeEach(() => vi.setSystemTime(new Date(2026, 11, 11, 12, 0)));
   afterEach(() => vi.useRealTimers());
 
+  it('abre Mis bandas y Explorar bandas directamente desde el menú principal', async () => {
+    openHome();
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Mis bandas', exact: true }));
+    expect(await screen.findByRole('heading', { name: 'Mis bandas' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a Inicio' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Explorar bandas', exact: true }));
+    expect(await screen.findByRole('searchbox', { name: 'Buscar banda' })).toBeTruthy();
+  });
+
   it('guarda una banda sin horarios y la reconoce desde otro festival, sin guardar una actuación', async () => {
     const ref = render(<AnnouncedBandDetail band={{ name: resuCalva.name, source: { type: 'announcement', url: resuCalva.source } }}
       festival="Resurrection Fest EG · 2027" editionId="resurrection-fest-2027" language="es" onClose={() => {}} />);

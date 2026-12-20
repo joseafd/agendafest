@@ -558,7 +558,7 @@ body {
   z-index: 9999;
   display: flex;
   justify-content: flex-end;
-  background: rgba(5, 6, 8, 0.82);
+  background: rgba(10, 32, 35, .58);
 }
 
 .af-drawer {
@@ -575,14 +575,17 @@ body {
 .af-drawer-header h2 {
   margin: 3px 0 0;
   font-family: var(--font-display);
-  font-size: 2rem;
-  text-transform: uppercase;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-transform: none;
 }
+.af-drawer-header .af-icon-button { flex: 0 0 44px; }
 
 .af-drawer-actions {
-  margin-top: 26px;
+  margin-top: 16px;
   display: flex;
   flex: 1;
+  min-height: 0;
   flex-direction: column;
   gap: 4px;
   overflow-y: auto;
@@ -601,15 +604,16 @@ body {
   background: transparent;
   cursor: pointer;
   text-align: left;
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: .95rem;
+  font-weight: 650;
+  flex-shrink: 0;
 }
 
 .af-drawer-action:hover { background: var(--af-surface-raised); }
-.af-drawer-action > svg { color: var(--af-text-secondary); }
+.af-drawer-action-icon { display: grid; place-items: center; flex: 0 0 26px; color: var(--af-accent); }
 .af-menu-bolt { width: 18px; height: 22px; object-fit: contain; }
 .af-language-icon { width: 19px; text-align: center; }
-.af-drawer-separator { height: 1px; margin: 10px 0; background: var(--af-border); }
+.af-drawer-separator { flex: 0 0 1px; height: 1px; margin: 10px 0; background: var(--af-border); }
 .af-drawer-footer { margin: 18px 0 0; color: var(--af-text-muted); text-align: center; font-size: 0.65rem; }
 
 @media (min-width: 700px) {
@@ -1058,3 +1062,7 @@ input:checked + .slider:before {
   font-weight: 800;
   animation: pulseYellow 1.5s infinite ease-in-out;
 }
+
+.af-app-loading { display: grid; min-height: 100dvh; place-items: center; background: #fbfcfc; color: #075e64; }
+.af-app-loading-content { display: grid; justify-items: center; gap: 14px; }
+.af-app-loading-bolt { width: 36px; aspect-ratio: 280 / 432; background: #075e64; clip-path: polygon(57.1429% 0, 0 55.5556%, 42.8571% 55.5556%, 42.8571% 100%, 100% 44.4444%, 57.1429% 44.4444%); }

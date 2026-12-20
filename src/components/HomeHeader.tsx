@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Calendar,
+  CalendarDays,
+  Heart,
+  Music,
+  Ticket,
   Info,
   Menu,
   Newspaper,
@@ -21,6 +24,7 @@ interface HomeHeaderProps {
   onOpenPwaGuide: () => void;
   onScrollToSection: (sectionId: string) => void;
   onFocusSearch: () => void;
+  onOpenBands: (view: 'saved' | 'discover') => void;
   onOpenQuickAgenda: () => void;
   onOpenLastNews: () => void;
   onOpenCredits: () => void;
@@ -34,7 +38,7 @@ interface MenuActionProps {
 
 const MenuAction: React.FC<MenuActionProps> = ({ icon, label, onClick }) => (
   <button className="af-drawer-action" onClick={onClick}>
-    {icon}
+    <span className="af-drawer-action-icon" aria-hidden="true">{icon}</span>
     <span>{label}</span>
   </button>
 );
@@ -45,11 +49,38 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   onOpenPwaGuide,
   onScrollToSection,
   onFocusSearch,
+  onOpenBands,
   onOpenQuickAgenda,
   onOpenLastNews,
   onOpenCredits,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (isMenuOpen) closeButton.current?.focus(); }, [isMenuOpen]);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    menuButton.current?.focus();
+  };
+  const handleDrawerKeys = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') { event.preventDefault(); closeMenu(); }
+    if (event.key !== 'Tab') return;
+    const buttons = drawer.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])');
+    if (!buttons?.length) return;
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  };
+  const menuCopy = language === 'es'
+    ? { open: 'Abrir menú', close: 'Cerrar menú', festivals: 'Explorar festivales', artists: 'Explorar bandas', savedArtists: 'Mis bandas' }
+    : language === 'en'
+      ? { open: 'Open menu', close: 'Close menu', festivals: 'Explore festivals', artists: 'Explore artists', savedArtists: 'My artists' }
+      : { open: 'Ouvrir le menu', close: 'Fermer le menu', festivals: 'Explorer les festivals', artists: 'Explorer les groupes', savedArtists: 'Mes groupes' };
 
   const cycleLanguage = () => {
     if (language === 'es') onChangeLanguage('en');
@@ -58,7 +89,7 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
   };
 
   const handleMenuClick = (action: () => void) => {
-    setIsMenuOpen(false);
+    closeMenu();
     action();
   };
 
@@ -84,43 +115,36 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             <Smartphone size={17} />
             <span>{language === 'es' ? 'Instalar' : language === 'en' ? 'Install' : 'Installer'}</span>
           </button>
-          <button className="af-icon-button" onClick={() => setIsMenuOpen(true)} aria-label="Abrir menú">
+          <button ref={menuButton} className="af-icon-button" onClick={() => setIsMenuOpen(true)} aria-label={menuCopy.open} aria-expanded={isMenuOpen} aria-haspopup="dialog">
             <Menu size={20} />
           </button>
         </div>
       </div>
 
       {isMenuOpen && (
-        <div className="af-drawer-overlay" onClick={() => setIsMenuOpen(false)}>
-          <aside className="af-drawer" onClick={(event) => event.stopPropagation()} aria-label={t(language, 'menuTitle')}>
+        <div className="af-drawer-overlay" onClick={closeMenu}>
+          <aside ref={drawer} role="dialog" aria-modal="true" className="af-drawer" onClick={(event) => event.stopPropagation()} onKeyDown={handleDrawerKeys} aria-label={t(language, 'menuTitle')}>
             <div className="af-drawer-header">
-              <div>
-                <span className="af-kicker">AGENDAFEST</span>
-                <h2>{t(language, 'menuTitle')}</h2>
-              </div>
-              <button className="af-icon-button" onClick={() => setIsMenuOpen(false)} aria-label="Cerrar menú">
+              <h2>{t(language, 'menuTitle')}</h2>
+              <button ref={closeButton} className="af-icon-button" onClick={closeMenu} aria-label={menuCopy.close}>
                 <X size={20} />
               </button>
             </div>
 
             <div className="af-drawer-actions">
+              <MenuAction icon={<Search size={20} />} label={menuCopy.festivals}
+                onClick={() => handleMenuClick(onFocusSearch)} />
+              <MenuAction icon={<Music size={20} />} label={menuCopy.artists}
+                onClick={() => handleMenuClick(() => onOpenBands('discover'))} />
+              <div className="af-drawer-separator" />
+              <MenuAction icon={<Ticket size={20} />} label={t(language, 'myFestivals')}
+                onClick={() => handleMenuClick(() => onScrollToSection('my-festivals-section'))} />
+              <MenuAction icon={<Heart size={20} />} label={menuCopy.savedArtists}
+                onClick={() => handleMenuClick(() => onOpenBands('saved'))} />
+              <MenuAction icon={<CalendarDays size={20} />} label={t(language, 'createYourAgenda')}
+                onClick={() => handleMenuClick(onOpenQuickAgenda)} />
               <MenuAction
-                icon={<Calendar size={19} />}
-                label={t(language, 'myFestivals')}
-                onClick={() => handleMenuClick(() => onScrollToSection('my-festivals-section'))}
-              />
-              <MenuAction
-                icon={<Calendar size={19} />}
-                label={t(language, 'createYourAgenda')}
-                onClick={() => handleMenuClick(onOpenQuickAgenda)}
-              />
-              <MenuAction
-                icon={<Search size={19} />}
-                label={language === 'es' ? 'Buscar' : language === 'en' ? 'Search' : 'Rechercher'}
-                onClick={() => handleMenuClick(onFocusSearch)}
-              />
-              <MenuAction
-                icon={<Newspaper size={19} />}
+                icon={<Newspaper size={20} />}
                 label={language === 'es' ? 'Noticias' : language === 'en' ? 'News' : 'Actualités'}
                 onClick={() => handleMenuClick(onOpenLastNews)}
               />
@@ -128,12 +152,12 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
               <div className="af-drawer-separator" />
 
               <MenuAction
-                icon={<Smartphone size={19} />}
+                icon={<Smartphone size={20} />}
                 label={language === 'es' ? 'Instalar app' : language === 'en' ? 'Install app' : 'Installer l’app'}
                 onClick={() => handleMenuClick(onOpenPwaGuide)}
               />
               <MenuAction
-                icon={<Share2 size={19} />}
+                icon={<Share2 size={20} />}
                 label={language === 'es' ? 'Compartir' : language === 'en' ? 'Share' : 'Partager'}
                 onClick={() => handleMenuClick(() => {
                   void platform.share({
@@ -149,12 +173,12 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
               />
               <MenuAction icon={<LanguageFlag language={language} />} label={languageLabel} onClick={cycleLanguage} />
               <MenuAction
-                icon={<Send size={19} />}
+                icon={<Send size={20} />}
                 label={t(language, 'suggestions')}
                 onClick={() => handleMenuClick(() => platform.openExternalUrl('mailto:joseafd@gmail.com?subject=AgendaFest%20Sugerencia'))}
               />
               <MenuAction
-                icon={<Info size={19} />}
+                icon={<Info size={20} />}
                 label={language === 'es' ? 'Créditos' : language === 'en' ? 'Credits' : 'Crédits'}
                 onClick={() => handleMenuClick(onOpenCredits)}
               />

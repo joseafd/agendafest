@@ -244,6 +244,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           onOpenPwaGuide={() => setIsPwaOpen(true)}
           onScrollToSection={handleScrollToSection}
           onFocusSearch={handleFocusSearch}
+          onOpenBands={setBandView}
           onOpenQuickAgenda={handleOpenAgenda}
           onOpenLastNews={handleOpenNews}
           onOpenCredits={() => setIsCreditsOpen(true)}

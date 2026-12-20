@@ -34,22 +34,11 @@ const FestivalDashboard = lazy(() => import('./components/FestivalDashboard').th
   default: module.FestivalDashboard,
 })));
 
-const LoadingScreen = () => (
-  <div
-    className="app-container"
-    role="status"
-    aria-live="polite"
-    style={{
-      display: 'grid',
-      minHeight: '100dvh',
-      placeItems: 'center',
-      background: '#08090d',
-      color: '#ffffff',
-    }}
-  >
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '14px' }}>
-      <img src="./icon.svg" alt="" width="72" height="72" />
-      <strong style={{ letterSpacing: '1.5px' }}>Cargando AgendaFest…</strong>
+const LoadingScreen = ({ language }: { language: Language }) => (
+  <div className="app-container af-app-loading" role="status" aria-live="polite">
+    <div className="af-app-loading-content">
+      <span className="af-app-loading-bolt" aria-hidden="true" />
+      <strong>{language === 'es' ? 'Cargando AgendaFest…' : language === 'en' ? 'Loading AgendaFest…' : 'Chargement d’AgendaFest…'}</strong>
     </div>
   </div>
 );
@@ -160,14 +149,14 @@ export default function App() {
   }
 
   if (!agendaFestData) {
-    return <LoadingScreen />;
+    return <LoadingScreen language={language} />;
   }
 
   const editionsList = Object.values(allEditions);
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
       <FavoriteReminderManager editions={editionsList} language={language} />
-      <Suspense fallback={<LoadingScreen />}>{page}</Suspense>
+      <Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense>
     </FestivalPosterContext.Provider></FestivalNewsContext.Provider>
   );
 
