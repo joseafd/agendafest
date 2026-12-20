@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
-import { editionTicketPage } from '../data/festivalEditionPresentation';
+import { editionTicketPage, watchedHeroVideo } from '../data/festivalEditionPresentation';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
 import type { Language } from '../utils/translations';
@@ -36,7 +36,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
       place={[entry.locality, entry.region].filter(Boolean).join(', ')} country={country} website={entry.source}
       venuePlace={[entry.venue, entry.locality, entry.region].filter(Boolean).join(' · ')} venueInfo={entry.evidence.location}
-      tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
+      video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
       announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={{ status: watch ? 'ready' : catalogStatus }}
       venueDetails={<details className="af-catalog-sources">
         <summary>{labels.sources}</summary>

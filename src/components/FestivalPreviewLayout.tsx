@@ -1,8 +1,7 @@
 import { useContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
-import { useFestivalArtworkCandidates } from '../data/festivalArtwork';
-import { editionHeroVideo } from '../data/festivalEditionPresentation';
+import { editionHeroVideo, festivalHeroLogo } from '../data/festivalEditionPresentation';
 import { readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { festivalStartInstant } from '../utils/festivalCountdown';
@@ -57,7 +56,6 @@ interface FestivalPreviewLayoutProps {
   news?: FestivalNews;
   tickets?: string;
   logo?: string;
-  heroImage?: string;
   video?: string;
   artworkFallback?: ReactNode;
   posterExtra?: ReactNode;
@@ -68,16 +66,14 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  savedNews, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, heroImage, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
+  savedNews, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.length ? editions : [{ config, days: [], stages: [], noticias: [] }];
   const [section, setSection] = useState(() => initialSection ?? readFestivalSection(config.edicionId));
   const [followed, setFollowed] = useState(() => readFollowedFestivals(followingEditions).includes(config.festivalId));
   const [bandView, setBandView] = useState(initialBandListView);
-  const artwork = useFestivalArtworkCandidates(config.edicionId, config.cartel);
   const officialNews = useContext(FestivalNewsContext).get(config.edicionId);
-  const background = heroImage ?? (artwork[0]?.small ?? artwork[0]?.image);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
     .sort((a, b) => b.config.year - a.config.year);
   const start = festivalStartInstant(config.startDate, config.timezone);
@@ -122,8 +118,8 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
 
   return <main className="af-programme-palette af-festival-preview af-edition-preview">
     <button className="af-text-button" type="button" onClick={onBack}><span aria-hidden="true">←</span> {text.back}</button>
-    <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo}
-      poster={background} video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
+    <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
+      video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
       onFollow={() => setFollowed(toggleFollowedFestival(config.festivalId, followingEditions).includes(config.festivalId))} />
     <nav className="af-edition-tabs" aria-label={text.nav}>
       {sections.map((key, index) => <button key={key} type="button" aria-pressed={section === key}

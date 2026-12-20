@@ -18,7 +18,6 @@ interface HeroProps {
   startsAt?: string;
   logo?: string;
   video?: string;
-  poster?: string;
   tickets?: string;
   followed: boolean;
   onFollow: () => void;
@@ -93,19 +92,17 @@ function EditionCountdown({ startsAt, language }: { startsAt: string; language: 
   </div>;
 }
 
-export function FestivalEditionHero({ config, country, place, language, startsAt, logo, poster, video, tickets, followed, onFollow }: HeroProps) {
+export function FestivalEditionHero({ config, country, place, language, startsAt, logo, video, tickets, followed, onFollow }: HeroProps) {
   const labels = copy[language];
-  const [failedLogo, setFailedLogo] = useState(false);
+  const [failedLogo, setFailedLogo] = useState<string>();
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatRange(
     new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'));
   return <header className="af-edition-hero">
-    {poster && <img key={poster} className="af-edition-hero-poster" src={poster} alt="" decoding="async"
-      onError={event => { event.currentTarget.hidden = true; }} />}
-    {video && <HeroVideo src={video} />}
+    {video && <HeroVideo key={video} src={video} />}
     <div className="af-edition-hero-heading">
       <p className="af-edition-hero-year">{labels.edition} {config.year}</p>
-      <h1>{logo && !failedLogo ? <img src={logo} alt={config.festivalName} width={392} height={115}
-        onError={() => setFailedLogo(true)} /> : config.visibleName}</h1>
+      <h1>{logo && failedLogo !== logo ? <img src={logo} alt={config.festivalName} width={392} height={115}
+        onError={() => setFailedLogo(logo)} /> : config.visibleName}</h1>
       <p className="af-edition-hero-dates">{date}</p>
       <p className="af-edition-hero-place">{[place ?? config.location, country].filter(Boolean).join(' · ')}</p>
     </div>

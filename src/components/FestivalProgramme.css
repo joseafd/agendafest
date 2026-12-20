@@ -10,6 +10,7 @@
   --af-accent: #056762;
   --af-mint: #2be1b9;
   --af-mint-light: #68f2d9;
+  --af-follow-active-on-image: #84eed5;
   --af-on-hero: #f7fffe;
   --af-programme-paper: #e1f3ef;
   --af-programme-ink: #16323a;
@@ -417,7 +418,7 @@
   color: white;
   box-shadow: inset 0 0 0 1px #ffffff42;
 }
-.af-spotlight-follow[aria-pressed='true'] { color: #f3b39f; }
+.af-spotlight-follow[aria-pressed='true'] { color: var(--af-follow-active-on-image); }
 @media (width < 680px) {
   .af-spotlight-follow { background: transparent; box-shadow: none; }
   .af-spotlight-follow svg {

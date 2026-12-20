@@ -28,6 +28,7 @@ jobs:
     env:
       STATE_REF: refs/heads/festival-catalog-state
       STATE_FILE: importador/temp/festival-catalog.json
+      HERO_DIR: importador/temp/hero-media
       CATALOG_ARTIST_PROFILES: '1'
       CATALOG_POSTERS: '1'
       CATALOG_RESURRECTION: '1'
@@ -52,6 +53,9 @@ jobs:
             git fetch --no-tags --depth=1 origin "$STATE_REF"
             previous=$(git rev-parse FETCH_HEAD)
             git show "$previous:festival-catalog.json" > "$STATE_FILE"
+            if git cat-file -e "$previous:hero-media" 2>/dev/null; then
+              git archive "$previous" hero-media | tar -x -C "$(dirname "$STATE_FILE")"
+            fi
             echo "previous=$previous" >> "$GITHUB_OUTPUT"
           else
             status=$?
@@ -67,6 +71,9 @@ jobs:
           CATALOG_SOURCE_URL: ${{ inputs.source_url }}
           CATALOG_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: node importador/festival-catalog.js "$STATE_FILE"
+      - name: Recover official aftermovie excerpts (optional)
+        continue-on-error: true
+        run: node importador/catalog-hero-media.js "$STATE_FILE" "$HERO_DIR"
       - name: Publish only if the catalog changed
         shell: bash
         env:
@@ -77,11 +84,20 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           blob=$(git hash-object -w "$STATE_FILE")
-          if [ -n "$PREVIOUS" ] && [ "$blob" = "$(git rev-parse "$PREVIOUS:festival-catalog.json")" ]; then
+          tree=$( {
+            printf '100644 blob %s\tfestival-catalog.json\n' "$blob"
+            if [ -d "$HERO_DIR" ]; then
+              media_tree=$(for file in "$HERO_DIR"/*.mp4; do
+                [ -f "$file" ] || continue
+                printf '100644 blob %s\t%s\n' "$(git hash-object -w "$file")" "$(basename "$file")"
+              done | git mktree)
+              printf '040000 tree %s\thero-media\n' "$media_tree"
+            fi
+          } | git mktree)
+          if [ -n "$PREVIOUS" ] && [ "$tree" = "$(git rev-parse "$PREVIOUS^{tree}")" ]; then
             echo "Sin cambios; se mantiene el registro publicado."
             exit 0
           fi
-          tree=$(printf '100644 blob %s\tfestival-catalog.json\n' "$blob" | git mktree)
           parent=()
           if [ -n "$PREVIOUS" ]; then parent=(-p "$PREVIOUS"); fi
           commit=$(git commit-tree "$tree" "${parent[@]}" -m "Actualiza el catálogo verificado")

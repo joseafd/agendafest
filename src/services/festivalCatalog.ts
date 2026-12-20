@@ -45,6 +45,7 @@ export interface CatalogEntry {
   source: string;
   lineup: string;
   lineupWatch?: CatalogLineupWatch;
+  heroClip?: boolean;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
 

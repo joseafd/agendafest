@@ -86,8 +86,18 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 21. **Coherencia visual de los visores y fichas de bandas** — *19 de diciembre de 2026; publicada y comprobada por PR 4 y PR 5*
     Reutilizar la paleta clara y tipografía de AgendaFest en el visor del cartel y ficha de artista; favorito de banda en la esquina superior derecha del marco de su imagen (mismas clases y estética de las tarjetas; publicado por PR 5), fondo verde petróleo de la imagen de detalle para foto, logotipo o rayo de sustitución (publicado y comprobado por PR 5), sin encabezado «Información de la banda» ni sección «Ediciones anteriores». Conservar las actuaciones históricas y las vistas de festival. Admitir hasta dos géneros por ficha y filtro, editables en Studio sin reescribir datos anteriores. Mantener separada la acción de guardar una actuación. Mostrar banderas gráficas locales de España, Reino Unido y Francia en el selector de idioma, sin dependencia de emojis y conservando la interacción accesible.
 
-22. **Coherencia de tarjetas gráficas** — *19 de diciembre de 2026; aprobada para desarrollo, pendiente de publicación*
+22. **Coherencia de tarjetas gráficas** — *20 de diciembre de 2026; publicada por PR 6 y comprobada en escritorio*
     En cuadrículas y carrusel de bandas, separar nombre de imagen, marco redondeado en verde petróleo para todo recurso, corazón arriba a la derecha y eliminar flecha de apertura en cuadrícula. Dos columnas en móvil, tres desde 680 px; preservar lista y carrusel como tales. En tarjetas de actuaciones con horarios, conservar escenario, hora y rayo para guardar actuación, situado a la izquierda. En tarjetas de Próximos festivales y Mis festivales, corazón sobre el cartel arriba a la derecha y área táctil de 44 px; lista de Explorar festivales sin cambios. No modifica datos ni comportamiento del seguimiento.
+
+23. **Color unificado de favoritos** — *20 de diciembre de 2026; aprobado para desarrollo, pendiente de publicación*
+    Verde menta de la cabecera del festival en corazones activos sobre imágenes de bandas y festivales, verde oscuro de acento sobre fondo claro en listas. Sin rosa, cambios de posición, área táctil ni comportamiento. La decisión posterior 25 determina el uso de logotipo como respaldo cuando no exista vídeo directo adecuado.
+
+24. **Uso de aftermovies de ediciones anteriores en cabeceras** — *20 de diciembre de 2026; aprobado por el usuario; automatización según decisión 25*
+    El usuario confirma autorización para usar aftermovies de festivales con una edición anterior. Extraer clips de 10 segundos sin sonido, comprimidos, en bucle, con logotipo de respaldo, carga diferida y respeto al ahorro de datos y movimiento reducido. Priorizar metraje real del festival, evitando rótulos. Registrar fuente y edición; no incorporar un reproductor de YouTube oculto. No se incorpora vídeo sin un recurso auténtico verificado.
+
+
+25. **Obtención automática de vídeo y logotipo como respaldo** — *20 de diciembre de 2026; aprobada por el usuario, implementada en desarrollo, pendiente de publicar*
+    No pedir al administrador archivos MP4. Buscar automáticamente aftermovies de ediciones anteriores en las fuentes oficiales; generar clips ligeros de 10 segundos sin audio cuando haya un archivo directo autorizado e inequívoco. Si no se localiza o no puede reproducirse, mostrar el logotipo del festival sobre el fondo corporativo, no su cartel; si no hay logotipo verificable, mostrar el nombre. Conservar los clips válidos y registrar la fuente. Primera automatización adicional limitada a Graspop y Wacken, los únicos del piloto sin clip; sin reproductores externos ni extracción de plataformas cerradas. No se autoriza ampliar el piloto ni publicar en producción.
 
 ---
 
