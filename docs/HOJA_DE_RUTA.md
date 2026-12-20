@@ -37,6 +37,19 @@ Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken siguen siendo
 
 Los niveles 3 y 4 son prioritarios. El nivel 5 complementa, no sustituye los anteriores. Registrar fuente, edición, zona horaria, fecha de consulta, cobertura, limitaciones y método de actualización. Distinguir distribución diaria de horario real, incluida la programación que cruza medianoche. No inferir bajas por omisiones ni publicar datos no verificados. Respetar la fuente de verdad vigente de horarios (Excel) hasta aprobar un mecanismo compatible de importación automática. No editar manualmente archivos generados.
 
+### Selección aprobada el 20 de diciembre de 2026
+
+Ocho festivales objetivo: los seis existentes más Z! Live y Leyendas del Rock. Graspop y Hellfest se actualizan, no se duplican. La selección no equivale a importación o alta activa.
+
+| Festival | Fechas 2027 | Fuente contrastada | Programación disponible / limitación |
+|---|---|---|---|
+| Z! Live | 17–19 junio | [Artistas](https://zliverock.com/artistas/), [cartel oficial](https://zliverock.com/wp-content/uploads/escenarios_zlive_1350_1080-1.jpg) | 30 nombres oficiales; reparto diario y por Silver/Copper Stage anunciado el 18 dic; cartel gráfico requiere contraste; sin horas verificadas |
+| Leyendas del Rock | 11–14 agosto | [Cartel final](https://www.leyendasdelrockfestival.com/line-up/), [anuncio oficial](https://www.leyendasdelrockfestival.com/cartel-completo-leyendas-del-rock-2027/) | Cartel completo y reparto diario; fuente gráfica, validar cada asignación; escenarios y horas no comprobados |
+| Graspop | 17–20 junio | [Lista](https://www.graspop.be/en/line-up/list), [vista diaria por escenario](https://www.graspop.be/en/line-up/thursday/stages), [fechas oficiales](https://www.graspop.be/en/info/festival-essentials) | Día + escenario textual; 5 escenarios; pie de página aún indica 2026, contrastar edición y fecha; sin horas verificadas |
+| Hellfest | 17–20 junio | [Line-up 2027](https://hellfest.fr/en/line-up) | Día y escenario; 10 etiquetas de escenario en fuente; sin horas verificadas |
+
+Criterio técnico: usar un formato común de programación parcial, fecha confirmada y escenario opcional separados de inicio/fin. Una banda se puede seguir y el usuario puede planificar por día sin presuponer la hora. No calcular solapes sin horarios reales. No sustituir actuaciones históricas de Excel ni crear nuevos IDs de identidad por nombre. Comprobar ediciones sin reparto, con reparto y con horarios. Para carteles gráficos, extraer una propuesta e inspeccionar cada asignación frente al original, registrar fuente/edición, detectar actualizaciones; no confiar exclusivamente en OCR ni montar infraestructura masiva. 
+
 ## Secuencia de bloques y resultados verificables
 
 | Fase | Entrega | Criterio de avance |
@@ -51,9 +64,9 @@ Los niveles 3 y 4 son prioritarios. El nivel 5 complementa, no sustituye los ant
 
 No son compartimentos estrictamente secuenciales: el análisis de cuentas, backend, sincronización, privacidad y costes de Mis amigos se prepara en paralelo a catálogo y agenda. La verificación física móvil no se sustituye por CI o emulación. Las fases son objetivos, no fechas de compromiso ni autorización automática de implementación.
 
-### Próximo bloque propuesto
+### Próximo bloque tras la selección
 
-Evaluar fuentes oficiales de festivales europeos de 2027 con días u horarios confirmados. Proponer candidatos y coste de incorporación, sin alta o monitor manual hasta aprobar su bloque. En paralelo mantener los seis existentes y, tras la selección, comprobar agenda real. Después abordar análisis funcional/técnico de Mis amigos y validación móvil.
+Implementar y validar la programación parcial común con Graspop y Hellfest (fuentes textuales estructuradas); después incorporar Z! Live y Leyendas con sus carteles contrastados y seguimiento de cambios. No inventar horas o escenarios. Mantener los seis monitores existentes, no lanzar monitores manualmente ni publicar sin autorización. Comprobar planificación diaria con datos reales y compatibilidad con agendas completas. En paralelo, preparar el análisis funcional/técnico de Mis amigos y validación móvil.
 
 ## Monetización: orientación futura
 

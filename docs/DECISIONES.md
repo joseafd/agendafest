@@ -119,6 +119,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
     - La futura monetización se tendrá en cuenta desde el diseño, especialmente enlaces oficiales de entradas compatibles con eventual afiliación o acuerdos (ninguno confirmado). No se activa publicidad, pago, atribución ni comercialización en este bloque documental.
     - Secuencia, criterios y pendientes en [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md). Sustituye la decisión 14 y los aplazamientos generales de comunidad y ampliación selectiva; no modifica los controles de colaboración o publicación, ni autoriza una beta o despliegue por sí sola.
 
+32. **Selección del piloto ampliado y programación parcial 2027** — *20 de diciembre de 2026; selección aprobada por el usuario; importación pendiente.* Incorporar Z! Live (Zamora, 17–19 junio) y Leyendas del Rock (Villena, 11–14 agosto); ampliar la información de Graspop y Hellfest (17–20 junio), ya pertenecientes al piloto, sin duplicar ediciones. Ocho festivales objetivo; seis ya monitorizados. Priorizar fecha y escenario oficial cuando conste, con hora nula hasta confirmación. Fuentes: [Z! Live](https://zliverock.com/), [Leyendas](https://www.leyendasdelrockfestival.com/line-up/), [Graspop](https://www.graspop.be/en/line-up/list) y [Hellfest](https://hellfest.fr/en/line-up). No confundir distribución parcial con horarios definitivos ni sustituir agendas históricas, referencias o favoritos. Fuentes gráficas requieren extracción contrastada antes de publicar; conservar último estado válido y no activar monitores manualmente. Registrar selección y evidencia en [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md); la promoción a main exige autorización expresa.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
@@ -131,5 +133,5 @@ Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomen
 - **Studio remoto, reorganización del histórico, favicon y promoción:** aplazados.
 - **Vinculación de Novelists en Resurrection Fest (Viveiro):** pendiente de referencia inequívoca; no aprobada. Los demás casos revisados quedan aprobados únicamente en el alcance de la decisión 20.
 - **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
-- **Ampliación masiva del catálogo:** no autorizada. La evaluación selectiva de candidatos avanzados de 2027 es una prioridad de la decisión 31; ninguna alta concreta se ejecuta en este bloque.
+- **Ampliación masiva del catálogo:** no autorizada. La selección concreta de Z! Live y Leyendas del Rock y ampliación de Graspop/Hellfest consta en decisión 32; aún no se han importado ni publicado.
 - **Activar conciliación de identidades como tarea recurrente:** no autorizado.
