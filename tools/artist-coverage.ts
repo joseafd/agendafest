@@ -4,13 +4,16 @@ import { indexArtistDirectory } from '../src/services/artistDirectory';
 import type { ArtistRecord } from '../src/services/artistDirectory';
 import { announcedProfile } from '../src/services/announcedBandProfiles';
 import { readCatalogArtistProfile } from '../src/services/festivalCatalog';
+import { artistCountries, genreLabels } from '../src/utils/artistLabels';
 import type { CatalogArtistProfile } from '../src/services/festivalCatalog';
 
 const fields = ['genre', 'country', 'imageUrl', 'logoUrl', 'description', 'officialWebsite', 'spotifyUrl',
   'youtubeUrl', 'instagramUrl', 'facebookUrl', 'tiktokUrl', 'xUrl', 'bandcampUrl'] as const;
 type Field = typeof fields[number];
 type Appearance = { edition: string; name: string; url: string; profile?: CatalogArtistProfile };
-type Observation = { url: string; state: string; profile?: CatalogArtistProfile; conflicts?: string[] };
+type TextFact = { value: string; paragraph: number; rule: string };
+type Narrative = { facts: Partial<Record<'country' | 'genre' | 'formedYear', TextFact>>; description?: string };
+type Observation = { url: string; state: string; profile?: CatalogArtistProfile; conflicts?: string[]; narrative?: Narrative };
 type Directory = { artists: ArtistRecord[]; redirects?: Record<string, string> };
 
 function available(field: Field, value: unknown): boolean {
@@ -20,6 +23,15 @@ function available(field: Field, value: unknown): boolean {
     const url = new URL(value);
     return ['https:', 'http:'].includes(url.protocol) && !!url.hostname && !url.username && !url.password;
   } catch { return false; }
+}
+
+// Compare the same country and genre equivalences used by AgendaFest; never truncate for verification.
+function equivalentText(field: Field, current: string | undefined, candidate: string): boolean {
+  if (!current) return false;
+  const keys = (value: string) => field === 'country' ? artistCountries(value).map(item => item.key) :
+    field === 'genre' ? genreLabels(value) : [value];
+  const a = [...new Set(keys(current))].sort(), b = [...new Set(keys(candidate))].sort();
+  return a.length > 0 && JSON.stringify(a) === JSON.stringify(b);
 }
 
 export function reviewArtistCoverage(appearances: Appearance[], raw: Directory, observations: Observation[], reviewedOn: string) {
@@ -50,7 +62,7 @@ export function reviewArtistCoverage(appearances: Appearance[], raw: Directory, 
   }
   const editions: Record<string, { appearances: number; ambiguous: number; fields: Record<string, { available: number; missing: number; protectedMissing: number }> }> = {};
   const observationsReviewed: { edition: string; name: string; url: string; reviewedOn: string; state: string }[] = [];
-  const proposals: { edition: string; name: string; url: string; reviewedOn: string; field: Field; value?: string; status: string }[] = [];
+  const proposals: { edition: string; name: string; url: string; reviewedOn: string; field: Field; value?: string; status: string; narrative?: Narrative }[] = [];
   for (const a of appearances) {
     const official = readCatalogArtistProfile(a.profile, a.url);
     const record = directory.findAnnounced(a.name, a.url, official.spotifyUrl);
@@ -69,13 +81,35 @@ export function reviewArtistCoverage(appearances: Appearance[], raw: Directory, 
         official.spotifyUrl && official.spotifyUrl !== fresh.spotifyUrl)) ||
       !!observation?.conflicts?.includes('spotifyUrl');
     if (observation) observationsReviewed.push({ edition: a.edition, name: a.name, url: a.url, reviewedOn, state: observation.state });
+    const narrative = observation?.state === 'read' ? observation.narrative : undefined;
+    // A biography is derived from the same extracted facts, never from arbitrary source prose.
+    const narrativeConflict = (['country', 'genre'] as const).some(field => {
+      const proposed = narrative?.facts[field]?.value;
+      const current = profile?.[field];
+      return !!proposed && (record?.fields[field] === null ||
+        (!!record?.locked.includes(field) && !available(field, current)) ||
+        (available(field, current) && !equivalentText(field, current, proposed)));
+    });
     for (const field of fields) {
       const locked = record?.locked.includes(field) || record?.fields[field] === null;
       const effective = profile?.[field];
       if (available(field, effective)) stats.fields[field].available++;
       else if (locked) stats.fields[field].protectedMissing++;
       else stats.fields[field].missing++;
-      if (observation?.state !== 'read' || field === 'description') continue;
+      if (observation?.state !== 'read') continue;
+      const textValue = field === 'description' ? narrative?.description :
+        field === 'country' || field === 'genre' ? narrative?.facts[field]?.value : undefined;
+      if (textValue && (field === 'description' || !fresh[field as keyof CatalogArtistProfile])) {
+        let status: string;
+        if (locked) status = 'protected';
+        else if (identityConflict || observation.conflicts?.includes(field) || (field === 'description' && narrativeConflict)) status = 'conflict';
+        else if (available(field, effective)) status = equivalentText(field, effective, textValue) ? 'already-available' : 'retained-existing';
+        else if (field !== 'description' && official[field as keyof CatalogArtistProfile]) status = 'retained-existing';
+        else status = 'candidate-review';
+        proposals.push({ edition: a.edition, name: a.name, url: a.url, reviewedOn, field, value: textValue, status, narrative });
+        continue;
+      }
+      if (field === 'description') continue;
       const value = fresh[field as keyof CatalogArtistProfile];
       const conflict = observation.conflicts?.includes(field);
       if (!value && !conflict) continue;

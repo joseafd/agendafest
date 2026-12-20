@@ -44,3 +44,27 @@ it('recognizes existing official media and does not propose a second image',()=>
   const result=reviewArtistCoverage([{...a,profile:{imageUrl:image}}],{artists:[]},[],date);
   expect(result.editions[a.edition].fields.imageUrl.available).toBe(1);
 });
+
+it('reports narrative candidates separately from structured proposals and blocks a biography with contradictory protected facts',()=>{
+  const narrative = {
+    facts:{country:{value:'Dinamarca',paragraph:1,rule:'nationality-before-exact-name'},formedYear:{value:'2013',paragraph:2,rule:'explicit-formation-year'}},
+    description:'Alpha es una banda originaria de Dinamarca. La formación se constituyó en 2013.',
+  };
+  const observations=[{url:a.url,state:'read',narrative}];
+  const clean=reviewArtistCoverage([a],{artists:[]},observations,date);
+  expect(clean.proposals.map(p=>[p.field,p.status])).toEqual([['country','candidate-review'],['description','candidate-review']]);
+  expect(clean.proposals[1].narrative?.facts.formedYear.paragraph).toBe(2);
+  expect(clean.editions[a.edition].fields.description.available).toBe(0);
+  const protectedReview=reviewArtistCoverage([a],{artists:[record]},observations,date);
+  expect(protectedReview.proposals.map(p=>[p.field,p.status])).toEqual([['country','protected'],['description','conflict']]);
+  const existing: ArtistRecord={...record, fields:{country:'Dinamarca',description:'Existing'},locked:[]};
+  const retained=reviewArtistCoverage([a],{artists:[existing]},observations,date);
+  expect(retained.proposals.find(p=>p.field==='description')?.status).toBe('retained-existing');
+});
+
+it('accepts equivalent localized countries when retaining a short biography candidate',()=>{
+  const existing: ArtistRecord={...record, fields:{country:'Belgium'},locked:['country']};
+  const narrative={facts:{country:{value:'Bélgica',paragraph:1,rule:'nationality-before-exact-name'},formedYear:{value:'2013',paragraph:2,rule:'explicit-formation-year'}},description:'Alpha es una banda originaria de Bélgica. La formación se constituyó en 2013.'};
+  const result=reviewArtistCoverage([a],{artists:[existing]},[{url:a.url,state:'read',narrative}],date);
+  expect(result.proposals.find(p=>p.field==='description')?.status).toBe('candidate-review');
+});

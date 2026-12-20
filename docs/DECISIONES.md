@@ -102,6 +102,9 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 26. **Primer bloque de enriquecimiento de Copenhell** — *20 de diciembre de 2026; aprobado para desarrollo local*
     Inventario combinado de las seis ediciones y adaptador Copenhell en modo propuesta sobre copias de estado y fixtures locales, sin modificar datos, identidades, Excel, Studio ni monitores. No autoriza consulta adicional real, activación recurrente ni publicación. Véase [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
 
+27. **Extracción narrativa y propuestas de biografías de Copenhell** — *20 de diciembre de 2026; aprobada para desarrollo local*
+    Leer exclusivamente la descripción de la ficha oficial inequívoca y extraer hechos explícitos para preparar género, país y biografías breves propias. No inventar, copiar prosa promocional ni aplicar automáticamente propuestas; conservar bloqueos, identidad y datos anteriores. Esta fase local usa reglas deterministas y plantillas sin API externa; no autoriza activar monitores o publicar.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

@@ -1,6 +1,7 @@
 // Proposal-only adapter. No network, writes or automatic monitor integration.
 const { load } = require('cheerio');
 const { readProfile } = require('./artist-source-contrast');
+const { readNarrative, shortBiography } = require('./copenhell-narrative');
 const { allowedText } = require('./catalog-artist-profiles');
 
 const fieldsByLabel = new Map([['genre', 'genre'], ['country', 'country'], ['country of origin', 'country'], ['land', 'country']]);
@@ -32,7 +33,21 @@ async function readCopenhellProfile(appearance, html) {
     if (candidates.size !== 1) conflicts.add(field);
     else profile[field] = [...candidates][0];
   }
-  return { state: 'read', profile, conflicts: [...conflicts].sort() };
+  const narrative = readNarrative(appearance, article, $);
+  for (const field of narrative.conflicts) conflicts.add(field);
+  const narrativeFacts = { ...narrative.facts };
+  for (const field of ['country', 'genre']) {
+    const fact = narrativeFacts[field];
+    if (!fact) continue;
+    if (conflicts.has(field) || (profile[field] && profile[field].toLowerCase() !== fact.value.toLowerCase())) {
+      conflicts.add(field);
+      delete narrativeFacts[field];
+    }
+  }
+  for (const field of conflicts) delete narrativeFacts[field];
+  const description = shortBiography(appearance.name, narrativeFacts);
+  return { state: 'read', profile, conflicts: [...conflicts].sort(),
+    ...(Object.keys(narrativeFacts).length && { narrative: { facts: narrativeFacts, ...(description && { description }) } }) };
 }
 
 module.exports = { readCopenhellProfile };

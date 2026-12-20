@@ -43,6 +43,14 @@ node tools/review-artist-coverage.mjs catalogo.json roadburn.json 2026-12-20
 
 El cuarto argumento opcional es el fichero JSON local `[{ "url": "URL exacta del cartel Copenhell guardado", "html": "HTML de la ficha" }]`. La fecha es la revisión, no una fecha de descarga verificada. El informe se emite por stdout; no consulta Internet, no aplica propuestas, no escribe las ramas de estado. El lector de hechos de género/país se limita a etiquetas explícitas de un listado de definiciones de la ficha, probado con HTML sintético, pendiente de comprobar con muestras oficiales reales. Los candidatos y los motivos de retención son propuestas, no datos publicados. Métricas de cobertura calculadas con el mismo resolvedor de ficha (no prueba de carga de enlaces o imágenes).
 
+## Segundo bloque: descripciones oficiales (propuesta local)
+
+El contraste de ocho fichas reales mostró género N/A, ausencia de país estructurado y texto descriptivo. La inspección del DOM de [Brutus](https://copenhell.dk/artist/brutus-2/) confirmó `main > article`, cabecera y canonical, tres párrafos en `.wysiwyg` y ningún `dt`.
+
+El mismo comando local admite los HTML como antes. El nuevo lector solo analiza el bloque narrativo único de una ficha exacta corroborada. Extrae nacionalidad expresamente ligada al nombre, estilos en listas explícitas de un vocabulario acotado y año de fundación inequívoco. Se abstiene en los estilos desconocidos o más de dos, los hechos contradictorios y las menciones incidentales. La biografía propuesta usa una plantilla española con dos o más hechos; registra campo, índice de párrafo y regla, sin reproducir el texto editorial de origen. No se emplean modelos generativos ni llamadas externas; el enfoque determinista limita la cobertura pero reduce coste y errores.
+
+El informe etiqueta las nuevas propuestas narrativas como `candidate-review`; distingue bloqueos, conflictos y datos anteriores y usa las equivalencias existentes del usuario. La descripción nunca se añade al catálogo ni a Studio desde esta herramienta. No se confunde una prueba con HTML mínimo reconstruido con una ejecución sobre HTML original. La automatización de consulta y la aplicación de propuestas siguen pendientes de aprobación explícita.
+
 ## Aceptación y métricas
 
 - 100 % de valores aplicados vinculados a una fuente oficial exacta y con procedencia registrada; cero escrituras en bloqueados/suprimidos, cero fusiones y cero cambios en actuaciones o altas.
