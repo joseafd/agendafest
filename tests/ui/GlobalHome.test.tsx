@@ -318,6 +318,16 @@ describe('Próximos festivales', () => {
     expect(within(upcomingSection!).queryByRole('button', { name: /^Festival finalizado\./ })).toBeNull();
   });
 
+  it('presenta los dos estados vacíos con un mismo componente y sus acciones propias', () => {
+    render(<GlobalHome editions={[makeEdition('prueba-2027', 'Prueba', '2027-04-15', '2027-04-18')]} onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
+    const festivals = document.getElementById('my-festivals-section')!;
+    const bands = screen.getByRole('region', { name: 'Mis bandas' });
+    expect(festivals.querySelector('.af-home-saved-empty')).toBeTruthy();
+    expect(bands.querySelector('.af-home-saved-empty')).toBeTruthy();
+    expect(within(festivals).getByRole('button', { name: 'Ver próximos festivales' })).toBeTruthy();
+    expect(within(bands).getByRole('button', { name: 'Explorar bandas' })).toBeTruthy();
+  });
+
   it('ofrece seis carteles guardados y conserva la historia en Explorar sin un carrusel de finalizados', () => {
     const saved = Array.from({ length: 7 }, (_, index) =>
       makeEdition(`guardado-${index}-2027`, `Guardado ${index}`, '2027-04-15', '2027-04-18'));
@@ -327,6 +337,7 @@ describe('Próximos festivales', () => {
     render(<GlobalHome editions={[...saved, ...past]} onSelectEdition={vi.fn()} language="es" onChangeLanguage={vi.fn()} />);
     const section = within(document.getElementById('my-festivals-section')!);
     expect(section.getAllByRole('article')).toHaveLength(6);
+    expect(document.getElementById('my-festivals-section')?.querySelector('.af-spotlight-grid')).toBeTruthy();
     fireEvent.click(section.getByRole('button', { name: 'Ver todos' }));
     const list = within(screen.getByRole('dialog', { name: 'Mis festivales' }));
     expect(list.getAllByRole('listitem')).toHaveLength(7);

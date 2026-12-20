@@ -346,6 +346,18 @@
 }
 .af-home-section-more { display: inline-flex; align-items: center; gap: 3px; flex: none; }
 .af-home-saved-heading { margin: 0; color: var(--af-text); font: 850 1.25rem/1.12 var(--font-sans); letter-spacing: -.025em; }
+.af-home-saved-empty {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center;
+  gap: 6px 12px; min-width: 0; padding: 10px 14px; border: 1px solid var(--af-border);
+  border-radius: 12px; background: var(--af-surface);
+}
+.af-home-saved-empty > svg { color: var(--af-accent); }
+.af-home-saved-empty p { margin: 0; color: var(--af-text-secondary); line-height: 1.4; }
+.af-home-saved-action { display: inline-flex; align-items: center; gap: 5px; text-align: left; }
+@media (max-width: 640px) {
+  .af-home-saved-empty { grid-template-columns: 24px minmax(0, 1fr); }
+  .af-home-saved-empty .af-home-saved-action { grid-column: 2; justify-self: start; }
+}
 .af-spotlight-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .af-spotlight-heading h2 { font-size: clamp(1.1rem, 4.9vw, 1.7rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
 .af-home-poster-rail {
@@ -507,5 +519,4 @@
 @media (min-width: 640px) and (hover: hover) and (pointer: fine) {
   .af-home-poster-rail { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding: 0; scroll-snap-type: none; }
   .af-spotlight-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .af-home-poster-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
