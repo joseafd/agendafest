@@ -121,6 +121,14 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 32. **Selección del piloto ampliado y programación parcial 2027** — *20 de diciembre de 2026; selección aprobada por el usuario; importación pendiente.* Incorporar Z! Live (Zamora, 17–19 junio) y Leyendas del Rock (Villena, 11–14 agosto); ampliar la información de Graspop y Hellfest (17–20 junio), ya pertenecientes al piloto, sin duplicar ediciones. Ocho festivales objetivo; seis ya monitorizados. Priorizar fecha y escenario oficial cuando conste, con hora nula hasta confirmación. Fuentes: [Z! Live](https://zliverock.com/), [Leyendas](https://www.leyendasdelrockfestival.com/line-up/), [Graspop](https://www.graspop.be/en/line-up/list) y [Hellfest](https://hellfest.fr/en/line-up). No confundir distribución parcial con horarios definitivos ni sustituir agendas históricas, referencias o favoritos. Fuentes gráficas requieren extracción contrastada antes de publicar; conservar último estado válido y no activar monitores manualmente. Registrar selección y evidencia en [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md); la promoción a main exige autorización expresa.
 
+33. **Diseño funcional de Mis amigos** — *20 de diciembre de 2026; diseño funcional aprobado; pendiente diseño técnico e implementación.* Se aprueba la especificación funcional en [MIS_AMIGOS.md](MIS_AMIGOS.md) como tercer pilar de igual rango orientado a la experiencia compartida en festivales (no red social genérica):
+    - Uso básico sin cuenta intacto; cuenta opcional por **correo con enlace mágico** al iniciar (sin exigir login social ni *Sign in with Apple* en el arranque).
+    - **Amistades 1 a 1 en A2** y **grupos/cuadrillas por edición en A3**; alta en beta únicamente por **enlace de invitación o código QR** revocable (búsqueda exacta por `@alias` pospuesta a fase evolutiva).
+    - Visibilidad inicial al aceptar amistad: **asistencia (`Voy` / `Me interesa`) y bandas en común**; la **agenda detallada** permanece oculta por defecto y se activa mediante interruptor (global o por edición). Asistencia es independiente de seguir el festival.
+    - Encuentros en A3 con lugar textual (o pin si existe mapa Nivel 5), **respuestas rápidas (`Voy` / `Llego tarde` / `No puedo`)**, nota fija breve y compartir enlace externo (sin micro-comentarios ni chat interno en la beta).
+    - Privacidad, bloqueo unilateral, denuncia, borrado real de cuenta y funcionamiento offline-first desde el diseño. Ubicación temporal voluntaria, caduca y revocable (Fase B), nunca pública ni monetizable.
+    - No selecciona todavía proveedor backend, no autoriza implementación, contratación de servicios ni despliegue.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
@@ -129,7 +137,7 @@ Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomen
 
 - **Contador y orden «Seguidores en AgendaFest»:** registrado como criterio recomendado, sin implementar ni aprobar como entrega activa. No debe depender de la API de seguidores de Spotify ni mostrarse como ceros sin medición real.
 - **Avisos push de bandas favoritas y novedades de festivales seguidos:** pendientes de su bloque funcional (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
-- **Sincronización de favoritos, agenda sin cobertura, comunidad/Mis amigos y beta nativa iOS/Android:** objetivos activos de la hoja de ruta; pendientes de diseño, aprobación de bloques y validación, no implementados por la decisión 31.
+- **Sincronización de favoritos, agenda sin cobertura, comunidad/Mis amigos y beta nativa iOS/Android:** objetivos activos de la hoja de ruta. El diseño funcional de Mis amigos está aprobado (decisión 33, [MIS_AMIGOS.md](MIS_AMIGOS.md)); pendientes el diseño técnico (backend, sincronización, permisos y costes), la aprobación de bloques de implementación y la validación.
 - **Studio remoto, reorganización del histórico, favicon y promoción:** aplazados.
 - **Vinculación de Novelists en Resurrection Fest (Viveiro):** pendiente de referencia inequívoca; no aprobada. Los demás casos revisados quedan aprobados únicamente en el alcance de la decisión 20.
 - **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
