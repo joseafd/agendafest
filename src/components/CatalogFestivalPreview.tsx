@@ -15,7 +15,7 @@ const copy = {
 };
 
 const announced = (artist: CatalogArtist): AnnouncedBand => ({
-  name: artist.name, source: { type: 'artist', url: artist.url }, profile: artist.profile, area: artist.area,
+  name: artist.name, source: { type: 'artist', url: artist.url }, profile: artist.profile, area: artist.area, programme: artist.programme,
 });
 
 export function CatalogFestivalPreview({ entry, config, language, onBack, editions, onOpenEdition, catalogStatus = 'ready', onRetryCatalog }: {

@@ -320,6 +320,8 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       const { registry } = mergeObservedArtistProfiles(lineup, observed);
       edition.lineupWatch = registry;
       const stats = { edition: edition.id, artists: registry.artists.length, additions };
+      const assigned = registry.artists.filter(artist => artist.programme).length;
+      if (assigned) stats.programme = { observed: observed.filter(artist => artist.programme).length, retained: assigned };
       lineups.push(stats);
       if (profileBudget > 0) {
         const { registry: withProfiles, ...profiles } = await enrichArtistProfiles(edition, registry, observed, today,
@@ -388,6 +390,14 @@ function formatConsultationSummary(result) {
     '| Edición | Entradas conservadas | Altas detectadas |',
     '| --- | ---: | ---: |',
     ...result.lineups.map(lineup => `| ${cell(lineup.edition)} | ${cell(lineup.artists)} | ${cell(lineup.additions)} |`),
+    '',
+  );
+  const programmes = result.lineups.filter(lineup => lineup.programme);
+  if (programmes.length) lines.push(
+    '### Programación parcial: día confirmado (sin horarios)',
+    '| Edición | Asignaciones leídas | Asignaciones conservadas |',
+    '| --- | ---: | ---: |',
+    ...programmes.map(lineup => `| ${cell(lineup.edition)} | ${cell(lineup.programme.observed)} | ${cell(lineup.programme.retained)} |`),
     '',
   );
   if (result.resurrection) lines.push(

@@ -599,3 +599,67 @@ test('el resumen distingue consulta parcial de éxito y muestra la última consu
   assert.match(review, /&lt;html&gt; fallo/);
   assert.doesNotMatch(review, /<html>/);
 });
+
+test('Hellfest conserva día y escenario por columna oficial, sin inventar horas ni aceptar encabezados incoherentes', async () => {
+  const edition = { lineup: hellfestLineup, startDate: '2027-06-17', endDate: '2027-06-18', festivalId: 'hellfest' };
+  const link = (slug, name) => `<a class="lineup__stage-artist-name" href="/artiste/${slug}">${name}</a>`;
+  const row = (stage, html) => `<div class="lineup__stage-day"><div class="lineup__stage-title"><span>${stage}</span></div>${html}</div>`;
+  const fixture = (first = 'jeudi 17 juin', second = 'vendredi 18 juin', year = 2027, conflict = false) => load(
+    `<div class="device-content"><div class="subtitle">hellfest ${year}</div></div>
+    <div class="lineup__stages-container"><div class="lineup__stages_days"><div>${first}</div><div>${second}</div></div>
+    <div class="lineup__stage">${row('MAINSTAGE 1', link('alpha', 'Alpha'))}${row('MAINSTAGE 1', link('beta', 'Béta'))}</div>
+    <div class="lineup__stage">${row('VALLEY', link('gamma', 'Gamma'))}${row('VALLEY', conflict ? link('alpha', 'Alpha') : '')}</div></div>`);
+  const result = await readLineup(edition, async () => fixture());
+  assert.deepEqual(result.map(a => [a.name, a.programme]), [
+    ['Alpha', { date: '2027-06-17', stage: 'MAINSTAGE 1' }],
+    ['Béta', { date: '2027-06-18', stage: 'MAINSTAGE 1' }],
+    ['Gamma', { date: '2027-06-17', stage: 'VALLEY' }],
+  ]);
+  assert.equal((await readLineup(edition, async () => fixture('vendredi 18 juin', 'jeudi 17 juin'))).some(a => a.programme), false);
+  assert.equal((await readLineup(edition, async () => fixture(undefined, undefined, 2027, true)))[0].programme, undefined);
+  await assert.rejects(readLineup(edition, async () => fixture(undefined, undefined, 2026)), /no confirma el año/);
+});
+
+test('Graspop usa día y escenario de la ficha exacta y permite un día sin escenario', async () => {
+  const edition = { lineup: graspopLineup, source: graspop, startDate: '2027-06-17', endDate: '2027-06-20', festivalId: 'graspop-metal-meeting' };
+  const roster = (timings) => load(exampleArtists.map(([id, name], i) =>
+    `<a class="artist__link" href="/en/bands/${id}"><h2 class="artist__name">${name}</h2><span class="artist__timing">${timings[i]}</span></a>`).join(''));
+  const list = roster(['Thursday • Metal Dome', 'Sunday', 'Monday • Marquee', 'Friday • <span>North Stage</span>']);
+  const pages = async url => url === graspopPoster ? load('<meta property="og:title" content="2027">') : list;
+  const result = await readLineup(edition, pages);
+  assert.deepEqual(result.map(a => a.programme), [
+    { date: '2027-06-17', stage: 'Metal Dome' }, { date: '2027-06-20' },
+    { date: '2027-06-18', stage: 'North Stage' }, undefined,
+  ]);
+  const { mergeLineup } = require('../catalog-lineup');
+  const first = mergeLineup(undefined, result, '2026-12-20');
+  const existing = { ...first.registry, artists: first.registry.artists.map(a => ({ ...a, profile: { country: 'Belgium' } })) };
+  const repeated = mergeLineup(existing, result, '2026-12-21');
+  assert.equal(repeated.registry, existing);
+  assert.equal(repeated.additions, 0);
+  const missing = result.map(({ programme, ...artist }) => artist);
+  assert.equal(mergeLineup(existing, missing, '2026-12-22').registry, existing);
+  const changed = result.map((a, i) => i === 0 ? { ...a, programme: { date: '2027-06-18', stage: 'Marquee' } } : a);
+  const updated = mergeLineup(existing, changed, '2026-12-22');
+  assert.equal(updated.additions, 0);
+  assert.deepEqual(updated.registry.updates, []);
+  assert.deepEqual(updated.registry.artists[0].programme, { date: '2027-06-18', stage: 'Marquee', updatedOn: '2026-12-22' });
+  assert.equal(updated.registry.artists[0].profile.country, 'Belgium');
+  assert.equal(mergeLineup(updated.registry, result, '2026-12-21').registry, updated.registry);
+});
+
+test('Una actualización parcial de la programación conserva escenario del mismo día, pero no lo arrastra a otro día', () => {
+  const { mergeProgramme } = require('../catalog-programme');
+  const previous = { date: '2027-06-17', stage: 'Marquee', updatedOn: '2026-12-20' };
+  assert.equal(mergeProgramme(previous, { date: previous.date }, '2026-12-21'), previous);
+  assert.deepEqual(mergeProgramme(previous, { date: '2027-06-19' }, '2026-12-21'),
+    { date: '2027-06-19', updatedOn: '2026-12-21' });
+});
+
+test('El resumen distingue la cobertura observada de los días conservados en la programación parcial', () => {
+  const summary = formatConsultationSummary({ failures: [], count: 1, lineups: [
+    { edition: 'hellfest-2027', artists: 307, additions: 0, programme: { observed: 298, retained: 307 } },
+  ] });
+  assert.match(summary, /Programación parcial: día confirmado \(sin horarios\)/);
+  assert.match(summary, /hellfest-2027 \| 298 \| 307/);
+});

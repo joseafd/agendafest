@@ -2,6 +2,7 @@
 // link cannot be interpreted as a cancellation.
 const { readCopenhellLineup } = require('./catalog-copenhell');
 const { withHellfestMedia } = require('./catalog-hellfest-media');
+const { withGraspopProgramme, withHellfestProgramme, mergeProgramme } = require('./catalog-programme');
 const maxArtists = 600;
 const maxUpdates = 12;
 const maxLineupPage = 4 * 1024 * 1024;
@@ -42,7 +43,7 @@ async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
     if (editions.size !== 1 || !editions.has(year)) throw new Error('El cartel de Hellfest no confirma el año de la ficha.');
     artists = readArtists($, edition.lineup, 'a.lineup__stage-artist-img[href], a.lineup__stage-artist-name[href]',
       /^\/artiste\/[^/]+\/?$/, link => link.find('img[alt]').first().attr('alt') || link.text());
-    artists = withHellfestMedia($, year, artists);
+    artists = withHellfestProgramme($, edition, withHellfestMedia($, year, artists));
   } else if (edition.festivalId === 'graspop-metal-meeting') {
     // Graspop's global title/footer can be stale. Use its dated poster plus
     // the roster mirrored on the current homepage to corroborate the list.
@@ -60,6 +61,7 @@ async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
     if (!homeArtists.length || overlap < Math.ceil(Math.min(homeArtists.length, artists.length) * 0.75)) {
       throw new Error('El listado de Graspop no coincide con los artistas de su portada.');
     }
+    artists = withGraspopProgramme($, edition, artists);
   } else if (edition.festivalId === 'copenhell') {
     artists = await readCopenhellLineup($, home ?? await getPage(edition.source), getPage, bootstrap);
   } else {
@@ -70,7 +72,8 @@ async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
 }
 
 function mergeLineup(previous, observed, today) {
-  if (!previous) return { registry: { artists: observed, updates: [] }, additions: 0 };
+  const stamp = artist => artist.programme ? { ...artist, programme: mergeProgramme(undefined, artist.programme, today) } : artist;
+  if (!previous) return { registry: { artists: observed.map(stamp), updates: [] }, additions: 0 };
   const existingUrls = new Set(previous.artists.map(artist => artist.url));
   const existingNames = new Set(previous.artists.map(artist => nameKey(artist.name)));
   const retained = observed.filter(artist => existingUrls.has(artist.url) || existingNames.has(nameKey(artist.name))).length;
@@ -78,8 +81,16 @@ function mergeLineup(previous, observed, today) {
     throw new Error('La nueva consulta no conserva suficientes artistas conocidos; se mantiene la última copia.');
   }
   const additions = observed.filter(artist => !existingUrls.has(artist.url) && !existingNames.has(nameKey(artist.name)));
-  if (!additions.length) return { registry: previous, additions: 0 };
-  const artists = [...previous.artists, ...additions].sort((a, b) => a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
+  const byUrl = new Map(observed.map(artist => [artist.url, artist]));
+  const saved = previous.artists.map(artist => {
+    const fresh = byUrl.get(artist.url);
+    if (!fresh || fresh.name !== artist.name || !fresh.programme) return artist;
+    const programme = mergeProgramme(artist.programme, fresh.programme, today);
+    return programme && programme !== artist.programme ? { ...artist, programme } : artist;
+  });
+  if (!additions.length) return { registry: saved.some((artist, index) => artist !== previous.artists[index])
+    ? { ...previous, artists: saved } : previous, additions: 0 };
+  const artists = [...saved, ...additions.map(stamp)].sort((a, b) => a.url < b.url ? -1 : a.url > b.url ? 1 : 0);
   if (artists.length > maxArtists) throw new Error('El cartel supera el máximo de artistas del seguimiento.');
   const [last, ...older] = previous.updates;
   if (last && today < last.detectedOn) throw new Error('La fecha de consulta es anterior a la última incorporación registrada.');

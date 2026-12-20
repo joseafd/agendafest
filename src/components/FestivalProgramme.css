@@ -523,3 +523,28 @@
   .af-home-poster-rail { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding: 0; scroll-snap-type: none; }
   .af-spotlight-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 }
+
+/* Official programme without set times: compact and mobile-friendly filters. */
+.af-partial-programme-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.af-partial-programme-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+.af-partial-programme-filters select {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--af-petrol, #075e64);
+  color: inherit;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+}

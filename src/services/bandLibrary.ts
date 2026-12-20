@@ -6,7 +6,7 @@ import { announcedProfile } from './announcedBandProfiles';
 import { bandReferenceKey, savedArtistId } from './bandFollowing';
 import type { BandReference, FollowedBand } from './bandFollowing';
 import { readCatalogArtistProfile } from './festivalCatalog';
-import type { CatalogArtistProfile, CatalogEntry } from './festivalCatalog';
+import type { CatalogArtistProfile, CatalogEntry, CatalogProgramme } from './festivalCatalog';
 import { getResurrectionArtists } from './resurrectionLineup';
 import type { ResurrectionLineupWatch } from './resurrectionLineup';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
@@ -20,6 +20,7 @@ export interface BandAppearance {
   config: FestivalEdition['config'];
   upcoming: boolean;
   detectedOn?: string;
+  programme?: CatalogProgramme;
   show?: { day: string; start: string; end: string; stage: string };
 }
 export interface LibraryBand {
@@ -37,7 +38,7 @@ export interface LibraryBand {
 const identityKey = (id: string) => JSON.stringify(['artist', id]);
 const dayOrder = (a: BandAppearance, b: BandAppearance) => Number(b.upcoming) - Number(a.upcoming) ||
   (a.upcoming ? 1 : -1) * a.config.startDate.localeCompare(b.config.startDate) ||
-  (a.show?.day ?? '').localeCompare(b.show?.day ?? '') || (a.show?.start ?? '').localeCompare(b.show?.start ?? '');
+  (a.show?.day ?? a.programme?.date ?? '').localeCompare(b.show?.day ?? b.programme?.date ?? '') || (a.show?.start ?? '').localeCompare(b.show?.start ?? '');
 
 export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadburn, directory, saved, today, discover }: {
   editions: readonly FestivalEdition[];
@@ -77,7 +78,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
     byReference.set(key, card);
   }
 
-  function addAnnouncement(editionId: string, name: string, url: string, input?: CatalogArtistProfile, detectedOn?: string) {
+  function addAnnouncement(editionId: string, name: string, url: string, input?: CatalogArtistProfile, detectedOn?: string, programme?: CatalogProgramme) {
     const config = configs.get(editionId);
     if (!config) return;
     const reference: BandReference = { kind: 'announced', editionId, name, url };
@@ -88,7 +89,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
       const thumbnail = getCatalogArtistPhoto(editionId, { name, url });
       const tiny = thumbnail ? `./images/artist-thumbnails/${thumbnail.file}` : photo;
       return [announcedProfile(official, artist, photo) ?? {}, announcedProfile(official, artist, tiny, true) ?? {}];
-    }, { reference, config, upcoming: config.endDate >= today, detectedOn });
+    }, { reference, config, upcoming: config.endDate >= today, detectedOn, programme });
   }
 
   const resuDates = new Map(resurrectionWatch?.changes.filter(change => change.kind === 'addition')
@@ -98,7 +99,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
   for (const artist of roadburn) addAnnouncement('roadburn-2027', artist.title, artist.url);
   for (const entry of catalog) {
     const dates = new Map(entry.lineupWatch?.updates.flatMap(batch => batch.urls.map(url => [url, batch.detectedOn] as const)));
-    for (const artist of entry.lineupWatch?.artists ?? []) addAnnouncement(entry.id, artist.name, artist.url, artist.profile, dates.get(artist.url));
+    for (const artist of entry.lineupWatch?.artists ?? []) addAnnouncement(entry.id, artist.name, artist.url, artist.profile, dates.get(artist.url), artist.programme);
   }
   for (const { config, days } of editions) {
     for (const day of days ?? []) for (const act of day.acts) {
