@@ -15,12 +15,16 @@
 .af-edition-hero-heading { display: grid; gap: 4px; min-width: 0; }
 .af-edition-hero-heading :is(h1,p) { color: inherit; margin: 0; }
 .af-edition-hero-heading .af-edition-hero-year { color: #b4ffed; font-size: .73rem; font-weight: 780; letter-spacing: .1em; text-transform: uppercase; }
-.af-edition-hero h1 { font-size: clamp(1.6rem, 6vw, 2.25rem); line-height: 1.05; padding: 4px 0 5px; }
-.af-edition-hero h1 img { display: block; width: min(100%, 330px); height: auto; filter: drop-shadow(0 2px 6px #000b); }
-/* The logo is the visual identity when the clip is missing or cannot play. */
-.af-edition-hero:not(:has(video[data-playing='true'])) h1 img {
-  width: min(100%, 380px); height: clamp(95px, 30vw, 155px);
-  object-fit: contain; margin-inline: auto;
+/* Reserve the same identity area before, during and after video playback.
+   A clip must never move the dates, countdown or navigation beneath it. */
+.af-edition-hero h1 {
+  --af-hero-logo-height: clamp(95px, 30vw, 125px);
+  display: grid; place-items: center; min-block-size: calc(var(--af-hero-logo-height) + 9px);
+  font-size: clamp(1.6rem, 6vw, 2.25rem); line-height: 1.05; text-align: center; padding: 4px 0 5px;
+}
+.af-edition-hero h1 img {
+  display: block; width: min(100%, 380px); height: var(--af-hero-logo-height);
+  object-fit: contain; filter: drop-shadow(0 2px 6px #000b);
 }
 .af-edition-hero .af-edition-hero-dates { font-size: clamp(1.05rem, 5vw, 1.45rem); font-weight: 790; }
 .af-edition-hero .af-edition-hero-place { color: #e4f9f5; font-size: .93rem; }

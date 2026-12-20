@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FestivalEditionHero } from '../../src/components/FestivalEditionHero';
@@ -18,6 +19,13 @@ describe('Vídeo de la cabecera de edición', () => {
     expect(watchedHeroVideo('wacken-open-air-2027', true)).toContain('/festival-catalog-state/hero-media/wacken-open-air-2027.mp4');
     expect(watchedHeroVideo('wacken-open-air-2027', 'https://otro.example/video.mp4')).toBeUndefined();
     expect(watchedHeroVideo('../otro', true)).toBeUndefined();
+  });
+
+  it('reserva una zona estable para la identidad, sin cambiar al reproducir el vídeo', () => {
+    const css = readFileSync('src/components/FestivalEditionHero.css', 'utf8');
+    expect(css).toMatch(/\.af-edition-hero h1\s*\{[^}]*min-block-size:/);
+    expect(css).toMatch(/\.af-edition-hero h1 img\s*\{[^}]*height: var\(--af-hero-logo-height\)/);
+    expect(css).not.toMatch(/\.af-edition-hero[^{}]*:has\(video[^{}]*h1/);
   });
 
   it('solo monta el vídeo al entrar en pantalla y conserva el logotipo si falla', () => {
