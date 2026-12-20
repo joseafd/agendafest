@@ -56,6 +56,7 @@ describe('Explorar y seguir festivales', () => {
     expect(explorer.getByText('30 / 03')).toBeTruthy();
     fireEvent.click(explorer.getByRole('checkbox', { name: 'Incluir finalizados' }));
     expect(explorer.getAllByRole('listitem')).toHaveLength(2);
+    expect(explorer.getAllByRole('listitem').map(row => row.querySelector('.af-programme-year')?.textContent)).toEqual(['2027', '2026']);
     expect((region as HTMLSelectElement).value).toBe('Lugo');
     fireEvent.change(country, { target: { value: 'NL' } });
     expect((region as HTMLSelectElement).value).toBe('');

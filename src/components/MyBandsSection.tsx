@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { HomeSavedEmpty } from './HomeSavedEmpty';
 import type { FestivalEdition } from '../data/festivalData';
 import type { CatalogEntry } from '../services/festivalCatalog';
@@ -22,15 +22,23 @@ export interface MyBandsProps {
 }
 
 export const collectionCopy = {
-  es: { saved: 'Mis bandas', discover: 'Explorar bandas', all: 'Ver todas', empty: 'Sigue a tus bandas favoritas para ver aquí en qué festivales tocan.', loading: 'Cargando bandas…' },
-  en: { saved: 'My artists', discover: 'Explore artists', all: 'View all', empty: 'Follow your favourite artists to see where they are playing.', loading: 'Loading artists…' },
-  fr: { saved: 'Mes groupes', discover: 'Explorer les groupes', all: 'Tout afficher', empty: 'Suivez vos groupes favoris pour savoir dans quels festivals ils jouent.', loading: 'Chargement des groupes…' },
+  es: { back: 'Volver a Inicio', saved: 'Mis bandas', discover: 'Explorar bandas', all: 'Ver todas', empty: 'Sigue a tus bandas favoritas para ver aquí en qué festivales tocan.', loading: 'Cargando bandas…' },
+  en: { back: 'Back to Home', saved: 'My artists', discover: 'Explore artists', all: 'View all', empty: 'Follow your favourite artists to see where they are playing.', loading: 'Loading artists…' },
+  fr: { back: 'Retour à l’accueil', saved: 'Mes groupes', discover: 'Explorer les groupes', all: 'Tout afficher', empty: 'Suivez vos groupes favoris pour savoir dans quels festivals ils jouent.', loading: 'Chargement des groupes…' },
 };
 
 export function MyBandsSection(props: MyBandsProps) {
   const saved = useFollowedBands();
   const text = collectionCopy[props.language];
-  if (props.view) return <Suspense fallback={<p role="status">{text.loading}</p>}>
+  if (props.view) return <Suspense fallback={<main className="af-band-library af-home-page af-programme-home">
+    <div className="responsive-content af-home-content">
+      <button type="button" className="af-my-bands-text af-library-back" onClick={() => props.onView(null)}>
+        <ArrowLeft size={18} aria-hidden="true" />{text.back}
+      </button>
+      <h1>{props.view === 'discover' ? text.discover : text.saved}</h1>
+      <p className="af-explorer-empty" role="status">{text.loading}</p>
+    </div>
+  </main>}>
     <BandCollection {...props} saved={saved} />
   </Suspense>;
 

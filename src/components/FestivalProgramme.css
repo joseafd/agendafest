@@ -142,6 +142,7 @@
 .af-explorer .af-global-search input::placeholder { color: var(--af-text-secondary); opacity: 1; }
 .af-explorer .af-global-search input::-webkit-search-cancel-button { display: none; }
 
+.af-explorer-filter-panel { padding: 12px; margin-bottom: 12px; background: var(--af-surface); border: 1px solid var(--af-border); border-radius: 12px; }
 .af-explorer-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -183,7 +184,8 @@
 .af-explorer-controls label,
 .af-explorer .af-text-button { min-height: 44px; }
 .af-explorer-controls label { cursor: pointer; }
-.af-explorer-controls input { accent-color: var(--af-accent); }
+.af-explorer-controls input, .af-library-check input { inline-size: 18px; block-size: 18px; flex: none; accent-color: var(--af-accent); }
+.af-explorer-empty { margin: 12px 0; padding: 16px; border: 1px solid var(--af-border); border-radius: 12px; background: var(--af-surface); color: var(--af-text-secondary); line-height: 1.4; }
 
 .af-programme-index {
   display: flex;
@@ -228,7 +230,7 @@
 }
 
 .af-programme-date {
-  min-height: 54px;
+  min-height: 64px;
   display: grid;
   place-content: center;
   text-align: center;
@@ -239,6 +241,7 @@
 
 .af-programme-date b { font: 850 1.26rem/1 var(--font-sans); letter-spacing: -.07em; }
 .af-programme-date span { font: 750 .66rem/1.15 var(--font-sans); text-transform: uppercase; }
+.af-programme-date .af-programme-year { margin-top: 3px; font-size: .73rem; letter-spacing: 0; }
 .af-programme-result-copy { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
 .af-programme-result-copy strong,
 .af-programme-story strong {

@@ -124,6 +124,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
               }}>{discovery.explore}</button>
             </div>
           </>}
+          <div className="af-explorer-filter-panel">
           <div className="af-explorer-filters" role="group" aria-label={discovery.filters}>
             <label>{labels.country}
               <select id="af-filter-country" value={country} onChange={event => { setCountry(event.target.value); setRegion(''); setLimit(pageSize); }}>
@@ -168,11 +169,12 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
             </label>
             {changed && <button className="af-text-button" type="button" onClick={clearFilters}>{labels.clear}</button>}
           </div>
+          </div>
           <div className="af-programme-index">
             <h2>{includePast ? labels.dates : labels.editionDates}</h2>
             <p className="af-explorer-count" aria-live="polite">{labels.results} · {results.length}</p>
           </div>
-          {results.length === 0 ? <p className="af-empty-state">{t(language, 'noResultsFound')}</p> : (
+          {results.length === 0 ? <p className="af-explorer-empty">{t(language, 'noResultsFound')}</p> : (
             <ul className="af-explorer-results">
               {results.slice(0, limit).map(({ config, past }) => {
                 const id = config.edicionId;
@@ -193,6 +195,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                       <span className="af-programme-date" aria-hidden="true">
                         <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : '—'}</b>
                         <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
+                        {valid && <span className="af-programme-year">{start.getUTCFullYear() === end.getUTCFullYear() ? start.getUTCFullYear() : `${start.getUTCFullYear()}–${end.getUTCFullYear()}`}</span>}
                       </span>
                       <FestivalArtworkThumb editionId={id} />
                       <span className="af-programme-result-copy">

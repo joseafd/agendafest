@@ -148,7 +148,7 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
     setFilters(current => ({ ...current, [key]: value })); setLimit(pageSize);
   };
   const hasFilters = Boolean(filters.query || filters.initial || filters.upcoming || filters.festival.length || filters.genre.length || filters.country.length);
-  if (!bands.length) return <p>{collectionCopy[language].empty}</p>;
+  if (!bands.length) return <p className="af-explorer-empty">{collectionCopy[language].empty}</p>;
   return <>
     <label className="af-library-search"><Search size={20} aria-hidden="true" />
       <input type="search" aria-label={text.search} placeholder={text.search} value={filters.query} onChange={event => change('query', event.target.value)} />
@@ -172,13 +172,12 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
       <p role="status">{text.results} · {visible.length}</p>
       {hasFilters && <button type="button" className="af-my-bands-text" onClick={() => { setFilters(initialFilters); setLimit(pageSize); }}>{text.clear}</button>}
     </div>
-    {!visible.length ? <p>{text.noResults}</p> : <ul className="af-library-list" role="list">
+    {!visible.length ? <p className="af-explorer-empty">{text.noResults}</p> : <ul className="af-library-list" role="list">
       {visible.slice(0, limit).map(band => {
         const next = upcomingAppearance(band);
         return <li key={band.id} className="af-band-quick-row"><button type="button" aria-haspopup="dialog" onClick={() => onOpen(band)}>
           <span className="af-library-thumb"><Artwork band={band} mode="compact" /></span>
           <span><strong>{band.name}</strong>{next ? <> <small>{next.config.visibleName}</small></> : showNoUpcoming && <> <small>{text.noUpcomingShort}</small></>}</span>
-          <ArrowRight size={17} aria-hidden="true" />
         </button><BandFollowToggle compact name={band.name} reference={band.reference} artistId={band.artistId}
           language={language} directory={directory} saved={saved} /></li>;
       })}
