@@ -65,6 +65,36 @@ El informe opcional `openMetadata` incluye identificadores, enlaces, evidencias 
 
 Pruebas: 16/16 del importador, incluidas las cuatro anteriores. CLI en copias guardadas (696 apariciones) con HTML mínimo y entidad Wikidata reconstruidos a partir de evidencias públicas de Brutus, no descargas API originales: dos perfiles sociales coincidentes, país disponible, género y fechas discrepantes, biografía retenida. No se consultó MusicBrainz en directo. Sin cambios de catálogo ni producción.
 
+## Cuarto bloque: adquisición incremental y caché persistente (20 de diciembre)
+
+Implementación aprobada para desarrollo, exclusivamente local y en modo propuesta. La caché anterior del importador utiliza Spotify o nombre y no se reutiliza para la nueva validación de identidad. El nuevo módulo separa adquisición y revisión: primero verifica la aparición exacta de Copenhell en un estado guardado, el HTML oficial, una ficha vinculada inequívoca, huecos no protegidos y dos anclas sociales según el adaptador vigente; la respuesta se contrasta de nuevo, también cuando viene de caché. No busca por nombre ni descubre automáticamente QID/MBID. No se toca el directorio, Excel, catálogos, monitores, workflow ni producción.
+
+La entrada es un manifiesto local de hasta 61 apariciones con HTML oficial guardado y uno o dos identificadores explícitos obtenidos de una evidencia previa, por ejemplo (identificadores ficticios):
+
+```json
+[{"url":"https://copenhell.dk/artist/example-band/","html":"HTML original guardado","identifiers":{"wikidata":"Q12345","musicbrainz":"90b8f9f7-dfda-409c-a9dc-391bd0de6d8a"}}]
+```
+
+Por defecto no hay red: el siguiente comando prepara una copia de revisión a partir de las respuestas todavía vigentes y emite por stderr estadísticas, fechas de adquisición y estado por identificador. No redirigir stdout a archivos de datos existentes:
+
+```bash
+mkdir -p importador/temp
+node importador/acquire-artist-metadata.js catalogo.json roadburn.json 2026-12-20 solicitud.json > importador/temp/metadata-fixtures.json
+node tools/review-artist-coverage.mjs catalogo.json roadburn.json 2026-12-20 importador/temp/metadata-fixtures.json
+```
+
+La opción explícita `--fetch` habilita adquisición manual, no programada. Antes de ejecutarla, comprobar las condiciones aplicables y el acceso autorizado (MusicBrainz distingue [uso no comercial y comercial](https://musicbrainz.org/doc/MusicBrainz_API/FAQ)); proporcionar `AGENDAFEST_METADATA_USER_AGENT` con formato `AgendaFest/VERSION (contacto real)`, conforme a las indicaciones de [MusicBrainz](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting) y [Wikimedia](https://www.mediawiki.org/wiki/API:Etiquette/en). No repetir consultas tras un bloqueo ni sortear restricciones. La aplicación no debe interpretar un QID/MBID suministrado ni un enlace cruzado como identidad verificada.
+
+Política inicial, conservadora y ajustable tras medición:
+
+- Caché versionada por proveedor e identificador exacto, en `importador/temp/incremental-metadata-v1.json` (ignorada por Git), independiente de la caché antigua. Respuestas válidas 30 días; 404 se conserva como ausencia durante 7 días; no se usa un resultado caducado o parcial como prueba actual.
+- Máximo 12 peticiones por pasada, secuenciales, intervalo de al menos dos segundos (también entre pasadas), timeout de 10 s y 2 MiB de respuesta. Los géneros de Wikidata se resuelven por hasta dos QID solo después de comprobar la evidencia social del proveedor; las etiquetas se reutilizan por QID, no por nombre.
+- 401/403/429 detienen nuevas peticiones al proveedor durante al menos 24 h; otras respuestas fallidas o no válidas, al menos 1 h; se respeta Retry-After si es superior. Sin reintentos inmediatos, redirecciones ni nombres como claves. Se guardan los éxitos de la pasada y se reanuda el mismo manifiesto: lo vigente no consume presupuesto de red.
+- Escritura atómica tras cada adquisición y registro del intento; bloqueo de un único escritor, 32 MiB de caché, limpieza de entradas expiradas hace más de 90 días. Si está corrupta, llena o bloqueada, no se sobrescribe; tras una interrupción confirmar ausencia de un proceso activo antes de quitar el bloqueo manualmente. No guardar en Git el manifiesto con HTML, las respuestas ni la caché.
+- El informe diferencia consultas nuevas, aciertos, ausencias reutilizadas, aplazadas, fallos y bytes JSON de entidades recibidas; una adquisición incompleta no emite `openMetadata` de esa aparición. Los resultados completos son entradas para el mismo adaptador de propuestas, no cambios verificados.
+
+Pruebas dirigidas sintéticas con transporte inyectado: primera pasada 2 peticiones y segunda 0, presupuesto reanudable, caducidad, 404, 403/429, Retry-After, respuesta de ID incorrecto, caché corrupta, bloqueo, ausencia de consulta cuando no existe evidencia o hay campos protegidos/rellenos, reutilización de etiquetas y propuesta revisada por el adaptador. No se consultaron APIs reales y no se ha acreditado ahorro en producción. Quedan fuera del bloque la adquisición automática de HTML oficial, descubrimiento de identificadores, extensión a otras ediciones, activación recurrente y aplicación de datos.
+
 ## Aceptación y métricas
 
 - 100 % de valores aplicados vinculados a una fuente oficial exacta y con procedencia registrada; cero escrituras en bloqueados/suprimidos, cero fusiones y cero cambios en actuaciones o altas.

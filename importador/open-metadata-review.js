@@ -73,7 +73,7 @@ function equivalent(field,a,b) {
   }
   return a===b;
 }
-async function reviewOpenMetadata({appearance, directory, observation, responses={}, reviewedOn}) {
+async function reviewOpenMetadata({appearance, directory, observation, responses={}, reviewedOn, eligibilityOnly=false}) {
   const { announcedArtistKey, spotifyArtistId } = await identity;
   const report={mode:'proposal-only',appearance:{edition:appearance?.edition,name:appearance?.name,url:appearance?.url},reviewedOn,proposals:[],sources:[],independentCorroboration:false};
   const stop=reason=>({...report,state:'awaiting-evidence',reason});
@@ -98,6 +98,7 @@ async function reviewOpenMetadata({appearance, directory, observation, responses
   const spotifyIds=distinct([record.verifiedSpotify,spotifyArtistId(previous.spotifyUrl),spotifyArtistId(official.spotifyUrl),spotifyArtistId(fresh.spotifyUrl)].filter(Boolean));
   if(spotifyIds.length>1) return stop('official-spotify-conflict');
   if(Object.keys(anchors).length<2) return stop('insufficient-social-evidence');
+  if(eligibilityOnly) return {...report,state:'eligible'};
   const mb=responses.musicbrainz ?? [], wd=responses.wikidata ?? [];
   if(!Array.isArray(mb)||!Array.isArray(wd)||mb.length>1||wd.length>1) return stop('ambiguous-provider-results');
   const maxYear=Number(reviewedOn.slice(0,4));

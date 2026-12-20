@@ -108,6 +108,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 28. **Contraste de fuentes abiertas en modo simulación** — *20 de diciembre de 2026; aprobado para desarrollo local*
     Reutilizar el importador existente; validar candidatos de MusicBrainz y Wikidata para apariciones de Copenhell ya vinculadas, con evidencia de dos redes por fuente, sin considerar referencias cruzadas como independencia. Priorizar información oficial, preservar bloqueos y discrepancias y proponer únicamente datos ausentes, hasta dos géneros y biografía factual. No activar APIs, consultas recurrentes ni aplicar propuestas, no ampliar piloto ni publicar.
 
+29. **Adquisición incremental del enriquecimiento Copenhell** — *20 de diciembre de 2026; aprobada para desarrollo local.* Separar adquisición de revisión, usar caché persistente por QID/MBID, presupuesto y pausas, sin consultas repetidas, búsquedas por nombre ni aplicación automática de propuestas. Mantener el piloto y las comprobaciones exactas, sin activar monitores ni publicar en producción. Política inicial y límites en [ENRIQUECIMIENTO.md](ENRIQUECIMIENTO.md).
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

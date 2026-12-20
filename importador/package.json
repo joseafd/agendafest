@@ -6,7 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "npm run test:roadburn && npm run test:catalog && node --test tests/artist-directory.test.js tests/artist-identity-review.test.js tests/artist-source-contrast.test.js tests/artist-identity-reconcile.test.js && node tests/security.test.js && node tests/business.test.js && node tests/open-metadata.test.js && node tests/excel.test.js && node tests/publish.test.js && node tests/remediation.test.js && node tests/resources.test.js",
+    "test": "npm run test:roadburn && npm run test:catalog && node --test tests/artist-directory.test.js tests/artist-identity-review.test.js tests/artist-source-contrast.test.js tests/artist-identity-reconcile.test.js && node tests/security.test.js && node tests/business.test.js && node tests/open-metadata.test.js && node --test tests/incremental-metadata.test.js && node tests/excel.test.js && node tests/publish.test.js && node tests/remediation.test.js && node tests/resources.test.js",
     "review:artists": "node artist-identity-review.js",
     "reconcile:artists": "node artist-identity-reconcile.js",
     "pilot:roadburn": "node roadburn-pilot.js",
