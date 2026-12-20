@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile } = require('../festival-catalog');
+const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile, formatConsultationSummary } = require('../festival-catalog');
 const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
 const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
@@ -575,4 +575,27 @@ test('limita el lote, reanuda en otro artista y mantiene los enlaces si luego ca
   const state = JSON.parse(await fs.readFile(file, 'utf8'));
   assert.deepEqual(state.editions.find(entry => entry.id === 'hellfest-2027').lineupWatch, saved);
   assert.deepEqual(state.editions.find(entry => entry.id === 'hellfest-2028').lineupWatch.artists.map(artist => artist.name), ['New band']);
+});
+
+test('el resumen distingue consulta parcial de éxito y muestra la última consulta guardada', () => {
+  const report = {
+    count: 4, failures: [{ source: 'https://www.wacken.com/en/tickets-shop/tickets-2027/',
+      message: 'No se pudo leer la página', needsReview: false }],
+    lineups: [{ edition: 'hellfest-2027', artists: 307, additions: 0 }],
+    resurrection: { changes: 0, pending: [] },
+    news: [{ edition: 'wacken-open-air-2027', checkedAt: '2026-12-19T14:17:08Z', count: 3 }],
+  };
+  const partial = formatConsultationSummary(report);
+  assert.match(partial, /Consulta parcial/);
+  assert.match(partial, /www.wacken.com/);
+  assert.match(partial, /Próxima consulta/);
+  assert.match(partial, /hellfest-2027 \| 307 \| 0/);
+  assert.match(partial, /último registro válido/);
+  assert.match(partial, /2026-12-19T14:17:08Z/);
+  assert.match(formatConsultationSummary({ ...report, failures: [] }), /Sin fallos registrados/);
+  const review = formatConsultationSummary({ ...report, failures: [{ source: 'a|b', message: '<html>\nfallo', needsReview: true }] });
+  assert.match(review, /Revisión requerida/);
+  assert.match(review, /a&#124;b/);
+  assert.match(review, /&lt;html&gt; fallo/);
+  assert.doesNotMatch(review, /<html>/);
 });

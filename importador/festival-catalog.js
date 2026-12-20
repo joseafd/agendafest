@@ -361,14 +361,61 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     ...(watchNews && { news: (state.news ?? []).map(snapshot => ({ edition: snapshot.editionId, checkedAt: snapshot.checkedAt, count: snapshot.items.length })) }) };
 }
 
+// A successful scheduled workflow can still preserve data from an unavailable
+// source. Summarize actual consultation outcomes, not just the job exit code.
+function formatConsultationSummary(result) {
+  const cell = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/\|/g, '&#124;').replace(/[\r\n]+/g, ' ');
+  const review = result.failures.some(failure => failure.needsReview);
+  const status = review ? 'Revisión requerida' : result.failures.length ? 'Consulta parcial' : 'Sin fallos registrados';
+  const lines = [
+    '## Seguimiento de fuentes oficiales',
+    '',
+    `**${status}** · ${result.failures.length} incidencias de consulta · ${result.count} ediciones registradas en el catálogo.`,
+    '',
+    'Los registros válidos anteriores se conservan cuando una fuente falla. El estado del trabajo no acredita la cobertura completa.',
+    '',
+  ];
+  if (result.failures.length) lines.push(
+    '### Incidencias de fuentes',
+    '| Fuente | Motivo | Revisión |',
+    '| --- | --- | --- |',
+    ...result.failures.map(failure => `| ${cell(failure.source)} | ${cell(failure.message)} | ${failure.needsReview ? 'Necesaria' : 'Próxima consulta'} |`),
+    '',
+  );
+  if (result.lineups.length) lines.push(
+    '### Carteles con consulta registrada',
+    '| Edición | Entradas conservadas | Altas detectadas |',
+    '| --- | ---: | ---: |',
+    ...result.lineups.map(lineup => `| ${cell(lineup.edition)} | ${cell(lineup.artists)} | ${cell(lineup.additions)} |`),
+    '',
+  );
+  if (result.resurrection) lines.push(
+    `**Resurrection Fest:** ${cell(result.resurrection.changes)} cambios acumulados; ${cell(result.resurrection.pending.length)} casos pendientes.`,
+    '',
+  );
+  if (result.news?.length) lines.push(
+    '### Noticias: último registro válido (UTC)',
+    '| Edición | Fecha de consulta guardada | Noticias |',
+    '| --- | --- | ---: |',
+    ...result.news.map(snapshot => `| ${cell(snapshot.edition)} | ${cell(snapshot.checkedAt)} | ${cell(snapshot.count)} |`),
+    '',
+  );
+  return lines.join('\n') + '\n';
+}
+
 if (require.main === module) {
   const [file = baselinePath, ...args] = process.argv.slice(2);
   const inputs = [...args, ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
   refreshCatalog({ file, inputs, watchPosters: process.env.CATALOG_POSTERS === '1',
     watchResurrection: process.env.CATALOG_RESURRECTION === '1',
     watchNews: process.env.CATALOG_NEWS === '1',
-    profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(result => {
+    profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(async result => {
     console.log(JSON.stringify(result, null, 2));
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, formatConsultationSummary(result), 'utf8');
+      if (result.failures.length) console.log(`::warning::Consulta parcial del catálogo: ${result.failures.length} incidencias. Consultar el resumen.`);
+    }
     if (result.failures.some(failure => failure.needsReview) ||
         (!process.env.CATALOG_SCHEDULED && result.failures.length)) process.exitCode = 1;
   }).catch(error => {
@@ -377,4 +424,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { baselinePath, discoverFestival, sourceProfile, readCatalog, mergeEdition, refreshCatalog };
+module.exports = { baselinePath, discoverFestival, sourceProfile, readCatalog, mergeEdition, refreshCatalog, formatConsultationSummary };
