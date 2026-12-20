@@ -60,6 +60,10 @@ describe('Mis bandas', () => {
     expect(await screen.findByRole('heading', { name: 'Explorar bandas' })).toBeTruthy();
     const search = await screen.findByRole('searchbox', { name: 'Buscar banda' });
     expect(screen.getAllByRole('listitem')).toHaveLength(24);
+    fireEvent.change(search, { target: { value: 'zzzzsincoincidencias' } });
+    expect(screen.getByText('No hay bandas con estos filtros.').classList.contains('af-explorer-empty')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
+    expect((search as HTMLInputElement).value).toBe('');
     fireEvent.change(search, { target: { value: 'crucé' } });
     expect(screen.getAllByRole('button', { name: /^Cruce/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Con próximos festivales' }));
