@@ -1,3 +1,4 @@
+import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import type { BandProfileData } from '../components/BandProfile';
 import { applyArtistProfile, isArtistFieldSuppressed, loadArtistDirectory } from './artistDirectory';
 import type { ArtistRecord } from './artistDirectory';
@@ -18,7 +19,8 @@ export function announcedProfile(official: CatalogArtistProfile, artist?: Artist
   if (!artist) return photo ? { ...candidate, imageUrl: photo } : Object.keys(candidate).length ? candidate : undefined;
   const conflicting = artist.verifiedSpotify && candidate.spotifyUrl && artist.verifiedSpotify !== spotifyArtistId(candidate.spotifyUrl);
   const profile = applyArtistProfile(conflicting ? {} : candidate, artist, true);
-  if (!photo || conflicting || isArtistFieldSuppressed(artist, 'imageUrl') || artist.locked.includes('imageUrl')) return profile;
-  if (preferLineupPhoto) return { ...profile, imageUrl: photo, fallbackImageUrl: profile.imageUrl };
-  return profile.imageUrl ? { ...profile, fallbackImageUrl: photo } : { ...profile, imageUrl: photo };
+  const linkedPhoto = photo ?? artist.sources.map(source => getOfficialFestivalPhoto(source.name, source.url)?.image).find(Boolean);
+  if (!linkedPhoto || conflicting || isArtistFieldSuppressed(artist, 'imageUrl') || artist.locked.includes('imageUrl')) return profile;
+  if (preferLineupPhoto && photo) return { ...profile, imageUrl: linkedPhoto, fallbackImageUrl: profile.imageUrl };
+  return profile.imageUrl ? { ...profile, fallbackImageUrl: linkedPhoto } : { ...profile, imageUrl: linkedPhoto };
 }

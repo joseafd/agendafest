@@ -1,3 +1,5 @@
+import { formatPlaceParts } from '../utils/festivalLocation';
+import { reviewedFestivalNews } from '../data/reviewedFestivalNews';
 import { useMemo } from 'react';
 import { getCatalogFestivalIdentity } from '../data/catalogFestivalIdentity';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
@@ -32,14 +34,16 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
       <span>{labels.archive} · {identity.year}</span> · <a href={identity.source} target="_blank" rel="noopener noreferrer">{identity.author} (Wikimedia Commons)</a> · <a href={identity.license} target="_blank" rel="noopener noreferrer">{identity.licenseName}</a>
     </figcaption>
   </figure>;
-  const watch = entry.lineupWatch;
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
+  const venueInfo = entry.festivalId === 'z-live' ? 'https://zliverock.com/como-llegar/'
+    : entry.festivalId === 'leyendas-del-rock' ? 'https://www.leyendasdelrockfestival.com/recinto/' : entry.evidence.location;
+  const reviewedNews = reviewedFestivalNews(entry.id, language);
   const artists = useMemo(() => getCatalogArtists(entry)?.map(announced), [entry]);
 
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
-      place={[entry.locality, entry.region].filter(Boolean).join(', ')} country={country} website={entry.source}
-      venuePlace={[entry.venue, entry.locality, entry.region].filter(Boolean).join(' · ')} venueInfo={entry.evidence.location}
+      place={formatPlaceParts([entry.locality, entry.region], language)} country={country} website={entry.source}
+      venuePlace={formatPlaceParts([entry.venue, entry.locality, entry.region], language, ' · ')} venueInfo={venueInfo}
       video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
-      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={{ status: watch || entry.posterLineup ? 'ready' : catalogStatus }}
+      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={reviewedNews ?? { status: catalogStatus }}
     />;
 }

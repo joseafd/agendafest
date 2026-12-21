@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
@@ -60,11 +61,11 @@ export function FestivalCard({
   return (
     <article className="af-spotlight-card">
       <button className="af-spotlight-open" type="button" onClick={onClick}
-        aria-label={`${config.visibleName}. ${dates} · ${config.location}. ${status.label}`}>
+        aria-label={`${config.visibleName}. ${dates} · ${formatFestivalLocation(config.location, language)}. ${status.label}`}>
         <FestivalPosterArtwork festival={config} />
         <strong>{config.visibleName}</strong>
         <span className="af-saved-card-status" data-tone={status.tone}>{status.label}</span>
-        <span>{dates} · {config.location}</span>
+        <span>{dates} · {formatFestivalLocation(config.location, language)}</span>
       </button>
 
       {onToggleFollow && (

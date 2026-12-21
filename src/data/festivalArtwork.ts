@@ -1,6 +1,8 @@
 import { createContext, useContext } from 'react';
 import leyendasPoster from '../assets/leyendas-2027-poster.webp';
 import leyendasThumb from '../assets/leyendas-2027-thumb.webp';
+import zLiveThumb from '../assets/z-live-2027-thumb.webp';
+import graspopThumb from '../assets/graspop-2027-thumb.webp';
 
 export interface FestivalArtwork {
   image: string;
@@ -24,6 +26,7 @@ export const resurrectionPosterRevision = (image: string) => Number(/\/RF\d{2}[-
 const artwork: Record<string, FestivalArtwork> = {
   'z-live-2027': {
     image: 'https://zliverock.com/wp-content/uploads/escenarios_zlive_1350_1080-1.jpg',
+    small: zLiveThumb,
     source: 'https://zliverock.com/', kind: 'poster',
   },
   'leyendas-del-rock-2027': {
@@ -40,6 +43,7 @@ const artwork: Record<string, FestivalArtwork> = {
   },
   'graspop-metal-meeting-2027': {
     image: 'https://www.graspop.be/media/cache/default_history/upload/media/default/22aa/1a/ada5f9b03a4a3edeebc697eafb9fdbd409ad0fb7.webp',
+    small: graspopThumb,
     source: 'https://www.graspop.be/en/line-up/poster', kind: 'poster',
   },
   'hellfest-2027': {

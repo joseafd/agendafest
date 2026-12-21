@@ -19,7 +19,7 @@ const fixtures = [
   [edition('resurrection-fest', 'https://www.resurrectionfest.es/'), 'https://www.resurrectionfest.es/category/resurrection-fest/', n => `<a class="section__news-item" href="/story-${n}/"><div class="news-item-image"><img src="data:image/svg+xml,test" data-lazy-src="/wp-content/uploads/story-${n}.jpg" data-lazy-srcset="/wp-content/uploads/thumb-${n}.jpg 480w, /wp-content/uploads/story-${n}.jpg 1024w"></div><div class="news-item-title"><h3>Noticia ${n}</h3></div></a>`],
 ];
 
-test('reads the newest three exact titles and card photos from each of the six official archives', async () => {
+test('reads the newest three exact titles and card photos from each official archive', async () => {
   for (const [source, archive, card] of fixtures) {
     assert.equal(await findNewsArchive(null, source), archive);
     const items = await readNewsArchive(load([1,1,2,3,4].map(card).join('')), source, archive, today);
@@ -94,4 +94,20 @@ test('the daily catalog persists news independently of a failing lineup and does
   const repeat = await refreshCatalog({ file, today, watchNews: true, download: async () => { throw Error('Unavailable'); } });
   assert.equal(repeat.changed, false);
   assert.equal(await fs.readFile(file, 'utf8'), saved);
+});
+
+test('Leyendas archive uses its official article cards, explicit Spanish dates and thumbnail, excluding undated, outside and future posts', async () => {
+  const source = edition('leyendas-del-rock', 'https://www.leyendasdelrockfestival.com/');
+  const archive = 'https://www.leyendasdelrockfestival.com/noticias/';
+  assert.equal(await findNewsArchive(null, source), archive);
+  const card = (slug, date, href = '/' + slug + '/') => `<article class="post_item standard_blog_item">
+    <a href="${href}"><img class="wp-post-image" src="/wp-content/uploads/full.png" srcset="/wp-content/uploads/thumb.png 240w, /wp-content/uploads/full.png 819w"></a>
+    <a href="${href}"><h2 class="lc_post_title">${slug}</h2></a>
+    <span class="blog_meta_post_date">Posted at&nbsp;${date}</span></article>`;
+  const html = [card('cartel', '1 de diciembre de 2026'), card('bus', '15 de diciembre de 2026'), card('sin-fecha', '15 de diciembre'),
+    card('futuro', '1 de enero de 2027'), card('externo', '15 de diciembre de 2026', 'https://outside.example/externo/'),
+    card('tour', '26 de noviembre de 2026')].join('');
+  const items = await readNewsArchive(load(html), source, archive, today);
+  assert.deepEqual(items.map(item => [item.title, item.date]), [['bus', '2026-12-15'], ['cartel', '2026-12-01'], ['tour', '2026-11-26']]);
+  assert.ok(items.every(item => item.image.endsWith('/thumb.png')));
 });

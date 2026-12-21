@@ -1,6 +1,7 @@
 const identity = import('../src/data/festivalNewsSources.mjs');
 const clean = value => String(value ?? '').replace(/\s+/gu, ' ').trim();
 const cardLayouts = {
+  'leyendas-del-rock': { card: 'article.post_item', title: 'h2.lc_post_title', link: 'a[href]', image: 'img.wp-post-image', date: '.blog_meta_post_date' },
   hellfest: { card: 'a.article-card[href]', title: '.article-card-title', image: '.article-card-img', date: '.article-card-date' },
   'graspop-metal-meeting': { card: 'a.news__link[href]', title: '.news__title', image: '.news__image' },
   copenhell: { card: 'article', title: '.entry-title', link: 'a[href]', image: 'img', date: 'time[datetime]' },
@@ -29,6 +30,15 @@ async function findNewsArchive(home, edition) {
 function publishedDate(node, festivalId, validNewsDate) {
   const raw = node.attr('datetime');
   if (raw && validNewsDate(raw.slice(0, 10))) return raw.slice(0, 10);
+  if (festivalId === 'leyendas-del-rock') {
+    const match = /(?:^|\s)(\d{1,2}) de ([a-z]+) de (20\d{2})$/i.exec(clean(node.text()));
+    const spanishMonths = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const month = match ? spanishMonths.indexOf(match[2].toLowerCase()) + 1 : 0;
+    if (month) {
+      const date = `${match[3]}-${String(month).padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+      if (validNewsDate(date)) return date;
+    }
+  }
   if (festivalId === 'hellfest') {
     const match = /^(\d{1,2})\s+(\p{L}+)\s+(20\d{2})$/u.exec(clean(node.text()).toLowerCase());
     const month = match ? months.indexOf(match[2]) + 1 : 0;
@@ -65,11 +75,12 @@ async function readNewsArchive($, edition, archive, today) {
     if (!title || title.length > 250 || !url || seen.has(key)) return;
     // Keep known adapters within the actual archive's article route.
     const route = new URL(url).pathname;
-    if (edition.festivalId === 'hellfest' && !/^\/news\/[^/]+\/?$/.test(route) ||
+    if (edition.festivalId === 'leyendas-del-rock' && !/^\/[a-z0-9-]+\/$/.test(route) ||
+        edition.festivalId === 'hellfest' && !/^\/news\/[^/]+\/?$/.test(route) ||
         edition.festivalId === 'graspop-metal-meeting' && !/^\/en\/news\/[^/]+\/?$/.test(route) ||
         edition.festivalId === 'wacken-open-air' && !/^\/en\/(?:news-infos\/)?news-details\/[^/]+\/?$/.test(route)) return;
     const date = layout.date ? publishedDate(card.find(layout.date).first(), edition.festivalId, validNewsDate) : '';
-    if ((!known && !date) || (date && date > today)) return;
+    if (((!known || edition.festivalId === 'leyendas-del-rock') && !date) || (date && date > today)) return;
     seen.add(key);
     const image = choosePhoto(card.find(layout.image).first(), archive, newsPhotoUrl);
     items.push({ title, url, ...(date && { date }), ...(image && { image }) });

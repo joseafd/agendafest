@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import React, { useState, useMemo } from 'react';
 import { Calendar, MapPin, Search, List, LayoutGrid, ArrowRight } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -403,7 +404,7 @@ export const FestivalSelector: React.FC<FestivalSelectorProps> = ({
                       </h2>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-secondary)', fontSize: '0.8rem', marginBottom: '4px' }}>
                         <MapPin size={12} color="var(--accent-red)" />
-                        <span>{ed.config.location}</span>
+                        <span>{formatFestivalLocation(ed.config.location, language)}</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--text-secondary)', fontSize: '0.8rem' }}>
                         <Calendar size={12} color="var(--text-muted)" />
@@ -478,7 +479,7 @@ export const FestivalSelector: React.FC<FestivalSelectorProps> = ({
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--text-secondary)', fontSize: '0.78rem' }}>
                           <MapPin size={10} color="var(--accent-red)" />
-                          <span>{ed.config.location}</span>
+                          <span>{formatFestivalLocation(ed.config.location, language)}</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--text-secondary)', fontSize: '0.78rem' }}>
                           <Calendar size={10} color="var(--text-muted)" />

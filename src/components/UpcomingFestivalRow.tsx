@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import React from 'react';
 import { MapPin, Calendar, ArrowRight } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -109,7 +110,7 @@ export const UpcomingFestivalRow: React.FC<UpcomingFestivalRowProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', fontSize: '0.74rem', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
               <MapPin size={10} color="var(--accent-red)" />
-              <span>{config.location}</span>
+              <span>{formatFestivalLocation(config.location, language)}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
               <Calendar size={10} color="var(--text-muted)" />

@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -88,7 +89,7 @@ export function PreferredFestivalSection({
           <strong>{config.visibleName}</strong><ArrowRight size={22} aria-hidden="true" />
           <FestivalPosterArtwork festival={config} size="detail" showPlaceholder={false} />
         </button>
-        <div className="af-programme-ticket-stub"><span>{date}</span><span>{config.location}</span></div>
+        <div className="af-programme-ticket-stub"><span>{date}</span><span>{formatFestivalLocation(config.location, language)}</span></div>
       </article>
       {hasSavedAgenda && <div className="af-programme-actions">
         <button type="button" onClick={() => onOpen(id, 'agenda')}>

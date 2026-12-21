@@ -1,3 +1,4 @@
+import { formatPlaceParts } from '../utils/festivalLocation';
 import initialCatalog from '../data/festivalCatalogSeed.json';
 import type { FestivalEdition } from '../data/festivalData';
 import { storage } from './storage';
@@ -316,7 +317,7 @@ export function catalogEdition(entry: CatalogEntry): FestivalEdition {
     config: {
       festivalId: entry.festivalId, edicionId: entry.id, festivalName: entry.name, visibleName: entry.name,
       year: Number(entry.startDate.slice(0, 4)), startDate: entry.startDate, endDate: entry.endDate,
-      location: [entry.venue, entry.locality, entry.region || entry.country].filter(Boolean).join(', '),
+      location: formatPlaceParts([entry.venue, entry.locality, entry.region || entry.country]),
       timezone: entry.timezone, logo: '', cartel: '', mapa: '', dayStartHour: 0, dayEndHour: 0, aftermovieUrl: '',
     },
     days: [], stages: [], noticias: [],

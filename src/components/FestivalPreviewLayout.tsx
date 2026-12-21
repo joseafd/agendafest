@@ -2,7 +2,7 @@ import { useContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
-import { editionHeroVideo, festivalHeroLogo } from '../data/festivalEditionPresentation';
+import { editionHeroVideo, festivalHeroLogo, editionAccessPlan } from '../data/festivalEditionPresentation';
 import { readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { festivalStartInstant } from '../utils/festivalCountdown';
@@ -78,6 +78,9 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
     .sort((a, b) => b.config.year - a.config.year);
   const start = festivalStartInstant(config.startDate, config.timezone);
+  const accessPlan = editionAccessPlan(config.edicionId);
+  const interiorPending = { es: 'Plano interior del recinto aún no disponible', en: 'Detailed festival grounds map not yet available', fr: 'Plan détaillé du site pas encore disponible' }[language];
+  const accessPlanLabel = { es: 'Plano oficial de accesos y campings', en: 'Official access and camping map', fr: 'Plan officiel des accès et campings' }[language];
   const open = (next: FestivalSection) => {
     // Only the real, scheduled programme may open its dedicated views.
     // The remaining sections are always rendered by this shared template.
@@ -104,7 +107,8 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>
           <p>{[venuePlace ?? place ?? config.location, country].filter(Boolean).join(' · ')}</p>
           {config.mapa ? <img className="af-edition-map" src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
-            : <p>{text.pendingMap}</p>}
+            : <p>{accessPlan ? interiorPending : text.pendingMap}</p>}
+          {accessPlan && <p><a href={accessPlan} target="_blank" rel="noopener noreferrer">{accessPlanLabel} · {config.year}</a></p>}
           {venueInfo && <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>}
           {website && website !== venueInfo && <>{venueInfo && ' · '}<a href={website} target="_blank" rel="noopener noreferrer">{text.website}</a></>}
         </section>;

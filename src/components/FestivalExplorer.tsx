@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import { useMemo, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import { Heart } from 'lucide-react';
@@ -192,7 +193,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                 return (
                   <li key={id} className="af-explorer-row">
                     <button className="af-explorer-festival" type="button" onClick={() => onSelectEdition(id)}
-                      aria-label={`${config.visibleName} ${dates} · ${config.location}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
+                      aria-label={`${config.visibleName} ${dates} · ${formatFestivalLocation(config.location, language)}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
                       <span className="af-programme-date" aria-hidden="true">
                         <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : '—'}</b>
                         <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
@@ -201,7 +202,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                       <FestivalArtworkThumb editionId={id} />
                       <span className="af-programme-result-copy">
                         <strong>{config.visibleName}</strong>
-                        <span>{config.location}{past ? ' · ' + t(language, 'finalizado') : ''}</span>
+                        <span>{formatFestivalLocation(config.location, language)}{past ? ' · ' + t(language, 'finalizado') : ''}</span>
                       </span>
                     </button>
                     <button className="af-explorer-follow" type="button" aria-pressed={followed}
