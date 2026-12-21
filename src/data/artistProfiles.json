@@ -509,6 +509,10 @@
         {
           "name": "Amon Amarth",
           "url": "https://www.graspop.be/en/bands/amon-amarth"
+        },
+        {
+          "name": "Amon Amarth",
+          "url": "https://zliverock.com/artistas/amon-amarth/"
         }
       ],
       "locked": [],
@@ -588,7 +592,12 @@
       "scheduled": [
         "[\"legacy\",\"3bnPBquC93vbHmamojAf59\",\"angelus apatrida\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Angelus Apatrida",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
       "fields": {
         "description": "ANGELUS APATRIDA es una banda de thrash metal originaria de España.",
         "country": "España",
@@ -597,9 +606,11 @@
         "spotifyUrl": "https://open.spotify.com/artist/3bnPBquC93vbHmamojAf59",
         "youtubeUrl": "https://www.youtube.com/watch?v=xb50ooBETEc",
         "instagramUrl": "https://www.instagram.com/angelusapatrida/",
-        "facebookUrl": "https://www.facebook.com/angelusapatrida"
+        "facebookUrl": "https://www.facebook.com/angelusapatrida",
+        "officialWebsite": "https://www.angelusapatrida.com/"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "3bnPBquC93vbHmamojAf59"
     },
     {
       "id": "af-429db099a4819605d138",
@@ -821,7 +832,7 @@
         }
       ],
       "fields": {
-        "description": "Arch Enemy es una banda sueca de death metal melódico formada en Halmstad en 1995. En sus inicios exploró el death metal original, pero sufrió una transformación musical después del cambio de integrantes que tuvo, comenzando a abarcar un sonido más melódico que continúa vigente a día de hoy. Sus letras hablan de rebelión y suelen criticar a la sociedad y a la religión cristiana​ La banda es procedente de Suecia, formada en 1996 por el guitarrista Michael Amott​ junto al vocalista Johan Liiva. La banda ha publicado diez álbumes de estudio, dos en directo, tres EP y dos DVD.",
+        "description": "Banda sueca de death metal melódico que combina riffs contundentes, guitarras melódicas y voces extremas.",
         "country": "Suecia",
         "genre": "Death Metal Melódico",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174c6790f344338cb196c00660d",
@@ -1546,6 +1557,10 @@
         {
           "name": "Blue Medusa",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/blue-medusa#artistdetail"
+        },
+        {
+          "name": "Blue Medusa",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "locked": [],
@@ -2907,18 +2922,25 @@
       "scheduled": [
         "[\"legacy\",\"1Ohy5ahjQyXh0TTPH5WV3Y\",\"daeria\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Daeria",
+          "url": "https://zliverock.com/artistas/daeria/"
+        }
+      ],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Banda española de metal que combina guitarras potentes y melodías vocales; entre sus discos destaca Fénix.",
         "country": "España",
         "genre": "Metal Alternativo",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174da10f52aaa76416bf04fff32",
         "spotifyUrl": "https://open.spotify.com/artist/1Ohy5ahjQyXh0TTPH5WV3Y",
         "youtubeUrl": "https://www.youtube.com/watch?v=OdtC4CsbydA",
         "instagramUrl": "https://www.instagram.com/daeriaoficial/",
-        "facebookUrl": "https://www.facebook.com/DAERIAOFICIAL"
+        "facebookUrl": "https://www.facebook.com/DAERIAOFICIAL",
+        "officialWebsite": "https://daeriaoficial.com/"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "1Ohy5ahjQyXh0TTPH5WV3Y"
     },
     {
       "id": "af-642c9c17741bdcf971af",
@@ -4958,16 +4980,17 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Las fiestas patronales de Menorca son de tradición centenaria que tienen su origen en las Fiestas de San Juan, que se celebran en Ciudadela, isla de Menorca, en España, desde el siglo XIV. El principal protagonista de las fiestas es el caballo. Los jinetes cajeros (o caixers), vestidos de blanco y negro, van sobre sus caballos por las calles del pueblo, hasta que una vez recogidos todos y después de la misa, se celebra el tradicional jaleo (no debe confundirse con el jaleo, cante y baile flamenco).",
+        "description": "Quinteto madrileño de hardcore punk, autor del álbum Make It Happen.",
         "country": "España",
-        "genre": "Hardcore Melódico",
+        "genre": "Hardcore punk",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051740684d08ba2a1fb899214040c",
         "spotifyUrl": "https://open.spotify.com/artist/7aTaQAh9d7z98h0CMrx1s6",
         "youtubeUrl": "https://www.youtube.com/watch?v=735VrHSslAA",
         "instagramUrl": "124",
         "facebookUrl": "124"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "7aTaQAh9d7z98h0CMrx1s6"
     },
     {
       "id": "af-70af55877d760b4ca6f8",
@@ -5283,10 +5306,22 @@
         {
           "name": "GRAVE DIGGER",
           "url": "https://hellfest.fr/artiste/grave-digger"
+        },
+        {
+          "name": "Grave Digger",
+          "url": "https://zliverock.com/artistas/grave-digger/"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://assets.fragolabs.com/-nfcq-0bhLpV95dgAapypcs9P4LJLgQAeP9ikl36MeU/rs:fit:1000:0:0/plain/upload/dd809bb7-5ae2-4e5a-8fd9-e64264c21712.jpg@jpg",
+        "genre": "HEAVY METAL",
+        "country": "ALLEMAGNE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Mt1F-BS_Xng",
+        "facebookUrl": "https://facebook.com/gravediggerofficial",
+        "instagramUrl": "https://instagram.com/gravediggerband",
+        "officialWebsite": "https://www.grave-digger.de/"
+      }
     },
     {
       "id": "af-a5ccda323e7450ef3e5a",
@@ -5402,7 +5437,12 @@
       "scheduled": [
         "[\"legacy\",\"5CmgfDQq0YVKMP6zpjYhPR\",\"gutalax\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Gutalax",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
       "fields": {
         "description": "Gutalax es una banda de goregrind de la República Checa, famosa por su enfoque humorístico y festivo de un género normalmente muy serio. Sus conciertos se caracterizan por una atmósfera de carnaval, donde la audiencia suele participar con disfraces y accesorios de baño, contrastando con el sonido extremo y rápido de su música. A pesar de la temática escatológica y cómica de sus letras, su destreza técnica en el grindcore es innegable. Esta combinación única los ha convertido en un fenómeno global en la escena del metal extremo, siendo una de las bandas más entretenidas de presenciar en vivo.",
         "country": "República Checa",
@@ -5416,7 +5456,8 @@
         "tiktokUrl": "124",
         "xUrl": "https://x.com/GutalaxGore"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "5CmgfDQq0YVKMP6zpjYhPR"
     },
     {
       "id": "af-8e08aaf959b4713463e2",
@@ -9360,10 +9401,21 @@
         {
           "name": "PARTY CANNON",
           "url": "https://hellfest.fr/artiste/party-cannon"
+        },
+        {
+          "name": "Party Cannon",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://assets.fragolabs.com/lwKurP6YoQCNnJAqcn8leb17pmtstJ-0hzUiEHSpMrA/rs:fit:1000:0:0/plain/upload/30e24248-7b32-4daa-bb4c-c75d7bcf819c.jpg@jpg",
+        "genre": "GRINDCORE",
+        "country": "ROYAUME-UNI",
+        "youtubeUrl": "https://www.youtube.com/watch?v=beS0lSW9S5A",
+        "facebookUrl": "https://facebook.com/PartyCannonUK",
+        "instagramUrl": "https://instagram.com/party_cannon_official"
+      }
     },
     {
       "id": "af-a4392946557e72faa2e1",
@@ -9662,6 +9714,10 @@
         {
           "name": "Primordial",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primordial#artistdetail"
+        },
+        {
+          "name": "Primordial",
+          "url": "https://zliverock.com/artistas/primordial/"
         }
       ],
       "locked": [],
@@ -9670,7 +9726,12 @@
         "facebookUrl": "https://facebook.com/primordialofficial",
         "instagramUrl": "https://instagram.com/primordial_official",
         "spotifyUrl": "https://open.spotify.com/artist/0BZr6WHaejNA63uhZZZZek",
-        "officialWebsite": "https://www.primordialofficial.com/"
+        "officialWebsite": "https://www.primordialofficial.com/",
+        "imageUrl": "https://assets.fragolabs.com/Gmyn97yTu11Ije8kOJelrzUK-WvpmiYr4xX1SCCj9iI/rs:fit:1000:0:0/plain/upload/559446f8-6b3c-42df-8cd7-d685ca1abafd.jpg@jpg",
+        "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_primordial_8c79b20fbe.png",
+        "genre": "BLACK METAL",
+        "country": "IRLANDE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=n1g2P5B7k8w"
       }
     },
     {
@@ -9718,11 +9779,20 @@
       "scheduled": [
         "[\"legacy\",\"3CkwG7cwsw7hY8Hb3bzj6s\",\"prom kinks\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "PROM KINKS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "Prom Kinks",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
       "fields": {
-        "description": "Prom Kinks es una banda de rock alternativo originaria de España. Su estilo combina riffs enérgicos de guitarra con melodías accesibles y pegadizas, destacando por un sonido moderno e influencias del rock de garaje internacional.",
+        "description": "Formación madrileña de metalcore que incorpora electrónica y humor a su propuesta, conocida como partycore.",
         "country": "España",
-        "genre": "Rock",
+        "genre": "Metalcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051745b104bd9ab98eff15f14daf8",
         "spotifyUrl": "https://open.spotify.com/artist/3CkwG7cwsw7hY8Hb3bzj6s",
         "youtubeUrl": "https://www.youtube.com/watch?v=i2SfKTf02gk",
@@ -9730,19 +9800,6 @@
         "facebookUrl": "124"
       },
       "locked": []
-    },
-    {
-      "id": "af-5c32ae8d91cd9c9d61ed",
-      "name": "PROM KINKS",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "PROM KINKS",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-b20875786115b9726023",
@@ -11277,18 +11334,25 @@
       "scheduled": [
         "[\"legacy\",\"1O8CSXsPwEqxcoBE360PPO\",\"stratovarius\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Stratovarius",
+          "url": "https://zliverock.com/artistas/stratovarius/"
+        }
+      ],
       "fields": {
-        "description": "Stratovarius es una banda finlandesa de power metal melódico con elementos de música clásica, formada en 1984 en la ciudad de Helsinki por Tuomo Lassila, John Vihervä y Staffan Stråhlman bajo el nombre Black Water. Ha publicado dieciséis álbumes de estudio, seis DVD y seis álbumes en vivo. ​ La influencia de Stratovarius en la década de 1990 tuvo un enorme impacto en la escena europea, con su estilo veloz, melódico y virtuoso, inspiró a bandas como Sonata Arctica, DragonForce,​ Galneryus, Heavenly, Children of Bodom,​ Wintersun,​ Twilight Force,​ Majestica,​ Nightwish, entre otras.",
+        "description": "Banda finlandesa de power metal melódico, conocida por su sonido veloz, virtuoso y con influencias de la música clásica.",
         "country": "Finlandia",
         "genre": "Power Metal",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051744733f393ad04f47b31edaadb",
         "spotifyUrl": "https://open.spotify.com/artist/1O8CSXsPwEqxcoBE360PPO",
         "youtubeUrl": "https://www.youtube.com/watch?v=kG4uQ6Tk7fY",
         "instagramUrl": "https://www.instagram.com/stratovariusofficial/",
-        "facebookUrl": "https://www.facebook.com/stratovarius"
+        "facebookUrl": "https://www.facebook.com/stratovarius",
+        "officialWebsite": "https://stratovarius.com/"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "1O8CSXsPwEqxcoBE360PPO"
     },
     {
       "id": "af-83a08be99de010427a72",
@@ -11411,10 +11475,23 @@
         {
           "name": "SYMPHONY X",
           "url": "https://hellfest.fr/artiste/symphony-x"
+        },
+        {
+          "name": "Symphony X",
+          "url": "https://zliverock.com/artistas/symphony-x/"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://assets.fragolabs.com/IX2S5irzXA5AXiRxrdt5cfkHCcFoUfOZQ6CvYgVygms/rs:fit:1000:0:0/plain/upload/0469d5c9-4851-4048-9f01-94ca0fe206b9.jpg@jpg",
+        "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_symphony_x_11ceac0c6d.png",
+        "genre": "METAL PROGRESSIF",
+        "country": "USA",
+        "youtubeUrl": "https://www.youtube.com/watch?v=7QtLbXeQkV8",
+        "facebookUrl": "https://facebook.com/symphonyx",
+        "instagramUrl": "https://instagram.com/symphonyxofficial",
+        "officialWebsite": "https://www.symphonyx.com/site/"
+      }
     },
     {
       "id": "af-69f32e27a8de4a475e3b",
@@ -12137,23 +12214,30 @@
         {
           "name": "Therion",
           "url": "https://www.graspop.be/en/bands/therion"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-5b1c6ee33e0fd7943353",
-      "name": "THERION",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "THERION",
           "url": "https://hellfest.fr/artiste/therion"
+        },
+        {
+          "name": "Therion",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "genre": "Symphonic",
+        "country": "Sweden",
+        "officialWebsite": "https://www.therion.se/",
+        "spotifyUrl": "https://open.spotify.com/artist/5c8Cw62ZYj9XO6iDLRDEsi",
+        "facebookUrl": "https://facebook.com/therion",
+        "instagramUrl": "https://instagram.com/therionband",
+        "xUrl": "https://x.com/_Therion",
+        "imageUrl": "https://assets.fragolabs.com/lp2bcZZb_BhobkKilF8UQvGF4vW4a0_KqqdSSggiL9Q/rs:fit:1000:0:0/plain/upload/7c624e70-1fa2-4bf7-84dd-612036a73a10.jpg@jpg",
+        "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_therion_1630515986.png",
+        "youtubeUrl": "https://www.youtube.com/watch?v=BlX1m7kwsE8"
+      },
+      "verifiedSpotify": "5c8Cw62ZYj9XO6iDLRDEsi"
     },
     {
       "id": "af-0e4cb80b1f5329daeacb",
@@ -12633,7 +12717,16 @@
       "scheduled": [
         "[\"legacy\",\"30Cphv7WfRl9cJV1YuEzzd\",\"vendetta fm\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Vendetta FM",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        },
+        {
+          "name": "Vendetta FM",
+          "url": "https://zliverock.com/artistas/vendetta-fm/"
+        }
+      ],
       "fields": {
         "description": "Vendetta FM es una banda española que destaca por su potente propuesta de rap metal, fusionando la lírica directa y combativa del rap con la fuerza de los riffs de guitarra del metal y el hardcore. Su estilo se caracteriza por una energía arrolladora en el escenario y letras que abordan problemáticas sociales y personales con gran intensidad. A lo largo de los años, han logrado forjarse un nombre dentro de la escena independiente, siendo reconocidos por su actitud auténtica y su capacidad para animar al público en grandes festivales, demostrando ser una fuerza contundente en el panorama musical español.",
         "country": "España",
@@ -12645,7 +12738,8 @@
         "instagramUrl": "https://www.instagram.com/vendettafmoficial/",
         "facebookUrl": "https://www.facebook.com/vendettafmoficial"
       },
-      "locked": []
+      "locked": [],
+      "verifiedSpotify": "30Cphv7WfRl9cJV1YuEzzd"
     },
     {
       "id": "af-6add32e488705de58e65",
@@ -12707,10 +12801,22 @@
         {
           "name": "VINDICTA",
           "url": "https://hellfest.fr/artiste/vindicta"
+        },
+        {
+          "name": "Vindicta",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://assets.fragolabs.com/Ej3J5mCqMGhx5HCjVnLvIamlpYnI9XGZhCBQ8yY15BY/rs:fit:1000:0:0/plain/upload/91048ad7-17e9-4e95-9b00-64191b4821eb.jpg@jpg",
+        "genre": "HEAVY METAL",
+        "country": "ITALIE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=J4xnP2K4Bjw",
+        "facebookUrl": "https://facebook.com/officialvindictaband",
+        "instagramUrl": "https://instagram.com/officialvindicta",
+        "officialWebsite": "https://vindicta-official.com/"
+      }
     },
     {
       "id": "af-8c88ffa57499aa1adc50",
@@ -13175,6 +13281,8 @@
     "af-51f214e14ef01b8e1773": "af-cc8ef88eff9f1cab07a8",
     "af-526c0887bf1ad6b333f3": "af-cc8ef88eff9f1cab07a8",
     "af-f7498c9450ae86574929": "af-3b4f2ef4b6d0c8a1fb1a",
-    "af-69f23b7761ed465f057d": "af-86b0467bb6b54ef573a0"
+    "af-69f23b7761ed465f057d": "af-86b0467bb6b54ef573a0",
+    "af-5b1c6ee33e0fd7943353": "af-3c16a7379b8a100e3e30",
+    "af-5c32ae8d91cd9c9d61ed": "af-09cb218af3a356080594"
   }
 }
