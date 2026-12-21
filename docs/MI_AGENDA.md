@@ -1,6 +1,6 @@
 # AgendaFest — Diseño funcional de **Mi agenda**
 
-**Borrador para validación del usuario · 21 de diciembre de 2026.** Desarrolla la [decisión 34](DECISIONES.md) y complementa [MIS_AMIGOS.md](MIS_AMIGOS.md) (decisión 33). La consideración de Mi agenda como cuarto pilar está aprobada; las concreciones funcionales de este borrador son propuestas, no decisiones de implementación. No selecciona tecnología, no compromete servicios o costes, no amplía el piloto y no autoriza publicación.
+**Diseño funcional aprobado por el usuario · 21 de diciembre de 2026 (decisión 35).** Desarrolla la [decisión 34](DECISIONES.md) y complementa [MIS_AMIGOS.md](MIS_AMIGOS.md) (decisión 33). La aprobación corresponde al diseño funcional, no a la implementación. No selecciona tecnología, no compromete servicios o costes, no amplía el piloto y no autoriza publicación.
 
 ## 1. Objetivo
 
@@ -54,7 +54,7 @@ La selección conserva una referencia estable. Para una aparición anunciada, us
 
 ## 4. Experiencia de uso y navegación
 
-Propuesta funcional, no maqueta de navegación definitiva: mismo patrón visual y etiquetas de la aplicación en ES/EN/FR. Evitar pantallas paralelas, números decorativos y duplicación de filtros.
+Diseño funcional aprobado, no maqueta de navegación definitiva: mismo patrón visual y etiquetas de la aplicación en ES/EN/FR. Evitar pantallas paralelas, números decorativos y duplicación de filtros.
 
 ### 4.1 Vista global: Mi agenda
 
@@ -79,14 +79,14 @@ El cartel de Z! Live anuncia Amon Amarth para el 18 de junio y Silver Stage, sin
 
 ## 5. Solapamientos, cambios y recordatorios
 
-| Situación | Respuesta propuesta |
+| Situación | Respuesta funcional |
 |---|---|
 | Dos conciertos con horas confirmadas que se solapan | Aviso con minutos de coincidencia; conservar el diálogo existente: sustituir selecciones en conflicto, mantener ambas, cancelar. La decisión es del usuario |
 | Dos bandas el mismo día pero sin hora | No declarar solape ni compatibilidad; indicar que el análisis está pendiente |
 | Cambio de horario o escenario después de guardar | Mantener la selección y señalar el cambio relevante; recalcular conflictos y recordatorio válido; no borrar otra elección por iniciativa de la app |
 | Festivales en fechas coincidentes y recintos distintos | Mostrar coincidencia de fechas como aviso de planificación si el usuario ha guardado citas o marcado asistencia; no afirmar que el desplazamiento es imposible ni inventar tiempos de viaje |
 | Cancelación confirmada | Mostrarla en el elemento guardado y desactivar avisos/conflictos de esa actuación |
-| Aviso antes del concierto | Reutilizar el recordatorio local, propuesto 15 min por defecto y voluntario mediante ajuste. Respetar permisos y comprobar zona horaria, cambio de jornada, edición + actuación y reprogramación. No avisar para hora desconocida, cancelación, selección eliminada o tiempo ya pasado |
+| Aviso antes del concierto | Reutilizar el recordatorio local, 15 min por defecto y voluntario mediante ajuste. Respetar permisos y comprobar zona horaria, cambio de jornada, edición + actuación y reprogramación. No avisar para hora desconocida, cancelación, selección eliminada o tiempo ya pasado |
 
 Si el viaje cruza zonas horarias, visualización en hora del recinto con unidad explícita; comparación global de intervalos con instantes inequívocos. Para la primera entrega local, mantener el cálculo intrafestival ya existente y evaluar la comparación temporal entre ediciones; no trasladar a otros festivales una regla que solo funciona en el mismo día de programa.
 
@@ -112,11 +112,11 @@ La aplicación ya permite compartir por enlace una selección de actuaciones con
 - Migra las actuaciones guardadas por edición de la versión actual sin cambiar la identidad seleccionada ni perder historial. No borrar las claves anteriores durante una transición no validada; compatibilidad con los datos anteriores y rollback.
 - Los límites del almacenamiento del navegador son reales: distinguir caché local persistente de respaldo de sesión y no afirmar disponibilidad offline si no se ha descargado contenido. Sesión cerrada y almacenamiento en dispositivo compartido: conservar o limpiar solo según la decisión del usuario, de acuerdo con Mis amigos.
 
-## 8. Propuesta de entrega por bloques
+## 8. Entrega por bloques
 
-Los tres primeros bloques forman la base de agenda de la beta; la integración social requiere las fases de Mis amigos. Ninguno está autorizado para implementación por este borrador.
+Los tres primeros bloques forman la base de agenda de la beta; la integración social requiere las fases de Mis amigos. El diseño está aprobado; la implementación de cada bloque requiere autorización expresa.
 
-| Bloque | Entrega propuesta | Criterio de aceptación |
+| Bloque | Entrega prevista | Criterio de aceptación |
 |---|---|---|
 | MA1 — Agenda unificada local | Vista global y por edición, reutilizar accesos, migración conservadora de favoritos con horarios, guardar/quitar aparición sin día o con día sin hora | Una persona sin cuenta guarda selecciones en dos ediciones, abre Mi agenda, recarga y conserva todas, incluida una sin horario; no toca Mis bandas |
 | MA2 — Planificación verificable | Evolución de cartel a horarios, conflictos, cambios de programa, estado «ahora/próximo», recordatorio local y consulta esencial offline | Cambio inequívoco conserva selección, ambiguo solicita decisión, solape solo con horas válidas, cancelación no avisa, recorrido modo avión en iOS y Android reales |
@@ -138,15 +138,15 @@ Sin iniciar proveedores ni generar suscripciones, monitores o gastos. Primero MA
 - Pruebas de comparación con agendas históricas de Excel, programación parcial de Graspop/Hellfest/Z! Live/Leyendas, carteles sin reparto y edición solo con fechas; verificar el catálogo real actualizado, sin asumir que una fusión de código equivale a importación efectiva.
 - Misma etiqueta/estado en Mi agenda, ficha de festival y ficha de banda; los cuatro pilares permanecen independientes, accesibles y funcionan en tamaños móvil y escritorio.
 
-## 10. Decisiones a validar
+## 10. Decisiones funcionales aprobadas
 
-Se propone aprobar el diseño como un conjunto, con estas concreciones explícitas:
+El usuario ha aprobado el diseño como conjunto, con estas concreciones explícitas:
 
-| Decisión | Recomendación | Alternativa |
+| Decisión | Opción aprobada | Opción no priorizada |
 |---|---|---|
 | A. Selección antes de horarios | Guardar apariciones oficiales aun sin día confirmado; completarlas al publicarse reparto/horario inequívoco | Reservar Mi agenda a horarios completos, no recomendado porque gran parte de 2027 aún no tiene horas |
 | B. Vista global | Incluir selecciones y encuentros propios/aceptados; ediciones con asistencia Voy cuando exista; sugerencias de bandas en un apartado separado, sin altas automáticas | Incluir automáticamente todos los festivales o bandas seguidos, no recomendado (confunde seguir con planificar) |
 | C. Avisos y exportación | Recordatorio local voluntario de 15 min en MA2; exportación al calendario personal como evolutivo, sin importar contactos/calendarios ni sincronización bidireccional inicial | Diferir también los recordatorios o incluir exportación inicial si se prioriza expresamente |
 | D. Alcance y comunidad | Núcleo local sin cuenta primero; sincronización y amigos en bloques compartidos; conciertos independientes quedan para una decisión futura | Ampliar desde el comienzo al catálogo de conciertos independientes y calendario externo, no recomendado por alcance y coste |
 
-Tras la validación del usuario: registrar la nueva decisión funcional y actualizar ESTADO; preparar el bloque MA1 y el diseño de navegación sin iniciar implementación ni despliegue hasta que se aprueben.
+Aprobado y registrado por decisión 35. Siguiente: concretar la navegación y la arquitectura compartida con Mis amigos antes de iniciar MA1. No iniciar implementación ni despliegue sin la autorización correspondiente.
