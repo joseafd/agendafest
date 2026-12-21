@@ -1,6 +1,6 @@
 # AgendaFest — Hoja de ruta vigente
 
-Aprobada para planificación y documentación el 20 de diciembre de 2026. No equivale a aprobación de despliegue ni a la implementación de todos los bloques. Sustituye la secuencia restrictiva anterior; los registros históricos se conservan. Véanse [decisiones](DECISIONES.md), [estado](ESTADO.md) y [normas de trabajo](../AGENTS.md).
+Aprobada para planificación y documentación el 20 de diciembre de 2026; redefinida a cuatro pilares el 21 de diciembre (decisión 34). No equivale a aprobación de despliegue ni a la implementación de todos los bloques. Sustituye la secuencia restrictiva anterior; los registros históricos se conservan. Véanse [decisiones](DECISIONES.md), [estado](ESTADO.md) y [normas de trabajo](../AGENTS.md).
 
 ## Norte del producto
 
@@ -8,11 +8,14 @@ Aplicación móvil para el asistente a festivales antes, durante y después. Ent
 
 | Pilar | Antes | Durante | Después |
 |---|---|---|---|
-| **Mis festivales** | Descubrir, carteles, fechas, entradas, novedades, seguimiento | Agenda personal, horarios, escenarios, información del recinto, consulta con mala cobertura | Histórico y próxima edición |
-| **Mis bandas** | Descubrir, escuchar, filtrar, seguir, recibir novedades | Actuaciones favoritas y avisos | Próximos conciertos y festivales |
+| **Mis festivales** | Descubrir, carteles, fechas, entradas, novedades, seguimiento | Programa oficial, horarios, escenarios, información del recinto, consulta con mala cobertura | Histórico y próxima edición |
+| **Mis bandas** | Descubrir, escuchar, filtrar, seguir, recibir novedades | Identificar las actuaciones de las bandas seguidas | Próximos conciertos y festivales |
+| **Mi agenda** | Planificar cronológicamente entre festivales, seleccionar conciertos y organizar días | Plan personal por edición/día/escenario, detectar solapamientos con horas reales, avisos y encuentros, consulta sin cobertura | Consultar la planificación anterior y preparar nuevas citas |
 | **Mis amigos** | Conectar, compartir intereses y saber quién asistirá | Compartir agenda, quedar, puntos de encuentro y localización voluntaria | Mantener contactos y planificar nuevas citas |
 
-Mis amigos no es una red social genérica: el foco es la experiencia compartida en festivales. La beta objetivo tendrá una base funcional en los tres pilares. Perfil, solicitudes/amistad, asistencia compartida, intereses, agendas y propuestas de encuentro constituyen el primer alcance a analizar. Descubrimiento de personas afines, ubicación temporal, grupos y mensajería requieren especificación propia; comunidad pública es evolutiva. Bloqueo, denuncia, visibilidad, minimización de datos y seguridad desde el diseño. Compartir ubicación solo por consentimiento expreso, temporal, revocable y con personas elegidas; nunca seguimiento permanente o exposición pública por defecto. No confundir punto de encuentro con GPS ni prometer localización en ausencia de conectividad.
+**Mi agenda** tiene el mismo rango y un propósito propio: convertir la información oficial y los intereses musicales en planificación personal, con encuentros compartidos cuando el usuario lo autorice. El calendario global debe ser distinto del cartel/programa de cada edición. Seguir un festival o una banda no equivale a guardar una actuación ni a confirmar asistencia. No inventar horarios o solapamientos; mantener los favoritos y agendas existentes. Consulta sin cuenta para lo básico, sincronización opcional y agenda detallada privada por defecto. El recordatorio local voluntario de 15 minutos queda aprobado como diseño funcional (MA2), pendiente de implementación y pruebas en dispositivos reales; exportación a calendario personal y conciertos independientes son posibles evoluciones posteriores, no parte aprobada del piloto.
+
+Mis amigos no es una red social genérica: el foco es la experiencia compartida en festivales. La beta objetivo tendrá una base funcional en los cuatro pilares. Perfil, solicitudes/amistad, asistencia compartida, intereses, agendas y propuestas de encuentro constituyen el primer alcance a analizar. Descubrimiento de personas afines, ubicación temporal, grupos y mensajería requieren especificación propia; comunidad pública es evolutiva. Bloqueo, denuncia, visibilidad, minimización de datos y seguridad desde el diseño. Compartir ubicación solo por consentimiento expreso, temporal, revocable y con personas elegidas; nunca seguimiento permanente o exposición pública por defecto. No confundir punto de encuentro con GPS ni prometer localización en ausencia de conectividad.
 
 ## Datos: mínimos suficientes y fiables
 
@@ -56,17 +59,17 @@ Criterio técnico: usar un formato común de programación parcial, fecha confir
 |---|---|---|
 | 1. Estabilización | Conservar el piloto y contener el enriquecimiento | Consultas válidas distinguibles de parciales; preservar último dato, cero duplicidades atribuibles al flujo, documentar incidencias y demora de altas reales |
 | 2. Catálogo 2027 | Evaluar y dar de alta selectivamente festivales avanzados | Fuente oficial contrastada por edición; día confirmado separado de horario; estado y agenda coherentes |
-| 3. Experiencia móvil | Mis festivales, Mis bandas y agenda con datos efectivos | Recorrido en iPhone y Android reales: favoritos, música, cartel, días, horarios cuando existan, actualización y mala conexión; agenda esencial sin cobertura |
+| 3. Experiencia móvil y Mi agenda | Diseño funcional de Mi agenda aprobado; desarrollo por bloques autorizados y experiencia de Mis festivales, Mis bandas y Mi agenda con datos efectivos | Recorrido en iPhone y Android reales: favoritos, música, cartel, planificación cronológica y por edición/día, horarios cuando existan, ausencia de solapamientos ficticios, actualización y consulta esencial sin cobertura |
 | 4. Identidad y comunidad | Diseño y posteriormente base de cuentas, sincronización y amigos | Validar con dos usuarios reales o de prueba: solicitud/aceptación, visibilidad de asistencia, agenda compartida y encuentro; controles de privacidad y ausencia de accesos no autorizados |
-| 5. Beta nativa | iOS y Android con los tres pilares básicos | Instalación y recorrido funcional en ambos sistemas; incidencias críticas resueltas; criterios de lanzamiento aprobados |
+| 5. Beta nativa | iOS y Android con los cuatro pilares básicos | Instalación y recorrido funcional en ambos sistemas; incidencias críticas resueltas; criterios de lanzamiento aprobados |
 | 6. Consolidación | Comunidad, avisos personalizados y localización | Alta oficial inequívoca genera un solo aviso; encuentros y ubicación elegida funcionan con permisos y expiración; prueba de uso real |
 | 7. Crecimiento | Catálogo, promoción y vías de monetización | Medir recurrencia, uso de agenda/comunidad y conversión solo cuando existan servicios y acuerdos válidos |
 
 No son compartimentos estrictamente secuenciales: el análisis de cuentas, backend, sincronización, privacidad y costes de Mis amigos se prepara en paralelo a catálogo y agenda. La verificación física móvil no se sustituye por CI o emulación. Las fases son objetivos, no fechas de compromiso ni autorización automática de implementación.
 
-### Próximo bloque tras la selección
+### Próximo bloque de producto (21 de diciembre de 2026)
 
-Implementar y validar la programación parcial común con Graspop y Hellfest (fuentes textuales estructuradas); después incorporar Z! Live y Leyendas con sus carteles contrastados y seguimiento de cambios. No inventar horas o escenarios. Mantener los seis monitores existentes, no lanzar monitores manualmente ni publicar sin autorización. Comprobar planificación diaria con datos reales y compatibilidad con agendas completas. En paralelo, preparar el análisis funcional/técnico de Mis amigos y validación móvil.
+Diseño funcional de Mi agenda aprobado (decisión 35, [MI_AGENDA.md](MI_AGENDA.md)), coordinado con el de Mis amigos ([MIS_AMIGOS.md](MIS_AMIGOS.md)). Siguiente: definir la navegación de cuatro pilares y el diseño técnico compartido (cuentas, sincronización, backend, privacidad, seguridad y costes) antes de iniciar MA1. La implementación de cada bloque requiere autorización. En paralelo, verificar las consultas programadas de los ocho festivales objetivo y la programación disponible en producción según [ESTADO.md](ESTADO.md); no lanzar monitores manualmente ni publicar sin autorización. Validar la experiencia móvil con datos reales, tanto programación parcial como agendas completas.
 
 ## Monetización: orientación futura
 

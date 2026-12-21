@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FestivalEditionHero } from '../../src/components/FestivalEditionHero';
-import { watchedHeroVideo, festivalHeroLogo } from '../../src/data/festivalEditionPresentation';
+import { watchedHeroVideo, festivalHeroLogo, editionHeroVideo } from '../../src/data/festivalEditionPresentation';
 import { resurrection2027 } from '../../src/data/resurrection2027';
 
 function renderHero() {
@@ -14,6 +14,8 @@ describe('Vídeo de la cabecera de edición', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('usa recursos oficiales del piloto y solo acepta clips publicados por el monitor', () => {
+    expect(editionHeroVideo('z-live-2027')).toContain('z-live-2027-hero.mp4');
+    expect(festivalHeroLogo('z-live')).toContain('z-live-logo.webp');
     expect(festivalHeroLogo('graspop-metal-meeting')).toBeTruthy();
     expect(festivalHeroLogo('wacken-open-air')).toBeTruthy();
     expect(watchedHeroVideo('wacken-open-air-2027', true)).toContain('/festival-catalog-state/hero-media/wacken-open-air-2027.mp4');

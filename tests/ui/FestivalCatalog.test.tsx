@@ -160,7 +160,7 @@ describe('Catálogo automático', () => {
     expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();
   });
 
-  it('enlaza el cartel sin presentar horarios ni ocultar la procedencia', () => {
+  it('enlaza el cartel y conserva la información oficial del recinto sin desplegable técnico', () => {
     const entry = getInitialFestivalCatalog().find(item => item.festivalId === 'hellfest')!;
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     expect(screen.queryByText('Horarios no disponibles')).toBeNull();
@@ -168,8 +168,8 @@ describe('Catálogo automático', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
     expect(screen.queryByRole('link', { name: 'Consultar cartel en la web del festival' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
-    fireEvent.click(screen.getByText('Fuentes de la ficha'));
-    expect(screen.getByRole('link', { name: /Loire-Atlantique/ }).getAttribute('href')).toBe(entry.evidence.region);
+    expect(screen.queryByText('Fuentes de la ficha')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Información oficial del recinto' }).getAttribute('href')).toBe(entry.evidence.location);
   });
 
   it('muestra el cartel de la edición y conserva la foto de archivo acreditada como respaldo', () => {
@@ -193,8 +193,6 @@ describe('Catálogo automático', () => {
     fireEvent.error(screen.getByRole('img', { name: 'Cartel oficial · Graspop Metal Meeting 2027' }));
     expect(container.querySelector('.af-catalog-photo img')?.getAttribute('src')).toBe('./images/graspop-archive.jpg');
     expect(screen.getByText('Foto de archivo · 2014')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
-    fireEvent.click(screen.getByText('Fuentes de la ficha'));
     expect(screen.getByRole('link', { name: /DirkVE/ }).getAttribute('href')).toContain('commons.wikimedia.org');
     expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' }).getAttribute('href')).toBe('https://creativecommons.org/licenses/by-sa/3.0/');
   });

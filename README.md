@@ -1,6 +1,6 @@
 # AgendaFest
 
-AgendaFest es una aplicación para acompañar al aficionado antes, durante y después de un festival. Sus tres pilares de producto son **Mis festivales**, **Mis bandas** y **Mis amigos**. La PWA responsive actual permite consultar festivales, carteles y agendas y seguir favoritos; la comunidad, los avisos push, la experiencia sin cobertura y las aplicaciones nativas iOS/Android son objetivos pendientes o parciales, no funcionalidades ya verificadas. Véase la [hoja de ruta vigente](docs/HOJA_DE_RUTA.md).
+AgendaFest es una aplicación para acompañar al aficionado antes, durante y después de un festival. Sus cuatro pilares de igual rango son **Mis festivales**, **Mis bandas**, **Mi agenda** y **Mis amigos**. Mi agenda conecta la selección personal de conciertos con los festivales, las bandas y, cuando se implemente y el usuario lo autorice, sus planes con amigos. La PWA responsive actual permite consultar festivales, carteles y agendas y seguir favoritos. El [diseño funcional de la agenda personal global](docs/MI_AGENDA.md) está aprobado, pendiente de implementación; la comunidad, los avisos push, la experiencia sin cobertura y las aplicaciones nativas iOS/Android son objetivos pendientes o parciales, no funcionalidades ya verificadas. Véase la [hoja de ruta vigente](docs/HOJA_DE_RUTA.md).
 
 ## Requisitos
 
