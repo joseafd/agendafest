@@ -4,7 +4,7 @@ Aprobado como especificación funcional el **20 de diciembre de 2026** (Decisió
 
 ## 1. Propósito y límites del pilar
 
-**Mis amigos** es el tercer pilar de igual rango junto a **Mis festivales** y **Mis bandas**, pero **no es una red social genérica**. No tendrá feed algorítmico, contador público de seguidores ni contenido diseñado para retener pantalla. Su único propósito es **mejorar la experiencia real entre personas que van a festivales**:
+**Mis amigos** es un pilar de igual rango junto a **Mis festivales**, **Mis bandas** y **Mi agenda** (decisión 34, 21 de diciembre de 2026), pero **no es una red social genérica**. No tendrá feed algorítmico, contador público de seguidores ni contenido diseñado para retener pantalla. Su único propósito es **mejorar la experiencia real entre personas que van a festivales**:
 
 | Momento | Qué resuelve **Mis amigos** | Qué NO hace |
 |---|---|---|
@@ -76,12 +76,12 @@ flowchart LR
 ## 4. Integración en AgendaFest (sin duplicar pantallas)
 
 1. **Portada / navegación principal:**
-   - Añadir **Mis amigos** junto a **Mis festivales** y **Mis bandas**, con el mismo patrón visual (tarjetas limpias, estado vacío con llamada a la acción clara, paleta verde petróleo/menta y soporte ES/EN/FR).
+   - Añadir **Mis amigos** junto a **Mis festivales**, **Mis bandas** y **Mi agenda**, con el mismo patrón visual (tarjetas limpias, estado vacío con llamada a la acción clara, paleta verde petróleo/menta y soporte ES/EN/FR).
    - Sin cuenta iniciada, la tarjeta explica en dos frases qué desbloquea («Compara carteles y agendas, sabe quién va y queda en el recinto») con acción clara **Activar Mis amigos / Iniciar sesión**, sin bloquear el resto de la app.
 2. **Dentro de la plantilla común de cada edición** (sin alterar el orden ni el sentido de las seis pestañas existentes):
    - En la cabecera o resumen de edición: control discreto de asistencia (`Voy` / `Me interesa`), separado del corazón de **seguir festival**.
    - En **Bandas**: indicador opcional de «X amigos la siguen» (solo amigos con visibilidad habilitada).
-   - En **Agenda**: selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Encuentros** de esa edición.
+   - En **Agenda** de la edición y la vista propia **Mi agenda** (integración concreta pendiente del diseño funcional de ese pilar): selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Encuentros** de esa edición.
    - En **Recinto** *(Nivel 5)*: puntos de encuentro fijados para esa edición.
 3. **Dentro de la ficha de banda:**
    - Bloque ligero «Amigos que siguen a [Banda]» (respetando la **identidad verificada** de `artistProfiles.json`; si la aparición no está vinculada, solo cuenta amigos en esa misma aparición exacta, nunca por nombre).
