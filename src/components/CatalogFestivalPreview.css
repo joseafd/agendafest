@@ -107,10 +107,7 @@
 
 .af-catalog-updates { margin-top: 24px; padding: 12px 14px; border-inline-start: 3px solid var(--af-accent); background: var(--af-surface-raised); }
 .af-catalog-updates h2 { font-size: clamp(1.25rem, 5vw, 1.8rem); margin-bottom: 10px; }
-.af-catalog-sources { color: var(--af-text-secondary); font-size: .87rem; line-height: 1.5; }
-.af-catalog-sources { margin-top: 25px; padding-block: 12px; border-top: 1px solid var(--af-border); }
-.af-edition-preview .af-catalog-sources summary { cursor: pointer; }
-.af-edition-preview :is(.af-catalog-updates, .af-catalog-sources) ul { margin-block: 7px 0; padding-inline-start: 19px; }
+.af-edition-preview .af-catalog-updates ul { margin-block: 7px 0; padding-inline-start: 19px; }
 .af-catalog-updates .af-official-news-checked { color: var(--af-text-secondary); font-size: .86rem; }
 .af-edition-preview .af-catalog-updates ul.af-official-news-list { display: grid; gap: 10px; list-style: none; padding: 0; margin: 14px 0; }
 .af-official-news-card { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 9px; border: 1px solid var(--af-border); border-radius: 12px; text-decoration: none; color: var(--af-text); }

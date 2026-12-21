@@ -4,6 +4,8 @@ import copenhellLogo from '../assets/copenhell-logo.webp';
 import resuLogo from '../assets/resu-wordmark.png';
 import graspopLogo from '../assets/graspop-logo.webp';
 import wackenLogo from '../assets/wacken-logo.webp';
+import zLiveLogo from '../assets/z-live-logo.webp';
+import zLiveClip from '../assets/z-live-2027-hero.mp4';
 import roadburnClip from '../assets/roadburn-2027-hero.mp4';
 import hellfestClip from '../assets/hellfest-2027-hero.mp4';
 import copenhellClip from '../assets/copenhell-2027-hero.mp4';
@@ -23,6 +25,7 @@ export const editionTicketPage = (editionId: string) => tickets.get(editionId);
 // Small, silent excerpts of each festival's own official homepage footage.
 // Missing or unverified footage uses the festival logo, never the line-up poster.
 const videos = new Map([
+  ['z-live-2027', zLiveClip],
   ['roadburn-2027', roadburnClip],
   ['hellfest-2027', hellfestClip],
   ['copenhell-2027', copenhellClip],
@@ -33,6 +36,7 @@ export const editionHeroVideo = (editionId: string) => videos.get(editionId);
 
 // Official website header logos (festival identity, not edition posters).
 const logos = new Map([
+  ['z-live', zLiveLogo],
   ['resurrection-fest', resuLogo],
   ['roadburn', roadburnLogo],
   ['copenhell', copenhellLogo],

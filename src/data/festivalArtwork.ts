@@ -1,4 +1,6 @@
 import { createContext, useContext } from 'react';
+import leyendasPoster from '../assets/leyendas-2027-poster.webp';
+import leyendasThumb from '../assets/leyendas-2027-thumb.webp';
 
 export interface FestivalArtwork {
   image: string;
@@ -25,8 +27,9 @@ const artwork: Record<string, FestivalArtwork> = {
     source: 'https://zliverock.com/', kind: 'poster',
   },
   'leyendas-del-rock-2027': {
-    image: 'https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/11/Leyendas-Final-Poster-819x1024.png',
-    original: 'https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/12/Leyendas-Final-Poster.png',
+    // Reviewed official image; keep a bundled copy because the remote image fails in production.
+    image: leyendasPoster,
+    small: leyendasThumb,
     source: 'https://www.leyendasdelrockfestival.com/line-up/', kind: 'poster',
   },
   'resurrection-fest-2027': {

@@ -53,7 +53,6 @@ interface FestivalPreviewLayoutProps {
   website?: string;
   venueInfo?: string;
   venuePlace?: string;
-  venueDetails?: ReactNode;
   announcedLineup?: AnnouncedLineup;
   news?: FestivalNews;
   tickets?: string;
@@ -68,7 +67,7 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  savedNews, country, place, website, venueInfo, venuePlace, venueDetails, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
+  savedNews, country, place, website, venueInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.length ? editions : [{ config, days: [], stages: [], noticias: [] }];
@@ -108,7 +107,6 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
             : <p>{text.pendingMap}</p>}
           {venueInfo && <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>}
           {website && website !== venueInfo && <>{venueInfo && ' · '}<a href={website} target="_blank" rel="noopener noreferrer">{text.website}</a></>}
-          {venueDetails}
         </section>;
       case 'historico':
         return <section aria-labelledby={`${panelId}-history`}>

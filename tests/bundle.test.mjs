@@ -35,7 +35,7 @@ test('los clips de festival son ligeros y no se precargan desde la portada', asy
   const entry = html.match(/<script[^>]+src="\.\/assets\/([^"]+\.js)"/)?.[1];
   assert.ok(entry, 'No se encontró el paquete inicial');
   const initialJs = await readFile(path.join(assets, entry), 'utf8');
-  for (const festival of ['resu', 'roadburn', 'hellfest', 'copenhell']) {
+  for (const festival of ['resu', 'roadburn', 'hellfest', 'copenhell', 'z-live']) {
     const clip = files.find(file => file.startsWith(`${festival}-2027-hero-`) && file.endsWith('.mp4'));
     assert.ok(clip, `No se encontró el vídeo de ${festival}`);
     const { size } = await stat(path.join(assets, clip));

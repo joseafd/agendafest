@@ -58,3 +58,15 @@ it('refleja un seguimiento guardado antes de que se active la suscripción de la
   render(createElement(EarlyUpdate));
   expect(screen.getByRole('status').textContent).toBe('1');
 });
+
+it('comparte identidad y perfil de Arch Enemy y Korpiklaani con Z! Live sin fusionar homónimos', async () => {
+  const directory = await loadArtistDirectory();
+  const arch = directory.findAnnounced('Arch Enemy', 'https://zliverock.com/artistas/arch-enemy/');
+  expect(arch?.id).toBe(directory.findAnnounced('ARCH ENEMY', 'https://hellfest.fr/artiste/arch-enemy')?.id);
+  expect(arch?.id).toBe(directory.findAnnounced('Arch Enemy', 'https://www.graspop.be/en/bands/arch-enemy')?.id);
+  expect(arch?.fields.spotifyUrl).toContain('0DCw6lHkzh9t7f8Hb4Z0Sx');
+  expect(arch?.fields.description).toBeTruthy();
+  expect(directory.findAnnounced('Arch Enemy', 'https://otro.example/arch-enemy')).toBeUndefined();
+  expect(directory.findAnnounced('Korpiklaani', 'https://zliverock.com/artistas/korpiklaani/')?.id)
+    .toBe(directory.findAnnounced('Korpiklaani', 'https://www.graspop.be/en/bands/korpiklaani')?.id);
+});

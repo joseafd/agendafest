@@ -118,3 +118,17 @@ it('no toma una foto de un homónimo ni sustituye una imagen bloqueada en Studio
   expect(profile?.imageUrl).toBeUndefined();
   expect(profile?.fallbackImageUrl).toBeUndefined();
 });
+
+it('recupera miniatura, cartel y visor de Leyendas sin depender de un servidor externo', () => {
+  const { container } = render(<>
+    <FestivalPosterArtwork festival={{ edicionId: 'leyendas-del-rock-2027', cartel: '' }} />
+    <FestivalArtworkThumb editionId="leyendas-del-rock-2027" />
+    <FestivalArtwork editionId="leyendas-del-rock-2027" name="Leyendas del Rock" year={2027} language="es" viewer />
+  </>);
+  expect(container.querySelector('.af-spotlight-art img')?.getAttribute('src')).toContain('leyendas-2027-thumb.webp');
+  expect(container.querySelector('.af-festival-artwork-thumb-slot img')?.getAttribute('src')).toContain('leyendas-2027-thumb.webp');
+  const poster = screen.getByRole('img', { name: 'Cartel oficial · Leyendas del Rock 2027' });
+  expect(poster.getAttribute('src')).toContain('leyendas-2027-poster.webp');
+  fireEvent.click(screen.getByRole('button', { name: 'Ampliar cartel' }));
+  expect(within(screen.getByRole('dialog')).getByRole('img').getAttribute('src')).toBe(poster.getAttribute('src'));
+});
