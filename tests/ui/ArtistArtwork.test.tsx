@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { ArtistArtwork } from '../../src/components/ArtistArtwork';
 import { AnnouncedBandList } from '../../src/components/AnnouncedBandDetail';
+import { getOfficialFestivalPhoto } from '../../src/data/officialFestivalPhotos';
 import resu from '../../src/data/resurrection2027Lineup.json';
 
 it('intenta fotos distintas antes del logotipo oficial y termina en el rayo sin reintentar', () => {
@@ -67,4 +68,20 @@ it('usa el mismo verde de favorito activo sobre imágenes de bandas y festivales
   }
   expect(frame).toMatch(/\.af-band-quick-row \.af-band-quick-follow\[aria-pressed='true'\]\s*\{ color: var\(--af-accent/);
   expect(frame).not.toMatch(/\.af-catalog-artists \.af-band-quick-follow\[aria-pressed='true'\]/);
+});
+
+it('resuelve las fotos oficiales ligeras revisadas de Roadburn por actuación exacta', () => {
+  const cases = [
+    ['A Hawk and a Hacksaw', 'a-hawk-and-a-hacksaw', '350x260.jpeg'],
+    ['Erosion', 'erosion', '350x295.jpg'],
+    ['Hedonist', 'hedonist', '350x245.jpg'],
+  ];
+  for (const [name, slug, size] of cases) {
+    const url = `https://roadburn.com/band/${slug}`;
+    const photo = getOfficialFestivalPhoto(name, url);
+    expect(photo?.image).toMatch(/^https:\/\/roadburn\.com\//);
+    expect(photo?.image.endsWith(size)).toBe(true);
+    expect(getOfficialFestivalPhoto(name, `${url}/`)).toEqual(photo);
+    expect(getOfficialFestivalPhoto(name, 'https://example.com/other')).toBeUndefined();
+  }
 });

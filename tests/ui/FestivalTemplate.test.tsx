@@ -178,3 +178,15 @@ it('aplica la plantilla simplificada a cualquier festival futuro sin configuraci
   expect(openSection).toHaveBeenCalledWith('agenda');
   expect(within(screen.getByRole('region', { name: 'Horarios no disponibles' })).queryByRole('button')).toBeNull();
 });
+
+
+it('diferencia la información del recinto de las entradas de Wacken', () => {
+  const entry = testCatalog.find(edition => edition.id === 'wacken-open-air-2027')!;
+  render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
+  expect(screen.getByRole('link', { name: 'Entradas' }).getAttribute('href')).toBe(wackenTicketsUrl);
+  fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
+  const venue = within(screen.getByRole('region', { name: 'Recinto' }));
+  expect(venue.getByRole('link', { name: 'Información oficial del recinto' }).getAttribute('href')).toBe('https://www.wacken.com/en/info/festival-abc-1/');
+  expect(venue.getByRole('link', { name: 'Web oficial' }).getAttribute('href')).toBe('https://www.wacken.com/en/');
+  expect(venue.getAllByRole('link').some(link => link.getAttribute('href') === wackenTicketsUrl)).toBe(false);
+});

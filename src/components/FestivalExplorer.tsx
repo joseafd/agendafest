@@ -199,7 +199,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                         <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
                         {valid && <span className="af-programme-year">{start.getUTCFullYear() === end.getUTCFullYear() ? start.getUTCFullYear() : `${start.getUTCFullYear()}–${end.getUTCFullYear()}`}</span>}
                       </span>
-                      <FestivalArtworkThumb editionId={id} />
+                      <FestivalArtworkThumb editionId={id} localPoster={config.cartel} />
                       <span className="af-programme-result-copy">
                         <strong>{config.visibleName}</strong>
                         <span>{formatFestivalLocation(config.location, language)}{past ? ' · ' + t(language, 'finalizado') : ''}</span>

@@ -65,6 +65,25 @@ describe('Explorar y seguir festivales', () => {
     expect(explorer.getAllByRole('listitem')).toHaveLength(2);
   });
 
+  it('usa el cartel local de cada edición histórica en Explorar sin confundir años', () => {
+    const historicalResu = { ...pastResu, config: { ...pastResu.config, cartel: 'cartelresu2026.jpg' } };
+    const historicalLeyendas = makeEdition('leyendas-del-rock-2026', 'Leyendas 2026', '2026-08-05', '2026-08-08');
+    historicalLeyendas.config.cartel = 'cartelleyendas2026.jpg';
+    const newEdition = makeEdition('festival-nuevo-2028', 'Festival nuevo', '2028-07-01', '2028-07-03');
+    newEdition.config.cartel = 'cartel-nuevo.jpg';
+    showHome([resu, historicalResu, historicalLeyendas, newEdition]);
+    const explorer = getExplorer();
+    fireEvent.click(explorer.getByRole('checkbox', { name: 'Incluir finalizados' }));
+    const poster = (name: RegExp) => explorer.getByRole('button', { name }).querySelector('img');
+    expect(poster(/^Resurrection Fest 2026/)?.getAttribute('src')).toBe('./images/cartelresu2026.jpg?v=3');
+    expect(poster(/^Leyendas 2026/)?.getAttribute('src')).toBe('./images/cartelleyendas2026.jpg?v=3');
+    expect(poster(/^Resurrection Fest 2027/)?.getAttribute('src')).not.toContain('cartelresu2026');
+    expect(poster(/^Festival nuevo/)?.getAttribute('src')).toBe('./images/cartel-nuevo.jpg?v=3');
+    fireEvent.error(poster(/^Leyendas 2026/)!);
+    expect(poster(/^Leyendas 2026/)).toBeNull();
+    expect(explorer.getByRole('button', { name: /^Leyendas 2026/ }).querySelector('.af-festival-artwork-thumb-slot')).toBeTruthy();
+  });
+
   it('recuerda el último festival seguido que se abrió y relega los filtros', () => {
     const onSelectEdition = vi.fn();
     const first = showHome(undefined, onSelectEdition);

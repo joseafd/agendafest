@@ -198,7 +198,7 @@ export default function App() {
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
       <FavoriteReminderManager editions={editionsList} language={language} />
-      <AppShell language={language} active={section} onNavigate={navigate}>
+      <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
         <div className="af-shell-view" hidden={Boolean(page)}>
           <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={catalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
             language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>
