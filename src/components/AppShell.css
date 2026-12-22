@@ -18,10 +18,10 @@
 .af-pillar-panel p { color: var(--af-text-secondary); font-size: .9rem; line-height: 1.5; }
 .af-pillar-panel > svg { color: var(--af-accent); }
 .af-personal-agenda-list { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
-.af-personal-agenda-list button { background: var(--af-surface); border: 1px solid var(--af-border); color: var(--af-text); border-radius: 14px; padding: 14px; width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; min-height: 64px; cursor: pointer; }
-.af-personal-agenda-list button > span { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.af-personal-agenda-list .af-agenda-edition-open { background: var(--af-surface); border: 1px solid var(--af-border); color: var(--af-text); border-radius: 14px; padding: 14px; width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; min-height: 64px; cursor: pointer; }
+.af-personal-agenda-list .af-agenda-edition-open > span { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .af-personal-agenda-list small { color: var(--af-text-secondary); }
-.af-personal-agenda-list button > svg { color: var(--af-accent); flex: none; }
+.af-personal-agenda-list .af-agenda-edition-open > svg { color: var(--af-accent); flex: none; }
 .af-shell .af-band-library.af-home-page { width: 100%; height: auto; overflow: visible; padding: 0; }
 @media (max-width: 679px) {
   .af-pillar-nav { order: 2; justify-content: stretch; border-bottom: 0; border-top: 1px solid #d3e2e0; padding: 4px 3px calc(4px + env(safe-area-inset-bottom, 0px)); gap: 2px; }
@@ -31,5 +31,5 @@
 }
 
 .af-personal-agenda-shows { list-style: none; padding: 0 14px; margin: 0; border-left: 1px solid var(--af-border); border-right: 1px solid var(--af-border); }
-.af-personal-agenda-shows li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--af-border); }
+.af-personal-agenda-shows > li { padding: 10px 0; border-bottom: 1px solid var(--af-border); }
 .af-personal-agenda-unresolved { padding: 8px 14px; font-size: .82rem; color: var(--af-text-secondary); }

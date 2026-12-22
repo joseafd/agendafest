@@ -1,4 +1,4 @@
-import { useContext, useId, useState } from 'react';
+import { useContext, useEffect, useId, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
@@ -16,6 +16,9 @@ import { FestivalNewsPanel } from './FestivalNewsPanel';
 import { PartialFestivalProgramme } from './PartialFestivalProgramme';
 import type { FestivalNews } from './FestivalNewsPanel';
 import { FestivalNewsContext } from '../services/festivalNews';
+import { useAnnouncedAgenda, resolveAgendaSelections, refreshAgendaSnapshots } from '../services/agendaSelections';
+import { AgendaSelectionList } from './AgendaSelectionList';
+import { AgendaStorageNotice, agendaLabels } from './AgendaAppearanceToggle';
 import './FestivalProgramme.css';
 
 const sections = ['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico'] as const;
@@ -71,9 +74,18 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.some(edition => edition.config.edicionId === config.edicionId) ? editions : [...editions, { config, days: [], stages: [], noticias: [] }];
+  const [personal, setPersonal] = useState(() => storage.getString(`af_${config.edicionId}_open_agenda_favs`) === 'true');
   const [section, setSection] = useState(() => initialSection ?? readFestivalSection(config.edicionId));
   const [followed, setFollowed] = useState(() => readFollowedEditionIds(followingEditions).includes(config.edicionId));
   const [bandView, setBandView] = useState(initialBandListView);
+  const savedAgenda = useAnnouncedAgenda();
+  const agendaText = agendaLabels[language];
+  const editionAgenda = useMemo(() => savedAgenda.filter(item => item.editionId === config.edicionId), [savedAgenda, config.edicionId]);
+  const appearances = useMemo(() => (announcedLineup?.artists ?? []).map(artist => ({
+    editionId: config.edicionId, name: artist.name, url: artist.source.url, festival: `${config.visibleName} · ${config.year}`, programme: artist.programme,
+  })), [announcedLineup?.artists, config.edicionId, config.visibleName, config.year]);
+  useEffect(() => { if (editionAgenda.length) refreshAgendaSnapshots(appearances); }, [appearances, editionAgenda.length]);
+  const resolvedAgenda = useMemo(() => resolveAgendaSelections(editionAgenda, appearances), [editionAgenda, appearances]);
   const officialNews = useContext(FestivalNewsContext).get(config.edicionId);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
     .sort((a, b) => b.config.year - a.config.year);
@@ -97,10 +109,25 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
         </>;
       case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
-      case 'agenda': return announcedLineup?.artists?.some(artist => artist.programme)
-        ? <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`}
-            editionId={config.edicionId} language={language} />
-        : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
+      case 'agenda': {
+        const hasArtists = Boolean(announcedLineup?.artists?.length);
+        const programme = announcedLineup?.artists?.some(artist => artist.programme);
+        if (!hasArtists && !resolvedAgenda.length) return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
+        return <>
+          <div className="af-pillar-tabs af-agenda-edition-tabs">
+            <button type="button" aria-pressed={personal} onClick={() => setPersonal(true)}>{agendaText.selected}</button>
+            <button type="button" aria-pressed={!personal} onClick={() => setPersonal(false)}>{agendaText.complete}</button>
+          </div>
+          {personal ? <section aria-label={agendaText.selected}>
+            <AgendaStorageNotice language={language} />
+            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} /> : <p>{agendaText.empty}</p>}
+          </section> : programme && announcedLineup?.artists
+            ? <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
+            : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
+              <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
+            </section>}
+        </>;
+      }
       case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : savedNews;
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>

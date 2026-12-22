@@ -14,6 +14,8 @@ import { getOfficialFestivalPhoto } from '../data/officialFestivalPhotos';
 import { getCatalogArtistPhoto } from '../data/catalogArtistPhotos';
 import { artistSearchKey } from '../utils/artistLabels';
 import { LineupThumbnail } from './LineupThumbnail';
+import { AgendaAppearanceToggle, AgendaStorageNotice } from './AgendaAppearanceToggle';
+import { useAnnouncedAgenda } from '../services/agendaSelections';
 import './LineupThumbnail.css';
 import './CatalogFestivalPreview.css';
 
@@ -38,6 +40,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
   band: AnnouncedBand; festival: string; editionId?: string; language: Language; onClose: () => void;
 }) {
   const labels = copy[language];
+  const agenda = useAnnouncedAgenda();
   const directory = useArtistDirectory();
   const { name, source: { url, type }, profile: officialProfile } = band;
   const photo = getOfficialFestivalPhoto(name, url)?.image;
@@ -53,6 +56,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
       <p className="af-band-detail-note">{band.programme
         ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{band.programme.stage}</>}<br />{labels.timePending}</>
         : labels.schedule}</p>
+      {editionId && <><AgendaAppearanceToggle appearance={{ editionId, name, url, festival, programme: band.programme }} selected={agenda} language={language} /><AgendaStorageNotice language={language} /></>}
       <BandDetailExternalLink href={url}>
         {labels[type]} <ArrowUpRight size={16} aria-hidden="true" />
       </BandDetailExternalLink>
@@ -91,6 +95,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
   const update = (next: Partial<BandListView>) => (onChangeView ?? setLocalView)({ ...current, ...next });
   const directory = useArtistDirectory(Boolean(editionId && artists?.length));
   const saved = useFollowedBands();
+  const agenda = useAnnouncedAgenda();
   const sorted = useMemo(() => [...(artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [artists, language]);
   const villageCount = sorted.filter(artist => artist.area === 'wackinger-village').length;
   const search = artistSearchKey(current.query);
@@ -114,6 +119,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
         <button type="button" aria-pressed={!current.villageOnly} onClick={() => update({ villageOnly: false, limit: pageSize })}>{labels.all}</button>
         <button type="button" aria-pressed={current.villageOnly} onClick={() => update({ villageOnly: true, limit: pageSize })}>{village} · {villageCount}</button>
       </div>}
+      {editionId && <AgendaStorageNotice language={language} />}
       {!artists ? <>
         <p role="status">{status === 'ready' ? labels.pending : labels[status]}</p>
         {status === 'error' && onRetry && <button className="af-catalog-load" type="button" onClick={onRetry}>{labels.retry}</button>}
@@ -129,6 +135,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
               <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}{artist.programme && <small className="af-catalog-artist-area">{formatProgrammeDay(artist.programme.date, language)}</small>}{artist.programme?.stage && <small className="af-catalog-artist-area">{artist.programme.stage}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>
+            {editionId && <AgendaAppearanceToggle compact appearance={{ editionId, name: artist.name, url: artist.source.url, festival, programme: artist.programme }} selected={agenda} language={language} />}
             {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
               artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}
           </li>;

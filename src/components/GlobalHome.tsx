@@ -19,6 +19,7 @@ import { MyBandsSection } from './MyBandsSection';
 import type { BandView } from './MyBandsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
+import { useAnnouncedAgenda, hasEditionAgenda } from '../services/agendaSelections';
 import { preferredFestivalKey as preferredKey, readFollowedFestivals, readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
@@ -263,7 +264,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   };
 
   const [navigationLabel, exploreLabel, personalLabel] = tabCopy[language];
-  const preferredHasAgenda = preferredEdition ? editionsWithFavs.includes(preferredEdition) : false;
+  const announcedAgenda = useAnnouncedAgenda();
+  const preferredHasAgenda = preferredEdition ? hasEditionAgenda(preferredEdition, announcedAgenda) : false;
   const posterList = activeSelectorModal === 'upcoming'
     ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
     : activeSelectorModal === 'myFestivals'
@@ -365,7 +367,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}
             today={todayStr} view={bandView ?? 'saved'} onView={openBands} onSelectEdition={selectEdition} embedded visible={active && isBands} />
         </div>}
-        {(agendaMounted || section === 'agenda') && <div hidden={section !== 'agenda'}><PersonalAgenda active={active && section === 'agenda'} editions={editions} language={language} today={todayStr} onOpen={id => openProgramme(id, 'agenda')} onExplore={exploreFestivals} /></div>}
+        {(agendaMounted || section === 'agenda') && <div hidden={section !== 'agenda'}><PersonalAgenda active={active && section === 'agenda'} editions={editions} language={language} today={todayStr} catalog={catalog} resurrectionWatch={resurrectionWatch} onOpen={id => openProgramme(id, 'agenda')} onExplore={exploreFestivals} /></div>}
         {section === 'friends' && <PersonalFriends language={language} />}
       </div>
 

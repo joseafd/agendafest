@@ -14,6 +14,8 @@ import { loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistDirectory } from '../services/artistDirectory';
 import type { FollowedBand } from '../services/bandFollowing';
 import { fetchRoadburnFeed, getCachedRoadburnFeed } from '../services/roadburnFeed';
+import { AgendaAppearanceToggle, AgendaStorageNotice } from './AgendaAppearanceToggle';
+import { useAnnouncedAgenda } from '../services/agendaSelections';
 import './CatalogFestivalPreview.css';
 import './LineupThumbnail.css';
 
@@ -199,6 +201,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
 }) {
   const text = labels[language];
   const upcoming = band.appearances.filter(appearance => appearance.upcoming);
+  const agenda = useAnnouncedAgenda();
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const renderAppearances = (items: LibraryBand['appearances']) => <ul className="af-library-appearances">
     {items.map(({ reference, config, show, programme }) => <li key={JSON.stringify(reference)}>
@@ -208,6 +211,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
       {show ? <><small>{date.format(new Date(show.day + 'T00:00:00Z'))} · {show.start}–{show.end}</small><small>{show.stage}</small></> : programme ?
         <><small>{date.format(new Date(programme.date + 'T00:00:00Z'))}</small>{programme.stage && <small>{programme.stage}</small>}</> :
         <small>{text.festival}: {date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}</small>}
+      {reference.kind === 'announced' && <AgendaAppearanceToggle appearance={{ editionId: reference.editionId, name: reference.name, url: reference.url, festival: `${config.visibleName} · ${config.year}`, programme }} selected={agenda} language={language} />}
     </li>)}
   </ul>;
   return <BandDetailFrame name={band.name} festival={festivalLabel} language={language} onClose={onClose} backLabel={text.close}
@@ -216,6 +220,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
     <section className="af-library-show-section">
       <h3>{text.upcomingShows}</h3>
       {upcoming.length ? renderAppearances(upcoming) : <p>{text.noShows}</p>}
+      <AgendaStorageNotice language={language} />
     </section>
     <BandProfile profile={band.profile} language={language} />
   </BandDetailFrame>;
