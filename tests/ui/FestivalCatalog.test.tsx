@@ -154,7 +154,7 @@ describe('Catálogo automático', () => {
     const lineup = within(screen.getByRole('region', { name: '2 bandas anunciadas' }));
     fireEvent.click(lineup.getByRole('button', { name: 'Wackinger Village · 1' }));
     expect(lineup.queryByRole('button', { name: 'Limp Bizkit' })).toBeNull();
-    await act(async () => { fireEvent.click(lineup.getByRole('button', { name: /Finntroll/ })); });
+    await act(async () => { fireEvent.click(lineup.getByRole('button', { name: /^Finntroll/ })); });
     const dialog = within(screen.getByRole('dialog', { name: 'Finntroll' }));
     expect(dialog.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(folk.url);
     expect(dialog.getByText('Horario y escenario aún no disponibles en AgendaFest.')).toBeTruthy();

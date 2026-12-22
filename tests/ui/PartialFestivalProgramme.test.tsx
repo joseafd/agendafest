@@ -53,7 +53,7 @@ it('cambia de día, permite día sin escenario y mantiene todas las bandas en su
   render(preview(entry()));
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   fireEvent.change(screen.getByRole('combobox', { name: 'Día' }), { target: { value: '2027-06-18' } });
-  expect(screen.getByRole('button', { name: /Probe C/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Probe C/ })).toBeTruthy();
   expect(screen.queryByRole('combobox', { name: 'Escenario' })).toBeNull();
   expect(screen.queryByRole('button', { name: /Probe A/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));

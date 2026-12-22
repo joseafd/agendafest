@@ -60,8 +60,8 @@ describe('Mis bandas', () => {
     const home = within(screen.getByRole('region', { name: 'Mis bandas' }));
     fireEvent.click(await home.findByRole('button', { name: /calva louise.*nueva confirmación.*graspop/i }));
     const dialog = within(screen.getByRole('dialog', { name: /calva louise/i }));
-    expect(dialog.getByRole('button', { name: /resurrection fest/i })).toBeTruthy();
-    expect(dialog.getByRole('button', { name: /graspop/i })).toBeTruthy();
+    expect(dialog.getByRole('button', { name: /^resurrection fest/i })).toBeTruthy();
+    expect(dialog.getByRole('button', { name: /^graspop/i })).toBeTruthy();
     expect(dialog.queryByText(/escenario/i)).toBeNull();
   });
 
@@ -180,9 +180,9 @@ it('oculta las ediciones anteriores de la ficha sin eliminar las próximas ni el
     fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'Calva Louise' } });
     fireEvent.click(await screen.findByRole('button', { name: /^Calva Louise Graspop/i }));
     const dialog = within(screen.getByRole('dialog', { name: /Calva Louise/i }));
-    expect(dialog.getByRole('button', { name: /Graspop Metal Meeting · 2027/i })).toBeTruthy();
+    expect(dialog.getByRole('button', { name: /^Graspop Metal Meeting · 2027/i })).toBeTruthy();
     expect(dialog.queryByText('Ediciones anteriores')).toBeNull();
-    expect(dialog.queryByRole('button', { name: /Graspop Metal Meeting · 2025/i })).toBeNull();
+    expect(dialog.queryByRole('button', { name: /^Graspop Metal Meeting · 2025/i })).toBeNull();
     const heart = dialog.getByRole('button', { name: 'Seguir banda' });
     expect(heart.closest('figure.af-band-detail-artwork.af-band-quick-card')).toBeTruthy();
     expect(heart.classList.contains('af-band-quick-follow')).toBe(true);

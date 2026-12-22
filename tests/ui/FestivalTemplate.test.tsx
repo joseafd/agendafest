@@ -147,7 +147,9 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
 
     fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
     const agenda = within(screen.getByRole('region', { name: 'Horarios no disponibles' }));
-    expect(agenda.queryByRole('button')).toBeNull();
+    expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
+    expect(screen.getByText('Todavía no tienes actuaciones guardadas en esta edición.')).toBeTruthy();
     fireEvent.click(nav.getByRole('button', { name: 'Bandas' }));
     expect(within(screen.getByRole('region', { name: title })).getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(within(screen.getByRole('region', { name: title })).getAllByRole('listitem')).toHaveLength(1);

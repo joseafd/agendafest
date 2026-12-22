@@ -1,0 +1,23 @@
+.af-agenda-toggle {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
+  gap: 7px; color: var(--af-text); background: var(--af-surface);
+  border: 1px solid var(--af-border); border-radius: 12px; padding: 6px 12px;
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+.af-agenda-toggle[aria-pressed='true'] { color: var(--af-accent); border-color: var(--af-accent); }
+.af-agenda-toggle:focus-visible { outline: 2px solid var(--af-accent); outline-offset: 2px; }
+.af-agenda-toggle:disabled { opacity: .5; cursor: default; }
+.af-agenda-compact { padding: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; }
+.af-band-quick-card > .af-agenda-compact { position: absolute; z-index: 1; inset: 5px auto auto 5px; background: #10191dd9; color: #fff; box-shadow: inset 0 0 0 1px #ffffff42; }
+.af-band-quick-card > .af-agenda-compact[aria-pressed='true'] { color: var(--af-follow-active-on-image, #84eed5); }
+.af-catalog-artists .af-band-quick-row:has(.af-agenda-compact) { grid-template-columns: minmax(0, 1fr) 44px 44px; }
+.af-agenda-storage-notice { color: var(--af-text-secondary); font-size: .86rem; padding: 8px; border: 1px solid var(--af-border); border-radius: 8px; }
+.af-agenda-selection-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--af-border); }
+.af-agenda-selection-row > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.af-agenda-selection-row small { color: var(--af-text-secondary); }
+.af-agenda-selection-row .af-agenda-remove { width: 44px; min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid var(--af-border); border-radius: 10px; background: var(--af-surface); color: var(--af-accent); cursor: pointer; }
+.af-agenda-selection-row a { color: var(--af-accent); font-size: .82rem; }
+.af-agenda-selection-list { margin: 0; padding: 0; list-style: none; }
+.af-agenda-selection-group { margin: 12px 0; }
+.af-agenda-selection-group h3 { font-size: .95rem; margin-bottom: 3px; }
+.af-agenda-edition-tabs { margin: 0 0 14px; }

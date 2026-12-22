@@ -1,4 +1,5 @@
 const memoryStorage = new Map<string, string>();
+const sessionOnly = new Set<string>();
 
 const getBrowserStorage = (): Storage | null => {
   if (typeof window === 'undefined') return null;
@@ -16,6 +17,7 @@ const readRawValue = (key: string): string | null => {
   if (browserStorage) {
     try {
       const browserValue = browserStorage.getItem(key);
+      if (sessionOnly.has(key)) return memoryStorage.get(key) ?? null;
       if (browserValue === null) {
         memoryStorage.delete(key);
         return null;
@@ -31,13 +33,19 @@ const readRawValue = (key: string): string | null => {
   return memoryStorage.get(key) ?? null;
 };
 
-const writeRawValue = (key: string, value: string): void => {
+const writeRawValue = (key: string, value: string): boolean => {
   memoryStorage.set(key, value);
 
   try {
-    getBrowserStorage()?.setItem(key, value);
+    const browserStorage = getBrowserStorage();
+    if (!browserStorage) { sessionOnly.add(key); return false; }
+    browserStorage.setItem(key, value);
+    sessionOnly.delete(key);
+    return true;
   } catch {
     // La aplicación continúa operativa con el respaldo en memoria.
+    sessionOnly.add(key);
+    return false;
   }
 };
 
@@ -46,8 +54,8 @@ export const storage = {
     return readRawValue(key) ?? fallback;
   },
 
-  setString(key: string, value: string): void {
-    writeRawValue(key, value);
+  setString(key: string, value: string): boolean {
+    return writeRawValue(key, value);
   },
 
   getJson<T>(key: string, fallback: T): T {
@@ -61,21 +69,28 @@ export const storage = {
     }
   },
 
-  setJson<T>(key: string, value: T): void {
+  setJson<T>(key: string, value: T): boolean {
     try {
-      writeRawValue(key, JSON.stringify(value));
+      return writeRawValue(key, JSON.stringify(value));
     } catch {
       // Un valor no serializable no debe interrumpir la aplicación.
+      return false;
     }
   },
+
+  isSessionOnly(key: string): boolean { return sessionOnly.has(key); },
 
   remove(key: string): void {
     memoryStorage.delete(key);
 
     try {
-      getBrowserStorage()?.removeItem(key);
+      const browserStorage = getBrowserStorage();
+      if (!browserStorage) { sessionOnly.add(key); return; }
+      browserStorage.removeItem(key);
+      sessionOnly.delete(key);
     } catch {
       // La clave ya se ha retirado del respaldo en memoria.
+      sessionOnly.add(key);
     }
   },
 };
