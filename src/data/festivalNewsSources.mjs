@@ -1,6 +1,7 @@
 // Published archives, confirmed from the organizers' own navigation.
 export const officialNewsArchives = {
   hellfest: 'https://hellfest.fr/news',
+  'leyendas-del-rock': 'https://www.leyendasdelrockfestival.com/noticias/',
   'graspop-metal-meeting': 'https://www.graspop.be/en/news',
   copenhell: 'https://copenhell.dk/en/news/',
   'wacken-open-air': 'https://www.wacken.com/en/news-infos/all-news/',

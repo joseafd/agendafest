@@ -30,7 +30,7 @@ export function RoadburnPreview({ language, onBack, editions, onOpenEdition }: {
   const retry = () => { setFailed(false); setAttempt(value => value + 1); };
 
   return (
-    <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite}
+    <FestivalPreviewLayout config={config} language={language} onBack={onBack} website={roadburnWebsite} venueInfo="https://roadburn.com/faq/"
       editions={editions} onOpenEdition={onOpenEdition} place="Tilburg"
       country={new Intl.DisplayNames(language, { type: 'region' }).of('NL') ?? 'NL'}
       tickets="https://roadburn.com/tickets/"

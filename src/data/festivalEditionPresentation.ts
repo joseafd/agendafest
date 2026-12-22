@@ -4,7 +4,9 @@ import copenhellLogo from '../assets/copenhell-logo.webp';
 import resuLogo from '../assets/resu-wordmark.png';
 import graspopLogo from '../assets/graspop-logo.webp';
 import wackenLogo from '../assets/wacken-logo.webp';
-import zLiveLogo from '../assets/z-live-logo.webp';
+import zLiveLogo from '../assets/z-live-wordmark.webp';
+import hellfestLogo from '../assets/hellfest-logo.webp';
+import leyendasLogo from '../assets/leyendas-logo.webp';
 import zLiveClip from '../assets/z-live-2027-hero.mp4';
 import roadburnClip from '../assets/roadburn-2027-hero.mp4';
 import hellfestClip from '../assets/hellfest-2027-hero.mp4';
@@ -37,6 +39,8 @@ export const editionHeroVideo = (editionId: string) => videos.get(editionId);
 // Official website header logos (festival identity, not edition posters).
 const logos = new Map([
   ['z-live', zLiveLogo],
+  ['hellfest', hellfestLogo],
+  ['leyendas-del-rock', leyendasLogo],
   ['resurrection-fest', resuLogo],
   ['roadburn', roadburnLogo],
   ['copenhell', copenhellLogo],
@@ -50,3 +54,7 @@ export function watchedHeroVideo(editionId: string, available: unknown) {
   if (available !== true || !/^(?:graspop-metal-meeting|wacken-open-air)-20[0-9]{2}$/.test(editionId)) return undefined;
   return `https://raw.githubusercontent.com/joseafd/agendafest/refs/heads/festival-catalog-state/hero-media/${editionId}.mp4`;
 }
+
+// Only maps explicitly marked for the relevant edition. This is the access/camping plan, not an interior stage map.
+export const editionAccessPlan = (editionId: string): string | undefined =>
+  editionId === 'graspop-metal-meeting-2027' ? 'https://www.graspop.be/gallery/overview/download/839c5a26-d6d1-11f1-a8b5-5254317ae09c#page=1' : undefined;

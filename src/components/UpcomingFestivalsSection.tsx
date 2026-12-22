@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import { ChevronRight, Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
@@ -44,10 +45,10 @@ export function UpcomingFestivalsSection({
             return (
               <article className="af-spotlight-card" key={id}>
                 <button type="button" className="af-spotlight-open" onClick={() => onSelectEdition(id)}
-                  aria-label={`${config.visibleName}. ${dates} · ${config.location}`}>
+                  aria-label={`${config.visibleName}. ${dates} · ${formatFestivalLocation(config.location, language)}`}>
                   <FestivalPosterArtwork festival={config} />
                   <strong>{config.visibleName}</strong>
-                  <span>{dates} · {config.location}</span>
+                  <span>{dates} · {formatFestivalLocation(config.location, language)}</span>
                 </button>
                 <button type="button" className="af-explorer-follow af-spotlight-follow"
                   aria-label={`${followCopy[language][Number(followed)]}: ${config.visibleName}`}

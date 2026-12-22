@@ -1,3 +1,4 @@
+import { formatFestivalLocation } from '../utils/festivalLocation';
 import { useLayoutEffect, useRef } from 'react';
 import { ChevronRight, X } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -51,7 +52,7 @@ export function FestivalPosterListDialog({ title, editions, language, onSelect, 
             return (
               <li key={config.edicionId}>
                 <button className="af-poster-list-entry" type="button"
-                  aria-label={`${config.visibleName}. ${dates} · ${config.location}`}
+                  aria-label={`${config.visibleName}. ${dates} · ${formatFestivalLocation(config.location, language)}`}
                   onClick={() => {
                     dialogRef.current?.close();
                     onSelect(config.edicionId);
@@ -60,7 +61,7 @@ export function FestivalPosterListDialog({ title, editions, language, onSelect, 
                   <span className="af-poster-list-copy">
                     <strong>{config.visibleName}</strong>
                     <span>{dates}</span>
-                    <span>{config.location}</span>
+                    <span>{formatFestivalLocation(config.location, language)}</span>
                   </span>
                   <ChevronRight size={18} aria-hidden="true" />
                 </button>

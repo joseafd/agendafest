@@ -155,7 +155,7 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(screen.getByRole('region', { name: 'Novedades' })).toBeTruthy();
     fireEvent.click(nav.getByRole('button', { name: 'Recinto' }));
     const venue = within(screen.getByRole('region', { name: 'Recinto' }));
-    expect(venue.getByText('Plano de esta edición no disponible en AgendaFest')).toBeTruthy();
+    expect(venue.getByText(editionId === 'graspop-metal-meeting-2027' ? 'Plano interior del recinto aún no disponible' : 'Plano de esta edición no disponible en AgendaFest')).toBeTruthy();
     expect(venue.getAllByRole('link').length).toBeGreaterThan(0);
     fireEvent.click(nav.getByRole('button', { name: 'Histórico' }));
     const history = within(screen.getByRole('region', { name: 'Histórico' }));

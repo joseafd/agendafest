@@ -20,8 +20,10 @@ it('muestra el cartel del Resu 2027 y no lo reutiliza para 2026', () => {
 it('usa el cartel, no el logotipo, en la tarjeta de Graspop', () => {
   const { container } = render(<FestivalPosterArtwork festival={{ edicionId: 'graspop-metal-meeting-2027', cartel: '' }} />);
   const preview = container.querySelector('img')!;
-  expect(preview.getAttribute('src')).toContain('graspop.be/media/cache/');
+  expect(preview.getAttribute('src')).toContain('graspop-2027-thumb.webp');
   expect(preview.getAttribute('loading')).toBe('lazy');
+  const detail = render(<FestivalPosterArtwork festival={{ edicionId: 'graspop-metal-meeting-2027', cartel: '' }} size="detail" />);
+  expect(detail.container.querySelector('img')?.getAttribute('src')).toContain('graspop.be/media/cache/');
 });
 
 it.each(['roadburn-2027', 'copenhell-2027'])('muestra la imagen de %s sin el rótulo de ilustración oficial', (editionId) => {
