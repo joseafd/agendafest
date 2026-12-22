@@ -10505,7 +10505,7 @@
     {
       "editionId": "copenhell-2027",
       "archive": "https://copenhell.dk/en/news/",
-      "checkedAt": "2026-12-21T17:58:29.549Z",
+      "checkedAt": "2026-12-22T15:56:37.806Z",
       "items": [
         {
           "title": "Schedule change: Marilyn Manson moves to K.B. Hallen, Copenhagen",
@@ -10530,7 +10530,7 @@
     {
       "editionId": "graspop-metal-meeting-2027",
       "archive": "https://www.graspop.be/en/news",
-      "checkedAt": "2026-12-21T17:58:30.102Z",
+      "checkedAt": "2026-12-22T15:56:38.054Z",
       "items": [
         {
           "title": "Tickets for GMM 2027 now on sale!",
@@ -10552,7 +10552,7 @@
     {
       "editionId": "hellfest-2027",
       "archive": "https://hellfest.fr/news",
-      "checkedAt": "2026-12-21T17:58:31.517Z",
+      "checkedAt": "2026-12-22T15:56:39.286Z",
       "items": [
         {
           "title": "EXTREME ZONE - REVENTE OFFICIELLE",
@@ -10575,9 +10575,34 @@
       ]
     },
     {
+      "editionId": "leyendas-del-rock-2027",
+      "archive": "https://www.leyendasdelrockfestival.com/noticias/",
+      "checkedAt": "2026-12-22T15:56:41.172Z",
+      "items": [
+        {
+          "title": "BUS LANZADERA ALICANTE – VILLENA – ALICANTE 2027",
+          "url": "https://www.leyendasdelrockfestival.com/bus-lanzadera-alicante-villena-alicante-2027/",
+          "image": "https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/12/Grafica-Lanzadera-Leyen-600x750.png",
+          "date": "2026-12-15"
+        },
+        {
+          "title": "CARTEL COMPLETO LEYENDAS DEL ROCK 2027",
+          "url": "https://www.leyendasdelrockfestival.com/cartel-completo-leyendas-del-rock-2027/",
+          "image": "https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/12/Leyendas-Final-Poster-600x750.png",
+          "date": "2026-12-01"
+        },
+        {
+          "title": "Vuelve el Tour de Latinoamérica de Leyendas Del Rock 2027",
+          "url": "https://www.leyendasdelrockfestival.com/vuelve-el-tour-de-latinoamerica-de-leyendas-del-rock-2027/",
+          "image": "https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/11/LDR-2027-graficas-600x750.png",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
       "editionId": "resurrection-fest-2027",
       "archive": "https://www.resurrectionfest.es/category/resurrection-fest/",
-      "checkedAt": "2026-12-21T17:58:28.361Z",
+      "checkedAt": "2026-12-22T15:56:36.790Z",
       "items": [
         {
           "title": "Ya puedes reservar tu plaza en los viajes organizados para Resurrection Fest EG 2027",
@@ -10599,7 +10624,7 @@
     {
       "editionId": "roadburn-2027",
       "archive": "https://roadburn.com/news/",
-      "checkedAt": "2026-12-21T17:58:28.092Z",
+      "checkedAt": "2026-12-22T15:56:36.747Z",
       "items": [
         {
           "title": "Disfear added to the line-up",
@@ -10621,7 +10646,7 @@
     {
       "editionId": "wacken-open-air-2027",
       "archive": "https://www.wacken.com/en/news-infos/all-news/",
-      "checkedAt": "2026-12-21T17:58:33.451Z",
+      "checkedAt": "2026-12-22T15:56:41.862Z",
       "items": [
         {
           "title": "Obituary: Manfred Lack",
