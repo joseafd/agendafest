@@ -51,7 +51,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
         directory={directory} artistId={artist?.id} language={language} />}>
       <BandProfile profile={profile} language={language} />
       <p className="af-band-detail-note">{band.programme
-        ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && ` · ${band.programme.stage}`}<br />{labels.timePending}</>
+        ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{band.programme.stage}</>}<br />{labels.timePending}</>
         : labels.schedule}</p>
       <BandDetailExternalLink href={url}>
         {labels[type]} <ArrowUpRight size={16} aria-hidden="true" />
@@ -127,7 +127,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
             <button type="button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
-              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}{artist.programme && <small className="af-catalog-artist-area">{formatProgrammeDay(artist.programme.date, language)}{artist.programme.stage && ` · ${artist.programme.stage}`}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
+              <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}{artist.programme && <small className="af-catalog-artist-area">{formatProgrammeDay(artist.programme.date, language)}</small>}{artist.programme?.stage && <small className="af-catalog-artist-area">{artist.programme.stage}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>
             {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
               artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}

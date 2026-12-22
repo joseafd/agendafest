@@ -69,6 +69,7 @@ describe('Navegación permanente de AgendaFest', () => {
     expect(await screen.findByRole('heading', { name: 'Mis bandas', level: 1 })).toBeTruthy();
     fireEvent.click(await screen.findByRole('button', { name: 'Explorar bandas', exact: true }));
     const search = await screen.findByRole('searchbox', { name: 'Buscar banda' });
+    expect(screen.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
     fireEvent.change(search, { target: { value: 'Alpha' } });
     go('Mis amigos'); go('Mis bandas');
     expect((screen.getByRole('searchbox', { name: 'Buscar banda' }) as HTMLInputElement).value).toBe('Alpha');

@@ -147,8 +147,9 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
                 <span className="lineup-card-copy">
                   <strong>{visibleName}</strong>
+                  <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>
+                  <span className="lineup-card-stage">{act.stage}</span>
                   <span>{act.start} · {act.end}</span>
-                  {selectedStage === 'ALL' && <span className="lineup-card-stage">{act.stage}</span>}
                 </span>
               </button>
               {editionId && directory && <BandFollowToggle compact name={visibleName} directory={directory} language={language}

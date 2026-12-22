@@ -47,8 +47,8 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
 }
 
 function AgendaBands(props: { artists: readonly AnnouncedBand[]; festival: string; editionId: string; language: Language }) {
-  // Default to a compact daily list; reuse the standard cards,
+  // Default to the standard photo grid; reuse the cards,
   // search, official artist detail and the existing (separate) band follows.
-  const [view, setView] = useState<BandListView>({ ...initialBandListView, layout: 'list' });
+  const [view, setView] = useState<BandListView>(initialBandListView);
   return <AnnouncedBandList {...props} view={view} onChangeView={setView} />;
 }

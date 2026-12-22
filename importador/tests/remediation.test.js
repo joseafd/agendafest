@@ -416,7 +416,7 @@ async function runRemediationTests() {
     assert.ok(lineupContent.includes('setSelectedStage(\'ALL\')'), 'Cambiar de día debe restaurar el filtro TODOS');
     assert.ok(lineupContent.includes("scrollTo({ top: 0"), 'Cambiar de día debe restaurar la posición vertical');
     assert.ok(lineupContent.includes('act.stage === selectedStage'), 'Debe permitir filtrar por escenario');
-    assert.ok(lineupContent.includes("selectedStage === 'ALL' &&"), 'El escenario debe mostrarse en la vista TODOS');
+    assert.ok(lineupContent.includes('<span className="lineup-card-stage">{act.stage}</span>'), 'El escenario debe mostrarse siempre en su propia línea, también al filtrar');
     assert.ok(lineupContent.includes('<ScheduledArtistArtwork'), 'El Line-up debe compartir la selección de fotos, logos y rayo');
     assert.ok(lineupContent.includes('onSelectAct(act)'), 'Cada banda debe abrir su ficha existente');
     assert.ok(lineupContent.includes('favorites.includes(act.id)'), 'Cada actuación debe reflejar su estado de favorito');

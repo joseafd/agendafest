@@ -17,6 +17,7 @@ interface MyFestivalsSectionProps {
   followedEditions: string[];
   onToggleFollow: (id: string) => void;
   standalone?: boolean;
+  history?: boolean;
   revision?: number;
 }
 
@@ -27,7 +28,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
   onScrollToUpcoming,
   onShowAll,
   followedEditions,
-  onToggleFollow, standalone = false, revision = 0,
+  onToggleFollow, standalone = false, history = false, revision = 0,
 }) => {
   const todayStr = useMemo(() => {
     const now = new Date();
@@ -54,7 +55,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
     return allMyEditions.filter(ed => ed.config.endDate >= todayStr);
   }, [allMyEditions, todayStr]);
 
-  const displayedMyFestivals = standalone ? [...allMyEditions].sort((a, b) => Number(a.config.endDate < todayStr) - Number(b.config.endDate < todayStr) || a.config.startDate.localeCompare(b.config.startDate)) : myActiveOrFutureEditions.slice(0, homeFestivalLimit);
+  const displayedMyFestivals = standalone ? (history ? allMyEditions.filter(ed => ed.config.endDate < todayStr).reverse() : myActiveOrFutureEditions) : myActiveOrFutureEditions.slice(0, homeFestivalLimit);
 
   return (
     <section
@@ -85,8 +86,8 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
       </div>
 
       {displayedMyFestivals.length === 0 ? (
-        <HomeSavedEmpty message={t(language, 'noSavedFestivals')}
-          action={t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
+        <HomeSavedEmpty message={history ? { es: 'No tienes ediciones finalizadas guardadas.', en: 'No past editions saved.', fr: 'Aucune édition terminée enregistrée.' }[language] : t(language, 'noSavedFestivals')}
+          action={history ? { es: 'Explorar festivales', en: 'Explore festivals', fr: 'Explorer les festivals' }[language] : t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
       ) : (
         <div className="af-home-poster-rail af-spotlight-grid">
           {displayedMyFestivals.map(ed => (

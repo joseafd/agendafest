@@ -25,6 +25,12 @@ it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y co
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
+  expect(panel.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
+  const card = panel.getByRole('button', { name: /Probe A.*Metal Dome/ });
+  expect([...card.querySelectorAll('small')].map(node => node.textContent)).toEqual(['jueves, 17 de junio', 'Metal Dome']);
+  fireEvent.click(panel.getByRole('button', { name: 'Lista' }));
+  expect(panel.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(panel.getByRole('button', { name: 'Cuadrícula' }));
   expect(panel.getByText('1 banda aún sin día confirmado.')).toBeTruthy();
   expect(panel.getByRole('button', { name: /Probe A.*Metal Dome/ })).toBeTruthy();
   expect(panel.getByRole('button', { name: /Probe B.*Marquee/ })).toBeTruthy();
@@ -39,6 +45,7 @@ it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y co
   fireEvent.click(panel.getByRole('button', { name: /Probe A.*Metal Dome/ }));
   const dialog = within(screen.getByRole('dialog', { name: 'Probe A' }));
   expect(dialog.getByText(/jueves.*17.*junio.*Metal Dome/i)).toBeTruthy();
+  expect(dialog.getByText(/Horario pendiente de publicación/).querySelectorAll('br')).toHaveLength(2);
   expect(dialog.getByText(/Horario pendiente de publicación/)).toBeTruthy();
 });
 
@@ -91,7 +98,8 @@ it('muestra la fecha confirmada en Mis bandas sin guardar una actuación con hor
   const home = within(screen.getByRole('region', { name: 'Mis bandas' }));
   fireEvent.click(await home.findByRole('button', { name: /Probe A.*Graspop/ }));
   const dialog = within(screen.getByRole('dialog', { name: 'Probe A' }));
-  expect(dialog.getByText(/17 jun.*Metal Dome/)).toBeTruthy();
+  expect(dialog.getByText(/17 jun/)).toBeTruthy();
+  expect(dialog.getByText('Metal Dome')).toBeTruthy();
   expect(localStorage.getItem(`af_${base.id}_favorites`)).toBeNull();
 });
 

@@ -3,6 +3,7 @@ import { ArrowUpRight, Heart } from 'lucide-react';
 import type { EdicionConfig } from '../data/festivalData';
 import type { Language } from '../utils/translations';
 import './FestivalEditionHero.css';
+import { festivalToday } from '../services/festivalFollowing';
 
 const copy = {
   es: { edition: 'Edición', tickets: 'Entradas', follow: 'Seguir festival', timer: 'Cuenta atrás hasta el primer día del festival', units: ['Días', 'Horas', 'Minutos', 'Segundos'] },
@@ -94,6 +95,8 @@ function EditionCountdown({ startsAt, language }: { startsAt: string; language: 
 
 export function FestivalEditionHero({ config, country, place, language, startsAt, logo, video, tickets, followed, onFollow }: HeroProps) {
   const labels = copy[language];
+  const archived = config.endDate < festivalToday();
+  const archiveLabel = { es: 'Guardar edición histórica', en: 'Save past edition', fr: 'Enregistrer l’édition passée' }[language];
   const [failedLogo, setFailedLogo] = useState<string>();
   const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatRange(
     new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'));
@@ -108,10 +111,10 @@ export function FestivalEditionHero({ config, country, place, language, startsAt
     </div>
     {startsAt && <EditionCountdown startsAt={startsAt} language={language} />}
     <div className="af-edition-hero-actions">
-      <button type="button" className="af-edition-follow" aria-label={labels.follow} aria-pressed={followed} onClick={onFollow}>
+      <button type="button" className="af-edition-follow" aria-label={archived ? archiveLabel : labels.follow} aria-pressed={followed} onClick={onFollow}>
         <Heart size={22} fill={followed ? 'currentColor' : 'none'} aria-hidden="true" />
       </button>
-      {tickets && <a className="af-edition-tickets" href={tickets} target="_blank" rel="noopener noreferrer">
+      {tickets && !archived && <a className="af-edition-tickets" href={tickets} target="_blank" rel="noopener noreferrer">
         {labels.tickets}<ArrowUpRight size={15} aria-hidden="true" />
       </a>}
     </div>

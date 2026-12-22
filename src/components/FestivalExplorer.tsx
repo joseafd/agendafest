@@ -206,7 +206,7 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                       </span>
                     </button>
                     <button className="af-explorer-follow" type="button" aria-pressed={followed}
-                      aria-label={`${followed ? labels.unfollow : labels.follow} ${config.visibleName}`}
+                      aria-label={past ? `${{ es: ['Guardar edición histórica', 'Quitar edición histórica'], en: ['Save past edition', 'Remove past edition'], fr: ['Enregistrer l’édition passée', 'Retirer l’édition passée'] }[language][Number(followed)]}: ${config.visibleName} · ${config.year}` : `${followed ? labels.unfollow : labels.follow} ${config.visibleName}`}
                       onClick={() => onToggleFollow(id)}>
                       <Heart size={20} fill={followed ? 'currentColor' : 'none'} aria-hidden="true" />
                     </button>

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
 import { editionHeroVideo, festivalHeroLogo, editionAccessPlan } from '../data/festivalEditionPresentation';
-import { readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
+import { readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { festivalStartInstant } from '../utils/festivalCountdown';
 import { formatDatesByLang } from '../utils/translations';
@@ -70,9 +70,9 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   savedNews, country, place, website, venueInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
-  const followingEditions = editions.length ? editions : [{ config, days: [], stages: [], noticias: [] }];
+  const followingEditions = editions.some(edition => edition.config.edicionId === config.edicionId) ? editions : [...editions, { config, days: [], stages: [], noticias: [] }];
   const [section, setSection] = useState(() => initialSection ?? readFestivalSection(config.edicionId));
-  const [followed, setFollowed] = useState(() => readFollowedFestivals(followingEditions).includes(config.festivalId));
+  const [followed, setFollowed] = useState(() => readFollowedEditionIds(followingEditions).includes(config.edicionId));
   const [bandView, setBandView] = useState(initialBandListView);
   const officialNews = useContext(FestivalNewsContext).get(config.edicionId);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
@@ -127,7 +127,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
     <button className="af-text-button af-edition-back" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{text.back}</button>
     <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
       video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
-      onFollow={() => setFollowed(toggleFollowedFestival(config.festivalId, followingEditions).includes(config.festivalId))} />
+      onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />
     <nav className="af-edition-tabs" aria-label={text.nav}>
       {sections.map((key, index) => <button key={key} type="button" aria-pressed={section === key}
         aria-controls={panelId} onClick={() => open(key)}>{text.sections[index]}</button>)}
