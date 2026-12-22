@@ -15,7 +15,7 @@ describe('Vídeo de la cabecera de edición', () => {
 
   it('usa recursos oficiales del piloto y solo acepta clips publicados por el monitor', () => {
     expect(editionHeroVideo('z-live-2027')).toContain('z-live-2027-hero.mp4');
-    expect(festivalHeroLogo('z-live')).toContain('z-live-logo.webp');
+    expect(festivalHeroLogo('z-live')).toContain('z-live-wordmark.webp');
     expect(festivalHeroLogo('graspop-metal-meeting')).toBeTruthy();
     expect(festivalHeroLogo('wacken-open-air')).toBeTruthy();
     expect(watchedHeroVideo('wacken-open-air-2027', true)).toContain('/festival-catalog-state/hero-media/wacken-open-air-2027.mp4');
