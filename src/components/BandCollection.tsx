@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Search, LayoutGrid, List } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, LayoutGrid, List, CalendarCheck } from 'lucide-react';
 import { collectionCopy } from './MyBandsSection';
 import type { MyBandsProps } from './MyBandsSection';
 import { ArtistArtwork } from './ArtistArtwork';
@@ -14,8 +14,8 @@ import { loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistDirectory } from '../services/artistDirectory';
 import type { FollowedBand } from '../services/bandFollowing';
 import { fetchRoadburnFeed, getCachedRoadburnFeed } from '../services/roadburnFeed';
-import { AgendaAppearanceToggle, AgendaStorageNotice } from './AgendaAppearanceToggle';
-import { useAnnouncedAgenda } from '../services/agendaSelections';
+import { AgendaAppearanceToggle, AgendaStorageNotice, agendaLabels } from './AgendaAppearanceToggle';
+import { useAnnouncedAgenda, useScheduledAgenda } from '../services/agendaSelections';
 import './CatalogFestivalPreview.css';
 import './LineupThumbnail.css';
 
@@ -195,6 +195,13 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
   </>;
 }
 
+function SavedScheduledAppearance({ editionId, actId, name, language }: { editionId: string; actId: string; name: string; language: MyBandsProps['language'] }) {
+  const [ids, setIds] = useScheduledAgenda(editionId);
+  if (!ids.includes(actId)) return null;
+  const label = agendaLabels[language].remove;
+  return <button type="button" className="af-agenda-toggle" aria-pressed="true" aria-label={label + ': ' + name} onClick={() => setIds(current => current.filter(id => id !== actId))}><CalendarCheck size={20} aria-hidden="true" /><span>{label}</span></button>;
+}
+
 function LibraryDetail({ band, festivalLabel, language, directory, onSelectEdition, onClose }: {
   band: LibraryBand; festivalLabel: string; language: MyBandsProps['language']; directory: ArtistDirectory;
   onSelectEdition: (id: string) => void; onClose: () => void;
@@ -211,6 +218,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
       {show ? <><small>{date.format(new Date(show.day + 'T00:00:00Z'))} · {show.start}–{show.end}</small><small>{show.stage}</small></> : programme ?
         <><small>{date.format(new Date(programme.date + 'T00:00:00Z'))}</small>{programme.stage && <small>{programme.stage}</small>}</> :
         <small>{text.festival}: {date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}</small>}
+      {reference.kind === 'scheduled' && <SavedScheduledAppearance editionId={reference.editionId} actId={reference.actId} name={reference.name} language={language} />}
       {reference.kind === 'announced' && <AgendaAppearanceToggle appearance={{ editionId: reference.editionId, name: reference.name, url: reference.url, festival: `${config.visibleName} · ${config.year}`, programme }} selected={agenda} language={language} />}
     </li>)}
   </ul>;

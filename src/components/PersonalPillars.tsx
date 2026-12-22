@@ -4,7 +4,7 @@ import type { Language } from '../utils/translations';
 import { formatDatesByLang } from '../utils/translations';
 import { storage } from '../services/storage';
 import { useEffect, useMemo, useState } from 'react';
-import { useAnnouncedAgenda, readScheduledAgenda, removeScheduledAgenda, resolveAgendaSelections, refreshAgendaSnapshots } from '../services/agendaSelections';
+import { useAnnouncedAgenda, subscribeAgenda, readScheduledAgenda, removeScheduledAgenda, resolveAgendaSelections, refreshAgendaSnapshots } from '../services/agendaSelections';
 import type { AgendaAppearance } from '../services/agendaSelections';
 import { getCatalogArtists } from '../services/festivalCatalog';
 import type { CatalogEntry } from '../services/festivalCatalog';
@@ -12,6 +12,8 @@ import { getResurrectionArtists } from '../services/resurrectionLineup';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import { getCachedRoadburnFeed } from '../services/roadburnFeed';
 import { AgendaStorageNotice, agendaLabels } from './AgendaAppearanceToggle';
+import { findFavoriteConflicts } from '../services/scheduleConflicts';
+import { validVenueAct } from '../services/agendaReconciliation';
 import { AgendaSelectionList } from './AgendaSelectionList';
 
 const copy = {
@@ -28,6 +30,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   const labels = agendaLabels[language];
   const [history, setHistory] = useState(false);
   const [, refresh] = useState(0);
+  useEffect(() => active ? subscribeAgenda(() => refresh(value => value + 1)) : undefined, [active]);
   const selected = useAnnouncedAgenda();
   // Only inspect sources already loaded by the app. Roadburn comes from its existing cache.
   const roadburn = active && selected.some(item => item.editionId === 'roadburn-2027') ? getCachedRoadburnFeed() : null;
@@ -54,13 +57,23 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   const rows = editions.map(edition => {
     const ids = readScheduledAgenda(edition.config.edicionId);
     const idSet = new Set(ids);
-    const shows = edition.days.flatMap(day => day.acts.filter(act => idSet.has(act.id)).map(act => ({ day: day.id, act })))
+    const shows = edition.days.flatMap(day => day.acts.filter(act => idSet.has(act.id) && validVenueAct(act, day.id, edition)).map(act => ({ day: day.id, act })))
       .sort((a, b) => a.day.localeCompare(b.day) || a.act.startMinutes - b.act.startMinutes);
-    const unresolved = ids.filter(id => !shows.some(({ act }) => act.id === id));
-    const announcements = resolved.filter(item => item.editionId === edition.config.edicionId);
-    return { edition, count: ids.length + announcements.length, shows, unresolved, announcements };
+    const editionSelections = resolved.filter(item => item.editionId === edition.config.edicionId);
+    const linkedIds = new Set(editionSelections.flatMap(item => item.link ? [item.link.actId] : []));
+    const announcements = editionSelections.filter(item => item.cancelled || !item.link ||
+      !shows.some(({ act }) => act.id === item.link?.actId));
+    const unresolved = ids.filter(id => !linkedIds.has(id) && !shows.some(({ act }) => act.id === id));
+    const validIds = shows.map(({ act }) => act.id);
+    const conflicts = findFavoriteConflicts(edition.days, validIds);
+    return { edition, count: shows.length + unresolved.length + announcements.length, shows, unresolved, announcements, editionSelections, conflicts };
   }).filter(({ edition, count }) => count > 0 && (history ? edition.config.endDate < today : edition.config.endDate >= today))
     .sort((a, b) => (history ? -1 : 1) * a.edition.config.startDate.localeCompare(b.edition.config.startDate));
+  const activeRows = rows.filter(row => row.shows.length || row.unresolved.length || row.announcements.some(item => !item.cancelled));
+  const dateOverlaps = history ? [] : activeRows.flatMap((first, index) => activeRows.slice(index + 1).filter(second =>
+    first.edition.config.festivalId !== second.edition.config.festivalId &&
+    first.edition.config.startDate <= second.edition.config.endDate && second.edition.config.startDate <= first.edition.config.endDate)
+    .map(second => [first.edition.config.visibleName, second.edition.config.visibleName]));
   const unknownEditions = resolved.filter(item => !editions.some(edition => edition.config.edicionId === item.editionId));
   const removeLegacy = (editionId: string, id: string) => { removeScheduledAgenda(editionId, id); refresh(value => value + 1); };
   const removeButton = (editionId: string, id: string, name: string) => <button type="button" className="af-agenda-remove"
@@ -69,9 +82,12 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     <h1 className="af-pillar-page-title" id="af-personal-agenda-title">{text.agenda}</h1>
     <div className="af-pillar-tabs"><button type="button" aria-pressed={!history} onClick={() => setHistory(false)}>{text.upcoming}</button><button type="button" aria-pressed={history} onClick={() => setHistory(true)}>{text.history}</button></div>
     <AgendaStorageNotice language={language} sessionOnly={editions.some(edition => storage.isSessionOnly(`af_${edition.config.edicionId}_favorites`))} />
-    {rows.length ? <ul className="af-personal-agenda-list">{rows.map(({ edition, count, shows, unresolved, announcements }) => <li key={edition.config.edicionId}>
-      <button type="button" className="af-agenda-edition-open" onClick={() => onOpen(edition.config.edicionId)}><CalendarDays size={22} aria-hidden="true" /><span><strong>{edition.config.visibleName}</strong><small>{formatDatesByLang(language, edition.config.startDate, edition.config.endDate)} · {count} {text.saved}</small></span><ChevronRight size={20} aria-hidden="true" /></button>
-      {shows.length > 0 && <ul className="af-personal-agenda-shows">{shows.map(({ day, act }) => <li className="af-agenda-selection-row" key={act.id}><div><strong>{act.band}</strong><small>{dateFormatter.format(new Date(day + 'T00:00:00Z'))} · {act.start}–{act.end} · {act.stage}</small></div>{removeButton(edition.config.edicionId, act.id, act.band)}</li>)}</ul>}
+    {dateOverlaps.length > 0 && <section className="af-agenda-conflicts" aria-label={language === 'es' ? 'Festivales con fechas coincidentes' : language === 'en' ? 'Festivals with overlapping dates' : 'Festivals aux dates qui se chevauchent'}><strong>{language === 'es' ? 'Festivales con fechas coincidentes' : language === 'en' ? 'Festivals with overlapping dates' : 'Festivals aux dates qui se chevauchent'}</strong><ul>{dateOverlaps.map(([first, second]) => <li key={JSON.stringify([first, second])}>{first} / {second}</li>)}</ul></section>}
+    {rows.length ? <ul className="af-personal-agenda-list">{rows.map(({ edition, count, shows, unresolved, announcements, editionSelections, conflicts }) => <li key={edition.config.edicionId}>
+      <button type="button" className="af-agenda-edition-open" onClick={() => onOpen(edition.config.edicionId)}><CalendarDays size={22} aria-hidden="true" /><span><strong>{edition.config.visibleName}</strong><small>{formatDatesByLang(language, edition.config.startDate, edition.config.endDate)} · {count} {count === 1 ? ({ es: 'actuación guardada', en: 'saved show', fr: 'concert enregistré' }[language]) : text.saved}</small></span><ChevronRight size={20} aria-hidden="true" /></button>
+      {shows.length > 0 && <ul className="af-personal-agenda-shows">{shows.map(({ day, act }) => <li className="af-agenda-selection-row" key={act.id}><div><strong>{act.band}</strong><small>{dateFormatter.format(new Date(day + 'T00:00:00Z'))} · {act.start}–{act.end} · {act.stage}</small><small>{labels.venueTime} · {edition.config.timezone}</small>{editionSelections.some(item => item.link?.actId === act.id && item.link.changed) && <small>{labels.changed}</small>}{editionSelections.filter(item => item.link?.actId === act.id).slice(0, 1).map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{labels.official}</a>)}</div>{removeButton(edition.config.edicionId, act.id, act.band)}</li>)}</ul>}
+      {conflicts.length > 0 && <section className="af-agenda-conflicts" aria-label={labels.overlaps}><strong>{labels.overlaps}</strong><ul>{conflicts.map(({ first, second, overlapMinutes }) => <li key={JSON.stringify([first.id, second.id])}>{first.band} / {second.band} · {overlapMinutes} min</li>)}</ul></section>}
+      {announcements.some(item => !item.cancelled) && <p className="af-agenda-pending-conflicts">{labels.pendingConflicts}</p>}
       {announcements.length > 0 && <div className="af-personal-agenda-shows"><AgendaSelectionList items={announcements} language={language} /></div>}
       {unresolved.length > 0 && <div className="af-personal-agenda-unresolved"><p>{unresolved.length} {text.unresolved}</p><ul className="af-agenda-selection-list">{unresolved.map(id => <li key={id} className="af-agenda-selection-row"><div><strong>{labels.unknown}</strong><small>{id}</small></div>{removeButton(edition.config.edicionId, id, id)}</li>)}</ul></div>}
     </li>)}</ul> : (!history && unknownEditions.length) ? null : <div className="af-pillar-panel"><CalendarDays size={30} aria-hidden="true" /><h2>{history ? text.emptyPast : text.empty}</h2><p>{text.description}</p><button className="af-explore-cta" type="button" onClick={onExplore}>{text.explore}</button></div>}

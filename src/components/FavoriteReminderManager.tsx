@@ -6,6 +6,8 @@ import {
   getActStartTime,
 } from '../services/favoriteReminders';
 import { platform } from '../services/platform';
+import { readScheduledAgenda, subscribeAgenda } from '../services/agendaSelections';
+import { validVenueAct } from '../services/agendaReconciliation';
 import { storage } from '../services/storage';
 import type { Language } from '../utils/translations';
 
@@ -57,14 +59,14 @@ export const FavoriteReminderManager = ({
       const notifications = editions.flatMap((edition) => {
         const editionId = edition.config.edicionId;
         const favorites = new Set(
-          storage.getJson<string[]>(`af_${editionId}_favorites`, [])
+          readScheduledAgenda(editionId)
         );
 
         return edition.days.flatMap((day) =>
           day.acts
-            .filter((act) => favorites.has(act.id))
+            .filter((act) => favorites.has(act.id) && validVenueAct(act, day.id, edition))
             .map((act) => {
-              const startsAt = getActStartTime(act, edition.config.dayEndHour);
+              const startsAt = getActStartTime(act, edition.config.dayEndHour, edition.config.timezone, day.id);
               const notifyAt = new Date(
                 startsAt.getTime() - FAVORITE_REMINDER_MINUTES * 60 * 1000
               );
@@ -81,7 +83,7 @@ export const FavoriteReminderManager = ({
         );
       });
       const scheduleSignature = JSON.stringify(
-        notifications.map(({ id, title, at }) => [id, title, at.toISOString()])
+        notifications.map(({ id, title, body, at }) => [id, title, body, at.toISOString()])
       );
 
       if (scheduleSignature === lastNativeSchedule || cancelled) return;
@@ -103,20 +105,22 @@ export const FavoriteReminderManager = ({
 
         const editionId = edition.config.edicionId;
         const favorites = new Set(
-          storage.getJson<string[]>(`af_${editionId}_favorites`, [])
+          readScheduledAgenda(editionId)
         );
         if (favorites.size === 0) continue;
 
         const sentKey = `af_${editionId}_reminders_sent`;
         const sentIds = new Set(storage.getJson<string[]>(sentKey, []));
-        const favoriteActs = edition.days.flatMap((day) =>
-          day.acts.filter((act) => favorites.has(act.id))
-        );
+        const scheduled = edition.days.flatMap(day => day.acts.filter(act => favorites.has(act.id) && validVenueAct(act, day.id, edition)).map(act => ({ act, day: day.id })));
+        const starts = new Map(scheduled.map(({ act, day }) => [act.id, getActStartTime(act, edition.config.dayEndHour, edition.config.timezone, day)]));
+        const favoriteActs = scheduled.map(({ act }) => act);
+        const signature = (id: string) => id + '|' + starts.get(id)?.getTime();
+        const alreadySent = new Set(favoriteActs.filter(act => sentIds.has(act.id) || sentIds.has(signature(act.id))).map(act => act.id));
         const dueReminders = findDueFavoriteReminders(
           favoriteActs,
-          (act) => getActStartTime(act, edition.config.dayEndHour),
+          (act) => starts.get(act.id) ?? new Date(NaN),
           new Date(),
-          sentIds,
+          alreadySent,
           FAVORITE_REMINDER_MINUTES,
         );
 
@@ -135,7 +139,7 @@ export const FavoriteReminderManager = ({
           );
 
           if (shown) {
-            sentIds.add(act.id);
+            sentIds.add(signature(act.id));
             storage.setJson(sentKey, [...sentIds]);
           }
         }
@@ -146,11 +150,21 @@ export const FavoriteReminderManager = ({
       ? syncNativeReminders
       : checkWebReminders;
 
-    void checkReminders();
-    const timer = window.setInterval(checkReminders, 30_000);
+    let busy = false;
+    let pending = false;
+    const check = async () => {
+      if (busy) { pending = true; return; }
+      busy = true;
+      try { await checkReminders(); } catch { /* Retry on the next change or interval. */ }
+      finally { busy = false; if (pending && !cancelled) { pending = false; void check(); } }
+    };
+    const unsubscribe = subscribeAgenda(() => { void check(); });
+    void check();
+    const timer = window.setInterval(check, 30_000);
 
     return () => {
       cancelled = true;
+      unsubscribe();
       window.clearInterval(timer);
     };
   }, [editions, language]);

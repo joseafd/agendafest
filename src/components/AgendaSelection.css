@@ -21,3 +21,8 @@
 .af-agenda-selection-group { margin: 12px 0; }
 .af-agenda-selection-group h3 { font-size: .95rem; margin-bottom: 3px; }
 .af-agenda-edition-tabs { margin: 0 0 14px; }
+.af-agenda-review { display: grid; gap: 6px; margin-top: 6px; }
+.af-agenda-review .af-agenda-toggle { justify-content: flex-start; text-align: left; }
+.af-agenda-review .af-agenda-toggle small { display: block; margin-top: 4px; }
+.af-agenda-conflicts, .af-agenda-pending-conflicts { padding: 10px 14px; color: var(--af-text); background: var(--af-surface-raised); border: 1px solid var(--af-border); border-radius: 10px; font-size: .85rem; }
+.af-agenda-conflicts ul { margin: 6px 0 0; padding-left: 18px; }

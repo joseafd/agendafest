@@ -1,3 +1,4 @@
+import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Header } from './Header';
 import { SearchBar } from './SearchBar';
@@ -10,6 +11,7 @@ import { LineupView } from './LineupView';
 import { FavoriteConflictDialog } from './FavoriteConflictDialog';
 import { FestivalPreviewLayout } from './FestivalPreviewLayout';
 import type { FestivalSection } from './FestivalPreviewLayout';
+import { useScheduledAgenda } from '../services/agendaSelections';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Share2 } from 'lucide-react';
 import type { Act, FestivalEdition } from '../data/festivalData';
@@ -70,13 +72,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
     for (let i = 0; i < days.length; i++) {
       const day = days[i];
-      const [y, m, d] = day.id.split('-').map(Number);
-      
-      // Jornada ends at 03:30 AM (or 03:00 AM on the last day) on the NEXT calendar day
-      const nextDayDate = new Date(y, m - 1, d + 1);
-      const endTimeStr = (i === days.length - 1) ? '03:00:00' : '03:30:00';
-      const [endH, endM, endS] = endTimeStr.split(':').map(Number);
-      nextDayDate.setHours(endH, endM, endS, 0);
+      const nextDayDate = venueTime(day.id, String(edicionConfig.dayEndHour).padStart(2, '0') + ':00', edicionConfig.timezone, true);
       
       // If current time is before the end of this day's jornada, this is the active day!
       if (now < nextDayDate) {
@@ -95,7 +91,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
   const [viewMode, setViewMode] = useLocalStorage<'hours' | 'stages'>(`af_${editionId}_view_mode`, 'hours');
-  const [favorites, setFavorites] = useLocalStorage<string[]>(`af_${editionId}_favorites`, []);
+  const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
   const [onlyFavorites, setOnlyFavorites] = useLocalStorage<boolean>(`af_${editionId}_only_favorites`, false);
@@ -210,15 +206,19 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   // Minute 0 of festival day starts at dayStartHour.
   const getFestivalMinutes = useCallback(() => {
     const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
+    let hours: number, minutes: number;
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: edicionConfig.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+      hours = Number(parts.find(part => part.type === 'hour')?.value);
+      minutes = Number(parts.find(part => part.type === 'minute')?.value);
+    } catch { return -1; }
 
     let displayHour = hours;
     if (hours < edicionConfig.dayEndHour) {
       displayHour = hours + 24; // Treat 01:00 as 25:00
     }
 
-    if (displayHour >= edicionConfig.dayStartHour && displayHour < (edicionConfig.dayStartHour + 14)) {
+    if (displayHour >= edicionConfig.dayStartHour && displayHour < (24 + edicionConfig.dayEndHour)) {
       return (displayHour - edicionConfig.dayStartHour) * 60 + minutes;
     }
     return -1; // Outside active timeline hours
@@ -243,22 +243,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  const getActAbsoluteStartTime = useCallback((act: Act): Date => {
-    const datePart = act.id.substring(0, 10);
-    const [y, m, d] = datePart.split('-').map(Number);
-    const [h, min] = act.start.split(':').map(Number);
-    
-    const actDate = new Date(y, m - 1, d);
-    if (h < edicionConfig.dayEndHour) {
-      actDate.setDate(actDate.getDate() + 1);
-    }
-    actDate.setHours(h, min, 0, 0);
-    return actDate;
-  }, [edicionConfig]);
-
   const getActLocalizedDayNameAndHour = useCallback((act: Act, lang: Language): string => {
-    const datePart = act.id.substring(0, 10);
-    const day = days.find(d => d.id === datePart);
+    const day = days.find(d => d.acts.some(candidate => candidate.id === act.id));
     if (!day) return act.start;
     
     const weekdayTranslations: Record<string, Record<Language, string>> = {
@@ -323,8 +309,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     days.forEach((day) => {
       day.acts.forEach((act) => {
         if (favorites.includes(act.id)) {
-          const startTime = getActAbsoluteStartTime(act);
-          const endTime = new Date(startTime.getTime() + act.duration * 60 * 1000);
+          const startTime = getActStartTime(act, edicionConfig.dayEndHour, edicionConfig.timezone, day.id);
+          const endTime = getActEndTime(act, edicionConfig.dayEndHour, edicionConfig.timezone, day.id);
           
           if (referenceTime < endTime) {
             const isLive = referenceTime >= startTime;
@@ -356,7 +342,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     });
     
     return list[0];
-  }, [days, favorites, currentTime, getActAbsoluteStartTime, edition.stages]);
+  }, [days, favorites, currentTime, edicionConfig, edition.stages]);
 
   // Live indicators only make sense while the festival is taking place and
   // on the jornada that corresponds to the current time.
@@ -366,28 +352,24 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     
     // Check if we are within the festival period (from startDate start hour to endDate end of last day's jornada)
     const firstDay = days[0];
-    const [startY, startM, startD] = firstDay.id.split('-').map(Number);
-    const startOfFestival = new Date(startY, startM - 1, startD, edicionConfig.dayStartHour, 0, 0);
+    const startOfFestival = venueTime(firstDay.id, String(edicionConfig.dayStartHour).padStart(2, '0') + ':00', edicionConfig.timezone);
     
     const lastDay = days[days.length - 1];
-    const [endY, endM, endD] = lastDay.id.split('-').map(Number);
-    const endOfFestival = new Date(endY, endM - 1, endD + 1, edicionConfig.dayEndHour, 0, 0);
+    const endOfFestival = venueTime(lastDay.id, String(edicionConfig.dayEndHour).padStart(2, '0') + ':00', edicionConfig.timezone, true);
     
     const isFestivalPeriod = now >= startOfFestival && now <= endOfFestival;
     if (isFestivalPeriod) {
       return selectedDayId === getInitialDayId();
     }
     return false;
-  }, [selectedDayId, getInitialDayId, days, edicionConfig]);
+  }, [selectedDayId, getInitialDayId, days, edicionConfig, currentTime]);
 
   // Determine if the festival is completely over (passed Sunday morning of the last day's jornada)
   const isFestivalOver = useMemo(() => {
     const now = new Date();
     if (!days || days.length === 0) return false;
     const lastDay = days[days.length - 1];
-    const [y, m, d] = lastDay.id.split('-').map(Number);
-    // Last day's concerts end at dayEndHour AM on the next day
-    const endOfFestival = new Date(y, m - 1, d + 1, edicionConfig.dayEndHour, 0, 0);
+    const endOfFestival = venueTime(lastDay.id, String(edicionConfig.dayEndHour).padStart(2, '0') + ':00', edicionConfig.timezone, true);
     return now > endOfFestival;
   }, [days, edicionConfig]);
 

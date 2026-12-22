@@ -19,7 +19,7 @@ import { MyBandsSection } from './MyBandsSection';
 import type { BandView } from './MyBandsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
-import { useAnnouncedAgenda, hasEditionAgenda } from '../services/agendaSelections';
+import { useAnnouncedAgenda, hasEditionAgenda, readScheduledAgenda } from '../services/agendaSelections';
 import { preferredFestivalKey as preferredKey, readFollowedFestivals, readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
@@ -59,6 +59,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const [festivalView, setFestivalView] = useState<'saved' | 'history' | 'discover'>('saved');
   const [libraryMounted, setLibraryMounted] = useState(false);
   const [agendaMounted, setAgendaMounted] = useState(false);
+  const announcedAgenda = useAnnouncedAgenda();
   const [revision, setRevision] = useState(0);
   const scrollContainer = useRef<HTMLDivElement>(null);
   const scrollPositions = useRef<Partial<Record<Pillar, number>>>({});
@@ -220,10 +221,10 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     return editions.filter((ed) => {
       // Excluir festivales ya finalizados
       if (ed.config.endDate < todayStr) return false;
-      const favs = storage.getJson<unknown>(`af_${ed.config.edicionId}_favorites`, []);
+      const favs = readScheduledAgenda(ed.config.edicionId);
       return Array.isArray(favs) && favs.length > 0;
     });
-  }, [editions, todayStr, revision]);
+  }, [editions, todayStr, revision, announcedAgenda]);
 
   // Handle Quick Access - Mi Agenda click
   const handleOpenAgenda = () => {
@@ -264,7 +265,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   };
 
   const [navigationLabel, exploreLabel, personalLabel] = tabCopy[language];
-  const announcedAgenda = useAnnouncedAgenda();
   const preferredHasAgenda = preferredEdition ? hasEditionAgenda(preferredEdition, announcedAgenda) : false;
   const posterList = activeSelectorModal === 'upcoming'
     ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
