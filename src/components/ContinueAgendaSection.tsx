@@ -3,6 +3,8 @@ import { AlertTriangle, Zap, ArrowRight } from 'lucide-react';
 import type { FestivalEdition, Act } from '../data/festivalData';
 import { t, tFormat } from '../utils/translations';
 import type { Language } from '../utils/translations';
+import { readScheduledAgenda } from '../services/agendaSelections';
+import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import { storage } from '../services/storage';
 import {
   findFavoriteConflicts,
@@ -77,12 +79,12 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
 
     editions.forEach((ed) => {
       const edId = ed.config.edicionId;
-      const favs = storage.getJson<string[]>(`af_${edId}_favorites`, []);
+      const favs = readScheduledAgenda(edId);
 
       if (!Array.isArray(favs) || favs.length === 0) return;
 
       // Ignorar festivales ya finalizados
-      if (ed.config.endDate < todayStr) return;
+      if (ed.config.endDate < todayStr && now > venueTime(ed.config.endDate, String(ed.config.dayEndHour).padStart(2, "0") + ":00", ed.config.timezone, true)) return;
 
       const conflicts = findFavoriteConflicts(ed.days, favs);
       const clashesCount = conflicts.length;
@@ -100,26 +102,14 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
       // Next / Live favorite act calculation
       let nextOrLiveAct: { act: Act; status: 'live' | 'upcoming'; minutesToStart: number; hasConflict: boolean; absoluteStart: Date } | null = null;
       
-      const getActAbsoluteStartTime = (act: Act): Date => {
-        const datePart = act.id.substring(0, 10);
-        const [aY, aM, aD] = datePart.split('-').map(Number);
-        const [aH, aMin] = act.start.split(':').map(Number);
-        const actDate = new Date(aY, aM - 1, aD);
-        if (aH < ed.config.dayEndHour) {
-          actDate.setDate(actDate.getDate() + 1);
-        }
-        actDate.setHours(aH, aMin, 0, 0);
-        return actDate;
-      };
-
       const referenceTime = now;
       const upcomingFavsList: Array<{ act: Act; startTime: Date; endTime: Date; status: 'live' | 'upcoming'; minutesToStart: number }> = [];
 
       ed.days.forEach((day) => {
         day.acts.forEach((act) => {
           if (favs.includes(act.id)) {
-            const startTime = getActAbsoluteStartTime(act);
-            const endTime = new Date(startTime.getTime() + act.duration * 60 * 1000);
+            const startTime = getActStartTime(act, ed.config.dayEndHour, ed.config.timezone, day.id);
+            const endTime = getActEndTime(act, ed.config.dayEndHour, ed.config.timezone, day.id);
             if (referenceTime < endTime) {
               const isLive = referenceTime >= startTime;
               const status = isLive ? 'live' : 'upcoming';
@@ -179,7 +169,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
   // Detect if the user HAS favorites but only in finished festivals
   const allFinishedWithFavs = useMemo(() => {
     return editions.some((ed) => {
-      const favs = storage.getJson<unknown>(`af_${ed.config.edicionId}_favorites`, []);
+      const favs = readScheduledAgenda(ed.config.edicionId);
       return Array.isArray(favs) && favs.length > 0;
     });
   }, [editions]);

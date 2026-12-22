@@ -3,7 +3,7 @@ import { Heart } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
-import { storage } from '../services/storage';
+import { readScheduledAgenda } from '../services/agendaSelections';
 import { FestivalPosterArtwork } from './FestivalPosterArtwork';
 
 interface FestivalCardProps {
@@ -28,7 +28,7 @@ export function FestivalCard({
   onToggleFollow,
 }: FestivalCardProps) {
   const { config, days } = edition;
-  const hasFavorites = storage.getJson<unknown[]>(`af_${config.edicionId}_favorites`, []).length > 0;
+  const hasFavorites = readScheduledAgenda(config.edicionId).length > 0;
 
   const getStatus = () => {
     const now = new Date();

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
+import { AgendaReconciler } from './components/AgendaReconciler';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
@@ -197,6 +198,7 @@ export default function App() {
 
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
+      <AgendaReconciler editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
         <div className="af-shell-view" hidden={Boolean(page)}>
@@ -205,6 +207,7 @@ export default function App() {
         </div>
         {page && <div className="af-shell-view af-shell-detail"><Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense></div>}
       </AppShell>
+      </AgendaReconciler>
     </FestivalPosterContext.Provider></FestivalNewsContext.Provider>
   );
 
