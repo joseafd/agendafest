@@ -145,6 +145,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 36. **Dirección de navegación de cuatro pilares** — *22 de diciembre de 2026; validada para preparar prototipo y diseño técnico; implementación pendiente.* Cinco accesos (Inicio más cuatro pilares), barra inferior móvil/horizontal escritorio, reutilizar exploradores y fichas con títulos completos; conservar seis pestañas de edición, separar seguimiento/selección/asistencia y dar destino propio a agenda global. Amigos sin acciones falsas antes de A1. Mantener contexto, accesibilidad y estética. La validación de la maqueta y autorización por bloques quedan pendientes. Arquitectura técnica propuesta en [ARQUITECTURA_PILARES.md](ARQUITECTURA_PILARES.md); no selecciona proveedor ni compromete costes, no autoriza cambios en monitores, implementación o publicación.
 
+37. **Separación de histórico personal y bandas en cuadrícula** — *22 de diciembre de 2026; corrección solicitada por el usuario.* Seguir un festival mantiene el seguimiento de próximas ediciones, no marca automáticamente ediciones finalizadas. Histórico bajo Mis festivales separado de Seguidos y de la agenda histórica; se guardan/retiran ediciones pasadas individualmente. Cuadrícula de fotos por defecto en listados de bandas, manteniendo lista opcional; día confirmado en una línea, escenario confirmado debajo, hora real conservada cuando existe. Sin modificar datos de cartel, agenda ni identidad.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)

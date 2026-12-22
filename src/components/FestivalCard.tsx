@@ -74,7 +74,7 @@ export function FestivalCard({
           className="af-explorer-follow af-spotlight-follow"
           onClick={onToggleFollow}
           aria-pressed={isFollowed}
-          aria-label={`${followCopy[language][Number(isFollowed)]} ${config.visibleName}`}
+          aria-label={status.label === t(language, 'finalizado') ? `${{ es: ['Guardar edición histórica', 'Quitar edición histórica'], en: ['Save past edition', 'Remove past edition'], fr: ['Enregistrer l’édition passée', 'Retirer l’édition passée'] }[language][Number(isFollowed)]}: ${config.visibleName} · ${config.year}` : `${followCopy[language][Number(isFollowed)]} ${config.visibleName}`}
         >
           <Heart size={20} fill={isFollowed ? 'currentColor' : 'none'} aria-hidden="true" />
         </button>

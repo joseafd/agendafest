@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, LayoutGrid, List } from 'lucide-react';
 import { collectionCopy } from './MyBandsSection';
 import type { MyBandsProps } from './MyBandsSection';
 import { ArtistArtwork } from './ArtistArtwork';
@@ -14,6 +14,8 @@ import { loadArtistDirectory } from '../services/artistDirectory';
 import type { ArtistDirectory } from '../services/artistDirectory';
 import type { FollowedBand } from '../services/bandFollowing';
 import { fetchRoadburnFeed, getCachedRoadburnFeed } from '../services/roadburnFeed';
+import './CatalogFestivalPreview.css';
+import './LineupThumbnail.css';
 
 const labels = {
   es: { back: 'Volver a Inicio', close: 'Volver a las bandas', search: 'Buscar banda', upcoming: 'Con próximos festivales', filters: 'Filtros', festival: 'Festival', country: 'País de origen', genre: 'Género', all: 'Todos', unknownOrigin: 'Origen sin confirmar', unknownGenre: 'Sin clasificar', more: 'Ver más bandas', clear: 'Limpiar filtros', results: 'Bandas encontradas', noResults: 'No hay bandas con estos filtros.', upcomingShows: 'Próximos festivales', noShows: 'Sin próximos festivales confirmados en AgendaFest.', noUpcomingShort: 'Sin próximas fechas en AgendaFest', new: 'Nueva confirmación', error: 'No se pudieron cargar las fichas de bandas.', retry: 'Reintentar' },
@@ -121,6 +123,8 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
   onOpen: (band: LibraryBand) => void; directory: ArtistDirectory; saved: readonly FollowedBand[]; showNoUpcoming: boolean }) {
   const [filters, setFilters] = useState(initialFilters);
   const [limit, setLimit] = useState(pageSize);
+  const [layout, setLayout] = useState<'grid' | 'list'>('grid');
+  const layoutLabels = { es: ['Cuadrícula', 'Lista'], en: ['Grid', 'List'], fr: ['Mosaïque', 'Liste'] }[language];
   const text = labels[language];
   const extra = extraCopy[language];
   const collator = useMemo(() => new Intl.Collator(language, { sensitivity: 'base', numeric: true }), [language]);
@@ -151,9 +155,9 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
   const hasFilters = Boolean(filters.query || filters.initial || filters.upcoming || filters.festival.length || filters.genre.length || filters.country.length);
   if (!bands.length) return <p className="af-explorer-empty">{collectionCopy[language].empty}</p>;
   return <>
-    <label className="af-library-search"><Search size={20} aria-hidden="true" />
+    <div className="af-catalog-controls"><label className="af-library-search af-catalog-find"><Search size={20} aria-hidden="true" />
       <input type="search" aria-label={text.search} placeholder={text.search} value={filters.query} onChange={event => change('query', event.target.value)} />
-    </label>
+    </label><div className="af-catalog-layout-switch"><button type="button" aria-label={layoutLabels[0]} aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><LayoutGrid size={18} aria-hidden="true" /></button><button type="button" aria-label={layoutLabels[1]} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={20} aria-hidden="true" /></button></div></div>
     <div className="af-band-initials" role="group" aria-label={extra.initials}>
       <button type="button" aria-pressed={!filters.initial} onClick={() => change('initial', '')}>{text.all}</button>
       {[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].map(letter => <button key={letter} type="button" disabled={!initials.has(letter)}
@@ -173,12 +177,14 @@ function BandList({ bands, language, onOpen, directory, saved, showNoUpcoming }:
       <p role="status">{text.results} · {visible.length}</p>
       {hasFilters && <button type="button" className="af-my-bands-text" onClick={() => { setFilters(initialFilters); setLimit(pageSize); }}>{text.clear}</button>}
     </div>
-    {!visible.length ? <p className="af-explorer-empty">{text.noResults}</p> : <ul className="af-library-list" role="list">
+    {!visible.length ? <p className="af-explorer-empty">{text.noResults}</p> : <ul className={layout === 'grid' ? 'af-library-grid af-artist-mosaic' : 'af-library-list'} data-layout={layout} role="list">
       {visible.slice(0, limit).map(band => {
         const next = upcomingAppearance(band);
-        return <li key={band.id} className="af-band-quick-row"><button type="button" aria-haspopup="dialog" onClick={() => onOpen(band)}>
-          <span className="af-library-thumb"><Artwork band={band} mode="compact" /></span>
-          <span><strong>{band.name}</strong>{next ? <> <small>{next.config.visibleName}</small></> : showNoUpcoming && <> <small>{text.noUpcomingShort}</small></>}</span>
+        const date = next?.show?.day ?? next?.programme?.date;
+        const stage = next?.show?.stage ?? next?.programme?.stage;
+        return <li key={band.id} className={layout === 'grid' ? 'af-band-quick-card' : 'af-band-quick-row'}><button type="button" className={layout === 'grid' ? 'af-my-band-card' : undefined} aria-haspopup="dialog" onClick={() => onOpen(band)}>
+          <span className={layout === 'grid' ? 'af-artist-card-media' : 'af-library-thumb'}><Artwork band={band} mode={layout === 'grid' ? 'tile' : 'compact'} /></span>
+          <span><strong>{band.name}</strong>{next ? <> {date && <small>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'))}</small>}{stage && <small>{stage}</small>}<small>{next.config.visibleName}</small></> : showNoUpcoming && <> <small>{text.noUpcomingShort}</small></>}</span>
         </button><BandFollowToggle compact name={band.name} reference={band.reference} artistId={band.artistId}
           language={language} directory={directory} saved={saved} /></li>;
       })}
@@ -199,9 +205,9 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
       <button type="button" className="af-my-bands-text" onClick={() => onSelectEdition(config.edicionId)}>
         {config.visibleName} · {config.year}<ArrowRight size={15} aria-hidden="true" />
       </button>
-      <small>{show ? `${date.format(new Date(show.day + 'T00:00:00Z'))} · ${show.start}–${show.end} · ${show.stage}` : programme ?
-        `${date.format(new Date(programme.date + 'T00:00:00Z'))}${programme.stage ? ` · ${programme.stage}` : ''}` :
-        `${text.festival}: ${date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}`}</small>
+      {show ? <><small>{date.format(new Date(show.day + 'T00:00:00Z'))} · {show.start}–{show.end}</small><small>{show.stage}</small></> : programme ?
+        <><small>{date.format(new Date(programme.date + 'T00:00:00Z'))}</small>{programme.stage && <small>{programme.stage}</small>}</> :
+        <small>{text.festival}: {date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}</small>}
     </li>)}
   </ul>;
   return <BandDetailFrame name={band.name} festival={festivalLabel} language={language} onClose={onClose} backLabel={text.close}

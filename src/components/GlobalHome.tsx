@@ -19,7 +19,7 @@ import { MyBandsSection } from './MyBandsSection';
 import type { BandView } from './MyBandsSection';
 import { X, Calendar, Map, Newspaper, Info } from 'lucide-react';
 import { storage } from '../services/storage';
-import { preferredFestivalKey as preferredKey, readFollowedFestivals, toggleFollowedFestival } from '../services/festivalFollowing';
+import { preferredFestivalKey as preferredKey, readFollowedFestivals, readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import './FestivalProgramme.css';
@@ -55,7 +55,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const [isNewsOpen, setIsNewsOpen] = useState(false);
   const [activeSelectorModal, setActiveSelectorModal] = useState<'agenda' | 'map' | 'news' | 'myFestivals' | 'upcoming' | null>(null);
   const [bandView, setBandView] = useState<BandView | null>(null);
-  const [festivalView, setFestivalView] = useState<'saved' | 'discover'>('saved');
+  const [festivalView, setFestivalView] = useState<'saved' | 'history' | 'discover'>('saved');
   const [libraryMounted, setLibraryMounted] = useState(false);
   const [agendaMounted, setAgendaMounted] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -68,6 +68,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   useEffect(() => {
     if (!active) return;
     setFollowedFestivals(readFollowedFestivals(editions));
+    setFollowedEditions(readFollowedEditionIds(editions));
     setPreferredFestival(storage.getString(preferredKey));
     setRevision(value => value + 1);
   }, [active, editions]);
@@ -110,12 +111,9 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   }, [editions]);
 
   const [followedFestivals, setFollowedFestivals] = useState(() => readFollowedFestivals(editions));
+  const [followedEditions, setFollowedEditions] = useState(() => readFollowedEditionIds(editions));
   const [preferredFestival, setPreferredFestival] = useState(() => storage.getString(preferredKey));
   const [explorerOpen, setExplorerOpen] = useState<boolean | null>(null);
-  const followedEditions = useMemo(() => editions
-    .filter(edition => followedFestivals.includes(edition.config.festivalId))
-    .map(edition => edition.config.edicionId), [editions, followedFestivals]);
-
   const todayStr = useMemo(() => {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -174,9 +172,11 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     if (!edition) return;
     const { festivalId } = edition.config;
     const following = followedFestivals.includes(festivalId);
-    const updated = toggleFollowedFestival(festivalId, editions);
+    setFollowedEditions(toggleEditionFollow(edition.config, editions, todayStr));
+    const updated = readFollowedFestivals(editions);
     setExplorerOpen(showExplorer);
     setFollowedFestivals(updated);
+    if (edition.config.endDate < todayStr) return;
     if (following && preferredFestival === festivalId) {
       setPreferredFestival(null);
     } else if (!following && !preferredEdition && edition.config.endDate >= todayStr) {
@@ -267,7 +267,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const posterList = activeSelectorModal === 'upcoming'
     ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
     : activeSelectorModal === 'myFestivals'
-        ? { title: t(language, 'myFestivals'), editions: allMyEditions }
+        ? { title: t(language, 'myFestivals'), editions: allMyEditions.filter(edition => edition.config.endDate >= todayStr) }
         : null;
 
   const bands = <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}
@@ -315,6 +315,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
 
         {isFestivals && <><h1 className="af-pillar-page-title">{pillarCopy[language].festivals[1]}</h1>
           <div className="af-pillar-tabs"><button type="button" aria-pressed={festivalView === 'saved'} onClick={() => setFestivalView('saved')}>{savedLabel}</button>
+          <button type="button" aria-pressed={festivalView === 'history'} onClick={() => setFestivalView('history')}>{{ es: 'Histórico', en: 'Past', fr: 'Historique' }[language]}</button>
           <button type="button" aria-pressed={festivalView === 'discover'} onClick={() => setFestivalView('discover')}>{exploreLabel}</button></div></>}
         <FestivalExplorer
           editions={editions}
@@ -348,7 +349,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           />
         )}
 
-        {(isHome || (isFestivals && festivalView === 'saved')) && <MyFestivalsSection
+        {(isHome || (isFestivals && festivalView !== 'discover')) && <MyFestivalsSection
           editions={editions}
           language={language}
           onSelectEdition={selectEdition}
@@ -356,7 +357,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           onShowAll={() => setActiveSelectorModal('myFestivals')}
           followedEditions={followedEditions}
           onToggleFollow={handleToggleFollow}
-          standalone={isFestivals} revision={revision}
+          standalone={isFestivals} history={isFestivals && festivalView === 'history'} revision={revision}
         />}
 
         {isHome && bands}
