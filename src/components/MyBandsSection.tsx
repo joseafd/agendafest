@@ -19,6 +19,8 @@ export interface MyBandsProps {
   view: BandView | null;
   onView: (view: BandView | null) => void;
   onSelectEdition: (id: string) => void;
+  embedded?: boolean;
+  visible?: boolean;
 }
 
 export const collectionCopy = {
@@ -32,10 +34,10 @@ export function MyBandsSection(props: MyBandsProps) {
   const text = collectionCopy[props.language];
   if (props.view) return <Suspense fallback={<main className="af-band-library af-home-page af-programme-home">
     <div className="responsive-content af-home-content">
-      <button type="button" className="af-my-bands-text af-library-back" onClick={() => props.onView(null)}>
+      {!props.embedded && <button type="button" className="af-my-bands-text af-library-back" onClick={() => props.onView(null)}>
         <ArrowLeft size={18} aria-hidden="true" />{text.back}
-      </button>
-      <h1>{props.view === 'discover' ? text.discover : text.saved}</h1>
+      </button>}
+      <h1>{props.embedded ? text.saved : props.view === 'discover' ? text.discover : text.saved}</h1>
       <p className="af-explorer-empty" role="status">{text.loading}</p>
     </div>
   </main>}>

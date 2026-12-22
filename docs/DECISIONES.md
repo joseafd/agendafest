@@ -143,6 +143,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
     - Sincronización opcional con cuenta mediante A1; agenda social y encuentros con A2–A3 y privacidad de la decisión 33. Agenda detallada privada por defecto; conciertos independientes quedan para una decisión futura, sin ampliar el catálogo aprobado.
     - Planificar MA1 (selecciones y vista personal), MA2 (horarios, cambios, solapes, avisos y offline), MA3 (sincronización A1) y MA4 (agenda social A2–A3). Antes de MA1, concretar navegación y arquitectura compartida. Cada bloque requiere autorización expresa; no se eligen proveedores, comprometen costes, implementan funciones, ejecutan monitores ni publica por esta decisión.
 
+36. **Dirección de navegación de cuatro pilares** — *22 de diciembre de 2026; validada para preparar prototipo y diseño técnico; implementación pendiente.* Cinco accesos (Inicio más cuatro pilares), barra inferior móvil/horizontal escritorio, reutilizar exploradores y fichas con títulos completos; conservar seis pestañas de edición, separar seguimiento/selección/asistencia y dar destino propio a agenda global. Amigos sin acciones falsas antes de A1. Mantener contexto, accesibilidad y estética. La validación de la maqueta y autorización por bloques quedan pendientes. Arquitectura técnica propuesta en [ARQUITECTURA_PILARES.md](ARQUITECTURA_PILARES.md); no selecciona proveedor ni compromete costes, no autoriza cambios en monitores, implementación o publicación.
+
 ---
 
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
