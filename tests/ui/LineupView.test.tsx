@@ -31,10 +31,15 @@ describe('LINE-UP', () => {
 
     expect(screen.getByText('Alpha')).toBeTruthy();
     expect(screen.getByText('Beta')).toBeTruthy();
+    const alphaCard = screen.getByRole('button', { name: /Alpha, 18:00/ });
+    const metadata = () => [...screen.getByRole('button', { name: /Alpha, 18:00/ }).querySelectorAll('.lineup-card-copy > span')].map(element => element.textContent);
+    expect(metadata()).toEqual([new Intl.DateTimeFormat('es', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(days[0].id + 'T00:00:00Z')), 'Principal', '18:00 · 19:00']);
+    expect(alphaCard.querySelector('.lineup-card-stage')?.textContent).toBe('Principal');
 
     await user.click(screen.getByRole('button', { name: 'Principal' }));
     expect(screen.getByText('Alpha')).toBeTruthy();
     expect(screen.queryByText('Beta')).toBeNull();
+    expect(metadata()[1]).toBe('Principal');
 
     await user.click(screen.getByRole('button', { name: /Domingo/ }));
 
