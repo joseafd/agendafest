@@ -1,6 +1,6 @@
 # AgendaFest — Navegación y pantallas de los cuatro pilares
 
-**Propuesta para validación · 21 de diciembre de 2026.** Desarrolla las decisiones 33–35 y los diseños [MI_AGENDA.md](MI_AGENDA.md) y [MIS_AMIGOS.md](MIS_AMIGOS.md). No es una aprobación de la nueva navegación ni de su implementación. No modifica la estética ya aprobada, el catálogo ni los servicios.
+**Dirección de navegación validada para preparar maqueta y diseño técnico · 22 de diciembre de 2026.** Desarrolla las decisiones 33–35 y los diseños [MI_AGENDA.md](MI_AGENDA.md) y [MIS_AMIGOS.md](MIS_AMIGOS.md). No es una aprobación de la nueva navegación ni de su implementación. No modifica la estética ya aprobada, el catálogo ni los servicios.
 
 ## 1. Punto de partida y objetivo
 
@@ -159,7 +159,7 @@ Paleta verde petróleo/menta y fondos claros ya aprobados, misma tipografía y r
 
 La navegación se debe coordinar con la arquitectura de datos, no exigir cinco descargas independientes. El contenido social se carga solo cuando corresponde; reutilizar datos locales, consultas incrementales y última información válida. No se propone aumentar cadencia de monitores ni contratar nuevos proveedores.
 
-## 7. Decisiones de navegación pendientes de aprobación
+## 7. Decisiones de navegación validadas como dirección de diseño
 
 - **N1.** Inicio como resumen y cinco destinos de navegación visibles (cuatro pilares iguales); barra inferior móvil y navegación horizontal equivalente en escritorio, frente a mantener todos los accesos dentro del menú.
 - **N2.** Conservar portada como inicio/descubrimiento y convertir cada pilar en pantalla propia, reutilizando exploradores y fichas; títulos completos y etiquetas compactas en barra.
@@ -167,4 +167,4 @@ La navegación se debe coordinar con la arquitectura de datos, no exigir cinco d
 - **N4.** Mis amigos visible como destino objetivo, sin funciones simuladas; presentar activación de cuenta cuando A1 realmente exista, y habilitar capacidades por fases A2/A3. La forma exacta de transición desde la PWA actual y el estado anterior a A1 requieren validación.
 - **N5.** Compartir detalles, conservar contexto y accesibilidad; no rehacer la estética ni crear rutas/pantallas duplicadas.
 
-Siguiente tras la aprobación: registrar decisiones, diseñar navegación y arquitectura compartidas a nivel técnico y validar una maqueta visual con tamaños móviles antes de autorizar implementación por bloques. No se ha modificado la aplicación ni desplegado.
+Diseño técnico propuesto: [ARQUITECTURA_PILARES.md](ARQUITECTURA_PILARES.md). Maqueta autónoma preparada y probada funcionalmente mediante DOM; revisión visual y autorización de implementación por bloques pendientes. No se ha modificado la aplicación ni desplegado.
