@@ -9,6 +9,7 @@ const leyendas: FestivalNews = {
     { title: 'Vuelve el Tour de Latinoamérica de Leyendas Del Rock 2027', url: 'https://www.leyendasdelrockfestival.com/vuelve-el-tour-de-latinoamerica-de-leyendas-del-rock-2027/', date: '2026-11-26', image: 'https://www.leyendasdelrockfestival.com/wp-content/uploads/2026/11/LDR-2027-graficas-240x300.png' },
   ],
   archive: { title: '', url: 'https://www.leyendasdelrockfestival.com/noticias/' },
+  reviewedOn: '2026-12-22',
   status: 'ready',
 };
 
@@ -19,6 +20,7 @@ export function reviewedFestivalNews(editionId: string, language: Language): Fes
   // Z! Live has no verifiable dated news archive; link the actual official programme, not an invented news article.
   if (editionId === 'z-live-2027') return {
     items: [{ title: zTitle[language], url: 'https://zliverock.com/wp-content/uploads/escenarios_zlive_1350_1080-1.jpg' }],
+    reviewedOn: '2026-12-22',
     status: 'ready',
   };
 }

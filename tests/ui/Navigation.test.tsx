@@ -62,6 +62,20 @@ describe('Navegación permanente de AgendaFest', () => {
     expect((explorer().getByRole('searchbox') as HTMLInputElement).value).toBe('Hellfest');
   });
 
+  it('destaca Festivales también desde Inicio y restaura contexto al volver', async () => {
+    render(<App />);
+    await screen.findByRole('navigation', { name: 'Navegación principal' });
+    const explorer = () => within(screen.getByRole('region', { name: 'Explorar festivales' }));
+    fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Hellfest' } });
+    fireEvent.click(explorer().getByRole('button', { name: /^Hellfest / }));
+    await screen.findByRole('heading', { name: 'Hellfest' });
+    expect(nav().getByRole('button', { name: 'Mis festivales' }).getAttribute('aria-current')).toBe('page');
+    expect(nav().getByRole('button', { name: 'Inicio' }).hasAttribute('aria-current')).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: /Volver a festivales/i }));
+    expect(nav().getByRole('button', { name: 'Inicio' }).getAttribute('aria-current')).toBe('page');
+    expect((await explorer().findByRole('searchbox') as HTMLInputElement).value).toBe('Hellfest');
+  });
+
   it('mantiene la biblioteca de bandas y la búsqueda al cambiar de pilar', async () => {
     render(<App />);
     await screen.findByRole('navigation', { name: 'Navegación principal' });

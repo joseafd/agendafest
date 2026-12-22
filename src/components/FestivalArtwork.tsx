@@ -154,8 +154,8 @@ function ArtworkViewer({ source, alt, language, onImageError }: { source: string
   </>;
 }
 
-export function FestivalArtworkThumb({ editionId }: { editionId: string }) {
-  const candidates = useFestivalArtworkCandidates(editionId);
+export function FestivalArtworkThumb({ editionId, localPoster }: { editionId: string; localPoster?: string }) {
+  const candidates = useFestivalArtworkCandidates(editionId, localPoster);
   const sources = [...new Set(candidates.map(art => art.small ?? art.image))];
   return <ArtworkThumbForEdition key={JSON.stringify(sources)} sources={sources} />;
 }

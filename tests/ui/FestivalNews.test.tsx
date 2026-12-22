@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
+import { FestivalNewsPanel } from '../../src/components/FestivalNewsPanel';
+import { reviewedFestivalNews } from '../../src/data/reviewedFestivalNews';
 import { FestivalPreviewLayout } from '../../src/components/FestivalPreviewLayout';
 import { FestivalNewsContext, getInitialFestivalNews, readFestivalNews } from '../../src/services/festivalNews';
 import { fetchFestivalCatalog } from '../../src/services/festivalCatalog';
@@ -82,4 +84,26 @@ it('conserva el último registro válido si el catálogo está atrasado, incompl
     const unsafePhoto = { ...news, items: [{ ...news.items[0], image: 'https://elsewhere.example/photo.jpg' }] };
     expect(readFestivalNews([unsafePhoto], seed.editions).get(news.editionId)?.items[0].image).toBeUndefined();
   } finally { vi.unstubAllGlobals(); }
+});
+
+
+it.each(['z-live-2027', 'leyendas-del-rock-2027'])('distingue la revisión manual de la consulta automática en %s', editionId => {
+  const news = reviewedFestivalNews(editionId, 'es')!;
+  const { container } = render(<FestivalNewsPanel news={news} language="es" />);
+  expect(screen.getByText(/Última revisión/)).toBeTruthy();
+  expect(container.querySelector('time[datetime="2026-12-22"]')).toBeTruthy();
+  expect(screen.queryByText(/Última consulta/)).toBeNull();
+  if (editionId.startsWith('leyendas')) {
+    expect(screen.getByRole('link', { name: 'Ver todas las noticias oficiales' }).getAttribute('href')).toBe('https://www.leyendasdelrockfestival.com/noticias/');
+  } else {
+    expect(screen.queryByRole('link', { name: 'Ver todas las noticias oficiales' })).toBeNull();
+  }
+});
+
+it('prioriza la consulta automática sobre la revisión manual', () => {
+  const news = reviewedFestivalNews('leyendas-del-rock-2027', 'es')!;
+  const official = snapshot('leyendas-del-rock', news.archive!.url);
+  render(<FestivalNewsPanel news={news} official={official} language="es" />);
+  expect(screen.getByText(/Última consulta/)).toBeTruthy();
+  expect(screen.queryByText(/Última revisión/)).toBeNull();
 });

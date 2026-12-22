@@ -36,12 +36,14 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
   </figure>;
   const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
   const venueInfo = entry.festivalId === 'z-live' ? 'https://zliverock.com/como-llegar/'
-    : entry.festivalId === 'leyendas-del-rock' ? 'https://www.leyendasdelrockfestival.com/recinto/' : entry.evidence.location;
+    : entry.festivalId === 'leyendas-del-rock' ? 'https://www.leyendasdelrockfestival.com/recinto/'
+    : entry.festivalId === 'wacken-open-air' ? 'https://www.wacken.com/en/info/festival-abc-1/' : entry.evidence.location;
+  const website = entry.festivalId === 'wacken-open-air' ? 'https://www.wacken.com/en/' : entry.source;
   const reviewedNews = reviewedFestivalNews(entry.id, language);
   const artists = useMemo(() => getCatalogArtists(entry)?.map(announced), [entry]);
 
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
-      place={formatPlaceParts([entry.locality, entry.region], language)} country={country} website={entry.source}
+      place={formatPlaceParts([entry.locality, entry.region], language)} country={country} website={website}
       venuePlace={formatPlaceParts([entry.venue, entry.locality, entry.region], language, ' · ')} venueInfo={venueInfo}
       video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
       announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={reviewedNews ?? { status: catalogStatus }}
