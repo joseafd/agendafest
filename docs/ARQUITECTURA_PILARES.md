@@ -1,6 +1,6 @@
 # AgendaFest — arquitectura técnica de los cuatro pilares (propuesta)
 
-22 de diciembre de 2026 · Complemento de NAVEGACION.md, MI_AGENDA.md y MIS_AMIGOS.md. Base de código: develop 20e3eb27; main b158e5ca (mismo árbol 343b745a). Diseño aún no implementado; sin proveedor, coste, cuenta real ni cambios de producción. La validación del prototipo y cada bloque de implementación precisan decisión del usuario.
+22 de diciembre de 2026 · Complemento de NAVEGACION.md, MI_AGENDA.md y MIS_AMIGOS.md. Base de código: develop 20e3eb27; main b158e5ca (mismo árbol 343b745a). Bloque N autorizado e implementado en develop; el resto del diseño aún no implementado. Sin proveedor, coste, cuenta real ni cambios de producción. La validación del prototipo y cada bloque de implementación precisan decisión del usuario.
 
 ## 1. Navegación / composición
 - Conservar React + TypeScript + Vite + Capacitor; no incorporar un framework adicional por la navegación. App mantiene una única carga/copia del catálogo y directorios. Extraer contenedor AppShell con HomeHeader y navegación principal compartida: Inicio, Festivales, Bandas, Agenda, Amigos. Barra inferior móvil con área segura y destinos táctiles ≥44 px; horizontal escritorio. Títulos completos. Menú solo para ajustes, idioma, noticias, instalación, créditos y compartir.

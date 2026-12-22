@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
@@ -9,6 +9,8 @@ import { resurrection2027 } from './data/resurrection2027';
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
 import { getInitialResurrectionWatch } from './services/resurrectionLineup';
+import { AppShell } from './components/AppShell';
+import type { Pillar } from './components/AppShell';
 import { FestivalNewsContext, getInitialFestivalNews } from './services/festivalNews';
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
@@ -57,7 +59,45 @@ export default function App() {
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
   // A normal launch or reload always starts on the global Home.
   // Explicit shared links can still select their target edition below.
-  const [selectedEditionId, setSelectedEditionId] = useState<string | null>(null);
+  const [route, setRoute] = useState<{ section: Pillar; editionId: string | null }>({ section: 'home', editionId: null });
+  const { section, editionId: selectedEditionId } = route;
+  const routeRef = useRef(route);
+  const sharedLinkHandled = useRef(false);
+  const historyReady = useRef(false);
+  function updateRoute(next: typeof route, replace = false) {
+    routeRef.current = next;
+    setRoute(next);
+    // History state is internal; existing edition/favorites links keep their URL.
+    const state = { ...window.history.state, afRoute: next };
+    if (replace) window.history.replaceState(state, '');
+    else window.history.pushState(state, '');
+  }
+  function navigate(section: Pillar) {
+    if (routeRef.current.section !== section || routeRef.current.editionId) updateRoute({ section, editionId: null });
+  }
+  function setSelectedEditionId(id: string | null) {
+    const current = routeRef.current;
+    if (id !== current.editionId) updateRoute({ section: current.section, editionId: id }, !id);
+  }
+  useEffect(() => {
+    if (!historyReady.current) {
+      window.history.replaceState({ ...window.history.state, afRoute: routeRef.current }, '');
+      historyReady.current = true;
+    }
+    const onPop = (event: PopStateEvent) => {
+      const restored = event.state?.afRoute;
+      if (restored && ['home', 'festivals', 'bands', 'agenda', 'friends'].includes(restored.section) &&
+        (restored.editionId === null || typeof restored.editionId === 'string')) {
+        routeRef.current = restored;
+        setRoute(restored);
+      } else {
+        const home = { section: 'home' as const, editionId: null };
+        routeRef.current = home; setRoute(home);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   const [language, setLanguage] = useState<Language>(() => {
     const storedLanguage = storage.getString('af_language');
@@ -124,7 +164,8 @@ export default function App() {
 
   // If a shared favorites link is loaded, default to the shared edition or first edition if none selected
   useEffect(() => {
-    if (!agendaFestData) return;
+    if (!agendaFestData || sharedLinkHandled.current) return;
+    sharedLinkHandled.current = true;
 
     const params = new URLSearchParams(window.location.search);
     if (params.has('favs') && !selectedEditionId) {
@@ -140,6 +181,8 @@ export default function App() {
     }
   }, [agendaFestData, selectedEditionId]);
 
+  const editionsList = useMemo(() => Object.values(allEditions), [allEditions]);
+
   if (loadError) {
     return (
       <div className="app-container" role="alert" style={{ padding: '32px', color: '#ffffff' }}>
@@ -152,19 +195,21 @@ export default function App() {
     return <LoadingScreen language={language} />;
   }
 
-  const editionsList = Object.values(allEditions);
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
       <FavoriteReminderManager editions={editionsList} language={language} />
-      <Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense>
+      <AppShell language={language} active={section} onNavigate={navigate}>
+        <div className="af-shell-view" hidden={Boolean(page)}>
+          <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={catalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
+            language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>
+        </div>
+        {page && <div className="af-shell-view af-shell-detail"><Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense></div>}
+      </AppShell>
     </FestivalPosterContext.Provider></FestivalNewsContext.Provider>
   );
 
   if (!selectedEditionId || !allEditions[selectedEditionId]) {
-    return showPage(
-      <GlobalHome editions={editionsList} catalog={catalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
-        language={language} onChangeLanguage={setLanguage} />,
-    );
+    return showPage(null);
   }
 
   const selectedEdition = allEditions[selectedEditionId];

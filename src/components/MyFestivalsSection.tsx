@@ -16,6 +16,8 @@ interface MyFestivalsSectionProps {
   onShowAll: () => void;
   followedEditions: string[];
   onToggleFollow: (id: string) => void;
+  standalone?: boolean;
+  revision?: number;
 }
 
 export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
@@ -25,7 +27,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
   onScrollToUpcoming,
   onShowAll,
   followedEditions,
-  onToggleFollow,
+  onToggleFollow, standalone = false, revision = 0,
 }) => {
   const todayStr = useMemo(() => {
     const now = new Date();
@@ -41,18 +43,18 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
       const favs = storage.getJson<unknown>(`af_${edId}_favorites`, []);
       const hasFavs = Array.isArray(favs) && favs.length > 0;
 
-      return isFollowed || hasFavs;
+      return isFollowed || (!standalone && hasFavs);
     });
 
     return filtered.sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
-  }, [editions, followedEditions]);
+  }, [editions, followedEditions, revision, standalone]);
 
   // Filter followed/favorited festivals that are active or upcoming (endDate >= todayStr)
   const myActiveOrFutureEditions = useMemo(() => {
     return allMyEditions.filter(ed => ed.config.endDate >= todayStr);
   }, [allMyEditions, todayStr]);
 
-  const displayedMyFestivals = myActiveOrFutureEditions.slice(0, homeFestivalLimit);
+  const displayedMyFestivals = standalone ? [...allMyEditions].sort((a, b) => Number(a.config.endDate < todayStr) - Number(b.config.endDate < todayStr) || a.config.startDate.localeCompare(b.config.startDate)) : myActiveOrFutureEditions.slice(0, homeFestivalLimit);
 
   return (
     <section
@@ -68,11 +70,9 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
     >
       {/* Title block */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h3 className="af-home-saved-heading">
-          {t(language, 'myFestivals')}
-        </h3>
+        {!standalone && <h3 className="af-home-saved-heading">{t(language, 'myFestivals')}</h3>}
 
-        {myActiveOrFutureEditions.length > 1 && (
+        {!standalone && myActiveOrFutureEditions.length > 1 && (
           <button
             type="button"
             onClick={onShowAll}
@@ -84,7 +84,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
         )}
       </div>
 
-      {myActiveOrFutureEditions.length === 0 ? (
+      {displayedMyFestivals.length === 0 ? (
         <HomeSavedEmpty message={t(language, 'noSavedFestivals')}
           action={t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
       ) : (

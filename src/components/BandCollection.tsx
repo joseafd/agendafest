@@ -37,7 +37,7 @@ function refreshRoadburn() {
   });
 }
 
-export function BandCollection({ editions, catalog = emptyCatalog, resurrectionWatch, language, today, view, onView, saved, onSelectEdition }: MyBandsProps & {
+export function BandCollection({ editions, catalog = emptyCatalog, resurrectionWatch, language, today, view, onView, saved, onSelectEdition, embedded, visible = true }: MyBandsProps & {
   saved: readonly FollowedBand[];
 }) {
   const text = labels[language];
@@ -62,7 +62,8 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
     });
     return () => { active = false; };
   }, []);
-  useEffect(() => { if (view) heading.current?.focus(); }, [view]);
+  useEffect(() => { if (visible && view) heading.current?.focus({ preventScroll: true }); }, [view, visible]);
+  useEffect(() => { if (!visible) setSelected(null); }, [visible]);
 
   const discover = view === 'discover';
   const bands = useMemo(() => directory ? buildBandLibrary({ editions, catalog, resurrectionWatch, roadburn: roadburn?.artists ?? [],
@@ -73,9 +74,9 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
       (b.band.savedAt ?? 0) - (a.band.savedAt ?? 0)).slice(0, 6), [savedBands, today]);
   const status = failed ? <p role="status">{text.error}{' '}<button className="af-my-bands-text" type="button"
     onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>{text.retry}</button></p> : <p role="status">{shared.loading}</p>;
-  const detail = selected && directory && <LibraryDetail band={bands.find(band => band.id === selected.id) ?? selected}
+  const detail = visible && selected && directory && <LibraryDetail band={bands.find(band => band.id === selected.id) ?? selected}
     language={language} directory={directory} festivalLabel={view === 'discover' ? shared.discover : shared.saved}
-    onSelectEdition={onSelectEdition} onClose={() => setSelected(null)} />;
+    onSelectEdition={id => { setSelected(null); onSelectEdition(id); }} onClose={() => setSelected(null)} />;
 
   if (!view) return <>
     {!directory ? status : <ul className="af-my-bands-rail" role="list">
@@ -96,10 +97,10 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
 
   return <main className="af-band-library af-home-page af-programme-home">
     <div className="responsive-content af-home-content">
-      <button type="button" className="af-my-bands-text af-library-back" onClick={() => onView(null)}>
+      {!embedded && <button type="button" className="af-my-bands-text af-library-back" onClick={() => onView(null)}>
         <ArrowLeft size={18} aria-hidden="true" />{text.back}
-      </button>
-      <h1 ref={heading} tabIndex={-1}>{discover ? shared.discover : shared.saved}</h1>
+      </button>}
+      <h1 ref={heading} tabIndex={-1}>{embedded ? shared.saved : discover ? shared.discover : shared.saved}</h1>
       <nav className="af-library-nav" aria-label={`${shared.saved} / ${shared.discover}`}>
         <button type="button" aria-pressed={!discover} onClick={() => onView('saved')}>{shared.saved}</button>
         <button type="button" aria-pressed={discover} onClick={() => onView('discover')}>{shared.discover}</button>

@@ -1,4 +1,7 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
+import type { Pillar } from './AppShell';
+import { pillarCopy } from './AppShell';
+import { PersonalAgenda, PersonalFriends } from './PersonalPillars';
 import { HomeHeader } from './HomeHeader';
 import { FestivalExplorer } from './FestivalExplorer';
 import { MyFestivalsSection } from './MyFestivalsSection';
@@ -28,6 +31,9 @@ interface GlobalHomeProps {
   onSelectEdition: (id: string) => void;
   language: Language;
   onChangeLanguage: (lang: Language) => void;
+  section?: Pillar;
+  onNavigate?: (section: Pillar) => void;
+  active?: boolean;
 }
 
 const tabCopy = {
@@ -42,13 +48,46 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   resurrectionWatch,
   onSelectEdition,
   language,
-  onChangeLanguage,
+  onChangeLanguage, section = 'home', onNavigate, active = true,
 }) => {
   const [isPwaOpen, setIsPwaOpen] = useState(false);
   const [isCreditsOpen, setIsCreditsOpen] = useState(false);
   const [isNewsOpen, setIsNewsOpen] = useState(false);
   const [activeSelectorModal, setActiveSelectorModal] = useState<'agenda' | 'map' | 'news' | 'myFestivals' | 'upcoming' | null>(null);
   const [bandView, setBandView] = useState<BandView | null>(null);
+  const [festivalView, setFestivalView] = useState<'saved' | 'discover'>('saved');
+  const [libraryMounted, setLibraryMounted] = useState(false);
+  const [agendaMounted, setAgendaMounted] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const scrollContainer = useRef<HTMLDivElement>(null);
+  const scrollPositions = useRef<Partial<Record<Pillar, number>>>({});
+  const isHome = section === 'home';
+  const isFestivals = section === 'festivals';
+  const isBands = section === 'bands';
+  useEffect(() => { if (isBands) setLibraryMounted(true); if (section === 'agenda') setAgendaMounted(true); }, [isBands, section]);
+  useEffect(() => {
+    if (!active) return;
+    setFollowedFestivals(readFollowedFestivals(editions));
+    setPreferredFestival(storage.getString(preferredKey));
+    setRevision(value => value + 1);
+  }, [active, editions]);
+  useEffect(() => {
+    const element = scrollContainer.current;
+    if (active && element) element.scrollTop = scrollPositions.current[section] ?? 0;
+  }, [section, active]);
+  const changeSection = (next: Pillar) => {
+    setActiveSelectorModal(null);
+    onNavigate?.(next);
+  };
+  const openBands = (view: BandView | null) => {
+    setBandView(view);
+    if (onNavigate) changeSection(view ? 'bands' : 'home');
+  };
+  const exploreFestivals = () => {
+    setFestivalView('discover');
+    changeSection('festivals');
+  };
+  const savedLabel = { es: 'Seguidos', en: 'Following', fr: 'Suivis' }[language];
 
   const allGlobalNews = useMemo(() => {
     const parseDDMMYYYY = (dateStr: string): Date => {
@@ -91,7 +130,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       const hasFavs = Array.isArray(favs) && favs.length > 0;
       return isFollowed || hasFavs;
     }).sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
-  }, [editions, followedEditions]);
+  }, [editions, followedEditions, revision]);
 
   const upcomingEditions = useMemo(() => {
     return editions
@@ -183,10 +222,11 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       const favs = storage.getJson<unknown>(`af_${ed.config.edicionId}_favorites`, []);
       return Array.isArray(favs) && favs.length > 0;
     });
-  }, [editions, todayStr]);
+  }, [editions, todayStr, revision]);
 
   // Handle Quick Access - Mi Agenda click
   const handleOpenAgenda = () => {
+    if (onNavigate) { changeSection('agenda'); return; }
     if (editionsWithFavs.length === 1) {
       const edId = editionsWithFavs[0].config.edicionId;
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
@@ -231,26 +271,26 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
         : null;
 
   const bands = <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}
-    today={todayStr} view={bandView} onView={setBandView} onSelectEdition={selectEdition} />;
-  if (bandView) return bands;
+    today={todayStr} view={onNavigate ? null : bandView} onView={openBands} onSelectEdition={selectEdition} visible={active && isHome} />;
+  if (!onNavigate && bandView) return bands;
 
   return (
-    <div className={`af-home-page af-programme-home${preferredEdition ? '' : ' af-home--discovery'} animate-fade-in`}>
+    <div ref={scrollContainer} onScroll={event => { if (active) scrollPositions.current[section] = event.currentTarget.scrollTop; }} className={`af-home-page af-programme-home${isHome && !preferredEdition ? ' af-home--discovery' : ''} animate-fade-in`}>
       <div className="responsive-content af-home-content">
         {/* 1. Cabecera principal */}
         <HomeHeader
           language={language}
           onChangeLanguage={onChangeLanguage}
           onOpenPwaGuide={() => setIsPwaOpen(true)}
-          onScrollToSection={handleScrollToSection}
-          onFocusSearch={handleFocusSearch}
-          onOpenBands={setBandView}
+          onScrollToSection={onNavigate ? () => { setFestivalView('saved'); changeSection('festivals'); } : handleScrollToSection}
+          onFocusSearch={onNavigate ? exploreFestivals : handleFocusSearch}
+          onOpenBands={openBands}
           onOpenQuickAgenda={handleOpenAgenda}
           onOpenLastNews={handleOpenNews}
           onOpenCredits={() => setIsCreditsOpen(true)}
         />
 
-        {preferredEdition && (
+        {isHome && preferredEdition && (
           <>
             <nav className="af-programme-nav" aria-label={navigationLabel}>
               <button type="button" onClick={() => setExplorerOpen(true)} aria-controls="festival-explorer"
@@ -273,18 +313,21 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           </>
         )}
 
+        {isFestivals && <><h1 className="af-pillar-page-title">{pillarCopy[language].festivals[1]}</h1>
+          <div className="af-pillar-tabs"><button type="button" aria-pressed={festivalView === 'saved'} onClick={() => setFestivalView('saved')}>{savedLabel}</button>
+          <button type="button" aria-pressed={festivalView === 'discover'} onClick={() => setFestivalView('discover')}>{exploreLabel}</button></div></>}
         <FestivalExplorer
           editions={editions}
           catalogEntries={catalog}
           resurrectionWatch={resurrectionWatch}
           language={language}
           today={todayStr}
-          open={showExplorer}
+          open={active && ((isHome && showExplorer) || (isFestivals && festivalView === 'discover'))}
           searchRef={searchRef}
           followedEditions={followedEditions}
           onSelectEdition={selectEdition}
           onToggleFollow={handleToggleFollow}
-          spotlight={!preferredEdition && (
+          spotlight={isHome && !preferredEdition && (
             <UpcomingFestivalsSection
               editions={upcomingEditions}
               language={language}
@@ -296,7 +339,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           )}
         />
 
-        {editionsWithFavs.length > 0 && (
+        {isHome && active && editionsWithFavs.length > 0 && (
           <ContinueAgendaSection
             editions={editions}
             language={language}
@@ -305,17 +348,24 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           />
         )}
 
-        <MyFestivalsSection
+        {(isHome || (isFestivals && festivalView === 'saved')) && <MyFestivalsSection
           editions={editions}
           language={language}
           onSelectEdition={selectEdition}
-          onScrollToUpcoming={handleFocusSearch}
+          onScrollToUpcoming={isFestivals ? exploreFestivals : handleFocusSearch}
           onShowAll={() => setActiveSelectorModal('myFestivals')}
           followedEditions={followedEditions}
           onToggleFollow={handleToggleFollow}
-        />
+          standalone={isFestivals} revision={revision}
+        />}
 
-        {bands}
+        {isHome && bands}
+        {(libraryMounted || isBands) && <div hidden={!isBands}>
+          <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}
+            today={todayStr} view={bandView ?? 'saved'} onView={openBands} onSelectEdition={selectEdition} embedded visible={active && isBands} />
+        </div>}
+        {(agendaMounted || section === 'agenda') && <div hidden={section !== 'agenda'}><PersonalAgenda active={active && section === 'agenda'} editions={editions} language={language} today={todayStr} onOpen={id => openProgramme(id, 'agenda')} onExplore={exploreFestivals} /></div>}
+        {section === 'friends' && <PersonalFriends language={language} />}
       </div>
 
       {/* PWA Install Modal Guide */}
