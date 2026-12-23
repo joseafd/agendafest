@@ -153,6 +153,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 39. **Aplazamiento temporal de la incidencia Cheerio/domutils** — *23 de diciembre de 2026; aprobado para desarrollo, publicación bloqueada.* No forzar versiones incompatibles ni alterar controles. Revisar semanalmente en el seguimiento ordinario y resolver mediante una versión estable compatible, auditoría limpia y regresión integral antes de plantear publicación; no automatizar la revisión sin autorización.
 
+40. **Prioridad inmediata: consolidar Mi agenda antes de Mis amigos** — *23 de diciembre de 2026; secuencia solicitada por el usuario.* Primero revisar el estado de AgendaFest en local y redondear las funciones y experiencia de Mi agenda existentes. Aplazar el nuevo bloque de diseño técnico e implementación de Mis amigos hasta que se acuerde el cierre de la revisión de agenda. Los cuatro pilares, decisiones 33/34/35 y dependencias MA3/A1 y MA4/A2–A3 permanecen; no se exige completar sincronización social sin el bloque técnico correspondiente. La revisión identifica carencias y prioridades; cualquier ampliación, implementación o publicación seguirá requiriendo autorización. No activar servicios externos, monitores o proveedores.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
