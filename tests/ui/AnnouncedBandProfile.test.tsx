@@ -95,7 +95,7 @@ it('abre la ficha de Copenhell con su foto incluso sin miniatura ni horario', as
   const url = 'https://copenhell.dk/artist/banda-nueva';
   const profile = { imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/banda.jpg',
     thumbnailUrl: 'https://otro.example/wp-content/uploads/2026/11/banda.jpg' };
-  expect(await resolveAnnouncedBandProfile('Banda nueva', url, profile, undefined, true)).toBeUndefined();
+  expect((await resolveAnnouncedBandProfile('Banda nueva', url, profile, undefined, true))?.imageUrl).toBe(profile.imageUrl);
   render(<AnnouncedBandDetail band={{ name: 'Banda nueva', source: { type: 'artist', url }, profile }}
     festival="Copenhell · 2027" language="es" onClose={() => {}} />);
   const panel = within(screen.getByRole('dialog', { name: 'Banda nueva' }));

@@ -20,6 +20,7 @@ export function reviewedFestivalNews(editionId: string, language: Language): Fes
   // Z! Live has no verifiable dated news archive; link the actual official programme, not an invented news article.
   if (editionId === 'z-live-2027') return {
     items: [{ title: zTitle[language], url: 'https://zliverock.com/wp-content/uploads/escenarios_zlive_1350_1080-1.jpg' }],
+    archiveUnavailable: true,
     reviewedOn: '2026-12-22',
     status: 'ready',
   };

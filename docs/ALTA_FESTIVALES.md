@@ -1,0 +1,45 @@
+# Alta y revisión de festivales
+
+El alta no termina al leer el cartel. Debe comprobarse qué información recibe realmente el asistente en la plantilla común, con datos fechados y evidencia oficial. Una carencia deja la ficha en revisión; un dato no publicado no se inventa. No activar monitores ni promocionar a producción por realizar la auditoría.
+
+## Control de alta
+
+1. Identidad de festival y edición, fecha, municipio, recinto y fuentes oficiales. Cartel, logotipo, enlace de entradas, aftermovie anterior (clip de 10 s sin audio si existe una fuente autorizada; si no, logotipo). Recinto: información práctica y plano de esa edición, si existe. Histórico: ediciones incorporadas o enlace oficial, sin crear ediciones ficticias.
+2. Line-up: contrastar el recuento y cada aparición (nombre + fuente de artista o anuncio). Revisar día, escenario y horas por separado; solamente conservar los publicados. No confundir una asignación de día con un horario.
+3. Banda: país, géneros, biografía, foto, logo, vídeo y enlaces oficiales cuando se verifican. La cuadrícula selecciona miniatura/foto disponible, luego otras fotos válidas, logotipo y finalmente icono. No usar una creatividad de festival como identidad canónica ni saltar bloqueos de Studio. Mantener carga diferida y datos locales generados intactos.
+4. Novedades: tres últimas noticias oficiales disponibles, en orden reciente, con enlaces, fecha si está publicada y miniatura si está comprobada. Si no se localiza archivo fechado, mostrar únicamente anuncios oficiales verificados y explicarlo; nunca inventar tres noticias. La fecha de revisión manual no es la de publicación.
+5. Distinguir cobertura comprobada, faltante por completar y publicación aún no confirmada. Antes de dar por cerrada el alta: revisión visual escritorio/móvil, apertura de fotos y enlaces, favoritos y selección personal, vistas de ediciones actuales, históricas y nueva de prueba. Aislar excepciones en lugar de exigir metadatos imposibles.
+
+## Informe reutilizable sin escritura ni red
+
+`auditFestivalIntake` y `auditAnnouncedIntake` en `src/services/festivalIntakeAudit.ts` utilizan el mismo directorio y resolución de fotografía de la cuadrícula. Devuelven recuentos, listas de campos pendientes y una cola `review` con los mínimos que requieren revisión (cartel, logo, entradas, recinto, novedades, imagen/logo, género y enlace musical). Biografía, foto, vídeo, web, fechas y escenarios se contabilizan aparte; la ausencia de horarios no impide mostrar un cartel confirmado. No acredita que una URL cargue, que el cartel sea exhaustivo ni que una ausencia equivalga a falta de publicación. `npm run audit:intake` audita los dos pilotos de revisión; admite además sendas copias locales de los JSON de estado de catálogo y Roadburn, sin ejecutar monitores. Resurrection se obtiene de la base y los cambios validados del catálogo. Por ejemplo en PowerShell:
+
+```powershell
+$env:AGENDAFEST_INTAKE_SNAPSHOT='D:\ruta\festival-catalog.json'
+$env:AGENDAFEST_ROADBURN_SNAPSHOT='D:\ruta\roadburn-2027.json'
+npm run audit:intake
+Remove-Item Env:AGENDAFEST_INTAKE_SNAPSHOT,Env:AGENDAFEST_ROADBURN_SNAPSHOT
+```
+
+## Primera auditoría — 23/12/2026
+
+Estado de catálogo leído de `festival-catalog-state` y directorio local; incluye el campo separado de Wacken, el feed de `roadburn-monitor-state` y el registro de Resurrection. Las cifras son candidatos de imagen resueltos, no peticiones HTTP ni fotos visualizadas. Los dos nuevos festivales siguen siendo exclusivamente pilotos de revisión.
+
+| Edición | Bandas | Imagen candidata | Sin país | Sin género | Sin día | Sin escenario | Noticias disponibles |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Copenhell | 61 | 60 | 59 | 59 | 61 | 61 | 3 |
+| Graspop | 110 | 109 | 1 | 1 | 0 | 0 | 3 |
+| Hellfest | 307 | 305 | 3 | 2 | 0 | 0 | 3 |
+| Leyendas del Rock | 60 | 7 | 52 | 52 | 0 | 32 | 3 |
+| Z! Live | 30 | 9 | 22 | 22 | 0 | 0 | 1 anuncio |
+| Wacken | 95 | 95 | 2 | 90 | 95 | 95 | 3 |
+| Resurrection Fest | 72 | 13 | 67 | 67 | 72 | 72 | 3 |
+| Roadburn | 51 | 16 | 49 | 48 | 51 | 51 | 3 |
+| Alcatraz (revisión) | 120 | 120 | 0 | 0 | 0 | 0 | 1 anuncio |
+| Rock Imperium (revisión) | 33 | 8 | 0 | 0 | 0 | 33 | 3 |
+
+Balance: 939 apariciones anunciadas, 742 con candidato fotográfico (79 %), 197 sin foto; cuatro de estas últimas disponen de logotipo y 193 carecen de ambos candidatos en los datos auditados. El informe también identifica ausencias de biografía, vídeo, enlace musical y web sin exigir información que no esté publicada. No representa 939 artistas distintos: una banda puede actuar en varios festivales.
+
+Priorizar Resurrection, Leyendas, Roadburn, Z! Live y Rock Imperium por sus huecos fotográficos; Copenhell/Wacken por datos básicos. La web de Leyendas aporta el cartel general; las páginas individuales de Z! Live inspeccionadas (Arch Enemy, Nestor, Ironwill) muestran carteles promocionales de la edición, con composición y logotipo, no retratos independientes. No se ha aprobado su uso como alternativa a la foto canónica. Rock Imperium también tiene creatividades promocionales oficiales separadas, no retratos canónicos; no se han añadido al directorio. Se ha constatado que su plano oficial aún dice «Próximamente». Alcatraz no ofrece archivo fechado identificado; se incorporó el anuncio oficial de entradas por día. Los dos pilotos disponen de enlaces de entradas, información del recinto e histórico oficial, y aftermovie externo; no de clip local de fondo. No se han incorporado nuevas ediciones históricas.
+
+Los datos de noticias de los dos pilotos fueron revisados manualmente en las páginas oficiales el 23/12/2026; no se han activado monitores. Falta comprobar visualmente todos los recursos y completar las carencias disponibles en fuentes oficiales. La auditoría de completitud no es una barrera automática de publicación: es un control de revisión previo al cierre del alta.

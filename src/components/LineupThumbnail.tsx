@@ -36,7 +36,7 @@ export function LineupThumbnail(props: ThumbnailProps) {
 }
 
 function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }: ThumbnailProps) {
-  const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; logoUrl?: string }>();
+  const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; detailImageUrl?: string; logoUrl?: string }>();
   useEffect(() => {
     let active = true;
     void resolveAnnouncedBandProfile(name, officialUrl, profile, src, true).then(result => {
@@ -44,5 +44,5 @@ function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }
     }).catch(() => { if (active) setVisual({}); });
     return () => { active = false; };
   }, [name, officialUrl, profile, src]);
-  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl]} logo={visual.logoUrl} width={width} height={height} /> : null;
+  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl, visual.detailImageUrl]} logo={visual.logoUrl} width={width} height={height} /> : null;
 }

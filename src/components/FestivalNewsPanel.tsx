@@ -7,6 +7,7 @@ export interface FestivalNews {
   items?: readonly { title: string; url: string; date?: string; image?: string }[];
   checkedAt?: string;
   reviewedOn?: string; // Manual source review, calendar date only; never imply automated polling.
+  archiveUnavailable?: boolean; // Reviewed source has no identified dated archive.
   status?: 'loading' | 'error' | 'ready';
   cached?: boolean;
   archive?: { title: string; url: string };
@@ -38,6 +39,7 @@ export function FestivalNewsPanel({ news, official, language }: { news?: Festiva
       dateStyle: 'medium', timeStyle: 'short',
     }).format(new Date(checkedAt))}</time></p>}
     {reviewedOn && <p className="af-official-news-checked">{labels.reviewed} · <time dateTime={reviewedOn}>{date.format(new Date(reviewedOn))}</time></p>}
+    {!official && news?.archiveUnavailable && <p className="af-official-news-checked">{{ es: 'No se ha localizado un archivo de noticias oficial con fechas. Se muestran los anuncios comprobados.', en: 'No dated official news archive has been found. Verified announcements are shown.', fr: 'Aucune archive officielle datée n’a été trouvée. Les annonces vérifiées sont affichées.' }[language]}</p>}
     {!official && news?.cached && <p role="status">{labels.cached}</p>}
     {!items.length && <p role="status">{status === 'ready' ? labels.empty : labels[status]}</p>}
     {!!items.length && <ul className="af-official-news-list">{items.map(item => <li key={JSON.stringify([item.url, item.title, item.date])}>

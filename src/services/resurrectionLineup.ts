@@ -35,7 +35,7 @@ function validDate(value: unknown): value is string {
 
 const seedArtists = new Map(seed.artists.map(name => [normalizeArtistName(name), { name, source: seed.source }]));
 
-function readWatch(input: unknown): ResurrectionLineupWatch | undefined {
+export function readResurrectionWatch(input: unknown): ResurrectionLineupWatch | undefined {
   const watch = input as Partial<ResurrectionLineupWatch> | undefined;
   if (watch?.editionId !== editionId || !Array.isArray(watch.changes) || watch.changes.length > 400) return;
   const changes: LineupChange[] = [];
@@ -61,11 +61,11 @@ function readWatch(input: unknown): ResurrectionLineupWatch | undefined {
   return { editionId, changes };
 }
 
-export const getInitialResurrectionWatch = () => readWatch(storage.getJson(cacheKey, null));
+export const getInitialResurrectionWatch = () => readResurrectionWatch(storage.getJson(cacheKey, null));
 
 export function cacheResurrectionWatch(input: unknown) {
   const saved = getInitialResurrectionWatch();
-  const incoming = readWatch(input);
+  const incoming = readResurrectionWatch(input);
   if (!incoming || saved?.changes.some((change, index) =>
     JSON.stringify(change) !== JSON.stringify(incoming.changes[index]))) return saved;
   storage.setJson(cacheKey, incoming);

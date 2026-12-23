@@ -52,6 +52,11 @@
   padding-bottom: max(20px, var(--safe-bottom));
   background: var(--af-bg);
 }
+/* Keep the same page width across tabs; use the desktop space for the
+   photographic three-column lineup without moving the header on navigation. */
+@media (min-width: 1000px) {
+  .af-festival-preview.af-edition-preview { max-width: 1280px; }
+}
 body:has(.af-edition-preview) { background: #fbfcfc; }
 .af-edition-preview .af-edition-hero { margin-top: 10px; }
 .af-edition-preview .af-edition-back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: var(--af-accent); font-size: .92rem; }

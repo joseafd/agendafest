@@ -15,6 +15,8 @@ npm --prefix importador ci
 npm run verify
 ```
 
+Para revisar la completitud de nuevas ediciones sin activar monitores ni modificar datos, usar `npm run audit:intake`. El procedimiento, las fuentes locales opcionales y los criterios de revisión están en [Alta de festivales](docs/ALTA_FESTIVALES.md).
+
 La verificación ejecuta las pruebas de la PWA, arquitectura, interfaz e importador, además de compilar y comprobar el tamaño de los bundles. `npm run audit:prod` comprueba las dependencias de ejecución de ambos proyectos; la CI exige que no haya vulnerabilidades de gravedad alta o crítica.
 
 El importador fija temporalmente con `overrides` las versiones corregidas de `parse5`, su adaptador de árbol y su parser de flujo, `css-what`, `qs` y `uuid` hasta que sus dependencias directas admitan las versiones reparadas. El adaptador 8.0.0 conserva `domhandler` 5, que utiliza Cheerio 1.2.0. No eliminar estos overrides sin comprobar el árbol resuelto, la auditoría y las pruebas de extracción, seguridad y Excel.

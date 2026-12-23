@@ -55,6 +55,7 @@ interface FestivalPreviewLayoutProps {
   place?: string;
   website?: string;
   venueInfo?: string;
+  historyInfo?: string;
   venuePlace?: string;
   announcedLineup?: AnnouncedLineup;
   news?: FestivalNews;
@@ -70,7 +71,7 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  savedNews, country, place, website, venueInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
+  savedNews, country, place, website, venueInfo, historyInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.some(edition => edition.config.edicionId === config.edicionId) ? editions : [...editions, { config, days: [], stages: [], noticias: [] }];
@@ -146,6 +147,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
             {archive.map(({ config: past }) => <li key={past.edicionId}><button className="af-text-button" type="button"
               onClick={() => onOpenEdition(past.edicionId)}>{past.visibleName} · {formatDatesByLang(language, past.startDate, past.endDate)}</button></li>)}
           </ul> : <p>{text.archive}</p>}
+          {historyInfo && <p><a href={historyInfo} target="_blank" rel="noopener noreferrer">{{ es: 'Consultar histórico oficial', en: 'View official festival history', fr: 'Consulter l’historique officiel' }[language]}</a></p>}
         </section>;
     }
   };
