@@ -18,10 +18,12 @@ const {
 } = require('./security');
 
 const { scrapeFestival } = require('./scraper');
-const { discoverFestival, sourceProfile } = require('./festival-catalog');
+const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
+const { reviewSpotifyPhotos } = require('./catalog-spotify-photos');
+const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist } = require('./artist-directory');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
-const { searchSpotifyArtistDetailed, isSpotifyConfigured } = require('./spotify');
+const { searchSpotifyArtistDetailed, findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
 const { saveImportToExcel, buildImportPreview } = require('./excel');
 const publish = require('./publish');
@@ -308,11 +310,15 @@ app.get('/api/status', requireAuth, (req, res) => {
 // The one-URL catalog does not write to Excel or touch verified artist links.
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   try {
-    const edition = await discoverFestival(req.body?.url);
+    const { edition, spotifyPhotoReview } = await previewFestivalIntake(req.body?.url, {
+      photoReview: isSpotifyConfigured() ? candidate => reviewSpotifyPhotos(candidate,
+        readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists, { search: findSpotifyArtistCandidates }) : undefined,
+    });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
-    return res.json({ edition, publishEnabled: await canPublishCatalog() });
+    // Review only: neither the response nor Spotify URLs are sent to GitHub.
+    return res.json({ edition, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }

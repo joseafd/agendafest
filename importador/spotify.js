@@ -62,6 +62,7 @@ function getSpotifyAccessToken() {
     });
 
     req.on('error', (err) => reject(new Error('Error de conexión cuentas Spotify: ' + err.message)));
+    req.on('timeout', () => req.destroy(new Error('Tiempo de conexión Spotify agotado.')));
     req.write(postData);
     req.end();
   });
@@ -214,8 +215,35 @@ async function searchSpotifyArtist(artistName) {
   }
 }
 
+// Direct lookup for the catalog. Unlike the historic name search, this never
+// uses the AI mock provider or invents an artist ID.
+async function getSpotifyArtistById(id, { request = fetch, token = getSpotifyAccessToken } = {}) {
+  if (!/^[A-Za-z0-9]{22}$/.test(id)) throw new Error('ID de Spotify no válido.');
+  const accessToken = await token();
+  const response = await request(`https://api.spotify.com/v1/artists/${id}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    redirect: 'error', signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw Object.assign(new Error(`Spotify HTTP ${response.status}`), { status: response.status });
+  return response.json();
+}
+
+async function findSpotifyArtistCandidates(name, { request = fetch, token = getSpotifyAccessToken } = {}) {
+  if (typeof name !== 'string' || !name.trim() || name.length > 150) return [];
+  const accessToken = await token();
+  const params = new URLSearchParams({ q: name, type: 'artist', limit: '5' });
+  const response = await request(`https://api.spotify.com/v1/search?${params}`, {
+    headers: { Authorization: `Bearer ${accessToken}` }, redirect: 'error', signal: AbortSignal.timeout(10000),
+  });
+  if (!response.ok) throw Object.assign(new Error(`Spotify HTTP ${response.status}`), { status: response.status });
+  const body = await response.json();
+  return Array.isArray(body.artists?.items) ? body.artists.items : [];
+}
+
 module.exports = {
   searchSpotifyArtist,
   searchSpotifyArtistDetailed,
+  getSpotifyArtistById,
+  findSpotifyArtistCandidates,
   isSpotifyConfigured
 };

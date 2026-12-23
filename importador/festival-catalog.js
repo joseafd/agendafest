@@ -225,6 +225,35 @@ async function discoverFestival(url, { download = secureDownload } = {}) {
   return (await describeFestival(url, download)).edition;
 }
 
+// Studio only: extend the existing one-URL intake with a photo proposal.
+// The published-state workflow deliberately does not call this function.
+async function previewFestivalIntake(url, { download = secureDownload, photoReview, today = new Date().toISOString().slice(0, 10) } = {}) {
+  const { edition, home } = await describeFestival(url, download);
+  if (!photoReview || edition.endDate < today) return { edition };
+  try {
+    let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;
+    if (!roster && supportsLineup(edition.festivalId)) {
+      roster = await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize), { home });
+      // Reuse the official metadata reader for Spotify links already provided
+      // by the artist pages. Never search festival photos in this pass.
+      const { registry } = await enrichArtistProfiles(edition, { artists: roster }, roster,
+        today, page => getPage(page, download), 20);
+      roster = registry.artists;
+    }
+    if (!roster && edition.festivalId === 'wacken-open-air') {
+      const observed = await observeWacken({ tickets: home, today,
+        getPage: page => getPage(page, download), getJson: page => getConcertJson(page, download) });
+      roster = observed.artists;
+    }
+    const reviewEdition = roster ? { ...edition, lineupWatch: edition.posterLineup ? undefined : { artists: roster } } : edition;
+    const spotifyPhotoReview = roster ? await photoReview(reviewEdition) : { unavailable: true };
+    return { edition, spotifyPhotoReview };
+  } catch {
+    // Optional media never makes an otherwise valid festival unimportable.
+    return { edition, spotifyPhotoReview: { unavailable: true } };
+  }
+}
+
 async function readCatalog(file) {
   try {
     const value = JSON.parse(await fs.readFile(file, 'utf8'));
@@ -462,4 +491,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { baselinePath, discoverFestival, sourceProfile, readCatalog, mergeEdition, refreshCatalog, formatConsultationSummary };
+module.exports = { baselinePath, discoverFestival, previewFestivalIntake, sourceProfile, readCatalog, mergeEdition, refreshCatalog, formatConsultationSummary };

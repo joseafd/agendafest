@@ -72,6 +72,8 @@ Antes de guardar un lote se crea una copia exacta del directorio en `importador/
 
 ### Alta de catálogo desde una URL
 
+La vista previa de Studio consulta Spotify como fuente prioritaria de fotografías cuando hay credenciales locales y una identidad acreditada; muestra propuestas, tamaños y excepciones sin escribirlas ni publicar. La búsqueda nominal solo ofrece enlaces para revisión. Véase [alta de festivales](docs/ALTA_FESTIVALES.md) para el alcance y las condiciones pendientes de uso público. Las fotografías protegidas en Studio prevalecen.
+
 En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los datos son correctos, pulsa **Publicar y seguir esta fuente**. No hacen falta horarios, imágenes ni una clasificación manual. El género sin respaldo se muestra como «sin clasificar». La publicación requiere `PUBLISH_ENABLED=true` y una sesión local de GitHub CLI con acceso al repositorio, o un `CATALOG_GITHUB_TOKEN` restringido a este repositorio con permiso de escritura en Actions.
 
 El seguimiento diario de Hellfest, Graspop, Copenhell y Wacken consulta las fuentes oficiales y guarda el resultado en la rama `festival-catalog-state`, sin tocar `main`, Excel ni el monitor de Roadburn. La web consume ese catálogo y conserva la última copia válida. Si una fuente contradice fechas o lugar, se conserva lo publicado y se señala la consulta en GitHub. Las fuentes nuevas se admiten si publican datos estructurados verificables; una web con solo un cartel en imagen todavía no basta.

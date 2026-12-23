@@ -157,6 +157,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 41. **Control de alta de festivales y cuadrícula fotográfica** — *23 de diciembre de 2026; revisión y corrección autorizadas por el usuario.* Comprobar la información disponible de todos los apartados de la plantilla, no solo el cartel; usar las fotografías válidas de las fichas también en la cuadrícula, con miniaturas preferentes, y tres últimas noticias oficiales cuando existan. Recuperar la presentación fotográfica de referencia del verano sin cambiar la paleta actual ni superponer el texto. El informe de alta distingue datos faltantes de ausencia de fuente comprobada ([procedimiento](ALTA_FESTIVALES.md)); no implica ampliar catálogo, activar monitores, publicar ni iniciar Mis amigos.
 
+41. **Spotify como fuente prioritaria de fotografías** - *24 de diciembre de 2026; integración local aprobada.* Reutilizar la consulta de Studio del verano, mediante ID del perfil acreditado, respetando los campos de fotografía bloqueados o suprimidos. Seleccionar foto y miniatura del mismo perfil; recurrir a la foto oficial, logotipo e icono si no hay imagen de Spotify. Los homónimos o búsquedas por nombre son propuestas para revisión, nunca fusiones ni asociaciones automáticas. La prueba real de cinco perfiles fue positiva. Incorporación al catálogo y activación pública pendientes de comprobar la cobertura, las condiciones de la API y su atribución; no habilitar monitores ni publicar en este bloque.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

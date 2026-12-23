@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile, formatConsultationSummary } = require('../festival-catalog');
+const { discoverFestival, previewFestivalIntake, mergeEdition, refreshCatalog, sourceProfile, formatConsultationSummary } = require('../festival-catalog');
 const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
 const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
@@ -359,6 +359,26 @@ test('Hellfest usa la fecha de la portada y resuelve la provincia por municipio'
   assert.ok(record.evidence.region.includes('insee.fr'));
   assert.deepEqual(record.genres, ['metal', 'rock', 'punk', 'hardcore']);
   await assert.rejects(discoverFestival(hellfest, { download: async () => hellfestPage(17, 2027, 18) }), /contradictorias/);
+});
+
+test('El alta de Studio consulta Spotify tras validar el cartel, sin modificar la edición ni impedir el alta si falla', async () => {
+  const download = async url => {
+    if (url === hellfest) return hellfestPage();
+    if (url === hellfestLineup) return hellfestRoster();
+    throw new Error('Artist metadata unavailable');
+  };
+  const original = await discoverFestival(hellfest, { download });
+  const options = { download, today, photoReview: async candidate => {
+    assert.equal(candidate.lineupWatch.artists.length, exampleArtists.length);
+    return { total: candidate.lineupWatch.artists.length, counts: { spotify: 1 } };
+  } };
+  const reviewed = await previewFestivalIntake(hellfest, options);
+  assert.deepEqual(reviewed.edition, original);
+  assert.deepEqual(reviewed.spotifyPhotoReview, { total: exampleArtists.length, counts: { spotify: 1 } });
+  const failed = await previewFestivalIntake(hellfest, { ...options, photoReview: async () => { throw Error('unavailable'); } });
+  assert.deepEqual(failed, { edition: original, spotifyPhotoReview: { unavailable: true } });
+  const normal = await previewFestivalIntake(hellfest, { download, today });
+  assert.deepEqual(normal, { edition: original });
 });
 
 test('Graspop usa la ficha práctica, no el año antiguo del título', async () => {
