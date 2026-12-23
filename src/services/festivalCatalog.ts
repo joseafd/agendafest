@@ -51,7 +51,7 @@ export interface CatalogEntry {
   source: string;
   lineup: string;
   lineupWatch?: CatalogLineupWatch;
-  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme }[] };
+  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme; profile?: CatalogArtistProfile }[] };
   heroClip?: boolean;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
@@ -104,7 +104,7 @@ function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
   }) } };
 }
 
-// The organiser provides a shared poster, not individual artist pages.
+// Keep poster references stable; trusted development review profiles may supplement them.
 export function getCatalogArtists(entry?: CatalogEntry): CatalogArtist[] | undefined {
   if (entry?.lineupWatch) return entry.lineupWatch.artists;
   return entry?.posterLineup?.artists.map(artist => ({ ...artist, url: entry.posterLineup!.source, sourceType: 'announcement' }));

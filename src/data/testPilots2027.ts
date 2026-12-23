@@ -1,6 +1,8 @@
 // Official programme snapshots for manual and automated regression tests only.
 // The module is loaded only with the explicit development query flag.
 import snapshot from './testPilots2027.json';
+import reviewedProfiles from './testPilots2027Profiles.json';
+import { readCatalogArtistProfile } from '../services/festivalCatalog';
 import rockPoster from '../assets/rock-imperium-2027-review-poster.jpg';
 import rockThumb from '../assets/rock-imperium-2027-review-thumb.jpg';
 import alcatrazPoster from '../assets/alcatraz-2027-review-poster.jpg';
@@ -10,6 +12,12 @@ import type { WatchedFestivalPoster } from './festivalArtwork';
 import type { CatalogEntry } from '../services/festivalCatalog';
 
 const alcatrazId = 'alcatraz-open-air-2027';
+const alcatrazProfiles = new Map(reviewedProfiles.alcatraz.map(record => [
+  JSON.stringify([record.name, record.url]), readCatalogArtistProfile(record.profile, record.url),
+]));
+const rockProfiles = new Map(reviewedProfiles.rockImperium.map(record => [
+  JSON.stringify([record.name, record.url]), readCatalogArtistProfile(record.profile, record.url),
+]));
 const rockImperium: CatalogEntry = {
   id: 'rock-imperium-2027', festivalId: 'rock-imperium', name: 'Rock Imperium Festival',
   startDate: '2027-07-01', endDate: '2027-07-04', locality: 'Cartagena', venue: 'Parque El Batel',
@@ -20,6 +28,7 @@ const rockImperium: CatalogEntry = {
     source: snapshot.rockImperium.poster, reviewedOn: snapshot.rockImperium.reviewedOn,
     artists: snapshot.rockImperium.artists.map(artist => ({
       name: artist.name,
+      profile: rockProfiles.get(JSON.stringify([artist.name, snapshot.rockImperium.poster])),
       programme: { date: artist.date, updatedOn: snapshot.rockImperium.reviewedOn },
     })),
   },
@@ -32,6 +41,7 @@ const alcatraz: CatalogEntry = {
   evidence: { dates: snapshot.alcatraz.source, location: snapshot.alcatraz.source },
   lineupWatch: { artists: snapshot.alcatraz.artists.map(artist => ({
     name: artist.name, url: artist.url,
+    profile: alcatrazProfiles.get(JSON.stringify([artist.name, artist.url])),
     programme: { date: artist.date, stage: artist.stage, updatedOn: snapshot.reviewedOn },
   })), updates: [] },
 };

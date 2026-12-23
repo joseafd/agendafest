@@ -1,0 +1,2417 @@
+{
+  "reviewedOn": "2026-12-23",
+  "alcatraz": [
+    {
+      "name": "EUROPE",
+      "url": "https://www.alcatraz.be/en/bands/europe",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "HARD ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/europe.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=p-IOsjOJpnA"
+      }
+    },
+    {
+      "name": "WIND ROSE",
+      "url": "https://www.alcatraz.be/en/bands/wind-rose",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Italy",
+        "genre": "POWER METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/wind-rose.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=f4azillbpqU"
+      }
+    },
+    {
+      "name": "VENOM",
+      "url": "https://www.alcatraz.be/en/bands/venom",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/venom.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=1kbon057vPk"
+      }
+    },
+    {
+      "name": "MALEVOLENCE",
+      "url": "https://www.alcatraz.be/en/bands/malevolence",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "METALCORE, SLUDGE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/malevolence.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=mqoFbD1xVWM"
+      }
+    },
+    {
+      "name": "RUSSIAN CIRCLES",
+      "url": "https://www.alcatraz.be/en/bands/russian-circles",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "POST METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/russian-circles.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pnpZswkdI94"
+      }
+    },
+    {
+      "name": "YOB",
+      "url": "https://www.alcatraz.be/en/bands/yob",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/yob.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=2hUM3gEg2Uk"
+      }
+    },
+    {
+      "name": "SIX FEET UNDER",
+      "url": "https://www.alcatraz.be/en/bands/six-feet-under",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/six-feet-under.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=AmXSZBIbQVI"
+      }
+    },
+    {
+      "name": "THE HAUNTED",
+      "url": "https://www.alcatraz.be/en/bands/the-haunted",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-haunted.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=KbpFFUAegTw"
+      }
+    },
+    {
+      "name": "MASTER'S HAMMER",
+      "url": "https://www.alcatraz.be/en/bands/master's-hammer",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Czech Republic",
+        "genre": "EXPERIMENTAL BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/master%27s-hammer.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=MWtenfraBWs"
+      }
+    },
+    {
+      "name": "MISERY INDEX",
+      "url": "https://www.alcatraz.be/en/bands/misery-index",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/misery-index.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=V0_hjtAW6Fo"
+      }
+    },
+    {
+      "name": "KRISIUN",
+      "url": "https://www.alcatraz.be/en/bands/krisiun",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Brazil",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/krisiun.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=liaSRd_Aw0o"
+      }
+    },
+    {
+      "name": "SLOW CRUSH",
+      "url": "https://www.alcatraz.be/en/bands/slow-crush",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "SHOEGAZE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/slow-crush.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ftULT_HxAiI"
+      }
+    },
+    {
+      "name": "ROTZAK",
+      "url": "https://www.alcatraz.be/en/bands/rotzak",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "PUNK 'N ROLL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/rotzak.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=AW62XKnNQ0o"
+      }
+    },
+    {
+      "name": "DYSCORDIA",
+      "url": "https://www.alcatraz.be/en/bands/dyscordia",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "PROGRESSIVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/dyscordia.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=CVTb-HCe10w"
+      }
+    },
+    {
+      "name": "ARCHITECTS",
+      "url": "https://www.alcatraz.be/en/bands/architects",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/architects.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=8SoLPeFquLM"
+      }
+    },
+    {
+      "name": "SKILLET",
+      "url": "https://www.alcatraz.be/en/bands/skillet",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/skillet.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZLmelFjmrwQ"
+      }
+    },
+    {
+      "name": "DEVILDRIVER",
+      "url": "https://www.alcatraz.be/en/bands/devildriver",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "GROOVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/devildriver.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=BAO10gRLZT0"
+      }
+    },
+    {
+      "name": "KANONENFIEBER",
+      "url": "https://www.alcatraz.be/en/bands/kanonenfieber",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/kanonenfieber.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=B_8WD18HSfE"
+      }
+    },
+    {
+      "name": "TURBONEGRO",
+      "url": "https://www.alcatraz.be/en/bands/turbonegro",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Norway",
+        "genre": "DEATH PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/turbonegro.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ixjLewOD508"
+      }
+    },
+    {
+      "name": "DANKO JONES",
+      "url": "https://www.alcatraz.be/en/bands/danko-jones",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Canada",
+        "genre": "(HARD) ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/danko-jones.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xN82gSo85O4"
+      }
+    },
+    {
+      "name": "CORROSION OF CONFORMITY",
+      "url": "https://www.alcatraz.be/en/bands/corrosion-of-conformity",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "SLUDGE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/corrosion-of-conformity.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=v2k_nwPpgtg"
+      }
+    },
+    {
+      "name": "THE OCEAN",
+      "url": "https://www.alcatraz.be/en/bands/the-ocean",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "POST METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-ocean.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=iFAc9-6-LSg"
+      }
+    },
+    {
+      "name": "KATATONIA",
+      "url": "https://www.alcatraz.be/en/bands/katatonia",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "DEATH METAL, DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/katatonia.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=MisZzZzELSw"
+      }
+    },
+    {
+      "name": "FEUERSCHWANZ",
+      "url": "https://www.alcatraz.be/en/bands/feuerschwanz",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "FANTASY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/feuerschwanz.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=sqBZHJ6gIyQ"
+      }
+    },
+    {
+      "name": "DARK FUNERAL",
+      "url": "https://www.alcatraz.be/en/bands/dark-funeral",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/dark-funeral.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=HfsOmT-em_E"
+      }
+    },
+    {
+      "name": "CLAWFINGER",
+      "url": "https://www.alcatraz.be/en/bands/clawfinger",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "GROOVE METAL, RAPCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/clawfinger.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ytFCrjRNi7k"
+      }
+    },
+    {
+      "name": "SHADOW OF INTENT",
+      "url": "https://www.alcatraz.be/en/bands/shadow-of-intent",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATHCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/shadow-of-intent.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=GRBOrXvRiSc"
+      }
+    },
+    {
+      "name": "H.E.A.T.",
+      "url": "https://www.alcatraz.be/en/bands/heat",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "MELODIC METAL, HARD ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/heat.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=lfzKcTi5EHQ"
+      }
+    },
+    {
+      "name": "THE OBSESSED",
+      "url": "https://www.alcatraz.be/en/bands/the-obsessed",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-obsessed.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=oEU9yj7JKfY"
+      }
+    },
+    {
+      "name": "NILE",
+      "url": "https://www.alcatraz.be/en/bands/nile",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/nile.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=99KHIkENKBM"
+      }
+    },
+    {
+      "name": "MAKE THEM SUFFER",
+      "url": "https://www.alcatraz.be/en/bands/make-them-suffer",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Australia",
+        "genre": "METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/make-them-suffer.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ijlRRv_PUUs"
+      }
+    },
+    {
+      "name": "XENTRIX",
+      "url": "https://www.alcatraz.be/en/bands/xentrix",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/xentrix.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=um2hh7RkhI8"
+      }
+    },
+    {
+      "name": "CARNIFEX",
+      "url": "https://www.alcatraz.be/en/bands/carnifex",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATHCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/carnifex.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xITmceQKRJA"
+      }
+    },
+    {
+      "name": "ARTHUR BROWN",
+      "url": "https://www.alcatraz.be/en/bands/arthur-brown",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "PSYCHEDELIC ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/arthur-brown.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=YzHtePuz13U"
+      }
+    },
+    {
+      "name": "THE NIGHT ETERNAL",
+      "url": "https://www.alcatraz.be/en/bands/the-night-eternal",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-night-eternal.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=6zq5964b28A"
+      }
+    },
+    {
+      "name": "SASQUATCH",
+      "url": "https://www.alcatraz.be/en/bands/sasquatch",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "STONER ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/sasquatch.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=MNNeJNV9ft0"
+      }
+    },
+    {
+      "name": "FLEDDY MELCULY",
+      "url": "https://www.alcatraz.be/en/bands/fleddy-melculy",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "METAL, HARDCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/fleddy-melculy.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ewTg5QpLZwY"
+      }
+    },
+    {
+      "name": "FULCI",
+      "url": "https://www.alcatraz.be/en/bands/fulci",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Italy",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/fulci.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=95NcUJaJckQ"
+      }
+    },
+    {
+      "name": "SPOIL ENGINE",
+      "url": "https://www.alcatraz.be/en/bands/spoil-engine",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "MODERN METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/spoil-engine.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=JB7U9Bop-pE"
+      }
+    },
+    {
+      "name": "THE ZENITH PASSAGE",
+      "url": "https://www.alcatraz.be/en/bands/the-zenith-passage",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-zenith-passage.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=6G-LealKoW0"
+      }
+    },
+    {
+      "name": "SPLIT DOGS",
+      "url": "https://www.alcatraz.be/en/bands/split-dogs",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "PUNK 'N ROLL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/split-dogs.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=8qznAoLlSfc"
+      }
+    },
+    {
+      "name": "IMHA TARIKAT",
+      "url": "https://www.alcatraz.be/en/bands/imha-tarikat",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/imha-tarikat.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9arW85f2_eg"
+      }
+    },
+    {
+      "name": "TOXIC SHOCK",
+      "url": "https://www.alcatraz.be/en/bands/toxic-shock",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "THRASH, CROSSOVER",
+        "imageUrl": "https://www.alcatraz.be/img/bands/toxic-shock.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=JwQBy9uVaDs"
+      }
+    },
+    {
+      "name": "MORTA SKULD",
+      "url": "https://www.alcatraz.be/en/bands/morta-skuld",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/morta-skuld.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=o7rfHknVa54"
+      }
+    },
+    {
+      "name": "POWERSTROKE",
+      "url": "https://www.alcatraz.be/en/bands/powerstroke",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "GROOVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/powerstroke.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=5tqi5BBKkSk"
+      }
+    },
+    {
+      "name": "MORDKAUL",
+      "url": "https://www.alcatraz.be/en/bands/mordkaul",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/mordkaul.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=cVTA9F6NMTw"
+      }
+    },
+    {
+      "name": "WARHEAD",
+      "url": "https://www.alcatraz.be/en/bands/warhead",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/warhead.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=AuFn5JCZMsg"
+      }
+    },
+    {
+      "name": "EMPTINESS",
+      "url": "https://www.alcatraz.be/en/bands/emptiness",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/emptiness.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=O1P91BIHD5k"
+      }
+    },
+    {
+      "name": "WORLD DECAY",
+      "url": "https://www.alcatraz.be/en/bands/world-decay",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/world-decay.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=goaZ8aiMM18"
+      }
+    },
+    {
+      "name": "THE CULT",
+      "url": "https://www.alcatraz.be/en/bands/the-cult",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "(HARD) ROCK, POST-PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-cult.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=8g6h1vI4Xv0"
+      }
+    },
+    {
+      "name": "CAVALERA",
+      "url": "https://www.alcatraz.be/en/bands/cavalera",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Brazil",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/cavalera.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=6ODNxy3YOPU"
+      }
+    },
+    {
+      "name": "HALESTORM",
+      "url": "https://www.alcatraz.be/en/bands/halestorm",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/halestorm.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=YpJAmlnBxoA"
+      }
+    },
+    {
+      "name": "HEAVEN SHALL BURN",
+      "url": "https://www.alcatraz.be/en/bands/heaven-shall-burn",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "METALCORE, MELODIC DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/heaven-shall-burn.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=3rAUiieikoE"
+      }
+    },
+    {
+      "name": "MGLA",
+      "url": "https://www.alcatraz.be/en/bands/mgla",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Poland",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/mgla.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bINcxA29QEE"
+      }
+    },
+    {
+      "name": "HYPOCRISY",
+      "url": "https://www.alcatraz.be/en/bands/hypocrisy",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/hypocrisy.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=wwIqTDWmV8A"
+      }
+    },
+    {
+      "name": "MADBALL",
+      "url": "https://www.alcatraz.be/en/bands/madball",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "HARDCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/madball.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=b5RQhAPygXE"
+      }
+    },
+    {
+      "name": "DETHKLOK",
+      "url": "https://www.alcatraz.be/en/bands/dethklok",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "MELODIC DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/dethklok.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=zKlf6oay4FA"
+      }
+    },
+    {
+      "name": "IGNITE",
+      "url": "https://www.alcatraz.be/en/bands/ignite",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "PUNKROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/ignite.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=QJEm0YIgu24"
+      }
+    },
+    {
+      "name": "ATREYU",
+      "url": "https://www.alcatraz.be/en/bands/atreyu",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/atreyu.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=RTh-A2StcfE"
+      }
+    },
+    {
+      "name": "SYLOSIS",
+      "url": "https://www.alcatraz.be/en/bands/sylosis",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "THRASH, METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/sylosis.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=HKR2JWBEuaw"
+      }
+    },
+    {
+      "name": "GEOFF TATE",
+      "url": "https://www.alcatraz.be/en/bands/geoff-tate",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "PROGRESSIVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/geoff-tate.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bYmgpgPvMKY"
+      }
+    },
+    {
+      "name": "GAEREA",
+      "url": "https://www.alcatraz.be/en/bands/gaerea",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Portugal",
+        "genre": "BLACK METAL, MODERN METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/gaerea.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=NpdWlHP_pns"
+      }
+    },
+    {
+      "name": "JOHN BUSH celebrating the songs of Anthrax 1993-2003",
+      "url": "https://www.alcatraz.be/en/bands/john-bush-celebrating-the-songs-of-anthrax-1993-2003",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "THRASH, ALTERNATIVE ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/john-bush-celebrating-the-songs-of-anthrax-1993-2003.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=W9G38h_Pi1s"
+      }
+    },
+    {
+      "name": "JOHN 5 AND THE CREATURES FEATURING WEDNESDAY 13",
+      "url": "https://www.alcatraz.be/en/bands/john-5-and-the-creatures-featuring-wednesday-13",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "INDUSTRIAL METAL, HARD ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/john-5-and-the-creatures-featuring-wednesday-13.jpg"
+      }
+    },
+    {
+      "name": "BRAND OF SACRIFICE",
+      "url": "https://www.alcatraz.be/en/bands/brand-of-sacrifice",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Canada",
+        "genre": "DEATHCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/brand-of-sacrifice.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=D7pfuVSK_B0"
+      }
+    },
+    {
+      "name": "MALEVOLENT CREATION",
+      "url": "https://www.alcatraz.be/en/bands/malevolent-creation",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/malevolent-creation.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=w4PIwx1lZSE"
+      }
+    },
+    {
+      "name": "THE ACACIA STRAIN",
+      "url": "https://www.alcatraz.be/en/bands/the-acacia-strain",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/the-acacia-strain.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=am50h9xy6HE"
+      }
+    },
+    {
+      "name": "DOOL",
+      "url": "https://www.alcatraz.be/en/bands/dool",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "The Netherlands",
+        "genre": "DARK ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/dool.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ybL_zAmMad0"
+      }
+    },
+    {
+      "name": "TEXTURES",
+      "url": "https://www.alcatraz.be/en/bands/textures",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "The Netherlands",
+        "genre": "PROGRESSIVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/textures.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=rQDkZeKkMrQ"
+      }
+    },
+    {
+      "name": "SOLITUDE AETURNUS",
+      "url": "https://www.alcatraz.be/en/bands/solitude-aeturnus",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/solitude-aeturnus.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=3_jmcyxu3vQ"
+      }
+    },
+    {
+      "name": "VICIOUS RUMORS",
+      "url": "https://www.alcatraz.be/en/bands/vicious-rumors",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "THRASH, HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/vicious-rumors.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZD64raT-fY8"
+      }
+    },
+    {
+      "name": "VALLEY OF THE SUN",
+      "url": "https://www.alcatraz.be/en/bands/valley-of-the-sun",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "STONER ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/valley-of-the-sun.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ndBFflrJekI"
+      }
+    },
+    {
+      "name": "PANZERFAUST",
+      "url": "https://www.alcatraz.be/en/bands/panzerfaust",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Canada",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/panzerfaust.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=lQ82Yy22YOc"
+      }
+    },
+    {
+      "name": "GET THE SHOT",
+      "url": "https://www.alcatraz.be/en/bands/get-the-shot",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Canada",
+        "genre": "HARDCORE, METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/get-the-shot.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xA37R3rJ3w4"
+      }
+    },
+    {
+      "name": "GREENLEAF",
+      "url": "https://www.alcatraz.be/en/bands/greenleaf",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "HARD ROCK, PROTO METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/greenleaf.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=MUQE-PtRzg4"
+      }
+    },
+    {
+      "name": "CARNATION",
+      "url": "https://www.alcatraz.be/en/bands/carnation",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/carnation.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bUZ-L_gNUSw"
+      }
+    },
+    {
+      "name": "FAETOOTH",
+      "url": "https://www.alcatraz.be/en/bands/faetooth",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/faetooth.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=nytv1O2yvG8"
+      }
+    },
+    {
+      "name": "KHEMMIS",
+      "url": "https://www.alcatraz.be/en/bands/khemmis",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/khemmis.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=MYTVQUv0NEI"
+      }
+    },
+    {
+      "name": "BIZARREKULT",
+      "url": "https://www.alcatraz.be/en/bands/bizarrekult",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Russia / Norway",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/bizarrekult.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=gcwVd2ByQ0Y"
+      }
+    },
+    {
+      "name": "ANKOR",
+      "url": "https://www.alcatraz.be/en/bands/ankor",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Spain",
+        "genre": "ALTERNATIVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/ankor.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=nWHiqqXrCT4"
+      }
+    },
+    {
+      "name": "NECROTTED",
+      "url": "https://www.alcatraz.be/en/bands/necrotted",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Germany",
+        "genre": "DEATHCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/necrotted.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=h91Le2F5_Ug"
+      }
+    },
+    {
+      "name": "BACHT'N DE VULLE MOANE",
+      "url": "https://www.alcatraz.be/en/bands/bacht'n-de-vulle-moane",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "BLACK METAL, PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/bacht%27n-de-vulle-moane.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=sNHdkMGR6PE"
+      }
+    },
+    {
+      "name": "AT THE FRONT",
+      "url": "https://www.alcatraz.be/en/bands/at-the-front",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/at-the-front.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=fkJg16A0cws"
+      }
+    },
+    {
+      "name": "TRAELS",
+      "url": "https://www.alcatraz.be/en/bands/traels",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "PROGRESSIVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/traels.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=VMJosMMeK78"
+      }
+    },
+    {
+      "name": "PAINTED SCARS",
+      "url": "https://www.alcatraz.be/en/bands/painted-scars",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/painted-scars.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Z0ZqmuPs928"
+      }
+    },
+    {
+      "name": "MERCYFUL FATE",
+      "url": "https://www.alcatraz.be/en/bands/mercyful-fate",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Denmark",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/mercyful-fate.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9o8FNVVFJE8"
+      }
+    },
+    {
+      "name": "BIOHAZARD",
+      "url": "https://www.alcatraz.be/en/bands/biohazard",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "HARDCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/biohazard.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9n-XnSoAneU"
+      }
+    },
+    {
+      "name": "HAMMERFALL",
+      "url": "https://www.alcatraz.be/en/bands/hammerfall",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/hammerfall.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=IOmMZBZGBps"
+      }
+    },
+    {
+      "name": "GOGOL BORDELLO",
+      "url": "https://www.alcatraz.be/en/bands/gogol-bordello",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "GYPSY-PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/gogol-bordello.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=aKpgb2WrGo0"
+      }
+    },
+    {
+      "name": "A TRIBUTE TO QUORTHON AND BATHORY",
+      "url": "https://www.alcatraz.be/en/bands/a-tribute-to-quorthon-and-bathory",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "VIKING METAL, BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/a-tribute-to-quorthon-and-bathory.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=cE-UIbpag3I"
+      }
+    },
+    {
+      "name": "BEAST IN BLACK",
+      "url": "https://www.alcatraz.be/en/bands/beast-in-black",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Finland",
+        "genre": "HEAVY METAL, CYBER-PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/beast-in-black.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=CxcWshagY3c"
+      }
+    },
+    {
+      "name": "GLORYHAMMER",
+      "url": "https://www.alcatraz.be/en/bands/gloryhammer",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "HEAVY METAL, POWER METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/gloryhammer.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=l7FdL1LArWo"
+      }
+    },
+    {
+      "name": "UNCLE ACID & THE DEADBEATS",
+      "url": "https://www.alcatraz.be/en/bands/uncle-acid-&-the-deadbeats",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "PSYCHEDELIC ROCK, DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/uncle-acid-%26-the-deadbeats.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=IAlc1wP2RLM"
+      }
+    },
+    {
+      "name": "HEIDEROOSJES",
+      "url": "https://www.alcatraz.be/en/bands/heideroosjes",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "The Netherlands",
+        "genre": "PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/heideroosjes.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZsUcP1rORGY"
+      }
+    },
+    {
+      "name": "PRETTY MAIDS",
+      "url": "https://www.alcatraz.be/en/bands/pretty-maids",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Denmark",
+        "genre": "HARD ROCK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/pretty-maids.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=EV6ebCgH-dI"
+      }
+    },
+    {
+      "name": "PRO-PAIN",
+      "url": "https://www.alcatraz.be/en/bands/pro-pain",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "HARDCORE, GROOVE METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/pro-pain.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=nl2HWTvRDKY"
+      }
+    },
+    {
+      "name": "I AM MORBID",
+      "url": "https://www.alcatraz.be/en/bands/i-am-morbid",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/i-am-morbid.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=M0kjr1xesZ8"
+      }
+    },
+    {
+      "name": "POSSESSED",
+      "url": "https://www.alcatraz.be/en/bands/possessed",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/possessed.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=H0DCqdF7EzE"
+      }
+    },
+    {
+      "name": "BIZKIT PARK",
+      "url": "https://www.alcatraz.be/en/bands/bizkit-park",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "NU METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/bizkit-park.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=T0ER9ymYu20"
+      }
+    },
+    {
+      "name": "WALLS OF JERICHO",
+      "url": "https://www.alcatraz.be/en/bands/walls-of-jericho",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "HARDCORE, METALCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/walls-of-jericho.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=E3zAo0M6yjQ"
+      }
+    },
+    {
+      "name": "PEELINGFLESH",
+      "url": "https://www.alcatraz.be/en/bands/peelingflesh",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "SLAM DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/peelingflesh.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=tq75F0LpgwU"
+      }
+    },
+    {
+      "name": "GREEN LUNG",
+      "url": "https://www.alcatraz.be/en/bands/green-lung",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "DOOM ROCK, PROTO METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/green-lung.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=_OhbOO2HBUw"
+      }
+    },
+    {
+      "name": "BENEDICTION",
+      "url": "https://www.alcatraz.be/en/bands/benediction",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/benediction.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=M1vv1zPiJUE"
+      }
+    },
+    {
+      "name": "FLOTSAM & JETSAM",
+      "url": "https://www.alcatraz.be/en/bands/flotsam-and-jetsam",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/flotsam-and-jetsam.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=BSG9CLAH5Wc"
+      }
+    },
+    {
+      "name": "ATHEIST",
+      "url": "https://www.alcatraz.be/en/bands/atheist",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/atheist.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=HJxpDILnKiQ"
+      }
+    },
+    {
+      "name": "1914",
+      "url": "https://www.alcatraz.be/en/bands/1914",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Ukraine",
+        "genre": "BLACKENED DEATH METAL, DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/1914.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=n-QDGBnCqoQ"
+      }
+    },
+    {
+      "name": "MUCKY PUP",
+      "url": "https://www.alcatraz.be/en/bands/mucky-pup",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "HARDCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/mucky-pup.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ZbPliGKpk6k"
+      }
+    },
+    {
+      "name": "GRUESOME",
+      "url": "https://www.alcatraz.be/en/bands/gruesome",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATH METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/gruesome.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=aYuij8AQuHU"
+      }
+    },
+    {
+      "name": "BOMBUS",
+      "url": "https://www.alcatraz.be/en/bands/bombus",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Sweden",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/bombus.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bfeq_G4YdgU"
+      }
+    },
+    {
+      "name": "ASOMVEL",
+      "url": "https://www.alcatraz.be/en/bands/asomvel",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "HEAVY METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/asomvel.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ad0vzQI7Nc8"
+      }
+    },
+    {
+      "name": "HIRAX",
+      "url": "https://www.alcatraz.be/en/bands/hirax",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/hirax.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=OOHk-9cJMYU"
+      }
+    },
+    {
+      "name": "DESTRUCTOR",
+      "url": "https://www.alcatraz.be/en/bands/destructor",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/destructor.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ez1IYYnvs3c"
+      }
+    },
+    {
+      "name": "INTEGRITY",
+      "url": "https://www.alcatraz.be/en/bands/integrity",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA / Belgium",
+        "genre": "HARDCORE, PUNK",
+        "imageUrl": "https://www.alcatraz.be/img/bands/integrity.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=eUDIwsxXHeE"
+      }
+    },
+    {
+      "name": "HIPPOTRAKTOR",
+      "url": "https://www.alcatraz.be/en/bands/hippotraktor",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "POST METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/hippotraktor.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=2xlv8wfWJuU"
+      }
+    },
+    {
+      "name": "LEFT TO SUFFER",
+      "url": "https://www.alcatraz.be/en/bands/left-to-suffer",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "DEATHCORE",
+        "imageUrl": "https://www.alcatraz.be/img/bands/left-to-suffer.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=A_7SLy198I0"
+      }
+    },
+    {
+      "name": "STORMKEEP",
+      "url": "https://www.alcatraz.be/en/bands/stormkeep",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "USA",
+        "genre": "BLACK METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/stormkeep.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=y4Pntm7CLGg"
+      }
+    },
+    {
+      "name": "LAWNMOWER DETH",
+      "url": "https://www.alcatraz.be/en/bands/lawnmower-deth",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "THRASH, CROSSOVER",
+        "imageUrl": "https://www.alcatraz.be/img/bands/lawnmower-deth.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bme5gzHHYpw"
+      }
+    },
+    {
+      "name": "STRUCK A NERVE",
+      "url": "https://www.alcatraz.be/en/bands/struck-a-nerve",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "UK",
+        "genre": "THRASH",
+        "imageUrl": "https://www.alcatraz.be/img/bands/struck-a-nerve.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xDFJj1inxpI"
+      }
+    },
+    {
+      "name": "SPEEDSLUT",
+      "url": "https://www.alcatraz.be/en/bands/speedslut",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Denmark",
+        "genre": "SPEED METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/speedslut.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=HLDXgor11jw"
+      }
+    },
+    {
+      "name": "COLUMBARIUM",
+      "url": "https://www.alcatraz.be/en/bands/columbarium",
+      "observedOn": "2026-12-23",
+      "profile": {
+        "country": "Belgium",
+        "genre": "DOOM METAL",
+        "imageUrl": "https://www.alcatraz.be/img/bands/columbarium.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=yl5Rv8E4vaU"
+      }
+    }
+  ],
+  "rockImperium": [
+    {
+      "name": "Marilyn Manson",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/marilyn-manson-2/"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Industrial metal, Alternative rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_marilynmanson.jpg"
+    },
+    {
+      "name": "Lord of the Lost",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/lord-of-the-lost/",
+        "https://lordofthelost.de/"
+      ],
+      "profile": {
+        "country": "Germany",
+        "genre": "Gothic metal, Industrial metal",
+        "officialWebsite": "https://lordofthelost.de/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_lotl.jpg"
+    },
+    {
+      "name": "S\u00f4ber",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/sober/",
+        "https://eldromedariorecords.com/web/sober/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Hard rock, Alternative metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_sober.jpg"
+    },
+    {
+      "name": "Killus",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/killus/",
+        "https://directorio.costadelrock.es/banda/killus/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Industrial metal, Groove metal"
+      }
+    },
+    {
+      "name": "Evanescence",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/evanescence-2/",
+        "https://concord.com/artist/evanescence/"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Gothic rock, Hard rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_evanescence.jpg"
+    },
+    {
+      "name": "Motionless in White",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/motionless-in-white/",
+        "https://concord.com/publishing-roster/motionless-in-white/"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Metalcore, Industrial metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_motionlessinwhite.jpg"
+    },
+    {
+      "name": "Paradise Lost",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/paradise-lost/",
+        "https://paradiselost.co.uk/band-biography/"
+      ],
+      "profile": {
+        "country": "United Kingdom",
+        "genre": "Gothic metal, Doom metal",
+        "officialWebsite": "https://paradiselost.co.uk/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_paradiselost.jpg"
+    },
+    {
+      "name": "Alcest",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/alcest-2/",
+        "https://www.nuclearblast.com/pages/alcest"
+      ],
+      "profile": {
+        "country": "France",
+        "genre": "Blackgaze, Post-rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_alcest.jpg"
+    },
+    {
+      "name": "Igorrr",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/igorrr-2/"
+      ],
+      "profile": {
+        "country": "France",
+        "genre": "Extreme metal, Breakcore"
+      }
+    },
+    {
+      "name": "Myrath",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/myrath-2/",
+        "https://www.myrath.com/band/"
+      ],
+      "profile": {
+        "country": "Tunisia",
+        "genre": "Progressive metal",
+        "officialWebsite": "https://www.myrath.com/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_myrath.jpg"
+    },
+    {
+      "name": "Cryptopsy",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/cryptopsy-2/",
+        "https://www.season-of-mist.com/bands/cryptopsy/"
+      ],
+      "profile": {
+        "country": "Canada",
+        "genre": "Technical death metal, Brutal death metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_cryptopsy.jpg"
+    },
+    {
+      "name": "Celtian",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/celtian/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Folk metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_celtian.jpg"
+    },
+    {
+      "name": "Ignea",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/ignea-2/",
+        "https://ignea.band/pages/electronic-press-kit"
+      ],
+      "profile": {
+        "country": "Ukraine",
+        "genre": "Melodic metal, Symphonic metal",
+        "officialWebsite": "https://ignea.band/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_ignea.jpg"
+    },
+    {
+      "name": "Lex L\u00fcger",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/lex-luger-2/",
+        "https://directorio.costadelrock.es/artistas_festival/lex-luger/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Horror punk, Hard rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_lexluger.jpg"
+    },
+    {
+      "name": "Bruce Dickinson",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/bruce-dickinson-2/",
+        "https://www.grammy.com/news/living-legends-bruce-dickinson-mandrake-project-iron-maiden-interview/",
+        "https://www.youtube.com/watch?v=Do3SlNI-Mzg"
+      ],
+      "profile": {
+        "country": "United Kingdom",
+        "genre": "Heavy metal",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Do3SlNI-Mzg"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_brucedickinson.jpg"
+    },
+    {
+      "name": "Accept",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/accept/",
+        "https://www.acceptworldwide.com/the-band/"
+      ],
+      "profile": {
+        "country": "Germany",
+        "genre": "Heavy metal, Speed metal",
+        "officialWebsite": "https://www.acceptworldwide.com/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_accept.jpg"
+    },
+    {
+      "name": "Overkill",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/overkill/"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Thrash metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_overkill.jpg"
+    },
+    {
+      "name": "Mayhem",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/mayhem-2/"
+      ],
+      "profile": {
+        "country": "Norway",
+        "genre": "Black metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_mayhem.jpg"
+    },
+    {
+      "name": "I Am Morbid",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/i-am-morbid-2/",
+        "https://www.alcatraz.be/en/bands/i-am-morbid"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Death metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_iammorbid.jpg"
+    },
+    {
+      "name": "Calva Louise",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/calva-louise-2/"
+      ],
+      "profile": {
+        "country": "United Kingdom",
+        "genre": "Alternative metal, Punk rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_calvaloise.jpg"
+    },
+    {
+      "name": "Metal Church",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/metal-church-2/"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Heavy metal, Power metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_metalchurch.jpg"
+    },
+    {
+      "name": "GWAR",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/gwar-2/",
+        "https://www.allmusic.com/artist/gwar-mn0000655547"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Thrash metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_gwar.jpg"
+    },
+    {
+      "name": "Broken by the Scream",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/broken-by-the-scream/"
+      ],
+      "profile": {
+        "country": "Japan",
+        "genre": "Extreme metal, Idol metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_bbts.jpg"
+    },
+    {
+      "name": "\u00d3rbita Kad\u00e1ver",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/orbita-kadaver/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Death rock, Punk rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_orbitacadaver.jpg"
+    },
+    {
+      "name": "Helloween",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/helloween-2/",
+        "https://www.helloween.org/"
+      ],
+      "profile": {
+        "country": "Germany",
+        "genre": "Power metal, Speed metal",
+        "officialWebsite": "https://www.helloween.org/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_helloween.jpg"
+    },
+    {
+      "name": "Edguy",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/edguy-2/"
+      ],
+      "profile": {
+        "country": "Germany",
+        "genre": "Power metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_edguy.jpg"
+    },
+    {
+      "name": "Children of Bodom",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/children-of-bodom-2/",
+        "https://www.cobhc.com/biography"
+      ],
+      "profile": {
+        "country": "Finland",
+        "genre": "Melodic death metal",
+        "officialWebsite": "https://www.cobhc.com/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_childrenofbodom.jpg"
+    },
+    {
+      "name": "Fear Factory",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://fearfactory.com/bio/",
+        "https://www.nuclearblast.com/es/pages/fear-factory"
+      ],
+      "profile": {
+        "country": "United States",
+        "genre": "Industrial metal, Extreme metal",
+        "officialWebsite": "https://fearfactory.com/"
+      }
+    },
+    {
+      "name": "Erik Gr\u00f6nwall",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://gronwallofficial.com/",
+        "https://shop.season-of-mist.com/products/erik-gronwall-bad-bones-lp",
+        "https://www.youtube.com/watch?v=-BExkLiuhHc"
+      ],
+      "profile": {
+        "country": "Sweden",
+        "genre": "Hard rock",
+        "officialWebsite": "https://gronwallofficial.com/",
+        "youtubeUrl": "https://www.youtube.com/watch?v=-BExkLiuhHc"
+      }
+    },
+    {
+      "name": "British Lion",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/british-lion/",
+        "https://hellfest.fr/en/artist/british-lion"
+      ],
+      "profile": {
+        "country": "United Kingdom",
+        "genre": "Hard rock"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_britishlion.jpg"
+    },
+    {
+      "name": "Steve 'n' Seagulls",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://stevenseagulls.com/seagulls-nest/",
+        "https://piikkikasvi.fi/rosteri/artistit/stevenseagulls/"
+      ],
+      "profile": {
+        "country": "Finland",
+        "genre": "Bluegrass, Rock",
+        "officialWebsite": "https://stevenseagulls.com/"
+      }
+    },
+    {
+      "name": "Scar Symmetry",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/scar-symmetry-2/",
+        "https://www.scarsymmetryofficial.com/bio",
+        "https://www.nuclearblast.com/pages/scar-symmetry"
+      ],
+      "profile": {
+        "country": "Sweden",
+        "genre": "Melodic death metal, Progressive metal",
+        "officialWebsite": "https://www.scarsymmetryofficial.com/"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/2027_rif_social_scarsimmetry.jpg"
+    },
+    {
+      "name": "Tierra Santa",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "observedOn": "2026-12-23",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/tierra-santa/"
+      ],
+      "profile": {
+        "country": "Spain",
+        "genre": "Heavy metal"
+      },
+      "promotionalImageSource": "https://www.rockimperiumfestival.es/wp-content/uploads/2026/12/2027_rif_social_tierrasanta.jpg"
+    }
+  ],
+  "identityLinks": [
+    {
+      "artistId": "af-2a29f4898cae7d5c2712",
+      "name": "Lord of the Lost",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/lord-of-the-lost/",
+        "https://hellfest.fr/artiste/lord-of-the-lost"
+      ],
+      "reason": "Eurovision 2023 and gothic/industrial style in both official descriptions."
+    },
+    {
+      "artistId": "af-0bfe19d41938ef97bde8",
+      "name": "Alcest",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/alcest-2/",
+        "https://www.nuclearblast.com/pages/alcest"
+      ],
+      "reason": "Neige, French origin and blackgaze match official label, festival and existing directory description."
+    },
+    {
+      "artistId": "af-da22cea2aafa96348cff",
+      "name": "Igorrr",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/igorrr-2/",
+        "https://hellfest.fr/artiste/igorrr"
+      ],
+      "reason": "Gautier Serre, French origin and extreme metal/electronic fusion match directory; current festival search excerpt and historic official page establish identity, not programme."
+    },
+    {
+      "artistId": "af-a05609b6cbb1d0b400e9",
+      "name": "Accept",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/accept/",
+        "https://www.acceptworldwide.com/the-band/"
+      ],
+      "reason": "German heavy metal and Balls to the Wall era in festival and directory; official band site is existing directory website."
+    },
+    {
+      "artistId": "af-eb22854d5479ae52d5b1",
+      "name": "Overkill",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/overkill/",
+        "https://hellfest.fr/artiste/overkill"
+      ],
+      "reason": "Bobby Blitz Ellsworth and longstanding thrash band."
+    },
+    {
+      "artistId": "af-2eed203f2c57cf7c5836",
+      "name": "Calva Louise",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/calva-louise-2/",
+        "https://www.mascotlabelgroup.com/products/calva-louise-edge-of-the-abyss-cd"
+      ],
+      "reason": "Jess Allanic and London trio match the existing directory description and festival biography; same Edge of the Abyss release on artist's label."
+    },
+    {
+      "artistId": "af-021f7035ef58ff64da1e",
+      "name": "Helloween",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/helloween-2/",
+        "https://www.helloween.org/"
+      ],
+      "reason": "German power metal with Keeper of the Seven Keys albums, matching current festival bio and directory description."
+    },
+    {
+      "artistId": "af-f6c4a15caf1eb1d4b2fb",
+      "name": "Children of Bodom",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/children-of-bodom-2/",
+        "https://hellfest.fr/artiste/children-of-bodom"
+      ],
+      "reason": "Reunion honoring Alexi Laiho in both festival profiles; no claim about current lineup beyond source."
+    },
+    {
+      "artistId": "af-5c3334fd7284fd55da44",
+      "name": "EUROPE",
+      "url": "https://www.alcatraz.be/en/bands/europe",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/europe",
+        "https://hellfest.fr/artiste/europe"
+      ],
+      "reason": "The Final Countdown and Swedish classic rock."
+    },
+    {
+      "artistId": "af-6add32e488705de58e65",
+      "name": "VENOM",
+      "url": "https://www.alcatraz.be/en/bands/venom",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/venom",
+        "https://hellfest.fr/artiste/venom"
+      ],
+      "reason": "Both 2027 descriptions specify founders Mantas and Abaddon and the classic Cronos repertoire."
+    },
+    {
+      "artistId": "af-c350d3a1332435d68388",
+      "name": "HEAVEN SHALL BURN",
+      "url": "https://www.alcatraz.be/en/bands/heaven-shall-burn",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/heaven-shall-burn",
+        "https://www.heavenshallburn.com/"
+      ],
+      "reason": "Official website identifies Heimat, the same record named in Alcatraz 2027; German band and anti-racist lyrics match directory."
+    },
+    {
+      "artistId": "af-fb3072afe2a49e9e39dc",
+      "name": "MADBALL",
+      "url": "https://www.alcatraz.be/en/bands/madball",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/madball",
+        "https://hellfest.fr/artiste/madball"
+      ],
+      "reason": "Freddy Cricien, New York hardcore, late 1980s."
+    },
+    {
+      "artistId": "af-71f8dc36c4f97ad8335e",
+      "name": "PRO-PAIN",
+      "url": "https://www.alcatraz.be/en/bands/pro-pain",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/pro-pain",
+        "https://www.graspop.be/en/bands/pro-pain"
+      ],
+      "reason": "Gary Meskil and New York hardcore/metal."
+    },
+    {
+      "artistId": "af-8c0521aad4baa5fec8dd",
+      "name": "WALLS OF JERICHO",
+      "url": "https://www.alcatraz.be/en/bands/walls-of-jericho",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/walls-of-jericho",
+        "https://hellfest.fr/artiste/walls-of-jericho"
+      ],
+      "reason": "Candace Kucsulain, Detroit metalcore/hardcore."
+    },
+    {
+      "artistId": "af-ad0ee6464a20115b4447",
+      "name": "NILE",
+      "url": "https://www.alcatraz.be/en/bands/nile",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/nile",
+        "https://hellfest.fr/artiste/nile"
+      ],
+      "reason": "Karl Sanders and technical death metal in both official festival biographies."
+    },
+    {
+      "artistId": "af-5a09c942a6d16b01b3df",
+      "name": "British Lion",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/es/bandas/british-lion/",
+        "https://hellfest.fr/artiste/british-lion"
+      ],
+      "reason": "Steve Harris's other band, classic hard rock, confirmed by both festivals."
+    },
+    {
+      "artistId": "af-9fe37c8c067b9c2dc93a",
+      "name": "GAEREA",
+      "url": "https://www.alcatraz.be/en/bands/gaerea",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/gaerea",
+        "https://www.gaerea.com/product-page/copy-of-coma-exclusive-turquoise-vs-white"
+      ],
+      "reason": "Loss album is offered on the exact official website already registered; Portuguese black metal matches directory description."
+    },
+    {
+      "artistId": "af-4e74754984d177b178ee",
+      "name": "PANZERFAUST",
+      "url": "https://www.alcatraz.be/en/bands/panzerfaust",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/panzerfaust",
+        "https://panzerfaust.bandcamp.com/album/the-suns-of-perdition-chapter-iv-to-shadow-zion"
+      ],
+      "reason": "The exact fourth Suns of Perdition album, To Shadow Zion, is on the registered official Bandcamp domain."
+    },
+    {
+      "artistId": "af-8e08aaf959b4713463e2",
+      "name": "GWAR",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "evidence": [
+        "https://www.rockimperiumfestival.es/en/bandas/gwar-2/",
+        "https://hellfest.fr/artiste/gwar"
+      ],
+      "reason": "Both festivals describe the distinctive grotesque mythology, theatrical show and thrash metal."
+    },
+    {
+      "artistId": "af-ec1ba22bbd1288a4c11d",
+      "name": "GET THE SHOT",
+      "url": "https://www.alcatraz.be/en/bands/get-the-shot",
+      "evidence": [
+        "https://www.alcatraz.be/en/bands/get-the-shot",
+        "https://gettheshot.bandcamp.com/music"
+      ],
+      "reason": "Quebec hardcore band founded in 2009, matching existing directory description and festival biography."
+    }
+  ],
+  "identityReview": [
+    {
+      "festival": "rockImperium",
+      "name": "Marilyn Manson",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-bb27c7d7af28c62c5403"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Lord of the Lost",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-2a29f4898cae7d5c2712"
+      ],
+      "status": "verified",
+      "reason": "Eurovision 2023 and gothic/industrial style in both official descriptions."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Killus",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-316ae31aca3cc1dd3671"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Evanescence",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-af296f2fdb41ae7bc3d3",
+        "af-565300a6be2dca6795d0",
+        "af-ae552882a5a1a7219184"
+      ],
+      "status": "pending",
+      "reason": "Multiple directory IDs; no unambiguous resolution."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Motionless in White",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-9c964f3c4ad21855f5d6"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Paradise Lost",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-0087e9104d6f07a31f46",
+        "af-ce8fc8e55cab7a28a647"
+      ],
+      "status": "pending",
+      "reason": "Multiple directory IDs; no unambiguous resolution."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Alcest",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-0bfe19d41938ef97bde8"
+      ],
+      "status": "verified",
+      "reason": "Neige, French origin and blackgaze match official label, festival and existing directory description."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Igorrr",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-da22cea2aafa96348cff"
+      ],
+      "status": "verified",
+      "reason": "Gautier Serre, French origin and extreme metal/electronic fusion match directory; current festival search excerpt and historic official page establish identity, not programme."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Cryptopsy",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-402496cf9e4e7d658634"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Bruce Dickinson",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-8fc3cab165c0532f238d",
+        "af-838af8e08a6f21238bbd"
+      ],
+      "status": "pending",
+      "reason": "Multiple directory IDs; no unambiguous resolution."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Accept",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-a05609b6cbb1d0b400e9"
+      ],
+      "status": "verified",
+      "reason": "German heavy metal and Balls to the Wall era in festival and directory; official band site is existing directory website."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Overkill",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-eb22854d5479ae52d5b1"
+      ],
+      "status": "verified",
+      "reason": "Bobby Blitz Ellsworth and longstanding thrash band."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Calva Louise",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-2eed203f2c57cf7c5836"
+      ],
+      "status": "verified",
+      "reason": "Jess Allanic and London trio match the existing directory description and festival biography; same Edge of the Abyss release on artist's label."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Metal Church",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-b950a79c500f3c926fac",
+        "af-5b61ee1c83a98cc53a12"
+      ],
+      "status": "pending",
+      "reason": "Multiple directory IDs; no unambiguous resolution."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "GWAR",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-8e08aaf959b4713463e2"
+      ],
+      "status": "verified",
+      "reason": "Both festivals describe the distinctive grotesque mythology, theatrical show and thrash metal."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Helloween",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-021f7035ef58ff64da1e"
+      ],
+      "status": "verified",
+      "reason": "German power metal with Keeper of the Seven Keys albums, matching current festival bio and directory description."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "Children of Bodom",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-f6c4a15caf1eb1d4b2fb"
+      ],
+      "status": "verified",
+      "reason": "Reunion honoring Alexi Laiho in both festival profiles; no claim about current lineup beyond source."
+    },
+    {
+      "festival": "rockImperium",
+      "name": "British Lion",
+      "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+      "candidateIds": [
+        "af-5a09c942a6d16b01b3df"
+      ],
+      "status": "verified",
+      "reason": "Steve Harris's other band, classic hard rock, confirmed by both festivals."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "EUROPE",
+      "url": "https://www.alcatraz.be/en/bands/europe",
+      "candidateIds": [
+        "af-5c3334fd7284fd55da44"
+      ],
+      "status": "verified",
+      "reason": "The Final Countdown and Swedish classic rock."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "VENOM",
+      "url": "https://www.alcatraz.be/en/bands/venom",
+      "candidateIds": [
+        "af-6add32e488705de58e65"
+      ],
+      "status": "verified",
+      "reason": "Both 2027 descriptions specify founders Mantas and Abaddon and the classic Cronos repertoire."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "MALEVOLENCE",
+      "url": "https://www.alcatraz.be/en/bands/malevolence",
+      "candidateIds": [
+        "af-6ab3b0afc61b36241899"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "YOB",
+      "url": "https://www.alcatraz.be/en/bands/yob",
+      "candidateIds": [
+        "af-d32b72805685d4efa8b8"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "MASTER'S HAMMER",
+      "url": "https://www.alcatraz.be/en/bands/master%27s-hammer ; rewritten summary of https://www.alcatraz.be/en/bands/master's-hammer",
+      "candidateIds": [
+        "af-94eb032fce9d3f1d258e"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "SLOW CRUSH",
+      "url": "https://www.alcatraz.be/en/bands/slow-crush",
+      "candidateIds": [
+        "af-9a20812d670d39d977ba"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "DANKO JONES",
+      "url": "https://www.alcatraz.be/en/bands/danko-jones",
+      "candidateIds": [
+        "af-b94661c8c3ccd36825c7"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "KATATONIA",
+      "url": "https://www.alcatraz.be/en/bands/katatonia",
+      "candidateIds": [
+        "af-7b262df3e73a7917f6de"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "FEUERSCHWANZ",
+      "url": "https://www.alcatraz.be/en/bands/feuerschwanz",
+      "candidateIds": [
+        "af-e025606bdf73954a08fc"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "NILE",
+      "url": "https://www.alcatraz.be/en/bands/nile",
+      "candidateIds": [
+        "af-ad0ee6464a20115b4447"
+      ],
+      "status": "verified",
+      "reason": "Karl Sanders and technical death metal in both official festival biographies."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "THE NIGHT ETERNAL",
+      "url": "https://www.alcatraz.be/en/bands/the-night-eternal",
+      "candidateIds": [
+        "af-140e4d17a9de1f0df5a2"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "SASQUATCH",
+      "url": "https://www.alcatraz.be/en/bands/sasquatch",
+      "candidateIds": [
+        "af-79aa2780092e2cf431c9"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "SPLIT DOGS",
+      "url": "https://www.alcatraz.be/en/bands/split-dogs",
+      "candidateIds": [
+        "af-5a5a4db6ba93da5da236"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "HEAVEN SHALL BURN",
+      "url": "https://www.alcatraz.be/en/bands/heaven-shall-burn",
+      "candidateIds": [
+        "af-c350d3a1332435d68388"
+      ],
+      "status": "verified",
+      "reason": "Official website identifies Heimat, the same record named in Alcatraz 2027; German band and anti-racist lyrics match directory."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "MADBALL",
+      "url": "https://www.alcatraz.be/en/bands/madball",
+      "candidateIds": [
+        "af-fb3072afe2a49e9e39dc"
+      ],
+      "status": "verified",
+      "reason": "Freddy Cricien, New York hardcore, late 1980s."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "GAEREA",
+      "url": "https://www.alcatraz.be/en/bands/gaerea",
+      "candidateIds": [
+        "af-9fe37c8c067b9c2dc93a"
+      ],
+      "status": "verified",
+      "reason": "Loss album is offered on the exact official website already registered; Portuguese black metal matches directory description."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "DOOL",
+      "url": "https://www.alcatraz.be/en/bands/dool",
+      "candidateIds": [
+        "af-df4760a049cd40f51c24"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "PANZERFAUST",
+      "url": "https://www.alcatraz.be/en/bands/panzerfaust",
+      "candidateIds": [
+        "af-4e74754984d177b178ee"
+      ],
+      "status": "verified",
+      "reason": "The exact fourth Suns of Perdition album, To Shadow Zion, is on the registered official Bandcamp domain."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "GET THE SHOT",
+      "url": "https://www.alcatraz.be/en/bands/get-the-shot",
+      "candidateIds": [
+        "af-ec1ba22bbd1288a4c11d"
+      ],
+      "status": "verified",
+      "reason": "Quebec hardcore band founded in 2009, matching existing directory description and festival biography."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "FAETOOTH",
+      "url": "https://www.alcatraz.be/en/bands/faetooth",
+      "candidateIds": [
+        "af-bea1cc1808786f9275cf"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "NECROTTED",
+      "url": "https://www.alcatraz.be/en/bands/necrotted",
+      "candidateIds": [
+        "af-bba1ff1070f1d8212e04"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "PRO-PAIN",
+      "url": "https://www.alcatraz.be/en/bands/pro-pain",
+      "candidateIds": [
+        "af-71f8dc36c4f97ad8335e"
+      ],
+      "status": "verified",
+      "reason": "Gary Meskil and New York hardcore/metal."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "WALLS OF JERICHO",
+      "url": "https://www.alcatraz.be/en/bands/walls-of-jericho",
+      "candidateIds": [
+        "af-8c0521aad4baa5fec8dd"
+      ],
+      "status": "verified",
+      "reason": "Candace Kucsulain, Detroit metalcore/hardcore."
+    },
+    {
+      "festival": "alcatraz",
+      "name": "BENEDICTION",
+      "url": "https://www.alcatraz.be/en/bands/benediction",
+      "candidateIds": [
+        "af-165bd70824ae45c00460"
+      ],
+      "status": "pending",
+      "reason": "No sufficiently distinctive corroboration of the exact directory identity established in this review."
+    }
+  ]
+}

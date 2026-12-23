@@ -57,6 +57,9 @@ test('los datos de revisión de Rock Imperium y Alcatraz no se incluyen en produ
     assert.ok(!source.includes('https://www.alcatraz.be/img/poster.jpg'), file);
     assert.ok(!source.includes('KXAXFJZmaz0'), file);
     assert.ok(!source.includes('2rmOQsZ1trs'), file);
+    assert.ok(!source.includes('p-IOsjOJpnA'), file);
+    assert.ok(!source.includes('https://www.alcatraz.be/en/bands/europe'), file);
+    assert.ok(!source.includes('2027_rif_social_sober.jpg'), file);
     assert.ok(!source.includes('alcatraz-open-air-2027'), file);
     assert.ok(!source.includes('https://rrckobe.com/timetable'), file);
   }

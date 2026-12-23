@@ -57,12 +57,19 @@ export function indexArtistDirectory(artists: ArtistRecord[], batchRedirects: Re
 export type ArtistDirectory = ReturnType<typeof indexArtistDirectory>;
 
 let index: Promise<ReturnType<typeof indexArtistDirectory>> | undefined;
-export const loadArtistDirectory = () => index ??= import('../data/artistProfiles.json').then(
-  ({ default: raw }) => {
-    const dir = raw as { artists: ArtistRecord[]; redirects?: Record<string, string> };
-    return indexArtistDirectory(dir.artists, dir.redirects);
-  },
-).catch(error => { index = undefined; throw error; });
+let reviewIndex: Promise<ArtistDirectory> | undefined;
+export const loadArtistDirectory = () => {
+  const loadBase = () => import('../data/artistProfiles.json').then(
+    ({ default: raw }) => raw as { artists: ArtistRecord[]; redirects?: Record<string, string> },
+  );
+  if (import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('pilotos2027') === '1') {
+    return reviewIndex ??= Promise.all([loadBase(), import('../data/reviewArtistIdentity')]).then(([dir, review]) =>
+      indexArtistDirectory(review.withReviewIdentityLinks(dir.artists), dir.redirects),
+    ).catch(error => { reviewIndex = undefined; throw error; });
+  }
+  return index ??= loadBase().then(dir => indexArtistDirectory(dir.artists, dir.redirects))
+    .catch(error => { index = undefined; throw error; });
+};
 
 export const isArtistFieldSuppressed = (artist: ArtistRecord | undefined, field: keyof ProfileFields) =>
   !!artist && (artist.fields[field] === null || (artist.locked.includes(field) && !Object.hasOwn(artist.fields, field)));

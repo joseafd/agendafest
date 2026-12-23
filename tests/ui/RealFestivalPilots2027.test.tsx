@@ -1,6 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import App from '../../src/App';
+import reviewedProfiles from '../../src/data/testPilots2027Profiles.json';
+import directoryRaw from '../../src/data/artistProfiles.json';
+import { indexArtistDirectory } from '../../src/services/artistDirectory';
+import type { ArtistRecord } from '../../src/services/artistDirectory';
+import { withReviewIdentityLinks } from '../../src/data/reviewArtistIdentity';
 import catalogSeed from '../../src/data/festivalCatalogSeed.json';
 import { testPilots2027 } from '../../src/data/testPilots2027';
 import { FestivalPosterContext } from '../../src/data/festivalArtwork';
@@ -71,6 +76,12 @@ it('valida los 120 artistas de Alcatraz, sus URLs oficiales, cuatro días y cuat
   ]) expect(artists.find(artist => artist.name === name)?.url).toBe('https://www.alcatraz.be/en/bands/' + slug);
   expect([5, 6, 7, 8].map(day => artists.filter(artist => artist.programme?.date === '2027-08-0' + day).length)).toEqual([14, 35, 36, 35]);
   expect(new Set(artists.map(artist => artist.programme?.stage)).size).toBe(4);
+  expect(artists.every(artist => artist.profile?.country && artist.profile?.genre && artist.profile?.imageUrl)).toBe(true);
+  expect(artists.filter(artist => artist.profile?.youtubeUrl)).toHaveLength(119);
+  expect(artists.find(artist => artist.name === 'EUROPE')?.profile).toMatchObject({
+    country: 'Sweden', genre: 'HARD ROCK', imageUrl: 'https://www.alcatraz.be/img/bands/europe.jpg',
+    youtubeUrl: 'https://www.youtube.com/watch?v=p-IOsjOJpnA',
+  });
   expect(artists.every(artist => artist.programme && !('start' in artist.programme) && !('end' in artist.programme))).toBe(true);
   expect(catalogEdition(alcatraz).days.flatMap(day => day.acts)).toHaveLength(0);
 });
@@ -152,4 +163,31 @@ it('uses the reviewed local poster and thumbnail for Rock Imperium, with an offi
   expect(container.querySelector('.af-spotlight-art img')?.getAttribute('src')).toBe(poster.image);
   expect(screen.getByRole('img', { name: /Cartel oficial/ }).getAttribute('src')).toBe(poster.image);
   expect(testPilots2027.media[alcatraz.id].poster.reviewCopy?.image).toContain('alcatraz-2027-review-poster');
+});
+it('completa 33 perfiles Rock Imperium en revision, sin cambiar referencias ni aceptar perfil remoto de cartel', () => {
+  const artists = getCatalogArtists(rockImperium)!;
+  expect(artists.every(artist => artist.profile?.country && artist.profile?.genre)).toBe(true);
+  expect(artists.every(artist => artist.url === rockImperium.posterLineup!.source)).toBe(true);
+  const remote = readFestivalCatalog({ version: 1, editions: [rockImperium] })!;
+  expect(getCatalogArtists(remote[0])!.every(artist => !artist.profile)).toBe(true);
+  expect(reviewedProfiles.rockImperium.every(detail => detail.evidence.length >= 1)).toBe(true);
+  expect(artists.find(a => a.name === 'Overkill')?.profile?.genre).toBe('Thrash metal');
+});
+
+it('vincula solo identidades con evidencia en el directorio de revision y preserva bloqueos y claves', () => {
+  const base = directoryRaw.artists as ArtistRecord[];
+  const normal = indexArtistDirectory(base);
+  const reviewed = withReviewIdentityLinks(base);
+  const overlay = indexArtistDirectory(reviewed);
+  expect(reviewedProfiles.identityReview).toHaveLength(42);
+  expect(reviewedProfiles.identityLinks).toHaveLength(20);
+  expect(reviewed).toHaveLength(base.length);
+  for (const link of reviewedProfiles.identityLinks) {
+    expect(normal.findAnnounced(link.name, link.url)).toBeUndefined();
+    expect(overlay.findAnnounced(link.name, link.url)?.id).toBe(link.artistId);
+    expect(overlay.findById(link.artistId)?.fields).toBe(normal.findById(link.artistId)?.fields);
+    expect(overlay.findById(link.artistId)?.locked).toBe(normal.findById(link.artistId)?.locked);
+  }
+  for (const pending of reviewedProfiles.identityReview.filter(item => item.status === 'pending'))
+    expect(overlay.findAnnounced(pending.name, pending.url)).toBeUndefined();
 });
