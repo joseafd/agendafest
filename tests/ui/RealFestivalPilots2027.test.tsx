@@ -62,6 +62,13 @@ it('valida los 120 artistas de Alcatraz, sus URLs oficiales, cuatro días y cuat
   const artists = getCatalogArtists(validated![1])!;
   expect(artists).toHaveLength(120);
   expect(new Set(artists.map(artist => artist.url)).size).toBe(120);
+  // Every source is the actual individual official URL, not a search-result annotation.
+  expect(artists.every(artist => /^https:\/\/www\.alcatraz\.be\/en\/bands\/[a-z0-9'&-]+$/.test(artist.url))).toBe(true);
+  for (const [name, slug] of [
+    ["MASTER'S HAMMER", "master's-hammer"],
+    ["BACHT'N DE VULLE MOANE", "bacht'n-de-vulle-moane"],
+    ["UNCLE ACID & THE DEADBEATS", "uncle-acid-&-the-deadbeats"],
+  ]) expect(artists.find(artist => artist.name === name)?.url).toBe('https://www.alcatraz.be/en/bands/' + slug);
   expect([5, 6, 7, 8].map(day => artists.filter(artist => artist.programme?.date === '2027-08-0' + day).length)).toEqual([14, 35, 36, 35]);
   expect(new Set(artists.map(artist => artist.programme?.stage)).size).toBe(4);
   expect(artists.every(artist => artist.programme && !('start' in artist.programme) && !('end' in artist.programme))).toBe(true);

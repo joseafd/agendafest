@@ -53,3 +53,31 @@ URL https://agendafest.app/, navegador escritorio 1363 × 936, versión JS `inde
 ## Verificación y límites
 
 Pruebas dirigidas locales de identidad y catálogo: 21/21; compilación correcta; control de paquetes 3/3, JavaScript inicial 232,43 kB. Pendiente CI integral de develop. Sin ejecución manual de monitores, sin catálogo generado editado, sin nueva publicación. No extender el enriquecimiento de perfiles por rutina; priorizar correcciones puntuales y volver a la navegación de los cuatro pilares.
+
+
+## Casos complementarios: auditoría de las bandas de Rock Imperium y Alcatraz (23/12/2026)
+
+Alcance: datos optativos de revisión de 2027, no el catálogo en producción. Se contrastó el snapshot con las fuentes oficiales de las ediciones y se buscó cada nombre y referencia exacta en los 769 registros de `artistProfiles.json` de develop; las colecciones gráficas y de enlaces examinadas coinciden por SHA con el remoto. La búsqueda normalizada sirve únicamente para proponer candidatos, no para establecer identidad. No se modifican perfiles generados, campos bloqueados, favoritos ni actuaciones históricas.
+
+| Indicador | Rock Imperium | Alcatraz | Total |
+|---|---:|---:|---:|
+| Apariciones anunciadas | 33 | 120 | 153 |
+| Día confirmado | 33 | 120 | 153 |
+| Escenario confirmado | 0 | 120 | 120 |
+| Inicio y fin confirmados | 0 | 0 | 0 |
+| URL individual oficial de festival (después de corrección) | 0 | 120 | 120 |
+| Identidad vinculada por referencia exacta | 0 | 0 | 0 |
+| Candidato nominal único en directorio | 14 | 24 | 38 |
+| Varios candidatos nominales | 4 | 0 | 4 |
+| Sin candidato nominal en directorio | 15 | 96 | 111 |
+| Perfil con origen, género, bio, foto, web o enlaces musicales integrado | 0 | 0 | 0 |
+
+**Programación.** Rock Imperium: 4/10/10/9 por día (1–4 julio), fuentes [cartel de promotora](https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg) y [anuncio](https://www.rockimperiumfestival.es/es/rock-imperium-festival-2027-cierra-su-cartel-y-anuncia-la-distribucion-por-dias/); [horarios pendientes](https://www.rockimperiumfestival.es/es/horarios/). No identificar como artista la plaza del concurso sin nombre. Alcatraz: 14/35/36/35 (5–8 agosto), contraste de las 120 entradas con [jueves](https://www.alcatraz.be/en/line-up/thursday), [viernes](https://www.alcatraz.be/en/line-up/friday), [sábado](https://www.alcatraz.be/en/line-up/saturday) y [domingo](https://www.alcatraz.be/en/line-up/sunday), sin diferencias. Escenarios: prison 29, swamp 31, helldorado 31, morgue 29. No hay duplicados internos por nombre normalizado y hay una coincidencia nominal cruzada (I Am Morbid); 153 apariciones no equivalen a 153 identidades. No fusionar por el nombre; preservar las dos selecciones de agenda.
+
+**Calidad del dato y fuentes.** Las 120 fichas individuales de Alcatraz se abrieron y se contrastaron con el día/escenario del snapshot; las 120 incluyen origen, género, apartado biográfico e imagen identificada; 119 ofrecen reproductor de YouTube (excepción: [John 5 and The Creatures featuring Wednesday 13](https://www.alcatraz.be/en/bands/john-5-and-the-creatures-featuring-wednesday-13)). Se verificó presencia en la página, no la descarga o reproducción de los medios ni todas las afirmaciones biográficas. Ejemplos: [Europe](https://www.alcatraz.be/en/bands/europe), [Split Dogs](https://www.alcatraz.be/en/bands/split-dogs) e [I Am Morbid](https://www.alcatraz.be/en/bands/i-am-morbid). La colección actual no aporta entradas por las referencias exactas de los dos pilotos, y la validación de imágenes oficiales aún no admite Alcatraz. Priorizar extracción de datos factuales y enlaces de las fichas oficiales, no copiar biografías completas; validar origen de medios y conservar bloqueos. Rock Imperium solo aporta cartel compartido revisado: no se localizaron fichas individuales en la página oficial de artistas consultada, por lo que requiere fuentes propias de los artistas o conciliación documentada.
+
+**Identidades.** Las 42 coincidencias nominales requieren verificación por fuente independiente. Entre las 38 de candidato único, 22 tienen algún campo existente y 16 no; seis de Rock Imperium tienen Spotify verificado en el directorio, pero la aparición nueva no se ha vinculado. Los cuatro casos con varias entradas son Evanescence, Paradise Lost, Bruce Dickinson y Metal Church. Prestar atención adicional a actuaciones especiales (tributos, John Bush celebrando canciones de Anthrax, John 5 con Wednesday 13): conservar rótulo y actuación anunciados, no unir con las bandas de referencia. Los 111 nombres sin candidato no implican 111 artistas nuevos comprobados; solo ausencia de coincidencia nominal en el directorio versionado. No se inicia enriquecimiento masivo en esta auditoría.
+
+**Incidencia corregida.** Tres URL del snapshot Alcatraz incluían un sufijo textual ajeno a la dirección. Corregidas con destinos confirmados por redirección oficial: [Master's Hammer](https://www.alcatraz.be/en/bands/master's-hammer), [Bacht'n De Vulle Moane](https://www.alcatraz.be/en/bands/bacht'n-de-vulle-moane) y [Uncle Acid & The Deadbeats](https://www.alcatraz.be/en/bands/uncle-acid-&-the-deadbeats). Prueba de regresión: las 120 URL deben tener exactamente la forma HTTPS del perfil individual sin anotaciones; comprobación explícita de los tres destinos. No se cambian otras referencias o campos; posibles selecciones de prueba antiguas con las URL erróneas podrían quedar no resueltas y no se modifica su almacenamiento automáticamente.
+
+**Verificación:** pruebas dirigidas 9/9, UI completa 216/216, PWA 6/6, arquitectura 2/2, compilación TypeScript/Vite y paquetes 4/4 (entrada 198,16 kB; exclusión de datos del piloto). CI anterior 51333408839 fallida; sigue bloqueo de publicación. No se ejecutan monitores, no se publica ni se declara superada la revisión visual pendiente. Siguiente propuesta: extracción incremental de país, hasta dos géneros, imagen oficial validada y enlace musical en Alcatraz; conciliación por evidencia en segundo paso; Rock Imperium por fuentes oficiales de cada artista.
