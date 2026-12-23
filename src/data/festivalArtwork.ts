@@ -17,6 +17,8 @@ export interface WatchedFestivalPoster {
   image: string;
   source: string;
   detectedOn: string;
+  /** Trusted bundled review assets; the remote feed parser never accepts this field. */
+  reviewCopy?: { image: string; small: string };
 }
 
 export const FestivalPosterContext = createContext<ReadonlyMap<string, WatchedFestivalPoster>>(new Map());
@@ -81,6 +83,7 @@ export function useFestivalArtworkCandidates(editionId: string, localPoster?: st
   if (watched && (watched.image === bundled?.image || watched.image === bundled?.original)) {
     chosen.push({ ...bundled, source: watched.source, kind: 'poster' });
   } else {
+    if (watched?.reviewCopy) chosen.push({ ...watched.reviewCopy, source: watched.source, kind: 'poster' });
     if (watched) chosen.push({ image: watched.image, source: watched.source, kind: 'poster' });
     if (bundled) chosen.push(bundled);
   }

@@ -1,6 +1,8 @@
 // Official programme snapshots for manual and automated regression tests only.
 // The module is loaded only with the explicit development query flag.
 import snapshot from './testPilots2027.json';
+import rockPoster from '../assets/rock-imperium-2027-review-poster.jpg';
+import rockThumb from '../assets/rock-imperium-2027-review-thumb.jpg';
 import type { FestivalEdition } from './festivalData';
 import type { WatchedFestivalPoster } from './festivalArtwork';
 import type { CatalogEntry } from '../services/festivalCatalog';
@@ -39,6 +41,7 @@ const media: Record<string, { logo: string; aftermovie: string; poster: WatchedF
     logo: 'https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/web_2027_logo_300.png',
     aftermovie: 'https://www.youtube.com/watch?v=KXAXFJZmaz0',
     poster: { editionId: rockImperium.id, image: snapshot.rockImperium.poster,
+      reviewCopy: { image: rockPoster, small: rockThumb },
       source: 'https://www.madnesslive.es/es/pagina/377-rock-imperium-festival-2027', detectedOn: '2026-12-23' },
   },
   [alcatraz.id]: {

@@ -3,6 +3,9 @@ import { afterEach, expect, it, vi } from 'vitest';
 import App from '../../src/App';
 import catalogSeed from '../../src/data/festivalCatalogSeed.json';
 import { testPilots2027 } from '../../src/data/testPilots2027';
+import { FestivalPosterContext } from '../../src/data/festivalArtwork';
+import { FestivalPosterArtwork } from '../../src/components/FestivalPosterArtwork';
+import { FestivalArtwork } from '../../src/components/FestivalArtwork';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
 import { PersonalAgenda } from '../../src/components/PersonalPillars';
 import { catalogEdition, getCatalogArtists, readFestivalCatalog } from '../../src/services/festivalCatalog';
@@ -106,7 +109,7 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   fireEvent.click(explorer().getByRole('button', { name: /^Rock Imperium Festival/i }));
   expect(await screen.findByRole('heading', { name: /^Rock Imperium Festival/i })).toBeTruthy();
   expect(within(screen.getByRole('heading', { name: /^Rock Imperium Festival/i })).getByRole('img').getAttribute('src')).toBe(testPilots2027.media[rockImperium.id].logo);
-  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Rock Imperium Festival 2027/i }).some(img => img.getAttribute('src') === testPilots2027.media[rockImperium.id].poster.image)).toBe(true);
+  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Rock Imperium Festival 2027/i }).some(img => img.getAttribute('src') === testPilots2027.media[rockImperium.id].poster.reviewCopy?.image)).toBe(true);
   expect(screen.getByRole('link', { name: 'Ver aftermovie oficial 2026' }).getAttribute('href')).toBe(testPilots2027.media[rockImperium.id].aftermovie);
   fireEvent.click(screen.getByRole('button', { name: /Volver a festivales/i }));
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Alcatraz' } });
@@ -125,4 +128,21 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   expect(explorer().queryByRole('button', { name: /^Alcatraz Open Air/i })).toBeNull();
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Rock Imperium' } });
   expect(explorer().queryByRole('button', { name: /^Rock Imperium Festival/i })).toBeNull();
+});
+
+it('uses the reviewed local poster and thumbnail for Rock Imperium, with an official remote fallback', () => {
+  const poster = testPilots2027.media[rockImperium.id].poster;
+  const { container } = render(<FestivalPosterContext.Provider value={new Map([[rockImperium.id, poster]])}>
+    <FestivalPosterArtwork festival={{ edicionId: rockImperium.id, cartel: '' }} />
+    <FestivalArtwork editionId={rockImperium.id} name={rockImperium.name} year={2027} language="es" viewer />
+  </FestivalPosterContext.Provider>);
+  const thumb = container.querySelector('.af-spotlight-art img')!;
+  expect(thumb.getAttribute('src')).toBe(poster.reviewCopy?.small);
+  const detail = screen.getByRole('img', { name: /Cartel oficial/ });
+  expect(detail.getAttribute('src')).toBe(poster.reviewCopy?.image);
+  fireEvent.error(thumb);
+  fireEvent.error(detail);
+  expect(container.querySelector('.af-spotlight-art img')?.getAttribute('src')).toBe(poster.image);
+  expect(screen.getByRole('img', { name: /Cartel oficial/ }).getAttribute('src')).toBe(poster.image);
+  expect(testPilots2027.media[alcatraz.id].poster.reviewCopy).toBeUndefined();
 });
