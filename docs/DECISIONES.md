@@ -149,6 +149,10 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 ---
 
+38. **Sustitución de Kobe por Rock Imperium como caso complementario** — *23 de diciembre de 2026; desarrollo de revisión.* Mantener Alcatraz y sustituir Kobe por Rock Imperium 2027 a petición del usuario. Trabajar con programación parcial confirmada sin horas ni escenarios inventados; no ampliar el catálogo definitivo ni activar monitores. La validación de horarios reales se realizará con otra fuente cuando estén disponibles.
+
+39. **Aplazamiento temporal de la incidencia Cheerio/domutils** — *23 de diciembre de 2026; aprobado para desarrollo, publicación bloqueada.* No forzar versiones incompatibles ni alterar controles. Revisar semanalmente en el seguimiento ordinario y resolver mediante una versión estable compatible, auditoría limpia y regresión integral antes de plantear publicación; no automatizar la revisión sin autorización.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

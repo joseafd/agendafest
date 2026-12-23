@@ -213,7 +213,7 @@ export default function App() {
       <AgendaReconciler editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
-        {testPilots && <p role="status" style={{ textAlign: "center" }}>Datos de prueba · Kobe y Alcatraz 2027 · 22/12/2026</p>}
+        {testPilots && <p role="status" style={{ textAlign: "center" }}>{testPilots.label}</p>}
         <div className="af-shell-view" hidden={Boolean(page)}>
           <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={reviewCatalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
             language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>

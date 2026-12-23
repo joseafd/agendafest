@@ -1,778 +1,142 @@
 {
   "reviewedOn": "2026-12-22",
-  "kobe": {
-    "source": "https://rrckobe.com/timetable",
-    "timeZone": "Asia/Tokyo",
-    "slots": [
+  "rockImperium": {
+    "source": "https://www.rockimperiumfestival.es/es/artistas/",
+    "poster": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+    "reviewedOn": "2026-12-23",
+    "timeZone": "Europe/Madrid",
+    "artists": [
       {
-        "date": "2027-01-09",
-        "start": "13:00",
-        "end": "13:30",
-        "stage": "VARIT.",
-        "name": "肉球ポコポコ団"
+        "name": "Marilyn Manson",
+        "date": "2027-07-01"
       },
       {
-        "date": "2027-01-09",
-        "start": "14:00",
-        "end": "14:30",
-        "stage": "VARIT.",
-        "name": "GASOLINE"
+        "name": "Lord of the Lost",
+        "date": "2027-07-01"
       },
       {
-        "date": "2027-01-09",
-        "start": "15:00",
-        "end": "15:30",
-        "stage": "VARIT.",
-        "name": "首振りDolls"
+        "name": "Sôber",
+        "date": "2027-07-01"
       },
       {
-        "date": "2027-01-09",
-        "start": "16:00",
-        "end": "16:30",
-        "stage": "VARIT.",
-        "name": "フー・ドゥ・ユー・ラブ"
+        "name": "Killus",
+        "date": "2027-07-01"
       },
       {
-        "date": "2027-01-09",
-        "start": "17:00",
-        "end": "17:30",
-        "stage": "VARIT.",
-        "name": "マリ"
+        "name": "Evanescence",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "18:00",
-        "end": "18:30",
-        "stage": "VARIT.",
-        "name": "STANCE PUNKS"
+        "name": "Motionless in White",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "19:00",
-        "end": "19:30",
-        "stage": "VARIT.",
-        "name": "少年ナイフ"
+        "name": "Paradise Lost",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "20:00",
-        "end": "20:30",
-        "stage": "VARIT.",
-        "name": "hotspring"
+        "name": "Alcest",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "21:15",
-        "end": "21:45",
-        "stage": "VARIT.",
-        "name": "ギターウルフ"
+        "name": "Igorrr",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "13:30",
-        "end": "14:00",
-        "stage": "Starting Over",
-        "name": "ザ・キーチェックス"
+        "name": "Myrath",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "14:30",
-        "end": "15:00",
-        "stage": "Starting Over",
-        "name": "KOTARO HIMENO & THE FUJIWARA BAND"
+        "name": "Cryptopsy",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "15:30",
-        "end": "16:00",
-        "stage": "Starting Over",
-        "name": "The April Fools"
+        "name": "Celtian",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "16:30",
-        "end": "17:00",
-        "stage": "Starting Over",
-        "name": "ボタン"
+        "name": "Ignea",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "17:30",
-        "end": "18:00",
-        "stage": "Starting Over",
-        "name": "寝たふりナッパーズ"
+        "name": "Lex Lüger",
+        "date": "2027-07-02"
       },
       {
-        "date": "2027-01-09",
-        "start": "18:30",
-        "end": "19:00",
-        "stage": "Starting Over",
-        "name": "THE LOVES"
+        "name": "Bruce Dickinson",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "19:30",
-        "end": "20:00",
-        "stage": "Starting Over",
-        "name": "ふむふむズ"
+        "name": "Accept",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "20:30",
-        "end": "21:00",
-        "stage": "Starting Over",
-        "name": "THEこうがんず"
+        "name": "Overkill",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "13:15",
-        "end": "13:45",
-        "stage": "RINKAITEN",
-        "name": "ザ・あどばん"
+        "name": "Mayhem",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "14:15",
-        "end": "14:45",
-        "stage": "RINKAITEN",
-        "name": "危機一撥"
+        "name": "I Am Morbid",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "15:15",
-        "end": "15:45",
-        "stage": "RINKAITEN",
-        "name": "Muddy Jackets"
+        "name": "Calva Louise",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "16:15",
-        "end": "16:45",
-        "stage": "RINKAITEN",
-        "name": "THE STEPHANIES"
+        "name": "Metal Church",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "17:15",
-        "end": "17:45",
-        "stage": "RINKAITEN",
-        "name": "SUPERNOW"
+        "name": "GWAR",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "18:15",
-        "end": "18:45",
-        "stage": "RINKAITEN",
-        "name": "流血ブリザード"
+        "name": "Broken by the Scream",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "19:15",
-        "end": "19:45",
-        "stage": "RINKAITEN",
-        "name": "イヌガヨ"
+        "name": "Órbita Kadáver",
+        "date": "2027-07-03"
       },
       {
-        "date": "2027-01-09",
-        "start": "20:15",
-        "end": "20:45",
-        "stage": "RINKAITEN",
-        "name": "THE S.O.S"
+        "name": "Helloween",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "13:30",
-        "end": "14:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "(The) SEGARE KIDS"
+        "name": "Edguy",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "14:30",
-        "end": "15:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "YAPOOL"
+        "name": "Children of Bodom",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "15:30",
-        "end": "16:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "千年メモリーズ"
+        "name": "Fear Factory",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "16:30",
-        "end": "17:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "KiNGONS"
+        "name": "Erik Grönwall",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "17:30",
-        "end": "18:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "キノコホテル"
+        "name": "British Lion",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "18:30",
-        "end": "19:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "climbgrow"
+        "name": "Steve 'n' Seagulls",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "19:30",
-        "end": "20:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "JOHNNY PANDORA"
+        "name": "Scar Symmetry",
+        "date": "2027-07-04"
       },
       {
-        "date": "2027-01-09",
-        "start": "20:45",
-        "end": "21:15",
-        "stage": "CHICKEN GEORGE",
-        "name": "THE NEATBEATS"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "13:45",
-        "end": "14:15",
-        "stage": "THE CASTLE",
-        "name": "50/50's"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "14:45",
-        "end": "15:15",
-        "stage": "THE CASTLE",
-        "name": "秘密のコペカチータとザ・チャンス神戸支店"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "15:45",
-        "end": "16:15",
-        "stage": "THE CASTLE",
-        "name": "THE PRIVATES"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "16:45",
-        "end": "17:15",
-        "stage": "THE CASTLE",
-        "name": "古山菜の花と、もののけ音楽団"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "17:45",
-        "end": "18:15",
-        "stage": "THE CASTLE",
-        "name": "333"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "18:45",
-        "end": "19:15",
-        "stage": "THE CASTLE",
-        "name": "IGUWANNAS"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "19:45",
-        "end": "20:15",
-        "stage": "THE CASTLE",
-        "name": "アサオカ01&A.ランチ"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "13:15",
-        "end": "13:45",
-        "stage": "D×Q",
-        "name": "Dirty Rogues"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "14:15",
-        "end": "14:45",
-        "stage": "D×Q",
-        "name": "ザ・ヒーローズ"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "15:15",
-        "end": "15:45",
-        "stage": "D×Q",
-        "name": "モテギスミスバンド"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "16:15",
-        "end": "16:45",
-        "stage": "D×Q",
-        "name": "くっつくパピー"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "17:15",
-        "end": "17:45",
-        "stage": "D×Q",
-        "name": "アシスタンツ"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "18:15",
-        "end": "18:45",
-        "stage": "D×Q",
-        "name": "YELLOW STUDS"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "19:15",
-        "end": "19:45",
-        "stage": "D×Q",
-        "name": "ADDICTION"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "20:15",
-        "end": "20:45",
-        "stage": "D×Q",
-        "name": "THE BLACK DOLPHINS"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "13:45",
-        "end": "14:15",
-        "stage": "BLUE PORT",
-        "name": "THE BAMBOO SPIRITS CLUB"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "14:45",
-        "end": "15:15",
-        "stage": "BLUE PORT",
-        "name": "THE BARIUM PILLZ"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "15:45",
-        "end": "16:15",
-        "stage": "BLUE PORT",
-        "name": "The Dahlia"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "16:45",
-        "end": "17:15",
-        "stage": "BLUE PORT",
-        "name": "The Dilong"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "17:45",
-        "end": "18:15",
-        "stage": "BLUE PORT",
-        "name": "THE抱きしめるズ"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "18:45",
-        "end": "19:15",
-        "stage": "BLUE PORT",
-        "name": "Glimpse Group"
-      },
-      {
-        "date": "2027-01-09",
-        "start": "19:45",
-        "end": "20:15",
-        "stage": "BLUE PORT",
-        "name": "Akabane Vulgars on Strong Bypass"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:00",
-        "end": "13:30",
-        "stage": "VARIT.",
-        "name": "SCOOBIE DO"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:00",
-        "end": "14:30",
-        "stage": "VARIT.",
-        "name": "UNCLE JOHN"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:00",
-        "end": "15:30",
-        "stage": "VARIT.",
-        "name": "暴動クラブ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:00",
-        "end": "16:30",
-        "stage": "VARIT.",
-        "name": "KING BROTHERS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:00",
-        "end": "17:30",
-        "stage": "VARIT.",
-        "name": "タバタヒナ with V-JUG"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:00",
-        "end": "18:30",
-        "stage": "VARIT.",
-        "name": "フーテン族"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:00",
-        "end": "19:30",
-        "stage": "VARIT.",
-        "name": "オーサカ＝モノレール"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "20:00",
-        "end": "20:30",
-        "stage": "VARIT.",
-        "name": "the myeahns"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "21:15",
-        "end": "21:45",
-        "stage": "VARIT.",
-        "name": "THE NUGGETS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:30",
-        "end": "14:00",
-        "stage": "Starting Over",
-        "name": "The PARIS, TEXAS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:30",
-        "end": "15:00",
-        "stage": "Starting Over",
-        "name": "B.I.B.S."
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:30",
-        "end": "16:00",
-        "stage": "Starting Over",
-        "name": "チャーリーニーシオ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:30",
-        "end": "17:00",
-        "stage": "Starting Over",
-        "name": "TOM-ATOM"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:30",
-        "end": "18:00",
-        "stage": "Starting Over",
-        "name": "FRUITSinJELLY"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:30",
-        "end": "19:00",
-        "stage": "Starting Over",
-        "name": "YEH!YEH!S"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:30",
-        "end": "20:00",
-        "stage": "Starting Over",
-        "name": "ブリキノコインズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "20:30",
-        "end": "21:00",
-        "stage": "Starting Over",
-        "name": "THE CLOCKWISE"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:15",
-        "end": "13:45",
-        "stage": "RINKAITEN",
-        "name": "サテライト"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:15",
-        "end": "14:45",
-        "stage": "RINKAITEN",
-        "name": "モンスターロシモフ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:15",
-        "end": "15:45",
-        "stage": "RINKAITEN",
-        "name": "ザ・サイクロンズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:15",
-        "end": "16:45",
-        "stage": "RINKAITEN",
-        "name": "ザ・キャプテンズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:15",
-        "end": "17:45",
-        "stage": "RINKAITEN",
-        "name": "ザ・ビートモーターズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:15",
-        "end": "18:45",
-        "stage": "RINKAITEN",
-        "name": "THE LET'S GO's"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:15",
-        "end": "19:45",
-        "stage": "RINKAITEN",
-        "name": "Mr. ワリコメッツ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "20:15",
-        "end": "20:45",
-        "stage": "RINKAITEN",
-        "name": "騒音寺"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:30",
-        "end": "14:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "ザ50回転ズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:30",
-        "end": "15:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "忘れてモーテルズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:30",
-        "end": "16:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "蟹光船"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:30",
-        "end": "17:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "フラワーカンパニーズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:30",
-        "end": "18:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "THE BOHEMIANS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:30",
-        "end": "19:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "ムステインズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:30",
-        "end": "20:00",
-        "stage": "CHICKEN GEORGE",
-        "name": "セックスマシーン!!"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "20:45",
-        "end": "21:15",
-        "stage": "CHICKEN GEORGE",
-        "name": "THE NEATBEATS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:45",
-        "end": "14:15",
-        "stage": "THE CASTLE",
-        "name": "the Tiger"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:45",
-        "end": "15:15",
-        "stage": "THE CASTLE",
-        "name": "the imitation hearts"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:45",
-        "end": "16:15",
-        "stage": "THE CASTLE",
-        "name": "EMILAND"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:45",
-        "end": "17:15",
-        "stage": "THE CASTLE",
-        "name": "猫の手は借りたい"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:45",
-        "end": "18:15",
-        "stage": "THE CASTLE",
-        "name": "ROCKIN' ICHIRO AND BOOGIE WOOGIE SWING BOYS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:45",
-        "end": "19:15",
-        "stage": "THE CASTLE",
-        "name": "The howlin' dogs"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:45",
-        "end": "20:15",
-        "stage": "THE CASTLE",
-        "name": "鮫肌尻子とダイナマイト"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:15",
-        "end": "13:45",
-        "stage": "D×Q",
-        "name": "メルティースマイル"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:15",
-        "end": "14:45",
-        "stage": "D×Q",
-        "name": "Wing-Stong"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:15",
-        "end": "15:45",
-        "stage": "D×Q",
-        "name": "タイガーリー"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:15",
-        "end": "16:45",
-        "stage": "D×Q",
-        "name": "The Muddies"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:15",
-        "end": "17:45",
-        "stage": "D×Q",
-        "name": "The Slumbers"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:15",
-        "end": "18:45",
-        "stage": "D×Q",
-        "name": "アフターアワーズ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:15",
-        "end": "19:45",
-        "stage": "D×Q",
-        "name": "イカスタンジャケット"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "20:15",
-        "end": "20:45",
-        "stage": "D×Q",
-        "name": "オータムス"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "13:45",
-        "end": "14:15",
-        "stage": "BLUE PORT",
-        "name": "みみみ食堂"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "14:45",
-        "end": "15:15",
-        "stage": "BLUE PORT",
-        "name": "HELLO THE LILAC"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "15:45",
-        "end": "16:15",
-        "stage": "BLUE PORT",
-        "name": "ネモトラボルタ"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "16:45",
-        "end": "17:15",
-        "stage": "BLUE PORT",
-        "name": "私の思い出"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "17:45",
-        "end": "18:15",
-        "stage": "BLUE PORT",
-        "name": "THE TAROS"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "18:45",
-        "end": "19:15",
-        "stage": "BLUE PORT",
-        "name": "Merg Lou"
-      },
-      {
-        "date": "2027-01-10",
-        "start": "19:45",
-        "end": "20:15",
-        "stage": "BLUE PORT",
-        "name": "まなつ"
+        "name": "Tierra Santa",
+        "date": "2027-07-04"
       }
     ]
   },

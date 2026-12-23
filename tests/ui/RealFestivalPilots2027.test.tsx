@@ -6,45 +6,55 @@ import { testPilots2027 } from '../../src/data/testPilots2027';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
 import { PersonalAgenda } from '../../src/components/PersonalPillars';
 import { catalogEdition, getCatalogArtists, readFestivalCatalog } from '../../src/services/festivalCatalog';
-import { findAgendaCandidates, validVenueAct } from '../../src/services/agendaReconciliation';
-import { indexArtistDirectory } from '../../src/services/artistDirectory';
-import { getActStartTime } from '../../src/services/favoriteReminders';
 import { readAnnouncedAgenda, toggleAgendaAppearance } from '../../src/services/agendaSelections';
 
-const [kobe, alcatraz] = testPilots2027.catalog;
-const edition = testPilots2027.editions[kobe.id];
-const acts = edition.days.flatMap(day => day.acts);
 
-it('conserva las 110 actuaciones reales, 109 nombres, siete recintos y la hora local japonesa', () => {
-  expect(edition.days.map(day => day.acts.length)).toEqual([55, 55]);
-  expect(edition.stages).toHaveLength(7);
-  expect(new Set(acts.map(act => act.band)).size).toBe(109);
-  expect(new Set(acts.map(act => act.id)).size).toBe(110);
-  expect(edition.days.every(day => day.acts.every(act => validVenueAct(act, day.id, edition)))).toBe(true);
-  expect(acts.some(act => /[\u3040-\u30ff\u3400-\u9fff]/u.test(act.band))).toBe(true);
-  expect(getActStartTime(acts[0], edition.config.dayEndHour, edition.config.timezone, edition.days[0].id).toISOString()).toBe('2027-01-09T04:00:00.000Z');
+const [rockImperium, alcatraz] = testPilots2027.catalog;
+
+it('conserva los 33 nombres de Rock Imperium, cuatro dias y ninguna hora o escenario inventado', () => {
+  const validated = readFestivalCatalog({ version: 1, editions: [rockImperium, alcatraz] });
+  expect(validated).not.toBeNull();
+  const artists = getCatalogArtists(validated![0])!;
+  expect(artists).toHaveLength(33);
+  expect(new Set(artists.map(artist => artist.name)).size).toBe(33);
+  expect([1, 2, 3, 4].map(day => artists.filter(artist => artist.programme?.date === '2027-07-0' + day).length)).toEqual([4, 10, 10, 9]);
+  expect(artists.every(artist => artist.sourceType === 'announcement' && artist.programme &&
+    !('stage' in artist.programme) && !('start' in artist.programme) && !('end' in artist.programme))).toBe(true);
+  expect(catalogEdition(rockImperium).days.flatMap(day => day.acts)).toHaveLength(0);
 });
 
-it('mantiene separados dos pases reales de THE NEATBEATS y no reconcilia automáticamente por nombre', () => {
-  const name = 'THE NEATBEATS';
-  const selection = { editionId: kobe.id, name, url: kobe.lineup, festival: kobe.name, savedAt: 0 };
-  const candidates = findAgendaCandidates(selection, edition, indexArtistDirectory([]));
-  expect(candidates.map(candidate => [candidate.day, candidate.act.start, candidate.verified])).toEqual([
-    ['2027-01-09', '20:45', false], ['2027-01-10', '20:45', false],
-  ]);
-  expect(candidates[0].act.id).not.toBe(candidates[1].act.id);
+it('permite filtrar Rock Imperium por dia sin atribuir escenarios', () => {
+  render(<CatalogFestivalPreview entry={rockImperium} config={catalogEdition(rockImperium).config} language="es" onBack={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
+  expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
+  fireEvent.change(panel.getByRole('combobox', { name: 'Día' }), { target: { value: '2027-07-03' } });
+  expect(panel.getByRole('button', { name: /^Bruce Dickinson/i })).toBeTruthy();
+  expect(panel.queryByRole('button', { name: /Evanescence/i })).toBeNull();
+  expect(panel.queryByRole('combobox', { name: 'Escenario' })).toBeNull();
 });
 
-it('muestra en Mi agenda el solape real de 15 minutos entre dos salas de Kobe', () => {
-  const first = acts.find(act => act.band === '肉球ポコポコ団')!;
-  const second = acts.find(act => act.band === 'ザ・あどばん')!;
-  localStorage.setItem('af_' + kobe.id + '_favorites', JSON.stringify([first.id, second.id]));
-  render(<PersonalAgenda editions={[edition]} active language="es" today="2026-12-22" onOpen={vi.fn()} onExplore={vi.fn()} />);
-  expect(screen.getByText('肉球ポコポコ団 / ザ・あどばん · 15 min')).toBeTruthy();
+it('mantiene selecciones distintas de un cartel compartido, sin enlaces horarios automaticos', () => {
+  const artists = getCatalogArtists(rockImperium)!;
+  for (const name of ['Bruce Dickinson', 'Evanescence']) {
+    const artist = artists.find(item => item.name === name)!;
+    toggleAgendaAppearance({ ...artist, editionId: rockImperium.id, festival: rockImperium.name });
+  }
+  expect(readAnnouncedAgenda()).toHaveLength(2);
+  expect(readAnnouncedAgenda().every(item => !item.link && !item.stage)).toBe(true);
+  expect(localStorage.getItem('af_' + rockImperium.id + '_favorites')).toBeNull();
+});
+
+it('rechaza una fuente de cartel no autorizada para Rock Imperium sin invalidar Alcatraz', () => {
+  const invalid = { ...rockImperium, posterLineup: { ...rockImperium.posterLineup!, source: 'https://example.com/poster.jpg' } };
+  const validated = readFestivalCatalog({ version: 1, editions: [invalid, alcatraz] });
+  expect(validated).not.toBeNull();
+  expect(getCatalogArtists(validated![0])).toBeUndefined();
+  expect(getCatalogArtists(validated![1])).toHaveLength(120);
 });
 
 it('valida los 120 artistas de Alcatraz, sus URLs oficiales, cuatro días y cuatro escenarios sin horas', () => {
-  const validated = readFestivalCatalog({ version: 1, editions: [kobe, alcatraz] });
+  const validated = readFestivalCatalog({ version: 1, editions: [rockImperium, alcatraz] });
   expect(validated).not.toBeNull();
   const artists = getCatalogArtists(validated![1])!;
   expect(artists).toHaveLength(120);
@@ -87,12 +97,14 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   vi.stubGlobal('fetch', vi.fn(async () => Response.json(catalogSeed)));
   window.history.replaceState({}, '', '/?pilotos2027=1');
   const view = render(<App />);
-  expect(await screen.findByText(/Datos de prueba.*Kobe y Alcatraz/)).toBeTruthy();
+  expect(await screen.findByText(/Datos de prueba.*Rock Imperium y Alcatraz/)).toBeTruthy();
   const explorer = () => within(screen.getByRole('region', { name: 'Explorar festivales' }));
   await screen.findByRole('region', { name: 'Explorar festivales' });
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Kobe' } });
-  fireEvent.click(explorer().getByRole('button', { name: /^ROCK'N'ROLL CIRCUS KOBE/i }));
-  expect(await screen.findByRole('heading', { name: /^ROCK'N'ROLL CIRCUS KOBE/i })).toBeTruthy();
+  expect(explorer().queryByRole('button', { name: /ROCK.N.ROLL CIRCUS KOBE/i })).toBeNull();
+  fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Rock Imperium' } });
+  fireEvent.click(explorer().getByRole('button', { name: /^Rock Imperium Festival/i }));
+  expect(await screen.findByRole('heading', { name: /^Rock Imperium Festival/i })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: /Volver a festivales/i }));
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Alcatraz' } });
   fireEvent.click(explorer().getByRole('button', { name: /^Alcatraz Open Air/i }));
@@ -101,7 +113,9 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   window.history.replaceState({}, '', '/');
   render(<App />);
   await screen.findByRole('region', { name: 'Explorar festivales' });
-  expect(screen.queryByText(/Datos de prueba.*Kobe y Alcatraz/)).toBeNull();
+  expect(screen.queryByText(/Datos de prueba.*Rock Imperium y Alcatraz/)).toBeNull();
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Alcatraz' } });
   expect(explorer().queryByRole('button', { name: /^Alcatraz Open Air/i })).toBeNull();
+  fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Rock Imperium' } });
+  expect(explorer().queryByRole('button', { name: /^Rock Imperium Festival/i })).toBeNull();
 });
