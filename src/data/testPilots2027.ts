@@ -2,6 +2,7 @@
 // The module is loaded only with the explicit development query flag.
 import snapshot from './testPilots2027.json';
 import type { FestivalEdition } from './festivalData';
+import type { WatchedFestivalPoster } from './festivalArtwork';
 import type { CatalogEntry } from '../services/festivalCatalog';
 
 const alcatrazId = 'alcatraz-open-air-2027';
@@ -31,4 +32,21 @@ const alcatraz: CatalogEntry = {
   })), updates: [] },
 };
 
-export const testPilots2027 = { label: 'Datos de prueba · Rock Imperium y Alcatraz 2027 · 23/12/2026', catalog: [rockImperium, alcatraz], editions: {} as Record<string, FestivalEdition> };
+// Media reviewed 23 December 2026. Keep these out of the production catalogue.
+// The official previous-edition video is an external link, not an autoplay clip.
+const media: Record<string, { logo: string; aftermovie: string; poster: WatchedFestivalPoster }> = {
+  [rockImperium.id]: {
+    logo: 'https://www.rockimperiumfestival.es/wp-content/uploads/2026/11/web_2027_logo_300.png',
+    aftermovie: 'https://www.youtube.com/watch?v=KXAXFJZmaz0',
+    poster: { editionId: rockImperium.id, image: snapshot.rockImperium.poster,
+      source: 'https://www.madnesslive.es/es/pagina/377-rock-imperium-festival-2027', detectedOn: '2026-12-23' },
+  },
+  [alcatraz.id]: {
+    logo: 'https://www.alcatraz.be/img/logo-navbar.svg',
+    aftermovie: 'https://www.youtube.com/watch?v=2rmOQsZ1trs',
+    poster: { editionId: alcatraz.id, image: 'https://www.alcatraz.be/img/poster.jpg',
+      source: 'https://www.alcatraz.be/en/line-up/poster', detectedOn: '2026-12-23' },
+  },
+};
+
+export const testPilots2027 = { media, label: 'Datos de prueba · Rock Imperium y Alcatraz 2027 · 23/12/2026', catalog: [rockImperium, alcatraz], editions: {} as Record<string, FestivalEdition> };

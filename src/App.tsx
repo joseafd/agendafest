@@ -60,6 +60,9 @@ export default function App() {
   const [posters, setPosters] = useState(getInitialFestivalPosters);
   const [resurrectionWatch, setResurrectionWatch] = useState(getInitialResurrectionWatch);
   const [testPilots, setTestPilots] = useState<Awaited<ReturnType<typeof loadTestPilots>>>(null);
+  const reviewPosters = useMemo(() => testPilots
+    ? new Map([...posters, ...Object.values(testPilots.media).map(({ poster }) => [poster.editionId, poster] as const)])
+    : posters, [posters, testPilots]);
   const reviewCatalog = useMemo(() => testPilots
     ? [...catalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
     : catalog, [catalog, testPilots]);
@@ -209,7 +212,7 @@ export default function App() {
   }
 
   const showPage = (page: ReactNode) => (
-    <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
+    <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={reviewPosters}>
       <AgendaReconciler editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
@@ -231,7 +234,7 @@ export default function App() {
   const selectedEdition = allEditions[selectedEditionId];
   const catalogEntry = !agendaFestData[selectedEditionId] && reviewCatalog.find(entry => entry.id === selectedEditionId);
   if (catalogEntry) {
-    return showPage(<CatalogFestivalPreview key={selectedEditionId} entry={catalogEntry} config={selectedEdition.config} language={language}
+    return showPage(<CatalogFestivalPreview key={selectedEditionId} entry={catalogEntry} config={selectedEdition.config} language={language} reviewMedia={testPilots?.media[selectedEditionId]}
       catalogStatus={catalogStatus} onRetryCatalog={() => { setCatalogStatus('loading'); setCatalogAttempt(attempt => attempt + 1); }}
       editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
   }

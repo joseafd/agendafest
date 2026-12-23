@@ -105,10 +105,17 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Rock Imperium' } });
   fireEvent.click(explorer().getByRole('button', { name: /^Rock Imperium Festival/i }));
   expect(await screen.findByRole('heading', { name: /^Rock Imperium Festival/i })).toBeTruthy();
+  expect(within(screen.getByRole('heading', { name: /^Rock Imperium Festival/i })).getByRole('img').getAttribute('src')).toBe(testPilots2027.media[rockImperium.id].logo);
+  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Rock Imperium Festival 2027/i }).some(img => img.getAttribute('src') === testPilots2027.media[rockImperium.id].poster.image)).toBe(true);
+  expect(screen.getByRole('link', { name: 'Ver aftermovie oficial 2026' }).getAttribute('href')).toBe(testPilots2027.media[rockImperium.id].aftermovie);
   fireEvent.click(screen.getByRole('button', { name: /Volver a festivales/i }));
   fireEvent.change(explorer().getByRole('searchbox'), { target: { value: 'Alcatraz' } });
   fireEvent.click(explorer().getByRole('button', { name: /^Alcatraz Open Air/i }));
   expect(await screen.findByRole('heading', { name: 'Alcatraz Open Air' })).toBeTruthy();
+  expect(within(screen.getByRole('heading', { name: 'Alcatraz Open Air' })).getByRole('img').getAttribute('src')).toBe(testPilots2027.media[alcatraz.id].logo);
+  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Alcatraz Open Air 2027/i }).some(img => img.getAttribute('src') === 'https://www.alcatraz.be/img/poster.jpg')).toBe(true);
+  expect(screen.getByRole('link', { name: 'Ver aftermovie oficial 2026' }).getAttribute('href')).toBe(testPilots2027.media[alcatraz.id].aftermovie);
+  expect(document.querySelector('.af-edition-hero video')).toBeNull();
   view.unmount();
   window.history.replaceState({}, '', '/');
   render(<App />);

@@ -52,6 +52,9 @@ test('los datos de revisión de Rock Imperium y Alcatraz no se incluyen en produ
     assert.ok(!source.includes('rock-n-roll-circus-kobe-2027'), file);
     assert.ok(!source.includes('Rock Imperium y Alcatraz 2027'), file);
     assert.ok(!source.includes('rockImperium:'), file);
+    assert.ok(!source.includes('https://www.alcatraz.be/img/poster.jpg'), file);
+    assert.ok(!source.includes('KXAXFJZmaz0'), file);
+    assert.ok(!source.includes('2rmOQsZ1trs'), file);
     assert.ok(!source.includes('alcatraz-open-air-2027'), file);
     assert.ok(!source.includes('https://rrckobe.com/timetable'), file);
   }
