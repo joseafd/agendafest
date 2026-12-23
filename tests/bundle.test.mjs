@@ -47,7 +47,7 @@ test('los clips de festival son ligeros y no se precargan desde la portada', asy
 test('los datos de revisión de Rock Imperium y Alcatraz no se incluyen en producción', async () => {
   const assets = path.join(root, 'dist/assets');
   const files = await readdir(assets);
-  assert.ok(!files.some(file => file.startsWith('rock-imperium-2027-review-')), 'Pilot artwork must not be emitted in production');
+  assert.ok(!files.some(file => (/^(?:rock-imperium|alcatraz)-2027-review-/).test(file)), 'Pilot artwork must not be emitted in production');
   const jsFiles = files.filter(file => file.endsWith('.js'));
   for (const file of jsFiles) {
     const source = await readFile(path.join(assets, file), 'utf8');

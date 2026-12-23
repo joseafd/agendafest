@@ -3,6 +3,8 @@
 import snapshot from './testPilots2027.json';
 import rockPoster from '../assets/rock-imperium-2027-review-poster.jpg';
 import rockThumb from '../assets/rock-imperium-2027-review-thumb.jpg';
+import alcatrazPoster from '../assets/alcatraz-2027-review-poster.jpg';
+import alcatrazThumb from '../assets/alcatraz-2027-review-thumb.jpg';
 import type { FestivalEdition } from './festivalData';
 import type { WatchedFestivalPoster } from './festivalArtwork';
 import type { CatalogEntry } from '../services/festivalCatalog';
@@ -48,6 +50,7 @@ const media: Record<string, { logo: string; aftermovie: string; poster: WatchedF
     logo: 'https://www.alcatraz.be/img/logo-navbar.svg',
     aftermovie: 'https://www.youtube.com/watch?v=2rmOQsZ1trs',
     poster: { editionId: alcatraz.id, image: 'https://www.alcatraz.be/img/poster.jpg',
+      reviewCopy: { image: alcatrazPoster, small: alcatrazThumb },
       source: 'https://www.alcatraz.be/en/line-up/poster', detectedOn: '2026-12-23' },
   },
 };

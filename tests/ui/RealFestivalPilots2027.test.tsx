@@ -116,7 +116,7 @@ it('carga ambos festivales únicamente en el modo de revisión y abre sus fichas
   fireEvent.click(explorer().getByRole('button', { name: /^Alcatraz Open Air/i }));
   expect(await screen.findByRole('heading', { name: 'Alcatraz Open Air' })).toBeTruthy();
   expect(within(screen.getByRole('heading', { name: 'Alcatraz Open Air' })).getByRole('img').getAttribute('src')).toBe(testPilots2027.media[alcatraz.id].logo);
-  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Alcatraz Open Air 2027/i }).some(img => img.getAttribute('src') === 'https://www.alcatraz.be/img/poster.jpg')).toBe(true);
+  expect(screen.getAllByRole('img', { name: /Cartel oficial.*Alcatraz Open Air 2027/i }).some(img => img.getAttribute('src') === testPilots2027.media[alcatraz.id].poster.reviewCopy?.image)).toBe(true);
   expect(screen.getByRole('link', { name: 'Ver aftermovie oficial 2026' }).getAttribute('href')).toBe(testPilots2027.media[alcatraz.id].aftermovie);
   expect(document.querySelector('.af-edition-hero video')).toBeNull();
   view.unmount();
@@ -144,5 +144,5 @@ it('uses the reviewed local poster and thumbnail for Rock Imperium, with an offi
   fireEvent.error(detail);
   expect(container.querySelector('.af-spotlight-art img')?.getAttribute('src')).toBe(poster.image);
   expect(screen.getByRole('img', { name: /Cartel oficial/ }).getAttribute('src')).toBe(poster.image);
-  expect(testPilots2027.media[alcatraz.id].poster.reviewCopy).toBeUndefined();
+  expect(testPilots2027.media[alcatraz.id].poster.reviewCopy?.image).toContain('alcatraz-2027-review-poster');
 });
