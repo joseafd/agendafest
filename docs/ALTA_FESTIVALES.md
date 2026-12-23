@@ -18,6 +18,28 @@ En Studio (`npm run import-ui`), **Catálogo automático – Alta por URL** cons
 
 La prueba real ejecutada por el usuario el 24/12 obtuvo HTTP 200 para autenticación y para cinco IDs contrastados: Arch Enemy, Converge, Cryptopsy, Angelus Apatrida y A.A. Williams; tres imágenes devueltas por perfil. La prueba **no** acredita cobertura general ni permiso de uso público. La propuesta queda en memoria, no se escribe en Excel, directorio o catálogo, no se muestra aún en la app y no se transmite a GitHub al efectuar un alta. El siguiente paso es una revisión local de cobertura/incorporación, antes de habilitar persistencia o automatización pública, con la [modalidad de acceso](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers) y [atribución](https://developer.spotify.com/personal/documentation/web-api/reference/get-an-artist?library=true) verificadas. No se modifican los workflows ni se activan monitores.
 
+### Resultado de la recuperación real (24/12/2026)
+
+Lote ejecutado en el Windows del usuario sobre los diez carteles auditados, incluidas las dos ediciones de revisión: 793 peticiones, sin error ni diferidas. 210/939 apariciones con foto por ID acreditado, 665 con candidato nominal con foto (532 únicos entre los resultados devueltos y 133 con varios resultados), 55 sin candidato exacto, 1 candidato sin foto, 3 conflictos y 5 apariciones protegidas. La búsqueda limitada no demuestra unicidad global en Spotify. No se asignaron fotos ni se unieron identidades.
+
+Contraste con los 197 huecos de la auditoría efectiva (misma copia de cartel y directorio):
+
+| Edición | Sin foto previa | Candidato único con foto | Varios candidatos (alguno con foto) | Sin candidato fotográfico | Protegidas |
+|---|---:|---:|---:|---:|---:|
+| Leyendas del Rock | 53 | 36 | 14 | 3 | 0 |
+| Resurrection Fest | 59 | 44 | 9 | 6 | 0 |
+| Roadburn | 35 | 22 | 3 | 10 | 0 |
+| Z! Live | 21 | 12 | 7 | 2 | 0 |
+| Rock Imperium | 25 | 18 | 3 | 4 | 0 |
+| Copenhell | 1 | 1 | 0 | 0 | 0 |
+| Graspop | 1 | 0 | 0 | 0 | 1 |
+| Hellfest | 2 | 0 | 0 | 1 | 1 |
+| Wacken | 0 | 0 | 0 | 0 | 0 |
+| Alcatraz | 0 | 0 | 0 | 0 | 0 |
+| Total | 197 | 133 | 36 | 26 | 2 |
+
+Los 210 candidatos por ID acreditado ya tenían algún candidato de imagen previo: aportan una fuente homogénea, no nuevos huecos cubiertos. Si los 133 candidatos únicos son correctos, la cobertura potencial es 875/939 (93,2 %); con los otros 36 resueltos, 911/939 (97,0 %). Los dos huecos protegidos son las apariciones de Converge en Graspop y Hellfest; el marcador VERY SPECIAL GUEST no es una identidad confirmada. La búsqueda exacta no encuentra algunas variantes de nombre o actuaciones conjuntas, sin que eso pruebe que no existen en Spotify. No se han cargado ni comprobado visualmente todas las imágenes. Verificación del contraste: 6/6 pruebas dirigidas, sin cambio funcional. Informes y caché temporal en `importador/temp/` (ignorados por Git), sin credenciales ni datos de Spotify en el repositorio. La incorporación requiere validar las propuestas, mantener los bloqueos y confirmar la modalidad de uso público y la atribución.
+
 ## Informe reutilizable sin escritura ni red
 
 `auditFestivalIntake` y `auditAnnouncedIntake` en `src/services/festivalIntakeAudit.ts` utilizan el mismo directorio y resolución de fotografía de la cuadrícula. Devuelven recuentos, listas de campos pendientes y una cola `review` con los mínimos que requieren revisión (cartel, logo, entradas, recinto, novedades, imagen/logo, género y enlace musical). Biografía, foto, vídeo, web, fechas y escenarios se contabilizan aparte; la ausencia de horarios no impide mostrar un cartel confirmado. No acredita que una URL cargue, que el cartel sea exhaustivo ni que una ausencia equivalga a falta de publicación. `npm run audit:intake` audita los dos pilotos de revisión; admite además sendas copias locales de los JSON de estado de catálogo y Roadburn, sin ejecutar monitores. Resurrection se obtiene de la base y los cambios validados del catálogo. Por ejemplo en PowerShell:
