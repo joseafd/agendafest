@@ -44,9 +44,18 @@ function readAlcatrazReviewProfile(artist, $) {
   });
   const editionLabels = $('h5,h6,dt').filter((_, node) => identity($(node).text()) === 'alcatraz 2027');
   if (editionLabels.length !== 1) return;
-  const programme = clean(editionLabels.next().text()) || clean(editionLabels.parent().next().text());
+  // The live page includes a first-appearance badge and a hidden 00:00-00:00 placeholder.
+  // Ignore only these exact decorations; unexpected time/edition data still needs review.
+  function programmeText(element) {
+    const copy = element.clone();
+    copy.find('span.badge').filter((_, node) => identity($(node).text()) === 'first time').remove();
+    copy.find('span.d-none').filter((_, node) => clean($(node).text()) === '00:00-00:00').remove();
+    return clean(copy.text());
+  }
+  const programme = programmeText(editionLabels.next()) || programmeText(editionLabels.parent().next());
   const day = +artist.date.slice(-2);
-  if (!new RegExp('^(?:Thursday|Friday|Saturday|Sunday)\\s+August\\s+' + day + '\\s+' + artist.stage + '$', 'i').test(programme)) return;
+  const weekday = ['Thursday', 'Friday', 'Saturday', 'Sunday'][day - 5];
+  if (!new RegExp('^' + weekday + '\\s+August\\s+' + day + '\\s+' + artist.stage + '$', 'i').test(programme)) return;
   const images = new Set($('img[src]').map((_, node) => officialImage($(node).attr('src'), artist.url)).get().filter(Boolean));
   const videos = new Set($('iframe[src]').map((_, node) => {
     const link = classifyLink($(node).attr('src'), '', { root: origin });

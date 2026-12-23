@@ -49,3 +49,20 @@ test('every reviewed Alcatraz observation matches the exact stored roster', () =
     assert.deepEqual(normalizeObservation(artist, { ...artist, ...record.profile }), record.profile);
   }
 });
+
+test('reads the observed live Alcatraz markup without treating hidden placeholders as hours', () => {
+  const { load } = require('cheerio');
+  const { readAlcatrazReviewProfile } = require('../catalog-alcatraz-review');
+  const splitDogs = { name: 'SPLIT DOGS', url: 'https://www.alcatraz.be/en/bands/split-dogs', date: '2027-08-06', stage: 'helldorado' };
+  const programme = '<span class="badge badge-primary mr-1">FIRST TIME</span> Friday August 6 <span class="yellow d-none">00:00-00:00</span> <span class="orange">helldorado</span>';
+  const html = '<h1>Split Dogs</h1><h5>genre</h5><p>PUNK &#39;N ROLL</p><h5>country</h5><p>UK</p>' +
+    '<h5>ALCATRAZ 2027</h5><p>' + programme + '</p><img src="/img/bands/split-dogs.jpg">' +
+    '<iframe src="https://www.youtube.com/embed/8qznAoLlSfc?showinfo=0&amp;autohide=1"></iframe>';
+  const profile = readAlcatrazReviewProfile(splitDogs, load(html));
+  assert.deepEqual(profile, { country: 'UK', genre: "PUNK 'N ROLL", imageUrl: 'https://www.alcatraz.be/img/bands/split-dogs.jpg',
+    youtubeUrl: 'https://www.youtube.com/watch?v=8qznAoLlSfc' });
+  assert.equal(readAlcatrazReviewProfile(splitDogs, load(html.replace('Friday August 6', 'Saturday August 6'))), undefined);
+  assert.equal(readAlcatrazReviewProfile(splitDogs, load(html.replace('00:00-00:00', '18:00-19:00'))), undefined);
+  assert.equal(readAlcatrazReviewProfile(splitDogs, load(html.replace('d-none', 'visible'))), undefined);
+  assert.equal(readAlcatrazReviewProfile(splitDogs, load(html.replace('FIRST TIME', 'UNEXPECTED'))), undefined);
+});
