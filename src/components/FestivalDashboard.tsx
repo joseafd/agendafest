@@ -84,7 +84,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [days, edicionConfig]);
 
   // 1. App Navigation State
-  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup' | 'agenda-grid'>('home');
+  const [returnToAgendaGrid, setReturnToAgendaGrid] = useState(false);
   const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
   const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
@@ -609,7 +610,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
           onOpenSection={section => {
             if (!days.length) return false;
-            setActiveTab(section === 'bandas' ? 'lineup' : 'agenda');
+            setActiveTab(section === 'bandas' ? 'lineup' : 'agenda-grid');
             return true;
           }}
           savedNews={<NewsView embedded noticias={localNewsSorted}
@@ -628,7 +629,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       )}
 
       {/* VIEW 7: FESTIVAL LINE-UP */}
-      {activeTab === 'lineup' && (
+      {(activeTab === 'lineup' || activeTab === 'agenda-grid') && (
         <LineupView
           days={days}
           stages={edition.stages}
@@ -641,6 +642,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           festivalName={edicionConfig.visibleName}
           editionId={edicionConfig.edicionId}
           language={language}
+          agendaMode={activeTab === 'agenda-grid'}
+          onOpenTimetable={() => { setReturnToAgendaGrid(true); setOnlyFavorites(false); setActiveTab('agenda'); }}
         />
       )}
 
@@ -672,6 +675,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onSearchGlobalToggle={setSearchGlobal}
             language={language}
           />
+          {returnToAgendaGrid && <div className="af-festival-agenda af-agenda-programme-toolbar">
+            <button type="button" className="af-agenda-view-change" onClick={() => setActiveTab('agenda-grid')}>
+              {{ es: 'Vista de tarjetas', en: 'Card view', fr: 'Vue des cartes' }[language]}
+            </button>
+          </div>}
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
             {renderView()}

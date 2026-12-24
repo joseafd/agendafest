@@ -6,6 +6,25 @@ import { LineupView } from '../../src/components/LineupView';
 import { acts, days, stages } from './fixtures';
 
 describe('LINE-UP', () => {
+  it('muestra la agenda fotográfica con horario real, escenario y acceso a la vista horaria', () => {
+    const timetable = vi.fn();
+    const select = vi.fn();
+    render(<LineupView days={days} stages={stages} selectedDayId={days[0].id} onSelectDay={vi.fn()}
+      onSelectAct={select} favorites={[acts.alpha.id]} onToggleFavorite={vi.fn()} onBackToHome={vi.fn()}
+      festivalName="Festival de prueba" editionId="prueba-2026" language="es" agendaMode onOpenTimetable={timetable} />);
+    expect(screen.getByRole('heading', { name: 'Agenda' })).toBeTruthy();
+    const card = screen.getByRole('button', { name: /Alpha, 18:00/ });
+    const rows = [...card.querySelectorAll('.lineup-card-copy > span')];
+    expect(rows).toHaveLength(2);
+    expect(rows[0].textContent).toMatch(/18:00.*19:00/);
+    expect(rows[1].textContent).toBe('Principal');
+    expect(screen.getByRole('button', { name: 'Quitar actuación de Mi agenda: Alpha' }).getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Principal' }));
+    expect(screen.queryByText('Beta')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Vista de horarios' }));
+    expect(timetable).toHaveBeenCalledOnce();
+    expect(select).not.toHaveBeenCalled();
+  });
   it('cambia de día, restablece TODOS y muestra únicamente las actuaciones correctas', async () => {
     const user = userEvent.setup();
 

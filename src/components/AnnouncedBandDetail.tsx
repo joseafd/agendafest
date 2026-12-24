@@ -102,8 +102,8 @@ export interface BandListView {
 }
 export const initialBandListView: BandListView = { query: '', limit: pageSize, layout: 'grid', villageOnly: false };
 
-export function AnnouncedBandList({ artists, festival, editionId, language, status = 'ready', onRetry, view, onChangeView }: AnnouncedLineup & {
-  festival: string; editionId?: string; language: Language; view?: BandListView; onChangeView?: (next: BandListView) => void;
+export function AnnouncedBandList({ artists, festival, editionId, language, status = 'ready', onRetry, view, onChangeView, programmeView = false }: AnnouncedLineup & {
+  festival: string; editionId?: string; language: Language; view?: BandListView; onChangeView?: (next: BandListView) => void; programmeView?: boolean;
 }) {
   const titleId = useId();
   const labels = bandListCopy[language];
@@ -173,7 +173,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
             <button type="button" aria-haspopup="dialog" aria-description={pending || undefined} onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} reviewPhoto={candidate?.thumbnailUrl} />}
               <span className="af-catalog-artist-name"><span><span className="af-catalog-artist-title">{name}</span>
-                {(day || grid) && <small className="af-catalog-artist-area" data-pending={!day || undefined} aria-hidden={!day || undefined}>{day ?? agendaLabels[language].day}</small>}
+                {programmeView ? <small className="af-catalog-artist-area" data-pending="true">{agendaLabels[language].time}</small> : (day || grid) && <small className="af-catalog-artist-area" data-pending={!day || undefined} aria-hidden={!day || undefined}>{day ?? agendaLabels[language].day}</small>}
                 {(stage || grid) && <small className="af-catalog-artist-area" data-pending={!stage || undefined} aria-hidden={!stage || undefined}>{stage ?? agendaLabels[language].stage}</small>}
                 {artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>

@@ -36,10 +36,10 @@ it('permite filtrar Rock Imperium por dia sin atribuir escenarios', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
-  fireEvent.change(panel.getByRole('combobox', { name: 'Día' }), { target: { value: '2027-07-03' } });
+  fireEvent.click(panel.getByRole('button', { name: 'sábado, 3 de julio' }));
   expect(panel.getByRole('button', { name: /^Bruce Dickinson/i })).toBeTruthy();
   expect(panel.queryByRole('button', { name: /Evanescence/i })).toBeNull();
-  expect(panel.queryByRole('combobox', { name: 'Escenario' })).toBeNull();
+  expect(within(panel.getByRole('navigation', { name: 'Escenario' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Todos']);
 });
 
 it('mantiene selecciones distintas de un cartel compartido, sin enlaces horarios automaticos', () => {
@@ -91,8 +91,8 @@ it('permite explorar el día y escenario confirmado de Alcatraz sin crear horari
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
-  fireEvent.change(panel.getByRole('combobox', { name: 'Día' }), { target: { value: '2027-08-07' } });
-  fireEvent.change(panel.getByRole('combobox', { name: 'Escenario' }), { target: { value: 'prison' } });
+  fireEvent.click(panel.getByRole('button', { name: 'sábado, 7 de agosto' }));
+  fireEvent.click(within(panel.getByRole('navigation', { name: 'Escenario' })).getByRole('button', { name: 'Prison' }));
   expect(panel.getByRole('button', { name: /THE CULT.*prison/i })).toBeTruthy();
   expect(panel.queryByRole('button', { name: /EUROPE.*prison/i })).toBeNull();
 });

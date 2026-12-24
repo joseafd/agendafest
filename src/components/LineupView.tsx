@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
 import type { Language } from '../utils/translations';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 import { BandFollowToggle } from './BandFollowButton';
 import { useFollowedBands } from '../services/bandFollowing';
+import './FestivalAgenda.css';
 
 const agendaCopy = {
   es: ['Guardar actuación en Mi agenda', 'Quitar actuación de Mi agenda'],
@@ -25,6 +26,8 @@ interface LineupViewProps {
   festivalName: string;
   editionId?: string;
   language: Language;
+  agendaMode?: boolean;
+  onOpenTimetable?: () => void;
 }
 
 export const LineupView: React.FC<LineupViewProps> = ({
@@ -39,6 +42,8 @@ export const LineupView: React.FC<LineupViewProps> = ({
   festivalName,
   editionId,
   language,
+  agendaMode = false,
+  onOpenTimetable,
 }) => {
   const [selectedStage, setSelectedStage] = useState('ALL');
   const directory = useScheduledArtistDirectory();
@@ -78,14 +83,14 @@ export const LineupView: React.FC<LineupViewProps> = ({
   };
 
   return (
-    <div ref={scrollContainerRef} className="app-container animate-fade-in lineup-view">
+    <div ref={scrollContainerRef} className={`app-container animate-fade-in lineup-view${agendaMode ? ' af-festival-agenda' : ''}`}>
       <div className="lineup-sticky-shell">
         <header className="lineup-header">
           <button onClick={onBackToHome} aria-label="Volver al inicio" className="lineup-back btn-interactive">
             <ArrowLeft size={20} />
           </button>
           <div className="lineup-heading">
-            <h1>LINE-UP</h1>
+            <h1>{agendaMode ? { es: 'Agenda', en: 'Schedule', fr: 'Horaires' }[language] : 'LINE-UP'}</h1>
             <span>{festivalName}</span>
           </div>
           <div className="lineup-header-spacer" />
@@ -101,8 +106,8 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 className={active ? 'active' : ''}
                 aria-pressed={active}
               >
-                <strong>{day.weekdayEs || day.dayLabel}</strong>
-                <span>{day.dayLabel}</span>
+                <strong>{agendaMode ? new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.weekdayEs || day.dayLabel}</strong>
+                <span>{agendaMode ? new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.dayLabel}</span>
               </button>
             );
           })}
@@ -127,6 +132,11 @@ export const LineupView: React.FC<LineupViewProps> = ({
             </button>
           ))}
         </nav>
+        {agendaMode && onOpenTimetable && <div className="af-agenda-programme-toolbar">
+          <button type="button" className="af-agenda-view-change" onClick={onOpenTimetable}>
+            {{ es: 'Vista de horarios', en: 'Timetable view', fr: 'Vue des horaires' }[language]}
+          </button>
+        </div>}
       </div>
 
       <main className="lineup-grid" aria-live="polite">
@@ -147,9 +157,10 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
                 <span className="lineup-card-copy">
                   <strong>{visibleName}</strong>
-                  <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>
+                  {!agendaMode && <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>}
+                  {agendaMode && <span>{act.start} · {act.end}</span>}
                   <span className="lineup-card-stage">{act.stage}</span>
-                  <span>{act.start} · {act.end}</span>
+                  {!agendaMode && <span>{act.start} · {act.end}</span>}
                 </span>
               </button>
               {editionId && directory && <BandFollowToggle compact name={visibleName} directory={directory} language={language}
@@ -161,7 +172,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 aria-pressed={isFavorite}
                 aria-label={agendaLabel} title={agendaLabel}
               >
-                <img src="./icon.svg" alt="" aria-hidden="true" />
+                {agendaMode ? (isFavorite ? <CalendarCheck size={20} aria-hidden="true" /> : <CalendarPlus size={20} aria-hidden="true" />) : <img src="./icon.svg" alt="" aria-hidden="true" />}
               </button>
             </article>
           );

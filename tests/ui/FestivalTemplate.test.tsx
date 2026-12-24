@@ -82,6 +82,11 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
+  expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Vista de horarios' }));
+  expect(screen.getByRole('button', { name: 'Vista de tarjetas' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Vista de tarjetas' }));
+  expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual([saved]);
 });
 
@@ -146,7 +151,7 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(bands.getAllByRole('listitem')).toHaveLength(1);
 
     fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
-    const agenda = within(screen.getByRole('region', { name: 'Horarios no disponibles' }));
+    const agenda = within(screen.getByRole('region', { name: 'Programación por días' }));
     expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
     expect(screen.getByText('Todavía no tienes actuaciones guardadas en esta edición.')).toBeTruthy();

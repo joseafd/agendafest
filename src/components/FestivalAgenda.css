@@ -1,0 +1,110 @@
+/* Presentation of the official festival programme only. The personal agenda
+   and the Bands tab keep their independent styles. */
+.af-festival-agenda {
+  --agenda-canvas: #fbfcfc;
+  --agenda-surface: #eef6f5;
+  --agenda-petrol: #075e64;
+  --agenda-accent: #056762;
+  --agenda-mint: #2be1b9;
+  --agenda-ink: #16323a;
+  color: var(--agenda-ink);
+  background: var(--agenda-canvas);
+}
+.af-festival-agenda .lineup-sticky-shell { background: var(--agenda-canvas); }
+.af-festival-agenda .lineup-header {
+  background: var(--agenda-petrol);
+  color: white;
+  border-bottom: 0;
+  min-height: 72px;
+}
+.af-festival-agenda .lineup-heading h1,
+.af-festival-agenda .lineup-heading h2 {
+  color: #fff;
+  font: 800 1.15rem/1.2 var(--font-sans);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.af-festival-agenda .lineup-heading span { color: #e1f3ef; }
+.af-festival-agenda .lineup-day-tabs,
+.af-festival-agenda .lineup-stage-tabs {
+  background: var(--agenda-surface);
+  border-bottom: 1px solid #d3e2e0;
+  padding: 8px 10px;
+}
+.af-festival-agenda .lineup-day-tabs button,
+.af-festival-agenda .lineup-stage-tabs button {
+  min-height: 44px;
+  color: var(--agenda-ink);
+  font-weight: 750;
+}
+.af-festival-agenda .lineup-day-tabs button span { color: #465563; }
+.af-festival-agenda :is(.lineup-day-tabs, .lineup-stage-tabs) button[aria-pressed='true'] {
+  background: var(--agenda-accent);
+  color: white;
+}
+.af-festival-agenda .lineup-day-tabs button[aria-pressed='true'] span { color: white; }
+.af-festival-agenda button:focus-visible { outline: 2px solid var(--agenda-accent); outline-offset: -2px; }
+.af-festival-agenda .lineup-header button:focus-visible { outline-color: var(--agenda-mint); }
+.af-festival-agenda .lineup-grid { width: min(100%, 1280px); }
+.af-festival-agenda .lineup-card-open {
+  color: var(--agenda-ink);
+  padding-top: 54px;
+  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
+  overflow: hidden;
+}
+.af-festival-agenda .lineup-card-open .af-artist-card-media { border-radius: 0; }
+.af-festival-agenda .lineup-card-copy .lineup-card-stage { color: var(--agenda-ink); }
+.af-festival-agenda .lineup-card-copy strong,
+.af-festival-agenda .af-catalog-artist-title { font-weight: 800; font-size: clamp(.9rem, 2.3vw, 1.12rem); }
+.af-festival-agenda .lineup-favorite.active { border-color: var(--agenda-mint); box-shadow: 0 0 0 2px var(--agenda-mint); }
+.af-festival-agenda .lineup-favorite { color: white; }
+.af-festival-agenda .lineup-favorite.active { color: var(--agenda-mint); }
+.af-festival-agenda .lineup-empty { color: #465563; }
+.af-festival-agenda .af-agenda-view-change {
+  flex: none;
+  align-self: center;
+  min-height: 44px;
+  margin: 6px 10px;
+  padding: 8px 13px;
+  border: 1px solid #a7ccc5;
+  border-radius: 12px;
+  background: var(--agenda-surface);
+  color: var(--agenda-accent);
+  font: 700 .84rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.af-festival-agenda .af-agenda-programme-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  border-bottom: 1px solid #d3e2e0;
+  background: var(--agenda-canvas);
+}
+.af-festival-agenda .af-agenda-programme-note {
+  color: #465563;
+  padding: 8px 10px 0;
+  font-size: .82rem;
+}
+.af-festival-agenda.af-partial-programme .af-catalog-lineup {
+  padding: 6px 10px 12px;
+}
+.af-festival-agenda.af-partial-programme .af-catalog-lineup h2 { font-size: .92rem; color: #465563; }
+.af-festival-agenda.af-partial-programme .af-catalog-controls { margin-top: 6px; }
+.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li {
+  background: var(--agenda-surface);
+}
+.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li[data-card-actions='true'] {
+  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
+}
+.af-festival-agenda .af-catalog-artist-area { font-size: .82rem; }
+.af-edition-preview .af-agenda-edition-heading {
+  padding: 15px 12px;
+  margin: 8px 0 0;
+  border-radius: 14px 14px 0 0;
+  background: #075e64;
+  color: #fff;
+  text-align: center;
+  font: 800 clamp(1.05rem, 3vw, 1.45rem)/1.2 var(--font-sans);
+}
+@media (min-width: 680px) {
+  .af-festival-agenda .lineup-day-tabs { justify-content: safe center; }
+}

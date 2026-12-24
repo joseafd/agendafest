@@ -161,6 +161,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 42. **Plantilla visual uniforme de Bandas** - *24 de diciembre de 2026; corrección solicitada por el usuario.* Tomar Hellfest como referencia de las tarjetas de cuadrícula de todos los festivales sin distinguir según procedencia de la foto: controles de agenda y favorito dentro de las esquinas superiores, nombre, día y escenario en líneas independientes. Reservar un espacio común para controles y atribución sin superponerse a las imágenes candidatas de Spotify. Mostrar datos pendientes cuando no consten, respetar el contenido original y conservar las vistas de programas con horarios reales. No implica cambios en las identidades, el catálogo ni la planificación personal.
 
+43. **Agenda del festival: diseño fotográfico del verano con paleta vigente** - *24 de diciembre de 2026; corrección expresamente autorizada.* Recuperar la presentación del programa oficial con días y escenarios en filas horizontales, tarjetas fotográficas y controles en las esquinas, nombre, horario y escenario en líneas separadas. Adaptar los colores al diseño actual (petróleo, menta y superficies claras). En ediciones con horarios reales, conservar el planificador previo como vista alternativa; sin horas publicadas, indicar datos pendientes. No modificar Bandas ni Mi agenda personal; acordar posteriormente la distinción de ambas agendas. No implica publicación o cambios de datos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

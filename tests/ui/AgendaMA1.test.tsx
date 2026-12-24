@@ -33,8 +33,8 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   const follow = await screen.findByRole('button', { name: 'Seguir banda: Probe A' });
   fireEvent.click(follow);
   expect(readAnnouncedAgenda()).toHaveLength(1);
-  fireEvent.change(screen.getByRole('combobox', { name: 'Día' }), { target: { value: '__af_pending_day' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Probe B' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Día pendiente' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Probe B.*Horario pendiente/ }));
   const detail = within(screen.getByRole('dialog', { name: 'Probe B' }));
   fireEvent.click(detail.getByRole('button', { name: /^Guardar en Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(2);

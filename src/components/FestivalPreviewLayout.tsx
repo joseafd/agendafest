@@ -122,8 +122,8 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           {personal ? <section aria-label={agendaText.selected}>
             <AgendaStorageNotice language={language} />
             {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} /> : <p>{agendaText.empty}</p>}
-          </section> : programme && announcedLineup?.artists
-            ? <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
+          </section> : hasArtists && announcedLineup?.artists
+            ? <>{!programme && <p className="af-edition-subtitle">{text.pending}</p>}<PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} /></>
             : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
               <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
             </section>}
@@ -154,9 +154,9 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
 
   return <main className="af-programme-palette af-festival-preview af-edition-preview">
     <button className="af-text-button af-edition-back" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{text.back}</button>
-    <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
+    {section === 'agenda' ? <h1 className="af-agenda-edition-heading">{config.visibleName} · {config.year}</h1> : <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
       video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
-      onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />
+      onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />}
     <nav className="af-edition-tabs" aria-label={text.nav}>
       {sections.map((key, index) => <button key={key} type="button" aria-pressed={section === key}
         aria-controls={panelId} onClick={() => open(key)}>{text.sections[index]}</button>)}
