@@ -305,6 +305,15 @@
         <button class="btn" type="submit">Consultar festival</button>
       </form>
       <p id="catalogStatus" role="status" aria-live="polite"></p>
+      <details id="catalogIntakeReview" hidden open>
+        <summary>Completitud de la consulta de alta</summary>
+        <p>Datos comprobados en esta consulta. Lo pendiente puede existir en la aplicación o en una fuente todavía no revisada.</p>
+        <ul id="catalogIntakeFields"></ul>
+        <h3>Novedades oficiales</h3>
+        <p id="catalogNewsStatus"></p>
+        <ul id="catalogNewsItems"></ul>
+        <p><a id="catalogNewsArchive" target="_blank" rel="noopener noreferrer" hidden>Ver archivo oficial</a></p>
+      </details>
       <details id="catalogSpotifyReview" hidden>
         <summary>Revisar propuestas y excepciones de Spotify</summary>
         <ul id="catalogSpotifyResults"></ul>

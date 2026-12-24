@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { reviewSpotifyPhotos, selectPhotos } = require('../catalog-spotify-photos');
+const { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer } = require('../catalog-spotify-photos');
 const { getSpotifyArtistById, findSpotifyArtistCandidates } = require('../spotify');
 
 const a = 'A'.repeat(22), b = 'B'.repeat(22), c = 'C'.repeat(22);
@@ -95,6 +95,33 @@ test('search failure stops remaining calls and marks unsearched names as deferre
   });
   assert.deepEqual(report.searchCounts, { unavailable: 1, deferred: 1 });
   assert.equal(report.requests, 1);
+});
+
+test('Studio reviews more than 25 names, reuses the temporary cache and expires it without persisting', async () => {
+  let time = 0, calls = 0;
+  const reviewer = createSpotifyIntakeReviewer({ now: () => time, ttlMs: 100 });
+  const lineup = { id: 'large-2027', ...edition(Array.from({ length: 60 }, (_, i) => appearance('Band' + i))) };
+  const search = async name => { calls++; return [{ ...response(a), name }]; };
+  const first = await reviewer(lineup, [], { search });
+  assert.equal(first.requests, 60); assert.equal(first.searchCounts['candidate-photo'], 60);
+  const repeat = await reviewer(lineup, [], { search });
+  assert.equal(repeat.requests, 0); assert.equal(repeat.reused, 60); assert.equal(calls, 60);
+  assert.ok(repeat.results.every(row => !row.preferredPhoto));
+  time = 101;
+  assert.equal((await reviewer(lineup, [], { search })).requests, 60);
+});
+
+test('Studio retry after a transient failure continues from cached successes', async () => {
+  const reviewer = createSpotifyIntakeReviewer();
+  const lineup = { id: 'retry-2027', ...edition([appearance('Alpha'), appearance('Beta'), appearance('Gamma')]) };
+  const calls = [];
+  let fail = true;
+  const search = async name => { calls.push(name); if (fail && name === 'Beta') throw Error('temporary'); return []; };
+  assert.equal((await reviewer(lineup, [], { search })).stopped, true);
+  fail = false;
+  const result = await reviewer(lineup, [], { search });
+  assert.equal(result.stopped, false); assert.equal(result.requests, 2); assert.equal(result.reused, 1);
+  assert.deepEqual(calls, ['Alpha', 'Beta', 'Beta', 'Gamma']);
 });
 
 test('real API functions use fixed HTTPS endpoints, independently of mock AI mode', async () => {

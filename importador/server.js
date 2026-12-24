@@ -19,7 +19,8 @@ const {
 
 const { scrapeFestival } = require('./scraper');
 const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
-const { reviewSpotifyPhotos } = require('./catalog-spotify-photos');
+const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
+const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist } = require('./artist-directory');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
@@ -309,16 +310,18 @@ app.get('/api/status', requireAuth, (req, res) => {
 
 // The one-URL catalog does not write to Excel or touch verified artist links.
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   try {
-    const { edition, spotifyPhotoReview } = await previewFestivalIntake(req.body?.url, {
-      photoReview: isSpotifyConfigured() ? candidate => reviewSpotifyPhotos(candidate,
+    const { edition, spotifyPhotoReview, intakeReview } = await previewFestivalIntake(req.body?.url, {
+      checkCompleteness: true,
+      photoReview: isSpotifyConfigured() ? candidate => reviewIntakePhotos(candidate,
         readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists, { search: findSpotifyArtistCandidates }) : undefined,
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
+    return res.json({ edition, intakeReview, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }

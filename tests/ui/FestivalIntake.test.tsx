@@ -15,6 +15,7 @@ import { readFestivalCatalog } from '../../src/services/festivalCatalog';
 import { readFestivalNews } from '../../src/services/festivalNews';
 import { editionTicketPage, festivalHeroLogo, editionHeroVideo, watchedHeroVideo } from '../../src/data/festivalEditionPresentation';
 import { reviewedFestivalNews } from '../../src/data/reviewedFestivalNews';
+import { selectOfficialFestivalNews } from '../../src/components/FestivalNewsPanel';
 import { useFestivalArtworkCandidates } from '../../src/data/festivalArtwork';
 import { getResurrectionArtists, readResurrectionWatch } from '../../src/services/resurrectionLineup';
 import { readRoadburnFeed } from '../../src/services/roadburnFeed';
@@ -87,8 +88,9 @@ it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT)('audita las ediciones 2027 de
   const directory = indexArtistDirectory(review ? withReviewIdentityLinks(directoryRaw.artists as ArtistRecord[]) : directoryRaw.artists as ArtistRecord[]);
   const news = readFestivalNews(raw.news, entries!);
   const newsFor = (id: string) => {
-    const snapshot = news.get(id);
-    return snapshot ? { items: snapshot.items, archive: { title: '', url: snapshot.archive } } : reviewedFestivalNews(id, 'es');
+    const manual = reviewedFestivalNews(id, 'es');
+    const snapshot = selectOfficialFestivalNews(manual, news.get(id));
+    return snapshot ? { items: snapshot.items, archive: { title: '', url: snapshot.archive } } : manual;
   };
   const reports = entries!.filter(entry => entry.id.endsWith('-2027')).map(entry => {
     const artwork = renderHook(() => useFestivalArtworkCandidates(entry.id)).result.current;
@@ -122,6 +124,9 @@ it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT)('audita las ediciones 2027 de
     const coverage = reports.map(report => ({ festival: report.id, total: report.roster, previas: report.photos,
       candidatas: report.reviewPhotos.length, disponibles: report.photos + report.reviewPhotos.length, pendientes: report.missingAfterReview.length }));
     console.table(coverage);
+    console.table(reports.map(report => ({ festival: report.id, noticias: report.media.news, sinPais: report.missingCountry.length,
+      sinGenero: report.missingGenre.length, sinBio: report.missingBiography.length, sinEnlaceMusical: report.missingMusic.length,
+      sinVideo: report.missingVideo.length, sinWeb: report.missingWebsite.length, sinDia: report.missingDate.length, sinEscenario: report.missingStage.length })));
     for (const report of reports) if (report.missingAfterReview.length) console.log(`${report.id}: ${report.missingAfterReview.join(', ')}`);
     const totals = coverage.reduce((sum, row) => ({ total: sum.total + row.total, previas: sum.previas + row.previas,
       candidatas: sum.candidatas + row.candidatas, disponibles: sum.disponibles + row.disponibles, pendientes: sum.pendientes + row.pendientes }),

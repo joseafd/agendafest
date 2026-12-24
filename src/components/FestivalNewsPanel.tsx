@@ -24,7 +24,17 @@ function NewsPhoto({ image }: { image: string }) {
   return failed ? null : <img className="af-official-news-photo" src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
+/** A valid but older/partial monitor response must not conceal a complete,
+ * more recent manual source review. Prefer the monitor on equal dates. */
+export function selectOfficialFestivalNews(news?: FestivalNews, official?: OfficialFestivalNews) {
+  if (!official || !news?.reviewedOn || !news.archive || !news.items?.length) return official;
+  if (news.items.length >= official.items.length && news.reviewedOn > official.checkedAt.slice(0, 10)) return undefined;
+  if (news.items.length === 3 && official.items.length < 3) return undefined;
+  return official;
+}
+
 export function FestivalNewsPanel({ news, official, language }: { news?: FestivalNews; official?: OfficialFestivalNews; language: Language }) {
+  official = selectOfficialFestivalNews(news, official);
   const titleId = useId();
   const labels = copy[language];
   const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });

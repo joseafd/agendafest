@@ -26,7 +26,7 @@ function selectPhotos(response, id) {
   };
 }
 
-async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, limit = 25, deadlineMs = 45000 } = {}) {
+async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const sourceIndex = new Map(), verified = new Map(), explicit = new Map();
@@ -40,8 +40,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const id = spotifyArtistId(artist.profile?.spotifyUrl);
     if (id) add(explicit, id, normalizeArtistName(artist.name));
   }
-  const results = [], cache = new Map(), deadline = Date.now() + deadlineMs;
-  let requests = 0, stopped = false;
+  const results = [], deadline = Date.now() + deadlineMs;
+  let requests = 0, reused = 0, stopped = false;
   for (const artist of roster) {
     const url = artist.url ?? edition.posterLineup?.source;
     const item = { name: artist.name, url };
@@ -71,15 +71,17 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const backup = fallbackPhoto ? { fallbackPhoto } : {};
     if (!id) { finish('needs-identity', backup); continue; }
     if (!cache.has(id) && (stopped || requests >= limit || Date.now() >= deadline)) { finish('deferred', backup); continue; }
-    if (!cache.has(id)) {
+    if (cache.has(id)) reused++;
+    else {
       requests++;
       try {
         const response = await lookup(id);
         cache.set(id, response?.id === id ? { photos: selectPhotos(response, id) } : { conflict: true });
       } catch (error) {
-        cache.set(id, { failed: true });
         // Avoid repeated calls when authentication, network or rate limits fail.
         if (error.status !== 404) stopped = true;
+        else cache.set(id, { failed: true });
+        finish('unavailable', backup); continue;
       }
     }
     const found = cache.get(id);
@@ -91,14 +93,14 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   // Only after verified lookups, search unresolved names within the same
   // request budget. These are review links, never selected photographs.
   if (search) {
-    const suggestions = new Map();
     // Missing artwork first. A exhausted budget is not evidence that an artist
     // has no Spotify image. Count candidates separately from accredited photos.
     const unresolved = results.filter(result => result.status === 'needs-identity')
       .sort((a, b) => Number(!!a.fallbackPhoto) - Number(!!b.fallbackPhoto));
     for (const result of unresolved) {
       const key = normalizeArtistName(result.name);
-      if (!suggestions.has(key)) {
+      if (suggestions.has(key)) reused++;
+      else {
         if (stopped || requests >= limit || Date.now() >= deadline) { result.searchState = 'deferred'; continue; }
         requests++;
         try {
@@ -120,7 +122,31 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   for (const result of results) counts[result.status] = (counts[result.status] ?? 0) + 1;
   const searchCounts = {};
   for (const result of results) if (result.searchState) searchCounts[result.searchState] = (searchCounts[result.searchState] ?? 0) + 1;
-  return { total: roster.length, requests, counts, searchCounts, results };
+  return { total: roster.length, requests, reused, stopped, counts, searchCounts, results };
 }
 
-module.exports = { reviewSpotifyPhotos, selectPhotos };
+// Studio uses one bounded, in-memory review cache per edition. Unlike the
+// small diagnostic batch this covers the whole announced roster by default.
+// No name result establishes identity; a failed network request is not cached.
+function createSpotifyIntakeReviewer({ now = Date.now, ttlMs = 15 * 60 * 1000, deadlineMs = 180000 } = {}) {
+  const editions = new Map();
+  return async (edition, directory, options = {}) => {
+    const time = now();
+    for (const [key, state] of editions) if (time - state.createdAt >= ttlMs) editions.delete(key);
+    let state = editions.get(edition.id);
+    if (!state) {
+      if (editions.size >= 4) editions.delete(editions.keys().next().value);
+      state = { createdAt: time, cache: new Map(), suggestions: new Map(), busy: false };
+      editions.set(edition.id, state);
+    }
+    if (state.busy) return { unavailable: true, reason: 'busy' };
+    state.busy = true;
+    try {
+      const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
+      return await reviewSpotifyPhotos(edition, directory, { ...options, limit: Math.min(600, roster.length), deadlineMs,
+        cache: state.cache, suggestions: state.suggestions });
+    } finally { state.busy = false; }
+  };
+}
+
+module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer };
