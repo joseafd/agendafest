@@ -10,6 +10,7 @@ interface ThumbnailProps {
   src?: string;
   width?: number;
   height?: number;
+  reviewPhoto?: string;
 }
 
 export function LineupThumbnail(props: ThumbnailProps) {
@@ -35,7 +36,7 @@ export function LineupThumbnail(props: ThumbnailProps) {
   );
 }
 
-function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }: ThumbnailProps) {
+function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height, reviewPhoto }: ThumbnailProps) {
   const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; detailImageUrl?: string; logoUrl?: string }>();
   useEffect(() => {
     let active = true;
@@ -44,5 +45,5 @@ function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }
     }).catch(() => { if (active) setVisual({}); });
     return () => { active = false; };
   }, [name, officialUrl, profile, src]);
-  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl, visual.detailImageUrl]} logo={visual.logoUrl} width={width} height={height} /> : null;
+  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl, visual.detailImageUrl, reviewPhoto]} logo={visual.logoUrl} width={width} height={height} uncroppedPhoto={reviewPhoto} /> : null;
 }

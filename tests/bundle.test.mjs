@@ -62,5 +62,6 @@ test('los datos de revisión de Rock Imperium y Alcatraz no se incluyen en produ
     assert.ok(!source.includes('2027_rif_social_sober.jpg'), file);
     assert.ok(!source.includes('alcatraz-open-air-2027'), file);
     assert.ok(!source.includes('https://rrckobe.com/timetable'), file);
+    assert.ok(!source.includes('__agendafest_local_spotify_review'), file);
   }
 });

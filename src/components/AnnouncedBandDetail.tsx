@@ -16,6 +16,9 @@ import { artistSearchKey } from '../utils/artistLabels';
 import { LineupThumbnail } from './LineupThumbnail';
 import { AgendaAppearanceToggle, AgendaStorageNotice } from './AgendaAppearanceToggle';
 import { useAnnouncedAgenda } from '../services/agendaSelections';
+import { selectSpotifyReviewPhoto, useSpotifyPhotoReview } from '../services/spotifyPhotoReview';
+import type { SpotifyReviewPhoto } from '../services/spotifyPhotoReview';
+import { BandProfileIcon } from './BandProfileIcon';
 import './LineupThumbnail.css';
 import './CatalogFestivalPreview.css';
 
@@ -36,8 +39,17 @@ const copy = {
   fr: { schedule: 'Horaire et scène pas encore disponibles dans AgendaFest.', timePending: 'Horaire non encore publié', artist: 'Fiche officielle du festival', announcement: 'Annonce officielle de la programmation' },
 };
 
-export function AnnouncedBandDetail({ band, festival, editionId, language, onClose }: {
-  band: AnnouncedBand; festival: string; editionId?: string; language: Language; onClose: () => void;
+const spotifyReviewCopy = {
+  es: { label: 'Spotify · foto por revisar', active: 'Revisión local de fotos candidatas de Spotify. Identidades aún no confirmadas.', unavailable: 'No está disponible el lote local de fotografías.' },
+  en: { label: 'Spotify · photo under review', active: 'Local review of Spotify photo candidates. Identities not confirmed.', unavailable: 'Local photo review unavailable.' },
+  fr: { label: 'Spotify · photo à vérifier', active: 'Vérification locale des photos Spotify. Identités non confirmées.', unavailable: 'Lot local de photos indisponible.' },
+};
+function SpotifyReviewLink({ candidate, language }: { candidate: SpotifyReviewPhoto; language: Language }) {
+  return <a className="af-spotify-review-link" href={candidate.spotifyUrl} target="_blank" rel="noopener noreferrer"><BandProfileIcon name="spotify" />{spotifyReviewCopy[language].label}</a>;
+}
+
+export function AnnouncedBandDetail({ band, festival, editionId, language, onClose, candidate }: {
+  band: AnnouncedBand; festival: string; editionId?: string; language: Language; onClose: () => void; candidate?: SpotifyReviewPhoto;
 }) {
   const labels = copy[language];
   const agenda = useAnnouncedAgenda();
@@ -47,11 +59,12 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
   const official = readCatalogArtistProfile(officialProfile, url);
   const artist = directory?.findAnnounced(name, url, official.spotifyUrl);
   const profile = directory && announcedProfile(official, artist, photo);
-  const artwork = directory && <ArtistArtwork mode="detail" photos={[profile?.imageUrl, profile?.fallbackImageUrl]} logo={profile?.logoUrl} />;
+  const artwork = directory && <ArtistArtwork mode="detail" photos={[profile?.imageUrl, profile?.fallbackImageUrl, candidate?.imageUrl]} logo={profile?.logoUrl} uncroppedPhoto={candidate?.imageUrl} />;
   return (
     <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}
-      artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
+      artworkAction={!candidate && editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
         directory={directory} artistId={artist?.id} language={language} />}>
+      {candidate && <><SpotifyReviewLink candidate={candidate} language={language} />{editionId && directory && <BandFollowButton reference={{ kind: 'announced', editionId, name, url }} directory={directory} artistId={artist?.id} language={language} />}</>}
       <BandProfile profile={profile} language={language} />
       <p className="af-band-detail-note">{band.programme
         ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{band.programme.stage}</>}<br />{labels.timePending}</>
@@ -94,6 +107,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
   const current = view ?? localView;
   const update = (next: Partial<BandListView>) => (onChangeView ?? setLocalView)({ ...current, ...next });
   const directory = useArtistDirectory(Boolean(editionId && artists?.length));
+  const review = useSpotifyPhotoReview();
   const saved = useFollowedBands();
   const agenda = useAnnouncedAgenda();
   const sorted = useMemo(() => [...(artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [artists, language]);
@@ -101,9 +115,19 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
   const search = artistSearchKey(current.query);
   const filtered = sorted.filter(artist => (!current.villageOnly || !villageCount || artist.area === 'wackinger-village') &&
     (!search || artistSearchKey(artist.name).includes(search) || artistSearchKey(directory?.findAnnounced(artist.name, artist.source.url, artist.profile?.spotifyUrl)?.fields.displayName ?? '').includes(search)));
+  const candidateFor = (artist: AnnouncedBand) => {
+    if (!review.index || !directory || !editionId) return;
+    const url = artist.source.url;
+    const official = readCatalogArtistProfile(artist.profile, url);
+    const record = directory.findAnnounced(artist.name, url, official.spotifyUrl);
+    const thumbnail = getCatalogArtistPhoto(editionId, { ...artist, url });
+    const source = thumbnail ? `./images/artist-thumbnails/${thumbnail.file}` : getOfficialFestivalPhoto(artist.name, url)?.image;
+    return selectSpotifyReviewPhoto(review.index, editionId, artist.name, url, record, announcedProfile(official, record, source, true));
+  };
   return (
     <section className="af-catalog-lineup" aria-labelledby={titleId}>
       <h2 id={titleId}>{artists ? labels.count(artists.length) : labels.title}</h2>
+      {review.enabled && <p className="af-spotify-review-notice" role="status">{review.unavailable ? spotifyReviewCopy[language].unavailable : spotifyReviewCopy[language].active}</p>}
       <div className="af-catalog-controls">
         <label className="af-catalog-find">
           <Search size={19} aria-hidden="true" />
@@ -130,19 +154,21 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           const src = current.layout === 'grid' ? (photo ? `./images/artist-thumbnails/${photo.file}` : getOfficialFestivalPhoto(artist.name, artist.source.url)?.image) : undefined;
           const record = directory?.findAnnounced(artist.name, artist.source.url, artist.profile?.spotifyUrl);
           const name = record?.fields.displayName ?? artist.name;
-          return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'}>
+          const candidate = current.layout === 'grid' ? candidateFor(artist) : undefined;
+          const agendaAction = editionId && <AgendaAppearanceToggle compact appearance={{ editionId, name: artist.name, url: artist.source.url, festival, programme: artist.programme }} selected={agenda} language={language} />;
+          const followAction = editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
+            artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />;
+          return <li key={JSON.stringify([artist.name, artist.source.url])} className={current.layout === 'grid' ? `af-catalog-artist-with-photo af-band-quick-card${candidate ? ' af-spotify-review-card' : ''}` : 'af-band-quick-row'}>
             <button type="button" aria-haspopup="dialog" onClick={() => setSelected(artist)}>
-              {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} />}
+              {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} reviewPhoto={candidate?.thumbnailUrl} />}
               <span className="af-catalog-artist-name"><span>{name}{artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}{artist.programme && <small className="af-catalog-artist-area">{formatProgrammeDay(artist.programme.date, language)}</small>}{artist.programme?.stage && <small className="af-catalog-artist-area">{artist.programme.stage}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>
-            {editionId && <AgendaAppearanceToggle compact appearance={{ editionId, name: artist.name, url: artist.source.url, festival, programme: artist.programme }} selected={agenda} language={language} />}
-            {editionId && directory && <BandFollowToggle compact name={name} language={language} directory={directory}
-              artistId={record?.id} saved={saved} reference={{ kind: 'announced', editionId, name: artist.name, url: artist.source.url }} />}
+            {candidate ? <div className="af-spotify-review-actions"><SpotifyReviewLink candidate={candidate} language={language} />{agendaAction}{followAction}</div> : <>{agendaAction}{followAction}</>}
           </li>;
         })}
       </ul>}
       {filtered.length > current.limit && <button className="af-catalog-load" type="button" onClick={() => update({ limit: current.limit + pageSize })}>{labels.more}</button>}
-      {selected && <AnnouncedBandDetail band={selected} festival={festival} editionId={editionId} language={language} onClose={() => setSelected(null)} />}
+      {selected && <AnnouncedBandDetail band={selected} festival={festival} editionId={editionId} language={language} candidate={candidateFor(selected)} onClose={() => setSelected(null)} />}
     </section>
   );
 }
