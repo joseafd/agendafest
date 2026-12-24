@@ -83,6 +83,13 @@
   border-radius: var(--af-radius-md, 12px);
   overflow: hidden;
 }
+.af-catalog-artists[data-layout='grid'] li[data-card-actions='true'] {
+  /* Shared frame: reserve the top corners for actions without obscuring
+     any part of the photograph, including Spotify review candidates. */
+  padding-top: 54px;
+  background: linear-gradient(var(--af-petrol, #075e64) 0 54px, var(--af-surface-raised) 54px);
+}
+.af-catalog-artists[data-layout='grid'] li[data-card-actions='true'] .af-catalog-artist-photo { border-radius: 0; }
 .af-catalog-artists[data-layout='grid'] li > button:not(.af-band-quick-follow):not(.af-agenda-toggle) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -102,6 +109,7 @@
 }
 .af-catalog-artist-with-photo .af-catalog-artist-photo { border-radius: var(--af-radius-md, 12px) var(--af-radius-md, 12px) 0 0; }
 .af-catalog-artist-with-photo .af-catalog-artist-area { margin-top: 3px; }
+.af-catalog-artist-with-photo .af-catalog-artist-area[data-pending='true'] { color: var(--af-text-secondary); }
 .af-catalog-load {
   background: transparent;
   border: 1px solid var(--af-border);

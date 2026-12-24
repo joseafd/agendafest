@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { AnnouncedBandList, formatProgrammeDay, initialBandListView } from './AnnouncedBandDetail';
+import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage, initialBandListView } from './AnnouncedBandDetail';
 import type { AnnouncedBand, BandListView } from './AnnouncedBandDetail';
 import type { Language } from '../utils/translations';
 
@@ -39,7 +39,7 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
       {stages.some(value => value !== unknownStage) && <label>{labels.stage}
         <select value={stage} onChange={event => setSelectedStage(event.target.value)}>
           <option value="">{labels.all}</option>
-          {stages.map(value => <option key={value} value={value}>{value === unknownStage ? labels.unknown : value}</option>)}
+          {stages.map(value => <option key={value} value={value}>{value === unknownStage ? labels.unknown : formatProgrammeStage(value)}</option>)}
         </select>
       </label>}
     </div>

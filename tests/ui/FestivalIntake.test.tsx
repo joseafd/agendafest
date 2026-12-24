@@ -1,4 +1,4 @@
-import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { announcedProfile } from '../../src/services/announcedBandProfiles';
 import { LineupThumbnail } from '../../src/components/LineupThumbnail';
@@ -20,10 +20,47 @@ import { useFestivalArtworkCandidates } from '../../src/data/festivalArtwork';
 import { getResurrectionArtists, readResurrectionWatch } from '../../src/services/resurrectionLineup';
 import { readRoadburnFeed } from '../../src/services/roadburnFeed';
 import { readSpotifyReview } from '../../src/services/spotifyPhotoReview';
+import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage } from '../../src/components/AnnouncedBandDetail';
+import type { AnnouncedBand } from '../../src/components/AnnouncedBandDetail';
+import { getCatalogArtists } from '../../src/services/festivalCatalog';
 import resuVideo from '../../src/assets/resu-2027-hero.mp4';
 
 const photo = 'https://www.alcatraz.be/img/bands/europe.jpg';
 const url = 'https://www.alcatraz.be/en/bands/europe';
+
+it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT || !process.env.AGENDAFEST_ROADBURN_SNAPSHOT)('usa la misma estructura de tarjeta en los diez carteles reales guardados', async () => {
+  const raw = JSON.parse(readFileSync(process.env.AGENDAFEST_INTAKE_SNAPSHOT!, 'utf8'));
+  const catalog = readFestivalCatalog(raw)!;
+  const lists = new Map<string, AnnouncedBand[]>();
+  for (const entry of [...catalog, ...testPilots2027.catalog].filter(entry => entry.id.endsWith('-2027'))) {
+    const artists = getCatalogArtists(entry) ?? [];
+    if (artists.length) lists.set(entry.id, artists.map(artist => ({ ...artist, source: { type: artist.sourceType ?? 'artist', url: artist.url } })));
+  }
+  lists.set('resurrection-fest-2027', getResurrectionArtists(readResurrectionWatch(raw.resurrectionLineup)).map(artist => ({ name: artist.name, source: { type: 'announcement', url: artist.source } })));
+  const roadburn = readRoadburnFeed(JSON.parse(readFileSync(process.env.AGENDAFEST_ROADBURN_SNAPSHOT!, 'utf8')))!;
+  lists.set('roadburn-2027', roadburn.artists.map(artist => ({ name: artist.title, source: { type: 'artist', url: artist.url } })));
+  expect(lists.size).toBe(10);
+  for (const [editionId, artists] of lists) {
+    const samples = [...new Set([artists[0], artists.find(artist => artist.programme?.stage), artists.find(artist => !artist.programme?.stage)].filter(Boolean))] as AnnouncedBand[];
+    const view = render(<AnnouncedBandList artists={samples} editionId={editionId} festival={editionId} language="es" />);
+    await waitFor(() => expect(view.container.querySelectorAll('.af-band-quick-card > .af-band-quick-follow')).toHaveLength(samples.length));
+    const cards = [...view.container.querySelectorAll<HTMLLIElement>('li.af-catalog-artist-with-photo')];
+    expect(cards).toHaveLength(samples.length);
+    for (const card of cards) {
+      expect(card.dataset.cardActions).toBe('true');
+      expect(card.querySelector(':scope > .af-agenda-compact')).toBeTruthy();
+      expect(card.querySelector(':scope > .af-band-quick-follow')).toBeTruthy();
+      expect(card.querySelector('.af-artist-card-media')).toBeTruthy();
+      const sample = samples.find(artist => card.querySelector('.af-agenda-compact')?.getAttribute('aria-label')?.includes(': ' + artist.name + ' ·'))!;
+      expect(sample).toBeTruthy();
+      const caption = card.querySelector('.af-catalog-artist-name')!;
+      const rows = [...caption.querySelectorAll('.af-catalog-artist-area')].map(node => node.textContent);
+      expect(rows.slice(0, 2)).toEqual([sample.programme ? formatProgrammeDay(sample.programme.date, 'es') : 'Día pendiente', sample.programme?.stage ? formatProgrammeStage(sample.programme.stage) : 'Escenario pendiente']);
+      expect(within(card).getByRole('button', { name: /^Guardar en Mi agenda:/ })).toBeTruthy();
+    }
+    view.unmount();
+  }
+});
 
 it('reutiliza una foto oficial de ficha sin miniatura en la cuadrícula, con carga diferida', async () => {
   vi.stubGlobal('IntersectionObserver', undefined);

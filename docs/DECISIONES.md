@@ -159,6 +159,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 41. **Spotify como fuente prioritaria de fotografías** - *24 de diciembre de 2026; integración local aprobada.* Reutilizar la consulta de Studio del verano, mediante ID del perfil acreditado, respetando los campos de fotografía bloqueados o suprimidos. Seleccionar foto y miniatura del mismo perfil; recurrir a la foto oficial, logotipo e icono si no hay imagen de Spotify. Los homónimos o búsquedas por nombre son propuestas para revisión, nunca fusiones ni asociaciones automáticas. La prueba real de cinco perfiles fue positiva. Incorporación al catálogo y activación pública pendientes de comprobar la cobertura, las condiciones de la API y su atribución; no habilitar monitores ni publicar en este bloque.
 
+42. **Plantilla visual uniforme de Bandas** - *24 de diciembre de 2026; corrección solicitada por el usuario.* Tomar Hellfest como referencia de las tarjetas de cuadrícula de todos los festivales sin distinguir según procedencia de la foto: controles de agenda y favorito dentro de las esquinas superiores, nombre, día y escenario en líneas independientes. Reservar un espacio común para controles y atribución sin superponerse a las imágenes candidatas de Spotify. Mostrar datos pendientes cuando no consten, respetar el contenido original y conservar las vistas de programas con horarios reales. No implica cambios en las identidades, el catálogo ni la planificación personal.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

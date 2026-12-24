@@ -24,13 +24,12 @@
   background: linear-gradient(transparent, rgb(0 0 0 / 90%) 48%, #000);
 }
 
-/* Local review only: Spotify artwork remains uncropped and unobstructed. */
+/* Spotify artwork remains uncropped and unobstructed. All announced cards
+   share the same top-corner action rail rather than a candidate-only footer. */
 .af-spotify-review-notice { margin: 8px 0; font-size: .83rem; color: var(--af-text-secondary); }
-.af-catalog-artists[data-layout='grid'] .af-spotify-review-card { display: flex; flex-direction: column; }
-.af-catalog-artists[data-layout='grid'] .af-spotify-review-card > button:not(.af-band-quick-follow):not(.af-agenda-toggle) { height: auto; flex: 1; }
-.af-spotify-review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0 8px 5px; }
 .af-spotify-review-link { display: inline-flex; gap: 4px; align-items: center; font-size: .72rem; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .af-spotify-review-link svg { flex: 0 0 auto; width: 18px; height: 18px; }
-.af-spotify-review-actions .af-spotify-review-link { flex: 1 1 100%; }
-.af-spotify-review-actions .af-band-quick-follow[aria-pressed='true'] { color: var(--af-accent); }
+.af-spotify-review-credit { position: absolute; z-index: 1; top: 5px; left: 50%; transform: translateX(-50%); width: 36px; height: 44px; justify-content: center; color: #fff; }
+.af-spotify-review-credit:focus-visible { outline: 2px solid #fff; border-radius: 6px; outline-offset: -2px; }
+.af-announced-detail-photo { padding-top: 54px; }
 
