@@ -68,8 +68,33 @@ test('name search only proposes review links, even a unique exact name never att
     search: async () => [{ id: a, name: 'Alpha', images: response(a).images }, { id: b, name: 'Not Alpha' }],
   });
   assert.equal(report.results[0].status, 'needs-identity');
-  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a) }]);
+  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a), hasPhoto: true }]);
+  assert.equal(report.results[0].searchState, 'candidate-photo');
   assert.equal(report.results[0].preferredPhoto, undefined);
+});
+
+test('nominal search prioritizes gaps and distinguishes ambiguity, absent artwork and pending budget', async () => {
+  const lineup = edition([appearance('Existing', undefined, { thumbnailUrl: 'https://festival.example/existing.jpg' }),
+    appearance('Multiple'), appearance('Without'), appearance('Not found')]);
+  const calls = [];
+  const report = await reviewSpotifyPhotos(lineup, [], { limit: 3, search: async name => {
+    calls.push(name);
+    if (name === 'Multiple') return [{ ...response(a), name }, { id: b, name, images: [] }];
+    if (name === 'Without') return [{ id: c, name, images: [] }];
+    return [];
+  } });
+  assert.deepEqual(calls, ['Multiple', 'Without', 'Not found']);
+  assert.deepEqual(report.searchCounts, { deferred: 1, ambiguous: 1, 'no-photo': 1, 'no-match': 1 });
+  assert.ok(report.results.every(result => !result.preferredPhoto));
+  assert.equal(report.results[0].fallbackPhoto, lineup.lineupWatch.artists[0].profile.thumbnailUrl);
+});
+
+test('search failure stops remaining calls and marks unsearched names as deferred', async () => {
+  const report = await reviewSpotifyPhotos(edition([appearance('Alpha'), appearance('Beta')]), [], {
+    search: async () => { throw Object.assign(new Error('rate limit'), { status: 429 }); },
+  });
+  assert.deepEqual(report.searchCounts, { unavailable: 1, deferred: 1 });
+  assert.equal(report.requests, 1);
 });
 
 test('real API functions use fixed HTTPS endpoints, independently of mock AI mode', async () => {

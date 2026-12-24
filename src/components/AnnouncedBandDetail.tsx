@@ -18,6 +18,7 @@ import { AgendaAppearanceToggle, AgendaStorageNotice } from './AgendaAppearanceT
 import { useAnnouncedAgenda } from '../services/agendaSelections';
 import { selectSpotifyReviewPhoto, useSpotifyPhotoReview } from '../services/spotifyPhotoReview';
 import type { SpotifyReviewPhoto } from '../services/spotifyPhotoReview';
+import { auditAnnouncedIntake } from '../services/festivalIntakeAudit';
 import { BandProfileIcon } from './BandProfileIcon';
 import './LineupThumbnail.css';
 import './CatalogFestivalPreview.css';
@@ -40,9 +41,9 @@ const copy = {
 };
 
 const spotifyReviewCopy = {
-  es: { label: 'Spotify · foto por revisar', active: 'Revisión local de fotos candidatas de Spotify. Identidades aún no confirmadas.', unavailable: 'No está disponible el lote local de fotografías.' },
-  en: { label: 'Spotify · photo under review', active: 'Local review of Spotify photo candidates. Identities not confirmed.', unavailable: 'Local photo review unavailable.' },
-  fr: { label: 'Spotify · photo à vérifier', active: 'Vérification locale des photos Spotify. Identités non confirmées.', unavailable: 'Lot local de photos indisponible.' },
+  es: { label: 'Spotify · foto por revisar', active: 'Revisión local de fotos candidatas de Spotify. Identidades aún no confirmadas.', unavailable: 'No está disponible el lote local de fotografías.', coverage: (previous: number, provisional: number, missing: number, total: number) => `Fotos previas: ${previous} · candidatas: ${provisional} · sin foto: ${missing} · total: ${total}. Carga no comprobada.` },
+  en: { label: 'Spotify · photo under review', active: 'Local review of Spotify photo candidates. Identities not confirmed.', unavailable: 'Local photo review unavailable.', coverage: (previous: number, provisional: number, missing: number, total: number) => `${previous} existing photos + ${provisional} candidates; ${missing} without photos out of ${total} appearances. Availability, not verified image loading.` },
+  fr: { label: 'Spotify · photo à vérifier', active: 'Vérification locale des photos Spotify. Identités non confirmées.', unavailable: 'Lot local de photos indisponible.', coverage: (previous: number, provisional: number, missing: number, total: number) => `${previous} photos existantes + ${provisional} candidates ; ${missing} sans photo sur ${total} apparitions. Chargement non vérifié.` },
 };
 function SpotifyReviewLink({ candidate, language }: { candidate: SpotifyReviewPhoto; language: Language }) {
   return <a className="af-spotify-review-link" href={candidate.spotifyUrl} target="_blank" rel="noopener noreferrer"><BandProfileIcon name="spotify" />{spotifyReviewCopy[language].label}</a>;
@@ -124,10 +125,12 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
     const source = thumbnail ? `./images/artist-thumbnails/${thumbnail.file}` : getOfficialFestivalPhoto(artist.name, url)?.image;
     return selectSpotifyReviewPhoto(review.index, editionId, artist.name, url, record, announcedProfile(official, record, source, true));
   };
+  const photoAudit = import.meta.env.DEV && review.enabled && review.index && directory && editionId && artists
+    ? auditAnnouncedIntake(editionId, artists.map(artist => ({ ...artist, url: artist.source.url })), directory, {}, review.index) : undefined;
   return (
     <section className="af-catalog-lineup" aria-labelledby={titleId}>
       <h2 id={titleId}>{artists ? labels.count(artists.length) : labels.title}</h2>
-      {review.enabled && <p className="af-spotify-review-notice" role="status">{review.unavailable ? spotifyReviewCopy[language].unavailable : spotifyReviewCopy[language].active}</p>}
+      {review.enabled && <p className="af-spotify-review-notice" role="status">{review.unavailable ? spotifyReviewCopy[language].unavailable : spotifyReviewCopy[language].active}{photoAudit && <><br />{spotifyReviewCopy[language].coverage(photoAudit.photos, photoAudit.reviewPhotos.length, photoAudit.missingAfterReview.length, photoAudit.roster)}</>}</p>}
       <div className="af-catalog-controls">
         <label className="af-catalog-find">
           <Search size={19} aria-hidden="true" />

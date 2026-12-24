@@ -39,18 +39,20 @@ if (catalogForm) {
       if (spotifyPhotoReview?.notConfigured) status.textContent += ' Spotify no configurado; se conservan las fotos existentes.';
       else if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
       else if (spotifyPhotoReview) {
-        const { total, counts } = spotifyPhotoReview;
+        const { total, counts, searchCounts = {} } = spotifyPhotoReview;
         status.textContent += ` Fotos Spotify (revisión local): ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`;
+        status.textContent += ` Búsqueda por nombre: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin coincidencia exacta, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes de consulta. Las candidatas no acreditan identidad.`;
         const labels = { spotify: 'foto y miniatura disponibles', protected: 'foto protegida en Studio', 'needs-identity': 'identidad por verificar', deferred: 'pendiente de consulta', unavailable: 'Spotify no disponible', 'no-photo': 'sin foto válida', 'identity-conflict': 'conflicto de identidad' };
+        const searchLabels = { 'candidate-photo': 'una coincidencia con foto', ambiguous: 'varias coincidencias', 'no-photo': 'coincidencia sin foto', 'no-match': 'sin coincidencia exacta', deferred: 'búsqueda pendiente', unavailable: 'búsqueda no disponible' };
         for (const result of spotifyPhotoReview.results) {
           const item = document.createElement('li');
-          item.textContent = `${result.name}: ${labels[result.status] ?? 'pendiente'}. `;
+          item.textContent = `${result.name}: ${labels[result.status] ?? 'pendiente'}${result.searchState ? ` · ${searchLabels[result.searchState]}` : ''}${result.fallbackPhoto ? ' · conserva foto alternativa' : ''}. `;
           const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl}] : result.candidates ?? [];
           for (const candidate of links) {
             if (!/^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/.test(candidate.spotifyUrl)) continue;
             const link = document.createElement('a');
             link.href = candidate.spotifyUrl;
-            link.textContent = candidate.name + (result.spotifyUrl ? '' : ' (candidato)');
+            link.textContent = candidate.name + (result.spotifyUrl ? '' : candidate.hasPhoto ? ' (candidato con foto)' : ' (candidato sin foto)');
             link.target = '_blank'; link.rel = 'noopener noreferrer';
             item.append(link, ' ');
           }

@@ -5,6 +5,8 @@ import type { ArtistDirectory } from './artistDirectory';
 import { getCatalogArtists, readCatalogArtistProfile } from './festivalCatalog';
 import type { CatalogArtist, CatalogEntry } from './festivalCatalog';
 import type { FestivalNews } from '../components/FestivalNewsPanel';
+import { selectSpotifyReviewPhoto } from './spotifyPhotoReview';
+import type { SpotifyReviewPhoto } from './spotifyPhotoReview';
 
 /** Read-only intake report. Missing means not available in the supplied snapshot,
  * not that the organizer has not published it. No identity joins by name alone. */
@@ -13,15 +15,16 @@ export interface FestivalIntakeMedia {
   video?: string; aftermovie?: string; news?: FestivalNews;
 }
 
-export function auditFestivalIntake(entry: CatalogEntry, directory: ArtistDirectory, media: FestivalIntakeMedia) {
-  return auditAnnouncedIntake(entry.id, getCatalogArtists(entry) ?? [], directory, media);
+export function auditFestivalIntake(entry: CatalogEntry, directory: ArtistDirectory, media: FestivalIntakeMedia, reviewIndex?: Map<string, SpotifyReviewPhoto>) {
+  return auditAnnouncedIntake(entry.id, getCatalogArtists(entry) ?? [], directory, media, reviewIndex);
 }
 
 /** Also covers editions whose announced artists come from their own feed. */
-export function auditAnnouncedIntake(editionId: string, artists: readonly CatalogArtist[], directory: ArtistDirectory, media: FestivalIntakeMedia) {
+export function auditAnnouncedIntake(editionId: string, artists: readonly CatalogArtist[], directory: ArtistDirectory, media: FestivalIntakeMedia, reviewIndex?: Map<string, SpotifyReviewPhoto>) {
   const missingPhotos: string[] = [], missingCountry: string[] = [], missingGenre: string[] = [], missingDate: string[] = [], missingStage: string[] = [];
   const missingBiography: string[] = [], missingVideo: string[] = [], missingWebsite: string[] = [], missingMusic: string[] = [], missingVisuals: string[] = [];
   let photos = 0, logos = 0;
+  const reviewPhotos: string[] = [], missingAfterReview: string[] = [];
   for (const artist of artists) {
     const official = readCatalogArtistProfile(artist.profile, artist.url);
     const record = directory.findAnnounced(artist.name, artist.url, official.spotifyUrl);
@@ -31,6 +34,8 @@ export function auditAnnouncedIntake(editionId: string, artists: readonly Catalo
     if (grid?.imageUrl || grid?.fallbackImageUrl || grid?.detailImageUrl) photos++;
     else {
       missingPhotos.push(artist.name);
+      if (selectSpotifyReviewPhoto(reviewIndex, editionId, artist.name, artist.url, record, grid)) reviewPhotos.push(artist.name);
+      else missingAfterReview.push(artist.name);
       if (grid?.logoUrl) logos++;
       else missingVisuals.push(artist.name);
     }
@@ -58,7 +63,7 @@ export function auditAnnouncedIntake(editionId: string, artists: readonly Catalo
     ...(newsCount === 0 || (newsCount < 3 && !media.news?.archiveUnavailable) ? ['news'] : []),
   ];
   return {
-    id: editionId, roster: artists.length, photos, logos, missingPhotos, missingCountry, missingGenre, missingDate, missingStage,
+    id: editionId, roster: artists.length, photos, logos, missingPhotos, reviewPhotos, missingAfterReview, missingCountry, missingGenre, missingDate, missingStage,
     missingBiography, missingVideo, missingWebsite, missingMusic, missingVisuals, review,
     media: { logo: !!media.logo, poster: !!media.poster, tickets: !!media.tickets, venueInfo: !!media.venueInfo,
       historyInfo: !!media.historyInfo, video: !!media.video, aftermovie: !!media.aftermovie,

@@ -42,6 +42,7 @@ it('requires explicit local review mode and displays the same candidate in both 
     const { container } = render(<AnnouncedBandList {...args} />);
     const link = await screen.findByRole('link', { name: 'Spotify · foto por revisar' });
     expect(link.getAttribute('href')).toBe(candidate.spotifyUrl);
+    expect(screen.getByText(/Fotos previas: 0 · candidatas: 1 · sin foto: 0 · total: 1/)).toBeTruthy();
     await waitFor(() => expect(container.querySelector('img')?.getAttribute('src')).toBe(candidate.thumbnailUrl));
     expect(container.querySelector('img')?.style.objectFit).toBe('contain');
     fireEvent.click(screen.getByRole('button', { name: candidate.name }));

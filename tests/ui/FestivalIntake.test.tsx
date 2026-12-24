@@ -18,6 +18,7 @@ import { reviewedFestivalNews } from '../../src/data/reviewedFestivalNews';
 import { useFestivalArtworkCandidates } from '../../src/data/festivalArtwork';
 import { getResurrectionArtists, readResurrectionWatch } from '../../src/services/resurrectionLineup';
 import { readRoadburnFeed } from '../../src/services/roadburnFeed';
+import { readSpotifyReview } from '../../src/services/spotifyPhotoReview';
 import resuVideo from '../../src/assets/resu-2027-hero.mp4';
 
 const photo = 'https://www.alcatraz.be/img/bands/europe.jpg';
@@ -81,7 +82,9 @@ it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT)('audita las ediciones 2027 de
   const raw = JSON.parse(readFileSync(process.env.AGENDAFEST_INTAKE_SNAPSHOT!, 'utf8'));
   const entries = readFestivalCatalog(raw);
   expect(entries).not.toBeNull();
-  const directory = indexArtistDirectory(directoryRaw.artists as ArtistRecord[]);
+  const review = process.env.AGENDAFEST_SPOTIFY_REVIEW_SNAPSHOT
+    ? readSpotifyReview(JSON.parse(readFileSync(process.env.AGENDAFEST_SPOTIFY_REVIEW_SNAPSHOT, 'utf8'))) : undefined;
+  const directory = indexArtistDirectory(review ? withReviewIdentityLinks(directoryRaw.artists as ArtistRecord[]) : directoryRaw.artists as ArtistRecord[]);
   const news = readFestivalNews(raw.news, entries!);
   const newsFor = (id: string) => {
     const snapshot = news.get(id);
@@ -94,7 +97,7 @@ it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT)('audita las ediciones 2027 de
       video: watchedHeroVideo(entry.id, entry.heroClip) ?? editionHeroVideo(entry.id),
       poster: raw.posters?.find((poster: { editionId: string }) => poster.editionId === entry.id) || artwork.some(candidate => candidate.kind === 'poster'),
       venueInfo: entry.evidence.location, news: newsFor(entry.id),
-    });
+    }, review);
   });
   const watch = readResurrectionWatch(raw.resurrectionLineup);
   expect(watch).toBeDefined();
@@ -102,14 +105,28 @@ it.skipIf(!process.env.AGENDAFEST_INTAKE_SNAPSHOT)('audita las ediciones 2027 de
     logo: festivalHeroLogo('resurrection-fest'), video: resuVideo,
     poster: raw.posters?.find((poster: { editionId: string }) => poster.editionId === 'resurrection-fest-2027'),
     tickets: 'https://tickets.resurrectionfest.es/es/resurrection-fest-2027', venueInfo: 'https://www.resurrectionfest.es/info/', news: newsFor('resurrection-fest-2027'),
-  }));
+  }, review));
   if (process.env.AGENDAFEST_ROADBURN_SNAPSHOT) {
     const roadburn = readRoadburnFeed(JSON.parse(readFileSync(process.env.AGENDAFEST_ROADBURN_SNAPSHOT, 'utf8')));
     expect(roadburn).not.toBeNull();
     reports.push(auditAnnouncedIntake('roadburn-2027', roadburn!.artists.map(artist => ({ name: artist.title, url: artist.url })), directory, {
       logo: festivalHeroLogo('roadburn'), tickets: 'https://roadburn.com/tickets/', venueInfo: 'https://roadburn.com/faq/',
       video: editionHeroVideo('roadburn-2027'), news: newsFor('roadburn-2027'),
-    }));
+    }, review));
   }
   printReports(reports);
+  if (review) {
+    for (const entry of testPilots2027.catalog) {
+      if (!reports.some(report => report.id === entry.id)) reports.push(auditFestivalIntake(entry, directory, testPilots2027.media[entry.id], review));
+    }
+    const coverage = reports.map(report => ({ festival: report.id, total: report.roster, previas: report.photos,
+      candidatas: report.reviewPhotos.length, disponibles: report.photos + report.reviewPhotos.length, pendientes: report.missingAfterReview.length }));
+    console.table(coverage);
+    for (const report of reports) if (report.missingAfterReview.length) console.log(`${report.id}: ${report.missingAfterReview.join(', ')}`);
+    const totals = coverage.reduce((sum, row) => ({ total: sum.total + row.total, previas: sum.previas + row.previas,
+      candidatas: sum.candidatas + row.candidatas, disponibles: sum.disponibles + row.disponibles, pendientes: sum.pendientes + row.pendientes }),
+      { total: 0, previas: 0, candidatas: 0, disponibles: 0, pendientes: 0 });
+    console.log('Cobertura de datos (no carga de imágenes):', totals, `Propuestas no aplicadas: ${review.size - totals.candidatas}`);
+    expect(totals.disponibles + totals.pendientes).toBe(totals.total);
+  }
 });

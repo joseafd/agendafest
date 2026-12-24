@@ -14,7 +14,7 @@ El alta no termina al leer el cartel. Debe comprobarse qué información recibe 
 
 Prioridad acordada: foto de Spotify del artista acreditado, foto existente de fuente oficial, logotipo e icono. La foto y su miniatura proceden del mismo perfil. Las fotos bloqueadas o explícitamente suprimidas en Studio siempre prevalecen. El cartel sigue siendo la fuente de las apariciones y no se modifica ninguna identidad por coincidencia de nombre.
 
-En Studio (`npm run import-ui`), **Catálogo automático – Alta por URL** consulta Spotify después de comprobar el cartel. Reutiliza el ID verificado de la ficha vinculada y los enlaces de Spotify explícitos en el cartel/ficha oficial. El módulo `catalog-spotify-photos.js` selecciona tamaños, conserva las alternativas, evita llamadas duplicadas en el lote y detiene las consultas ante error de acceso o límite. Presupuesto por revisión: hasta 25 peticiones de artista/búsqueda y 45 s antes de iniciar nuevas peticiones; las consultas oficiales del cartel son independientes. Una búsqueda nominal solo propone enlaces de revisión, nunca selecciona automáticamente una foto, ni fusiona identidades. El detalle de la vista previa muestra resultados y excepciones. El fallo de Spotify no impide revisar el alta.
+En Studio (`npm run import-ui`), **Catálogo automático - Alta por URL** consulta Spotify después de comprobar el cartel. Reutiliza el ID verificado de la ficha vinculada y los enlaces de Spotify explícitos en el cartel/ficha oficial. El módulo `catalog-spotify-photos.js` selecciona tamaños, conserva las alternativas, evita llamadas duplicadas en el lote y detiene las consultas ante error de acceso o límite. Presupuesto por revisión: hasta 25 peticiones de artista/búsqueda y 45 s antes de iniciar nuevas peticiones; las consultas oficiales del cartel son independientes. Una búsqueda nominal prioriza las apariciones sin foto alternativa y solo propone enlaces de revisión, nunca selecciona automáticamente una foto ni fusiona identidades. El detalle de la vista previa distingue foto disponible por ID, coincidencia única con foto, varias coincidencias, coincidencia sin foto, sin coincidencia exacta y consulta pendiente o fallida. No se interpreta un presupuesto agotado como ausencia de fotografía. El fallo de Spotify no impide revisar el alta.
 
 La prueba real ejecutada por el usuario el 24/12 obtuvo HTTP 200 para autenticación y para cinco IDs contrastados: Arch Enemy, Converge, Cryptopsy, Angelus Apatrida y A.A. Williams; tres imágenes devueltas por perfil. La prueba **no** acredita cobertura general ni permiso de uso público. La propuesta queda en memoria, no se escribe en Excel, directorio o catálogo, no se muestra aún en la app y no se transmite a GitHub al efectuar un alta. El siguiente paso es una revisión local de cobertura/incorporación, antes de habilitar persistencia o automatización pública, con la [modalidad de acceso](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers) y [atribución](https://developer.spotify.com/personal/documentation/web-api/reference/get-an-artist?library=true) verificadas. No se modifican los workflows ni se activan monitores.
 
@@ -40,6 +40,26 @@ Contraste con los 197 huecos de la auditoría efectiva (misma copia de cartel y 
 
 Los 210 candidatos por ID acreditado ya tenían algún candidato de imagen previo: aportan una fuente homogénea, no nuevos huecos cubiertos. Si los 133 candidatos únicos son correctos, la cobertura potencial es 875/939 (93,2 %); con los otros 36 resueltos, 911/939 (97,0 %). Los dos huecos protegidos son las apariciones de Converge en Graspop y Hellfest; el marcador VERY SPECIAL GUEST no es una identidad confirmada. La búsqueda exacta no encuentra algunas variantes de nombre o actuaciones conjuntas, sin que eso pruebe que no existen en Spotify. No se han cargado ni comprobado visualmente todas las imágenes. Verificación del contraste: 6/6 pruebas dirigidas, sin cambio funcional. Informes y caché temporal en `importador/temp/` (ignorados por Git), sin credenciales ni datos de Spotify en el repositorio. La incorporación requiere validar las propuestas, mantener los bloqueos y confirmar la modalidad de uso público y la atribución.
 
+### Cobertura de la cuadrícula con el lote local (24/12/2026)
+
+El usuario confirma que al abrir el enlace de revisión ve más fotografías en Leyendas. Nuevo contraste reproducible con el mismo resolver de la cuadrícula: 133/133 candidatas admitidas, sin reemplazar ninguna de las 742 fotos previas. En modo local, la cabecera de Bandas indica el recuento de la edición completa, independientemente de filtro, búsqueda y paginación.
+
+| Edición | Apariciones | Fotos previas | Candidatas nuevas | Disponibles en datos | Sin foto |
+|---|---:|---:|---:|---:|---:|
+| Leyendas del Rock | 60 | 7 | 36 | 43 | 17 |
+| Resurrection Fest | 72 | 13 | 44 | 57 | 15 |
+| Roadburn | 51 | 16 | 22 | 38 | 13 |
+| Z! Live | 30 | 9 | 12 | 21 | 9 |
+| Rock Imperium | 33 | 8 | 18 | 26 | 7 |
+| Copenhell | 61 | 60 | 1 | 61 | 0 |
+| Graspop | 110 | 109 | 0 | 109 | 1 |
+| Hellfest | 307 | 305 | 0 | 305 | 2 |
+| Wacken | 95 | 95 | 0 | 95 | 0 |
+| Alcatraz | 120 | 120 | 0 | 120 | 0 |
+| **Total** | **939** | **742** | **133** | **875** | **64** |
+
+Los 64 huecos incluyen 36 con varias candidaturas, 26 sin candidato fotográfico y 2 protegidos. El informe separa disponibilidad de URL, identidad validada y carga efectiva de imagen. No se ha comprobado la carga real de todas las imágenes en el navegador; el usuario solo ha confirmado visualmente la mejora de Leyendas. No se publican datos ni se afirman identidades por coincidencia nominal. Spotify exige enlace y atribución junto con sus imágenes sin alterar y distingue acceso personal de acceso para producto público; no se presume la autorización de este último. [Referencia de artista](https://developer.spotify.com/personal/documentation/web-api/reference/get-an-artist?library=true) y [modalidades](https://developer.spotify.com/).
+
 ## Informe reutilizable sin escritura ni red
 
 **Revisión visual local de candidatos:** las 133 propuestas únicas que cubren huecos se preparan en `importador/temp/spotify-photo-review.json`, fuera de Git y con 24 h de vigencia desde la recuperación. Ejecutar `npm run dev -- --port 5174 --strictPort` y abrir `http://localhost:5174/?pilotos2027=1&spotifyReview=1`. En Bandas, cada foto provisional lleva atribución/enlace a Spotify y el aviso «foto por revisar»; se conserva el encuadre original y se separan los controles de favoritos/agenda de la imagen. Solo se muestra si coincide la edición y la fuente exacta y sigue sin foto, sin bloqueos o contradicciones. La ficha utiliza la resolución mayor del mismo candidato. No se cambia ninguno de los datos publicados. Los 133 registros se contrastaron con el directorio y los carteles guardados, y el endpoint local devolvió HTTP 200; falta verificar la carga visual en el navegador del usuario. La URL normal del proyecto no activa este modo. El archivo temporal no se empaqueta ni se sube; si caduca debe renovarse la revisión.
@@ -52,6 +72,8 @@ $env:AGENDAFEST_ROADBURN_SNAPSHOT='D:\ruta\roadburn-2027.json'
 npm run audit:intake
 Remove-Item Env:AGENDAFEST_INTAKE_SNAPSHOT,Env:AGENDAFEST_ROADBURN_SNAPSHOT
 ```
+
+Para reproducir el contraste del lote local ya recuperado (sin repetir consultas a Spotify), establecer también `$env:AGENDAFEST_SPOTIFY_REVIEW_SNAPSHOT='D:\ruta\spotify-photo-review.json'` antes del comando. Incluye los pilotos locales, recuento por edición, nombres pendientes y propuestas no aplicadas. El informe admite snapshots históricos para análisis; su ejecución no renueva la vigencia del lote visual. Eliminar esa variable al terminar.
 
 ## Primera auditoría — 23/12/2026
 

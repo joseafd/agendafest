@@ -72,7 +72,7 @@ Antes de guardar un lote se crea una copia exacta del directorio en `importador/
 
 ### Alta de catálogo desde una URL
 
-La vista previa de Studio consulta Spotify como fuente prioritaria de fotografías cuando hay credenciales locales y una identidad acreditada; muestra propuestas, tamaños y excepciones sin escribirlas ni publicar. La búsqueda nominal solo ofrece enlaces para revisión. Véase [alta de festivales](docs/ALTA_FESTIVALES.md) para el alcance y las condiciones pendientes de uso público. Las fotografías protegidas en Studio prevalecen.
+La vista previa de Studio consulta Spotify como fuente prioritaria de fotografías cuando hay credenciales locales y una identidad acreditada; muestra propuestas, tamaños y excepciones sin escribirlas ni publicar. La búsqueda nominal prioriza huecos fotográficos, separa coincidencias con foto, ambiguas y consultas pendientes, y solo ofrece enlaces para revisión. La vista local de Bandas y el informe de alta muestran cobertura por edición, sin confundir URL disponible con carga acreditada. Véase [alta de festivales](docs/ALTA_FESTIVALES.md) para el alcance y las condiciones pendientes de uso público. Las fotografías protegidas en Studio prevalecen.
 
 En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los datos son correctos, pulsa **Publicar y seguir esta fuente**. No hacen falta horarios, imágenes ni una clasificación manual. El género sin respaldo se muestra como «sin clasificar». La publicación requiere `PUBLISH_ENABLED=true` y una sesión local de GitHub CLI con acceso al repositorio, o un `CATALOG_GITHUB_TOKEN` restringido a este repositorio con permiso de escritura en Actions.
 
