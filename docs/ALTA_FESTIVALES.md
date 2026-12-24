@@ -97,3 +97,19 @@ Balance: 939 apariciones anunciadas, 742 con candidato fotográfico (79 %), 197 
 Priorizar Resurrection, Leyendas, Roadburn, Z! Live y Rock Imperium por sus huecos fotográficos; Copenhell/Wacken por datos básicos. La web de Leyendas aporta el cartel general; las páginas individuales de Z! Live inspeccionadas (Arch Enemy, Nestor, Ironwill) muestran carteles promocionales de la edición, con composición y logotipo, no retratos independientes. No se ha aprobado su uso como alternativa a la foto canónica. Rock Imperium también tiene creatividades promocionales oficiales separadas, no retratos canónicos; no se han añadido al directorio. Se ha constatado que su plano oficial aún dice «Próximamente». Alcatraz no ofrece archivo fechado identificado; se incorporó el anuncio oficial de entradas por día. Los dos pilotos disponen de enlaces de entradas, información del recinto e histórico oficial, y aftermovie externo; no de clip local de fondo. No se han incorporado nuevas ediciones históricas.
 
 Los datos de noticias de los dos pilotos fueron revisados manualmente en las páginas oficiales el 23/12/2026; no se han activado monitores. Falta comprobar visualmente todos los recursos y completar las carencias disponibles en fuentes oficiales. La auditoría de completitud no es una barrera automática de publicación: es un control de revisión previo al cierre del alta.
+
+## Contraste de coincidencias ambiguas - 24/12/2026
+
+De las 36 apariciones con varios candidatos y al menos una foto, se contrastaron 28 (25 nombres distintos) frente a referencias externas de identidad: 17 apariciones mediante artista, sello o festival, 6 mediante prensa/entrevista/promotor y 5 mediante fuentes secundarias contrastadas que requieren confirmación adicional. Las imágenes proceden exclusivamente de la recuperación de Spotify ya efectuada; no se vuelven a consultar ni se renueva la vigencia del lote local. Las 28 propuestas se añaden a la vista previa por edición y aparición exacta, sin fusionar perfiles ni modificar datos persistentes o bloqueos.
+
+| Edición | Apariciones | Antes de este contraste | Revisión actual | Pendientes |
+|---|---:|---:|---:|---:|
+| Leyendas del Rock | 60 | 43 | 55 | 5 |
+| Resurrection Fest | 72 | 57 | 66 | 6 |
+| Roadburn | 51 | 38 | 40 | 11 |
+| Z! Live | 30 | 21 | 23 | 7 |
+| Rock Imperium | 33 | 26 | 29 | 4 |
+| Otros cinco festivales | 693 | 690 | 690 | 3 |
+| Total | 939 | 875 | 903 | 36 |
+
+Wayfarer dispone de un perfil enlazado desde la [ficha oficial de Roadburn](https://roadburn.com/band/wayfarer/), distinto de los candidatos nominales cacheados; requiere consulta puntual por ID. No se asigna candidato a Rainover (identidad de la formación anunciada en disputa), Elizabeth Amoedo, Ironwill, Lecks Inc., Sobredosis, Leize ni K-OS (no hay enlace acreditado al perfil correcto). Se conservan 26 huecos sin candidato fotográfico y dos apariciones protegidas. La evidencia individual permanece en `importador/temp/spotify-ambiguity-evidence-2027.json`, excluida de Git. La auditoría dirigida del lote de 161 propuestas concluye con 6/6 pruebas correctas y ninguna propuesta no aplicada: 903/939 (96,2 %) con URL disponible en los datos, no con carga de imagen en navegador acreditada. No se autoriza incorporación permanente, publicación ni ejecución de monitores.
