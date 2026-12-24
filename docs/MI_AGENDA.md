@@ -2,6 +2,8 @@
 
 **Diseño funcional aprobado por el usuario · 21 de diciembre de 2026 (decisión 35).** Desarrolla la [decisión 34](DECISIONES.md) y complementa [MIS_AMIGOS.md](MIS_AMIGOS.md) (decisión 33). La aprobación corresponde al diseño funcional, no a la implementación. No selecciona tecnología, no compromete servicios o costes, no amplía el piloto y no autoriza publicación.
 
+**Terminología aprobada el 25 de diciembre (decisión 44):** «Programa» designa la programación oficial de un festival; «Mi agenda», las actuaciones seleccionadas y la planificación personal. Las referencias funcionales a «agenda oficial» o «programa completo» de este documento corresponden al apartado Programa. El cambio no altera el modelo de selecciones ni la priorización del producto; la maqueta de la vista personal y su navegación quedan pendientes.
+
 ## 1. Objetivo
 
 Mi agenda es la planificación musical personal del asistente, antes, durante y después del festival. No es otra copia de la programación oficial ni una relación de todas las bandas o festivales seguidos.

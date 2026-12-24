@@ -26,7 +26,7 @@ afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); storage.remove(annou
 
 it('guarda desde programa y ficha, también día pendiente, separado del corazón y persistente entre vistas', async () => {
   const view = render(preview());
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   fireEvent.click(screen.getByRole('button', { name: /^Guardar en Mi agenda: Probe A/ }));
   expect(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe A/ }).getAttribute('aria-pressed')).toBe('true');
   expect(localStorage.getItem(followedBandsKey)).toBeNull();

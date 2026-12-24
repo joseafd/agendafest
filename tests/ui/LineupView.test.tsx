@@ -12,7 +12,7 @@ describe('LINE-UP', () => {
     render(<LineupView days={days} stages={stages} selectedDayId={days[0].id} onSelectDay={vi.fn()}
       onSelectAct={select} favorites={[acts.alpha.id]} onToggleFavorite={vi.fn()} onBackToHome={vi.fn()}
       festivalName="Festival de prueba" editionId="prueba-2026" language="es" agendaMode onOpenTimetable={timetable} />);
-    expect(screen.getByRole('heading', { name: 'Agenda' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Programa' })).toBeTruthy();
     const card = screen.getByRole('button', { name: /Alpha, 18:00/ });
     const rows = [...card.querySelectorAll('.lineup-card-copy > span')];
     expect(rows).toHaveLength(2);

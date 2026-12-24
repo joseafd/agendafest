@@ -14,8 +14,10 @@ import { agendaFestData } from '../../src/data/festivalData';
 import { editionHeroVideo, editionTicketPage } from '../../src/data/festivalEditionPresentation';
 import { festivalStartInstant } from '../../src/utils/festivalCountdown';
 import type { FestivalEdition } from '../../src/data/festivalData';
+import { AppShell } from '../../src/components/AppShell';
+import type { Language } from '../../src/utils/translations';
 
-const sections = ['Cartel', 'Bandas', 'Agenda', 'Novedades', 'Recinto', 'Histórico'];
+const sections = ['Cartel', 'Bandas', 'Programa', 'Novedades', 'Recinto', 'Histórico'];
 const earlier: FestivalEdition = { ...resurrection2027, config: {
   ...resurrection2027.config, year: 2026, edicionId: 'resurrection-fest-2026',
   startDate: '2026-07-01', endDate: '2026-07-04',
@@ -26,6 +28,25 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => Response.json({})));
 });
 afterEach(() => vi.unstubAllGlobals());
+
+it.each([
+  ['es', 'Programa', 'Mi agenda', 'Apartados del festival', 'Navegación principal'],
+  ['en', 'Programme', 'My schedule', 'Festival sections', 'Main navigation'],
+  ['fr', 'Programme', 'Mon agenda', 'Rubriques du festival', 'Navigation principale'],
+] as const)('distingue el programa oficial y la agenda personal en %s', (language: Language, programme, personal, festivalNav, shellNav) => {
+  const navigate = vi.fn();
+  render(<AppShell language={language} active="festivals" onNavigate={navigate}>
+    <FestivalPreviewLayout config={resurrection2027.config} language={language} onBack={vi.fn()} />
+  </AppShell>);
+  const nav = within(screen.getByRole('navigation', { name: festivalNav }));
+  const personalButton = within(screen.getByRole('navigation', { name: shellNav })).getByRole('button', { name: personal });
+  expect(personalButton.textContent).toBe(personal);
+  expect(nav.queryByRole('button', { name: personal })).toBeNull();
+  fireEvent.click(nav.getByRole('button', { name: programme }));
+  expect(nav.getByRole('button', { name: programme }).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(personalButton);
+  expect(navigate).toHaveBeenCalledWith('agenda');
+});
 
 it('reuses the Resurrection structure for Roadburn without hiding different artwork behind the same logo', () => {
   const back = vi.fn();
@@ -79,7 +100,7 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
   expect(preview.container.querySelector('.lineup-sticky-shell')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: /volver al inicio/i }));
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
   expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
@@ -150,7 +171,7 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(bands.getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(bands.getAllByRole('listitem')).toHaveLength(1);
 
-    fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
+    fireEvent.click(nav.getByRole('button', { name: 'Programa' }));
     const agenda = within(screen.getByRole('region', { name: 'Programación por días' }));
     expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
@@ -181,7 +202,7 @@ it('aplica la plantilla simplificada a cualquier festival futuro sin configuraci
   expect(screen.getByRole('img', { name: 'Cartel oficial · Festival nuevo 2028' }).getAttribute('src')).toContain('cartel-nuevo.jpg');
   fireEvent.click(nav.getByRole('button', { name: 'Recinto' }));
   expect(openSection).not.toHaveBeenCalled();
-  fireEvent.click(nav.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(nav.getByRole('button', { name: 'Programa' }));
   expect(openSection).toHaveBeenCalledWith('agenda');
   expect(within(screen.getByRole('region', { name: 'Horarios no disponibles' })).queryByRole('button')).toBeNull();
 });

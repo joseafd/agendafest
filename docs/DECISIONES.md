@@ -163,6 +163,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 43. **Agenda del festival: diseño fotográfico del verano con paleta vigente** - *24 de diciembre de 2026; corrección expresamente autorizada.* Recuperar la presentación del programa oficial con días y escenarios en filas horizontales, tarjetas fotográficas y controles en las esquinas, nombre, horario y escenario en líneas separadas. Adaptar los colores al diseño actual (petróleo, menta y superficies claras). En ediciones con horarios reales, conservar el planificador previo como vista alternativa; sin horas publicadas, indicar datos pendientes. No modificar Bandas ni Mi agenda personal; acordar posteriormente la distinción de ambas agendas. No implica publicación o cambios de datos.
 
+44. **Programa y Mi agenda: denominaciones diferenciadas** - *25 de diciembre de 2026; aprobado el cambio de denominación.* Reservar «Programa» para la programación oficial completa dentro de cada festival, con la cuadrícula fotográfica y sus filtros; «Mi agenda» para la planificación personal desde la navegación principal y accesos propios. Mantener el corazón de seguimiento separado de la acción de guardar una actuación. Traducciones coherentes EN/FR; conservar claves, funciones y datos. La maqueta de Mi agenda y el detalle de la navegación entre ambas vistas quedan para decisiones posteriores. No implica publicación.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

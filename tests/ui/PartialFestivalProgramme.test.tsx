@@ -22,7 +22,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y conserva los favoritos de banda', async () => {
   render(preview(entry()));
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   expect(panel.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
@@ -51,7 +51,7 @@ it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y co
 
 it('cambia de día, permite día sin escenario y mantiene todas las bandas en su listado', () => {
   render(preview(entry()));
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   fireEvent.click(screen.getByRole('button', { name: 'viernes, 18 de junio' }));
   expect(screen.getByRole('button', { name: /^Probe C/ })).toBeTruthy();
   expect(within(screen.getByRole('navigation', { name: 'Escenario' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Todos']);
@@ -63,7 +63,7 @@ it('cambia de día, permite día sin escenario y mantiene todas las bandas en su
 
 it('conserva la agenda pendiente de festivales sin reparto', () => {
   render(preview(entry([artists[3]])));
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
   expect(within(screen.getByRole('navigation', { name: 'Día' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Día pendiente']);
 });
@@ -122,7 +122,7 @@ it('acepta un cartel compartido, distingue las bandas y conserva el último cart
   const invalid = { ...item, posterLineup: { ...item.posterLineup!, source: 'https://example.com/' } };
   expect(getCatalogArtists(readFestivalCatalog(raw(invalid))![0])).toBeUndefined();
   render(preview(valid));
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   fireEvent.click(await panel.findByRole('button', { name: 'Seguir banda: Probe A' }));
   fireEvent.click(await panel.findByRole('button', { name: 'Seguir banda: Probe B' }));

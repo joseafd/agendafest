@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
-import type { Language } from '../utils/translations';
+import { t, type Language } from '../utils/translations';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 import { BandFollowToggle } from './BandFollowButton';
@@ -90,7 +90,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
             <ArrowLeft size={20} />
           </button>
           <div className="lineup-heading">
-            <h1>{agendaMode ? { es: 'Agenda', en: 'Schedule', fr: 'Horaires' }[language] : 'LINE-UP'}</h1>
+            <h1>{agendaMode ? t(language, 'tabAgenda') : 'LINE-UP'}</h1>
             <span>{festivalName}</span>
           </div>
           <div className="lineup-header-spacer" />

@@ -6,7 +6,7 @@ import { editionHeroVideo, festivalHeroLogo, editionAccessPlan } from '../data/f
 import { readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { festivalStartInstant } from '../utils/festivalCountdown';
-import { formatDatesByLang } from '../utils/translations';
+import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalArtwork } from './FestivalArtwork';
 import { FestivalEditionHero } from './FestivalEditionHero';
@@ -24,9 +24,9 @@ import './FestivalProgramme.css';
 const sections = ['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico'] as const;
 export type FestivalSection = typeof sections[number];
 export const editionLabels = {
-  es: { sections: ['Cartel', 'Bandas', 'Agenda', 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios no disponibles', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
-  en: { sections: ['Poster', 'Artists', 'Schedule', 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times unavailable', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
-  fr: { sections: ['Affiche', 'Artistes', 'Horaires', 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
+  es: { sections: ['Cartel', 'Bandas', t('es', 'tabAgenda'), 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios no disponibles', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
+  en: { sections: ['Poster', 'Artists', t('en', 'tabAgenda'), 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times unavailable', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
+  fr: { sections: ['Affiche', 'Artistes', t('fr', 'tabAgenda'), 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
 };
 
 const shortcuts = { lineup: 'bandas', agenda_favs: 'agenda', news: 'novedades', map: 'recinto' } as const;
