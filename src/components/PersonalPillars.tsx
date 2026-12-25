@@ -5,7 +5,6 @@ import { formatDatesByLang } from '../utils/translations';
 import { storage } from '../services/storage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAnnouncedAgenda, subscribeAgenda, readScheduledAgenda, removeScheduledAgenda, resolveAgendaSelections, refreshAgendaSnapshots } from '../services/agendaSelections';
-import type { AgendaAppearance } from '../services/agendaSelections';
 import { getCatalogArtists } from '../services/festivalCatalog';
 import type { CatalogEntry } from '../services/festivalCatalog';
 import { getResurrectionArtists } from '../services/resurrectionLineup';
@@ -15,6 +14,8 @@ import { AgendaStorageNotice, agendaLabels } from './AgendaAppearanceToggle';
 import { findFavoriteConflicts } from '../services/scheduleConflicts';
 import { validVenueAct } from '../services/agendaReconciliation';
 import { AgendaSelectionList } from './AgendaSelectionList';
+import type { AgendaSelectionAppearance } from './AgendaSelectionList';
+import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
 import './PersonalAgenda.css';
 
 const copy = {
@@ -66,10 +67,10 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   const appearances = useMemo(() => {
     if (!active || !selected.length) return [];
     const selectedEditions = new Set(selected.map(item => item.editionId));
-    const result: AgendaAppearance[] = [];
+    const result: AgendaSelectionAppearance[] = [];
     for (const entry of catalog) if (selectedEditions.has(entry.id)) {
       for (const artist of getCatalogArtists(entry) ?? []) result.push({ editionId: entry.id, name: artist.name,
-        url: artist.url, festival: entry.id, programme: artist.programme });
+        url: artist.url, festival: entry.id, programme: artist.programme, profile: artist.profile, sourceType: artist.sourceType ?? 'artist' });
     }
     if (selectedEditions.has('resurrection-fest-2027')) for (const artist of getResurrectionArtists(resurrectionWatch)) {
       result.push({ editionId: 'resurrection-fest-2027', name: artist.name, url: artist.source, festival: 'Resurrection Fest EG · 2027' });
@@ -180,14 +181,15 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
         const shows = current?.shows.filter(item => item.day === day) ?? [];
         const announcements = (current?.announcements ?? unknown).filter(item => (item.date ?? '') === day);
         return <section key={day} className="af-agenda-itinerary-day"><h2>{dayLabel(day)}</h2>
-          {shows.length > 0 && <ul className="af-agenda-selection-list">{shows.map(({ act }) => <li className="af-agenda-selection-row" key={act.id}>
-            <div><strong>{act.band}</strong><small className="af-agenda-stage">{act.stage}</small><small className="af-agenda-time">{act.start}-{act.end}</small>
+          {shows.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{shows.map(({ act }) => <li className="af-agenda-selection-row af-agenda-photo-card" key={act.id}>
+            <span className="af-artist-card-media"><ScheduledArtworkForAct act={act} editionId={current!.edition.config.edicionId} compact={false} /></span>
+            <div><strong className="af-artist-name-text">{act.band}</strong><small className="af-agenda-stage">{act.stage}</small><small className="af-agenda-time">{act.start}-{act.end}</small>
               <small>{labels.venueTime} · {current!.edition.config.timezone}</small>
               {current!.editionSelections.some(item => item.link?.actId === act.id && item.link.changed) && <small>{labels.changed}</small>}
               {current!.editionSelections.filter(item => item.link?.actId === act.id).slice(0, 1).map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{labels.official}</a>)}
             </div>{removeButton(current!.edition.config.edicionId, act.id, act.band)}
           </li>)}</ul>}
-          {announcements.length > 0 && <AgendaSelectionList items={announcements} language={language} showDayHeading={false} />}
+          {announcements.length > 0 && <AgendaSelectionList items={announcements} language={language} showDayHeading={false} appearances={appearances} />}
         </section>;
       })}
       {current && current.unresolved.length > 0 && <div className="af-personal-agenda-unresolved"><p>{current.unresolved.length} {text.unresolved}</p><ul className="af-agenda-selection-list">{current.unresolved.map(id => <li key={id} className="af-agenda-selection-row"><div><strong>{labels.unknown}</strong><small>{id}</small></div>{removeButton(current.edition.config.edicionId, id, id)}</li>)}</ul></div>}

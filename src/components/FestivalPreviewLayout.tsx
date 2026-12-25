@@ -83,7 +83,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const agendaText = agendaLabels[language];
   const editionAgenda = useMemo(() => savedAgenda.filter(item => item.editionId === config.edicionId), [savedAgenda, config.edicionId]);
   const appearances = useMemo(() => (announcedLineup?.artists ?? []).map(artist => ({
-    editionId: config.edicionId, name: artist.name, url: artist.source.url, festival: `${config.visibleName} · ${config.year}`, programme: artist.programme,
+    editionId: config.edicionId, name: artist.name, url: artist.source.url, festival: `${config.visibleName} · ${config.year}`, programme: artist.programme, profile: artist.profile, sourceType: artist.source.type,
   })), [announcedLineup?.artists, config.edicionId, config.visibleName, config.year]);
   useEffect(() => { if (editionAgenda.length) refreshAgendaSnapshots(appearances); }, [appearances, editionAgenda.length]);
   const resolvedAgenda = useMemo(() => resolveAgendaSelections(editionAgenda, appearances), [editionAgenda, appearances]);
@@ -121,7 +121,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           </div>
           {personal ? <section aria-label={agendaText.selected}>
             <AgendaStorageNotice language={language} />
-            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} /> : <p>{agendaText.empty}</p>}
+            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} appearances={appearances} /> : <p>{agendaText.empty}</p>}
           </section> : hasArtists && announcedLineup?.artists
             ? <>{!programme && <p className="af-edition-subtitle">{text.pending}</p>}<PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} /></>
             : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>

@@ -48,7 +48,7 @@ const spotifyReviewCopy = {
   en: { label: 'Spotify · photo under review', active: 'Local review of Spotify photo candidates. Identities not confirmed.', unavailable: 'Local photo review unavailable.', coverage: (previous: number, provisional: number, missing: number, total: number) => `${previous} existing photos + ${provisional} candidates; ${missing} without photos out of ${total} appearances. Availability, not verified image loading.` },
   fr: { label: 'Spotify · photo à vérifier', active: 'Vérification locale des photos Spotify. Identités non confirmées.', unavailable: 'Lot local de photos indisponible.', coverage: (previous: number, provisional: number, missing: number, total: number) => `${previous} photos existantes + ${provisional} candidates ; ${missing} sans photo sur ${total} apparitions. Chargement non vérifié.` },
 };
-function SpotifyReviewLink({ candidate, language, compact = false }: { candidate: SpotifyReviewPhoto; language: Language; compact?: boolean }) {
+export function SpotifyReviewLink({ candidate, language, compact = false }: { candidate: SpotifyReviewPhoto; language: Language; compact?: boolean }) {
   const label = spotifyReviewCopy[language].label;
   return <a className={`af-spotify-review-link${compact ? ' af-spotify-review-credit' : ''}`} href={candidate.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><BandProfileIcon name="spotify" />{!compact && label}</a>;
 }
@@ -70,10 +70,9 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
       artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
         directory={directory} artistId={artist?.id} language={language} />}>
       {candidate && <SpotifyReviewLink candidate={candidate} language={language} />}
-      <BandProfile profile={profile} language={language} />
-      <p className="af-band-detail-note">{band.programme
+      <BandProfile profile={profile} language={language} beforeBiography={<p className="af-band-detail-note af-band-performance">{band.programme
         ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{formatProgrammeStage(band.programme.stage)}</>}<br />{labels.timePending}</>
-        : labels.schedule}</p>
+        : labels.schedule}</p>} />
       {editionId && <><AgendaAppearanceToggle appearance={{ editionId, name, url, festival, programme: band.programme }} selected={agenda} language={language} /><AgendaStorageNotice language={language} /></>}
       <BandDetailExternalLink href={url}>
         {labels[type]} <ArrowUpRight size={16} aria-hidden="true" />

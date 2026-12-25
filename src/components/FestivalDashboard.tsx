@@ -165,7 +165,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const openAgendaFavs = storage.getString(`af_${editionId}_open_agenda_favs`);
     if (openAgendaFavs === 'true') {
       storage.remove(`af_${editionId}_open_agenda_favs`);
-      setActiveTab('agenda');
+      setActiveTab('agenda-grid');
       setOnlyFavorites(true);
     }
     const openMap = storage.getString(`af_${editionId}_open_map`);
@@ -610,6 +610,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
           onOpenSection={section => {
             if (!days.length) return false;
+            if (section === 'agenda') setOnlyFavorites(false);
             setActiveTab(section === 'bandas' ? 'lineup' : 'agenda-grid');
             return true;
           }}
@@ -619,7 +620,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             {isFestivalOver && <p className="af-edition-subtitle">{t(language, 'festivalFinished')}</p>}
             {nextFavoriteAct && <p className="af-edition-subtitle">
               <button type="button" className="af-text-button" onClick={() => handleSelectAct(nextFavoriteAct.act)}>
-                {nextFavoriteAct.act.band} · {getActLocalizedDayNameAndHour(nextFavoriteAct.act, language)} · {nextFavoriteAct.act.stage}
+                <span className="af-artist-name-text">{nextFavoriteAct.act.band}</span> · {getActLocalizedDayNameAndHour(nextFavoriteAct.act, language)} · {nextFavoriteAct.act.stage}
               </button>
             </p>}
             {edicionConfig.aftermovieUrl && <p><a href={edicionConfig.aftermovieUrl} target="_blank" rel="noopener noreferrer">Aftermovie</a></p>}
@@ -643,7 +644,9 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           editionId={edicionConfig.edicionId}
           language={language}
           agendaMode={activeTab === 'agenda-grid'}
-          onOpenTimetable={() => { setReturnToAgendaGrid(true); setOnlyFavorites(false); setActiveTab('agenda'); }}
+          personal={onlyFavorites}
+          onChangePersonal={setOnlyFavorites}
+          onOpenTimetable={() => { setReturnToAgendaGrid(true); setActiveTab('agenda'); }}
         />
       )}
 

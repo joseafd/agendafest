@@ -6,6 +6,18 @@ import { LineupView } from '../../src/components/LineupView';
 import { acts, days, stages } from './fixtures';
 
 describe('LINE-UP', () => {
+  it('muestra la selección de actuaciones con fotos y permite volver a todos los horarios', () => {
+    function Harness() {
+      const [personal, setPersonal] = useState(true);
+      return <LineupView days={days} stages={stages} selectedDayId={days[0].id} onSelectDay={vi.fn()} onSelectAct={vi.fn()} favorites={[acts.alpha.id]} onToggleFavorite={vi.fn()} onBackToHome={vi.fn()} festivalName="Festival" language="es" agendaMode personal={personal} onChangePersonal={setPersonal} />;
+    }
+    render(<Harness />);
+    expect(screen.getByRole('button', { name: 'Mi selección' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /Alpha, 18:00/ }).querySelector('.af-artist-card-media')).toBeTruthy();
+    expect(screen.queryByText('Beta')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Horarios completos' }));
+    expect(screen.getByText('Beta')).toBeTruthy();
+  });
   it('muestra la agenda fotográfica con horario real, escenario y acceso a la vista horaria', () => {
     const timetable = vi.fn();
     const select = vi.fn();

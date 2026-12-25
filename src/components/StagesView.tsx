@@ -332,6 +332,7 @@ export const StagesView: React.FC<StagesViewProps> = ({
                           {/* Card header: Band Name & Favorite Button */}
                           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '4px' }}>
                             <span
+                              className="af-artist-name-text"
                               style={{
                                 fontSize: '0.85rem',
                                 fontWeight: '800',

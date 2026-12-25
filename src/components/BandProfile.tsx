@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Play } from 'lucide-react';
 import type { ArtistSocialLinks } from '../data/artistSocialLinks';
 import type { BandBio } from '../data/festivalData';
@@ -49,7 +50,7 @@ function getYouTubeVideo(url?: string) {
   }
 }
 
-export function BandProfile({ profile, language }: { profile?: BandProfileData; language: Language }) {
+export function BandProfile({ profile, language, beforeBiography }: { profile?: BandProfileData; language: Language; beforeBiography?: ReactNode }) {
   const labels = copy[language];
   const videoId = getYouTubeVideo(profile?.youtubeUrl);
   const country = artistOriginLabel(profile?.country, language);
@@ -73,6 +74,7 @@ export function BandProfile({ profile, language }: { profile?: BandProfileData; 
           {country && <div><dt>{labels.country}</dt><dd>{country}</dd></div>}
           {genre && <div><dt>{labels.genre}</dt><dd>{genre}</dd></div>}
         </dl>}
+        {beforeBiography}
         {profile?.title && <h4>{profile.title}</h4>}
         {profile?.description && <p className="af-band-detail-note af-band-profile-bio">{profile.description}</p>}
         {!profile?.description && <p className="af-band-detail-note">{hasDetails ? biographyPending[language] : labels.pending}</p>}

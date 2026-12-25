@@ -24,6 +24,7 @@ it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y co
   render(preview(entry()));
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
+  expect(panel.queryByText('Programación por días')).toBeNull();
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   expect(panel.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
   const card = panel.getByRole('button', { name: /Probe A.*Metal Dome/ });

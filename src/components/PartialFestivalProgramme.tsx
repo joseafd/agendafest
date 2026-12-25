@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage, initialBandListView } from './AnnouncedBandDetail';
 import type { AnnouncedBand, BandListView } from './AnnouncedBandDetail';
 import type { Language } from '../utils/translations';
@@ -15,7 +15,6 @@ const unknownStage = '__af_pending_stage';
 export function PartialFestivalProgramme({ artists, festival, editionId, language }: {
   artists: readonly AnnouncedBand[]; festival: string; editionId: string; language: Language;
 }) {
-  const titleId = useId();
   const labels = copy[language];
   const dates = [...new Set(artists.flatMap(artist => artist.programme ? [artist.programme.date] : []))].sort();
   const [selectedDate, setSelectedDate] = useState('');
@@ -31,8 +30,7 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
   const all = { es: 'Todos', en: 'All', fr: 'Tous' }[language];
   const weekday = new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' });
   const dayMonth = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  return <section className="af-partial-programme af-festival-agenda" aria-labelledby={titleId}>
-    <h2 id={titleId} className="af-agenda-programme-note">{labels.title}</h2>
+  return <section className="af-partial-programme af-festival-agenda" aria-label={labels.title}>
     <nav className="lineup-day-tabs" aria-label={labels.day}>
       {dates.map(day => {
         const instant = new Date(day + 'T00:00:00Z');

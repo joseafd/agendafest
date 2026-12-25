@@ -26,3 +26,20 @@
 .af-agenda-review .af-agenda-toggle small { display: block; margin-top: 4px; }
 .af-agenda-conflicts, .af-agenda-pending-conflicts { padding: 10px 14px; color: var(--af-text); background: var(--af-surface-raised); border: 1px solid var(--af-border); border-radius: 10px; font-size: .85rem; }
 .af-agenda-conflicts ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Selected performances have the same photo-led hierarchy as the lineup. */
+.af-agenda-photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 680px) { .af-agenda-photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.af-agenda-selection-list.af-agenda-photo-grid .af-agenda-photo-card {
+  display: flex; flex-direction: column; align-items: stretch; position: relative; min-width: 0;
+  padding: 54px 0 0; gap: 0; border: 1px solid var(--af-border); border-radius: 12px; overflow: hidden;
+  background: linear-gradient(#075e64 0 54px, var(--af-surface) 54px);
+}
+.af-agenda-photo-card .af-agenda-photo-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.af-agenda-photo-card .af-artist-card-media { display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+.af-agenda-photo-card .af-artist-card-media img { display: block; width: 100%; height: 100%; }
+.af-agenda-photo-grid .af-agenda-photo-card > div { display: flex; flex-direction: column; gap: 5px; padding: 10px; }
+.af-agenda-photo-grid .af-agenda-photo-card .af-agenda-remove { position: absolute; top: 5px; left: 5px; background: #10191dd9; border-color: #ffffff42; color: #84eed5; border-radius: 50%; }
+.af-agenda-photo-grid .af-agenda-photo-card > div > .af-agenda-time { text-align: start; max-width: none; align-self: auto; }
+.af-agenda-itinerary-day .af-agenda-selection-list.af-agenda-photo-grid { padding: 10px; }
+.af-agenda-photo-card .af-agenda-review .af-agenda-toggle { overflow-wrap: anywhere; min-width: 0; }

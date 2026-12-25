@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
 import { PersonalAgenda } from '../../src/components/PersonalPillars';
@@ -64,8 +64,24 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   render(preview());
   expect(screen.getByRole('button', { name: 'Mi selección' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByText('Probe A')).toBeTruthy();
+  expect(screen.getByText('Probe A').closest('.af-agenda-photo-grid')).toBeTruthy();
+  const photoCard = screen.getByRole('button', { name: 'Probe A' });
+  expect(photoCard.querySelector('.af-artist-card-media')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Probe A' }));
+  expect(screen.getByRole('dialog', { name: 'Probe A' })).toBeTruthy();
+  fireEvent.keyDown(screen.getByRole('dialog', { name: 'Probe A' }), { key: 'Escape' });
   expect(screen.queryByText('Probe B')).toBeNull();
   expect(localStorage.getItem(followedBandsKey)).not.toBeNull();
+});
+
+it('reutiliza una fotografía admitida de la fuente oficial en Mi selección', async () => {
+  const artist = { name: 'Probe Photo', url: 'https://copenhell.dk/artist/probe-photo/', profile: { imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/probe-photo.jpg' } };
+  const fixture: CatalogEntry = { ...base, id: 'copenhell-2027', festivalId: 'copenhell', lineupWatch: { artists: [artist], updates: [] } };
+  toggleAgendaAppearance({ ...artist, editionId: fixture.id, festival: 'Copenhell' });
+  storage.setString(`af_${fixture.id}_open_agenda_favs`, 'true');
+  render(<CatalogFestivalPreview entry={fixture} config={catalogEdition(fixture).config} language="es" onBack={vi.fn()} />);
+  const card = screen.getByRole('button', { name: 'Probe Photo' });
+  await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe(artist.profile.imageUrl));
 });
 
 it('permite guardar desde el catálogo global de bandas', async () => {

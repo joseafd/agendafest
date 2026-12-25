@@ -50,6 +50,18 @@ it('presenta la ficha de Antropoceno y carga el vídeo solo si se pulsa', async 
   expect(panel.queryByRole('link', { name: 'Abrir en YouTube' })).toBeNull();
 });
 
+it('sitúa día y escenario entre los datos de origen y género y la biografía', async () => {
+  render(<AnnouncedBandDetail band={{ name: 'Calva Louise', source: { type: 'artist', url: 'https://www.graspop.be/en/bands/calva-louise' }, programme: { date: '2027-06-17', stage: 'metal dome', updatedOn: '2026-12-24' } }} festival="Graspop · 2027" language="es" onClose={() => {}} />);
+  const panel = screen.getByRole('dialog');
+  const bio = await within(panel).findByText(/Jess Allanic/);
+  const facts = panel.querySelector('.af-band-profile-facts')!;
+  const performance = panel.querySelector('.af-band-performance')!;
+  expect(performance.textContent).toContain('jueves, 17 de junio');
+  expect(performance.textContent).toContain('Metal dome');
+  expect(facts.compareDocumentPosition(performance) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(performance.compareDocumentPosition(bio) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
 it('solo muestra la web y las redes si tienen enlaces HTTP válidos', () => {
   const { rerender } = render(<BandProfile language="es" profile={{
     officialWebsite: 'https://', tiktokUrl: 'javascript:alert(1)', xUrl: 'https://user:pass@x.com/banda',

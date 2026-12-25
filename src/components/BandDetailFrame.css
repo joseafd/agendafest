@@ -151,6 +151,13 @@
 .af-band-profile-facts dt { color: var(--af-accent); font-size: .72rem; }
 .af-band-profile-facts dd { font-size: .88rem; line-height: 1.35; }
 .af-band-profile-bio { white-space: pre-line; }
+.af-band-performance { margin: 8px 0 12px; padding: 10px 12px; border-radius: var(--af-radius-sm); background: var(--af-surface-raised); }
+
+/* Display convention only; source names and identity/selection keys stay untouched. */
+.af-band-detail:not(.af-artwork-dialog) .af-band-detail-header h2,
+.af-catalog-artist-title, .lineup-card-copy > strong, .af-my-band-card-name,
+.af-library-grid li > button > span > strong, .af-library-list li > button > span > strong,
+.af-artist-name-text { text-transform: uppercase; }
 .af-band-profile button.af-band-detail-link { background: transparent; cursor: pointer; }
 .af-band-profile-video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
