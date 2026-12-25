@@ -5,6 +5,13 @@ if (catalogForm) {
   const follow = document.getElementById('catalogFollow');
   const run = document.getElementById('catalogRun');
   const query = catalogForm.querySelector('button[type="submit"]');
+  const photoReview = document.getElementById('catalogSpotifyReview');
+  const photoResults = document.getElementById('catalogSpotifyResults');
+  const intakeReviewPanel = document.getElementById('catalogIntakeReview');
+  const intakeFields = document.getElementById('catalogIntakeFields');
+  const newsStatus = document.getElementById('catalogNewsStatus');
+  const newsItems = document.getElementById('catalogNewsItems');
+  const newsArchive = document.getElementById('catalogNewsArchive');
   let checkedSource = '';
 
   async function catalogRequest(endpoint, value) {
@@ -16,7 +23,44 @@ if (catalogForm) {
     return data;
   }
 
-  url.addEventListener('input', () => { checkedSource = ''; follow.hidden = true; run.hidden = true; status.textContent = ''; });
+  function clearPhotoReview() {
+    photoReview.hidden = true; photoResults.replaceChildren();
+    intakeReviewPanel.hidden = true; intakeFields.replaceChildren(); newsItems.replaceChildren();
+    newsStatus.textContent = ''; newsArchive.hidden = true; newsArchive.removeAttribute('href');
+  }
+  function appendText(list, value) { const li = document.createElement('li'); li.textContent = value; list.append(li); return li; }
+  function officialLink(value) {
+    try { const link = new URL(value); return link.protocol === 'https:' && !link.username && !link.password && !link.port ? link.href : ''; }
+    catch { return ''; }
+  }
+  function renderIntakeReview(review) {
+    if (!review) return;
+    intakeReviewPanel.hidden = false;
+    appendText(intakeFields, review.roster ? `Cartel comprobado: ${review.roster} apariciones.` : 'Cartel: pendiente de lectura o contraste de la fuente.');
+    const festivalLabels = { dates: 'Fechas', locality: 'Localidad', venue: 'Recinto identificado', genre: 'Género del festival', poster: 'Cartel gráfico', logo: 'Logotipo', tickets: 'Entradas', aftermovie: 'Aftermovie', venueInfo: 'Información práctica del recinto', history: 'Histórico' };
+    for (const [field, label] of Object.entries(festivalLabels)) appendText(intakeFields, `${label}: ${review.festival[field] === true || review.festival[field] === 'verified' ? 'comprobado' : 'por comprobar'}.`);
+    const artistLabels = { country: 'País', genre: 'Género', biography: 'Biografía', music: 'Enlace musical', website: 'Web oficial', video: 'Vídeo', day: 'Día', stage: 'Escenario' };
+    if (review.roster) for (const [field, label] of Object.entries(artistLabels)) {
+      const { count, missing } = review.coverage[field];
+      const item = appendText(intakeFields, `${label}: ${count}/${review.roster} en la fuente consultada.`);
+      if (missing.length) {
+        const detail = document.createElement('details'), summary = document.createElement('summary');
+        summary.textContent = `${missing.length} por comprobar`; detail.append(summary, missing.join(', ')); item.append(detail);
+      }
+    }
+    const news = review.news;
+    if (!news) return;
+    const messages = { complete: '3 noticias oficiales disponibles.', partial: `${news.items.length}/3 noticias reconocidas; revisar si hay más.`, 'no-archive': 'No se ha localizado un archivo inequívoco de noticias oficiales. Revisar los anuncios del festival.', unavailable: 'No se ha podido leer el archivo de noticias. No equivale a ausencia de noticias.' };
+    newsStatus.textContent = messages[news.status] || 'Noticias pendientes de comprobación.';
+    for (const item of news.items) {
+      const href = officialLink(item.url); if (!href) continue;
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title;
+      li.append(a); if (item.date) li.append(' · ' + item.date); newsItems.append(li);
+    }
+    const archive = officialLink(news.archive); if (archive) { newsArchive.href = archive; newsArchive.hidden = false; }
+  }
+  url.addEventListener('input', () => { checkedSource = ''; follow.hidden = true; run.hidden = true; status.textContent = ''; clearPhotoReview(); });
   catalogForm.addEventListener('submit', async event => {
     event.preventDefault();
     const requestedUrl = url.value.trim();
@@ -24,14 +68,85 @@ if (catalogForm) {
     url.disabled = true;
     follow.hidden = true;
     run.hidden = true;
-    status.textContent = 'Consultando la fuente oficial…';
+    clearPhotoReview();
+    status.textContent = 'Consultando cartel, novedades y fotografías. Los carteles grandes pueden tardar varios minutos.';
     try {
-      const { edition, publishEnabled } = await catalogRequest('preview', requestedUrl);
+      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality } = await catalogRequest('preview', requestedUrl);
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
         ' · Género: ' + (edition.genres.join(', ') || 'sin clasificar') + (publishEnabled ? '' : '. Vista previa: la publicación desde Studio no está configurada.');
       follow.hidden = !publishEnabled;
+      renderIntakeReview(intakeReview);
+      if (quality?.unavailable) appendText(intakeFields, 'Calidad de fichas: revisión no disponible. No se acredita la información.');
+      else if (quality) {
+        const c = quality.counts;
+        const item = appendText(intakeFields, `Calidad de fichas: ${c.error} con errores, ${c.review} con advertencias, ${c.pending} solo pendientes y ${c.clear} sin alertas de este control. No equivale a verificación factual.`);
+        const labels = { description: 'Biografía', country: 'Origen', genre: 'Género', imageUrl: 'Foto', spotifyUrl: 'Spotify', logoUrl: 'Logo', officialWebsite: 'Web oficial' };
+        for (const [level, title] of [['error', 'Errores'], ['review', 'Revisión'], ['pending', 'Datos pendientes']]) {
+          const rows = quality.results.filter(row => row.issues.some(issue => issue.severity === level));
+          if (!rows.length) continue;
+          const detail = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = `${title} (${rows.length} apariciones)`; detail.append(summary, list); item.append(detail);
+          for (const row of rows) appendText(list, row.name + ' — ' + row.issues.filter(issue => issue.severity === level)
+            .map(issue => `${labels[issue.field] ?? issue.field}: ${issue.message} (${issue.origin}${issue.protected ? ', protegido' : ''})${issue.related?.length ? ' · ' + issue.related.map(a => a.name).join(', ') : ''}`).join(' / '));
+        }
+      }
+      if (identities?.unavailable) appendText(intakeFields, 'Identidades: no se pudo comprobar el cartel contra el directorio. No se crean fichas por nombre.');
+      else if (identities) {
+        const c = identities.counts;
+        appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
+        const pending = identities.results.filter(row => row.status === 'review' || row.status === 'conflict');
+        if (pending.length) {
+          const item = appendText(intakeFields, 'No crear otra ficha sin resolver las coincidencias.');
+          const details = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = `${pending.length} apariciones por revisar`; details.append(summary, list); item.append(details);
+          for (const row of pending) {
+            const entry = appendText(list, `${row.name} — ${row.status === 'conflict' ? 'conflicto' : 'posible duplicado'}. `);
+            for (const candidate of row.candidates) {
+              entry.append(`${candidate.name}${candidate.country ? ' (' + candidate.country + ')' : ''}: `);
+              for (const source of candidate.sources) {
+                const href = officialLink(source.url); if (!href) continue;
+                const link = document.createElement('a'); link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank'; link.textContent = new URL(href).hostname; entry.append(link, ' ');
+              }
+            }
+          }
+        }
+      }
+      if (spotifyPhotoReview?.notConfigured) status.textContent += ' Spotify no configurado; se conservan las fotos existentes.';
+      else if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
+      else if (spotifyPhotoReview) {
+        const { total, counts, searchCounts = {} } = spotifyPhotoReview;
+        status.textContent += ` Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`;
+        if (spotifyPhotoReview.stopped) status.textContent += ' Spotify ha interrumpido la consulta; los resultados válidos se conservan temporalmente.';
+        status.textContent += ` Fotos Spotify (revisión local): ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`;
+        status.textContent += ` Búsqueda por nombre: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin coincidencia exacta, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes de consulta. Las candidatas no acreditan identidad.`;
+        const labels = { spotify: 'foto y miniatura disponibles', protected: 'foto protegida en Studio', 'needs-identity': 'identidad por verificar', deferred: 'pendiente de consulta', unavailable: 'Spotify no disponible', 'no-photo': 'sin foto válida', 'identity-conflict': 'conflicto de identidad' };
+        const searchLabels = { 'candidate-photo': 'una coincidencia con foto', ambiguous: 'varias coincidencias', 'no-photo': 'coincidencia sin foto', 'no-match': 'sin coincidencia exacta', deferred: 'búsqueda pendiente', unavailable: 'búsqueda no disponible' };
+        for (const result of spotifyPhotoReview.results) {
+          const item = document.createElement('li');
+          item.textContent = `${result.name}: ${labels[result.status] ?? 'pendiente'}${result.searchState ? ` · ${searchLabels[result.searchState]}` : ''}${result.fallbackPhoto ? ' · conserva foto alternativa' : ''}. `;
+          const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl}] : result.candidates ?? [];
+          for (const candidate of links) {
+            if (!/^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/.test(candidate.spotifyUrl)) continue;
+            const link = document.createElement('a');
+            link.href = candidate.spotifyUrl;
+            link.textContent = candidate.name + (result.spotifyUrl ? '' : candidate.hasPhoto ? ' (candidato con foto)' : ' (candidato sin foto)');
+            link.target = '_blank'; link.rel = 'noopener noreferrer';
+            if (result.status === 'spotify' && result.thumbnailUrl) {
+              const src = officialLink(result.thumbnailUrl);
+              if (src && /(^|\.)(scdn\.co|spotifycdn\.com)$/.test(new URL(src).hostname)) {
+                const image = document.createElement('img'); image.src = src; image.alt = `Foto de ${result.name} en Spotify`;
+                image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; image.style.maxWidth = '80px'; image.style.height = 'auto';
+                link.prepend(image, ' ');
+              }
+            }
+            item.append(link, ' ');
+          }
+          photoResults.append(item);
+        }
+        photoReview.hidden = !spotifyPhotoReview.results.length;
+      }
     } catch (error) { status.textContent = error.message; }
     finally { query.disabled = false; url.disabled = false; }
   });
@@ -383,7 +498,7 @@ function renderReviewTable(result, resources = []) {
     const basicMissing = [
       !item.country && 'país',
       !item.genre && 'género',
-      !item.bio ? 'bio' : bioWordCount < 60 ? `bio demasiado corta (${bioWordCount}/60 palabras)` : false
+      !item.bio ? 'bio' : false
     ].filter(Boolean);
     const basicComplete = basicMissing.length === 0;
     const hasSocial = Boolean(item.instagramUrl || item.facebookUrl || item.xUrl || item.tiktokUrl);
@@ -416,6 +531,21 @@ function renderReviewTable(result, resources = []) {
       </td>
     `;
     tbody.appendChild(tr);
+    // Let the administrator correct or omit every rejected metadata proposal
+    // without removing the band's appearance.
+    const metadataCell = tr.querySelectorAll('td')[10];
+    const metadata = document.createElement('details'), metadataSummary = document.createElement('summary');
+    metadataSummary.textContent = 'Editar metadatos';
+    metadata.append(metadataSummary);
+    for (const [field, label] of Object.entries({ bio: 'Biografía', spotifyUrl: 'URL Spotify', imageUrl: 'Foto', logoUrl: 'Logo',
+      officialWebsite: 'Web oficial', youtubeUrl: 'YouTube', instagramUrl: 'Instagram', facebookUrl: 'Facebook', tiktokUrl: 'TikTok', xUrl: 'X', bandcampUrl: 'Bandcamp' })) {
+      const wrapper = document.createElement('label'), input = document.createElement(field === 'bio' ? 'textarea' : 'input');
+      wrapper.textContent = label;
+      input.dataset.metadataField = field; input.value = item[field] ?? ''; input.style.width = '100%';
+      input.addEventListener('input', () => { invalidateExcelComparison(); validateReviewRows(); });
+      wrapper.append(input); metadata.append(wrapper);
+    }
+    metadataCell.append(metadata);
     tr.querySelectorAll('td[contenteditable="true"]').forEach(cell => cell.addEventListener('input', () => {
       invalidateExcelComparison();
       validateReviewRows();
@@ -448,6 +578,7 @@ function collectApprovedLineup() {
     const original = reviewLineup[Number(row.dataset.index)] || {};
     approvedLineup.push({
       ...original,
+      ...Object.fromEntries([...row.querySelectorAll('[data-metadata-field]')].map(input => [input.dataset.metadataField, input.value.trim()])),
       artistName: get('artistName'), day: get('day'), stage: get('stage'),
       startTime: get('startTime'), endTime: get('endTime'), spotifyId: get('spotifyId'),
       country: get('country'), genre: get('genre')
@@ -469,7 +600,9 @@ function renderExcelComparison(preview) {
   const content = document.getElementById('comparisonContent');
   const checkbox = document.getElementById('comparisonReviewed');
   content.innerHTML = '';
-  currentPreviewHash = preview?.previewHash || '';
+  const quality = preview?.quality ?? [];
+  const errors = quality.filter(row => row.issues.some(issue => issue.severity === 'error'));
+  currentPreviewHash = errors.length ? '' : preview?.previewHash || '';
   checkbox.checked = false;
   checkbox.disabled = !currentPreviewHash;
 
@@ -479,6 +612,18 @@ function renderExcelComparison(preview) {
   }
   const totals = preview.totals || {};
   summary.textContent = `${preview.artists.length} artistas: ${totals.newArtists || 0} nuevos · ${totals.additions || 0} campos añadidos · ${totals.updates || 0} actualizados · ${totals.preserved || 0} valores existentes conservados.`;
+  const qualityList = document.createElement('details'), qualityTitle = document.createElement('summary'), issuesList = document.createElement('ul');
+  const reviews = quality.filter(row => row.issues.some(issue => issue.severity === 'review'));
+  qualityTitle.textContent = `Calidad: ${errors.length} filas con errores · ${reviews.length} con advertencias. ${errors.length ? 'Corrige o vacía los datos erróneos antes de guardar.' : 'Las ausencias no impiden el alta.'}`;
+  qualityList.open = errors.length > 0;
+  qualityList.append(qualityTitle, issuesList); content.append(qualityList);
+  for (const row of quality) {
+    const issues = row.issues.filter(issue => issue.severity !== 'pending');
+    if (!issues.length) continue;
+    const li = document.createElement('li');
+    li.textContent = `Fila ${row.row} · ${row.name}: ${issues.map(issue => issue.message).join(' ')}`;
+    issuesList.append(li);
+  }
 
   const labels = {
     nuevo: ['NUEVO', '#60a5fa'], añadir: ['AÑADIR', '#10b981'], actualizar: ['ACTUALIZAR', '#f59e0b'],

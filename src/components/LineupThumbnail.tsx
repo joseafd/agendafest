@@ -10,6 +10,7 @@ interface ThumbnailProps {
   src?: string;
   width?: number;
   height?: number;
+  reviewPhoto?: string;
 }
 
 export function LineupThumbnail(props: ThumbnailProps) {
@@ -35,8 +36,8 @@ export function LineupThumbnail(props: ThumbnailProps) {
   );
 }
 
-function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }: ThumbnailProps) {
-  const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; logoUrl?: string }>();
+function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height, reviewPhoto }: ThumbnailProps) {
+  const [visual, setVisual] = useState<{ imageUrl?: string; fallbackImageUrl?: string; detailImageUrl?: string; logoUrl?: string }>();
   useEffect(() => {
     let active = true;
     void resolveAnnouncedBandProfile(name, officialUrl, profile, src, true).then(result => {
@@ -44,5 +45,5 @@ function VisibleLineupArtwork({ name, officialUrl, profile, src, width, height }
     }).catch(() => { if (active) setVisual({}); });
     return () => { active = false; };
   }, [name, officialUrl, profile, src]);
-  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl]} logo={visual.logoUrl} width={width} height={height} /> : null;
+  return visual ? <ArtistArtwork photos={[visual.imageUrl, visual.fallbackImageUrl, visual.detailImageUrl, reviewPhoto]} logo={visual.logoUrl} width={width} height={height} uncroppedPhoto={reviewPhoto} /> : null;
 }

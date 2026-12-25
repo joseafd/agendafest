@@ -4,6 +4,8 @@ import { buildBandLibrary } from '../../src/services/bandLibrary';
 import { bandReferenceKey, type FollowedBand } from '../../src/services/bandFollowing';
 import { catalogEdition, type CatalogEntry } from '../../src/services/festivalCatalog';
 import { roadburnEdition } from '../../src/services/roadburnFeed';
+import { agendaSelectionKey, readAnnouncedAgenda, toggleAgendaAppearance } from '../../src/services/agendaSelections';
+import audit from '../../docs/AUDITORIA_IDENTIDADES_20261225.json';
 
 it('conserva todas las referencias exactas y los identificadores retirados del lote manual', async () => {
   const d = await loadArtistDirectory();
@@ -29,7 +31,46 @@ it('conserva todas las referencias exactas y los identificadores retirados del l
   expect(primordial?.fields.instagramUrl).toBe('https://instagram.com/primordial_official');
   const resu = d.findById('af-d5910949e444e945cadf')!;
   expect(d.findAnnounced(resu.sources[0].name, resu.sources[0].url)?.id).toBe(resu.id);
-  expect(resu.id).not.toBe('af-86b0467bb6b54ef573a0');
+  // The pending Resurrection reference was subsequently corroborated by the
+  // very same Songkick artist ID linked from all three festival lineups.
+  expect(resu.id).toBe('af-86b0467bb6b54ef573a0');
+});
+
+it.each(audit.actions)('$name: conserva identidad, fuentes, actuaciones y seguimiento anterior', async row => {
+  const d = await loadArtistDirectory();
+  const record = d.findById(row.keptId)!;
+  expect(record.id).toBe(row.keptId);
+  expect(record.locked).toEqual(row.retainedLocks);
+  expect(Object.keys(record.fields)).toEqual(row.retainedFields);
+  for (const id of row.retiredIds) {
+    expect(d.findById(id)).toBe(record);
+    expect(d.all.some(a => a.id === id)).toBe(false);
+  }
+  for (const ref of row.sources) expect(d.findAnnounced(ref.name, ref.url)).toBe(record);
+  expect(record.scheduled).toEqual(row.scheduled);
+  for (const raw of row.scheduled) {
+    const [kind, editionOrSpotify, actOrName] = JSON.parse(raw);
+    if (kind === 'act') expect(d.findScheduled(row.name, undefined, editionOrSpotify, actOrName)).toBe(record);
+    else expect(d.findScheduled(actOrName, `https://open.spotify.com/artist/${editionOrSpotify}`)).toBe(record);
+  }
+  expect(d.findAnnounced(row.name, 'https://unrelated.example/artist')).toBeUndefined();
+});
+
+it('Eyehategod comparte favorito pero mantiene las dos apariciones y selecciones de Roadburn', async () => {
+  const d = await loadArtistDirectory();
+  const row = audit.actions.find(a => a.key === 'eyehategod')!;
+  const saved: FollowedBand[] = row.retiredIds.map(artistId => ({ reference: { kind: 'directory', editionId: '', name: row.name, artistId }, savedAt: 123 }));
+  const library = buildBandLibrary({ editions: [roadburnEdition], catalog: [], roadburn: row.sources.map(ref => ({ title: ref.name, url: ref.url })), directory: d, saved, today: '2026-12-25', discover: false });
+  expect(library).toHaveLength(1);
+  expect(library[0].artistId).toBe(row.keptId);
+  expect(library[0].savedAt).toBe(123);
+  expect(library[0].appearances).toHaveLength(2);
+  const selections = row.sources.map(ref => ({ ...ref, editionId: roadburnEdition.config.edicionId, festival: 'Roadburn' }));
+  expect(new Set(selections.map(agendaSelectionKey)).size).toBe(2);
+  for (const item of selections) toggleAgendaAppearance(item);
+  expect(readAnnouncedAgenda().filter(item => item.editionId === roadburnEdition.config.edicionId)).toHaveLength(2);
+  toggleAgendaAppearance(selections[0]);
+  expect(readAnnouncedAgenda().filter(item => item.editionId === roadburnEdition.config.edicionId)).toHaveLength(1);
 });
 
 it('Neurosis mantiene dos actuaciones distintas de Roadburn y una de Hellfest con una sola identidad y favoritos antiguos', async () => {

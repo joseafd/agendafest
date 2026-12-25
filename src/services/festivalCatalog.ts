@@ -51,7 +51,7 @@ export interface CatalogEntry {
   source: string;
   lineup: string;
   lineupWatch?: CatalogLineupWatch;
-  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme }[] };
+  posterLineup?: { source: string; reviewedOn: string; artists: { name: string; programme: CatalogProgramme; profile?: CatalogArtistProfile }[] };
   heroClip?: boolean;
   evidence: { dates: string; location: string; region?: string; genres?: string };
 }
@@ -75,10 +75,14 @@ export function readCatalogProgramme(input: unknown, startDate: string, endDate:
 // An unreadable optional assignment must not invalidate an otherwise valid cartel.
 function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
   const { posterLineup, ...rest } = entry;
-  const source = 'https://www.leyendasdelrockfestival.com/line-up/';
+  const lineupSources: Record<string, { lineup: string; poster: string }> = {
+    'leyendas-del-rock-2027': { lineup: 'https://www.leyendasdelrockfestival.com/line-up/', poster: 'https://www.leyendasdelrockfestival.com/line-up/' },
+    'rock-imperium-2027': { lineup: 'https://www.rockimperiumfestival.es/es/artistas/', poster: 'https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg' },
+  };
+  const allowed = lineupSources[entry.id];
   const names = new Set<string>();
-  if (entry.id === 'leyendas-del-rock-2027' && entry.lineup === source &&
-      posterLineup?.source === source && typeof posterLineup.reviewedOn === 'string' &&
+  if (allowed && entry.lineup === allowed.lineup &&
+      posterLineup?.source === allowed.poster && typeof posterLineup.reviewedOn === 'string' &&
       dateIsValid(posterLineup.reviewedOn) && Array.isArray(posterLineup.artists) &&
       posterLineup.artists.length > 0 && posterLineup.artists.length <= 600 &&
       posterLineup.artists.every(artist => {
@@ -88,7 +92,7 @@ function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
         names.add(key);
         return readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)?.updatedOn === posterLineup.reviewedOn;
       })) {
-    entry = { ...rest, posterLineup: { source, reviewedOn: posterLineup.reviewedOn,
+    entry = { ...rest, posterLineup: { source: allowed.poster, reviewedOn: posterLineup.reviewedOn,
       artists: posterLineup.artists.map(artist => ({ name: artist.name,
         programme: readCatalogProgramme(artist.programme, entry.startDate, entry.endDate)! })) } };
   } else entry = rest;
@@ -100,7 +104,7 @@ function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
   }) } };
 }
 
-// The organiser provides a shared poster, not individual artist pages.
+// Keep poster references stable; trusted development review profiles may supplement them.
 export function getCatalogArtists(entry?: CatalogEntry): CatalogArtist[] | undefined {
   if (entry?.lineupWatch) return entry.lineupWatch.artists;
   return entry?.posterLineup?.artists.map(artist => ({ ...artist, url: entry.posterLineup!.source, sourceType: 'announcement' }));

@@ -92,6 +92,19 @@ async function readNewsArchive($, edition, archive, today) {
   return items.slice(0, 3);
 }
 
+// Studio preview: report the actual outcome even when the archive cannot be
+// discovered or parsed. No state publication or daily monitor is involved.
+async function reviewFestivalNews(edition, home, today, getPage) {
+  try {
+    const archive = await findNewsArchive(home, edition);
+    if (!archive) return { status: 'no-archive', items: [] };
+    try {
+      const items = await readNewsArchive(await getPage(archive), edition, archive, today);
+      return { status: items.length === 3 ? 'complete' : 'partial', archive, items };
+    } catch { return { status: 'unavailable', archive, items: [] }; }
+  } catch { return { status: 'unavailable', items: [] }; }
+}
+
 async function refreshFestivalNews(editions, previous, today, getPage, { homes = new Map(), now = () => new Date().toISOString() } = {}) {
   const { newsPilotEditions, readOfficialNews, newsArchiveUrl } = await identity;
   const sources = new Map([...newsPilotEditions, ...editions].map(edition => [edition.id, edition]));
@@ -123,4 +136,4 @@ async function refreshFestivalNews(editions, previous, today, getPage, { homes =
   return { news: [...snapshots.values()].sort((a, b) => a.editionId.localeCompare(b.editionId)), failures };
 }
 
-module.exports = { findNewsArchive, readNewsArchive, refreshFestivalNews };
+module.exports = { findNewsArchive, readNewsArchive, refreshFestivalNews, reviewFestivalNews };

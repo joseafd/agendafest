@@ -15,9 +15,11 @@ npm --prefix importador ci
 npm run verify
 ```
 
+Para revisar la completitud de nuevas ediciones sin activar monitores ni modificar datos, usar `npm run audit:intake`. El procedimiento, las fuentes locales opcionales y los criterios de revisión están en [Alta de festivales](docs/ALTA_FESTIVALES.md).
+
 La verificación ejecuta las pruebas de la PWA, arquitectura, interfaz e importador, además de compilar y comprobar el tamaño de los bundles. `npm run audit:prod` comprueba las dependencias de ejecución de ambos proyectos; la CI exige que no haya vulnerabilidades de gravedad alta o crítica.
 
-El importador fija temporalmente con `overrides` las versiones corregidas de `parse5`, su adaptador de árbol y su parser de flujo, `css-what`, `qs` y `uuid` hasta que sus dependencias directas admitan las versiones reparadas. El adaptador 8.0.0 conserva `domhandler` 5, que utiliza Cheerio 1.2.0. No eliminar estos overrides sin comprobar el árbol resuelto, la auditoría y las pruebas de extracción, seguridad y Excel.
+El importador utiliza un lector HTML estático limitado (`importador/html-reader.js`) basado en `parse5`, su adaptador de árbol, `css-select`, `domutils` y `domhandler`. No ejecuta scripts ni descarga recursos. Las versiones directas están fijadas; se mantienen los overrides de `exceljs` y `qs`. No modificar las versiones sin comprobar el árbol resuelto, `npm run audit:prod` y las pruebas de extracción, seguridad y Excel.
 
 ## Desarrollo
 
@@ -69,6 +71,8 @@ El nombre normalizado solo agrupa coincidencias. Una propuesta fuerte requiere d
 Antes de guardar un lote se crea una copia exacta del directorio en `importador/backups/artist-identities/`, con la evidencia, el resumen, las identidades afectadas y las excepciones. El directorio y sus nuevas redirecciones se sustituyen a la vez; Studio comparte el bloqueo de escritura y cualquier cambio concurrente invalida el lote. Para deshacerlo, desde la raíz ejecuta `node importador/artist-identity-reconcile.js --undo "RUTA_DE_LA_COPIA_JSON"`. Se rechaza la recuperación automática si hubo cambios posteriores, para no perder correcciones de Studio. Repetir un lote ya conciliado no añade referencias ni vuelve a retirar identidades. No realiza publicaciones, no modifica Excel o el catálogo, ni está programado en GitHub Actions.
 
 ### Alta de catálogo desde una URL
+
+La vista previa de Studio consulta Spotify como fuente prioritaria de fotografías cuando hay credenciales locales y una identidad acreditada; muestra propuestas, tamaños y excepciones sin escribirlas ni publicar. Revisa el cartel completo dentro del límite de 600 consultas y 180 s antes de iniciar más peticiones, reutilizando resultados en memoria durante 15 minutos. La búsqueda nominal prioriza huecos fotográficos, separa coincidencias con foto, ambiguas y consultas pendientes, y solo ofrece enlaces para revisión. La vista previa muestra también las tres últimas noticias oficiales reconocidas y la completitud de los datos obtenidos, diferenciando los recursos pendientes de comprobación. La vista local de Bandas y el informe de alta muestran cobertura por edición, sin confundir URL disponible con carga acreditada. Véase [alta de festivales](docs/ALTA_FESTIVALES.md) para el alcance y las condiciones pendientes de uso público. Las fotografías protegidas en Studio prevalecen.
 
 En **Catálogo automático · Alta por URL**, consulta la web oficial y, si los datos son correctos, pulsa **Publicar y seguir esta fuente**. No hacen falta horarios, imágenes ni una clasificación manual. El género sin respaldo se muestra como «sin clasificar». La publicación requiere `PUBLISH_ENABLED=true` y una sesión local de GitHub CLI con acceso al repositorio, o un `CATALOG_GITHUB_TOKEN` restringido a este repositorio con permiso de escritura en Actions.
 

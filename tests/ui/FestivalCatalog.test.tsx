@@ -263,7 +263,8 @@ describe('Catálogo automático', () => {
     await reportVisibility(0.2);
     expect(thumbnail()?.getAttribute('src')).toBe('./images/artist-thumbnails/fixture-approved-v1.jpg');
     const tile = thumbnail()?.closest('button');
-    expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
+    expect(tile?.querySelector('.af-catalog-artist-title')?.textContent).toBe('Arch Enemy');
+    expect([...tile!.querySelectorAll('.af-catalog-artist-area')].map(node => node.textContent)).toEqual(['Día pendiente', 'Escenario pendiente']);
     const media = tile?.querySelector('.af-artist-card-media');
     const caption = tile?.querySelector('.af-catalog-artist-name');
     expect(media?.nextElementSibling).toBe(caption);
@@ -275,7 +276,7 @@ describe('Catálogo automático', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Volver al cartel' }));
     fireEvent.error(thumbnail()!);
     expect(thumbnail()).toBeNull();
-    expect(tile?.querySelector('.af-catalog-artist-name')?.textContent).toBe('Arch Enemy');
+    expect(tile?.querySelector('.af-catalog-artist-title')?.textContent).toBe('Arch Enemy');
     await reportVisibility(0.2, 1);
     expect(container.querySelector('.af-catalog-artist-photo img[src="./icon.svg"]')).toBeTruthy();
     await reportVisibility(0.2, 2);

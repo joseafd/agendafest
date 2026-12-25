@@ -1,12 +1,46 @@
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
+const { createQualityChecker } = require('./artist-quality');
 
 const directoryFile = path.resolve(__dirname, '../src/data/artistProfiles.json');
 const identity = import('../src/data/artistIdentity.mjs');
 const idPattern = /^af-[a-f0-9]{20,32}$/;
 const isRecord = value => Boolean(value && typeof value === 'object' && !Array.isArray(value));
 const issue = (status, message) => Object.assign(new Error(message), { status });
+
+const aliases = artist => [artist.name, artist.fields?.displayName, ...artist.sources.map(source => source.name)].filter(Boolean);
+
+// Name matches only produce a review queue. Never choose an identity by name.
+async function reviewIntakeIdentities(edition, directory) {
+  const { artistSearchKey, normalizeArtistName, announcedArtistKey, spotifyArtistId } = await identity;
+  const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
+  const names = new Map(), sources = new Map(), spotify = new Map(), explicit = new Map();
+  const add = (map, key, artist) => { if (key) { const set = map.get(key) ?? new Set(); set.add(artist); map.set(key, set); } };
+  for (const artist of directory) {
+    for (const name of aliases(artist)) add(names, artistSearchKey(name), artist);
+    for (const source of artist.sources) add(sources, announcedArtistKey(source.name, source.url), artist);
+    add(spotify, artist.verifiedSpotify, artist);
+  }
+  for (const appearance of roster) add(explicit, spotifyArtistId(appearance.profile?.spotifyUrl), normalizeArtistName(appearance.name));
+  const results = roster.map(appearance => {
+    const url = appearance.url ?? edition.posterLineup?.source;
+    const matches = [...(names.get(artistSearchKey(appearance.name)) ?? [])];
+    const exact = [...(sources.get(announcedArtistKey(appearance.name, url)) ?? [])];
+    const officialId = spotifyArtistId(appearance.profile?.spotifyUrl);
+    const owners = [...(spotify.get(officialId) ?? [])];
+    const record = exact[0] ?? owners[0];
+    const conflicts = exact.length > 1 || owners.length > 1 || (explicit.get(officialId)?.size ?? 0) > 1 || (exact[0] && owners[0] && exact[0] !== owners[0]) ||
+      (record?.verifiedSpotify && officialId && record.verifiedSpotify !== officialId) ||
+      (owners[0] && !exact.length && !aliases(owners[0]).some(name => normalizeArtistName(name) === normalizeArtistName(appearance.name))) ||
+      (officialId && record && ((record.fields?.spotifyUrl && spotifyArtistId(record.fields.spotifyUrl) && spotifyArtistId(record.fields.spotifyUrl) !== officialId) || record.fields?.spotifyUrl === null || (record.locked?.includes('spotifyUrl') && !record.verifiedSpotify)));
+    const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
+    const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : 'verified-spotify') : 'new';
+    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), candidates };
+  });
+  const counts = Object.fromEntries(['linked', 'verified-spotify', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
+  return { total: results.length, counts, results };
+}
 
 async function findArtists(query, file = directoryFile) {
   const { artistSearchKey } = await identity;
@@ -25,7 +59,8 @@ async function getArtist(id, file = directoryFile) {
   const { data, revision } = readDirectory(file);
   const artist = id === 'new' ? null : data.artists.find(row => row.id === id);
   if (id !== 'new' && !artist) throw issue(404, 'No se encontró la ficha.');
-  return { artist, revision, fields: artistFields };
+  const quality = artist ? (await createQualityChecker(data.artists))({ name: artist.name, artistId: artist.id, fields: artist.fields, locked: artist.locked }) : [];
+  return { artist, revision, fields: artistFields, quality };
 }
 
 function plain(value, maxLength) {
@@ -48,7 +83,7 @@ function httpsLink(value, field, spotifyArtistId) {
 }
 
 async function saveArtist(id, input, file = directoryFile) {
-  const { artistFields, canonicalArtistSource, announcedArtistKey, spotifyArtistId } = await identity;
+  const { artistFields, canonicalArtistSource, announcedArtistKey, spotifyArtistId, artistSearchKey } = await identity;
   if (id !== 'new' && !idPattern.test(id)) throw issue(404, 'No se encontró la ficha.');
   if (!isRecord(input) || !isRecord(input.patch) || !Array.isArray(input.locked) ||
       input.locked.length > Object.keys(artistFields).length || input.locked.some(key => typeof key !== 'string' || !Object.hasOwn(artistFields, key))) {
@@ -58,6 +93,7 @@ async function saveArtist(id, input, file = directoryFile) {
   if (input.revision !== revision) throw issue(409, 'El directorio cambió desde que abriste la ficha. Vuelve a abrirla antes de guardar.');
   const prior = data.artists.find(row => row.id === id);
   if (id !== 'new' && !prior) throw issue(404, 'No se encontró la ficha.');
+  const priorLocks = [...(prior?.locked ?? [])];
   const artist = prior ?? { id: 'af-' + randomUUID().replace(/-/g, ''), name: '', scheduled: [], sources: [], fields: {}, locked: [] };
 
   if (input.source != null) {
@@ -80,10 +116,17 @@ async function saveArtist(id, input, file = directoryFile) {
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
     const value = raw === null ? null : raw.trim() || null;
     if (value && field === 'genre' && value.split(/[,;|]|\s+\/\s+/).filter(part => part.trim()).length > 2) throw issue(400, 'Indica como máximo dos géneros separados por coma.');
-    if (value && field.endsWith('Url') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
+    if (value && (field.endsWith('Url') || field === 'officialWebsite') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
     artist.fields[field] = value;
   }
   artist.locked = [...new Set(input.locked)];
+  const checker = await createQualityChecker(data.artists);
+  const quality = checker({ name: artist.name, artistId: artist.id, fields: artist.fields, locked: artist.locked });
+  // Only prevent newly introduced or newly verified errors. An old incomplete
+  // record can still be improved one field at a time.
+  const blocking = quality.find(row => row.severity === 'error' &&
+    (Object.hasOwn(input.patch, row.field) || (artist.locked.includes(row.field) && !priorLocks.includes(row.field))));
+  if (blocking) throw issue(blocking.code === 'shared-spotify' ? 409 : 400, `${artistFields[blocking.field][0]}: ${blocking.message}`);
   if (artist.locked.includes('spotifyUrl') && spotifyArtistId(artist.fields.spotifyUrl)) {
     const verified = spotifyArtistId(artist.fields.spotifyUrl);
     if (data.artists.some(row => row.id !== artist.id && row.verifiedSpotify === verified)) {
@@ -93,12 +136,30 @@ async function saveArtist(id, input, file = directoryFile) {
   } else {
     delete artist.verifiedSpotify;
   }
+  if (!prior) {
+    const keys = new Set(aliases(artist).map(artistSearchKey).filter(Boolean));
+    const candidates = data.artists.filter(row => aliases(row).some(name => keys.has(artistSearchKey(name))));
+    const spotifyId = spotifyArtistId(artist.fields.spotifyUrl);
+    if (spotifyId && data.artists.some(row => row.verifiedSpotify === spotifyId || spotifyArtistId(row.fields.spotifyUrl) === spotifyId)) {
+      throw issue(409, 'El perfil Spotify coincide con otra ficha. Vincula la aparición a la identidad comprobada en lugar de crear otra.');
+    }
+    if (candidates.length) {
+      const evidence = canonicalArtistSource(input.distinctIdentity?.url);
+      const reason = input.distinctIdentity?.reason;
+      if (!evidence || !plain(reason, 1000) || reason.trim().length < 20) {
+        throw issue(409, `Posible identidad duplicada: ${candidates.map(row => row.fields.displayName || row.name).join(', ')}. Busca la ficha existente y vincula la aparición. Solo crea un homónimo si aportas una fuente y justificas que es otro artista.`);
+      }
+      // Persist the human exception in the same versioned write as the new ID.
+      data.homonymReviews ??= [];
+      data.homonymReviews.push({ artistId: artist.id, candidates: candidates.map(row => row.id), url: evidence, reason: reason.trim(), reviewedOn: new Date().toISOString().slice(0, 10) });
+    }
+  }
   if (!prior) data.artists.push(artist);
   data.artists.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
 
   const text = JSON.stringify(data, null, 2) + '\n';
   replaceDirectory(file, revision, text);
-  return { artist, revision: hash(text), fields: artistFields };
+  return { artist, revision: hash(text), fields: artistFields, quality };
 }
 
-module.exports = { findArtists, getArtist, saveArtist };
+module.exports = { findArtists, getArtist, saveArtist, reviewIntakeIdentities };

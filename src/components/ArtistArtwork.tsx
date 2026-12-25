@@ -10,6 +10,7 @@ interface ArtworkProps {
   mode?: 'tile' | 'detail' | 'compact';
   width?: number;
   height?: number;
+  uncroppedPhoto?: string;
 }
 
 export function ArtistArtwork(props: ArtworkProps) {
@@ -20,7 +21,7 @@ export function ArtistArtwork(props: ArtworkProps) {
   return <ArtworkImage key={JSON.stringify(candidates)} candidates={candidates} {...props} />;
 }
 
-function ArtworkImage({ candidates, alt = '', mode = 'tile', width, height }: ArtworkProps & { candidates: { src: string; kind: string }[] }) {
+function ArtworkImage({ candidates, alt = '', mode = 'tile', width, height, uncroppedPhoto }: ArtworkProps & { candidates: { src: string; kind: string }[] }) {
   const [index, setIndex] = useState(0);
   const { src, kind } = candidates[index];
   return <img
@@ -28,6 +29,7 @@ function ArtworkImage({ candidates, alt = '', mode = 'tile', width, height }: Ar
     className="af-artist-artwork"
     data-artwork-kind={kind}
     data-artwork-mode={mode}
+    style={src === uncroppedPhoto ? { objectFit: 'contain' } : undefined}
     src={src}
     alt={alt}
     width={kind === 'photo' ? width : undefined}

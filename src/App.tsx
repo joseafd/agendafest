@@ -27,6 +27,11 @@ const CatalogFestivalPreview = lazy(() => import('./components/CatalogFestivalPr
 })));
 
 const agendaFestDataPromise = import('./data/festivalData');
+// Opt-in review snapshots are never requested by a production build.
+const loadTestPilots = () => import.meta.env.DEV && typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('pilotos2027') === '1'
+  ? import('./data/testPilots2027').then(module => module.testPilots2027)
+  : Promise.resolve(null);
 const globalHomePromise = import('./components/GlobalHome');
 
 const GlobalHome = lazy(() => globalHomePromise.then((module) => ({
@@ -54,8 +59,15 @@ export default function App() {
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [posters, setPosters] = useState(getInitialFestivalPosters);
   const [resurrectionWatch, setResurrectionWatch] = useState(getInitialResurrectionWatch);
+  const [testPilots, setTestPilots] = useState<Awaited<ReturnType<typeof loadTestPilots>>>(null);
+  const reviewPosters = useMemo(() => testPilots
+    ? new Map([...posters, ...Object.values(testPilots.media).map(({ poster }) => [poster.editionId, poster] as const)])
+    : posters, [posters, testPilots]);
+  const reviewCatalog = useMemo(() => testPilots
+    ? [...catalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
+    : catalog, [catalog, testPilots]);
   const [festivalNews, setFestivalNews] = useState(() => getInitialFestivalNews(catalog));
-  const catalogEditions = useMemo(() => Object.fromEntries(catalog.map(entry => [entry.id, catalogEdition(entry)])), [catalog]);
+  const catalogEditions = useMemo(() => Object.fromEntries(reviewCatalog.map(entry => [entry.id, catalogEdition(entry)])), [reviewCatalog]);
   // Excel editions and the two earlier pilots retain priority over catalog-only previews.
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
   // A normal launch or reload always starts on the global Home.
@@ -146,12 +158,15 @@ export default function App() {
   useEffect(() => {
     let mounted = true;
 
-    agendaFestDataPromise
-      .then((module) => {
-        if (mounted) setAgendaFestData({
+    Promise.all([agendaFestDataPromise, loadTestPilots()])
+      .then(([module, pilots]) => {
+        if (!mounted) return;
+        setTestPilots(pilots);
+        setAgendaFestData({
           ...module.agendaFestData,
           [roadburnEdition.config.edicionId]: module.agendaFestData[roadburnEdition.config.edicionId] ?? roadburnEdition,
           [resurrection2027.config.edicionId]: module.agendaFestData[resurrection2027.config.edicionId] ?? resurrection2027,
+          ...pilots?.editions,
         });
       })
       .catch(() => {
@@ -197,12 +212,13 @@ export default function App() {
   }
 
   const showPage = (page: ReactNode) => (
-    <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={posters}>
+    <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={reviewPosters}>
       <AgendaReconciler editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
+        {testPilots && <p role="status" style={{ textAlign: "center" }}>{testPilots.label}</p>}
         <div className="af-shell-view" hidden={Boolean(page)}>
-          <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={catalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
+          <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={reviewCatalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
             language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>
         </div>
         {page && <div className="af-shell-view af-shell-detail"><Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense></div>}
@@ -216,9 +232,9 @@ export default function App() {
   }
 
   const selectedEdition = allEditions[selectedEditionId];
-  const catalogEntry = !agendaFestData[selectedEditionId] && catalog.find(entry => entry.id === selectedEditionId);
+  const catalogEntry = !agendaFestData[selectedEditionId] && reviewCatalog.find(entry => entry.id === selectedEditionId);
   if (catalogEntry) {
-    return showPage(<CatalogFestivalPreview key={selectedEditionId} entry={catalogEntry} config={selectedEdition.config} language={language}
+    return showPage(<CatalogFestivalPreview key={selectedEditionId} entry={catalogEntry} config={selectedEdition.config} language={language} reviewMedia={testPilots?.media[selectedEditionId]}
       catalogStatus={catalogStatus} onRetryCatalog={() => { setCatalogStatus('loading'); setCatalogAttempt(attempt => attempt + 1); }}
       editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
   }

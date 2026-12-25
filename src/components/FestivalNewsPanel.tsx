@@ -7,6 +7,7 @@ export interface FestivalNews {
   items?: readonly { title: string; url: string; date?: string; image?: string }[];
   checkedAt?: string;
   reviewedOn?: string; // Manual source review, calendar date only; never imply automated polling.
+  archiveUnavailable?: boolean; // Reviewed source has no identified dated archive.
   status?: 'loading' | 'error' | 'ready';
   cached?: boolean;
   archive?: { title: string; url: string };
@@ -23,7 +24,17 @@ function NewsPhoto({ image }: { image: string }) {
   return failed ? null : <img className="af-official-news-photo" src={image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
+/** A valid but older/partial monitor response must not conceal a complete,
+ * more recent manual source review. Prefer the monitor on equal dates. */
+export function selectOfficialFestivalNews(news?: FestivalNews, official?: OfficialFestivalNews) {
+  if (!official || !news?.reviewedOn || !news.archive || !news.items?.length) return official;
+  if (news.items.length >= official.items.length && news.reviewedOn > official.checkedAt.slice(0, 10)) return undefined;
+  if (news.items.length === 3 && official.items.length < 3) return undefined;
+  return official;
+}
+
 export function FestivalNewsPanel({ news, official, language }: { news?: FestivalNews; official?: OfficialFestivalNews; language: Language }) {
+  official = selectOfficialFestivalNews(news, official);
   const titleId = useId();
   const labels = copy[language];
   const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' });
@@ -38,6 +49,7 @@ export function FestivalNewsPanel({ news, official, language }: { news?: Festiva
       dateStyle: 'medium', timeStyle: 'short',
     }).format(new Date(checkedAt))}</time></p>}
     {reviewedOn && <p className="af-official-news-checked">{labels.reviewed} · <time dateTime={reviewedOn}>{date.format(new Date(reviewedOn))}</time></p>}
+    {!official && news?.archiveUnavailable && <p className="af-official-news-checked">{{ es: 'No se ha localizado un archivo de noticias oficial con fechas. Se muestran los anuncios comprobados.', en: 'No dated official news archive has been found. Verified announcements are shown.', fr: 'Aucune archive officielle datée n’a été trouvée. Les annonces vérifiées sont affichées.' }[language]}</p>}
     {!official && news?.cached && <p role="status">{labels.cached}</p>}
     {!items.length && <p role="status">{status === 'ready' ? labels.empty : labels[status]}</p>}
     {!!items.length && <ul className="af-official-news-list">{items.map(item => <li key={JSON.stringify([item.url, item.title, item.date])}>

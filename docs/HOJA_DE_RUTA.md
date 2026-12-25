@@ -65,11 +65,11 @@ Criterio técnico: usar un formato común de programación parcial, fecha confir
 | 6. Consolidación | Comunidad, avisos personalizados y localización | Alta oficial inequívoca genera un solo aviso; encuentros y ubicación elegida funcionan con permisos y expiración; prueba de uso real |
 | 7. Crecimiento | Catálogo, promoción y vías de monetización | Medir recurrencia, uso de agenda/comunidad y conversión solo cuando existan servicios y acuerdos válidos |
 
-No son compartimentos estrictamente secuenciales: el análisis de cuentas, backend, sincronización, privacidad y costes de Mis amigos se prepara en paralelo a catálogo y agenda. La verificación física móvil no se sustituye por CI o emulación. Las fases son objetivos, no fechas de compromiso ni autorización automática de implementación.
+Las fases no son compartimentos rígidos, pero la prioridad inmediata acordada el 23 de diciembre (decisión 40) es revisar el estado local y consolidar Mi agenda antes de iniciar un nuevo bloque técnico de Mis amigos. Se mantienen los cuatro pilares y las dependencias MA3/A1 y MA4/A2–A3. La verificación física móvil no se sustituye por CI o emulación. Las fases son objetivos, no fechas de compromiso ni autorización automática de implementación.
 
-### Próximo bloque de producto (21 de diciembre de 2026)
+### Próximo bloque de producto (23 de diciembre de 2026)
 
-Diseño funcional de Mi agenda aprobado (decisión 35, [MI_AGENDA.md](MI_AGENDA.md)), coordinado con el de Mis amigos ([MIS_AMIGOS.md](MIS_AMIGOS.md)). Siguiente: definir la navegación de cuatro pilares y el diseño técnico compartido (cuentas, sincronización, backend, privacidad, seguridad y costes) antes de iniciar MA1. La implementación de cada bloque requiere autorización. En paralelo, verificar las consultas programadas de los ocho festivales objetivo y la programación disponible en producción según [ESTADO.md](ESTADO.md); no lanzar monitores manualmente ni publicar sin autorización. Validar la experiencia móvil con datos reales, tanto programación parcial como agendas completas.
+Revisar primero AgendaFest en local y consolidar Mi agenda, cuya navegación, MA1 y MA2 ya están publicadas con las limitaciones registradas en [ESTADO.md](ESTADO.md). Comprobar la experiencia de selección, planificación por edición/día, actualización de horarios reales, solapamientos, persistencia y consulta sin cobertura en dispositivos reales; acordar las carencias y correcciones antes de implementar nuevos bloques. No iniciar el diseño técnico de Mis amigos o activar proveedores hasta nueva autorización. Se conserva el diseño funcional de [Mi agenda](MI_AGENDA.md) y [Mis amigos](MIS_AMIGOS.md) y la dependencia de MA3/A1 para sincronización y MA4/A2–A3 para agenda social. En paralelo, seguimiento ordinario del piloto sin lanzar monitores manualmente ni publicar sin autorización; la incidencia de seguridad sigue bloqueando producción.
 
 ## Monetización: orientación futura
 

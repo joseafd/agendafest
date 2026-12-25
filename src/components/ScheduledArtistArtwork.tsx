@@ -12,7 +12,7 @@ export function ScheduledArtistArtwork({ act, record, compact = false }: { act: 
     mode={compact ? 'compact' : 'tile'} />;
 }
 
-export function ScheduledArtworkForAct({ act, editionId }: { act: Act; editionId: string }) {
+export function ScheduledArtworkForAct({ act, editionId, compact = true }: { act: Act; editionId: string; compact?: boolean }) {
   const directory = useScheduledArtistDirectory();
-  return <ScheduledArtistArtwork compact act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />;
+  return <ScheduledArtistArtwork compact={compact} act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />;
 }

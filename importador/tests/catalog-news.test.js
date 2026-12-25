@@ -1,15 +1,27 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { load } = require('cheerio');
+const { load } = require('../html-reader');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { findNewsArchive, readNewsArchive, refreshFestivalNews } = require('../catalog-news');
+const { findNewsArchive, readNewsArchive, refreshFestivalNews, reviewFestivalNews } = require('../catalog-news');
 const { refreshCatalog } = require('../festival-catalog');
 
 const today = '2026-12-18';
 const checkedAt = '2026-12-18T10:00:00.000Z';
 const edition = (festivalId, source) => ({ id: `${festivalId}-2027`, festivalId, endDate: '2027-07-01', source });
+
+test('Studio reports complete, partial, missing archive and network failure distinctly', async () => {
+  const source = edition('auto-new', 'https://new.example/');
+  const home = load('<nav><a href="/news/">News</a></nav>');
+  const card = n => `<main><article><h2><a href="/story-${n}/">Story ${n}</a></h2><time datetime="2026-12-${String(n).padStart(2, '0')}"></time></article></main>`;
+  const review = pages => reviewFestivalNews(source, home, today, async () => load(pages));
+  assert.equal((await review([1, 2, 3, 4].map(card).join(''))).status, 'complete');
+  assert.deepEqual((await review([1, 2, 3, 4].map(card).join(''))).items.map(item => item.title), ['Story 4', 'Story 3', 'Story 2']);
+  assert.equal((await review(card(1))).status, 'partial');
+  assert.equal((await reviewFestivalNews(source, load('<nav></nav>'), today, async () => assert.fail('No archive'))).status, 'no-archive');
+  assert.equal((await reviewFestivalNews(source, home, today, async () => { throw Error('Offline'); })).status, 'unavailable');
+});
 const fixtures = [
   [edition('hellfest', 'https://hellfest.fr/'), 'https://hellfest.fr/news', n => `<a class="article-card" href="/news/story-${n}"><img class="article-card-img" src="https://hellfest-bucket.fra1.digitaloceanspaces.com/photo-${n}.jpg"><div class="article-card-title">Noticia ${n}</div><div class="article-card-date">${19-n} décembre 2026</div></a>`],
   [edition('graspop-metal-meeting', 'https://www.graspop.be/en'), 'https://www.graspop.be/en/news', n => `<a class="news__link" href="/en/news/story-${n}"><img class="news__image" src="/media/news-${n}.webp"><h3 class="news__title">Noticia ${n}</h3></a>`],

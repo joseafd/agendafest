@@ -17,6 +17,14 @@ export function officialArtistImage(value, artistUrl) {
           /^\/(?:frag-img\/)?[\w.%\-]+\.(?:jpe?g|png|webp|avif)$/i.test(path)) return url.href;
     }
     if (url.origin !== source.origin) return '';
+    // Alcatraz serves each artist's official image under the identical profile slug.
+    // Decode once, reject unrelated paths and never accept a guessed external image.
+    if (source.origin === 'https://www.alcatraz.be' && !source.username && !source.password &&
+        !source.search && !source.hash) {
+      const slug = /^\/en\/bands\/([a-z0-9'&-]+)\/?$/.exec(decodeURIComponent(source.pathname))?.[1];
+      const image = /^\/img\/bands\/([a-z0-9'&-]+)\.(?:jpe?g|png|webp)$/i.exec(decodeURIComponent(path))?.[1];
+      if (slug && image === slug) return url.href;
+    }
     if (isWackenArtistUrl(artistUrl) && /^\/fileadmin\/_processed_\/[\w/%.-]+\.(?:jpe?g|png|webp|avif)$/i.test(path)) return url.href;
     if (source.origin === 'https://copenhell.dk' && !source.username && !source.password &&
         !source.search && !source.hash && /^\/artist\/[\w-]+\/?$/.test(source.pathname) &&

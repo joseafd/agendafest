@@ -9,9 +9,9 @@ const destinations = [
   { id: 'agenda', Icon: CalendarDays }, { id: 'friends', Icon: Users },
 ] as const;
 export const pillarCopy = {
-  es: { nav: 'Navegación principal', home: ['Inicio', 'Inicio'], festivals: ['Festivales', 'Mis festivales'], bands: ['Bandas', 'Mis bandas'], agenda: ['Agenda', 'Mi agenda'], friends: ['Amigos', 'Mis amigos'] },
-  en: { nav: 'Main navigation', home: ['Home', 'Home'], festivals: ['Festivals', 'My festivals'], bands: ['Artists', 'My artists'], agenda: ['Schedule', 'My schedule'], friends: ['Friends', 'My friends'] },
-  fr: { nav: 'Navigation principale', home: ['Accueil', 'Accueil'], festivals: ['Festivals', 'Mes festivals'], bands: ['Groupes', 'Mes groupes'], agenda: ['Agenda', 'Mon agenda'], friends: ['Amis', 'Mes amis'] },
+  es: { nav: 'Navegación principal', home: ['Inicio', 'Inicio'], festivals: ['Festivales', 'Mis festivales'], bands: ['Bandas', 'Mis bandas'], agenda: ['Mi agenda', 'Mi agenda'], friends: ['Amigos', 'Mis amigos'] },
+  en: { nav: 'Main navigation', home: ['Home', 'Home'], festivals: ['Festivals', 'My festivals'], bands: ['Artists', 'My artists'], agenda: ['My schedule', 'My schedule'], friends: ['Friends', 'My friends'] },
+  fr: { nav: 'Navigation principale', home: ['Accueil', 'Accueil'], festivals: ['Festivals', 'Mes festivals'], bands: ['Groupes', 'Mes groupes'], agenda: ['Mon agenda', 'Mon agenda'], friends: ['Amis', 'Mes amis'] },
 };
 export function AppShell({ language, active, onNavigate, children }: { language: Language; active: Pillar; onNavigate: (destination: Pillar) => void; children: ReactNode }) {
   const copy = pillarCopy[language];

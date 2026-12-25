@@ -2,6 +2,8 @@
 
 **Diseño funcional aprobado por el usuario · 21 de diciembre de 2026 (decisión 35).** Desarrolla la [decisión 34](DECISIONES.md) y complementa [MIS_AMIGOS.md](MIS_AMIGOS.md) (decisión 33). La aprobación corresponde al diseño funcional, no a la implementación. No selecciona tecnología, no compromete servicios o costes, no amplía el piloto y no autoriza publicación.
 
+**Terminología y maqueta aprobadas el 25 de diciembre (decisiones 44–45):** «Horarios» sustituye a «Programa» como denominación de la programación oficial del festival; «Mi agenda» mantiene las actuaciones seleccionadas y la planificación personal. Las referencias a «agenda oficial» o «programa completo» de este documento corresponden al apartado Horarios. La maqueta de dos niveles agrupa las ediciones por mes (Próximamente/Histórico), con tarjetas de fecha y recuento; al abrir una edición se muestra el itinerario de sus selecciones por día y hora confirmada, con filtro de día, avisos y regreso al resumen. El acceso a la selección en Horarios permanece. La navegación al horario completo y el modo específico en directo aún requieren revisión; no cambia el modelo de datos ni la prioridad de Mi agenda.
+
 ## 1. Objetivo
 
 Mi agenda es la planificación musical personal del asistente, antes, durante y después del festival. No es otra copia de la programación oficial ni una relación de todas las bandas o festivales seguidos.

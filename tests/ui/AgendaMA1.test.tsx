@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { CatalogFestivalPreview } from '../../src/components/CatalogFestivalPreview';
 import { PersonalAgenda } from '../../src/components/PersonalPillars';
@@ -26,28 +26,36 @@ afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); storage.remove(annou
 
 it('guarda desde programa y ficha, también día pendiente, separado del corazón y persistente entre vistas', async () => {
   const view = render(preview());
-  fireEvent.click(screen.getByRole('button', { name: 'Agenda' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   fireEvent.click(screen.getByRole('button', { name: /^Guardar en Mi agenda: Probe A/ }));
   expect(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe A/ }).getAttribute('aria-pressed')).toBe('true');
   expect(localStorage.getItem(followedBandsKey)).toBeNull();
   const follow = await screen.findByRole('button', { name: 'Seguir banda: Probe A' });
   fireEvent.click(follow);
   expect(readAnnouncedAgenda()).toHaveLength(1);
-  fireEvent.change(screen.getByRole('combobox', { name: 'Día' }), { target: { value: '__af_pending_day' } });
-  fireEvent.click(screen.getByRole('button', { name: 'Probe B' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Día pendiente' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Probe B.*Horario pendiente/ }));
   const detail = within(screen.getByRole('dialog', { name: 'Probe B' }));
   fireEvent.click(detail.getByRole('button', { name: /^Guardar en Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(2);
   view.unmount();
   const open = vi.fn();
   const global = render(agenda(open));
+  expect(screen.queryByText('Probe A')).toBeNull();
+  expect(screen.getByRole('heading', { name: 'junio de 2027' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /2 actuaciones guardadas/ }));
+  expect(open).not.toHaveBeenCalled();
   expect(screen.getByRole('heading', { name: 'jueves, 17 de junio' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Día pendiente' })).toBeTruthy();
   expect(screen.getAllByText('Horario pendiente')).toHaveLength(2);
   expect(screen.getByText('Metal Dome')).toBeTruthy();
   expect(screen.getByText('Escenario pendiente')).toBeTruthy();
-  expect(screen.getByRole('button', { name: /2 actuaciones guardadas/ })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: /2 actuaciones guardadas/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'jueves, 17 de junio' }));
+  expect(screen.getByText('Probe A')).toBeTruthy();
+  expect(screen.queryByText('Probe B')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Todos los días' }));
+  expect(screen.getByText('Probe B')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Abrir mi selección en Horarios' }));
   expect(open).toHaveBeenCalledWith(entry.id);
   fireEvent.click(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(1);
@@ -56,8 +64,24 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   render(preview());
   expect(screen.getByRole('button', { name: 'Mi selección' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByText('Probe A')).toBeTruthy();
+  expect(screen.getByText('Probe A').closest('.af-agenda-photo-grid')).toBeTruthy();
+  const photoCard = screen.getByRole('button', { name: 'Probe A' });
+  expect(photoCard.querySelector('.af-artist-card-media')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Probe A' }));
+  expect(screen.getByRole('dialog', { name: 'Probe A' })).toBeTruthy();
+  fireEvent.keyDown(screen.getByRole('dialog', { name: 'Probe A' }), { key: 'Escape' });
   expect(screen.queryByText('Probe B')).toBeNull();
   expect(localStorage.getItem(followedBandsKey)).not.toBeNull();
+});
+
+it('reutiliza una fotografía admitida de la fuente oficial en Mi selección', async () => {
+  const artist = { name: 'Probe Photo', url: 'https://copenhell.dk/artist/probe-photo/', profile: { imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/probe-photo.jpg' } };
+  const fixture: CatalogEntry = { ...base, id: 'copenhell-2027', festivalId: 'copenhell', lineupWatch: { artists: [artist], updates: [] } };
+  toggleAgendaAppearance({ ...artist, editionId: fixture.id, festival: 'Copenhell' });
+  storage.setString(`af_${fixture.id}_open_agenda_favs`, 'true');
+  render(<CatalogFestivalPreview entry={fixture} config={catalogEdition(fixture).config} language="es" onBack={vi.fn()} />);
+  const card = screen.getByRole('button', { name: 'Probe Photo' });
+  await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe(artist.profile.imageUrl));
 });
 
 it('permite guardar desde el catálogo global de bandas', async () => {
@@ -91,11 +115,14 @@ it('conserva horarios existentes, histórico y referencias desconocidas hasta re
   localStorage.setItem(historicKey, JSON.stringify([acts.alpha.id, 'reference-missing']));
   toggleAgendaAppearance(ref);
   render(agenda());
-  expect(screen.getByText('Probe A')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Graspop.*1 actuación guardada/ })).toBeTruthy();
+  expect(screen.queryByText('Probe A')).toBeNull();
   expect(screen.queryByText('Alpha')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Histórico' }));
+  fireEvent.click(screen.getByRole('button', { name: /2 actuaciones guardadas/ }));
   expect(screen.getByText('Alpha')).toBeTruthy();
-  expect(screen.getByText(/18:00–19:00 · Principal/)).toBeTruthy();
+  expect(screen.getByText('18:00-19:00')).toBeTruthy();
+  expect(screen.getByText('Principal')).toBeTruthy();
   expect(screen.queryByText('Probe A')).toBeNull();
   expect(screen.getByText('reference-missing')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Quitar de Mi agenda: reference-missing' }));
@@ -109,6 +136,31 @@ it('no sobrescribe datos de una versión desconocida ni almacenamiento dañado',
   expect(toggleAgendaAppearance(ref)).toBe('invalid');
   expect(agendaStorageIssue()).toBe('invalid');
   expect(localStorage.getItem(announcedAgendaKey)).toBe(invalid);
+});
+
+it('agrupa ediciones por mes, avisa de fechas coincidentes y vuelve al resumen al retirar la última selección', () => {
+  const other = { ...edition, config: { ...edition.config, edicionId: 'other-2027', festivalId: 'other', visibleName: 'Otro festival', startDate: '2027-06-18', endDate: '2027-06-22' } };
+  toggleAgendaAppearance(ref);
+  toggleAgendaAppearance({ ...ref, editionId: other.config.edicionId, festival: 'Otro festival', name: 'Probe C', programme: { ...ref.programme, date: '2027-06-18' } });
+  render(<PersonalAgenda active editions={[other, edition]} language="es" today="2026-12-22" onOpen={vi.fn()} onExplore={vi.fn()} catalog={[entry]} />);
+  const month = screen.getByRole('heading', { name: 'junio de 2027' }).closest('section')!;
+  const cards = within(month).getAllByRole('button');
+  expect(cards).toHaveLength(2);
+  expect(cards[0].getAttribute('aria-label')).toMatch(/Graspop/);
+  expect(cards[1].getAttribute('aria-label')).toMatch(/Otro festival/);
+  expect(screen.getByRole('region', { name: 'Festivales con fechas coincidentes' })).toBeTruthy();
+  expect(screen.queryByText('Probe A')).toBeNull();
+  fireEvent.click(cards[0]);
+  expect(screen.getByText('Probe A')).toBeTruthy();
+  expect(screen.queryByText('Probe C')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Volver a Mi agenda' }));
+  expect(screen.getByRole('heading', { name: 'Mi agenda' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /Graspop.*1 actuación guardada/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe A/ }));
+  expect(screen.getByRole('heading', { name: 'Mi agenda' })).toBeTruthy();
+  expect(screen.queryByRole('region', { name: 'Festivales con fechas coincidentes' })).toBeNull();
+  expect(screen.getByRole('button', { name: /Otro festival.*1 actuación guardada/ })).toBeTruthy();
+  expect(readAnnouncedAgenda().map(item => item.name)).toEqual(['Probe C']);
 });
 
 it('mantiene nuevas selecciones de sesión si la escritura falla pero la lectura funciona', () => {

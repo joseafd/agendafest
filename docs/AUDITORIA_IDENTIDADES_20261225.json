@@ -1,0 +1,1605 @@
+{
+  "date": "2026-12-25",
+  "baseBlob": "8fe44cbb7f309d3eeb13cec4a32434909384ea42",
+  "summary": {
+    "applied": 50,
+    "retired": 56,
+    "pending": 0
+  },
+  "actions": [
+    {
+      "key": "beartooth",
+      "name": "Beartooth",
+      "keptId": "af-b53a6ab06efe6e511ceb",
+      "retiredIds": [
+        "af-2a36ccc8e59e468f63b6"
+      ],
+      "sources": [
+        {
+          "name": "Beartooth",
+          "url": "https://www.graspop.be/en/bands/beartooth"
+        },
+        {
+          "name": "BEARTOOTH",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "spotifyUrl",
+        "instagramUrl",
+        "facebookUrl",
+        "tiktokUrl",
+        "xUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/6321069-beartooth"
+      }
+    },
+    {
+      "key": "bigasstruckie",
+      "name": "BIG ASS TRUCK I.E.",
+      "keptId": "af-3048dcb7218635ac5a77",
+      "retiredIds": [
+        "af-8ab198a144c6946624a4"
+      ],
+      "sources": [
+        {
+          "name": "BIG ASS TRUCK I.E.",
+          "url": "https://hellfest.fr/artiste/big-ass-truck-i-e"
+        },
+        {
+          "name": "BIG ASS TRUCK IE",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Artist-specific tour listing all both events, with the specific band name corroborated by the official festival sources.",
+        "links": [
+          "https://lineupscout.com/artists/big-ass-truck-i-e",
+          "https://www.jambase.com/band/big-ass-truck-i-e",
+          "https://hellfest.fr/artiste/big-ass-truck-i-e"
+        ]
+      }
+    },
+    {
+      "key": "bloodforblood",
+      "name": "Blood For Blood",
+      "keptId": "af-1b16b980037f31271a74",
+      "retiredIds": [
+        "af-6ce7123f17bb865dce36"
+      ],
+      "sources": [
+        {
+          "name": "Blood For Blood",
+          "url": "https://www.graspop.be/en/bands/blood-for-blood"
+        },
+        {
+          "name": "BLOOD FOR BLOOD",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "spotifyUrl",
+        "officialWebsite",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/551700-blood-for-blood"
+      }
+    },
+    {
+      "key": "boris",
+      "name": "Boris",
+      "keptId": "af-fbc1e4292945f68e4898",
+      "retiredIds": [
+        "af-324d5bce888bba2972e8"
+      ],
+      "sources": [
+        {
+          "name": "Boris",
+          "url": "https://www.graspop.be/en/bands/boris"
+        },
+        {
+          "name": "BORIS",
+          "url": "https://hellfest.fr/artiste/boris"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "spotifyUrl",
+        "officialWebsite",
+        "instagramUrl",
+        "facebookUrl",
+        "xUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/550512-boris"
+      }
+    },
+    {
+      "key": "brucedickinson",
+      "name": "Bruce Dickinson",
+      "keptId": "af-8fc3cab165c0532f238d",
+      "retiredIds": [
+        "af-838af8e08a6f21238bbd"
+      ],
+      "sources": [
+        {
+          "name": "Bruce Dickinson",
+          "url": "https://www.graspop.be/en/bands/bruce-dickinson"
+        },
+        {
+          "name": "BRUCE DICKINSON",
+          "url": "https://hellfest.fr/artiste/bruce-dickinson"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "spotifyUrl",
+        "officialWebsite",
+        "instagramUrl",
+        "tiktokUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/18540-bruce-dickinson"
+      }
+    },
+    {
+      "key": "celestialsanctuary",
+      "name": "CELESTIAL SANCTUARY",
+      "keptId": "af-0c84333762fa9a302cb9",
+      "retiredIds": [
+        "af-d1e03ee644871c5e8a0e"
+      ],
+      "sources": [
+        {
+          "name": "CELESTIAL SANCTUARY",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "CELESTIAL SANCTUARY",
+          "url": "https://hellfest.fr/artiste/celestial-sanctuary"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Both festivals listed on artist-specific calendar, official Hellfest profile identifies UK death metal band.",
+        "links": [
+          "https://lineupscout.com/artists/celestial-sanctuary",
+          "https://hellfest.fr/artiste/celestial-sanctuary"
+        ]
+      }
+    },
+    {
+      "key": "cenobia",
+      "name": "Cenobia",
+      "keptId": "af-2897c46244ce59debdbd",
+      "retiredIds": [
+        "af-12addd23654d4b5febab",
+        "af-d4b4b1297333967febbc"
+      ],
+      "sources": [
+        {
+          "name": "Cenobia",
+          "url": "https://www.graspop.be/en/bands/cenobia"
+        },
+        {
+          "name": "CENOBIA",
+          "url": "https://hellfest.fr/artiste/cenobia"
+        },
+        {
+          "name": "CENOBIA",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "spotifyUrl",
+        "officialWebsite",
+        "instagramUrl",
+        "facebookUrl",
+        "tiktokUrl",
+        "xUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references. Hellfest additionally corroborated by the festival's Australian solo artist profile and the artist-specific calendar listing all three festivals.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://esprit-festivalier.fr/artiste/cenobia/",
+          "https://hellfest.fr/en/artist/cenobia"
+        ],
+        "profile": "https://songkick.com/artists/10411387-cenobia"
+      }
+    },
+    {
+      "key": "clutch",
+      "name": "Clutch",
+      "keptId": "af-a357ad8a91d4f2274ecc",
+      "retiredIds": [
+        "af-d6c6608caf1bc7ef71ce"
+      ],
+      "sources": [
+        {
+          "name": "Clutch",
+          "url": "https://www.graspop.be/en/bands/clutch"
+        },
+        {
+          "name": "CLUTCH",
+          "url": "https://hellfest.fr/artiste/clutch"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/233013-clutch"
+      }
+    },
+    {
+      "key": "comebackkid",
+      "name": "Comeback Kid",
+      "keptId": "af-fce7386f72312d349112",
+      "retiredIds": [
+        "af-a2bc92023e2cbc022a09"
+      ],
+      "sources": [
+        {
+          "name": "Comeback Kid",
+          "url": "https://www.graspop.be/en/bands/comeback-kid"
+        },
+        {
+          "name": "COMEBACK KID",
+          "url": "https://hellfest.fr/artiste/comeback-kid"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/253355-comeback-kid"
+      }
+    },
+    {
+      "key": "cradleoffilth",
+      "name": "CRADLE OF FILTH",
+      "keptId": "af-637f80ceba8a7951f45c",
+      "retiredIds": [
+        "af-b76a4fd0c59b59b7b5c0"
+      ],
+      "sources": [
+        {
+          "name": "CRADLE OF FILTH",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "CRADLE OF FILTH",
+          "url": "https://hellfest.fr/artiste/cradle-of-filth"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "One artist-specific setlist profile contains both shows; Hellfest official profile identifies the UK band and Dani.",
+        "links": [
+          "https://www.setlist.fm/setlists/cradle-of-filth-63d6828b.html",
+          "https://hellfest.fr/artiste/cradle-of-filth"
+        ]
+      }
+    },
+    {
+      "key": "crowquill",
+      "name": "CROWQUILL",
+      "keptId": "af-d4efae70b5c88e940b02",
+      "retiredIds": [
+        "af-ff5b01305d73e81cad91"
+      ],
+      "sources": [
+        {
+          "name": "CROWQUILL",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "CROWQUILL",
+          "url": "https://hellfest.fr/artiste/crowquill"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Artist-specific Jambase concert calendar lists both festivals, official Hellfest profile identifies Leeds metalcore band.",
+        "links": [
+          "https://www.jambase.com/band/crowquill",
+          "https://hellfest.fr/en/artist/crowquill"
+        ]
+      }
+    },
+    {
+      "key": "currents",
+      "name": "Currents",
+      "keptId": "af-9edb5bdd3a327761fe8a",
+      "retiredIds": [
+        "af-692698b8aaf5bd22f7d9"
+      ],
+      "sources": [
+        {
+          "name": "Currents",
+          "url": "https://www.graspop.be/en/bands/currents"
+        },
+        {
+          "name": "CURRENTS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/1088011-currents"
+      }
+    },
+    {
+      "key": "daughtry",
+      "name": "Daughtry",
+      "keptId": "af-3992313f34007e33c6ba",
+      "retiredIds": [
+        "af-ab6de9feb9bd45d33530",
+        "af-cf70cfabb1915f74a8ad"
+      ],
+      "sources": [
+        {
+          "name": "Daughtry",
+          "url": "https://www.graspop.be/en/bands/daughtry"
+        },
+        {
+          "name": "DAUGHTRY",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "DAUGHTRY",
+          "url": "https://hellfest.fr/artiste/daughtry"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/464914-daughtry"
+      }
+    },
+    {
+      "key": "dayseeker",
+      "name": "Dayseeker",
+      "keptId": "af-2f3653fb701ad705afcb",
+      "retiredIds": [
+        "af-7fbb2325c31ce9a70ac2"
+      ],
+      "sources": [
+        {
+          "name": "Dayseeker",
+          "url": "https://www.graspop.be/en/bands/dayseeker"
+        },
+        {
+          "name": "DAYSEEKER",
+          "url": "https://hellfest.fr/artiste/dayseeker"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/5537428-dayseeker"
+      }
+    },
+    {
+      "key": "demenziasozial",
+      "name": "Demenzia Sozial",
+      "keptId": "af-093322f8c84271669bc7",
+      "retiredIds": [
+        "af-46627feb32eebf4acada"
+      ],
+      "sources": [
+        {
+          "name": "DEMENZIA SOZIAL",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [
+        "[\"legacy\",\"7HRSS0s7sgWTvK4q7MDy2O\",\"demenzia sozial\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Festivalmate artist page listing Resu 2027 links the exact Spotify ID already in the historical record.",
+        "links": [
+          "https://festivalmate.net/artists/demenzia-sozial/",
+          "https://open.spotify.com/artist/7HRSS0s7sgWTvK4q7MDy2O",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ]
+      }
+    },
+    {
+      "key": "dropkickmurphys",
+      "name": "Dropkick Murphys",
+      "keptId": "af-e73cf8adf25ac0c606c4",
+      "retiredIds": [
+        "af-1ac478835d850e3418ce"
+      ],
+      "sources": [
+        {
+          "name": "Dropkick Murphys",
+          "url": "https://www.graspop.be/en/bands/dropkick-murphys"
+        },
+        {
+          "name": "DROPKICK MURPHYS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/211206-dropkick-murphys"
+      }
+    },
+    {
+      "key": "entershikari",
+      "name": "Enter Shikari",
+      "keptId": "af-269b73b8b30d0cd0da1d",
+      "retiredIds": [
+        "af-4aa05198d2fc85fd7704"
+      ],
+      "sources": [
+        {
+          "name": "Enter Shikari",
+          "url": "https://www.graspop.be/en/bands/enter-shikari1"
+        },
+        {
+          "name": "ENTER SHIKARI",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/16773-enter-shikari"
+      }
+    },
+    {
+      "key": "evanescence",
+      "name": "EVANESCENCE",
+      "keptId": "af-ae552882a5a1a7219184",
+      "retiredIds": [
+        "af-af296f2fdb41ae7bc3d3",
+        "af-565300a6be2dca6795d0"
+      ],
+      "sources": [
+        {
+          "name": "EVANESCENCE",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98/"
+        },
+        {
+          "name": "Evanescence",
+          "url": "https://www.graspop.be/en/bands/evanescence"
+        },
+        {
+          "name": "EVANESCENCE",
+          "url": "https://hellfest.fr/artiste/evanescence"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "country",
+        "genre",
+        "description",
+        "officialWebsite"
+      ],
+      "retainedLocks": [
+        "country",
+        "genre",
+        "description",
+        "officialWebsite"
+      ],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/212333-evanescence"
+      }
+    },
+    {
+      "key": "eyehategod",
+      "name": "Eyehategod",
+      "keptId": "af-2ffa19cefbfefec5c844",
+      "retiredIds": [
+        "af-543696f6ea440a39f179"
+      ],
+      "sources": [
+        {
+          "name": "Eyehategod",
+          "url": "https://roadburn.com/band/eyehategod-performing-take-as-needed-for-pain"
+        },
+        {
+          "name": "Eyehategod",
+          "url": "https://roadburn.com/band/eyehategod-performing-dopesick"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Both official Roadburn artist pages explicitly state the same band plays two distinct sets. Keep both appearance references.",
+        "links": [
+          "https://roadburn.com/band/eyehategod-performing-take-as-needed-for-pain/",
+          "https://roadburn.com/band/eyehategod-performing-dopesick/"
+        ]
+      }
+    },
+    {
+      "key": "faithnomore",
+      "name": "Faith No More",
+      "keptId": "af-8da94eeb71ca61980479",
+      "retiredIds": [
+        "af-e1fae0f12571fdefd4ca"
+      ],
+      "sources": [
+        {
+          "name": "Faith No More",
+          "url": "https://www.graspop.be/en/bands/faith-no-more"
+        },
+        {
+          "name": "FAITH NO MORE",
+          "url": "https://hellfest.fr/artiste/faith-no-more"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/171120-faith-no-more"
+      }
+    },
+    {
+      "key": "fallenatdawn",
+      "name": "FALLEN AT DAWN",
+      "keptId": "af-095382c84dd50a34e8d4",
+      "retiredIds": [
+        "af-88e9f355f68042e2cc18"
+      ],
+      "sources": [],
+      "scheduled": [
+        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-08-NewRock-fallenatdawn-3\"]",
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-02-MainStage-fallenatdawn-1\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Both historic records have identical metadata and social accounts, and independent artist-specific history confirms both 2026 festival appearances. Keep both scheduled keys.",
+        "links": [
+          "https://cordobarock.es/grupo/fallen-at-dawn/",
+          "https://www.resurrectionfest.es/cartel-por-dias-oficial-de-resurrection-fest-eg-2026/",
+          "https://breakpointmetal.com/horarios-leyendas-del-rock-2026/"
+        ]
+      }
+    },
+    {
+      "key": "fitforaking",
+      "name": "Fit For A King",
+      "keptId": "af-c50fe95a8d660f60e36a",
+      "retiredIds": [
+        "af-eca213090bb682236a20"
+      ],
+      "sources": [
+        {
+          "name": "Fit For A King",
+          "url": "https://www.graspop.be/en/bands/fit-for-a-king"
+        },
+        {
+          "name": "FIT FOR A KING",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/1035378-fit-for-a-king"
+      }
+    },
+    {
+      "key": "fromashestonew",
+      "name": "From Ashes To New",
+      "keptId": "af-1e738f8b625228d8aaa7",
+      "retiredIds": [
+        "af-78c9a42d4604360a138b"
+      ],
+      "sources": [
+        {
+          "name": "From Ashes To New",
+          "url": "https://www.graspop.be/en/bands/from-ashes-to-new"
+        },
+        {
+          "name": "FROM ASHES TO NEW",
+          "url": "https://hellfest.fr/artiste/from-ashes-to-new"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/7755869-from-ashes-to-new"
+      }
+    },
+    {
+      "key": "gideon",
+      "name": "GIDEON",
+      "keptId": "af-026f5a001ace044fbdc6",
+      "retiredIds": [
+        "af-d1df50a40871d9070286"
+      ],
+      "sources": [
+        {
+          "name": "GIDEON",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "GIDEON",
+          "url": "https://hellfest.fr/artiste/gideon"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/106888-gideon"
+      }
+    },
+    {
+      "key": "graveyard",
+      "name": "Graveyard",
+      "keptId": "af-a5ccda323e7450ef3e5a",
+      "retiredIds": [
+        "af-f7120e7c16b942c391a3"
+      ],
+      "sources": [
+        {
+          "name": "Graveyard",
+          "url": "https://www.graspop.be/en/bands/graveyard"
+        },
+        {
+          "name": "GRAVEYARD",
+          "url": "https://hellfest.fr/artiste/graveyard"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/468973-graveyard"
+      }
+    },
+    {
+      "key": "highvis",
+      "name": "HIGH-VIS",
+      "keptId": "af-091785e1c0bb7ad6ad41",
+      "retiredIds": [
+        "af-21cd28eb1fbbadaef3a6"
+      ],
+      "sources": [
+        {
+          "name": "HIGH VIS",
+          "url": "https://hellfest.fr/artiste/high-vis"
+        }
+      ],
+      "scheduled": [
+        "[\"legacy\",\"4Gmrt82h2vjGjnp67SG5Nw\",\"high-vis\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Festivalmate Hellfest 2027 slot links exact Spotify ID of historic record. Historical bio is unrelated to band and is flagged for separate content review.",
+        "links": [
+          "https://festivalmate.net/artists/high-vis/",
+          "https://open.spotify.com/artist/4Gmrt82h2vjGjnp67SG5Nw",
+          "https://hellfest.fr/artiste/high-vis"
+        ]
+      }
+    },
+    {
+      "key": "initiate",
+      "name": "INITIATE",
+      "keptId": "af-67c8ac0953cfb7bad079",
+      "retiredIds": [
+        "af-904913aa1bd72d5ffbf7"
+      ],
+      "sources": [
+        {
+          "name": "INITIATE",
+          "url": "https://hellfest.fr/artiste/initiate"
+        }
+      ],
+      "scheduled": [
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-ChaosStage-initiate-11\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Official Hellfest profile names Crystal Pak; live review of exact Resurrection 2026 date and stage identifies same vocalist and California band; label confirms lineup.",
+        "links": [
+          "https://hellfest.fr/en/artist/initiate",
+          "https://www.insonoro.com/cronica/5793/resurrection-fest-2026%3A-limp-bizkit---cavalera-conspiracy---gaerea---trivium---initiate",
+          "https://bluegrapemusic.com/news/71o70a-interchange"
+        ]
+      }
+    },
+    {
+      "key": "iprevail",
+      "name": "I Prevail",
+      "keptId": "af-356c1fa613eddbc7ef95",
+      "retiredIds": [
+        "af-f0b994caf44b8646b96d"
+      ],
+      "sources": [
+        {
+          "name": "I Prevail",
+          "url": "https://www.graspop.be/en/bands/i-prevail"
+        },
+        {
+          "name": "I PREVAIL",
+          "url": "https://hellfest.fr/artiste/i-prevail"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/8428388-i-prevail"
+      }
+    },
+    {
+      "key": "killswitchengage",
+      "name": "Killswitch Engage",
+      "keptId": "af-ad77a17db16a07bbd2bb",
+      "retiredIds": [
+        "af-e76a0d0b9c725c75599e"
+      ],
+      "sources": [
+        {
+          "name": "Killswitch Engage",
+          "url": "https://www.graspop.be/en/bands/killswitch-engage"
+        },
+        {
+          "name": "KILLSWITCH ENGAGE",
+          "url": "https://hellfest.fr/artiste/killswitch-engage"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/482370-killswitch-engage"
+      }
+    },
+    {
+      "key": "kingbuffalo",
+      "name": "KING BUFFALO",
+      "keptId": "af-ced560d4a44f3866a026",
+      "retiredIds": [
+        "af-eb585c133f7ad6718f53"
+      ],
+      "sources": [
+        {
+          "name": "KING BUFFALO",
+          "url": "https://hellfest.fr/artiste/king-buffalo"
+        },
+        {
+          "name": "KING BUFFALO",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/4853303-king-buffalo"
+      }
+    },
+    {
+      "key": "kreator",
+      "name": "KREATOR",
+      "keptId": "af-49656e0d82f38a86761b",
+      "retiredIds": [
+        "af-a559183438d6e66ee810",
+        "af-788b3296da6784a35d6f"
+      ],
+      "sources": [
+        {
+          "name": "KREATOR",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "Kreator",
+          "url": "https://www.graspop.be/en/bands/kreator"
+        },
+        {
+          "name": "KREATOR",
+          "url": "https://hellfest.fr/artiste/kreator"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "logoUrl"
+      ],
+      "retainedLocks": [
+        "logoUrl"
+      ],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/81459-kreator"
+      }
+    },
+    {
+      "key": "kylesa",
+      "name": "KYLESA",
+      "keptId": "af-4c110f839f17fba84f4a",
+      "retiredIds": [
+        "af-72e0bea5fc16ff5325c7"
+      ],
+      "sources": [
+        {
+          "name": "KYLESA",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "KYLESA",
+          "url": "https://hellfest.fr/artiste/kylesa"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/312511-kylesa"
+      }
+    },
+    {
+      "key": "lockedshut",
+      "name": "LOCKED SHUT",
+      "keptId": "af-4bb63f5208ef24454d18",
+      "retiredIds": [
+        "af-f89740e8db87b67bd563"
+      ],
+      "sources": [
+        {
+          "name": "LOCKED SHUT",
+          "url": "https://hellfest.fr/artiste/locked-shut"
+        },
+        {
+          "name": "LOCKED SHUT",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Artist official site explicitly lists both festivals.",
+        "links": [
+          "https://lockedshut.com/",
+          "https://hellfest.fr/en/artist/locked-shut"
+        ]
+      }
+    },
+    {
+      "key": "metalchurch",
+      "name": "Metal Church",
+      "keptId": "af-b950a79c500f3c926fac",
+      "retiredIds": [
+        "af-5b61ee1c83a98cc53a12"
+      ],
+      "sources": [
+        {
+          "name": "Metal Church",
+          "url": "https://www.graspop.be/en/bands/metal-church"
+        },
+        {
+          "name": "METAL CHURCH",
+          "url": "https://hellfest.fr/artiste/metal-church"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/489388-metal-church"
+      }
+    },
+    {
+      "key": "motleycrue",
+      "name": "Mötley Crüe",
+      "keptId": "af-a04fcc2f3fcac9b82b1a",
+      "retiredIds": [
+        "af-30c4fd04da6634e650df",
+        "af-eaca44e681cf4b00e116"
+      ],
+      "sources": [
+        {
+          "name": "Mötley Crüe",
+          "url": "https://www.graspop.be/en/bands/motley-crue"
+        },
+        {
+          "name": "MÖTLEY CRÜE",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "MÖTLEY CRÜE",
+          "url": "https://hellfest.fr/artiste/motley-crue"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/109416-motley-crue"
+      }
+    },
+    {
+      "key": "mourir",
+      "name": "MOURIR",
+      "keptId": "af-443129fffb6b2ec885fc",
+      "retiredIds": [
+        "af-0c1ac57085ce8588da8b"
+      ],
+      "sources": [
+        {
+          "name": "Mourir",
+          "url": "https://roadburn.com/band/mourir"
+        }
+      ],
+      "scheduled": [
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-DesertStage-mourir-9\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Official Roadburn profile links exact historical Facebook and Instagram handles; historical Resu coverage confirms French black metal band.",
+        "links": [
+          "https://roadburn.com/band/mourir/",
+          "https://www.facebook.com/movrir/",
+          "https://www.instagram.com/movrir/",
+          "https://www.gritosdelamalladoura.com/2026/06/nos-vamos-resu-xxi-dossier.html"
+        ]
+      }
+    },
+    {
+      "key": "nailbomb",
+      "name": "Nailbomb",
+      "keptId": "af-36505dc876b279a56c29",
+      "retiredIds": [
+        "af-b2c7cb8cdee9f2ef2e48"
+      ],
+      "sources": [
+        {
+          "name": "Nailbomb",
+          "url": "https://www.graspop.be/en/bands/nailbomb"
+        },
+        {
+          "name": "NAILBOMB",
+          "url": "https://hellfest.fr/artiste/nailbomb"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/362869-nailbomb"
+      }
+    },
+    {
+      "key": "novelists",
+      "name": "Novelists",
+      "keptId": "af-86b0467bb6b54ef573a0",
+      "retiredIds": [
+        "af-d5910949e444e945cadf"
+      ],
+      "sources": [
+        {
+          "name": "Novelists",
+          "url": "https://www.graspop.be/en/bands/novelists"
+        },
+        {
+          "name": "NOVELISTS",
+          "url": "https://hellfest.fr/artiste/novelists"
+        },
+        {
+          "name": "NOVELISTS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [
+        "displayName",
+        "facebookUrl",
+        "instagramUrl",
+        "tiktokUrl",
+        "spotifyUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/9110989-novelists-fr"
+      }
+    },
+    {
+      "key": "paradiselost",
+      "name": "Paradise Lost",
+      "keptId": "af-0087e9104d6f07a31f46",
+      "retiredIds": [
+        "af-ce8fc8e55cab7a28a647"
+      ],
+      "sources": [
+        {
+          "name": "Paradise Lost",
+          "url": "https://www.graspop.be/en/bands/paradise-lost"
+        },
+        {
+          "name": "PARADISE LOST",
+          "url": "https://hellfest.fr/artiste/paradise-lost"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/33150-paradise-lost"
+      }
+    },
+    {
+      "key": "sevendust",
+      "name": "Sevendust",
+      "keptId": "af-3fbe2c23fb0908fad349",
+      "retiredIds": [
+        "af-0dd32aca8cfa4bfad750"
+      ],
+      "sources": [
+        {
+          "name": "Sevendust",
+          "url": "https://www.graspop.be/en/bands/sevendust"
+        },
+        {
+          "name": "SEVENDUST",
+          "url": "https://hellfest.fr/artiste/sevendust"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/280948-sevendust"
+      }
+    },
+    {
+      "key": "speed",
+      "name": "SPEED",
+      "keptId": "af-57c2bb0882087c851962",
+      "retiredIds": [
+        "af-e039f92f464cddbf2048"
+      ],
+      "sources": [
+        {
+          "name": "SPEED",
+          "url": "https://hellfest.fr/artiste/speed"
+        },
+        {
+          "name": "SPEED",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Official Hellfest identifies the Australian hardcore band; Setline artist-specific profile lists Hellfest and Resurrection, and Songkick distinguishes Speed (AUS) at Resurrection.",
+        "links": [
+          "https://hellfest.fr/en/artist/speed",
+          "https://setlineapp.com/artists/speed",
+          "https://www.concertarchives.org/bands/speed--544687",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ]
+      }
+    },
+    {
+      "key": "staind",
+      "name": "Staind",
+      "keptId": "af-ad4ad637091b3724e754",
+      "retiredIds": [
+        "af-697b26262f8029eb5aa8"
+      ],
+      "sources": [
+        {
+          "name": "Staind",
+          "url": "https://www.graspop.be/en/bands/staind"
+        },
+        {
+          "name": "STAIND",
+          "url": "https://hellfest.fr/artiste/staind"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027"
+        ],
+        "profile": "https://songkick.com/artists/102372-staind"
+      }
+    },
+    {
+      "key": "staticdress",
+      "name": "Static Dress",
+      "keptId": "af-cc49350c34cabb86081e",
+      "retiredIds": [
+        "af-32448a9910d2b3dadc12",
+        "af-b355ae19e9bf88e521a8"
+      ],
+      "sources": [
+        {
+          "name": "Static Dress",
+          "url": "https://www.graspop.be/en/bands/static-dress"
+        },
+        {
+          "name": "STATIC DRESS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "STATIC DRESS",
+          "url": "https://hellfest.fr/artiste/static-dress"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027",
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/10107705-static-dress"
+      }
+    },
+    {
+      "key": "staticx",
+      "name": "Static-X",
+      "keptId": "af-c260535bbeb984af6eac",
+      "retiredIds": [
+        "af-cae2c06d3b66013f32a4"
+      ],
+      "sources": [
+        {
+          "name": "Static-X",
+          "url": "https://www.graspop.be/en/bands/static-x"
+        },
+        {
+          "name": "STATIC-X",
+          "url": "https://hellfest.fr/artiste/static-x"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/496907-staticx"
+      }
+    },
+    {
+      "key": "thebarbariansofcalifornia",
+      "name": "THE BARBARIANS OF CALIFORNIA",
+      "keptId": "af-2cd394eef855e046e581",
+      "retiredIds": [
+        "af-5f367bf7f1446ab77f28"
+      ],
+      "sources": [
+        {
+          "name": "THE BARBARIANS OF CALIFORNIA",
+          "url": "https://hellfest.fr/artiste/the-barbarians-of-california"
+        },
+        {
+          "name": "THE BARBARIANS OF CALIFORNIA",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027"
+        ],
+        "profile": "https://songkick.com/artists/10347087-barbarians-of-california"
+      }
+    },
+    {
+      "key": "thetoydolls",
+      "name": "THE TOY DOLLS",
+      "keptId": "af-da32a3be4515492a9984",
+      "retiredIds": [
+        "af-624ba1579e8034e608df"
+      ],
+      "sources": [
+        {
+          "name": "THE TOY DOLLS",
+          "url": "https://hellfest.fr/artiste/the-toy-dolls"
+        }
+      ],
+      "scheduled": [
+        "[\"legacy\",\"747P2pvOwW22iRcFS9zQDv\",\"the toy dolls\"]"
+      ],
+      "retainedFields": [
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "officialWebsite",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl",
+        "tiktokUrl",
+        "xUrl"
+      ],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Festivalmate Hellfest 2027 slot links exact Spotify ID and official website from historic record.",
+        "links": [
+          "https://festivalmate.net/artists/the-toy-dolls/",
+          "https://open.spotify.com/artist/747P2pvOwW22iRcFS9zQDv",
+          "https://hellfest.fr/en/artist/the-toy-dolls"
+        ]
+      }
+    },
+    {
+      "key": "triptykon",
+      "name": "Triptykon",
+      "keptId": "af-9d16c9e9425889e48a2e",
+      "retiredIds": [
+        "af-59555555875674a83de4"
+      ],
+      "sources": [
+        {
+          "name": "Triptykon",
+          "url": "https://www.graspop.be/en/bands/triptykon"
+        },
+        {
+          "name": "TRIPTYKON",
+          "url": "https://hellfest.fr/artiste/triptykon"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/2796416-triptykon"
+      }
+    },
+    {
+      "key": "violence",
+      "name": "Vio-lence",
+      "keptId": "af-8c88ffa57499aa1adc50",
+      "retiredIds": [
+        "af-ced4aa5be184206eef82"
+      ],
+      "sources": [
+        {
+          "name": "Vio-lence",
+          "url": "https://www.graspop.be/en/bands/vio-lence"
+        },
+        {
+          "name": "VIO-LENCE",
+          "url": "https://hellfest.fr/artiste/vio-lence"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Distinct Vio-lence artist profile with both festivals.",
+        "links": [
+          "https://www.setlist.fm/setlists/vio-lence-73d69e9d.html?page=2",
+          "https://press.graspop.be/102-new-bands-confirmed-for-gmm27",
+          "https://hellfest.fr/en/line-up"
+        ]
+      }
+    },
+    {
+      "key": "watain",
+      "name": "Watain",
+      "keptId": "af-3ff4bce6422b82a4ba71",
+      "retiredIds": [
+        "af-55eea0f06db873112136"
+      ],
+      "sources": [
+        {
+          "name": "Watain",
+          "url": "https://www.graspop.be/en/bands/watain"
+        },
+        {
+          "name": "WATAIN",
+          "url": "https://hellfest.fr/artiste/watain"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/1488-hellfest/id/43541664-hellfest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/402465-watain"
+      }
+    },
+    {
+      "key": "windwaker",
+      "name": "Windwaker",
+      "keptId": "af-a88b65c616e8e1a9e953",
+      "retiredIds": [
+        "af-3000d3979da2b1ee0eda"
+      ],
+      "sources": [
+        {
+          "name": "Windwaker",
+          "url": "https://www.graspop.be/en/bands/windwaker"
+        },
+        {
+          "name": "WINDWAKER",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
+      "scheduled": [],
+      "retainedFields": [],
+      "retainedLocks": [],
+      "evidence": {
+        "method": "Same exact Songkick artist ID reached by clicking both/all festival lineup links, corroborated by the stored official festival references.",
+        "links": [
+          "https://songkick.com/festivals/71471-resurrection-fest/id/43501734-resurrection-fest-2027",
+          "https://songkick.com/festivals/11326-graspop-metal-meeting/id/43473790-graspop-metal-meeting-2027"
+        ],
+        "profile": "https://songkick.com/artists/8367498-windwaker"
+      }
+    }
+  ],
+  "notes": [
+    "Manual batch based on explicit evidence, NOT matching by name. No production monitor or automatic reconciliation policy changed.",
+    "No official source or scheduled key lost; explicit duplicate historical records of Fallen at Dawn have identical metadata.",
+    "High Vis has pre-existing unrelated biography; content review pending."
+  ]
+}

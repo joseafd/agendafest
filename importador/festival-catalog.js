@@ -1,13 +1,13 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 const { validateUrl } = require('./security');
 const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');
 const { enrichArtistProfiles, mergeObservedArtistProfiles } = require('./catalog-artist-profiles');
 const { isPosterResponse, refreshPosters } = require('./catalog-posters');
 const { refreshResurrection } = require('./catalog-resurrection');
-const { refreshFestivalNews } = require('./catalog-news');
+const { refreshFestivalNews, reviewFestivalNews } = require('./catalog-news');
 const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdition } = require('./catalog-copenhell');
 const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
@@ -223,6 +223,82 @@ async function describeFestival(url, download) {
 
 async function discoverFestival(url, { download = secureDownload } = {}) {
   return (await describeFestival(url, download)).edition;
+}
+
+// Studio only: extend the existing one-URL intake with a photo proposal.
+// The published-state workflow deliberately does not call this function.
+async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, qualityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
+  const { edition, home } = await describeFestival(url, download);
+  if ((!photoReview && !identityReview && !qualityReview && !checkCompleteness) || edition.endDate < today) return { edition };
+  const news = checkCompleteness ? await reviewFestivalNews(edition, home, today, page => getPage(page, download)) : undefined;
+  let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;
+  try {
+    if (!roster && supportsLineup(edition.festivalId)) {
+      roster = await readLineup(edition, (page, maxSize) => getPage(page, download, maxSize), { home });
+      // Reuse the official metadata reader for Spotify links already provided
+      // by the artist pages. Never search festival photos in this pass.
+      const { registry } = await enrichArtistProfiles(edition, { artists: roster }, roster,
+        today, page => getPage(page, download), 20);
+      roster = registry.artists;
+    }
+    if (!roster && edition.festivalId === 'wacken-open-air') {
+      const observed = await observeWacken({ tickets: home, today,
+        getPage: page => getPage(page, download), getJson: page => getConcertJson(page, download) });
+      roster = observed.artists;
+    }
+  } catch {
+    // Keep an already verified roster even if its optional enrichment fails.
+  }
+  const reviewEdition = roster ? { ...edition, lineupWatch: edition.posterLineup ? undefined : { artists: roster } } : edition;
+  let spotifyPhotoReview;
+  let identities;
+  if (identityReview) {
+    try { identities = roster?.length ? await identityReview(reviewEdition) : { unavailable: true }; }
+    catch { identities = { unavailable: true }; }
+  }
+  let quality;
+  if (qualityReview) {
+    try { quality = roster?.length ? await qualityReview(reviewEdition, identities) : { unavailable: true }; }
+    catch { quality = { unavailable: true }; }
+  }
+  if (photoReview) {
+    try { spotifyPhotoReview = roster?.length ? await photoReview(reviewEdition) : { unavailable: true }; }
+    catch { spotifyPhotoReview = { unavailable: true }; }
+  }
+  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
+    intakeReview: describeIntakeCoverage(edition, roster, news, spotifyPhotoReview),
+  }) };
+}
+
+// Coverage of the data obtained in this consultation, not of the entire live
+// app/directory. Missing fields are review tasks, never invented values.
+function describeIntakeCoverage(edition, roster, news, spotify) {
+  const fields = {
+    country: artist => artist.profile?.country,
+    genre: artist => artist.profile?.genre,
+    biography: artist => artist.profile?.description,
+    music: artist => artist.profile?.spotifyUrl || artist.profile?.youtubeUrl || artist.profile?.bandcampUrl,
+    website: artist => artist.profile?.officialWebsite,
+    video: artist => artist.profile?.youtubeUrl,
+    day: artist => artist.programme?.date,
+    stage: artist => artist.programme?.stage,
+  };
+  const artists = Array.isArray(roster) ? roster : [];
+  const coverage = Object.fromEntries(Object.entries(fields).map(([field, available]) => [field, {
+    count: artists.filter(available).length, missing: artists.filter(artist => !available(artist)).map(artist => artist.name),
+  }]));
+  const photos = Array.isArray(spotify?.results) ? {
+    accredited: spotify.results.filter(row => row.status === 'spotify').length,
+    candidates: spotify.results.filter(row => row.searchState === 'candidate-photo').length,
+    protected: spotify.results.filter(row => row.status === 'protected').length,
+    fallback: spotify.results.filter(row => row.fallbackPhoto).length,
+    pending: spotify.results.filter(row => row.status === 'deferred' || row.status === 'unavailable' || ['deferred', 'unavailable'].includes(row.searchState)).length,
+  } : null;
+  return { roster: artists.length || null, coverage, photos, news,
+    festival: { dates: !!(edition.startDate && edition.endDate), locality: !!edition.locality, venue: !!edition.venue, genre: !!edition.genres?.length,
+      // The URL preview has no generic verified readers for these resources.
+      poster: edition.posterLineup ? 'verified' : 'pending', logo: 'pending', tickets: 'pending', aftermovie: 'pending', venueInfo: 'pending', history: 'pending' },
+  };
 }
 
 async function readCatalog(file) {
@@ -462,4 +538,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { baselinePath, discoverFestival, sourceProfile, readCatalog, mergeEdition, refreshCatalog, formatConsultationSummary };
+module.exports = { baselinePath, discoverFestival, previewFestivalIntake, sourceProfile, readCatalog, mergeEdition, refreshCatalog, formatConsultationSummary };

@@ -1,0 +1,151 @@
+# Alta y revisión de festivales
+
+El alta no termina al leer el cartel. Debe comprobarse qué información recibe realmente el asistente en la plantilla común, con datos fechados y evidencia oficial. Una carencia deja la ficha en revisión; un dato no publicado no se inventa. No activar monitores ni promocionar a producción por realizar la auditoría.
+
+## Control integrado de Studio (24/12/2026)
+
+En **Catálogo automático – Alta por URL**, una consulta muestra las fechas y el lugar contrastados, recuento del cartel, cobertura de los campos de banda obtenidos de la fuente (país, género, biografía, enlace musical, web, vídeo, día y escenario), lista de apariciones pendientes por campo, y estado de los recursos de edición (cartel, logo, entradas, aftermovie, recinto e histórico). El informe no confunde lo no consultado con lo inexistente ni sustituye la auditoría de la ficha efectiva: no hay todavía un lector universal de todos esos recursos ni de los carteles de cualquier festival nuevo. No se inventan horarios ni datos ausentes.
+
+La consulta recupera hasta tres noticias del archivo oficial, con fecha cuando esté disponible, distinguiendo resultado completo, parcial, archivo no identificado y error. Se muestran los enlaces de las noticias y del archivo; una fuente que falla no bloquea la inspección del cartel o de Spotify. En la app, una revisión manual más reciente y al menos igual de completa prevalece sobre una copia automática antigua; una revisión manual con tres noticias tampoco se pierde por una respuesta parcial. Con igual fecha y cobertura se mantiene la prioridad automática.
+
+El presupuesto de 25 consultas de diagnóstico queda sustituido en Studio por una consulta por aparición como máximo (tope de 600 por revisión, 180 s antes de iniciar más peticiones), sin duplicar identidades ni búsquedas nominales dentro de la edición. Caché efímera en memoria: 15 minutos, máximo cuatro ediciones; no guarda credenciales ni datos de Spotify en archivos. Si se alcanza el tope de tiempo o se interrumpe por error de acceso/red/429, se distinguen los pendientes; una nueva consulta dentro de la vigencia reutiliza los resultados válidos. Las miniaturas por ID acreditado se muestran sin recorte y con enlace al perfil Spotify; las coincidencias nominales siguen siendo propuestas de revisión, no asociaciones automáticas. La ausencia de Spotify no impide comprobar los demás campos. No hay persistencia ni incorporación automática a la app pública, ni descarga de fotografías.
+
+### Auditoría de completitud del catálogo guardado
+
+Los datos siguientes proceden de las 939 apariciones guardadas (23/12, consulta de auditoría 24/12), no de una nueva lectura de todos los archivos oficiales. Incluyen los dos pilotos de revisión. Noticias: ocho ediciones tienen tres; Z! Live tiene dos anuncios comprobados y Alcatraz uno, sin archivo fechado localizado. La web oficial de Rock Imperium mantiene sus tres últimas noticias (22/12, 01/12, 26/11); la [portada de Z! Live](https://zliverock.com/) anuncia compra a plazos y enlaza su venta oficial, sin fecha; la [portada de Alcatraz](https://www.alcatraz.be/en/) anuncia entradas por día y no muestra un archivo fechado. No se rellenan los huecos con noticias de terceros ni se datan anuncios sin fecha.
+
+| Campo de banda | Pendientes de 939 |
+|---|---:|
+| Foto (con lote de revisión provisional) | 36 |
+| País | 255 |
+| Género | 341 |
+| Enlace musical | 290 |
+| Biografía | 878 |
+| Vídeo | 388 |
+| Web | 708 |
+
+País, género y enlace musical son los siguientes huecos relevantes; no convertir la biografía exhaustiva en bloqueo del alta. Especialmente: género en Copenhell (59), Wacken (90), Leyendas (52), Resurrection (67) y Roadburn (48). El informe detecta carencias, no acredita ausencia en las fuentes. La auditoría usa el mismo selector de noticias de la app y añade una tabla de campos por edición. Verificación integral local satisfactoria (`npm run verify`, 225 pruebas UI, una opcional omitida; 53 catálogo importador, build y bundle); auditoría 6/6 con snapshots y 161/161 propuestas admitidas. La consulta real completa y la revisión visual de Studio en Windows siguen pendientes. No se guardan ni publican las propuestas de Spotify ni se ejecutan monitores.
+
+### Control preventivo de calidad (25/12/2026)
+
+Alta por URL incorpora un informe por aparición y campo en «Completitud de la consulta de alta». Distingue problemas de la fuente y del directorio realmente vinculado; nunca usa una ficha candidata por nombre para rellenar datos. Los recuentos agrupan por el problema de mayor gravedad, mientras que los detalles muestran todas las incidencias, incluso cuando una aparición tiene varias. «Sin alertas» no significa que la ficha esté acreditada.
+
+- **Error:** placeholder 124, enlace cuyo formato no admite AgendaFest, Spotify compartido entre identidades, texto inequívocamente ajeno o huella de una biografía ya descartada en la [auditoría de metadatos](AUDITORIA_METADATOS_20261225.md). Las huellas se limitan a los nombres correspondientes y no reproducen el texto rechazado.
+- **Advertencia:** posible truncación, sujeto inicial que coincide con otra banda del directorio, biografía repetida o foto compartida. Requiere contraste humano, no autoriza una fusión.
+- **Pendiente:** falta de origen, género, biografía, foto o Spotify; se indica la ausencia protegida si corresponde. No se exige longitud mínima en este control.
+
+El editor muestra las incidencias y rechaza introducir o marcar como verificado un campo con error. No impide corregir otro campo de una ficha antigua con incidencias ni modifica automáticamente los campos protegidos. La importación tradicional con Excel presenta las incidencias en su comparación, permite editar o vaciar los valores propuestos y vuelve a comprobarlos en el servidor antes de guardar. Detecta además ID Spotify repetido en nombres distintos del cartel (no penaliza las actuaciones repetidas de una misma banda) e ID incoherente con su URL. No altera el Excel existente por vaciar una propuesta; el mecanismo de comparación y persistencia conserva el dato anterior según sus reglas. El control de alta por URL es de solo lectura y no bloquea la incorporación del cartel por datos complementarios pendientes.
+
+Control determinista, sin consultas ni costes externos añadidos. No comprueba que una URL siga activa, ni si una foto representa realmente a los músicos, ni valida por sí solo todos los hechos de una biografía. No modifica los lectores automáticos de catálogo ni activa monitores. La importación tradicional conserva su criterio histórico de completitud en el Excel, independiente de este control preventivo. Pendiente comprobación visual del flujo real en Studio.
+
+## Control de alta
+
+1. Identidad de festival y edición, fecha, municipio, recinto y fuentes oficiales. Cartel, logotipo, enlace de entradas, aftermovie anterior (clip de 10 s sin audio si existe una fuente autorizada; si no, logotipo). Recinto: información práctica y plano de esa edición, si existe. Histórico: ediciones incorporadas o enlace oficial, sin crear ediciones ficticias.
+2. Line-up: contrastar el recuento y cada aparición (nombre + fuente de artista o anuncio). Revisar día, escenario y horas por separado; solamente conservar los publicados. No confundir una asignación de día con un horario.
+3. Banda: país, géneros, biografía, foto, logo, vídeo y enlaces oficiales cuando se verifican. La cuadrícula selecciona miniatura/foto disponible, luego otras fotos válidas, logotipo y finalmente icono. No usar una creatividad de festival como identidad canónica ni saltar bloqueos de Studio. Mantener carga diferida y datos locales generados intactos.
+4. Novedades: tres últimas noticias oficiales disponibles, en orden reciente, con enlaces, fecha si está publicada y miniatura si está comprobada. Si no se localiza archivo fechado, mostrar únicamente anuncios oficiales verificados y explicarlo; nunca inventar tres noticias. La fecha de revisión manual no es la de publicación.
+5. Distinguir cobertura comprobada, faltante por completar y publicación aún no confirmada. Antes de dar por cerrada el alta: revisión visual escritorio/móvil, apertura de fotos y enlaces, favoritos y selección personal, vistas de ediciones actuales, históricas y nueva de prueba. Aislar excepciones en lugar de exigir metadatos imposibles.
+
+## Fotografías de Spotify (24/12/2026, revisión local)
+
+Prioridad acordada: foto de Spotify del artista acreditado, foto existente de fuente oficial, logotipo e icono. La foto y su miniatura proceden del mismo perfil. Las fotos bloqueadas o explícitamente suprimidas en Studio siempre prevalecen. El cartel sigue siendo la fuente de las apariciones y no se modifica ninguna identidad por coincidencia de nombre.
+
+En Studio (`npm run import-ui`), **Catálogo automático - Alta por URL** consulta Spotify después de comprobar el cartel. Reutiliza el ID verificado de la ficha vinculada y los enlaces de Spotify explícitos en el cartel/ficha oficial. El módulo `catalog-spotify-photos.js` selecciona tamaños, conserva las alternativas, evita llamadas duplicadas en el lote y detiene las consultas ante error de acceso o límite. Presupuesto histórico de la primera revisión (sustituido por el control integrado anterior): hasta 25 peticiones de artista/búsqueda y 45 s antes de iniciar nuevas peticiones; las consultas oficiales del cartel son independientes. Una búsqueda nominal prioriza las apariciones sin foto alternativa y solo propone enlaces de revisión, nunca selecciona automáticamente una foto ni fusiona identidades. El detalle de la vista previa distingue foto disponible por ID, coincidencia única con foto, varias coincidencias, coincidencia sin foto, sin coincidencia exacta y consulta pendiente o fallida. No se interpreta un presupuesto agotado como ausencia de fotografía. El fallo de Spotify no impide revisar el alta.
+
+La prueba real ejecutada por el usuario el 24/12 obtuvo HTTP 200 para autenticación y para cinco IDs contrastados: Arch Enemy, Converge, Cryptopsy, Angelus Apatrida y A.A. Williams; tres imágenes devueltas por perfil. La prueba **no** acredita cobertura general ni permiso de uso público. La propuesta queda en memoria, no se escribe en Excel, directorio o catálogo, no se muestra aún en la app y no se transmite a GitHub al efectuar un alta. El siguiente paso es una revisión local de cobertura/incorporación, antes de habilitar persistencia o automatización pública, con la [modalidad de acceso](https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers) y [atribución](https://developer.spotify.com/personal/documentation/web-api/reference/get-an-artist?library=true) verificadas. No se modifican los workflows ni se activan monitores.
+
+### Resultado de la recuperación real (24/12/2026)
+
+Lote ejecutado en el Windows del usuario sobre los diez carteles auditados, incluidas las dos ediciones de revisión: 793 peticiones, sin error ni diferidas. 210/939 apariciones con foto por ID acreditado, 665 con candidato nominal con foto (532 únicos entre los resultados devueltos y 133 con varios resultados), 55 sin candidato exacto, 1 candidato sin foto, 3 conflictos y 5 apariciones protegidas. La búsqueda limitada no demuestra unicidad global en Spotify. No se asignaron fotos ni se unieron identidades.
+
+Contraste con los 197 huecos de la auditoría efectiva (misma copia de cartel y directorio):
+
+| Edición | Sin foto previa | Candidato único con foto | Varios candidatos (alguno con foto) | Sin candidato fotográfico | Protegidas |
+|---|---:|---:|---:|---:|---:|
+| Leyendas del Rock | 53 | 36 | 14 | 3 | 0 |
+| Resurrection Fest | 59 | 44 | 9 | 6 | 0 |
+| Roadburn | 35 | 22 | 3 | 10 | 0 |
+| Z! Live | 21 | 12 | 7 | 2 | 0 |
+| Rock Imperium | 25 | 18 | 3 | 4 | 0 |
+| Copenhell | 1 | 1 | 0 | 0 | 0 |
+| Graspop | 1 | 0 | 0 | 0 | 1 |
+| Hellfest | 2 | 0 | 0 | 1 | 1 |
+| Wacken | 0 | 0 | 0 | 0 | 0 |
+| Alcatraz | 0 | 0 | 0 | 0 | 0 |
+| Total | 197 | 133 | 36 | 26 | 2 |
+
+Los 210 candidatos por ID acreditado ya tenían algún candidato de imagen previo: aportan una fuente homogénea, no nuevos huecos cubiertos. Si los 133 candidatos únicos son correctos, la cobertura potencial es 875/939 (93,2 %); con los otros 36 resueltos, 911/939 (97,0 %). Los dos huecos protegidos son las apariciones de Converge en Graspop y Hellfest; el marcador VERY SPECIAL GUEST no es una identidad confirmada. La búsqueda exacta no encuentra algunas variantes de nombre o actuaciones conjuntas, sin que eso pruebe que no existen en Spotify. No se han cargado ni comprobado visualmente todas las imágenes. Verificación del contraste: 6/6 pruebas dirigidas, sin cambio funcional. Informes y caché temporal en `importador/temp/` (ignorados por Git), sin credenciales ni datos de Spotify en el repositorio. La incorporación requiere validar las propuestas, mantener los bloqueos y confirmar la modalidad de uso público y la atribución.
+
+### Cobertura de la cuadrícula con el lote local (24/12/2026)
+
+El usuario confirma que al abrir el enlace de revisión ve más fotografías en Leyendas. Nuevo contraste reproducible con el mismo resolver de la cuadrícula: 133/133 candidatas admitidas, sin reemplazar ninguna de las 742 fotos previas. En modo local, la cabecera de Bandas indica el recuento de la edición completa, independientemente de filtro, búsqueda y paginación.
+
+| Edición | Apariciones | Fotos previas | Candidatas nuevas | Disponibles en datos | Sin foto |
+|---|---:|---:|---:|---:|---:|
+| Leyendas del Rock | 60 | 7 | 36 | 43 | 17 |
+| Resurrection Fest | 72 | 13 | 44 | 57 | 15 |
+| Roadburn | 51 | 16 | 22 | 38 | 13 |
+| Z! Live | 30 | 9 | 12 | 21 | 9 |
+| Rock Imperium | 33 | 8 | 18 | 26 | 7 |
+| Copenhell | 61 | 60 | 1 | 61 | 0 |
+| Graspop | 110 | 109 | 0 | 109 | 1 |
+| Hellfest | 307 | 305 | 0 | 305 | 2 |
+| Wacken | 95 | 95 | 0 | 95 | 0 |
+| Alcatraz | 120 | 120 | 0 | 120 | 0 |
+| **Total** | **939** | **742** | **133** | **875** | **64** |
+
+Los 64 huecos incluyen 36 con varias candidaturas, 26 sin candidato fotográfico y 2 protegidos. El informe separa disponibilidad de URL, identidad validada y carga efectiva de imagen. No se ha comprobado la carga real de todas las imágenes en el navegador; el usuario solo ha confirmado visualmente la mejora de Leyendas. No se publican datos ni se afirman identidades por coincidencia nominal. Spotify exige enlace y atribución junto con sus imágenes sin alterar y distingue acceso personal de acceso para producto público; no se presume la autorización de este último. [Referencia de artista](https://developer.spotify.com/personal/documentation/web-api/reference/get-an-artist?library=true) y [modalidades](https://developer.spotify.com/).
+
+## Informe reutilizable sin escritura ni red
+
+**Revisión visual local de candidatos:** las 133 propuestas únicas que cubren huecos se preparan en `importador/temp/spotify-photo-review.json`, fuera de Git y con 24 h de vigencia desde la recuperación. Ejecutar `npm run dev -- --port 5174 --strictPort` y abrir `http://localhost:5174/?pilotos2027=1&spotifyReview=1`. En Bandas, cada foto provisional lleva atribución/enlace a Spotify y el aviso «foto por revisar»; se conserva el encuadre original y se separan los controles de favoritos/agenda de la imagen. Solo se muestra si coincide la edición y la fuente exacta y sigue sin foto, sin bloqueos o contradicciones. La ficha utiliza la resolución mayor del mismo candidato. No se cambia ninguno de los datos publicados. Los 133 registros se contrastaron con el directorio y los carteles guardados, y el endpoint local devolvió HTTP 200; falta verificar la carga visual en el navegador del usuario. La URL normal del proyecto no activa este modo. El archivo temporal no se empaqueta ni se sube; si caduca debe renovarse la revisión.
+
+`auditFestivalIntake` y `auditAnnouncedIntake` en `src/services/festivalIntakeAudit.ts` utilizan el mismo directorio y resolución de fotografía de la cuadrícula. Devuelven recuentos, listas de campos pendientes y una cola `review` con los mínimos que requieren revisión (cartel, logo, entradas, recinto, novedades, imagen/logo, género y enlace musical). Biografía, foto, vídeo, web, fechas y escenarios se contabilizan aparte; la ausencia de horarios no impide mostrar un cartel confirmado. No acredita que una URL cargue, que el cartel sea exhaustivo ni que una ausencia equivalga a falta de publicación. `npm run audit:intake` audita los dos pilotos de revisión; admite además sendas copias locales de los JSON de estado de catálogo y Roadburn, sin ejecutar monitores. Resurrection se obtiene de la base y los cambios validados del catálogo. Por ejemplo en PowerShell:
+
+```powershell
+$env:AGENDAFEST_INTAKE_SNAPSHOT='D:\ruta\festival-catalog.json'
+$env:AGENDAFEST_ROADBURN_SNAPSHOT='D:\ruta\roadburn-2027.json'
+npm run audit:intake
+Remove-Item Env:AGENDAFEST_INTAKE_SNAPSHOT,Env:AGENDAFEST_ROADBURN_SNAPSHOT
+```
+
+Para reproducir el contraste del lote local ya recuperado (sin repetir consultas a Spotify), establecer también `$env:AGENDAFEST_SPOTIFY_REVIEW_SNAPSHOT='D:\ruta\spotify-photo-review.json'` antes del comando. Incluye los pilotos locales, recuento por edición, nombres pendientes y propuestas no aplicadas. El informe admite snapshots históricos para análisis; su ejecución no renueva la vigencia del lote visual. Eliminar esa variable al terminar.
+
+## Primera auditoría — 23/12/2026
+
+Estado de catálogo leído de `festival-catalog-state` y directorio local; incluye el campo separado de Wacken, el feed de `roadburn-monitor-state` y el registro de Resurrection. Las cifras son candidatos de imagen resueltos, no peticiones HTTP ni fotos visualizadas. Los dos nuevos festivales siguen siendo exclusivamente pilotos de revisión.
+
+| Edición | Bandas | Imagen candidata | Sin país | Sin género | Sin día | Sin escenario | Noticias disponibles |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Copenhell | 61 | 60 | 59 | 59 | 61 | 61 | 3 |
+| Graspop | 110 | 109 | 1 | 1 | 0 | 0 | 3 |
+| Hellfest | 307 | 305 | 3 | 2 | 0 | 0 | 3 |
+| Leyendas del Rock | 60 | 7 | 52 | 52 | 0 | 32 | 3 |
+| Z! Live | 30 | 9 | 22 | 22 | 0 | 0 | 1 anuncio |
+| Wacken | 95 | 95 | 2 | 90 | 95 | 95 | 3 |
+| Resurrection Fest | 72 | 13 | 67 | 67 | 72 | 72 | 3 |
+| Roadburn | 51 | 16 | 49 | 48 | 51 | 51 | 3 |
+| Alcatraz (revisión) | 120 | 120 | 0 | 0 | 0 | 0 | 1 anuncio |
+| Rock Imperium (revisión) | 33 | 8 | 0 | 0 | 0 | 33 | 3 |
+
+Balance: 939 apariciones anunciadas, 742 con candidato fotográfico (79 %), 197 sin foto; cuatro de estas últimas disponen de logotipo y 193 carecen de ambos candidatos en los datos auditados. El informe también identifica ausencias de biografía, vídeo, enlace musical y web sin exigir información que no esté publicada. No representa 939 artistas distintos: una banda puede actuar en varios festivales.
+
+Priorizar Resurrection, Leyendas, Roadburn, Z! Live y Rock Imperium por sus huecos fotográficos; Copenhell/Wacken por datos básicos. La web de Leyendas aporta el cartel general; las páginas individuales de Z! Live inspeccionadas (Arch Enemy, Nestor, Ironwill) muestran carteles promocionales de la edición, con composición y logotipo, no retratos independientes. No se ha aprobado su uso como alternativa a la foto canónica. Rock Imperium también tiene creatividades promocionales oficiales separadas, no retratos canónicos; no se han añadido al directorio. Se ha constatado que su plano oficial aún dice «Próximamente». Alcatraz no ofrece archivo fechado identificado; se incorporó el anuncio oficial de entradas por día. Los dos pilotos disponen de enlaces de entradas, información del recinto e histórico oficial, y aftermovie externo; no de clip local de fondo. No se han incorporado nuevas ediciones históricas.
+
+Los datos de noticias de los dos pilotos fueron revisados manualmente en las páginas oficiales el 23/12/2026; no se han activado monitores. Falta comprobar visualmente todos los recursos y completar las carencias disponibles en fuentes oficiales. La auditoría de completitud no es una barrera automática de publicación: es un control de revisión previo al cierre del alta.
+
+## Contraste de coincidencias ambiguas - 24/12/2026
+
+De las 36 apariciones con varios candidatos y al menos una foto, se contrastaron 28 (25 nombres distintos) frente a referencias externas de identidad: 17 apariciones mediante artista, sello o festival, 6 mediante prensa/entrevista/promotor y 5 mediante fuentes secundarias contrastadas que requieren confirmación adicional. Las imágenes proceden exclusivamente de la recuperación de Spotify ya efectuada; no se vuelven a consultar ni se renueva la vigencia del lote local. Las 28 propuestas se añaden a la vista previa por edición y aparición exacta, sin fusionar perfiles ni modificar datos persistentes o bloqueos.
+
+| Edición | Apariciones | Antes de este contraste | Revisión actual | Pendientes |
+|---|---:|---:|---:|---:|
+| Leyendas del Rock | 60 | 43 | 55 | 5 |
+| Resurrection Fest | 72 | 57 | 66 | 6 |
+| Roadburn | 51 | 38 | 40 | 11 |
+| Z! Live | 30 | 21 | 23 | 7 |
+| Rock Imperium | 33 | 26 | 29 | 4 |
+| Otros cinco festivales | 693 | 690 | 690 | 3 |
+| Total | 939 | 875 | 903 | 36 |
+
+Wayfarer dispone de un perfil enlazado desde la [ficha oficial de Roadburn](https://roadburn.com/band/wayfarer/), distinto de los candidatos nominales cacheados; requiere consulta puntual por ID. No se asigna candidato a Rainover (identidad de la formación anunciada en disputa), Elizabeth Amoedo, Ironwill, Lecks Inc., Sobredosis, Leize ni K-OS (no hay enlace acreditado al perfil correcto). Se conservan 26 huecos sin candidato fotográfico y dos apariciones protegidas. La evidencia individual permanece en `importador/temp/spotify-ambiguity-evidence-2027.json`, excluida de Git. La auditoría dirigida del lote de 161 propuestas concluye con 6/6 pruebas correctas y ninguna propuesta no aplicada: 903/939 (96,2 %) con URL disponible en los datos, no con carga de imagen en navegador acreditada. No se autoriza incorporación permanente, publicación ni ejecución de monitores.

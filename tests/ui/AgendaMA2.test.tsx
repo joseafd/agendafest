@@ -51,8 +51,9 @@ it('enlaza el horario oficial sin duplicar, detecta el solape y quita de ambas v
   await waitFor(() => expect(readScheduledAgenda(id)).toEqual([beta.id, alpha.id]));
   expect(readAnnouncedAgenda()[0].link?.actId).toBe(alpha.id);
   expect(JSON.parse(localStorage.getItem('af_' + id + '_favorites')!)).toEqual([beta.id]);
-  expect(screen.getByText('Alpha / Beta · 30 min')).toBeTruthy();
   expect(screen.getByRole('button', { name: /2 actuaciones guardadas/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /2 actuaciones guardadas/ }));
+  expect(screen.getByText('Alpha / Beta · 30 min')).toBeTruthy();
   expect(screen.getByRole('link', { name: /fuente oficial/i }).getAttribute('href')).toBe(source.url);
   fireEvent.click(screen.getByRole('button', { name: /Programa:/ }));
   expect(readAnnouncedAgenda()).toHaveLength(0);
@@ -66,6 +67,7 @@ it('no decide entre dos actuaciones; permite elegir y conserva la selección', a
   prepare([alpha.id, second.id]);
   toggleAgendaAppearance(ref);
   const mounted = render(view(edition([alpha, second])));
+  fireEvent.click(screen.getByRole('button', { name: /1 actuación guardada/ }));
   const choose = await screen.findByRole('button', { name: /Alpha.*20:00–21:00/ });
   expect(readScheduledAgenda(id)).toEqual([]);
   fireEvent.click(choose);
@@ -111,6 +113,9 @@ it('registra una cancelación oficial de la edición exacta y conserva la fuente
   render(view(edition(), watch));
   await waitFor(() => expect(readAnnouncedAgenda().find(item => item.editionId === editionId)?.cancelled).toBe(cancelUrl));
   expect(readAnnouncedAgenda().find(item => item.editionId === id)?.cancelled).toBeUndefined();
+  fireEvent.click(screen.getByRole('button', { name: /Resurrection Fest 2027.*1 actuación guardada/ }));
+  expect(screen.getByText('Actuación cancelada')).toBeTruthy();
+  expect(screen.getByRole('link', { name: /fuente oficial/i }).getAttribute('href')).toBe(cancelUrl);
 });
 
 it('calcula el instante del recinto, medianoche y no inventa horas ambiguas o inexistentes', () => {

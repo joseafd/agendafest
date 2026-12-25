@@ -91,19 +91,27 @@ it.each(['z-live-2027', 'leyendas-del-rock-2027'])('distingue la revisión manua
   const news = reviewedFestivalNews(editionId, 'es')!;
   const { container } = render(<FestivalNewsPanel news={news} language="es" />);
   expect(screen.getByText(/Última revisión/)).toBeTruthy();
-  expect(container.querySelector('time[datetime="2026-12-22"]')).toBeTruthy();
+  expect(container.querySelector(`time[datetime="${news.reviewedOn}"]`)).toBeTruthy();
   expect(screen.queryByText(/Última consulta/)).toBeNull();
   if (editionId.startsWith('leyendas')) {
     expect(screen.getByRole('link', { name: 'Ver todas las noticias oficiales' }).getAttribute('href')).toBe('https://www.leyendasdelrockfestival.com/noticias/');
   } else {
     expect(screen.queryByRole('link', { name: 'Ver todas las noticias oficiales' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Compra a plazos anunciada por Z! Live' }).getAttribute('href')).toBe('https://my.weezevent.com/z-live-2027');
   }
 });
 
-it('prioriza la consulta automática sobre la revisión manual', () => {
+it('prioriza la consulta automática reciente sobre la revisión manual y conserva esta si la consulta es anterior o parcial', () => {
   const news = reviewedFestivalNews('leyendas-del-rock-2027', 'es')!;
   const official = snapshot('leyendas-del-rock', news.archive!.url);
-  render(<FestivalNewsPanel news={news} official={official} language="es" />);
+  const recent = { ...official, checkedAt: '2026-12-23T10:00:00.000Z' };
+  const { rerender } = render(<FestivalNewsPanel news={news} official={recent} language="es" />);
   expect(screen.getByText(/Última consulta/)).toBeTruthy();
   expect(screen.queryByText(/Última revisión/)).toBeNull();
+  rerender(<FestivalNewsPanel news={news} official={official} language="es" />);
+  expect(screen.getByText(/Última revisión/)).toBeTruthy();
+  expect(screen.queryByRole('link', { name: 'Noticia oficial 1' })).toBeNull();
+  rerender(<FestivalNewsPanel news={news} official={{ ...recent, items: recent.items.slice(0, 1) }} language="es" />);
+  expect(screen.getByText(/Última revisión/)).toBeTruthy();
+  expect(screen.getAllByRole('link')).toHaveLength(4);
 });

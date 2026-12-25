@@ -556,7 +556,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Banda de death metal melódico de Puerto de Vega (Asturias), integrada por músicos con experiencia en grupos de la escena extrema asturiana.",
         "country": "España",
         "genre": "Death Metal",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517422a922aee0225190714f9c3d",
@@ -907,7 +907,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Down es una banda estadounidense de metal que basa su estilo en el sludge metal y doom metal fusionado con rock sureño y stoner rock, además de elementos de swamp blues y louisiana blues. Se formaron en el año 1991 en Nueva Orleans, Luisiana. La formación actual de la banda consiste en el vocalista Phil Anselmo, los guitarristas Pepper Keenan y Kirk Windstein, el bajista Pat Bruders y el batería Jimmy Bower. Desde su formación, Down se ha separado y reformado en dos ocasiones.",
+        "description": "Grupo de metalcore progresivo de Vigo. Su primer EP, Child of the Tide, combina pasajes melódicos con la contundencia del metal moderno.",
         "country": "España",
         "genre": "Metalcore",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517408e3b7d4e3bb04423a5ed2cd",
@@ -977,7 +977,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Coca-Cola Zero (Coca-Cola Zero Azúcar​ en España) es una bebida producida por The Coca-Cola Company, que es una versión de Coca-Cola sin azúcar. Su eslogan es «Zero calorías»,​ sin embargo, en otros países también se conoce como «Zero azúcar» o «Zero sugar».",
+        "description": "Banda de punk rock de Mesa (Arizona) que incorpora ska y reggae a su sonido. Debutó discográficamente con A Passage in Time en 2002.",
         "country": "EEUU",
         "genre": "Punk Rock",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174cc8769232844e85493288724",
@@ -1139,6 +1139,10 @@
         {
           "name": "Beartooth",
           "url": "https://www.graspop.be/en/bands/beartooth"
+        },
+        {
+          "name": "BEARTOOTH",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
       "locked": [],
@@ -1151,19 +1155,6 @@
         "tiktokUrl": "https://tiktok.com/@beartoothband",
         "xUrl": "https://x.com/beartoothband"
       }
-    },
-    {
-      "id": "af-2a36ccc8e59e468f63b6",
-      "name": "BEARTOOTH",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BEARTOOTH",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-2cc4be30ba9a76e14ffd",
@@ -1265,16 +1256,7 @@
         {
           "name": "BIG ASS TRUCK I.E.",
           "url": "https://hellfest.fr/artiste/big-ass-truck-i-e"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-8ab198a144c6946624a4",
-      "name": "BIG ASS TRUCK IE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "BIG ASS TRUCK IE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -1361,7 +1343,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Acquiring the taste fue el segundo disco de la banda británica de rock progresivo Gentle Giant, publicado el 16 de julio de 1971. Considerado como uno de los mejores álbumes de la banda por sus fanes, este álbum representa una gran mejora en cuanto a arreglos y producción con respecto al álbum de debut de la banda, Gentle Giant.​",
+        "description": "Proyecto madrileño de garage rock psicodélico encabezado por Dilly Child, con una propuesta que combina distorsión y melodías de raíz sesentera.",
         "country": "España",
         "genre": "Garaje Rock",
         "imageUrl": "124",
@@ -1393,7 +1375,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Los Portland Trail Blazers (en español, Pioneros de Portland), también conocidos simplemente como Blazers, son un equipo profesional de baloncesto de los Estados Unidos con sede en Portland, Oregón. ​ Seis jugadores que pertenecen al Basketball Hall of Fame han vestido la camiseta de los Blazers (Lenny Wilkens, Bill Walton, Clyde Drexler, Dražen Petrović, Arvydas Sabonis y Scottie Pippen)​ y cuatro han sido reconocido por la NBA como uno de los 50 mejores jugadores de la historia de la liga (Scottie Pippen, Lenny Wilkens, Bill Walton y Clyde Drexler).",
+        "description": "Formación de Valladolid que combina hardcore y metal, con una propuesta centrada en la intensidad de los riffs y el directo.",
         "country": "España",
         "genre": "Hardcore",
         "imageUrl": "124",
@@ -1480,6 +1462,10 @@
         {
           "name": "Blood For Blood",
           "url": "https://www.graspop.be/en/bands/blood-for-blood"
+        },
+        {
+          "name": "BLOOD FOR BLOOD",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
       "locked": [],
@@ -1493,19 +1479,6 @@
       }
     },
     {
-      "id": "af-6ce7123f17bb865dce36",
-      "name": "BLOOD FOR BLOOD",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BLOOD FOR BLOOD",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-bfc9d011b83a170b28d6",
       "name": "BLOOD INCANTATION",
       "scheduled": [
@@ -1513,7 +1486,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Incantation es una banda estadounidense de death metal que fue formada por John McEntee y Paul Lendley en 1989. Son uno de los líderes en la escena del death metal neoyorquino junto con Suffocation, Mortician e Immolation aunque actualmente la banda reside en Johnstown, Pensilvania. A la fecha, la banda ha lanzado trece larga duración, dos álbumes en vivo, cuatro EP’s, dos singles, tres splits, un DVD y tres demos. Durante más de 30 años, Incantation se ha mantenido constantemente como una de las bandas underground más influyentes y respetadas del género.",
+        "description": "Grupo de Denver que explora el death metal desde una perspectiva progresiva y psicodélica, incorporando atmósferas espaciales y experimentación.",
         "country": "EEUU",
         "genre": "Death Metal",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517439beafeafdc096ec01250662",
@@ -1687,7 +1660,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Resurrection Fest is a rock music festival that takes place in Viveiro, region of Lugo, Spain. This festival has been held annually since 2006 during July or early August and features mainly heavy metal, hardcore punk and punk rock bands. Since its emergence it has become one of the most important music festivals in Spain due to its genre specialization. 3 million euros in the region. 15-million euros impact.",
+        "description": "Banda de Huelva que fusiona metalcore y hardcore con elementos electrónicos, buscando contrastes entre melodía y agresividad.",
         "country": "España",
         "genre": "Metalcore/Electronic",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174c38079b6ba9c4d5983d25ec8",
@@ -1719,6 +1692,10 @@
         {
           "name": "Boris",
           "url": "https://www.graspop.be/en/bands/boris"
+        },
+        {
+          "name": "BORIS",
+          "url": "https://hellfest.fr/artiste/boris"
         }
       ],
       "locked": [],
@@ -1731,19 +1708,6 @@
         "facebookUrl": "https://facebook.com/borisheavyrocks",
         "xUrl": "https://x.com/Borisheavyrocks"
       }
-    },
-    {
-      "id": "af-324d5bce888bba2972e8",
-      "name": "BORIS",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BORIS",
-          "url": "https://hellfest.fr/artiste/boris"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-cacce3eda52d1b32c144",
@@ -1797,6 +1761,10 @@
         {
           "name": "Bruce Dickinson",
           "url": "https://www.graspop.be/en/bands/bruce-dickinson"
+        },
+        {
+          "name": "BRUCE DICKINSON",
+          "url": "https://hellfest.fr/artiste/bruce-dickinson"
         }
       ],
       "locked": [],
@@ -1808,19 +1776,6 @@
         "instagramUrl": "https://instagram.com/brucedickinsonhq",
         "tiktokUrl": "https://tiktok.com/@brucedickinsonhq"
       }
-    },
-    {
-      "id": "af-838af8e08a6f21238bbd",
-      "name": "BRUCE DICKINSON",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "BRUCE DICKINSON",
-          "url": "https://hellfest.fr/artiste/bruce-dickinson"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-04db7995a27b7e5a148e",
@@ -1946,7 +1901,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Burning witch fue una banda musical estadounidense proveniente de Seattle, Washington, de Doom metal, formada en el año 1995. Burning Witch fue una banda estadounidense de doom / sludge metal originaria de Seattle , Washington , activa entre 1995 y 1998. Además de EPs y lanzamientos compartidos, la banda publicó un álbum recopilatorio llamado Crippled Lucifer , que incluía canciones de sus primeros EPs.",
+        "description": "Formación suiza de heavy metal integrada por mujeres. Su debut homónimo apareció en 2017 y su sonido bebe del heavy metal tradicional.",
         "country": "Suiza",
         "genre": "Heavy Metal",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174ed7fd539fd4bbc095f69749f",
@@ -2104,8 +2059,8 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Cardiac Arrest es un bootleg en vivo de la banda británica Queen. Fue publicada originalmente en formato CD a mediados de los 80s por Green Hippo Records.​ El álbum fue relanzado en 2020 por Soul Flux Recordings en Japón, como un lanzamiento de edición limitada.​",
-        "country": "España",
+        "description": "Banda hispanosuiza afincada en Ginebra, liderada por Drix Riks. Combina hardcore y metal con letras en castellano.",
+        "country": "Suiza",
         "genre": "Hardcore",
         "imageUrl": "124",
         "spotifyUrl": "124",
@@ -2213,16 +2168,7 @@
         {
           "name": "CELESTIAL SANCTUARY",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-d1e03ee644871c5e8a0e",
-      "name": "CELESTIAL SANCTUARY",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "CELESTIAL SANCTUARY",
           "url": "https://hellfest.fr/artiste/celestial-sanctuary"
@@ -2239,7 +2185,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Jonne Järvelä (n. 3 de junio de 1974) es el vocalista y guitarrista de la banda finlandesa Korpiklaani, y del proyecto anterior Shaman. Es conocido en la escena Folk Metal por su yoiking. Además contribuyó en los álbumes de las bandas Finntroll (Jaktens Tid) y Skiltron (Beheading The Liars).",
+        "description": "Formación de folk metal nacida en Ciudad Real en 2011. Combina riffs metálicos con melodías e instrumentos de tradición celta e ibérica.",
         "country": "España",
         "genre": "Folk Metal",
         "imageUrl": "124",
@@ -2258,6 +2204,14 @@
         {
           "name": "Cenobia",
           "url": "https://www.graspop.be/en/bands/cenobia"
+        },
+        {
+          "name": "CENOBIA",
+          "url": "https://hellfest.fr/artiste/cenobia"
+        },
+        {
+          "name": "CENOBIA",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
       "locked": [],
@@ -2271,32 +2225,6 @@
         "tiktokUrl": "https://tiktok.com/@cenobiaofficial",
         "xUrl": "https://x.com/cenobiaofficial"
       }
-    },
-    {
-      "id": "af-12addd23654d4b5febab",
-      "name": "CENOBIA",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "CENOBIA",
-          "url": "https://hellfest.fr/artiste/cenobia"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-d4b4b1297333967febbc",
-      "name": "CENOBIA",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "CENOBIA",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-6520bbf0170d1d15f82f",
@@ -2414,16 +2342,7 @@
         {
           "name": "Clutch",
           "url": "https://www.graspop.be/en/bands/clutch"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-d6c6608caf1bc7ef71ce",
-      "name": "CLUTCH",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "CLUTCH",
           "url": "https://hellfest.fr/artiste/clutch"
@@ -2479,16 +2398,7 @@
         {
           "name": "Comeback Kid",
           "url": "https://www.graspop.be/en/bands/comeback-kid"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-a2bc92023e2cbc022a09",
-      "name": "COMEBACK KID",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "COMEBACK KID",
           "url": "https://hellfest.fr/artiste/comeback-kid"
@@ -2639,16 +2549,7 @@
         {
           "name": "CRADLE OF FILTH",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b76a4fd0c59b59b7b5c0",
-      "name": "CRADLE OF FILTH",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "CRADLE OF FILTH",
           "url": "https://hellfest.fr/artiste/cradle-of-filth"
@@ -2708,9 +2609,9 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Crippling Alcoholism es una banda de grindcore de la escena rumana conocida por su enfoque agresivo y directo. Con un sonido que prioriza la velocidad extrema y la distorsión, la banda se ha hecho un hueco en los círculos de música extrema. Sus letras suelen abordar temáticas intensas, reflejando una postura crítica con una estética sonora que no deja espacio para concesiones. Aunque su presencia es de nicho, su energía en directo y su compromiso con el género los posicionan como un grupo respetado dentro de la comunidad local y underground, manteniendo vivo el espíritu del grindcore más feroz y…",
-        "country": "Rumanía",
-        "genre": "Grindcore",
+        "description": "Proyecto de Boston que combina noise rock y post-punk con atmósferas oscuras y elementos industriales.",
+        "country": "Estados Unidos",
+        "genre": "Noise rock, Post-punk",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0bf288765708e9dc2bdb5f7b",
         "officialWebsite": "124",
         "spotifyUrl": "https://open.spotify.com/artist/4MNRq5U6hOzLfyFpbK8fJb",
@@ -2801,16 +2702,7 @@
         {
           "name": "CROWQUILL",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-ff5b01305d73e81cad91",
-      "name": "CROWQUILL",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "CROWQUILL",
           "url": "https://hellfest.fr/artiste/crowquill"
@@ -2879,16 +2771,7 @@
         {
           "name": "Currents",
           "url": "https://www.graspop.be/en/bands/currents"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-692698b8aaf5bd22f7d9",
-      "name": "CURRENTS",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "CURRENTS",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -2905,7 +2788,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Sorrows is the debut studio album by Scottish doom metal band Cwfen. It was released on 30 May 2025, through New Heavy Sounds. Mastered by James Plotkin, it consists of ten tracks with a total runtime of approximately forty-three minutes. Seven tracks range between four and six minutes each, while the remaining three \"Fragment\" tracks are under a minute each. The album was produced by Kevin Hare and the band, composed of lead vocalist Agnes Alder, guitarist Guy DeNuit, drummer Rös Ranquinn, and bassist Mary Thomas Baker.",
+        "description": "Formación de Glasgow que une doom metal con influencias góticas y post-punk. Su álbum debut, Sorrows, apareció en 2025.",
         "country": "UK",
         "genre": "Doom Metal",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174a6d9c7444ad8a5e271b58364",
@@ -3103,29 +2986,11 @@
         {
           "name": "Daughtry",
           "url": "https://www.graspop.be/en/bands/daughtry"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-ab6de9feb9bd45d33530",
-      "name": "DAUGHTRY",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "DAUGHTRY",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-cf70cfabb1915f74a8ad",
-      "name": "DAUGHTRY",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "DAUGHTRY",
           "url": "https://hellfest.fr/artiste/daughtry"
@@ -3142,16 +3007,7 @@
         {
           "name": "Dayseeker",
           "url": "https://www.graspop.be/en/bands/dayseeker"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-7fbb2325c31ce9a70ac2",
-      "name": "DAYSEEKER",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "DAYSEEKER",
           "url": "https://hellfest.fr/artiste/dayseeker"
@@ -3238,7 +3094,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Testament (estilizado TestAmenT) es una banda estadounidense de thrash metal de Berkeley, California. Hasta la fecha han publicado trece álbumes de estudio, cuatro álbumes en vivo y seis álbumes recopilatorios, tiene tres discos que entraron en el top-50 en las listas inglesas y en 1999 con el disco The Gathering entró en el top-50 alemán.",
+        "description": "Banda de death metal melódico de Zamora activa desde 2013, con una combinación de voces extremas y pasajes melódicos.",
         "country": "España",
         "genre": "Death Metal Melódico",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051749b2d4451c09ad404176ee1cb",
@@ -3305,7 +3161,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Avenged Sevenfold (abbreviated as A7X) is an estadounidense heavy metal band de Huntington Beach, California, formada en 1999. The band's current lineup consists of vocalist M. Shadows, guitarists Zacky Vengeance and Synyster Gates, bassist Johnny Christ, and drummer Brooks Wackerman. Avenged Sevenfold are known for their diverse rock sound and dramatic imagery in album covers and merchandise. The band emerged with a metalcore sound on their debut album Sounding the Seventh Trumpet; they largely continued this sound through their second album Waking the Fallen.",
+        "description": "Formación española de tributo a Avenged Sevenfold que interpreta el repertorio de la banda californiana en directo.",
         "country": "España",
         "genre": "Tributo A7X",
         "imageUrl": "124",
@@ -3463,7 +3319,12 @@
       "scheduled": [
         "[\"legacy\",\"7HRSS0s7sgWTvK4q7MDy2O\",\"demenzia sozial\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "DEMENZIA SOZIAL",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        }
+      ],
       "fields": {
         "description": "Demenzia Sozial es una formación de punk rock procedente de Galicia que destaca por su sonido crudo y directo. La banda se ha consolidado dentro de la escena independiente gracias a unas letras cargadas de crítica social y una energía arrolladora en directo. A lo largo de su trayectoria, han mantenido una actitud firme y autogestionada, participando en diversos festivales y eventos del circuito punk estatal. Su propuesta musical conecta profundamente con el público que busca autenticidad, compromiso y una actitud rebelde frente a las estructuras establecidas, consolidándose como un referente regional en su género.",
         "country": "España",
@@ -3475,19 +3336,6 @@
         "facebookUrl": "https://www.facebook.com/DemenziaSozial"
       },
       "locked": []
-    },
-    {
-      "id": "af-46627feb32eebf4acada",
-      "name": "DEMENZIA SOZIAL",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "DEMENZIA SOZIAL",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-d24c19dea4e26afa480a",
@@ -3644,7 +3492,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Distant Project es una banda de Synth pop surgida en el año 2002, Está formada por Fab Soutus (Phoenix – AZ - US) en sintetizadores, bajos, programaciones y voz, Wal Yunker (Paraná - E. Ríos - ARG), sintetizadores, programación y baterías, y Clau Spiritelli (Paraná - E. Ríos - ARG), guitarras. La denominación de la banda proviene precisamente por la particularidad de vivir todos en ciudades diferentes.",
+        "description": "Formación internacional de deathcore vinculada a Rotterdam y Bratislava. Su sonido destaca por los tempos pesados y la contundencia extrema.",
         "country": "Paises Bajos",
         "genre": "Deathcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051749633e7f4c2a15372288b1357",
@@ -3758,7 +3606,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Los discos ilustrados (o pictodiscos) son un tipo de discos fonográficos que muestran imágenes en su superficie de reproducción, en lugar de ser de vinilo negro o de otro color uniforme. Los coleccionistas reservan tradicionalmente el término disco ilustrado (\"picture disc\" en inglés) para denominar a aquellos discos con imágenes que se extienden al menos en parte al área ocupada por los surcos sonoros, distinguiéndolos de los discos con etiqueta ilustrada (\"picture label discs\"), que incluyen una etiqueta (a veces más grande de lo normal) con algún diseño gráfico especial, y de los discos con una cara de imagen (\"picture back discs\"), con un lado completo ilustrado pero sin contenido sonoro.",
+        "description": "Banda barcelonesa activa desde 2009, situada entre el metalcore y el metal alternativo, con especial atención a los contrastes melódicos.",
         "country": "España",
         "genre": "Metalcore",
         "imageUrl": "124",
@@ -3837,7 +3685,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Poison – Box Set (Collector's Edition) lanzado en el 20 de enero de 2009, es una compilación de la banda de Hard rock, Poison. Contiene 3 discos con las canciones más exitosas de la banda.",
+        "description": "Banda cántabra de metalcore y deathcore surgida en 2023. En 2026 presentó el EP Eclipse.",
         "country": "España",
         "genre": "Metalcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a",
@@ -3869,16 +3717,7 @@
         {
           "name": "Dropkick Murphys",
           "url": "https://www.graspop.be/en/bands/dropkick-murphys"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-1ac478835d850e3418ce",
-      "name": "DROPKICK MURPHYS",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "DROPKICK MURPHYS",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -4003,7 +3842,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "a Festival) is a music and art festival, held in Sibiu, a town in Romania. The festival, one of the most important projects developed by ARTmania, was first organized in the summer of 2006 and has been held every summer since. The main attraction of the festival is the music: bands perform in the Large Square (Piaţa Mare) during the first two days weekend of the festival. Major bands have performed at the festival including Nightwish, HIM, Opeth, Amorphis, Anathema, Lacrimosa, Tiamat, My Dying Bride and Within Temptation and the festival grows each year.",
+        "description": "Dúo francés que combina instrumentos de folk nórdico, percusión y bases electrónicas bailables. Su propuesta se inspira en la temática vikinga.",
         "country": "Francia",
         "genre": "Pagan Folk",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051743a98c334ce4cd9c8db848fa0",
@@ -4131,7 +3970,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "ZZ Top es una banda estadounidense de blues rock y hard rock formada en 1969 en Houston, Texas. Este power trio lo conforman Billy Gibbons en la guitarra y la voz, Dusty Hill en el bajo, los teclados y la voz, y Frank Beard en la batería. Tienen el mérito de ser uno de los pocos grupos de rock que todavía conservaba sus miembros originales después de cincuenta años (hasta la muerte de Hill en el 2021), y además de haber mantenido un número casi similar de años al mismo mánager y productor, Bill Ham.",
+        "description": "Formación de Essen (Alemania) surgida en 2016, que combina hardcore melódico con metal moderno. Publicó Gone With the Flow en 2023.",
         "country": "Alemania",
         "genre": "Hardcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ceb758e41a24c01b787251dc",
@@ -4299,16 +4138,7 @@
         {
           "name": "Enter Shikari",
           "url": "https://www.graspop.be/en/bands/enter-shikari1"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-4aa05198d2fc85fd7704",
-      "name": "ENTER SHIKARI",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "ENTER SHIKARI",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -4401,32 +4231,6 @@
       "fields": {}
     },
     {
-      "id": "af-af296f2fdb41ae7bc3d3",
-      "name": "Evanescence",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Evanescence",
-          "url": "https://www.graspop.be/en/bands/evanescence"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-565300a6be2dca6795d0",
-      "name": "EVANESCENCE",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "EVANESCENCE",
-          "url": "https://hellfest.fr/artiste/evanescence"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-ae552882a5a1a7219184",
       "name": "EVANESCENCE",
       "scheduled": [],
@@ -4434,6 +4238,14 @@
         {
           "name": "EVANESCENCE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98/"
+        },
+        {
+          "name": "Evanescence",
+          "url": "https://www.graspop.be/en/bands/evanescence"
+        },
+        {
+          "name": "EVANESCENCE",
+          "url": "https://hellfest.fr/artiste/evanescence"
         }
       ],
       "fields": {
@@ -4559,16 +4371,7 @@
         {
           "name": "Eyehategod",
           "url": "https://roadburn.com/band/eyehategod-performing-take-as-needed-for-pain"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-543696f6ea440a39f179",
-      "name": "Eyehategod",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "Eyehategod",
           "url": "https://roadburn.com/band/eyehategod-performing-dopesick"
@@ -4585,7 +4388,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "FAETOOTH es una banda de metal originaria de estadounidense doom. Their sound features elements de sludge metal, shoegaze and post-metal, and many of their lyrics deal with themes of folklore and spirituality; the band describes their musical style as \"fairy-doom metal\".",
+        "description": "Banda de Los Ángeles que combina doom metal, sludge y texturas de shoegaze. Define su propia propuesta como fairy doom.",
         "country": "EEUU",
         "genre": "Doom",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174673238b2ab364667667e1008",
@@ -4617,16 +4420,7 @@
         {
           "name": "Faith No More",
           "url": "https://www.graspop.be/en/bands/faith-no-more"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-e1fae0f12571fdefd4ca",
-      "name": "FAITH NO MORE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "FAITH NO MORE",
           "url": "https://hellfest.fr/artiste/faith-no-more"
@@ -4639,25 +4433,7 @@
       "id": "af-095382c84dd50a34e8d4",
       "name": "FALLEN AT DAWN",
       "scheduled": [
-        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-08-NewRock-fallenatdawn-3\"]"
-      ],
-      "sources": [],
-      "fields": {
-        "description": "Fallen at Dawn es una banda española de metalcore formada en Madrid. Con influencias de grupos de metal moderno y post-hardcore, la formación destaca por su directo potente, alternando voces melódicas y guturales con riffs de guitarra agresivos y bases rítmicas contundentes.",
-        "country": "España",
-        "genre": "Metalcore",
-        "imageUrl": "124",
-        "spotifyUrl": "124",
-        "youtubeUrl": "https://www.youtube.com/watch?v=mmP3MmImXi0",
-        "instagramUrl": "https://www.instagram.com/fallenatdawnofficial/",
-        "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial"
-      },
-      "locked": []
-    },
-    {
-      "id": "af-88e9f355f68042e2cc18",
-      "name": "FALLEN AT DAWN",
-      "scheduled": [
+        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-08-NewRock-fallenatdawn-3\"]",
         "[\"act\",\"resurrection-fest-2026\",\"2026-07-02-MainStage-fallenatdawn-1\"]"
       ],
       "sources": [],
@@ -4766,16 +4542,7 @@
         {
           "name": "Fit For A King",
           "url": "https://www.graspop.be/en/bands/fit-for-a-king"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-eca213090bb682236a20",
-      "name": "FIT FOR A KING",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "FIT FOR A KING",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -4887,16 +4654,7 @@
         {
           "name": "From Ashes To New",
           "url": "https://www.graspop.be/en/bands/from-ashes-to-new"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-78c9a42d4604360a138b",
-      "name": "FROM ASHES TO NEW",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "FROM ASHES TO NEW",
           "url": "https://hellfest.fr/artiste/from-ashes-to-new"
@@ -4926,7 +4684,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Better Lovers es una banda estadounidense de hardcore punk formada en Búfalo, Nueva York en 2023 tras la disolución de Every Time I Die, el grupo está compuesto por el vocalista Greg Puciato, los guitarristas Jordan Buckley y Will Putney, el bajista Stephen Micciche y el baterista Clayton Holyoak. A menudo catalogado como un supergrupo, la banda cuenta con miembros de Every Time I Die (Buckley, Micciche y Holyoak) y The Dillinger Escape Plan (Puciato), así como un miembro actual de Fit for an Autopsy (Putney).",
+        "description": "Proyecto escocés-estadounidense de metal experimental y mathcore, conocido por sus estructuras rítmicas complejas y su intensa distorsión.",
         "country": "UK",
         "genre": "Noise Hardcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051741696c69bb13dc4d8e38058f4",
@@ -5178,16 +4936,7 @@
         {
           "name": "GIDEON",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-d1df50a40871d9070286",
-      "name": "GIDEON",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "GIDEON",
           "url": "https://hellfest.fr/artiste/gideon"
@@ -5204,7 +4953,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "El complejo de Dios (The God Complex) es el undécimo episodio de la sexta temporada moderna de la serie británica de ciencia ficción Doctor Who, emitido originalmente el 17 de septiembre de 2011.",
+        "description": "Grupo británico de hardcore metálico formado en 2017. Su trabajo To Decay in a Deathless World refleja su enfoque extremo y atmosférico.",
         "country": "UK",
         "genre": "Metalcore",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174f4955c9f0802e7974d78c0c5",
@@ -5331,16 +5080,7 @@
         {
           "name": "Graveyard",
           "url": "https://www.graspop.be/en/bands/graveyard"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f7120e7c16b942c391a3",
-      "name": "GRAVEYARD",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "GRAVEYARD",
           "url": "https://hellfest.fr/artiste/graveyard"
@@ -5420,7 +5160,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Nero es un trío británico de música electrónica procedente de Londres, Inglaterra. Está integrado por los productores Daniel Stephens y Joseph Ray junto a su vocalista, Alana Watson, como miembro estable de la banda. ​ También se los suele nombrar Nero UK para evitar confusiones con bandas del mismo nombre. El 6 de diciembre de 2010, Nero fue anunciado como uno de los nominados de la encuesta Sound of 2011 realizada por la BBC.",
+        "description": "Banda de Manchester que combina hardcore con riffs de metal y elementos de crossover thrash.",
         "country": "Reino Unido",
         "genre": "Hardcore",
         "imageUrl": "124",
@@ -5556,7 +5296,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Leyendas del Rock es un festival de música heavy metal y rock duro que se celebra anualmente desde 2006. ​ En los inicios del festival la gran mayoría de bandas que actuaban eran españolas, aunque en la actualidad participan muchas bandas del panorama internacional. El festival no tiene una duración fija, y mientras que el primer año todos los conciertos se celebraron en un solo día, el resto de ediciones han durado dos, tres o cuatro días.",
+        "description": "Grupo español de folk metal que incorpora melodías de inspiración celta y relatos de fantasía a su repertorio.",
         "country": "España",
         "genre": "Folk Metal",
         "imageUrl": "124",
@@ -5615,7 +5355,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Alice Pandini (Lodi, Italia, 27 de febrero de 1989), más conocida como Alice Lane, es una bajista y compositora italiana. Es la actual bajista de las bandas Infected Rain y Hand of Juno. Nació en Lodi, Italia, el 27 de febrero de 1989. ​ Fue una de las fundadoras de Iconist, y en 2017 se unió a la banda Killin’ Baudelaire. ​ En 2023 se unió a Infected Rain, con quienes grabaría el disco TIME al año siguiente.",
+        "description": "Proyecto italiano que combina metal industrial, electrónica y elementos de deathcore, con voces extremas y texturas sintéticas.",
         "country": "Italia",
         "genre": "Metal Industrial",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174d29ef4301b2c73cd77f8f640",
@@ -5913,27 +5653,19 @@
       "fields": {}
     },
     {
-      "id": "af-21cd28eb1fbbadaef3a6",
-      "name": "HIGH VIS",
-      "scheduled": [],
+      "id": "af-091785e1c0bb7ad6ad41",
+      "name": "HIGH-VIS",
+      "scheduled": [
+        "[\"legacy\",\"4Gmrt82h2vjGjnp67SG5Nw\",\"high-vis\"]"
+      ],
       "sources": [
         {
           "name": "HIGH VIS",
           "url": "https://hellfest.fr/artiste/high-vis"
         }
       ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-091785e1c0bb7ad6ad41",
-      "name": "HIGH-VIS",
-      "scheduled": [
-        "[\"legacy\",\"4Gmrt82h2vjGjnp67SG5Nw\",\"high-vis\"]"
-      ],
-      "sources": [],
       "fields": {
-        "description": "La BRIT School para las Artes Escénicas y la Tecnología es un colegio situado en Croydon, Inglaterra, centrado en proveer educación y entrenamiento vocacional para la actuación, los medios, el arte y el diseño y la tecnología que hace todo eso posible. El colegio es notable por su elevado número de alumnos reconocidos, incluyendo a las cantantes Amy Winehouse, Leona Lewis, Adele, Jessie J y FKA Twigs.",
+        "description": "Formación británica liderada por Graham Sayle que conecta sus raíces en el hardcore con el post-punk, el rock alternativo y el britpop.",
         "country": "UK",
         "genre": "Hardcore Punk",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051742c3b07616f77f8bca1ab8179",
@@ -6143,16 +5875,7 @@
         {
           "name": "I Prevail",
           "url": "https://www.graspop.be/en/bands/i-prevail"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f0b994caf44b8646b96d",
-      "name": "I PREVAIL",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "I PREVAIL",
           "url": "https://hellfest.fr/artiste/i-prevail"
@@ -6428,7 +6151,12 @@
       "scheduled": [
         "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-ChaosStage-initiate-11\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "INITIATE",
+          "url": "https://hellfest.fr/artiste/initiate"
+        }
+      ],
       "fields": {
         "description": "Initiate es una banda estadounidense de hardcore punk originaria de California. Con una propuesta directa y llena de convicción, destacan por sus letras sociales y políticas, la crudeza de sus guitarras y la intensidad escénica de su vocalista.",
         "country": "EEUU",
@@ -6442,19 +6170,6 @@
       "locked": []
     },
     {
-      "id": "af-904913aa1bd72d5ffbf7",
-      "name": "INITIATE",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "INITIATE",
-          "url": "https://hellfest.fr/artiste/initiate"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-1a68c079c5bcc7b4e829",
       "name": "INJECTOR",
       "scheduled": [
@@ -6462,7 +6177,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Banda española de thrash metal con influencias del heavy metal clásico. Publicó su debut Black Genesis en 2015.",
         "country": "España",
         "genre": "Thrash Metal",
         "imageUrl": "124",
@@ -6838,16 +6553,7 @@
         {
           "name": "Killswitch Engage",
           "url": "https://www.graspop.be/en/bands/killswitch-engage"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-e76a0d0b9c725c75599e",
-      "name": "KILLSWITCH ENGAGE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "KILLSWITCH ENGAGE",
           "url": "https://hellfest.fr/artiste/killswitch-engage"
@@ -6883,16 +6589,7 @@
         {
           "name": "KING BUFFALO",
           "url": "https://hellfest.fr/artiste/king-buffalo"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-eb585c133f7ad6718f53",
-      "name": "KING BUFFALO",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "KING BUFFALO",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -6971,19 +6668,6 @@
       "fields": {}
     },
     {
-      "id": "af-a559183438d6e66ee810",
-      "name": "Kreator",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Kreator",
-          "url": "https://www.graspop.be/en/bands/kreator"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-49656e0d82f38a86761b",
       "name": "KREATOR",
       "scheduled": [],
@@ -6991,6 +6675,14 @@
         {
           "name": "KREATOR",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "Kreator",
+          "url": "https://www.graspop.be/en/bands/kreator"
+        },
+        {
+          "name": "KREATOR",
+          "url": "https://hellfest.fr/artiste/kreator"
         }
       ],
       "locked": [
@@ -6999,19 +6691,6 @@
       "fields": {
         "logoUrl": "https://images.squarespace-cdn.com/content/v1/61b1dc33e789b041e8bcf970/a820b99e-1305-45f2-bf62-f93d13461893/LOGO+copy.png?format=500w"
       }
-    },
-    {
-      "id": "af-788b3296da6784a35d6f",
-      "name": "KREATOR",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "KREATOR",
-          "url": "https://hellfest.fr/artiste/kreator"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-48fa0c7a0bf168643520",
@@ -7088,16 +6767,7 @@
         {
           "name": "KYLESA",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-72e0bea5fc16ff5325c7",
-      "name": "KYLESA",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "KYLESA",
           "url": "https://hellfest.fr/artiste/kylesa"
@@ -7197,7 +6867,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Proyecto vasco de metal progresivo instrumental formado en 2016, que explora ritmos complejos y contrastes entre pasajes técnicos y atmosféricos.",
         "country": "España",
         "genre": "Metal Progresivo",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051742d3625365dbb832e71d50294",
@@ -7286,7 +6956,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Su Ta Gar es un grupo de heavy metal formado en 1987 en la ciudad de Éibar. En castellano, \"Su ta Gar\" podría traducirse literalmente como \"fuego y llama\", pero en realidad es una locución vasca con más de un significado. El significado más importante es similar a otras locuciones como \"Jo ta Ke\" (una de sus canciones más conocidas) o \"buru-belarri\", que vienen a usarse en euskera como equivalentes a \"Dale duro\", \"Con ahínco\" o \"Sin descanso\". Sugieren una gran intensidad en la acción y una prolongación en el tiempo, a pesar de toda resistencia o dificultad.",
+        "description": "Formación de metal nacida en Oñati en 1993, con repertorio en euskera y una trayectoria vinculada a la escena musical vasca.",
         "country": "España",
         "genre": "Heavy Metal",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051741c111d5c2a504c62911fe99b",
@@ -7375,7 +7045,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Banda española de folk metal que combina guitarras eléctricas con violines y gaitas, en una propuesta de carácter festivo.",
         "country": "España",
         "genre": "Folk Metal",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051744365a2ae1fd4c4c95c236563",
@@ -7514,16 +7184,7 @@
         {
           "name": "LOCKED SHUT",
           "url": "https://hellfest.fr/artiste/locked-shut"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-f89740e8db87b67bd563",
-      "name": "LOCKED SHUT",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "LOCKED SHUT",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -7602,19 +7263,6 @@
       "locked": []
     },
     {
-      "id": "af-186c1ca87ff0b420d5c6",
-      "name": "Lorna Shore",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Lorna Shore",
-          "url": "https://www.graspop.be/en/bands/lorna-shore"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-5002137ebcc566bc8e59",
       "name": "LORNA SHORE",
       "scheduled": [],
@@ -7622,16 +7270,11 @@
         {
           "name": "LORNA SHORE",
           "url": "https://hellfest.fr/artiste/lorna-shore"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-fb037a6894383c727ab6",
-      "name": "LORNA SHORE",
-      "scheduled": [],
-      "sources": [
+        },
+        {
+          "name": "Lorna Shore",
+          "url": "https://www.graspop.be/en/bands/lorna-shore"
+        },
         {
           "name": "LORNA SHORE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -7744,7 +7387,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "ArcTanGent Festival (also known as ATG) is a three-day británica rock festival held annually at Fernhill Farm in Somerset, England since 2013. It is the most popular británica summer festival for math rock, post rock, progressive metal and experimental music. The festival is named after the Earthtone9 album arc'tan'gent (2000). Previous performers include Heilung, Mogwai, Meshuggah, Devin Townsend, Explosions in the Sky, Coheed & Cambria, Opeth, Glassjaw, Godspeed You!",
+        "description": "Trío de Oporto surgido en 2017 que explora el rock psicodélico pesado mediante largos desarrollos instrumentales. Entre sus trabajos figura Rebirth.",
         "country": "Portugal",
         "genre": "Rock Psicodélico",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174dc49476fb23bf6a52c369b95",
@@ -8216,16 +7859,7 @@
         {
           "name": "Metal Church",
           "url": "https://www.graspop.be/en/bands/metal-church"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-5b61ee1c83a98cc53a12",
-      "name": "METAL CHURCH",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "METAL CHURCH",
           "url": "https://hellfest.fr/artiste/metal-church"
@@ -8428,29 +8062,11 @@
         {
           "name": "Mötley Crüe",
           "url": "https://www.graspop.be/en/bands/motley-crue"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-30c4fd04da6634e650df",
-      "name": "MÖTLEY CRÜE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "MÖTLEY CRÜE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-eaca44e681cf4b00e116",
-      "name": "MÖTLEY CRÜE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "MÖTLEY CRÜE",
           "url": "https://hellfest.fr/artiste/motley-crue"
@@ -8473,25 +8089,17 @@
       "fields": {}
     },
     {
-      "id": "af-0c1ac57085ce8588da8b",
-      "name": "Mourir",
-      "scheduled": [],
+      "id": "af-443129fffb6b2ec885fc",
+      "name": "MOURIR",
+      "scheduled": [
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-DesertStage-mourir-9\"]"
+      ],
       "sources": [
         {
           "name": "Mourir",
           "url": "https://roadburn.com/band/mourir"
         }
       ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-443129fffb6b2ec885fc",
-      "name": "MOURIR",
-      "scheduled": [
-        "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-DesertStage-mourir-9\"]"
-      ],
-      "sources": [],
       "fields": {
         "description": "Mourir es un proyecto francés de black metal y sludge metal. Formado por miembros de la escena underground francesa, su propuesta destaca por crear atmósferas asfixiantes, densas y oscuras que combinan la velocidad del black con el peso del sludge.",
         "country": "Francia",
@@ -8592,16 +8200,7 @@
         {
           "name": "Nailbomb",
           "url": "https://www.graspop.be/en/bands/nailbomb"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b2c7cb8cdee9f2ef2e48",
-      "name": "NAILBOMB",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "NAILBOMB",
           "url": "https://hellfest.fr/artiste/nailbomb"
@@ -8962,6 +8561,10 @@
         {
           "name": "NOVELISTS",
           "url": "https://hellfest.fr/artiste/novelists"
+        },
+        {
+          "name": "NOVELISTS",
+          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
         }
       ],
       "locked": [],
@@ -8972,19 +8575,6 @@
         "tiktokUrl": "https://www.tiktok.com/@novelistsmusic",
         "spotifyUrl": "https://open.spotify.com/artist/6o8sDniHcZPM1SixvjKiYS"
       }
-    },
-    {
-      "id": "af-d5910949e444e945cadf",
-      "name": "NOVELISTS",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "NOVELISTS",
-          "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
     },
     {
       "id": "af-cbcf0bb54236a6959398",
@@ -9099,7 +8689,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Dimmu Borgir es una banda noruega de black metal sinfónico, fundada en 1993 por Ian Kenneth Åkesson (Tjodalv), Stian Thoresen (Shagrath) y Sven Atle Kopperud (Silenoz) en la ciudad de Oslo. Estos dos últimos han sido los únicos miembros estables desde entonces. [1] Desde su debut en 1994, la banda ha recibido tres premios Spellemann (conocidos como el Grammy noruego): en 2001 por Puritanical Euphoric Misanthropia, en 2003 por Death Cult Armageddon y en 2007 por el videoclip de «The Serpentine Offering»; también han participado en festivales como el Inferno Festival, Ozzfest, Download Festival, Dynamo Open Air y el Wacken Open Air.",
+        "description": "Formación portuguesa de metal extremo que combina death metal y elementos de black metal.",
         "country": "Portugal",
         "genre": "Death Metal",
         "imageUrl": "124",
@@ -9312,16 +8902,7 @@
         {
           "name": "Paradise Lost",
           "url": "https://www.graspop.be/en/bands/paradise-lost"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-ce8fc8e55cab7a28a647",
-      "name": "PARADISE LOST",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "PARADISE LOST",
           "url": "https://hellfest.fr/artiste/paradise-lost"
@@ -10107,7 +9688,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Lucifer es una agrupación de heavy metal formada en Berlín, Alemania en 2014 por la cantante Johanna Sadonis. Tras varios cambios, Sadonis se mantiene como la única integrante original. La agrupación está establecida actualmente en Estocolmo.",
+        "description": "Cantante, compositora y multiinstrumentista británica que lideró Purson y formó parte de Ipso Facto. Inició su discografía en solitario en 2019, con una propuesta de rock psicodélico.",
         "country": "UK",
         "genre": "Rock Psicodélico",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051744d81765e21254b9dbdc8df0e",
@@ -10594,16 +10175,7 @@
         {
           "name": "Sevendust",
           "url": "https://www.graspop.be/en/bands/sevendust"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-0dd32aca8cfa4bfad750",
-      "name": "SEVENDUST",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "SEVENDUST",
           "url": "https://hellfest.fr/artiste/sevendust"
@@ -10692,7 +10264,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Avatar es una banda sueca de metal, fundada en Gotemburgo en el año 2001. En 2004 publicó su primer demo titulado Personal Observations, seguido de un EP en ese mismo año llamado 4 Reasons to Die.​ En 2006 lanzaron su álbum debut, Thoughts of No Tomorrow. Hasta la fecha han publicado nueve álbumes de estudio, siendo Don't Go In The Forest el más reciente de ellos.",
+        "description": "Banda de deathcore de Pittsburgh que combina voces extremas, riffs pesados y elementos industriales. Su discografía incluye Absolvere y Amongst the Low & Empty.",
         "country": "EEUU",
         "genre": "Deathcore",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051743d8cd968fe05c1d3825b896d",
@@ -11122,16 +10694,7 @@
         {
           "name": "SPEED",
           "url": "https://hellfest.fr/artiste/speed"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-e039f92f464cddbf2048",
-      "name": "SPEED",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "SPEED",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -11174,16 +10737,7 @@
         {
           "name": "Staind",
           "url": "https://www.graspop.be/en/bands/staind"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-697b26262f8029eb5aa8",
-      "name": "STAIND",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "STAIND",
           "url": "https://hellfest.fr/artiste/staind"
@@ -11200,29 +10754,11 @@
         {
           "name": "Static Dress",
           "url": "https://www.graspop.be/en/bands/static-dress"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-32448a9910d2b3dadc12",
-      "name": "STATIC DRESS",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "STATIC DRESS",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-b355ae19e9bf88e521a8",
-      "name": "STATIC DRESS",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "STATIC DRESS",
           "url": "https://hellfest.fr/artiste/static-dress"
@@ -11239,16 +10775,7 @@
         {
           "name": "Static-X",
           "url": "https://www.graspop.be/en/bands/static-x"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-cae2c06d3b66013f32a4",
-      "name": "STATIC-X",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "STATIC-X",
           "url": "https://hellfest.fr/artiste/static-x"
@@ -11670,16 +11197,7 @@
         {
           "name": "THE BARBARIANS OF CALIFORNIA",
           "url": "https://hellfest.fr/artiste/the-barbarians-of-california"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-5f367bf7f1446ab77f28",
-      "name": "THE BARBARIANS OF CALIFORNIA",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "THE BARBARIANS OF CALIFORNIA",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -11829,7 +11347,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "The Kelly Family es una banda pop / folk / rock con más de cuarenta años de carrera y más de veinte millones de discos vendidos en Europa, formada por un grupo de nueve hermanos y hermanas nacidos en Estados Unidos, España, Irlanda y Alemania: Bárbara Ann (Mama, 1946-10 de octubre de 1982);​ Kathy (Kathleen Ann, 1963), Johnny (John Michael, 1967), Patricia (María Patricia, 1969), Jimmy (James Víctor, 1971), Joey (Joseph María, 1972), Barby (Barbara Ann, 1975-15 de abril de 2021),​ Paddy (Michael Patrick, 1977), Maite (Maite Star, 1979) y Angelo (Angelo Gabriele, 1981).",
+        "description": "Formación de Gotemburgo cuyas raíces en el garage punk evolucionaron hacia un sonido experimental que incorpora noise, electrónica e influencias industriales.",
         "country": "Suecia",
         "genre": "Rock Industrial",
         "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517447e04bfe40fed89c81118d7f",
@@ -11889,7 +11407,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Gems es un disco recopilatorio lanzado en 1988 por Aerosmith, bajo el sello Columbia. Contiene material menos comercial que el disco Greatest Hits. La banda optó por incluir más canciones \"heavy\", que gozaron de poca radiodifusión.",
+        "description": "Trío sueco de hard rock integrado por antiguas componentes de Thundermother. Su primer álbum, Phoenix, apareció en 2024.",
         "country": "Suecia",
         "genre": "Hard Rock",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174afe861bb48644f72fc60d7df",
@@ -12140,25 +11658,17 @@
       "fields": {}
     },
     {
-      "id": "af-624ba1579e8034e608df",
+      "id": "af-da32a3be4515492a9984",
       "name": "THE TOY DOLLS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"legacy\",\"747P2pvOwW22iRcFS9zQDv\",\"the toy dolls\"]"
+      ],
       "sources": [
         {
           "name": "THE TOY DOLLS",
           "url": "https://hellfest.fr/artiste/the-toy-dolls"
         }
       ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-da32a3be4515492a9984",
-      "name": "THE TOY DOLLS",
-      "scheduled": [
-        "[\"legacy\",\"747P2pvOwW22iRcFS9zQDv\",\"the toy dolls\"]"
-      ],
-      "sources": [],
       "fields": {
         "description": "The Toy Dolls es una banda de punk rock formada en Sunderland en 1979. Son conocidos mundialmente por su enfoque irreverente, irónico y extremadamente divertido dentro de un género a menudo serio. Su hit 'Nellie the Elephant' les catapultó a la fama internacional. Liderados por el carismático guitarrista y cantante Michael 'Olga' Algar, han mantenido una carrera constante durante décadas, ofreciendo espectáculos llenos de coreografías, trajes extravagantes y una energía inagotable. Su música, caracterizada por riffs rápidos y estribillos pegadizos, sigue siendo un referente fundamental del punk melódico británico a nivel mundial.",
         "country": "Reino Unido",
@@ -12452,16 +11962,7 @@
         {
           "name": "Triptykon",
           "url": "https://www.graspop.be/en/bands/triptykon"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-59555555875674a83de4",
-      "name": "TRIPTYKON",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "TRIPTYKON",
           "url": "https://hellfest.fr/artiste/triptykon"
@@ -12826,16 +12327,7 @@
         {
           "name": "Vio-lence",
           "url": "https://www.graspop.be/en/bands/vio-lence"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-ced4aa5be184206eef82",
-      "name": "VIO-LENCE",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "VIO-LENCE",
           "url": "https://hellfest.fr/artiste/vio-lence"
@@ -12990,16 +12482,7 @@
         {
           "name": "Watain",
           "url": "https://www.graspop.be/en/bands/watain"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-55eea0f06db873112136",
-      "name": "WATAIN",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "WATAIN",
           "url": "https://hellfest.fr/artiste/watain"
@@ -13042,16 +12525,7 @@
         {
           "name": "Windwaker",
           "url": "https://www.graspop.be/en/bands/windwaker"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-3000d3979da2b1ee0eda",
-      "name": "WINDWAKER",
-      "scheduled": [],
-      "sources": [
+        },
         {
           "name": "WINDWAKER",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -13195,7 +12669,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
+        "description": "Banda española de metal melódico con influencias del hard rock y una propuesta que combina riffs contundentes con voces melódicas.",
         "country": "España",
         "genre": "Metal Sinfónico",
         "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051741804c4301093d03104dee1ab",
@@ -13283,6 +12757,64 @@
     "af-f7498c9450ae86574929": "af-3b4f2ef4b6d0c8a1fb1a",
     "af-69f23b7761ed465f057d": "af-86b0467bb6b54ef573a0",
     "af-5b1c6ee33e0fd7943353": "af-3c16a7379b8a100e3e30",
-    "af-5c32ae8d91cd9c9d61ed": "af-09cb218af3a356080594"
+    "af-5c32ae8d91cd9c9d61ed": "af-09cb218af3a356080594",
+    "af-186c1ca87ff0b420d5c6": "af-5002137ebcc566bc8e59",
+    "af-fb037a6894383c727ab6": "af-5002137ebcc566bc8e59",
+    "af-2a36ccc8e59e468f63b6": "af-b53a6ab06efe6e511ceb",
+    "af-8ab198a144c6946624a4": "af-3048dcb7218635ac5a77",
+    "af-6ce7123f17bb865dce36": "af-1b16b980037f31271a74",
+    "af-324d5bce888bba2972e8": "af-fbc1e4292945f68e4898",
+    "af-838af8e08a6f21238bbd": "af-8fc3cab165c0532f238d",
+    "af-d1e03ee644871c5e8a0e": "af-0c84333762fa9a302cb9",
+    "af-12addd23654d4b5febab": "af-2897c46244ce59debdbd",
+    "af-d4b4b1297333967febbc": "af-2897c46244ce59debdbd",
+    "af-d6c6608caf1bc7ef71ce": "af-a357ad8a91d4f2274ecc",
+    "af-a2bc92023e2cbc022a09": "af-fce7386f72312d349112",
+    "af-b76a4fd0c59b59b7b5c0": "af-637f80ceba8a7951f45c",
+    "af-ff5b01305d73e81cad91": "af-d4efae70b5c88e940b02",
+    "af-692698b8aaf5bd22f7d9": "af-9edb5bdd3a327761fe8a",
+    "af-ab6de9feb9bd45d33530": "af-3992313f34007e33c6ba",
+    "af-cf70cfabb1915f74a8ad": "af-3992313f34007e33c6ba",
+    "af-7fbb2325c31ce9a70ac2": "af-2f3653fb701ad705afcb",
+    "af-46627feb32eebf4acada": "af-093322f8c84271669bc7",
+    "af-1ac478835d850e3418ce": "af-e73cf8adf25ac0c606c4",
+    "af-4aa05198d2fc85fd7704": "af-269b73b8b30d0cd0da1d",
+    "af-af296f2fdb41ae7bc3d3": "af-ae552882a5a1a7219184",
+    "af-565300a6be2dca6795d0": "af-ae552882a5a1a7219184",
+    "af-543696f6ea440a39f179": "af-2ffa19cefbfefec5c844",
+    "af-e1fae0f12571fdefd4ca": "af-8da94eeb71ca61980479",
+    "af-88e9f355f68042e2cc18": "af-095382c84dd50a34e8d4",
+    "af-eca213090bb682236a20": "af-c50fe95a8d660f60e36a",
+    "af-78c9a42d4604360a138b": "af-1e738f8b625228d8aaa7",
+    "af-d1df50a40871d9070286": "af-026f5a001ace044fbdc6",
+    "af-f7120e7c16b942c391a3": "af-a5ccda323e7450ef3e5a",
+    "af-21cd28eb1fbbadaef3a6": "af-091785e1c0bb7ad6ad41",
+    "af-904913aa1bd72d5ffbf7": "af-67c8ac0953cfb7bad079",
+    "af-f0b994caf44b8646b96d": "af-356c1fa613eddbc7ef95",
+    "af-e76a0d0b9c725c75599e": "af-ad77a17db16a07bbd2bb",
+    "af-eb585c133f7ad6718f53": "af-ced560d4a44f3866a026",
+    "af-a559183438d6e66ee810": "af-49656e0d82f38a86761b",
+    "af-788b3296da6784a35d6f": "af-49656e0d82f38a86761b",
+    "af-72e0bea5fc16ff5325c7": "af-4c110f839f17fba84f4a",
+    "af-f89740e8db87b67bd563": "af-4bb63f5208ef24454d18",
+    "af-5b61ee1c83a98cc53a12": "af-b950a79c500f3c926fac",
+    "af-30c4fd04da6634e650df": "af-a04fcc2f3fcac9b82b1a",
+    "af-eaca44e681cf4b00e116": "af-a04fcc2f3fcac9b82b1a",
+    "af-0c1ac57085ce8588da8b": "af-443129fffb6b2ec885fc",
+    "af-b2c7cb8cdee9f2ef2e48": "af-36505dc876b279a56c29",
+    "af-d5910949e444e945cadf": "af-86b0467bb6b54ef573a0",
+    "af-ce8fc8e55cab7a28a647": "af-0087e9104d6f07a31f46",
+    "af-0dd32aca8cfa4bfad750": "af-3fbe2c23fb0908fad349",
+    "af-e039f92f464cddbf2048": "af-57c2bb0882087c851962",
+    "af-697b26262f8029eb5aa8": "af-ad4ad637091b3724e754",
+    "af-32448a9910d2b3dadc12": "af-cc49350c34cabb86081e",
+    "af-b355ae19e9bf88e521a8": "af-cc49350c34cabb86081e",
+    "af-cae2c06d3b66013f32a4": "af-c260535bbeb984af6eac",
+    "af-5f367bf7f1446ab77f28": "af-2cd394eef855e046e581",
+    "af-624ba1579e8034e608df": "af-da32a3be4515492a9984",
+    "af-59555555875674a83de4": "af-9d16c9e9425889e48a2e",
+    "af-ced4aa5be184206eef82": "af-8c88ffa57499aa1adc50",
+    "af-55eea0f06db873112136": "af-3ff4bce6422b82a4ba71",
+    "af-3000d3979da2b1ee0eda": "af-a88b65c616e8e1a9e953"
   }
 }

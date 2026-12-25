@@ -95,6 +95,29 @@ it.each(cases)('$name: comparte ficha y corazón sin perder seguimientos antiguo
   expect(readFollowedBands().map(entry => entry.reference)).toEqual([unrelated]);
 });
 
+it('Lorna Shore: conserva favoritos de las tres identidades anteriores y reúne Resu, Hellfest y Graspop', async () => {
+  const directory = await loadArtistDirectory();
+  const id = 'af-5002137ebcc566bc8e59';
+  const name = 'LORNA SHORE';
+  const catalog: CatalogEntry[] = [
+    { festivalId: 'hellfest', source: 'https://hellfest.fr/', name: 'Hellfest', artistUrl: 'https://hellfest.fr/artiste/lorna-shore' },
+    { festivalId: 'graspop-metal-meeting', source: 'https://www.graspop.be/', name: 'Graspop', artistUrl: 'https://www.graspop.be/en/bands/lorna-shore' },
+  ].map(item => ({ ...item, id: `${item.festivalId}-2027`, startDate: '2027-06-17', endDate: '2027-06-20', locality: '', venue: '', region: '', country: '', timezone: 'Europe/Madrid', genres: [], lineup: item.source, evidence: { dates: '', location: '' }, lineupWatch: { artists: [{ name, url: item.artistUrl }], updates: [] } }));
+  const source = getResurrectionArtists().find(artist => artist.name === name)!;
+  expect(directory.findAnnounced(name, source.source)?.id).toBe(id);
+  for (const entry of catalog) expect(directory.findAnnounced(name, entry.lineupWatch!.artists[0].url)?.id).toBe(id);
+  expect(directory.findAnnounced(name, 'https://example.test/other')).toBeUndefined();
+  for (const artistId of [id, 'af-186c1ca87ff0b420d5c6', 'af-fb037a6894383c727ab6']) {
+    const saved: FollowedBand[] = [{ reference: { kind: 'directory', editionId: '', name, artistId }, savedAt: 123 }];
+    expect(directory.findById(artistId)?.id).toBe(id);
+    const library = buildBandLibrary({ editions: [...catalog.map(catalogEdition), resurrection2027], catalog, roadburn: [], directory, saved, today: '2026-12-25', discover: false });
+    const lorna = library.filter(band => band.artistId === id);
+    expect(lorna).toHaveLength(1);
+    expect(lorna[0].savedAt).toBe(123);
+    expect(lorna[0].appearances.map(appearance => appearance.config.edicionId).sort()).toEqual(['graspop-metal-meeting-2027', 'hellfest-2027', 'resurrection-fest-2027']);
+  }
+});
+
 it('vincula Copenhell a la ficha existente de Cryptopsy sin cambiar la identidad histórica ni los enlaces bloqueados', async () => {
   const directory = await loadArtistDirectory();
   const source = 'https://copenhell.dk/artist/cryptopsy';

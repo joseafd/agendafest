@@ -1,0 +1,875 @@
+{
+  "reviewedOn": "2026-12-22",
+  "rockImperium": {
+    "source": "https://www.rockimperiumfestival.es/es/artistas/",
+    "poster": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg",
+    "reviewedOn": "2026-12-23",
+    "timeZone": "Europe/Madrid",
+    "artists": [
+      {
+        "name": "Marilyn Manson",
+        "date": "2027-07-01"
+      },
+      {
+        "name": "Lord of the Lost",
+        "date": "2027-07-01"
+      },
+      {
+        "name": "Sôber",
+        "date": "2027-07-01"
+      },
+      {
+        "name": "Killus",
+        "date": "2027-07-01"
+      },
+      {
+        "name": "Evanescence",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Motionless in White",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Paradise Lost",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Alcest",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Igorrr",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Myrath",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Cryptopsy",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Celtian",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Ignea",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Lex Lüger",
+        "date": "2027-07-02"
+      },
+      {
+        "name": "Bruce Dickinson",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Accept",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Overkill",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Mayhem",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "I Am Morbid",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Calva Louise",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Metal Church",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "GWAR",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Broken by the Scream",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Órbita Kadáver",
+        "date": "2027-07-03"
+      },
+      {
+        "name": "Helloween",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Edguy",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Children of Bodom",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Fear Factory",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Erik Grönwall",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "British Lion",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Steve 'n' Seagulls",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Scar Symmetry",
+        "date": "2027-07-04"
+      },
+      {
+        "name": "Tierra Santa",
+        "date": "2027-07-04"
+      }
+    ]
+  },
+  "alcatraz": {
+    "source": "https://www.alcatraz.be/en/line-up/",
+    "dailySources": [
+      "https://www.alcatraz.be/en/line-up/thursday",
+      "https://www.alcatraz.be/en/line-up/friday",
+      "https://www.alcatraz.be/en/line-up/saturday",
+      "https://www.alcatraz.be/en/line-up/sunday"
+    ],
+    "timeZone": "Europe/Brussels",
+    "artists": [
+      {
+        "date": "2027-08-05",
+        "stage": "prison",
+        "name": "EUROPE",
+        "url": "https://www.alcatraz.be/en/bands/europe"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "prison",
+        "name": "WIND ROSE",
+        "url": "https://www.alcatraz.be/en/bands/wind-rose"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "swamp",
+        "name": "VENOM",
+        "url": "https://www.alcatraz.be/en/bands/venom"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "swamp",
+        "name": "MALEVOLENCE",
+        "url": "https://www.alcatraz.be/en/bands/malevolence"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "helldorado",
+        "name": "RUSSIAN CIRCLES",
+        "url": "https://www.alcatraz.be/en/bands/russian-circles"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "helldorado",
+        "name": "YOB",
+        "url": "https://www.alcatraz.be/en/bands/yob"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "swamp",
+        "name": "SIX FEET UNDER",
+        "url": "https://www.alcatraz.be/en/bands/six-feet-under"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "morgue",
+        "name": "THE HAUNTED",
+        "url": "https://www.alcatraz.be/en/bands/the-haunted"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "morgue",
+        "name": "MASTER'S HAMMER",
+        "url": "https://www.alcatraz.be/en/bands/master's-hammer"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "swamp",
+        "name": "MISERY INDEX",
+        "url": "https://www.alcatraz.be/en/bands/misery-index"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "helldorado",
+        "name": "KRISIUN",
+        "url": "https://www.alcatraz.be/en/bands/krisiun"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "helldorado",
+        "name": "SLOW CRUSH",
+        "url": "https://www.alcatraz.be/en/bands/slow-crush"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "morgue",
+        "name": "ROTZAK",
+        "url": "https://www.alcatraz.be/en/bands/rotzak"
+      },
+      {
+        "date": "2027-08-05",
+        "stage": "prison",
+        "name": "DYSCORDIA",
+        "url": "https://www.alcatraz.be/en/bands/dyscordia"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "ARCHITECTS",
+        "url": "https://www.alcatraz.be/en/bands/architects"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "SKILLET",
+        "url": "https://www.alcatraz.be/en/bands/skillet"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "DEVILDRIVER",
+        "url": "https://www.alcatraz.be/en/bands/devildriver"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "KANONENFIEBER",
+        "url": "https://www.alcatraz.be/en/bands/kanonenfieber"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "TURBONEGRO",
+        "url": "https://www.alcatraz.be/en/bands/turbonegro"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "DANKO JONES",
+        "url": "https://www.alcatraz.be/en/bands/danko-jones"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "CORROSION OF CONFORMITY",
+        "url": "https://www.alcatraz.be/en/bands/corrosion-of-conformity"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "THE OCEAN",
+        "url": "https://www.alcatraz.be/en/bands/the-ocean"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "KATATONIA",
+        "url": "https://www.alcatraz.be/en/bands/katatonia"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "FEUERSCHWANZ",
+        "url": "https://www.alcatraz.be/en/bands/feuerschwanz"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "DARK FUNERAL",
+        "url": "https://www.alcatraz.be/en/bands/dark-funeral"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "CLAWFINGER",
+        "url": "https://www.alcatraz.be/en/bands/clawfinger"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "SHADOW OF INTENT",
+        "url": "https://www.alcatraz.be/en/bands/shadow-of-intent"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "H.E.A.T.",
+        "url": "https://www.alcatraz.be/en/bands/heat"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "THE OBSESSED",
+        "url": "https://www.alcatraz.be/en/bands/the-obsessed"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "NILE",
+        "url": "https://www.alcatraz.be/en/bands/nile"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "MAKE THEM SUFFER",
+        "url": "https://www.alcatraz.be/en/bands/make-them-suffer"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "XENTRIX",
+        "url": "https://www.alcatraz.be/en/bands/xentrix"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "CARNIFEX",
+        "url": "https://www.alcatraz.be/en/bands/carnifex"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "ARTHUR BROWN",
+        "url": "https://www.alcatraz.be/en/bands/arthur-brown"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "THE NIGHT ETERNAL",
+        "url": "https://www.alcatraz.be/en/bands/the-night-eternal"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "SASQUATCH",
+        "url": "https://www.alcatraz.be/en/bands/sasquatch"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "prison",
+        "name": "FLEDDY MELCULY",
+        "url": "https://www.alcatraz.be/en/bands/fleddy-melculy"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "FULCI",
+        "url": "https://www.alcatraz.be/en/bands/fulci"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "SPOIL ENGINE",
+        "url": "https://www.alcatraz.be/en/bands/spoil-engine"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "THE ZENITH PASSAGE",
+        "url": "https://www.alcatraz.be/en/bands/the-zenith-passage"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "SPLIT DOGS",
+        "url": "https://www.alcatraz.be/en/bands/split-dogs"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "IMHA TARIKAT",
+        "url": "https://www.alcatraz.be/en/bands/imha-tarikat"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "TOXIC SHOCK",
+        "url": "https://www.alcatraz.be/en/bands/toxic-shock"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "swamp",
+        "name": "MORTA SKULD",
+        "url": "https://www.alcatraz.be/en/bands/morta-skuld"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "helldorado",
+        "name": "POWERSTROKE",
+        "url": "https://www.alcatraz.be/en/bands/powerstroke"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "MORDKAUL",
+        "url": "https://www.alcatraz.be/en/bands/mordkaul"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "WARHEAD",
+        "url": "https://www.alcatraz.be/en/bands/warhead"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "EMPTINESS",
+        "url": "https://www.alcatraz.be/en/bands/emptiness"
+      },
+      {
+        "date": "2027-08-06",
+        "stage": "morgue",
+        "name": "WORLD DECAY",
+        "url": "https://www.alcatraz.be/en/bands/world-decay"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "THE CULT",
+        "url": "https://www.alcatraz.be/en/bands/the-cult"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "CAVALERA",
+        "url": "https://www.alcatraz.be/en/bands/cavalera"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "HALESTORM",
+        "url": "https://www.alcatraz.be/en/bands/halestorm"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "HEAVEN SHALL BURN",
+        "url": "https://www.alcatraz.be/en/bands/heaven-shall-burn"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "MGLA",
+        "url": "https://www.alcatraz.be/en/bands/mgla"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "HYPOCRISY",
+        "url": "https://www.alcatraz.be/en/bands/hypocrisy"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "MADBALL",
+        "url": "https://www.alcatraz.be/en/bands/madball"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "DETHKLOK",
+        "url": "https://www.alcatraz.be/en/bands/dethklok"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "IGNITE",
+        "url": "https://www.alcatraz.be/en/bands/ignite"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "ATREYU",
+        "url": "https://www.alcatraz.be/en/bands/atreyu"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "SYLOSIS",
+        "url": "https://www.alcatraz.be/en/bands/sylosis"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "GEOFF TATE",
+        "url": "https://www.alcatraz.be/en/bands/geoff-tate"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "GAEREA",
+        "url": "https://www.alcatraz.be/en/bands/gaerea"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "JOHN BUSH celebrating the songs of Anthrax 1993-2003",
+        "url": "https://www.alcatraz.be/en/bands/john-bush-celebrating-the-songs-of-anthrax-1993-2003"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "JOHN 5 AND THE CREATURES FEATURING WEDNESDAY 13",
+        "url": "https://www.alcatraz.be/en/bands/john-5-and-the-creatures-featuring-wednesday-13"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "BRAND OF SACRIFICE",
+        "url": "https://www.alcatraz.be/en/bands/brand-of-sacrifice"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "MALEVOLENT CREATION",
+        "url": "https://www.alcatraz.be/en/bands/malevolent-creation"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "THE ACACIA STRAIN",
+        "url": "https://www.alcatraz.be/en/bands/the-acacia-strain"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "DOOL",
+        "url": "https://www.alcatraz.be/en/bands/dool"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "TEXTURES",
+        "url": "https://www.alcatraz.be/en/bands/textures"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "SOLITUDE AETURNUS",
+        "url": "https://www.alcatraz.be/en/bands/solitude-aeturnus"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "VICIOUS RUMORS",
+        "url": "https://www.alcatraz.be/en/bands/vicious-rumors"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "VALLEY OF THE SUN",
+        "url": "https://www.alcatraz.be/en/bands/valley-of-the-sun"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "PANZERFAUST",
+        "url": "https://www.alcatraz.be/en/bands/panzerfaust"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "GET THE SHOT",
+        "url": "https://www.alcatraz.be/en/bands/get-the-shot"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "GREENLEAF",
+        "url": "https://www.alcatraz.be/en/bands/greenleaf"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "CARNATION",
+        "url": "https://www.alcatraz.be/en/bands/carnation"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "FAETOOTH",
+        "url": "https://www.alcatraz.be/en/bands/faetooth"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "KHEMMIS",
+        "url": "https://www.alcatraz.be/en/bands/khemmis"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "swamp",
+        "name": "BIZARREKULT",
+        "url": "https://www.alcatraz.be/en/bands/bizarrekult"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "prison",
+        "name": "ANKOR",
+        "url": "https://www.alcatraz.be/en/bands/ankor"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "helldorado",
+        "name": "NECROTTED",
+        "url": "https://www.alcatraz.be/en/bands/necrotted"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "BACHT'N DE VULLE MOANE",
+        "url": "https://www.alcatraz.be/en/bands/bacht'n-de-vulle-moane"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "AT THE FRONT",
+        "url": "https://www.alcatraz.be/en/bands/at-the-front"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "TRAELS",
+        "url": "https://www.alcatraz.be/en/bands/traels"
+      },
+      {
+        "date": "2027-08-07",
+        "stage": "morgue",
+        "name": "PAINTED SCARS",
+        "url": "https://www.alcatraz.be/en/bands/painted-scars"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "MERCYFUL FATE",
+        "url": "https://www.alcatraz.be/en/bands/mercyful-fate"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "BIOHAZARD",
+        "url": "https://www.alcatraz.be/en/bands/biohazard"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "HAMMERFALL",
+        "url": "https://www.alcatraz.be/en/bands/hammerfall"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "GOGOL BORDELLO",
+        "url": "https://www.alcatraz.be/en/bands/gogol-bordello"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "A TRIBUTE TO QUORTHON AND BATHORY",
+        "url": "https://www.alcatraz.be/en/bands/a-tribute-to-quorthon-and-bathory"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "BEAST IN BLACK",
+        "url": "https://www.alcatraz.be/en/bands/beast-in-black"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "GLORYHAMMER",
+        "url": "https://www.alcatraz.be/en/bands/gloryhammer"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "UNCLE ACID & THE DEADBEATS",
+        "url": "https://www.alcatraz.be/en/bands/uncle-acid-&-the-deadbeats"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "HEIDEROOSJES",
+        "url": "https://www.alcatraz.be/en/bands/heideroosjes"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "PRETTY MAIDS",
+        "url": "https://www.alcatraz.be/en/bands/pretty-maids"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "PRO-PAIN",
+        "url": "https://www.alcatraz.be/en/bands/pro-pain"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "I AM MORBID",
+        "url": "https://www.alcatraz.be/en/bands/i-am-morbid"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "POSSESSED",
+        "url": "https://www.alcatraz.be/en/bands/possessed"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "BIZKIT PARK",
+        "url": "https://www.alcatraz.be/en/bands/bizkit-park"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "WALLS OF JERICHO",
+        "url": "https://www.alcatraz.be/en/bands/walls-of-jericho"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "PEELINGFLESH",
+        "url": "https://www.alcatraz.be/en/bands/peelingflesh"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "GREEN LUNG",
+        "url": "https://www.alcatraz.be/en/bands/green-lung"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "BENEDICTION",
+        "url": "https://www.alcatraz.be/en/bands/benediction"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "FLOTSAM & JETSAM",
+        "url": "https://www.alcatraz.be/en/bands/flotsam-and-jetsam"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "ATHEIST",
+        "url": "https://www.alcatraz.be/en/bands/atheist"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "1914",
+        "url": "https://www.alcatraz.be/en/bands/1914"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "MUCKY PUP",
+        "url": "https://www.alcatraz.be/en/bands/mucky-pup"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "GRUESOME",
+        "url": "https://www.alcatraz.be/en/bands/gruesome"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "BOMBUS",
+        "url": "https://www.alcatraz.be/en/bands/bombus"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "prison",
+        "name": "ASOMVEL",
+        "url": "https://www.alcatraz.be/en/bands/asomvel"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "HIRAX",
+        "url": "https://www.alcatraz.be/en/bands/hirax"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "DESTRUCTOR",
+        "url": "https://www.alcatraz.be/en/bands/destructor"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "INTEGRITY",
+        "url": "https://www.alcatraz.be/en/bands/integrity"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "HIPPOTRAKTOR",
+        "url": "https://www.alcatraz.be/en/bands/hippotraktor"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "helldorado",
+        "name": "LEFT TO SUFFER",
+        "url": "https://www.alcatraz.be/en/bands/left-to-suffer"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "swamp",
+        "name": "STORMKEEP",
+        "url": "https://www.alcatraz.be/en/bands/stormkeep"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "LAWNMOWER DETH",
+        "url": "https://www.alcatraz.be/en/bands/lawnmower-deth"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "STRUCK A NERVE",
+        "url": "https://www.alcatraz.be/en/bands/struck-a-nerve"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "SPEEDSLUT",
+        "url": "https://www.alcatraz.be/en/bands/speedslut"
+      },
+      {
+        "date": "2027-08-08",
+        "stage": "morgue",
+        "name": "COLUMBARIUM",
+        "url": "https://www.alcatraz.be/en/bands/columbarium"
+      }
+    ]
+  }
+}

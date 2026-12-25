@@ -3,11 +3,11 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { discoverFestival, mergeEdition, refreshCatalog, sourceProfile, formatConsultationSummary } = require('../festival-catalog');
+const { discoverFestival, previewFestivalIntake, mergeEdition, refreshCatalog, sourceProfile, formatConsultationSummary } = require('../festival-catalog');
 const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
 const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
-const { load } = require('cheerio');
+const { load } = require('../html-reader');
 const { archive: resuNews } = require('../catalog-resurrection');
 const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');
@@ -359,6 +359,48 @@ test('Hellfest usa la fecha de la portada y resuelve la provincia por municipio'
   assert.ok(record.evidence.region.includes('insee.fr'));
   assert.deepEqual(record.genres, ['metal', 'rock', 'punk', 'hardcore']);
   await assert.rejects(discoverFestival(hellfest, { download: async () => hellfestPage(17, 2027, 18) }), /contradictorias/);
+});
+
+test('El alta de Studio consulta Spotify tras validar el cartel, sin modificar la edición ni impedir el alta si falla', async () => {
+  const download = async url => {
+    if (url === hellfest) return hellfestPage();
+    if (url === hellfestLineup) return hellfestRoster();
+    throw new Error('Artist metadata unavailable');
+  };
+  const original = await discoverFestival(hellfest, { download });
+  const options = { download, today, photoReview: async candidate => {
+    assert.equal(candidate.lineupWatch.artists.length, exampleArtists.length);
+    return { total: candidate.lineupWatch.artists.length, counts: { spotify: 1 } };
+  } };
+  const reviewed = await previewFestivalIntake(hellfest, options);
+  assert.deepEqual(reviewed.edition, original);
+  assert.deepEqual(reviewed.spotifyPhotoReview, { total: exampleArtists.length, counts: { spotify: 1 } });
+  const failed = await previewFestivalIntake(hellfest, { ...options, photoReview: async () => { throw Error('unavailable'); } });
+  assert.deepEqual(failed, { edition: original, spotifyPhotoReview: { unavailable: true } });
+  const normal = await previewFestivalIntake(hellfest, { download, today });
+  assert.deepEqual(normal, { edition: original });
+  const complete = await previewFestivalIntake(hellfest, { download: async url => url === hellfest + 'news'
+    ? page([1, 2, 3].map(n => `<a class="article-card" href="/news/story-${n}"><h2 class="article-card-title">News ${n}</h2></a>`).join('')) : download(url),
+    today, checkCompleteness: true, identityReview: async candidate => ({ total: candidate.lineupWatch.artists.length, counts: { review: 1 } }),
+    qualityReview: async (candidate, identities) => {
+      assert.equal(candidate.lineupWatch.artists.length, exampleArtists.length);
+      assert.equal(identities.total, exampleArtists.length);
+      return {total: identities.total, counts: {pending: identities.total}};
+    } });
+  assert.deepEqual(complete.edition, original);
+  assert.equal(complete.intakeReview.roster, exampleArtists.length);
+  assert.equal(complete.intakeReview.news.status, 'complete');
+  assert.equal(complete.intakeReview.news.items.length, 3);
+  assert.equal(complete.intakeReview.festival.logo, 'pending');
+  assert.equal(complete.intakeReview.coverage.country.count, 0);
+  assert.equal(complete.intakeReview.photos, null);
+  assert.equal(complete.identities.total, exampleArtists.length);
+  assert.equal(complete.quality.counts.pending, exampleArtists.length);
+  const qualityFailed = await previewFestivalIntake(hellfest, {download, today, qualityReview: async () => { throw Error('unavailable'); }});
+  assert.deepEqual(qualityFailed, {edition: original, quality: {unavailable: true}});
+  const independent = await previewFestivalIntake(hellfest, { ...options, checkCompleteness: true });
+  assert.equal(independent.intakeReview.news.status, 'unavailable');
+  assert.equal(independent.spotifyPhotoReview.total, exampleArtists.length);
 });
 
 test('Graspop usa la ficha práctica, no el año antiguo del título', async () => {

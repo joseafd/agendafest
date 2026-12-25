@@ -1,5 +1,5 @@
 // Proposal-only adapter. No network, writes or automatic monitor integration.
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { readProfile } = require('./artist-source-contrast');
 const { readNarrative, shortBiography } = require('./copenhell-narrative');
 const { allowedText } = require('./catalog-artist-profiles');

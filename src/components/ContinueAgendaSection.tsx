@@ -333,7 +333,7 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
               </div>
 
               {/* Band name */}
-              <div style={{ fontSize: '1.25rem', fontWeight: '900', color: 'var(--af-text)', letterSpacing: '0.3px', lineHeight: 1.1 }}>
+              <div className="af-artist-name-text" style={{ fontSize: '1.25rem', fontWeight: '900', color: 'var(--af-text)', letterSpacing: '0.3px', lineHeight: 1.1 }}>
                 {primaryAgenda.nextOrLiveAct.act.band}
               </div>
 

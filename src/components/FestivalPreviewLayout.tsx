@@ -6,7 +6,7 @@ import { editionHeroVideo, festivalHeroLogo, editionAccessPlan } from '../data/f
 import { readFollowedEditionIds, toggleEditionFollow } from '../services/festivalFollowing';
 import { storage } from '../services/storage';
 import { festivalStartInstant } from '../utils/festivalCountdown';
-import { formatDatesByLang } from '../utils/translations';
+import { formatDatesByLang, t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { FestivalArtwork } from './FestivalArtwork';
 import { FestivalEditionHero } from './FestivalEditionHero';
@@ -24,9 +24,9 @@ import './FestivalProgramme.css';
 const sections = ['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico'] as const;
 export type FestivalSection = typeof sections[number];
 export const editionLabels = {
-  es: { sections: ['Cartel', 'Bandas', 'Agenda', 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios no disponibles', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
-  en: { sections: ['Poster', 'Artists', 'Schedule', 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times unavailable', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
-  fr: { sections: ['Affiche', 'Artistes', 'Horaires', 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
+  es: { sections: ['Cartel', 'Bandas', t('es', 'tabAgenda'), 'Novedades', 'Recinto', 'Histórico'], nav: 'Apartados del festival', back: 'Volver a festivales', pending: 'Horarios no disponibles', pendingMap: 'Plano de esta edición no disponible en AgendaFest', info: 'Información oficial del recinto', poster: 'Cartel gráfico no disponible en AgendaFest', artists: 'Aún no hay artistas disponibles en AgendaFest.', updates: 'No hay novedades registradas.', archive: 'No hay ediciones anteriores guardadas.', website: 'Web oficial' },
+  en: { sections: ['Poster', 'Artists', t('en', 'tabAgenda'), 'Updates', 'Venue', 'Archive'], nav: 'Festival sections', back: 'Back to festivals', pending: 'Set times unavailable', pendingMap: 'The map for this edition is not available in AgendaFest', info: 'Official venue information', poster: 'No poster is available in AgendaFest', artists: 'No artists are available in AgendaFest yet.', updates: 'No updates have been recorded.', archive: 'No previous editions have been saved.', website: 'Official website' },
+  fr: { sections: ['Affiche', 'Artistes', t('fr', 'tabAgenda'), 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
 };
 
 const shortcuts = { lineup: 'bandas', agenda_favs: 'agenda', news: 'novedades', map: 'recinto' } as const;
@@ -55,6 +55,7 @@ interface FestivalPreviewLayoutProps {
   place?: string;
   website?: string;
   venueInfo?: string;
+  historyInfo?: string;
   venuePlace?: string;
   announcedLineup?: AnnouncedLineup;
   news?: FestivalNews;
@@ -70,7 +71,7 @@ export function FestivalPreviewLayout(props: FestivalPreviewLayoutProps) {
 }
 
 function EditionPage({ config, language, onBack, editions = noEditions, onOpenEdition, onOpenSection, initialSection,
-  savedNews, country, place, website, venueInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
+  savedNews, country, place, website, venueInfo, historyInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
   const followingEditions = editions.some(edition => edition.config.edicionId === config.edicionId) ? editions : [...editions, { config, days: [], stages: [], noticias: [] }];
@@ -82,7 +83,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const agendaText = agendaLabels[language];
   const editionAgenda = useMemo(() => savedAgenda.filter(item => item.editionId === config.edicionId), [savedAgenda, config.edicionId]);
   const appearances = useMemo(() => (announcedLineup?.artists ?? []).map(artist => ({
-    editionId: config.edicionId, name: artist.name, url: artist.source.url, festival: `${config.visibleName} · ${config.year}`, programme: artist.programme,
+    editionId: config.edicionId, name: artist.name, url: artist.source.url, festival: `${config.visibleName} · ${config.year}`, programme: artist.programme, profile: artist.profile, sourceType: artist.source.type,
   })), [announcedLineup?.artists, config.edicionId, config.visibleName, config.year]);
   useEffect(() => { if (editionAgenda.length) refreshAgendaSnapshots(appearances); }, [appearances, editionAgenda.length]);
   const resolvedAgenda = useMemo(() => resolveAgendaSelections(editionAgenda, appearances), [editionAgenda, appearances]);
@@ -120,9 +121,9 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           </div>
           {personal ? <section aria-label={agendaText.selected}>
             <AgendaStorageNotice language={language} />
-            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} /> : <p>{agendaText.empty}</p>}
-          </section> : programme && announcedLineup?.artists
-            ? <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
+            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} appearances={appearances} /> : <p>{agendaText.empty}</p>}
+          </section> : hasArtists && announcedLineup?.artists
+            ? <>{!programme && <p className="af-edition-subtitle">{text.pending}</p>}<PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} /></>
             : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
               <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
             </section>}
@@ -146,15 +147,16 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
             {archive.map(({ config: past }) => <li key={past.edicionId}><button className="af-text-button" type="button"
               onClick={() => onOpenEdition(past.edicionId)}>{past.visibleName} · {formatDatesByLang(language, past.startDate, past.endDate)}</button></li>)}
           </ul> : <p>{text.archive}</p>}
+          {historyInfo && <p><a href={historyInfo} target="_blank" rel="noopener noreferrer">{{ es: 'Consultar histórico oficial', en: 'View official festival history', fr: 'Consulter l’historique officiel' }[language]}</a></p>}
         </section>;
     }
   };
 
   return <main className="af-programme-palette af-festival-preview af-edition-preview">
     <button className="af-text-button af-edition-back" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true" />{text.back}</button>
-    <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
+    {section === 'agenda' ? <h1 className="af-agenda-edition-heading">{config.visibleName} · {config.year}</h1> : <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
       video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
-      onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />
+      onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />}
     <nav className="af-edition-tabs" aria-label={text.nav}>
       {sections.map((key, index) => <button key={key} type="button" aria-pressed={section === key}
         aria-controls={panelId} onClick={() => open(key)}>{text.sections[index]}</button>)}

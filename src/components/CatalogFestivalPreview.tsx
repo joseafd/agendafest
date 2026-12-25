@@ -9,19 +9,21 @@ import { getCatalogArtists } from '../services/festivalCatalog';
 import type { CatalogArtist, CatalogEntry } from '../services/festivalCatalog';
 import type { Language } from '../utils/translations';
 import type { AnnouncedBand } from './AnnouncedBandDetail';
+import type { FestivalNews } from './FestivalNewsPanel';
 import './CatalogFestivalPreview.css';
 
 const copy = {
-  es: { archive: 'Foto de archivo' },
-  en: { archive: 'Archive photo' },
-  fr: { archive: 'Photo d’archive' },
+  es: { archive: 'Foto de archivo', aftermovie: 'Ver aftermovie oficial 2026' },
+  en: { archive: 'Archive photo', aftermovie: 'Watch official 2026 aftermovie' },
+  fr: { archive: 'Photo d’archive', aftermovie: 'Voir l’aftermovie officiel 2026' },
 };
 
 const announced = (artist: CatalogArtist): AnnouncedBand => ({
   name: artist.name, source: { type: artist.sourceType ?? 'artist', url: artist.url }, profile: artist.profile, area: artist.area, programme: artist.programme,
 });
 
-export function CatalogFestivalPreview({ entry, config, language, onBack, editions, onOpenEdition, catalogStatus = 'ready', onRetryCatalog }: {
+export function CatalogFestivalPreview({ entry, config, language, onBack, editions, onOpenEdition, catalogStatus = 'ready', onRetryCatalog, reviewMedia }: {
+  reviewMedia?: { logo: string; aftermovie: string; tickets?: string; venueInfo?: string; historyInfo?: string; news?: FestivalNews };
   entry: CatalogEntry; config: EdicionConfig; language: Language; onBack: () => void;
   editions?: readonly FestivalEdition[]; onOpenEdition?: (id: string) => void;
   catalogStatus?: 'loading' | 'ready' | 'error'; onRetryCatalog?: () => void;
@@ -44,8 +46,9 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
 
   return <FestivalPreviewLayout config={config} language={language} onBack={onBack} editions={editions} onOpenEdition={onOpenEdition}
       place={formatPlaceParts([entry.locality, entry.region], language)} country={country} website={website}
-      venuePlace={formatPlaceParts([entry.venue, entry.locality, entry.region], language, ' · ')} venueInfo={venueInfo}
-      video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={editionTicketPage(entry.id)} artworkFallback={archive || undefined}
-      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={reviewedNews ?? { status: catalogStatus }}
+      venuePlace={formatPlaceParts([entry.venue, entry.locality, entry.region], language, ' · ')} venueInfo={reviewMedia?.venueInfo ?? venueInfo} historyInfo={reviewMedia?.historyInfo}
+      logo={reviewMedia?.logo} posterExtra={reviewMedia && <p><a href={reviewMedia.aftermovie} target="_blank" rel="noopener noreferrer">{labels.aftermovie}</a></p>}
+      video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={reviewMedia?.tickets ?? editionTicketPage(entry.id)} artworkFallback={archive || undefined}
+      announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={reviewMedia?.news ?? reviewedNews ?? { status: catalogStatus }}
     />;
 }

@@ -110,7 +110,7 @@ describe('Carga progresiva de AgendaFest', () => {
     await user.click(within(poster).getByRole('button', { name: 'Ampliar' }));
     expect(within(poster).getByRole('img').style.width).toBe('150%');
     await user.click(within(poster).getByRole('button', { name: 'Volver al cartel' }));
-    await user.click(screen.getByRole('button', { name: 'Agenda' }));
+    await user.click(screen.getByRole('button', { name: 'Horarios' }));
     expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Bandas' }));
     expect(await screen.findByRole('heading', { name: '72 bandas anunciadas' })).toBeTruthy();

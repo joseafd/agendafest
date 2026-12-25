@@ -134,14 +134,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
 
   const artwork = ready && <ArtistArtwork mode="detail" photos={scheduledPhotos(act, record, profile.imageUrl)} logo={record?.fields.logoUrl ?? undefined} />;
 
-  return (
-    <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}
-      artworkAction={editionId && identity?.act === act && identity.directory &&
-        <BandFollowButton compact reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
-          artistId={record?.id} language={language} />}>
-
-          {/* Gig details row */}
-          <div
+  const gigDetails = <div
             style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
@@ -217,7 +210,15 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
                 </button>
               )}
             </div>
-          </div>
+          </div>;
+
+  return (
+    <BandDetailFrame name={record?.fields.displayName || act.band} festival={festival} language={language} onClose={onClose} suspended={suspended} artwork={artwork}
+      artworkAction={editionId && identity?.act === act && identity.directory &&
+        <BandFollowButton compact reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} directory={identity.directory}
+          artistId={record?.id} language={language} />}>
+
+          {!ready && gigDetails}
 
           {/* Prominent Signing Session Banner */}
           {act.bio?.signingSession && (
@@ -345,7 +346,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             </div>
           )}
 
-      {ready && <BandProfile key={act.id} profile={profile} language={language} />}
+      {ready && <BandProfile key={act.id} profile={profile} language={language} beforeBiography={gigDetails} />}
     </BandDetailFrame>
   );
 };

@@ -43,3 +43,25 @@ test('los clips de festival son ligeros y no se precargan desde la portada', asy
     assert.ok(!html.includes(clip) && !initialJs.includes(clip));
   }
 });
+
+test('los datos de revisión de Rock Imperium y Alcatraz no se incluyen en producción', async () => {
+  const assets = path.join(root, 'dist/assets');
+  const files = await readdir(assets);
+  assert.ok(!files.some(file => (/^(?:rock-imperium|alcatraz)-2027-review-/).test(file)), 'Pilot artwork must not be emitted in production');
+  const jsFiles = files.filter(file => file.endsWith('.js'));
+  for (const file of jsFiles) {
+    const source = await readFile(path.join(assets, file), 'utf8');
+    assert.ok(!source.includes('rock-n-roll-circus-kobe-2027'), file);
+    assert.ok(!source.includes('Rock Imperium y Alcatraz 2027'), file);
+    assert.ok(!source.includes('rockImperium:'), file);
+    assert.ok(!source.includes('https://www.alcatraz.be/img/poster.jpg'), file);
+    assert.ok(!source.includes('KXAXFJZmaz0'), file);
+    assert.ok(!source.includes('2rmOQsZ1trs'), file);
+    assert.ok(!source.includes('p-IOsjOJpnA'), file);
+    assert.ok(!source.includes('https://www.alcatraz.be/en/bands/europe'), file);
+    assert.ok(!source.includes('2027_rif_social_sober.jpg'), file);
+    assert.ok(!source.includes('alcatraz-open-air-2027'), file);
+    assert.ok(!source.includes('https://rrckobe.com/timetable'), file);
+    assert.ok(!source.includes('__agendafest_local_spotify_review'), file);
+  }
+});
