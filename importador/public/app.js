@@ -71,13 +71,27 @@ if (catalogForm) {
     clearPhotoReview();
     status.textContent = 'Consultando cartel, novedades y fotografías. Los carteles grandes pueden tardar varios minutos.';
     try {
-      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities } = await catalogRequest('preview', requestedUrl);
+      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality } = await catalogRequest('preview', requestedUrl);
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
         ' · Género: ' + (edition.genres.join(', ') || 'sin clasificar') + (publishEnabled ? '' : '. Vista previa: la publicación desde Studio no está configurada.');
       follow.hidden = !publishEnabled;
       renderIntakeReview(intakeReview);
+      if (quality?.unavailable) appendText(intakeFields, 'Calidad de fichas: revisión no disponible. No se acredita la información.');
+      else if (quality) {
+        const c = quality.counts;
+        const item = appendText(intakeFields, `Calidad de fichas: ${c.error} con errores, ${c.review} con advertencias, ${c.pending} solo pendientes y ${c.clear} sin alertas de este control. No equivale a verificación factual.`);
+        const labels = { description: 'Biografía', country: 'Origen', genre: 'Género', imageUrl: 'Foto', spotifyUrl: 'Spotify', logoUrl: 'Logo', officialWebsite: 'Web oficial' };
+        for (const [level, title] of [['error', 'Errores'], ['review', 'Revisión'], ['pending', 'Datos pendientes']]) {
+          const rows = quality.results.filter(row => row.issues.some(issue => issue.severity === level));
+          if (!rows.length) continue;
+          const detail = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = `${title} (${rows.length} apariciones)`; detail.append(summary, list); item.append(detail);
+          for (const row of rows) appendText(list, row.name + ' — ' + row.issues.filter(issue => issue.severity === level)
+            .map(issue => `${labels[issue.field] ?? issue.field}: ${issue.message} (${issue.origin}${issue.protected ? ', protegido' : ''})${issue.related?.length ? ' · ' + issue.related.map(a => a.name).join(', ') : ''}`).join(' / '));
+        }
+      }
       if (identities?.unavailable) appendText(intakeFields, 'Identidades: no se pudo comprobar el cartel contra el directorio. No se crean fichas por nombre.');
       else if (identities) {
         const c = identities.counts;
@@ -484,7 +498,7 @@ function renderReviewTable(result, resources = []) {
     const basicMissing = [
       !item.country && 'país',
       !item.genre && 'género',
-      !item.bio ? 'bio' : bioWordCount < 60 ? `bio demasiado corta (${bioWordCount}/60 palabras)` : false
+      !item.bio ? 'bio' : false
     ].filter(Boolean);
     const basicComplete = basicMissing.length === 0;
     const hasSocial = Boolean(item.instagramUrl || item.facebookUrl || item.xUrl || item.tiktokUrl);
@@ -517,6 +531,21 @@ function renderReviewTable(result, resources = []) {
       </td>
     `;
     tbody.appendChild(tr);
+    // Let the administrator correct or omit every rejected metadata proposal
+    // without removing the band's appearance.
+    const metadataCell = tr.querySelectorAll('td')[10];
+    const metadata = document.createElement('details'), metadataSummary = document.createElement('summary');
+    metadataSummary.textContent = 'Editar metadatos';
+    metadata.append(metadataSummary);
+    for (const [field, label] of Object.entries({ bio: 'Biografía', spotifyUrl: 'URL Spotify', imageUrl: 'Foto', logoUrl: 'Logo',
+      officialWebsite: 'Web oficial', youtubeUrl: 'YouTube', instagramUrl: 'Instagram', facebookUrl: 'Facebook', tiktokUrl: 'TikTok', xUrl: 'X', bandcampUrl: 'Bandcamp' })) {
+      const wrapper = document.createElement('label'), input = document.createElement(field === 'bio' ? 'textarea' : 'input');
+      wrapper.textContent = label;
+      input.dataset.metadataField = field; input.value = item[field] ?? ''; input.style.width = '100%';
+      input.addEventListener('input', () => { invalidateExcelComparison(); validateReviewRows(); });
+      wrapper.append(input); metadata.append(wrapper);
+    }
+    metadataCell.append(metadata);
     tr.querySelectorAll('td[contenteditable="true"]').forEach(cell => cell.addEventListener('input', () => {
       invalidateExcelComparison();
       validateReviewRows();
@@ -549,6 +578,7 @@ function collectApprovedLineup() {
     const original = reviewLineup[Number(row.dataset.index)] || {};
     approvedLineup.push({
       ...original,
+      ...Object.fromEntries([...row.querySelectorAll('[data-metadata-field]')].map(input => [input.dataset.metadataField, input.value.trim()])),
       artistName: get('artistName'), day: get('day'), stage: get('stage'),
       startTime: get('startTime'), endTime: get('endTime'), spotifyId: get('spotifyId'),
       country: get('country'), genre: get('genre')
@@ -570,7 +600,9 @@ function renderExcelComparison(preview) {
   const content = document.getElementById('comparisonContent');
   const checkbox = document.getElementById('comparisonReviewed');
   content.innerHTML = '';
-  currentPreviewHash = preview?.previewHash || '';
+  const quality = preview?.quality ?? [];
+  const errors = quality.filter(row => row.issues.some(issue => issue.severity === 'error'));
+  currentPreviewHash = errors.length ? '' : preview?.previewHash || '';
   checkbox.checked = false;
   checkbox.disabled = !currentPreviewHash;
 
@@ -580,6 +612,18 @@ function renderExcelComparison(preview) {
   }
   const totals = preview.totals || {};
   summary.textContent = `${preview.artists.length} artistas: ${totals.newArtists || 0} nuevos · ${totals.additions || 0} campos añadidos · ${totals.updates || 0} actualizados · ${totals.preserved || 0} valores existentes conservados.`;
+  const qualityList = document.createElement('details'), qualityTitle = document.createElement('summary'), issuesList = document.createElement('ul');
+  const reviews = quality.filter(row => row.issues.some(issue => issue.severity === 'review'));
+  qualityTitle.textContent = `Calidad: ${errors.length} filas con errores · ${reviews.length} con advertencias. ${errors.length ? 'Corrige o vacía los datos erróneos antes de guardar.' : 'Las ausencias no impiden el alta.'}`;
+  qualityList.open = errors.length > 0;
+  qualityList.append(qualityTitle, issuesList); content.append(qualityList);
+  for (const row of quality) {
+    const issues = row.issues.filter(issue => issue.severity !== 'pending');
+    if (!issues.length) continue;
+    const li = document.createElement('li');
+    li.textContent = `Fila ${row.row} · ${row.name}: ${issues.map(issue => issue.message).join(' ')}`;
+    issuesList.append(li);
+  }
 
   const labels = {
     nuevo: ['NUEVO', '#60a5fa'], añadir: ['AÑADIR', '#10b981'], actualizar: ['ACTUALIZAR', '#f59e0b'],

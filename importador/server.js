@@ -23,6 +23,7 @@ const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
 const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('./artist-directory');
+const { reviewIntakeQuality, reviewLegacyQuality } = require('./artist-quality');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
 const { searchSpotifyArtistDetailed, findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
@@ -45,6 +46,7 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const CATALOG_GITHUB_TOKEN = (process.env.CATALOG_GITHUB_TOKEN || '').trim();
 const JSON_BODY_LIMIT = '2mb';
 const MAX_IMPORT_ROWS = 500;
+const reviewProposals = lineup => reviewLegacyQuality(lineup, readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists);
 const runFile = promisify(execFile);
 const catalogWorkflow = 'festival-catalog.yml';
 const catalogRepo = 'joseafd/agendafest';
@@ -312,17 +314,20 @@ app.get('/api/status', requireAuth, (req, res) => {
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
-    const { edition, spotifyPhotoReview, intakeReview, identities } = await previewFestivalIntake(req.body?.url, {
+    let directory;
+    const snapshot = () => directory ??= readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
+    const { edition, spotifyPhotoReview, intakeReview, identities, quality } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
-      identityReview: candidate => reviewIntakeIdentities(candidate, readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists),
+      identityReview: candidate => reviewIntakeIdentities(candidate, snapshot()),
+      qualityReview: (candidate, identities) => reviewIntakeQuality(candidate, snapshot(), identities),
       photoReview: isSpotifyConfigured() ? candidate => reviewIntakePhotos(candidate,
-        readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists, { search: findSpotifyArtistCandidates }) : undefined,
+        snapshot(), { search: findSpotifyArtistCandidates }) : undefined,
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
+    return res.json({ edition, intakeReview, identities, quality, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }
@@ -693,9 +698,11 @@ app.post('/api/import/process', requireAuth, (req, res) => {
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
       lineupResult.lineup = lineupResult.lineup.map(normalizeSpanishArtistMetadata);
+      lineupResult.quality = await reviewProposals(lineupResult.lineup);
 
       transaction.logs.push(`[${new Date().toISOString()}] Comparando la propuesta con los artistas existentes en AgendaFest.xlsx...`);
       lineupResult.excelPreview = await buildImportPreview(lineupResult);
+      lineupResult.excelPreview.quality = lineupResult.quality;
 
       transaction.logs.push(`[${new Date().toISOString()}] Proceso completado. Listo para revisión del administrador.`);
       transaction.result = lineupResult;
@@ -736,6 +743,7 @@ app.post('/api/import/preview', requireAuth, async (req, res) => {
       throw new Error(`No se puede comparar: fila ${issue.row}, ${issue.artistName}: ${issue.reasons.join('; ')}.`);
     }
     const preview = await buildImportPreview(candidate);
+    preview.quality = await reviewProposals(candidate.lineup);
     res.json({ success: true, preview });
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -773,6 +781,9 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
     if (currentPreview.previewHash !== previewHash) {
       throw new Error('La comparación ha caducado porque cambiaron los datos o el Excel. Vuelve a generarla antes de confirmar.');
     }
+    const quality = await reviewProposals(transaction.result.lineup);
+    const rejected = quality.find(row => row.issues.some(issue => issue.severity === 'error'));
+    if (rejected) throw new Error(`No se puede guardar: fila ${rejected.row}, ${rejected.name}: ${rejected.issues.filter(issue => issue.severity === 'error').map(issue => issue.message).join(' ')} Corrige o deja vacío el dato dudoso y actualiza la comparación.`);
 
     // Save resources and Excel as one recoverable operation. If Excel fails,
     // every created/replaced resource is rolled back.

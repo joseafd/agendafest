@@ -173,6 +173,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 48. **Resolución manual de las 50 coincidencias pendientes** - *25 de diciembre de 2026; autorizada por el usuario.* Aplicar exclusivamente las fusiones acreditadas en [AUDITORIA_IDENTIDADES_20261225.json](AUDITORIA_IDENTIDADES_20261225.json), con redirecciones de IDs y conservación íntegra de referencias oficiales, históricas y bloqueos. Se acredita la referencia de Novelists en Resurrection (supera el pendiente de la decisión 20); las dos actuaciones distintas de Eyehategod y las dos actuaciones históricas de Fallen at Dawn se conservan bajo sus respectivas identidades únicas. No implica relajar los requisitos de autorización del conciliador automático, publicar o activar monitores.
 
+49. **Control preventivo de calidad de las fichas en Studio** — *25 de diciembre de 2026; aprobado el control automático tras la auditoría de metadatos.* Separar errores objetivos de formato, enlaces compartidos y biografías descartadas de advertencias y datos pendientes; mostrar excepciones en Alta por URL y editor de bandas, impedir introducir datos erróneos en el guardado de fichas o importación tradicional y mantener las actuaciones aunque falte información. La coincidencia de nombre, texto o imagen no acredita identidad; la calidad de contenido exige contraste con fuentes. No eliminar datos preexistentes, saltar bloqueos, fusionar automáticamente, ejecutar monitores o publicar.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

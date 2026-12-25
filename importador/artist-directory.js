@@ -1,6 +1,7 @@
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
+const { createQualityChecker } = require('./artist-quality');
 
 const directoryFile = path.resolve(__dirname, '../src/data/artistProfiles.json');
 const identity = import('../src/data/artistIdentity.mjs');
@@ -58,7 +59,8 @@ async function getArtist(id, file = directoryFile) {
   const { data, revision } = readDirectory(file);
   const artist = id === 'new' ? null : data.artists.find(row => row.id === id);
   if (id !== 'new' && !artist) throw issue(404, 'No se encontró la ficha.');
-  return { artist, revision, fields: artistFields };
+  const quality = artist ? (await createQualityChecker(data.artists))({ name: artist.name, artistId: artist.id, fields: artist.fields, locked: artist.locked }) : [];
+  return { artist, revision, fields: artistFields, quality };
 }
 
 function plain(value, maxLength) {
@@ -91,6 +93,7 @@ async function saveArtist(id, input, file = directoryFile) {
   if (input.revision !== revision) throw issue(409, 'El directorio cambió desde que abriste la ficha. Vuelve a abrirla antes de guardar.');
   const prior = data.artists.find(row => row.id === id);
   if (id !== 'new' && !prior) throw issue(404, 'No se encontró la ficha.');
+  const priorLocks = [...(prior?.locked ?? [])];
   const artist = prior ?? { id: 'af-' + randomUUID().replace(/-/g, ''), name: '', scheduled: [], sources: [], fields: {}, locked: [] };
 
   if (input.source != null) {
@@ -113,10 +116,17 @@ async function saveArtist(id, input, file = directoryFile) {
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
     const value = raw === null ? null : raw.trim() || null;
     if (value && field === 'genre' && value.split(/[,;|]|\s+\/\s+/).filter(part => part.trim()).length > 2) throw issue(400, 'Indica como máximo dos géneros separados por coma.');
-    if (value && field.endsWith('Url') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
+    if (value && (field.endsWith('Url') || field === 'officialWebsite') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
     artist.fields[field] = value;
   }
   artist.locked = [...new Set(input.locked)];
+  const checker = await createQualityChecker(data.artists);
+  const quality = checker({ name: artist.name, artistId: artist.id, fields: artist.fields, locked: artist.locked });
+  // Only prevent newly introduced or newly verified errors. An old incomplete
+  // record can still be improved one field at a time.
+  const blocking = quality.find(row => row.severity === 'error' &&
+    (Object.hasOwn(input.patch, row.field) || (artist.locked.includes(row.field) && !priorLocks.includes(row.field))));
+  if (blocking) throw issue(blocking.code === 'shared-spotify' ? 409 : 400, `${artistFields[blocking.field][0]}: ${blocking.message}`);
   if (artist.locked.includes('spotifyUrl') && spotifyArtistId(artist.fields.spotifyUrl)) {
     const verified = spotifyArtistId(artist.fields.spotifyUrl);
     if (data.artists.some(row => row.id !== artist.id && row.verifiedSpotify === verified)) {
@@ -149,7 +159,7 @@ async function saveArtist(id, input, file = directoryFile) {
 
   const text = JSON.stringify(data, null, 2) + '\n';
   replaceDirectory(file, revision, text);
-  return { artist, revision: hash(text), fields: artistFields };
+  return { artist, revision: hash(text), fields: artistFields, quality };
 }
 
 module.exports = { findArtists, getArtist, saveArtist, reviewIntakeIdentities };

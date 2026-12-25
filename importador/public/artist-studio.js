@@ -40,13 +40,32 @@
     fields.clear();
     container.replaceChildren();
     node('artistEditorTitle').textContent = artist?.fields.displayName || artist?.name || 'Nueva ficha de banda';
+    const quality = node('artistQuality');
+    quality.replaceChildren();
+    quality.hidden = !artist;
+    if (artist) {
+      const summary = document.createElement('p');
+      const issues = result.quality ?? [];
+      summary.textContent = `Control local: ${issues.filter(i => i.severity === 'error').length} errores, ${issues.filter(i => i.severity === 'review').length} advertencias y ${issues.filter(i => i.severity === 'pending').length} pendientes. No certifica el contenido.`;
+      quality.append(summary);
+      const list = document.createElement('ul');
+      for (const issue of issues) {
+        const row = document.createElement('li');
+        row.textContent = `${result.fields[issue.field]?.[0] ?? issue.field}: ${issue.message}${issue.protected ? ' (protegido)' : ''}${issue.related?.length ? ' · ' + issue.related.map(a => a.name).join(', ') : ''}`;
+        list.append(row);
+      }
+      quality.append(list);
+    }
     for (const [key, [title, limit]] of Object.entries(result.fields)) {
       const group = document.createElement('div');
       group.className = 'form-group';
       const label = document.createElement('label');
       const input = document.createElement(key === 'description' ? 'textarea' : 'input');
-      const isUrl = key.endsWith('Url');
-      if (input.tagName === 'INPUT') input.type = isUrl ? 'url' : 'text';
+      const isUrl = key.endsWith('Url') || key === 'officialWebsite';
+      // Existing malformed legacy links must not prevent editing unrelated
+      // fields; changed links are validated on the server.
+      if (input.tagName === 'INPUT') input.type = 'text';
+      if (isUrl) input.inputMode = 'url';
       input.id = `artist-field-${key}`;
       input.maxLength = limit;
       input.value = artist?.fields[key] ?? '';

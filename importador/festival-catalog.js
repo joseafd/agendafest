@@ -227,9 +227,9 @@ async function discoverFestival(url, { download = secureDownload } = {}) {
 
 // Studio only: extend the existing one-URL intake with a photo proposal.
 // The published-state workflow deliberately does not call this function.
-async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
+async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, qualityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
   const { edition, home } = await describeFestival(url, download);
-  if ((!photoReview && !identityReview && !checkCompleteness) || edition.endDate < today) return { edition };
+  if ((!photoReview && !identityReview && !qualityReview && !checkCompleteness) || edition.endDate < today) return { edition };
   const news = checkCompleteness ? await reviewFestivalNews(edition, home, today, page => getPage(page, download)) : undefined;
   let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;
   try {
@@ -256,11 +256,16 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
     try { identities = roster?.length ? await identityReview(reviewEdition) : { unavailable: true }; }
     catch { identities = { unavailable: true }; }
   }
+  let quality;
+  if (qualityReview) {
+    try { quality = roster?.length ? await qualityReview(reviewEdition, identities) : { unavailable: true }; }
+    catch { quality = { unavailable: true }; }
+  }
   if (photoReview) {
     try { spotifyPhotoReview = roster?.length ? await photoReview(reviewEdition) : { unavailable: true }; }
     catch { spotifyPhotoReview = { unavailable: true }; }
   }
-  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(checkCompleteness && {
+  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
     intakeReview: describeIntakeCoverage(edition, roster, news, spotifyPhotoReview),
   }) };
 }

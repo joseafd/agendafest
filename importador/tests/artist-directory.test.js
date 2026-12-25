@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('../artist-directory');
+const { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality } = require('../artist-quality');
 
 const url = 'https://festival.example/artist/alpha';
 const original = {
@@ -97,4 +98,63 @@ test('Studio acepta dos géneros, rechaza tres y conserva los datos y bloqueos e
   assert.deepEqual(saved.artist.scheduled, original.scheduled);
   assert.deepEqual(saved.artist.sources, original.sources);
   assert.deepEqual(saved.artist.locked, ['spotifyUrl', 'genre']);
+});
+
+test('el editor rechaza biografías incompatibles, placeholders y Spotify compartido pero permite corregir una ficha incompleta', async t => {
+  const file = await fixture(t);
+  const first = await getArtist(original.id, file);
+  const save = patch => saveArtist(original.id, { revision: first.revision, patch, locked: original.locked }, file);
+  await assert.rejects(save({ description: 'Art Gates Records es un sello discográfico independiente.' }), { status: 400 });
+  await assert.rejects(save({ country: '124' }), { status: 400 });
+  await assert.rejects(save({ officialWebsite: 'no es enlace' }), { status: 400 });
+  assert.equal((await getArtist(original.id, file)).revision, first.revision);
+  const saved = await save({ description: 'Banda de metal local. Publicó un disco con Art Gates Records.' });
+  assert.ok(saved.quality.some(i => i.field === 'country' && i.severity === 'pending'));
+  const other = await saveArtist('new', { revision: saved.revision, patch: {}, locked: [], source: {name: 'Beta', url: 'https://festival.example/beta'} }, file);
+  await assert.rejects(saveArtist(other.artist.id, { revision: other.revision, patch: { spotifyUrl: original.fields.spotifyUrl }, locked: [] }, file), { status: 409 });
+  assert.equal((await getArtist(other.artist.id, file)).revision, other.revision);
+});
+
+test('calidad de alta solo utiliza vínculos acreditados, conserva bloqueos y distingue fuente de ficha', async () => {
+  const a = { ...structuredClone(original), fields: { description: 'Art Gates Records es un sello discográfico.', country: 'España', imageUrl: null, spotifyUrl: original.fields.spotifyUrl }, locked: ['imageUrl'] };
+  const b = { id: 'af-22222222222222222222', name: 'Beta', fields: { description: 'Beta es una banda de metal local.', spotifyUrl: original.fields.spotifyUrl }, locked: [], sources: [], scheduled: [] };
+  const directory = [a, b], before = structuredClone(directory);
+  const roster = [{ name: 'Alpha', url, profile: { description: 'Beta es una banda de metal local.', country: 'España' } },
+    { name: 'Alpha', url: 'https://different.example/artist/alpha' }, { name: 'Nueva', url: 'https://festival.example/new' }];
+  const edition = { lineupWatch: { artists: roster } };
+  const identities = await reviewIntakeIdentities(edition, directory);
+  const report = await reviewIntakeQuality(edition, directory, identities);
+  assert.equal(report.total, 3);
+  assert.equal(report.results[0].artistId, a.id);
+  assert.ok(report.results[0].issues.some(i => i.code === 'unrelated-subject' && i.origin === 'directorio'));
+  assert.ok(report.results[0].issues.some(i => i.code === 'other-artist-subject' && i.origin === 'fuente oficial'));
+  assert.ok(report.results[0].issues.some(i => i.code === 'shared-spotify'));
+  assert.ok(report.results[0].issues.some(i => i.field === 'imageUrl' && i.protected && i.severity === 'pending'));
+  assert.equal(report.results[1].artistId, undefined);
+  assert.equal(report.results[1].status, 'pending');
+  assert.equal(report.results[2].status, 'pending');
+  assert.deepEqual(directory, before);
+});
+
+test('control distingue advertencias lingüísticas de errores y no exige longitud mínima', async () => {
+  const checker = await createQualityChecker([original]);
+  const brief = checker({name: 'Beta', fields: { description: 'Trío de doom.' }});
+  assert.ok(!brief.some(i => i.field === 'description'));
+  const warning = checker({name: 'Beta', fields: { description: 'Alpha es una banda de rock que…' }});
+  assert.ok(warning.some(i => i.code === 'other-artist-subject' && i.severity === 'review'));
+  assert.ok(warning.some(i => i.code === 'possible-truncation'));
+  assert.ok(!warning.some(i => i.severity === 'error'));
+});
+
+test('importación antigua distingue actuaciones repetidas de ID reutilizado y permite omitir datos dudosos', async () => {
+  const spotifyId = '1234567890123456789012';
+  const proposal = { artistName: 'Alpha', spotifyId, bio: 'Trío de doom.' };
+  const repeat = await reviewLegacyQuality([proposal, {...proposal, artistName: 'ALPHA'}], []);
+  assert.ok(repeat.every(row => !row.issues.some(i => i.severity === 'error')));
+  const collision = await reviewLegacyQuality([proposal, {...proposal, artistName: 'Beta'}], []);
+  assert.ok(collision.every(row => row.issues.some(i => i.code === 'shared-id-in-lineup')));
+  const clean = await reviewLegacyQuality([proposal, {...proposal, artistName: 'Beta', spotifyId: '', bio: ''}], []);
+  assert.ok(clean.every(row => !row.issues.some(i => i.severity === 'error')));
+  const bad = await reviewLegacyQuality([{artistName: 'Beta', bio: 'Art Gates Records es un sello discográfico.'}], []);
+  assert.ok(bad[0].issues.some(i => i.code === 'unrelated-subject'));
 });

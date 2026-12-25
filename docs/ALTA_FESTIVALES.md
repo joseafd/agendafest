@@ -26,6 +26,18 @@ Los datos siguientes proceden de las 939 apariciones guardadas (23/12, consulta 
 
 País, género y enlace musical son los siguientes huecos relevantes; no convertir la biografía exhaustiva en bloqueo del alta. Especialmente: género en Copenhell (59), Wacken (90), Leyendas (52), Resurrection (67) y Roadburn (48). El informe detecta carencias, no acredita ausencia en las fuentes. La auditoría usa el mismo selector de noticias de la app y añade una tabla de campos por edición. Verificación integral local satisfactoria (`npm run verify`, 225 pruebas UI, una opcional omitida; 53 catálogo importador, build y bundle); auditoría 6/6 con snapshots y 161/161 propuestas admitidas. La consulta real completa y la revisión visual de Studio en Windows siguen pendientes. No se guardan ni publican las propuestas de Spotify ni se ejecutan monitores.
 
+### Control preventivo de calidad (25/12/2026)
+
+Alta por URL incorpora un informe por aparición y campo en «Completitud de la consulta de alta». Distingue problemas de la fuente y del directorio realmente vinculado; nunca usa una ficha candidata por nombre para rellenar datos. Los recuentos agrupan por el problema de mayor gravedad, mientras que los detalles muestran todas las incidencias, incluso cuando una aparición tiene varias. «Sin alertas» no significa que la ficha esté acreditada.
+
+- **Error:** placeholder 124, enlace cuyo formato no admite AgendaFest, Spotify compartido entre identidades, texto inequívocamente ajeno o huella de una biografía ya descartada en la [auditoría de metadatos](AUDITORIA_METADATOS_20261225.md). Las huellas se limitan a los nombres correspondientes y no reproducen el texto rechazado.
+- **Advertencia:** posible truncación, sujeto inicial que coincide con otra banda del directorio, biografía repetida o foto compartida. Requiere contraste humano, no autoriza una fusión.
+- **Pendiente:** falta de origen, género, biografía, foto o Spotify; se indica la ausencia protegida si corresponde. No se exige longitud mínima en este control.
+
+El editor muestra las incidencias y rechaza introducir o marcar como verificado un campo con error. No impide corregir otro campo de una ficha antigua con incidencias ni modifica automáticamente los campos protegidos. La importación tradicional con Excel presenta las incidencias en su comparación, permite editar o vaciar los valores propuestos y vuelve a comprobarlos en el servidor antes de guardar. Detecta además ID Spotify repetido en nombres distintos del cartel (no penaliza las actuaciones repetidas de una misma banda) e ID incoherente con su URL. No altera el Excel existente por vaciar una propuesta; el mecanismo de comparación y persistencia conserva el dato anterior según sus reglas. El control de alta por URL es de solo lectura y no bloquea la incorporación del cartel por datos complementarios pendientes.
+
+Control determinista, sin consultas ni costes externos añadidos. No comprueba que una URL siga activa, ni si una foto representa realmente a los músicos, ni valida por sí solo todos los hechos de una biografía. No modifica los lectores automáticos de catálogo ni activa monitores. La importación tradicional conserva su criterio histórico de completitud en el Excel, independiente de este control preventivo. Pendiente comprobación visual del flujo real en Studio.
+
 ## Control de alta
 
 1. Identidad de festival y edición, fecha, municipio, recinto y fuentes oficiales. Cartel, logotipo, enlace de entradas, aftermovie anterior (clip de 10 s sin audio si existe una fuente autorizada; si no, logotipo). Recinto: información práctica y plano de esa edición, si existe. Histórico: ediciones incorporadas o enlace oficial, sin crear ediciones ficticias.
