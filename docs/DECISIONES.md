@@ -171,6 +171,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 47. **Prevención de duplicados de identidad en el alta** - *25 de diciembre de 2026; corrección solicitada.* Detectar coincidencias de identidad, procedencia e ID de Spotify acreditado en Studio durante el alta, sin fusionar por nombre. Impedir crear fichas duplicadas salvo homónimo justificado con fuente y motivo registrados. Los conflictos quedan para revisión y no impiden conservar el cartel oficial. Caso Lorna Shore: unificar las fichas de Hellfest, Resurrection y Graspop conservando la identidad de Hellfest y redirecciones; contraste de las fuentes oficiales (https://hellfest.fr/artiste/lorna-shore, https://www.graspop.be/en/bands/lorna-shore, https://www.resurrectionfest.es/) y calendario común del artista (https://bnds.us/odxd4n). No autoriza fusiones masivas por nombre, publicación ni monitores.
 
+48. **Resolución manual de las 50 coincidencias pendientes** - *25 de diciembre de 2026; autorizada por el usuario.* Aplicar exclusivamente las fusiones acreditadas en [AUDITORIA_IDENTIDADES_20261225.json](AUDITORIA_IDENTIDADES_20261225.json), con redirecciones de IDs y conservación íntegra de referencias oficiales, históricas y bloqueos. Se acredita la referencia de Novelists en Resurrection (supera el pendiente de la decisión 20); las dos actuaciones distintas de Eyehategod y las dos actuaciones históricas de Fallen at Dawn se conservan bajo sus respectivas identidades únicas. No implica relajar los requisitos de autorización del conciliador automático, publicar o activar monitores.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
@@ -179,7 +181,7 @@ Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomen
 - **Avisos push de bandas favoritas y novedades de festivales seguidos:** pendientes de su bloque funcional (requieren identidad fiable, alta oficial inequívoca y cero duplicados).
 - **Mi agenda, sincronización de favoritos, agenda sin cobertura, comunidad/Mis amigos y beta nativa iOS/Android:** objetivos activos de la hoja de ruta. Mi agenda está reconocida como pilar propio (decisión 34) y su diseño funcional está aprobado (decisión 35, [MI_AGENDA.md](MI_AGENDA.md)). El diseño funcional de Mis amigos está aprobado (decisión 33, [MIS_AMIGOS.md](MIS_AMIGOS.md)); pendientes el diseño técnico (backend, sincronización, permisos y costes), la aprobación de bloques de implementación y la validación.
 - **Studio remoto, reorganización del histórico, favicon y promoción:** aplazados.
-- **Vinculación de Novelists en Resurrection Fest (Viveiro):** pendiente de referencia inequívoca; no aprobada. Los demás casos revisados quedan aprobados únicamente en el alcance de la decisión 20.
-- **68 coincidencias adicionales de nombre sin evidencia suficiente:** en espera de evidencia oficial.
+- **Vinculación de Novelists en Resurrection Fest (Viveiro):** resuelta en la decisión 48 gracias a referencias exactas acreditadas.
+- **Coincidencias de nombre:** la auditoría vigente del directorio queda sin grupos pendientes tras las decisiones 47 y 48; no equivale a certificar todos los artistas del catálogo ni a autorizar fusiones por nombre.
 - **Ampliación masiva del catálogo:** no autorizada. La selección concreta de Z! Live y Leyendas del Rock y ampliación de Graspop/Hellfest consta en decisión 32; aún no se han importado ni publicado.
 - **Activar conciliación de identidades como tarea recurrente:** no autorizado.
