@@ -156,7 +156,7 @@ export const translations: Record<Language, TranslationDict> = {
     de: "de",
 
     tabHome: "Inicio",
-    tabAgenda: "Programa",
+    tabAgenda: "Horarios",
     tabMap: "Recinto",
     tabNews: "Noticias",
     backToSelector: "← Cambiar de Festival",
@@ -290,7 +290,7 @@ export const translations: Record<Language, TranslationDict> = {
     de: "of",
 
     tabHome: "Home",
-    tabAgenda: "Programme",
+    tabAgenda: "Schedule",
     tabMap: "Venue Map",
     tabNews: "News",
     backToSelector: "← Switch Festival",
@@ -424,7 +424,7 @@ export const translations: Record<Language, TranslationDict> = {
     de: "de",
 
     tabHome: "Accueil",
-    tabAgenda: "Programme",
+    tabAgenda: "Horaires",
     tabMap: "Plan du site",
     tabNews: "Actualités",
     backToSelector: "← Changer de festival",

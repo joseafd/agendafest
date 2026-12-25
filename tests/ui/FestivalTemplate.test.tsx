@@ -17,7 +17,7 @@ import type { FestivalEdition } from '../../src/data/festivalData';
 import { AppShell } from '../../src/components/AppShell';
 import type { Language } from '../../src/utils/translations';
 
-const sections = ['Cartel', 'Bandas', 'Programa', 'Novedades', 'Recinto', 'Histórico'];
+const sections = ['Cartel', 'Bandas', 'Horarios', 'Novedades', 'Recinto', 'Histórico'];
 const earlier: FestivalEdition = { ...resurrection2027, config: {
   ...resurrection2027.config, year: 2026, edicionId: 'resurrection-fest-2026',
   startDate: '2026-07-01', endDate: '2026-07-04',
@@ -30,9 +30,9 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 it.each([
-  ['es', 'Programa', 'Mi agenda', 'Apartados del festival', 'Navegación principal'],
-  ['en', 'Programme', 'My schedule', 'Festival sections', 'Main navigation'],
-  ['fr', 'Programme', 'Mon agenda', 'Rubriques du festival', 'Navigation principale'],
+  ['es', 'Horarios', 'Mi agenda', 'Apartados del festival', 'Navegación principal'],
+  ['en', 'Schedule', 'My schedule', 'Festival sections', 'Main navigation'],
+  ['fr', 'Horaires', 'Mon agenda', 'Rubriques du festival', 'Navigation principale'],
 ] as const)('distingue el programa oficial y la agenda personal en %s', (language: Language, programme, personal, festivalNav, shellNav) => {
   const navigate = vi.fn();
   render(<AppShell language={language} active="festivals" onNavigate={navigate}>
@@ -100,7 +100,7 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
   expect(preview.container.querySelector('.lineup-sticky-shell')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: /volver al inicio/i }));
-  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
   expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
@@ -171,7 +171,7 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(bands.getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(bands.getAllByRole('listitem')).toHaveLength(1);
 
-    fireEvent.click(nav.getByRole('button', { name: 'Programa' }));
+    fireEvent.click(nav.getByRole('button', { name: 'Horarios' }));
     const agenda = within(screen.getByRole('region', { name: 'Programación por días' }));
     expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
@@ -202,7 +202,7 @@ it('aplica la plantilla simplificada a cualquier festival futuro sin configuraci
   expect(screen.getByRole('img', { name: 'Cartel oficial · Festival nuevo 2028' }).getAttribute('src')).toContain('cartel-nuevo.jpg');
   fireEvent.click(nav.getByRole('button', { name: 'Recinto' }));
   expect(openSection).not.toHaveBeenCalled();
-  fireEvent.click(nav.getByRole('button', { name: 'Programa' }));
+  fireEvent.click(nav.getByRole('button', { name: 'Horarios' }));
   expect(openSection).toHaveBeenCalledWith('agenda');
   expect(within(screen.getByRole('region', { name: 'Horarios no disponibles' })).queryByRole('button')).toBeNull();
 });

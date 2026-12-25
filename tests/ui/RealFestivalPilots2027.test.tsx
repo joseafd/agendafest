@@ -33,7 +33,7 @@ it('conserva los 33 nombres de Rock Imperium, cuatro dias y ninguna hora o escen
 
 it('permite filtrar Rock Imperium por dia sin atribuir escenarios', () => {
   render(<CatalogFestivalPreview entry={rockImperium} config={catalogEdition(rockImperium).config} language="es" onBack={vi.fn()} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   fireEvent.click(panel.getByRole('button', { name: 'sábado, 3 de julio' }));
@@ -88,7 +88,7 @@ it('valida los 120 artistas de Alcatraz, sus URLs oficiales, cuatro días y cuat
 
 it('permite explorar el día y escenario confirmado de Alcatraz sin crear horarios', () => {
   render(<CatalogFestivalPreview entry={alcatraz} config={catalogEdition(alcatraz).config} language="es" onBack={vi.fn()} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   fireEvent.click(panel.getByRole('button', { name: 'sábado, 7 de agosto' }));
@@ -103,6 +103,7 @@ it('guarda una aparición real de Alcatraz sin certificar solapes ni inventar un
   expect(readAnnouncedAgenda()[0]).toMatchObject({ name: 'EUROPE', date: '2027-08-05', stage: 'prison' });
   expect(readAnnouncedAgenda()[0].link).toBeUndefined();
   render(<PersonalAgenda editions={[catalogEdition(alcatraz)]} catalog={[alcatraz]} active language="es" today="2026-12-22" onOpen={vi.fn()} onExplore={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: /1 actuación guardada/ }));
   expect(screen.getByText(/solapes.*pendientes|horarios.*pendientes/i)).toBeTruthy();
   expect(localStorage.getItem('af_' + alcatraz.id + '_favorites')).toBeNull();
 });

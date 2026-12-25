@@ -29,16 +29,20 @@ describe('Navegación permanente de AgendaFest', () => {
     go('Mi agenda');
     expect(await screen.findByRole('heading', { name: 'Mi agenda' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Histórico' }));
+    expect(screen.queryByText('Alpha')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Festival Norte 2026.*1 actuación guardada/ }));
     expect(screen.getByText('Alpha')).toBeTruthy();
-    expect(screen.getByText(/18:00–19:00 · Principal/)).toBeTruthy();
+    expect(screen.getByText('18:00-19:00')).toBeTruthy();
+    expect(screen.getByText('Principal')).toBeTruthy();
     go('Mis amigos');
     expect(screen.getByRole('heading', { name: 'Mis amigos' })).toBeTruthy();
     expect(screen.getByText(/todavía no está disponible/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /invitar|iniciar sesión|activar mis amigos/i })).toBeNull();
     expect(window.localStorage.getItem(savedKey)).toBe(JSON.stringify([acts.alpha.id]));
     go('Mi agenda');
-    expect(screen.getByRole('button', { name: 'Histórico' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByText('Alpha')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a Mi agenda' }));
+    expect(screen.getByRole('button', { name: 'Histórico' }).getAttribute('aria-pressed')).toBe('true');
     go('Mis festivales');
     expect(screen.queryByRole('button', { name: /^Festival Norte 2026/ })).toBeNull();
     expect(window.localStorage.getItem('af_followed_festivals')).toBeNull();
@@ -98,6 +102,8 @@ describe('Navegación permanente de AgendaFest', () => {
     go('Mi agenda');
     expect(await screen.findByRole('heading', { name: 'Mi agenda' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Histórico' }));
+    expect(screen.queryByText('Alpha')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Festival Norte 2026.*1 actuación guardada/ }));
     expect(screen.getByText('Alpha')).toBeTruthy();
   });
 

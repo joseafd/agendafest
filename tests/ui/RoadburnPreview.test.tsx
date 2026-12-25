@@ -36,7 +36,7 @@ it('muestra la novedad oficial y conserva la última consulta si falla la red', 
   const fetch = vi.fn().mockResolvedValueOnce(Response.json(feed)).mockRejectedValueOnce(new Error('Offline'));
   vi.stubGlobal('fetch', fetch);
   const firstView = render(<RoadburnPreview language="es" onBack={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Programa' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   const link = await screen.findByRole('link', { name: feed.announcements[0].title });

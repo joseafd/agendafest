@@ -165,6 +165,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 44. **Programa y Mi agenda: denominaciones diferenciadas** - *25 de diciembre de 2026; aprobado el cambio de denominación.* Reservar «Programa» para la programación oficial completa dentro de cada festival, con la cuadrícula fotográfica y sus filtros; «Mi agenda» para la planificación personal desde la navegación principal y accesos propios. Mantener el corazón de seguimiento separado de la acción de guardar una actuación. Traducciones coherentes EN/FR; conservar claves, funciones y datos. La maqueta de Mi agenda y el detalle de la navegación entre ambas vistas quedan para decisiones posteriores. No implica publicación.
 
+45. **Maqueta de Mi agenda y cambio de Programa a Horarios** - *25 de diciembre de 2026; aprobados expresamente.* Sustituir la denominación de programa oficial del festival por «Horarios» (Schedule/Horaires). Mi agenda se muestra en dos niveles: tarjetas de ediciones con selecciones, agrupadas por mes y separadas en Próximamente e Histórico; itinerario personal de la edición con selector de día, orden por horas reales y estados pendientes claros. Mantener gestión de selecciones, fuentes, conflictos, cambios y cancelaciones, sin duplicar la programación completa. Conservar el acceso al planificador de la edición. No inventar asistencia, horas ni solapes. La navegación directa a Horarios completos y el modo en directo específico se revisarán posteriormente; no implica publicación ni Mis amigos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
