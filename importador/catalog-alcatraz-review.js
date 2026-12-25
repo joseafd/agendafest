@@ -90,7 +90,7 @@ async function reviewAlcatrazBatch(artists, readPage) {
 }
 
 async function fetchOfficialPage(url) {
-  const { load } = require('cheerio');
+  const { load } = require('./html-reader');
   if (!profileSlug(url)) throw new Error('Unapproved source');
   const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html') || !response.body)

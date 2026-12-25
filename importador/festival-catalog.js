@@ -1,6 +1,6 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 const { validateUrl } = require('./security');
 const { supportsLineup, readLineup, mergeLineup } = require('./catalog-lineup');

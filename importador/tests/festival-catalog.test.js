@@ -7,7 +7,7 @@ const { discoverFestival, previewFestivalIntake, mergeEdition, refreshCatalog, s
 const { readLineup } = require('../catalog-lineup');
 const { readArtistProfile } = require('../catalog-artist-profiles');
 const { isPosterResponse, readPoster, refreshPosters } = require('../catalog-posters');
-const { load } = require('cheerio');
+const { load } = require('../html-reader');
 const { archive: resuNews } = require('../catalog-resurrection');
 const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');

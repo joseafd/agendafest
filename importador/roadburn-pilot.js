@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 
 const source = 'https://roadburn.com/';

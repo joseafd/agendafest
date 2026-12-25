@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { load } = require('cheerio');
+const { load } = require('../html-reader');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');

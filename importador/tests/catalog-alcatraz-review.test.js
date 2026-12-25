@@ -28,7 +28,7 @@ test('batch reports inaccessible and invalid sources without creating profiles o
 });
 
 test('reads labelled HTML with correct identity and rejects contradictory source facts', () => {
-  const { load } = require('cheerio');
+  const { load } = require('../html-reader');
   const { readAlcatrazReviewProfile } = require('../catalog-alcatraz-review');
   const html = '<h1>Master&#39;s Hammer</h1><h5>genre</h5><p>BLACK METAL / PUNK</p>' +
     '<h5>country</h5><p>Czech Republic</p><h5>ALCATRAZ 2027</h5><p>Thursday August 5 morgue</p>' +
@@ -51,7 +51,7 @@ test('every reviewed Alcatraz observation matches the exact stored roster', () =
 });
 
 test('reads the observed live Alcatraz markup without treating hidden placeholders as hours', () => {
-  const { load } = require('cheerio');
+  const { load } = require('../html-reader');
   const { readAlcatrazReviewProfile } = require('../catalog-alcatraz-review');
   const splitDogs = { name: 'SPLIT DOGS', url: 'https://www.alcatraz.be/en/bands/split-dogs', date: '2027-08-06', stage: 'helldorado' };
   const programme = '<span class="badge badge-primary mr-1">FIRST TIME</span> Friday August 6 <span class="yellow d-none">00:00-00:00</span> <span class="orange">helldorado</span>';

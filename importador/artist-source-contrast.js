@@ -1,5 +1,5 @@
 const { setTimeout: delay } = require('node:timers/promises');
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { readArtistProfile } = require('./catalog-artist-profiles');
 const { canonicalSocial } = require('./artist-identity-review');
 const identity = import('../src/data/artistIdentity.mjs');

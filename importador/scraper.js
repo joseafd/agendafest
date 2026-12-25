@@ -1,4 +1,4 @@
-const cheerio = require('cheerio');
+const cheerio = require('./html-reader');
 const pdf = require('pdf-parse');
 const http = require('http');
 const https = require('https');

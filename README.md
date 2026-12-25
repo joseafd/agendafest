@@ -19,7 +19,7 @@ Para revisar la completitud de nuevas ediciones sin activar monitores ni modific
 
 La verificación ejecuta las pruebas de la PWA, arquitectura, interfaz e importador, además de compilar y comprobar el tamaño de los bundles. `npm run audit:prod` comprueba las dependencias de ejecución de ambos proyectos; la CI exige que no haya vulnerabilidades de gravedad alta o crítica.
 
-El importador fija temporalmente con `overrides` las versiones corregidas de `parse5`, su adaptador de árbol y su parser de flujo, `css-what`, `qs` y `uuid` hasta que sus dependencias directas admitan las versiones reparadas. El adaptador 8.0.0 conserva `domhandler` 5, que utiliza Cheerio 1.2.0. No eliminar estos overrides sin comprobar el árbol resuelto, la auditoría y las pruebas de extracción, seguridad y Excel.
+El importador utiliza un lector HTML estático limitado (`importador/html-reader.js`) basado en `parse5`, su adaptador de árbol, `css-select`, `domutils` y `domhandler`. No ejecuta scripts ni descarga recursos. Las versiones directas están fijadas; se mantienen los overrides de `exceljs` y `qs`. No modificar las versiones sin comprobar el árbol resuelto, `npm run audit:prod` y las pruebas de extracción, seguridad y Excel.
 
 ## Desarrollo
 

@@ -1,6 +1,6 @@
 // Cross-check the 2027 announcements with the public concerts list. This
 // rehearsal deliberately does not register a source or write a catalog.
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 const { mergeLineup } = require('./catalog-lineup');
 

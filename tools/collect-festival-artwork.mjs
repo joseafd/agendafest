@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { announcedArtistKey, normalizeArtistName } from '../src/data/artistIdentity.mjs';
 
 const require = createRequire(new URL('../importador/package.json', import.meta.url));
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const resu = JSON.parse(readFileSync(new URL('../src/data/resurrection2027Lineup.json', import.meta.url), 'utf8'));
 const gmm = 'https://www.graspop.be/en/line-up/list';
 const hell = 'https://hellfest.fr/lineup';

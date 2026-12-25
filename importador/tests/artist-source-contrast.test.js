@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { load } = require('cheerio');
+const { load } = require('../html-reader');
 const { reviewArtistIdentities } = require('../artist-identity-review');
 const { readProfile, contrastSources, summarizeContrast } = require('../artist-source-contrast');
 

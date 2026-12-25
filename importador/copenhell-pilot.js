@@ -1,5 +1,5 @@
 // Reproduce dos anuncios históricos sin tocar el catálogo ni la publicación.
-const { load } = require('cheerio');
+const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 const { mergeLineup } = require('./catalog-lineup');
 
