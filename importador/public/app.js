@@ -71,13 +71,34 @@ if (catalogForm) {
     clearPhotoReview();
     status.textContent = 'Consultando cartel, novedades y fotografías. Los carteles grandes pueden tardar varios minutos.';
     try {
-      const { edition, publishEnabled, spotifyPhotoReview, intakeReview } = await catalogRequest('preview', requestedUrl);
+      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities } = await catalogRequest('preview', requestedUrl);
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
         ' · Género: ' + (edition.genres.join(', ') || 'sin clasificar') + (publishEnabled ? '' : '. Vista previa: la publicación desde Studio no está configurada.');
       follow.hidden = !publishEnabled;
       renderIntakeReview(intakeReview);
+      if (identities?.unavailable) appendText(intakeFields, 'Identidades: no se pudo comprobar el cartel contra el directorio. No se crean fichas por nombre.');
+      else if (identities) {
+        const c = identities.counts;
+        appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
+        const pending = identities.results.filter(row => row.status === 'review' || row.status === 'conflict');
+        if (pending.length) {
+          const item = appendText(intakeFields, 'No crear otra ficha sin resolver las coincidencias.');
+          const details = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = `${pending.length} apariciones por revisar`; details.append(summary, list); item.append(details);
+          for (const row of pending) {
+            const entry = appendText(list, `${row.name} — ${row.status === 'conflict' ? 'conflicto' : 'posible duplicado'}. `);
+            for (const candidate of row.candidates) {
+              entry.append(`${candidate.name}${candidate.country ? ' (' + candidate.country + ')' : ''}: `);
+              for (const source of candidate.sources) {
+                const href = officialLink(source.url); if (!href) continue;
+                const link = document.createElement('a'); link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank'; link.textContent = new URL(href).hostname; entry.append(link, ' ');
+              }
+            }
+          }
+        }
+      }
       if (spotifyPhotoReview?.notConfigured) status.textContent += ' Spotify no configurado; se conservan las fotos existentes.';
       else if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
       else if (spotifyPhotoReview) {

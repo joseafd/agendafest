@@ -22,7 +22,7 @@ const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
 const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
 const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
-const { findArtists, getArtist, saveArtist } = require('./artist-directory');
+const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('./artist-directory');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
 const { searchSpotifyArtistDetailed, findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
@@ -312,8 +312,9 @@ app.get('/api/status', requireAuth, (req, res) => {
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
-    const { edition, spotifyPhotoReview, intakeReview } = await previewFestivalIntake(req.body?.url, {
+    const { edition, spotifyPhotoReview, intakeReview, identities } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
+      identityReview: candidate => reviewIntakeIdentities(candidate, readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists),
       photoReview: isSpotifyConfigured() ? candidate => reviewIntakePhotos(candidate,
         readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists, { search: findSpotifyArtistCandidates }) : undefined,
     });
@@ -321,7 +322,7 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
+    return res.json({ edition, intakeReview, identities, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }

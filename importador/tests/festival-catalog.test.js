@@ -381,7 +381,7 @@ test('El alta de Studio consulta Spotify tras validar el cartel, sin modificar l
   assert.deepEqual(normal, { edition: original });
   const complete = await previewFestivalIntake(hellfest, { download: async url => url === hellfest + 'news'
     ? page([1, 2, 3].map(n => `<a class="article-card" href="/news/story-${n}"><h2 class="article-card-title">News ${n}</h2></a>`).join('')) : download(url),
-    today, checkCompleteness: true });
+    today, checkCompleteness: true, identityReview: async candidate => ({ total: candidate.lineupWatch.artists.length, counts: { review: 1 } }) });
   assert.deepEqual(complete.edition, original);
   assert.equal(complete.intakeReview.roster, exampleArtists.length);
   assert.equal(complete.intakeReview.news.status, 'complete');
@@ -389,6 +389,7 @@ test('El alta de Studio consulta Spotify tras validar el cartel, sin modificar l
   assert.equal(complete.intakeReview.festival.logo, 'pending');
   assert.equal(complete.intakeReview.coverage.country.count, 0);
   assert.equal(complete.intakeReview.photos, null);
+  assert.equal(complete.identities.total, exampleArtists.length);
   const independent = await previewFestivalIntake(hellfest, { ...options, checkCompleteness: true });
   assert.equal(independent.intakeReview.news.status, 'unavailable');
   assert.equal(independent.spotifyPhotoReview.total, exampleArtists.length);

@@ -288,6 +288,11 @@
           <ul id="artistSources"></ul>
           <div class="form-group"><label for="artistSourceName">Nombre en el cartel</label><input id="artistSourceName" maxlength="150"></div>
           <div class="form-group"><label for="artistSourceUrl">URL oficial de la banda o del anuncio</label><input id="artistSourceUrl" type="url" placeholder="https://…" maxlength="500"></div>
+          <div id="artistHomonymReview" hidden>
+            <p>Solo si has comprobado que es otro artista con el mismo nombre.</p>
+            <div class="form-group"><label for="artistHomonymUrl">Fuente que acredita el homónimo</label><input id="artistHomonymUrl" type="url" maxlength="500"></div>
+            <div class="form-group"><label for="artistHomonymReason">Justificación de identidad distinta</label><textarea id="artistHomonymReason" maxlength="1000"></textarea></div>
+          </div>
         </fieldset>
         <p>Guardar modifica el directorio local. Los cambios se verán en la web al publicar la versión.</p>
         <button class="btn" id="artistSave" type="submit">Guardar ficha</button>

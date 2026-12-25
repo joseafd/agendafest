@@ -7602,19 +7602,6 @@
       "locked": []
     },
     {
-      "id": "af-186c1ca87ff0b420d5c6",
-      "name": "Lorna Shore",
-      "scheduled": [],
-      "sources": [
-        {
-          "name": "Lorna Shore",
-          "url": "https://www.graspop.be/en/bands/lorna-shore"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
       "id": "af-5002137ebcc566bc8e59",
       "name": "LORNA SHORE",
       "scheduled": [],
@@ -7622,16 +7609,11 @@
         {
           "name": "LORNA SHORE",
           "url": "https://hellfest.fr/artiste/lorna-shore"
-        }
-      ],
-      "locked": [],
-      "fields": {}
-    },
-    {
-      "id": "af-fb037a6894383c727ab6",
-      "name": "LORNA SHORE",
-      "scheduled": [],
-      "sources": [
+        },
+        {
+          "name": "Lorna Shore",
+          "url": "https://www.graspop.be/en/bands/lorna-shore"
+        },
         {
           "name": "LORNA SHORE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
@@ -13283,6 +13265,8 @@
     "af-f7498c9450ae86574929": "af-3b4f2ef4b6d0c8a1fb1a",
     "af-69f23b7761ed465f057d": "af-86b0467bb6b54ef573a0",
     "af-5b1c6ee33e0fd7943353": "af-3c16a7379b8a100e3e30",
-    "af-5c32ae8d91cd9c9d61ed": "af-09cb218af3a356080594"
+    "af-5c32ae8d91cd9c9d61ed": "af-09cb218af3a356080594",
+    "af-186c1ca87ff0b420d5c6": "af-5002137ebcc566bc8e59",
+    "af-fb037a6894383c727ab6": "af-5002137ebcc566bc8e59"
   }
 }

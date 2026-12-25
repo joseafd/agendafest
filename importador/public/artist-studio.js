@@ -91,6 +91,9 @@
     sourceName.value = '';
     sourceUrl.value = '';
     sourceName.required = sourceUrl.required = !artist;
+    node('artistHomonymReview').hidden = !!artist;
+    node('artistHomonymUrl').value = '';
+    node('artistHomonymReason').value = '';
     status.textContent = '';
     feedback.textContent = message;
     editor.hidden = false;
@@ -152,7 +155,7 @@
         method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ revision: current.revision, patch, locked, source: sourceName.value || sourceUrl.value ? {
           name: sourceName.value, url: sourceUrl.value,
-        } : null }),
+        } : null, distinctIdentity: !state.artist && node('artistHomonymUrl').value ? { url: node('artistHomonymUrl').value, reason: node('artistHomonymReason').value } : undefined }),
       });
       if (state === current) renderEditor(result, 'Ficha guardada en local. Pendiente de publicación en la web.');
     } catch (error) {

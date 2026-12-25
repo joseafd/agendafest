@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { findArtists, getArtist, saveArtist } = require('../artist-directory');
+const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('../artist-directory');
 
 const url = 'https://festival.example/artist/alpha';
 const original = {
@@ -48,9 +48,40 @@ test('prohíbe duplicar una aparición o un identificador verificado pero permit
   const source = { name: 'Alpha', url: 'https://different.example/artist/alpha' };
   await assert.rejects(now({ source, patch: { spotifyUrl: original.fields.spotifyUrl }, locked: ['spotifyUrl'] }), { status: 409 });
   await assert.rejects(now({ source, patch: { instagramUrl: 'https://another.example/alpha' } }), { status: 400 });
-  const added = await now({ source, patch: { country: 'Suecia', displayName: 'Alpha (Suecia)' } });
+  await assert.rejects(now({ source, patch: { country: 'Suecia', displayName: 'Alpha (Suecia)' } }), { status: 409 });
+  const distinctIdentity = { url: 'https://different.example/artist/alpha', reason: 'Identidad contrastada; grupo distinto de Suecia.' };
+  const added = await now({ source, patch: { country: 'Suecia', displayName: 'Alpha (Suecia)' }, distinctIdentity });
   assert.notEqual(added.artist.id, original.id);
   assert.equal((await findArtists('Alpha', file)).total, 2);
+  const stored = JSON.parse(await fs.readFile(file, 'utf8'));
+  assert.deepEqual(stored.homonymReviews[0].candidates, [original.id]);
+  assert.equal(stored.homonymReviews[0].artistId, added.artist.id);
+  assert.equal(stored.homonymReviews[0].url, distinctIdentity.url);
+});
+
+test('el alta detecta identidades por fuente, Spotify acreditado, posibles homónimos y conflicto sin escribir fichas', async () => {
+  const spotifyUrl = original.fields.spotifyUrl;
+  const roster = [
+    { name: 'ALPHA', url },
+    { name: 'alpha', url: 'https://second.example/artist/alpha' },
+    { name: 'Alpha', url: 'https://third.example/artist/alpha', profile: { spotifyUrl } },
+    { name: 'Otra banda', url: 'https://fourth.example/artist/other', profile: { spotifyUrl } },
+    { name: 'Nueva', url: 'https://festival.example/artist/new' },
+  ];
+  const directory = [structuredClone(original)];
+  const report = await reviewIntakeIdentities({ lineupWatch: { artists: roster.filter((_, index) => index !== 3) } }, directory);
+  assert.deepEqual(report.results.map(row => row.status), ['linked', 'review', 'verified-spotify', 'new']);
+  assert.equal(report.results[1].candidates[0].id, original.id);
+  assert.equal(report.results[1].artistId, undefined);
+  assert.equal(report.results[2].artistId, original.id);
+  const conflict = await reviewIntakeIdentities({ lineupWatch: { artists: roster } }, directory);
+  assert.deepEqual(conflict.results.slice(2, 4).map(row => row.status), ['conflict', 'conflict']);
+  assert.equal(conflict.results[3].artistId, undefined);
+  assert.deepEqual(directory, [original]);
+  const duplicate = { ...original, id: 'af-22222222222222222222', sources: [{ name: 'Alpha', url: 'https://second.example/artist/alpha' }], verifiedSpotify: undefined };
+  const known = await reviewIntakeIdentities({ lineupWatch: { artists: [roster[0]] } }, [...directory, duplicate]);
+  assert.equal(known.results[0].status, 'review');
+  assert.equal(known.results[0].candidates.length, 2);
 });
 
 test('Studio acepta dos géneros, rechaza tres y conserva los datos y bloqueos existentes', async t => {
