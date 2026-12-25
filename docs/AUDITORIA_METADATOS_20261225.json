@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-25",
+  "scope": "Directorio editable: revisión focalizada de errores detectados; no certifica el resto de datos.",
+  "beforeRevision": "0eaa2bf53091f16ce0751d4955f377de2c389dfbd8d2c16a4e52ebd4f12b5e95",
+  "correctedRecords": 37,
+  "changes": [
+    {
+      "id": "af-5374ae6d12428a0bf515",
+      "name": "ANEUMA",
+      "issue": "Sello Art Gates Records",
+      "sources": [
+        "https://artgatesrecords.com/artists/aneuma"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de death metal melódico de Puerto de Vega (Asturias), integrada por músicos con experiencia en grupos de la escena extrema asturiana."
+      }
+    },
+    {
+      "id": "af-06c69040c84b69fd1de7",
+      "name": "ARSON TIDES",
+      "issue": "Down",
+      "sources": [
+        "https://metalkorner.com/2019/05/15/review-arson-tides-nos-presenta-su-primer-ep-child-of-the-tide/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Grupo de metalcore progresivo de Vigo. Su primer EP, Child of the Tide, combina pasajes melódicos con la contundencia del metal moderno."
+      }
+    },
+    {
+      "id": "af-1737b0035f9b83238f31",
+      "name": "AUTHORITY ZERO",
+      "issue": "Coca-Cola Zero",
+      "sources": [
+        "https://www.1212mgmt.com/authorityzero"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de punk rock de Mesa (Arizona) que incorpora ska y reggae a su sonido. Debutó discográficamente con A Passage in Time en 2002."
+      }
+    },
+    {
+      "id": "af-521c972c50fe126495e4",
+      "name": "BLACK MARACAS",
+      "issue": "Gentle Giant",
+      "sources": [
+        "https://cultura.cervantes.es/manchester/es/black-maracas/159285"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Proyecto madrileño de garage rock psicodélico encabezado por Dilly Child, con una propuesta que combina distorsión y melodías de raíz sesentera."
+      }
+    },
+    {
+      "id": "af-32234c207c864ee594d7",
+      "name": "BLAZE THE TRAIL",
+      "issue": "Portland Trail Blazers",
+      "sources": [
+        "https://www.cultura.gal/es/evento/91475/97/113168"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de Valladolid que combina hardcore y metal, con una propuesta centrada en la intensidad de los riffs y el directo."
+      }
+    },
+    {
+      "id": "af-bfc9d011b83a170b28d6",
+      "name": "BLOOD INCANTATION",
+      "issue": "Incantation",
+      "sources": [
+        "https://www.centurymedia.com/artist/blood-incantation"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Grupo de Denver que explora el death metal desde una perspectiva progresiva y psicodélica, incorporando atmósferas espaciales y experimentación."
+      }
+    },
+    {
+      "id": "af-d37655faf32e2afa1423",
+      "name": "BOLU2 DEATH",
+      "issue": "Festival Resurrection",
+      "sources": [
+        "https://necromance.eu/bolu2-death-esp-entrevista-con-mario/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de Huelva que fusiona metalcore y hardcore con elementos electrónicos, buscando contrastes entre melodía y agresividad."
+      }
+    },
+    {
+      "id": "af-3280fa43e594002715c5",
+      "name": "BURNING WITCHES",
+      "issue": "Burning Witch",
+      "sources": [
+        "https://www.nuclearblast.com/pages/burning-witches"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación suiza de heavy metal integrada por mujeres. Su debut homónimo apareció en 2017 y su sonido bebe del heavy metal tradicional."
+      }
+    },
+    {
+      "id": "af-a767aaa2db2b4733f5fb",
+      "name": "CARDIAC",
+      "issue": "Disco de Queen",
+      "sources": [
+        "https://www.diariodeunmetalhead.com/2026/07/el-miercoles-mas-intenso-resurrection.html?m=0",
+        "https://www.tenacity-music.com/our-bands/cardiac/"
+      ],
+      "previous": {
+        "country": "España"
+      },
+      "corrected": {
+        "description": "Banda hispanosuiza afincada en Ginebra, liderada por Drix Riks. Combina hardcore y metal con letras en castellano.",
+        "country": "Suiza"
+      }
+    },
+    {
+      "id": "af-d955c7795b5c9fafe295",
+      "name": "CELTIBEERIAN",
+      "issue": "Jonne Järvelä",
+      "sources": [
+        "https://celtibeerian.es/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de folk metal nacida en Ciudad Real en 2011. Combina riffs metálicos con melodías e instrumentos de tradición celta e ibérica."
+      }
+    },
+    {
+      "id": "af-7405cfb1864f46db05e9",
+      "name": "CRIPPLING ALCOHOLISM",
+      "issue": "Origen y género incorrectos",
+      "sources": [
+        "https://roadburn.com/band/crippling-alcoholism/",
+        "https://brutalassault.cz/en/band/crippling-alcoholism"
+      ],
+      "previous": {
+        "country": "Rumanía",
+        "genre": "Grindcore"
+      },
+      "corrected": {
+        "description": "Proyecto de Boston que combina noise rock y post-punk con atmósferas oscuras y elementos industriales.",
+        "country": "Estados Unidos",
+        "genre": "Noise rock, Post-punk"
+      }
+    },
+    {
+      "id": "af-baafd5367563a0a2cda2",
+      "name": "CWFEN",
+      "issue": "Artículo de un álbum en inglés",
+      "sources": [
+        "https://amfmusicpublishing.com/artists/cwfen/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de Glasgow que une doom metal con influencias góticas y post-punk. Su álbum debut, Sorrows, apareció en 2025."
+      }
+    },
+    {
+      "id": "af-17b720ba8b957201d143",
+      "name": "DEATH AND LEGACY",
+      "issue": "Testament",
+      "sources": [
+        "https://deathandlegacy.com/en/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de death metal melódico de Zamora activa desde 2013, con una combinación de voces extremas y pasajes melódicos."
+      }
+    },
+    {
+      "id": "af-0b76a37e48156ca35b24",
+      "name": "DEATHBATS",
+      "issue": "Biografía de Avenged Sevenfold en lugar del tributo",
+      "sources": [
+        "https://www.artsbilbao.com/es/evento/deathbats-tributo-a-avenged-sevenfold-azkena-bilbao"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación española de tributo a Avenged Sevenfold que interpreta el repertorio de la banda californiana en directo."
+      }
+    },
+    {
+      "id": "af-456573be506fd79080ec",
+      "name": "DISTANT",
+      "issue": "Distant Project",
+      "sources": [
+        "https://distantofficial.com/pages/about"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación internacional de deathcore vinculada a Rotterdam y Bratislava. Su sonido destaca por los tempos pesados y la contundencia extrema."
+      }
+    },
+    {
+      "id": "af-c56df6d0668e697201ad",
+      "name": "DONUTS HOLE",
+      "issue": "Pictodiscos",
+      "sources": [
+        "https://donutshole.es/epkeng/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda barcelonesa activa desde 2009, situada entre el metalcore y el metal alternativo, con especial atención a los contrastes melódicos."
+      }
+    },
+    {
+      "id": "af-f8fbcde249772b15769e",
+      "name": "DOWN TO SUFFER",
+      "issue": "Recopilación de Poison",
+      "sources": [
+        "https://www.nochederock.com/down-to-suffer/",
+        "https://22minutoscon.com/2026/01/24/down-to-suffer-nuevo-ep-eclipse/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda cántabra de metalcore y deathcore surgida en 2023. En 2026 presentó el EP Eclipse."
+      }
+    },
+    {
+      "id": "af-34bf826b878830c07903",
+      "name": "EIHWAR",
+      "issue": "Festival de Sibiu",
+      "sources": [
+        "https://season-of-mist.com/bands/eihwar/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Dúo francés que combina instrumentos de folk nórdico, percusión y bases electrónicas bailables. Su propuesta se inspira en la temática vikinga."
+      }
+    },
+    {
+      "id": "af-e2b93a0007f2530a0686",
+      "name": "ELWOOD STRAY",
+      "issue": "ZZ Top",
+      "sources": [
+        "https://elwoodstray.com/pages/about-us"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de Essen (Alemania) surgida en 2016, que combina hardcore melódico con metal moderno. Publicó Gone With the Flow en 2023."
+      }
+    },
+    {
+      "id": "af-bea1cc1808786f9275cf",
+      "name": "FAETOOTH",
+      "issue": "Traducción defectuosa",
+      "sources": [
+        "https://hasslerecords.com/pages/faetooth"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de Los Ángeles que combina doom metal, sludge y texturas de shoegaze. Define su propia propuesta como fairy doom."
+      }
+    },
+    {
+      "id": "af-38a63047d837ab3dc9ff",
+      "name": "FRONTIERER",
+      "issue": "Better Lovers",
+      "sources": [
+        "https://www.frontiererband.com/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Proyecto escocés-estadounidense de metal experimental y mathcore, conocido por sus estructuras rítmicas complejas y su intensa distorsión."
+      }
+    },
+    {
+      "id": "af-02a1ed5af73537d70b6c",
+      "name": "GOD COMPLEX",
+      "issue": "Episodio de Doctor Who",
+      "sources": [
+        "https://sharptonerecords.co/collections/god-complex"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Grupo británico de hardcore metálico formado en 2017. Su trabajo To Decay in a Deathless World refleja su enfoque extremo y atmosférico."
+      }
+    },
+    {
+      "id": "af-7082b91f667401ec8cb6",
+      "name": "GUILT TRIP",
+      "issue": "Nero",
+      "sources": [
+        "https://mokbpresents.com/artist/guilt-trip/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de Manchester que combina hardcore con riffs de metal y elementos de crossover thrash."
+      }
+    },
+    {
+      "id": "af-93ded7946ba812a39f08",
+      "name": "HADADANZA",
+      "issue": "Festival Leyendas del Rock",
+      "sources": [
+        "https://hadadanza.com/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Grupo español de folk metal que incorpora melodías de inspiración celta y relatos de fantasía a su repertorio."
+      }
+    },
+    {
+      "id": "af-d5b85f62975790ad6059",
+      "name": "HAND OF JUNO",
+      "issue": "Biografía de Alice Lane",
+      "sources": [
+        "https://www.handofjuno.net/about"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Proyecto italiano que combina metal industrial, electrónica y elementos de deathcore, con voces extremas y texturas sintéticas."
+      }
+    },
+    {
+      "id": "af-091785e1c0bb7ad6ad41",
+      "name": "HIGH-VIS",
+      "issue": "BRIT School",
+      "sources": [
+        "https://www.daisrecords.com/collections/high-vis"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación británica liderada por Graham Sayle que conecta sus raíces en el hardcore con el post-punk, el rock alternativo y el britpop."
+      }
+    },
+    {
+      "id": "af-1a68c079c5bcc7b4e829",
+      "name": "INJECTOR",
+      "issue": "Sello Art Gates Records",
+      "sources": [
+        "https://injectorband.com/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda española de thrash metal con influencias del heavy metal clásico. Publicó su debut Black Genesis en 2015."
+      }
+    },
+    {
+      "id": "af-ac173580b56f178c53d5",
+      "name": "LAMPR3A",
+      "issue": "Sello Art Gates Records",
+      "sources": [
+        "https://artgatesrecords.com/artists/lampr3a"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Proyecto vasco de metal progresivo instrumental formado en 2016, que explora ritmos complejos y contrastes entre pasajes técnicos y atmosféricos."
+      }
+    },
+    {
+      "id": "af-865ec11eda1386227fce",
+      "name": "LATZEN",
+      "issue": "Su Ta Gar",
+      "sources": [
+        "https://hontza.org/artists/latzen/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de metal nacida en Oñati en 1993, con repertorio en euskera y una trayectoria vinculada a la escena musical vasca."
+      }
+    },
+    {
+      "id": "af-4c844a6075eeee45c84f",
+      "name": "LÈPOKA",
+      "issue": "Sello Art Gates Records",
+      "sources": [
+        "https://www.lepokafolk.com/banda"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda española de folk metal que combina guitarras eléctricas con violines y gaitas, en una propuesta de carácter festivo."
+      }
+    },
+    {
+      "id": "af-1a07b0ad3a0cd7a532ef",
+      "name": "MADMESS",
+      "issue": "Festival ArcTanGent",
+      "sources": [
+        "https://sonicblastfestival.com/sonicblast-in-conversation-with-madmess/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Trío de Oporto surgido en 2017 que explora el rock psicodélico pesado mediante largos desarrollos instrumentales. Entre sus trabajos figura Rebirth."
+      }
+    },
+    {
+      "id": "af-2b41779d4c7d4f3309db",
+      "name": "OKKULTIST",
+      "issue": "Dimmu Borgir",
+      "sources": [
+        "https://www.rastilhorecords.com/en/artists/-/okkultist-108/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación portuguesa de metal extremo que combina death metal y elementos de black metal."
+      }
+    },
+    {
+      "id": "af-155edb0c61220828f3d3",
+      "name": "ROSALIE CUNNINGHAM",
+      "issue": "Lucifer",
+      "sources": [
+        "https://rosaliecunningham.com/biography/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Cantante, compositora y multiinstrumentista británica que lideró Purson y formó parte de Ipso Facto. Inició su discografía en solitario en 2019, con una propuesta de rock psicodélico."
+      }
+    },
+    {
+      "id": "af-0634cc25528ee51c0139",
+      "name": "SIGNS OF THE SWARM",
+      "issue": "Avatar",
+      "sources": [
+        "https://www.centurymedia.com/artist/signs-of-the-swarm"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda de deathcore de Pittsburgh que combina voces extremas, riffs pesados y elementos industriales. Su discografía incluye Absolvere y Amongst the Low & Empty."
+      }
+    },
+    {
+      "id": "af-421e19194368c9378519",
+      "name": "THE FAMILY MEN",
+      "issue": "The Kelly Family",
+      "sources": [
+        "https://welfaresounds.com/collections/the-family-men"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Formación de Gotemburgo cuyas raíces en el garage punk evolucionaron hacia un sonido experimental que incorpora noise, electrónica e influencias industriales."
+      }
+    },
+    {
+      "id": "af-4f6b77c4112fca6aea4e",
+      "name": "THE GEMS",
+      "issue": "Recopilatorio de Aerosmith",
+      "sources": [
+        "https://label.napalmrecords.com/the-gems"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Trío sueco de hard rock integrado por antiguas componentes de Thundermother. Su primer álbum, Phoenix, apareció en 2024."
+      }
+    },
+    {
+      "id": "af-3b012026199503f209d0",
+      "name": "XERIA",
+      "issue": "Sello Art Gates Records",
+      "sources": [
+        "https://www.xeriaoficial.com/"
+      ],
+      "previous": {},
+      "corrected": {
+        "description": "Banda española de metal melódico con influencias del hard rock y una propuesta que combina riffs contundentes con voces melódicas."
+      }
+    }
+  ]
+}
