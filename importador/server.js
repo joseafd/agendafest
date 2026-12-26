@@ -317,9 +317,9 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   try {
     let directory;
     const snapshot = () => directory ??= readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
-    const { edition, spotifyPhotoReview, intakeReview, identities, quality } = await previewFestivalIntake(req.body?.url, {
+    const { edition, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
-      identityReview: candidate => reviewIntakeIdentities(candidate, snapshot()),
+      identityReview: (candidate, options) => reviewIntakeIdentities(candidate, snapshot(), options),
       qualityReview: (candidate, identities, photos) => reviewIntakeQuality(candidate, snapshot(), identities, photos),
       photoReview: candidate => reviewIntakePhotos(candidate, snapshot(), { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
     });
@@ -327,7 +327,7 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, quality, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
+    return res.json({ edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }

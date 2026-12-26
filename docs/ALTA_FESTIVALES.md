@@ -1,5 +1,9 @@
 # Alta y revisión de festivales
 
+## Contraste de cuentas oficiales en la revisión de Studio
+
+Cuando la aparición ya tiene una web oficial recogida en los datos, Studio intenta leer su HTML estático (hasta 12 dominios propios, 4 consultas paralelas y sin iniciar nuevas consultas tras 30 segundos). Exige identificación exacta en título o encabezado y acepta exclusivamente enlaces directos a artistas Spotify; no descarga música, no sigue enlaces salientes y no adivina dominios. La cuenta se acredita solo si un único ID de la web figura entre los resultados Spotify con nombre exacto, dentro del mismo presupuesto de consultas que las fotografías. Se mantienen los bloqueos, conflictos y ambigüedades. Un ID acreditado por web no garantiza que exista una ficha previa: solo se propone vincularla al directorio si el ID coincide o una única ficha histórica de Hellfest/Graspop corrobora la misma web/cuenta (máximo seis consultas adicionales a esas fichas, sin más consultas Spotify). Una cuenta sin imagen aporta enlace musical, no foto. Los resultados son temporales; esta comprobación no se ejecuta en monitores ni publica datos. Las webs dinámicas, inaccesibles, no registradas o no inequívocas quedan para revisión, no son ausencia confirmada de artista o fotografía.
+
 El alta no termina al leer el cartel. Debe comprobarse qué información recibe realmente el asistente en la plantilla común, con datos fechados y evidencia oficial. Una carencia deja la ficha en revisión; un dato no publicado no se inventa. No activar monitores ni promocionar a producción por realizar la auditoría.
 
 ## Control integrado de Studio (24/12/2026)

@@ -15,13 +15,13 @@ async function main() {
   const directory = readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
   const review = createSpotifyIntakeReviewer();
   const result = await previewFestivalIntake(url, { checkCompleteness: true,
-    identityReview: edition => reviewIntakeIdentities(edition, directory),
+    identityReview: (edition, options) => reviewIntakeIdentities(edition, directory, options),
     qualityReview: (edition, identities, photos) => reviewIntakeQuality(edition, directory, identities, photos),
     photoReview: edition => review(edition, directory, { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }) });
-  const { edition, intakeReview, identities, quality, spotifyPhotoReview } = result;
+  const { edition, intakeReview, identities, quality, spotifyPhotoReview, officialSiteReview } = result;
   console.log(JSON.stringify({ edition: edition.id, name: edition.name, dates: [edition.startDate, edition.endDate], reviewOnly: !!edition.reviewOnly,
     roster: intakeReview?.roster, news: { status: intakeReview?.news?.status, total: intakeReview?.news?.items?.length },
-    identity: identities?.counts ?? 'unavailable', quality: quality?.counts ?? 'unavailable', minimum: quality?.minimum,
+    identity: identities?.counts ?? 'unavailable', officialSites: officialSiteReview, websiteAccredited: identities?.websiteAccredited, quality: quality?.counts ?? 'unavailable', minimum: quality?.minimum,
     spotify: { configured: isSpotifyConfigured(), coverage: spotifyPhotoReview?.coverage, requests: spotifyPhotoReview?.requests,
       reused: spotifyPhotoReview?.reused, stopped: spotifyPhotoReview?.stopped, unavailable: spotifyPhotoReview?.unavailable ?? false } }, null, 2));
   if (!intakeReview?.roster || !spotifyPhotoReview?.coverage) process.exitCode = 1;

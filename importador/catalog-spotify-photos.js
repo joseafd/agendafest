@@ -1,5 +1,5 @@
-// Spotify is the first photo candidate at intake, not an artist identity
-// resolver. Keep the report separate from the published catalog and Studio.
+// Spotify proposals remain separate from the published catalog; a name alone
+// never establishes identity. An official website account can corroborate it.
 const { getSpotifyArtistById } = require('./spotify');
 const identity = import('../src/data/artistIdentity.mjs');
 
@@ -53,22 +53,26 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   const proofFor = await createIntakeEvidence(edition, directory);
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
-  const sourceIndex = new Map(), verified = new Map(), explicit = new Map();
+  const sourceIndex = new Map(), verified = new Map(), explicit = new Map(), websiteIds = new Map(), allOwners = new Map();
   const add = (map, key, value) => { if (key) map.set(key, [...(map.get(key) ?? []), value]); };
   for (const artist of directory) {
     for (const source of artist.sources ?? []) add(sourceIndex, announcedArtistKey(source.name, source.url), artist);
     add(verified, artist.verifiedSpotify, artist);
+    for (const id of new Set([artist.verifiedSpotify, spotifyArtistId(artist.fields?.spotifyUrl)])) add(allOwners, id, artist);
   }
   const aliases = artist => [artist.name, artist.fields?.displayName, ...(artist.sources ?? []).map(s => s.name)].filter(Boolean).map(normalizeArtistName);
   for (const artist of roster) {
     const id = spotifyArtistId(artist.profile?.spotifyUrl) || proofFor(artist)?.spotifyId;
     if (id) add(explicit, id, normalizeArtistName(artist.name));
+    for (const id of artist.officialSiteAccounts?.ids ?? []) add(websiteIds, id, normalizeArtistName(artist.name));
   }
+  const websites = new Map();
   const results = [], deadline = Date.now() + deadlineMs;
   let requests = 0, reused = 0, stopped = false;
   for (const artist of roster) {
     const url = artist.url ?? edition.posterLineup?.source;
     const item = { name: artist.name, url };
+    if (artist.officialSiteAccounts) websites.set(announcedArtistKey(artist.name, url), artist.officialSiteAccounts);
     const finish = (status, data = {}) => results.push({ ...item, status, ...data });
     const matches = [...new Set(sourceIndex.get(announcedArtistKey(artist.name, url)) ?? [])];
     const proof = proofFor(artist);
@@ -138,15 +142,40 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
             /^[A-Za-z0-9]{22}$/.test(candidate.id)).map(candidate => {
               const photos = selectPhotos(candidate, candidate.id);
               return [candidate.id, { name: candidate.name, spotifyUrl: `https://open.spotify.com/artist/${candidate.id}`,
-                hasPhoto: !!photos, ...(photos && { thumbnailUrl: photos.thumbnailUrl }) }];
+                hasPhoto: !!photos, ...(photos && { thumbnailUrl: photos.thumbnailUrl, imageUrl: photos.imageUrl }) }];
             })).values()]);
         } catch { result.searchState = 'unavailable'; stopped = true; continue; }
       }
       const candidates = suggestions.get(key);
+      const website = websites.get(announcedArtistKey(result.name, result.url));
+      const proven = candidates.filter(candidate => website?.ids.includes(spotifyArtistId(candidate.spotifyUrl)));
+      if (proven.length === 1) {
+        const candidate = proven[0], id = spotifyArtistId(candidate.spotifyUrl);
+        const owners = allOwners.get(id) ?? [];
+        const nominal = directory.filter(record => aliases(record).includes(key));
+        const possible = [...new Set([...owners, ...nominal])];
+        // Even a website match must not bypass existing locks or competing identities.
+        if (possible.some(record => record.fields?.imageUrl === null || record.locked?.includes('imageUrl'))) {
+          result.status = 'protected'; continue;
+        }
+        if (owners.length > 1 || owners.some(record => !aliases(record).includes(key)) ||
+            new Set([...(explicit.get(id) ?? []), ...(websiteIds.get(id) ?? [])]).size > 1 ||
+            possible.some(record => record.fields?.spotifyUrl === null || (record.locked?.includes('spotifyUrl') && !record.verifiedSpotify) ||
+              (record.verifiedSpotify && record.verifiedSpotify !== id) ||
+              (spotifyArtistId(record.fields?.spotifyUrl) && spotifyArtistId(record.fields.spotifyUrl) !== id))) {
+          result.status = 'identity-conflict'; continue;
+        }
+        result.status = candidate.hasPhoto ? 'spotify' : 'no-photo';
+        result.spotifyUrl = candidate.spotifyUrl;
+        result.websiteEvidence = website.url;
+        if (candidate.hasPhoto) Object.assign(result, { preferredPhoto: candidate.imageUrl, imageUrl: candidate.imageUrl, thumbnailUrl: candidate.thumbnailUrl });
+        continue;
+      }
       if (candidates.length) result.candidates = candidates.map(candidate => {
         const owners = verified.get(spotifyArtistId(candidate.spotifyUrl)) ?? [];
         const owner = owners.length === 1 && aliases(owners[0]).includes(key) ? owners[0] : undefined;
-        return { ...candidate, ...(owner && { existingVerifiedArtistId: owner.id }) };
+        const { imageUrl, ...preview } = candidate;
+        return { ...preview, ...(owner && { existingVerifiedArtistId: owner.id }) };
       });
       const photoCount = candidates.filter(candidate => candidate.hasPhoto).length;
       result.searchState = candidates.length > 1 ? 'ambiguous' : photoCount === 1 ? 'candidate-photo' : candidates.length ? 'no-photo' : 'no-match';

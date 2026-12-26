@@ -84,7 +84,7 @@ if (catalogForm) {
     clearPhotoReview();
     status.textContent = 'Consultando cartel, novedades y fotografías. Los carteles grandes pueden tardar varios minutos.';
     try {
-      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality } = await catalogRequest('preview', requestedUrl);
+      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = await catalogRequest('preview', requestedUrl);
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
@@ -110,10 +110,24 @@ if (catalogForm) {
             .map(issue => `${labels[issue.field] ?? issue.field}: ${issue.message} (${issue.origin}${issue.protected ? ', protegido' : ''})${issue.related?.length ? ' · ' + issue.related.map(a => a.name).join(', ') : ''}`).join(' / '));
         }
       }
+      if (officialSiteReview) appendText(intakeFields, `Webs oficiales: ${officialSiteReview.checked}/${officialSiteReview.eligible} consultadas, ${officialSiteReview.found} con enlaces a cuentas de artista, ${officialSiteReview.failed} no accesibles, ${officialSiteReview.deferred} pendientes.`);
       if (identities?.unavailable) appendText(intakeFields, 'Identidades: no se pudo comprobar el cartel contra el directorio. No se crean fichas por nombre.');
       else if (identities) {
         const c = identities.counts;
         appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
+        const websiteAccounts = identities.results.filter(row => row.websiteEvidence);
+        if (websiteAccounts.length) {
+          const item = appendText(intakeFields, `${websiteAccounts.length} cuentas Spotify contrastadas con la web oficial (no implica que haya ficha vinculada):`);
+          const detail = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = 'Ver cuentas y fuentes'; detail.append(summary, list); item.append(detail);
+          for (const row of websiteAccounts) {
+            const entry = appendText(list, `${row.name}: `);
+            for (const [source, label] of [[row.websiteEvidence.website, 'Web oficial'], [row.websiteEvidence.spotifyUrl, 'Spotify']]) {
+              const href = officialLink(source); if (!href) continue;
+              const link = document.createElement('a'); link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank'; link.textContent = label; entry.append(link, ' ');
+            }
+          }
+        }
         const corroborated = identities.results.filter(row => row.evidence);
         if (corroborated.length) {
           const item = appendText(intakeFields, 'Coincidencias contrastadas con fuentes independientes (sin guardar):');

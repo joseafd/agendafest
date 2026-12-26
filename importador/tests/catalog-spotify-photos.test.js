@@ -73,6 +73,83 @@ test('name search only proposes review links, even a unique exact name never att
   assert.equal(report.results[0].preferredPhoto, undefined);
 });
 
+test('official website artist account distinguishes a band from a solo artist, playlists and spoofed links', async () => {
+  const { load } = require('../html-reader');
+  const { reviewOfficialSites } = require('../intake-official-sites');
+  const lineup = [appearance('Alpha', undefined, { officialWebsite: 'https://alpha.example/' }),
+    appearance('Beta', undefined, { officialWebsite: 'https://beta.example/' })];
+  const pages = await reviewOfficialSites(lineup, async url => load(url.includes('alpha') ? `<title>Alpha | Official Website</title>
+    <a href="${spotify(a)}?si=test">Alpha</a><a href="https://open.spotify.com/intl-de/artist/${b}">Singer</a>
+    <a href="https://open.spotify.com/playlist/${c}">Playlist</a><iframe src="https://open.spotify.com.evil.example/artist/${c}"></iframe>` :
+    `<title>Another band</title><a href="${spotify(c)}">Wrong</a>`));
+  assert.deepEqual(pages.summary, { eligible: 2, checked: 2, failed: 0, found: 1, deferred: 0 });
+  assert.deepEqual(pages.artists[0].officialSiteAccounts.ids, [a, b]);
+  assert.equal(pages.artists[1].officialSiteAccounts, undefined);
+  const report = await reviewSpotifyPhotos(edition(pages.artists), [], { search: async name => name === 'Alpha' ?
+    [{ ...response(a), name }, { ...response(b), name: 'Singer' }, { ...response(c), name }] : [{ ...response(c), name }] });
+  assert.equal(report.requests, 2);
+  assert.equal(report.results[0].status, 'spotify');
+  assert.equal(report.results[0].websiteEvidence, 'https://alpha.example');
+  assert.equal(report.results[0].preferredPhoto, photo(640));
+  assert.equal(report.results[1].status, 'needs-identity');
+  assert.equal(lineup[0].officialSiteAccounts, undefined);
+});
+
+test('website evidence never chooses between two matching accounts or bypasses conflicts and locks', async () => {
+  const input = { ...appearance('Alpha'), officialSiteAccounts: { url: 'https://alpha.example', ids: [a, b] } };
+  const search = async () => [{ ...response(a), name: 'Alpha' }, { ...response(b), name: 'Alpha' }];
+  const ambiguous = await reviewSpotifyPhotos(edition([input]), [], { search });
+  assert.equal(ambiguous.results[0].searchState, 'ambiguous');
+  const unique = { ...input, officialSiteAccounts: { ...input.officialSiteAccounts, ids: [a] } };
+  const other = { ...artist('Alpha', b), sources: [] };
+  assert.equal((await reviewSpotifyPhotos(edition([unique]), [other], { search })).results[0].status, 'identity-conflict');
+  const locked = { ...artist('Alpha', undefined, { imageUrl: null }), sources: [] };
+  assert.equal((await reviewSpotifyPhotos(edition([unique]), [locked], { search })).results[0].status, 'protected');
+  const noPhoto = await reviewSpotifyPhotos(edition([unique]), [], { search: async () => [{ id: a, name: 'Alpha', images: [] }] });
+  assert.equal(noPhoto.results[0].status, 'no-photo');
+  assert.equal(noPhoto.results[0].spotifyUrl, spotify(a));
+});
+
+test('official website reviews are bounded and do not query shared domains', async () => {
+  const { reviewOfficialSites } = require('../intake-official-sites');
+  const roster = ['Alpha', 'Beta', 'Gamma', 'Delta'].map((name, i) => appearance(name, undefined,
+    { officialWebsite: i < 2 ? `https://label.example/${name}` : `https://${name.toLowerCase()}.example/` }));
+  const calls = [];
+  const result = await reviewOfficialSites(roster, async url => { calls.push(url); throw Error('unavailable'); }, { limit: 1 });
+  assert.deepEqual(calls, ['https://gamma.example']);
+  assert.deepEqual(result.summary, { eligible: 2, checked: 1, failed: 1, found: 0, deferred: 1 });
+});
+
+test('website Spotify confirmation reconciles a matching stored legacy ID, never a nominal match', async () => {
+  const { reviewIntakeIdentities } = require('../artist-directory');
+  const record = { ...artist('Alpha', undefined, { spotifyUrl: spotify(a) }), id: 'legacy', sources: [] };
+  const input = { ...appearance('Alpha', a), verifiedWebsiteAccount: 'https://alpha.example' };
+  assert.equal((await reviewIntakeIdentities(edition([appearance('Alpha', a)]), [record])).results[0].status, 'review');
+  const report = await reviewIntakeIdentities(edition([input]), [record]);
+  assert.equal(report.results[0].status, 'verified-spotify');
+  assert.equal(report.results[0].artistId, 'legacy');
+  assert.equal(report.websiteAccredited, 1);
+  const newArtist = await reviewIntakeIdentities(edition([input]), []);
+  assert.equal(newArtist.results[0].status, 'new');
+  assert.equal(newArtist.websiteAccredited, 1);
+});
+
+test('one historical official festival source can corroborate an otherwise empty directory identity', async () => {
+  const { reviewIntakeIdentities } = require('../artist-directory');
+  const { load } = require('../html-reader');
+  const priorUrl = 'https://hellfest.fr/artiste/alpha';
+  const record = { ...artist('Alpha'), id: 'legacy', sources: [{ name: 'Alpha', url: priorUrl }] };
+  const input = { ...appearance('Alpha', a), verifiedWebsiteAccount: 'https://alpha.example' };
+  const calls = [];
+  const getPage = async url => { calls.push(url); return load(`<div class="artist__head"><h1 class="artist__title">Alpha</h1></div><div class="artist__socials"><a title="Website" href="https://alpha.example/">Website</a></div>`); };
+  const report = await reviewIntakeIdentities(edition([input]), [record], { getPage });
+  assert.deepEqual(calls, [priorUrl]);
+  assert.equal(report.results[0].status, 'verified-spotify');
+  assert.equal(report.results[0].evidence.prior, priorUrl);
+  const mismatch = await reviewIntakeIdentities(edition([input]), [record], { getPage: async () => load(`<div class="artist__head"><h1 class="artist__title">Alpha</h1></div><div class="artist__socials"><a title="Website" href="https://another.example/">Website</a></div>`) });
+  assert.equal(mismatch.results[0].status, 'review');
+});
+
 test('nominal search prioritizes gaps and distinguishes ambiguity, absent artwork and pending budget', async () => {
   const lineup = edition([appearance('Existing', undefined, { thumbnailUrl: 'https://festival.example/existing.jpg' }),
     appearance('Multiple'), appearance('Without'), appearance('Not found')]);

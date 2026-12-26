@@ -13,6 +13,7 @@ const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } =
 
 const spanish = require('./catalog-spanish');
 const { isRockImperiumReviewUrl, reviewRockImperium } = require('./catalog-rock-imperium-review');
+const { reviewOfficialSites } = require('./intake-official-sites');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -251,23 +252,38 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
   } catch {
     // Keep an already verified roster even if its optional enrichment fails.
   }
-  const reviewEdition = roster ? { ...edition, lineupWatch: edition.posterLineup ? undefined : { artists: roster } } : edition;
+  const withRoster = artists => edition.posterLineup ? { ...edition, lineupWatch: undefined, posterLineup: { ...edition.posterLineup, artists } } : { ...edition, lineupWatch: { artists } };
+  let reviewEdition = roster ? withRoster(roster) : edition;
   let spotifyPhotoReview;
   let identities;
-  if (identityReview) {
-    try { identities = roster?.length ? await identityReview(reviewEdition) : { unavailable: true }; }
-    catch { identities = { unavailable: true }; }
-  }
+  let officialSiteReview;
   if (photoReview) {
-    try { spotifyPhotoReview = roster?.length ? await photoReview(reviewEdition) : { unavailable: true }; }
+    try {
+      if (roster?.length) {
+        const sites = await reviewOfficialSites(roster, page => getPage(page, download, 1024 * 1024));
+        if (sites.summary.eligible) officialSiteReview = sites.summary;
+        spotifyPhotoReview = await photoReview(withRoster(sites.artists));
+        const accepted = new Map((spotifyPhotoReview?.results ?? []).filter(row => row.websiteEvidence && row.spotifyUrl &&
+          ['spotify', 'no-photo'].includes(row.status)).map(row => [JSON.stringify([row.name, row.url]), row]));
+        const enriched = roster.map(artist => {
+          const row = accepted.get(JSON.stringify([artist.name, artist.url ?? edition.posterLineup?.source]));
+          return row ? { ...artist, profile: { ...artist.profile, spotifyUrl: row.spotifyUrl }, verifiedWebsiteAccount: row.websiteEvidence } : artist;
+        });
+        reviewEdition = withRoster(enriched);
+      } else spotifyPhotoReview = { unavailable: true };
+    }
     catch { spotifyPhotoReview = { unavailable: true }; }
+  }
+  if (identityReview) {
+    try { identities = roster?.length ? await identityReview(reviewEdition, { getPage: page => getPage(page, download, 1024 * 1024) }) : { unavailable: true }; }
+    catch { identities = { unavailable: true }; }
   }
   let quality;
   if (qualityReview) {
     try { quality = roster?.length ? await qualityReview(reviewEdition, identities, spotifyPhotoReview) : { unavailable: true }; }
     catch { quality = { unavailable: true }; }
   }
-  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
+  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(officialSiteReview && { officialSiteReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
     intakeReview: describeIntakeCoverage(edition, roster, news, spotifyPhotoReview),
   }) };
 }
