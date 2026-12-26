@@ -11,6 +11,14 @@ function safePhoto(value) {
   } catch { /* malformed or non-Spotify image */ }
 }
 
+function existingPhoto(value) {
+  if (typeof value !== 'string' || value.length > 2000) return;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password && !url.port) return url.href;
+  } catch { /* placeholders and invalid links are not photographs */ }
+}
+
 function selectPhotos(response, id) {
   if (response?.id !== id) return;
   const images = (Array.isArray(response.images) ? response.images : []).flatMap(image => {
@@ -26,7 +34,21 @@ function selectPhotos(response, id) {
   };
 }
 
-async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
+function photoCoverage(results) {
+  const rows = results.map(row => {
+    const existing = !!(row.fallbackPhoto || (row.status === 'protected' && row.preferredPhoto));
+    const category = row.status === 'identity-conflict' ? 'conflict' : row.status === 'protected' ? 'protected' : existing ? 'existing' :
+      row.status === 'spotify' ? 'accredited' : row.searchState === 'candidate-photo' ? 'candidate' :
+      row.searchState === 'ambiguous' ? 'ambiguous' : ['deferred', 'unavailable'].includes(row.status) || ['deferred', 'unavailable'].includes(row.searchState) || (row.status === 'needs-identity' && !row.searchState) ? 'pending' : 'missing';
+    return { ...row, existing, category };
+  });
+  const counts = Object.fromEntries(['existing', 'accredited', 'candidate', 'ambiguous', 'pending', 'missing', 'protected', 'conflict'].map(key => [key, rows.filter(row => row.category === key).length]));
+  const current = rows.filter(row => row.existing && row.category !== 'conflict').length;
+  return { rows, summary: { total: rows.length, current, accreditedNew: counts.accredited, candidateNew: counts.candidate,
+    protectedMissing: rows.filter(row => row.category === 'protected' && !row.existing).length, counts } };
+}
+
+async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, enabled = true, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const sourceIndex = new Map(), verified = new Map(), explicit = new Map();
@@ -57,7 +79,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const record = exact ?? byId;
     const fields = record?.fields ?? {};
     const locks = record?.locked ?? [];
-    if (fields.imageUrl === null || locks.includes('imageUrl')) { finish('protected', { ...(fields.imageUrl && { preferredPhoto: fields.imageUrl }) }); continue; }
+    if (fields.imageUrl === null || locks.includes('imageUrl')) { const photo = existingPhoto(fields.imageUrl); finish('protected', { ...(photo && { preferredPhoto: photo }) }); continue; }
     const verifiedId = record?.verifiedSpotify;
     if ((verifiedId && officialId && verifiedId !== officialId) ||
         (officialId && fields.spotifyUrl && spotifyArtistId(fields.spotifyUrl) && spotifyArtistId(fields.spotifyUrl) !== officialId) ||
@@ -67,9 +89,12 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     }
     // Unverified legacy links and name-only matches never create an association.
     const id = verifiedId || officialId;
-    const fallbackPhoto = fields.imageUrl && (!safePhoto(fields.imageUrl) || verifiedId) ? fields.imageUrl : artist.profile?.imageUrl ?? artist.profile?.thumbnailUrl;
+    const directoryPhoto = existingPhoto(fields.imageUrl);
+    const sourcePhoto = [artist.profile?.imageUrl, artist.profile?.thumbnailUrl].map(existingPhoto).find(photo => photo && (!safePhoto(photo) || officialId));
+    const fallbackPhoto = directoryPhoto && (!safePhoto(directoryPhoto) || verifiedId) ? directoryPhoto : sourcePhoto;
     const backup = fallbackPhoto ? { fallbackPhoto } : {};
     if (!id) { finish('needs-identity', backup); continue; }
+    if (!enabled) { finish('deferred', backup); continue; }
     if (!cache.has(id) && (stopped || requests >= limit || Date.now() >= deadline)) { finish('deferred', backup); continue; }
     if (cache.has(id)) reused++;
     else {
@@ -92,7 +117,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   }
   // Only after verified lookups, search unresolved names within the same
   // request budget. These are review links, never selected photographs.
-  if (search) {
+  if (enabled && search) {
     // Missing artwork first. A exhausted budget is not evidence that an artist
     // has no Spotify image. Count candidates separately from accredited photos.
     const unresolved = results.filter(result => result.status === 'needs-identity')
@@ -106,10 +131,11 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         try {
           const candidates = await search(result.name);
           suggestions.set(key, [...new Map(candidates.filter(candidate => normalizeArtistName(candidate?.name) === key &&
-            /^[A-Za-z0-9]{22}$/.test(candidate.id)).map(candidate => [candidate.id, {
-              name: candidate.name, spotifyUrl: `https://open.spotify.com/artist/${candidate.id}`,
-              hasPhoto: !!selectPhotos(candidate, candidate.id),
-            }])).values()]);
+            /^[A-Za-z0-9]{22}$/.test(candidate.id)).map(candidate => {
+              const photos = selectPhotos(candidate, candidate.id);
+              return [candidate.id, { name: candidate.name, spotifyUrl: `https://open.spotify.com/artist/${candidate.id}`,
+                hasPhoto: !!photos, ...(photos && { thumbnailUrl: photos.thumbnailUrl }) }];
+            })).values()]);
         } catch { result.searchState = 'unavailable'; stopped = true; continue; }
       }
       const candidates = suggestions.get(key);
@@ -122,7 +148,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   for (const result of results) counts[result.status] = (counts[result.status] ?? 0) + 1;
   const searchCounts = {};
   for (const result of results) if (result.searchState) searchCounts[result.searchState] = (searchCounts[result.searchState] ?? 0) + 1;
-  return { total: roster.length, requests, reused, stopped, counts, searchCounts, results };
+  const coverage = photoCoverage(results);
+  return { total: roster.length, requests, reused, stopped, counts, searchCounts, results: coverage.rows, coverage: coverage.summary, ...(!enabled && { notConfigured: true }) };
 }
 
 // Studio uses one bounded, in-memory review cache per edition. Unlike the
@@ -149,4 +176,4 @@ function createSpotifyIntakeReviewer({ now = Date.now, ttlMs = 15 * 60 * 1000, d
   };
 }
 
-module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer };
+module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage };

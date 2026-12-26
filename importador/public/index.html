@@ -322,6 +322,15 @@
       </details>
       <details id="catalogSpotifyReview" hidden>
         <summary>Revisar propuestas y excepciones de Spotify</summary>
+        <p id="catalogPhotoCoverage" role="status"></p>
+        <label for="catalogPhotoFilter">Mostrar fotografías</label>
+        <select id="catalogPhotoFilter">
+          <option value="exceptions">Solo propuestas y excepciones</option>
+          <option value="candidate">Candidatas por nombre</option>
+          <option value="pending">Consultas pendientes</option>
+          <option value="all">Todas las bandas</option>
+        </select>
+        <p id="catalogPhotoEmpty" hidden>No hay apariciones en esta vista.</p>
         <ul id="catalogSpotifyResults"></ul>
       </details>
       <button class="btn" type="button" id="catalogFollow" hidden>Publicar y seguir esta fuente</button>

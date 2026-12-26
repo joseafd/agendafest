@@ -7,12 +7,24 @@ if (catalogForm) {
   const query = catalogForm.querySelector('button[type="submit"]');
   const photoReview = document.getElementById('catalogSpotifyReview');
   const photoResults = document.getElementById('catalogSpotifyResults');
+  const photoCoverage = document.getElementById('catalogPhotoCoverage');
+  const photoFilter = document.getElementById('catalogPhotoFilter');
+  const photoEmpty = document.getElementById('catalogPhotoEmpty');
   const intakeReviewPanel = document.getElementById('catalogIntakeReview');
   const intakeFields = document.getElementById('catalogIntakeFields');
   const newsStatus = document.getElementById('catalogNewsStatus');
   const newsItems = document.getElementById('catalogNewsItems');
   const newsArchive = document.getElementById('catalogNewsArchive');
   let checkedSource = '';
+  function filterPhotoRows() {
+    let visible = 0;
+    for (const row of photoResults.children) {
+      row.hidden = photoFilter.value === 'all' ? false : photoFilter.value === 'exceptions' ? row.dataset.covered === 'yes' : row.dataset.category !== photoFilter.value;
+      if (!row.hidden) visible++;
+    }
+    photoEmpty.hidden = visible !== 0;
+  }
+  photoFilter.addEventListener('change', filterPhotoRows);
 
   async function catalogRequest(endpoint, value) {
     const response = await fetch('/api/catalog/' + endpoint, {
@@ -25,6 +37,7 @@ if (catalogForm) {
 
   function clearPhotoReview() {
     photoReview.hidden = true; photoResults.replaceChildren();
+    photoCoverage.textContent = ''; photoFilter.value = 'exceptions'; photoEmpty.hidden = true;
     intakeReviewPanel.hidden = true; intakeFields.replaceChildren(); newsItems.replaceChildren();
     newsStatus.textContent = ''; newsArchive.hidden = true; newsArchive.removeAttribute('href');
   }
@@ -76,6 +89,7 @@ if (catalogForm) {
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.name + ' · ' + edition.startDate + ' a ' + edition.endDate + ' · ' + place.join(', ') +
         ' · Género: ' + (edition.genres.join(', ') || 'sin clasificar') + (publishEnabled ? '' : '. Vista previa: la publicación desde Studio no está configurada.');
+      if (edition.reviewOnly) status.textContent += ' Piloto local: cartel contrastado con la copia revisada, datos de fichas de esa revisión. No se puede publicar desde esta consulta.';
       follow.hidden = !publishEnabled;
       renderIntakeReview(intakeReview);
       if (quality?.unavailable) appendText(intakeFields, 'Calidad de fichas: revisión no disponible. No se acredita la información.');
@@ -113,10 +127,12 @@ if (catalogForm) {
           }
         }
       }
-      if (spotifyPhotoReview?.notConfigured) status.textContent += ' Spotify no configurado; se conservan las fotos existentes.';
-      else if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
+      if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
       else if (spotifyPhotoReview) {
         const { total, counts, searchCounts = {} } = spotifyPhotoReview;
+        if (spotifyPhotoReview.notConfigured) status.textContent += ' Spotify no configurado; se revisan las fotos existentes sin consultas externas.';
+        const coverage = spotifyPhotoReview.coverage;
+        if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} apariciones con foto alternativa disponible; ${coverage.accreditedNew} nuevas propuestas por ID acreditado; ${coverage.candidateNew} candidatas nominales con foto; ${coverage.protectedMissing} ausencias protegidas. Cobertura potencial por ID: ${coverage.current + coverage.accreditedNew}/${coverage.total}. No equivale a carga efectiva ni a permiso de publicación.`;
         status.textContent += ` Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`;
         if (spotifyPhotoReview.stopped) status.textContent += ' Spotify ha interrumpido la consulta; los resultados válidos se conservan temporalmente.';
         status.textContent += ` Fotos Spotify (revisión local): ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`;
@@ -125,18 +141,20 @@ if (catalogForm) {
         const searchLabels = { 'candidate-photo': 'una coincidencia con foto', ambiguous: 'varias coincidencias', 'no-photo': 'coincidencia sin foto', 'no-match': 'sin coincidencia exacta', deferred: 'búsqueda pendiente', unavailable: 'búsqueda no disponible' };
         for (const result of spotifyPhotoReview.results) {
           const item = document.createElement('li');
+          item.dataset.category = result.category ?? 'pending';
+          item.dataset.covered = result.category === 'existing' || (result.category === 'protected' && result.existing) ? 'yes' : 'no';
           item.textContent = `${result.name}: ${labels[result.status] ?? 'pendiente'}${result.searchState ? ` · ${searchLabels[result.searchState]}` : ''}${result.fallbackPhoto ? ' · conserva foto alternativa' : ''}. `;
-          const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl}] : result.candidates ?? [];
+          const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl}] : result.candidates ?? [];
           for (const candidate of links) {
             if (!/^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/.test(candidate.spotifyUrl)) continue;
             const link = document.createElement('a');
             link.href = candidate.spotifyUrl;
             link.textContent = candidate.name + (result.spotifyUrl ? '' : candidate.hasPhoto ? ' (candidato con foto)' : ' (candidato sin foto)');
             link.target = '_blank'; link.rel = 'noopener noreferrer';
-            if (result.status === 'spotify' && result.thumbnailUrl) {
-              const src = officialLink(result.thumbnailUrl);
+            if (candidate.thumbnailUrl) {
+              const src = officialLink(candidate.thumbnailUrl);
               if (src && /(^|\.)(scdn\.co|spotifycdn\.com)$/.test(new URL(src).hostname)) {
-                const image = document.createElement('img'); image.src = src; image.alt = `Foto de ${result.name} en Spotify`;
+                const image = document.createElement('img'); image.src = src; image.alt = `${result.status === 'spotify' ? 'Foto' : 'Foto candidata por revisar'} de ${result.name} en Spotify`;
                 image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; image.style.maxWidth = '80px'; image.style.height = 'auto';
                 link.prepend(image, ' ');
               }
@@ -146,6 +164,7 @@ if (catalogForm) {
           photoResults.append(item);
         }
         photoReview.hidden = !spotifyPhotoReview.results.length;
+        photoReview.open = true; filterPhotoRows();
       }
     } catch (error) { status.textContent = error.message; }
     finally { query.disabled = false; url.disabled = false; }

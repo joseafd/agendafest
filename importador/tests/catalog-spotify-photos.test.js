@@ -68,7 +68,7 @@ test('name search only proposes review links, even a unique exact name never att
     search: async () => [{ id: a, name: 'Alpha', images: response(a).images }, { id: b, name: 'Not Alpha' }],
   });
   assert.equal(report.results[0].status, 'needs-identity');
-  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a), hasPhoto: true }]);
+  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a), hasPhoto: true, thumbnailUrl: photo(300) }]);
   assert.equal(report.results[0].searchState, 'candidate-photo');
   assert.equal(report.results[0].preferredPhoto, undefined);
 });
@@ -135,4 +135,68 @@ test('real API functions use fixed HTTPS endpoints, independently of mock AI mod
   assert.equal(urls[0], `https://api.spotify.com/v1/artists/${a}`);
   assert.equal(new URL(urls[1]).searchParams.get('q'), 'Alpha & Beta');
   await assert.rejects(getSpotifyArtistById('../other', deps), /ID de Spotify/);
+});
+
+test('photo coverage distinguishes existing, accredited gaps, name candidates, protected and conflicts without double-counting', async () => {
+  const lineup = edition([appearance('Existing', a, { imageUrl: 'https://festival.example/a.jpg' }), appearance('Accredited', b),
+    appearance('Nominal'), appearance('Protected'), appearance('Unknown')]);
+  const protectedRecord = artist('Protected', undefined, { imageUrl: null });
+  const report = await reviewSpotifyPhotos(lineup, [protectedRecord], { lookup: async id => response(id),
+    search: async name => name === 'Nominal' ? [{ ...response(c), name }] : [] });
+  assert.equal(report.coverage.current, 1);
+  assert.equal(report.coverage.accreditedNew, 1);
+  assert.equal(report.coverage.candidateNew, 1);
+  assert.equal(report.coverage.protectedMissing, 1);
+  assert.equal(report.coverage.counts.missing, 1);
+  assert.equal(Object.values(report.coverage.counts).reduce((total, n) => total + n, 0), 5);
+  assert.equal(report.results[2].preferredPhoto, undefined);
+});
+
+test('Studio still reports existing photos and pending gaps with no Spotify credentials', async () => {
+  const lineup = edition([appearance('Existing', a, { imageUrl: 'https://festival.example/a.jpg' }), appearance('Pending', b), appearance('NoId')]);
+  const report = await reviewSpotifyPhotos(lineup, [], { enabled: false, lookup: async () => assert.fail('Unexpected lookup'), search: async () => assert.fail('Unexpected search') });
+  assert.equal(report.notConfigured, true);
+  assert.equal(report.requests, 0);
+  assert.equal(report.coverage.current, 1);
+  assert.equal(report.coverage.counts.pending, 2);
+});
+
+test('invalid placeholders and non-accredited Spotify artwork do not count as available photos', async () => {
+  const report = await reviewSpotifyPhotos(edition([appearance('Placeholder'), appearance('Unverified', undefined, { imageUrl: photo(300) }), appearance('Protected')]),
+    [artist('Placeholder', undefined, { imageUrl: '124' }), artist('Protected', undefined, { imageUrl: '124' }, ['imageUrl'])], { enabled: false });
+  assert.equal(report.coverage.current, 0);
+  assert.equal(report.coverage.counts.pending, 2);
+  assert.equal(report.coverage.protectedMissing, 1);
+});
+
+test('Studio photo panel shows only review tasks by default, allows all rows and renders a linked candidate thumbnail', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+  const script = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8');
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'http://127.0.0.1:3030/' });
+  try {
+    const report = await reviewSpotifyPhotos(edition([appearance('Existing', a, { imageUrl: 'https://festival.example/a.jpg' }), appearance('Candidate')]), [],
+      { lookup: async id => response(id), search: async name => [{ ...response(b), name }] });
+    dom.window.fetch = async endpoint => endpoint === '/api/catalog/preview' ? { ok: true, json: async () => ({
+      edition: { name: 'Festival', source: 'https://festival.example/', startDate: '2027-07-01', endDate: '2027-07-04', country: 'ES', genres: ['metal'], reviewOnly: true },
+      publishEnabled: false, spotifyPhotoReview: report }) } : { ok: false, status: 503 };
+    dom.window.eval(script);
+    const doc = dom.window.document;
+    doc.getElementById('catalogUrl').value = 'https://festival.example/';
+    doc.getElementById('catalogForm').dispatchEvent(new dom.window.Event('submit', { cancelable: true }));
+    await new Promise(resolve => setImmediate(resolve));
+    const rows = [...doc.querySelectorAll('#catalogSpotifyResults > li')];
+    assert.equal(rows.length, 2);
+    assert.equal(rows[0].hidden, true);
+    assert.equal(rows[1].hidden, false);
+    assert.equal(rows[1].querySelector('a').href, spotify(b));
+    assert.equal(rows[1].querySelector('img').src, photo(300));
+    assert.match(doc.getElementById('catalogPhotoCoverage').textContent, /1\/2/);
+    assert.equal(doc.getElementById('catalogFollow').hidden, true);
+    const filter = doc.getElementById('catalogPhotoFilter');
+    filter.value = 'all'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.ok(rows.every(row => !row.hidden));
+  } finally { dom.window.close(); }
 });

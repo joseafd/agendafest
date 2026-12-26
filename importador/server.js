@@ -19,6 +19,7 @@ const {
 
 const { scrapeFestival } = require('./scraper');
 const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
+const { isRockImperiumReviewUrl } = require('./catalog-rock-imperium-review');
 const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
 const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
@@ -320,20 +321,20 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       checkCompleteness: true,
       identityReview: candidate => reviewIntakeIdentities(candidate, snapshot()),
       qualityReview: (candidate, identities) => reviewIntakeQuality(candidate, snapshot(), identities),
-      photoReview: isSpotifyConfigured() ? candidate => reviewIntakePhotos(candidate,
-        snapshot(), { search: findSpotifyArtistCandidates }) : undefined,
+      photoReview: candidate => reviewIntakePhotos(candidate, snapshot(), { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, quality, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
+    return res.json({ edition, intakeReview, identities, quality, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }
 });
 
 app.post('/api/catalog/follow', requireAuth, async (req, res) => {
+  if (isRockImperiumReviewUrl(req.body?.url)) return res.status(422).json({ error: 'Rock Imperium 2027 está en revisión local. No se puede publicar ni activar seguimiento desde esta prueba.' });
   if (!PUBLISH_ENABLED) {
     return res.status(503).json({ error: 'La publicación automática del catálogo no está configurada en Studio.' });
   }

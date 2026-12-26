@@ -12,6 +12,7 @@ const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdit
 const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
 const spanish = require('./catalog-spanish');
+const { isRockImperiumReviewUrl, reviewRockImperium } = require('./catalog-rock-imperium-review');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -228,7 +229,8 @@ async function discoverFestival(url, { download = secureDownload } = {}) {
 // Studio only: extend the existing one-URL intake with a photo proposal.
 // The published-state workflow deliberately does not call this function.
 async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, qualityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
-  const { edition, home } = await describeFestival(url, download);
+  sourceProfile(url); // Apply the same URL security checks to the review pilot.
+  const { edition, home } = isRockImperiumReviewUrl(url) ? await reviewRockImperium({ download, getPage: page => getPage(page, download) }) : await describeFestival(url, download);
   if ((!photoReview && !identityReview && !qualityReview && !checkCompleteness) || edition.endDate < today) return { edition };
   const news = checkCompleteness ? await reviewFestivalNews(edition, home, today, page => getPage(page, download)) : undefined;
   let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;

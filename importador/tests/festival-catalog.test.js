@@ -13,6 +13,7 @@ const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');
 const { urls: wackenUrls, concertsUrl: wackenConcerts, readAnnouncement: readWackenAnnouncement, replayWacken } = require('../wacken-pilot');
 const { newsUrl: wackenNewsUrl } = require('../catalog-wacken');
+const rockPilot = require('../catalog-rock-imperium-review');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
@@ -23,6 +24,21 @@ const graspopLineup = graspop + '/line-up/list';
 const graspopPoster = graspop + '/line-up/poster';
 const today = '2026-12-08';
 const page = html => ({ body: Buffer.from(html), contentType: 'text/html; charset=utf-8', statusCode: 200 });
+
+test('Rock Imperium pilot verifies official announcement and exact reviewed image, preserving 33 day assignments without hours', async () => {
+  const { createHash } = require('node:crypto');
+  const poster = { contentType: 'image/jpeg', statusCode: 200, body: Buffer.from('ffd8ff000000000000000000', 'hex') };
+  const expectedHash = createHash('sha256').update(poster.body).digest('hex');
+  const getPage = async url => load(url === rockPilot.source ? '<title>Rock Imperium Festival 2027</title>' : '<p>Rock Imperium Festival 2027 presenta su cartel completo, del 1 al 4 de julio en el Parque El Batel de Cartagena.</p>');
+  const download = async (url, max, redirects, origin) => { assert.equal(url, 'https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg'); assert.equal(origin, 'https://www.madnesslive.es'); return poster; };
+  const { edition } = await rockPilot.reviewRockImperium({ getPage, download, expectedHash });
+  assert.equal(edition.reviewOnly, true);
+  assert.equal(edition.posterLineup.artists.length, 33);
+  assert.deepEqual([1, 2, 3, 4].map(day => edition.posterLineup.artists.filter(a => a.programme.date === `2027-07-0${day}`).length), [4, 10, 10, 9]);
+  assert.ok(edition.posterLineup.artists.every(a => !a.programme.stage && !a.programme.startTime));
+  await assert.rejects(rockPilot.reviewRockImperium({ getPage, download }), /no coincide byte a byte/);
+  await assert.rejects(rockPilot.reviewRockImperium({ getPage: async () => load('<title>2027</title><p>Otro evento</p>'), download, expectedHash }), /no confirma/);
+});
 const exampleArtists = [['alpha', 'Alpha'], ['beta', 'Béta'], ['gamma', 'Gamma'], ['delta', 'Delta']];
 const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => page(
   '<div class="device-content"><div class="subtitle">hellfest ' + year + '</div></div>' +
