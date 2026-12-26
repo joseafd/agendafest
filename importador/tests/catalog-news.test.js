@@ -11,6 +11,24 @@ const today = '2026-12-18';
 const checkedAt = '2026-12-18T10:00:00.000Z';
 const edition = (festivalId, source) => ({ id: `${festivalId}-2027`, festivalId, endDate: '2027-07-01', source });
 
+test('Rock Imperium reads official WordPress category cards without main, dates and 1x images', async () => {
+  const source = edition('rock-imperium', 'https://www.rockimperiumfestival.es/es/');
+  const archive = 'https://www.rockimperiumfestival.es/es/category/noticias/';
+  assert.equal(await findNewsArchive(null, source), archive);
+  const card = (slug, date, href = `/es/${slug}/`, image = `/wp-content/uploads/${slug}-625x352.jpg`) => `<article class="post type-post status-publish category-noticias">
+    <div class="blog-media"><a href="${href}"><img srcset="${image} 1x, /wp-content/uploads/${slug}-1250x704.jpg 2x"></a></div>
+    <div class="blog-content"><h2 class="entry-title"><a href="${href}" rel="bookmark">${slug}</a></h2>
+    <div class="entry-meta"><a href="/es/2026/12/01/"><time class="entry-date" datetime="${date}">Fecha</time></a><a href="${archive}">Noticias</a></div></div></article>`;
+  const html = [card('old', '2026-11-26T12:06:15+00:00'), card('new', '2026-12-17T19:00:32+00:00'), card('middle', '2026-12-01T20:16:53+00:00'),
+    card('future', '2027-01-01'), card('undated', ''), card('external', '2026-12-18', 'https://foreign.example/es/external/'),
+    card('archive-link', '2026-12-18', '/es/category/other/'), card('new', '2026-12-17'), card('older', '2026-11-13')].join('');
+  const result = await reviewFestivalNews(source, null, today, async url => { assert.equal(url, archive); return load(html); });
+  assert.equal(result.status, 'complete');
+  assert.deepEqual(result.items.map(item => [item.title, item.date, item.image]), ['new', 'middle', 'old'].map((slug, index) => [slug, ['2026-12-17', '2026-12-01', '2026-11-26'][index], `https://www.rockimperiumfestival.es/wp-content/uploads/${slug}-625x352.jpg`]));
+  const badPhoto = await readNewsArchive(load(card('bad-photo', '2026-12-17', '/es/bad-photo/', 'https://foreign.example/image.jpg')), source, archive, today);
+  assert.equal(badPhoto[0].image, undefined);
+});
+
 test('Studio reports complete, partial, missing archive and network failure distinctly', async () => {
   const source = edition('auto-new', 'https://new.example/');
   const home = load('<nav><a href="/news/">News</a></nav>');
