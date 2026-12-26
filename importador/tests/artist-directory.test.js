@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('../artist-directory');
 const { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality } = require('../artist-quality');
+const { reviewSpotifyPhotos } = require('../catalog-spotify-photos');
 
 const url = 'https://festival.example/artist/alpha';
 const original = {
@@ -12,6 +13,70 @@ const original = {
   fields: { instagramUrl: 'https://instagram.com/alpha', spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012' },
   locked: ['spotifyUrl'], verifiedSpotify: '1234567890123456789012',
 };
+
+test('reviewed Rock Imperium evidence reuses only the confirmed directory identities and photos, without writing', async () => {
+  const { rockImperium: pilot } = require('../../src/data/testPilots2027.json');
+  const directory = [
+    ['Marilyn Manson', 'af-bb27c7d7af28c62c5403', '2VYQTNDsvvKN9wmU5W7xpj', 'https://www.graspop.be/en/bands/marilyn-manson'],
+    ['Igorrr', 'af-da22cea2aafa96348cff', '2p2uE4i92Dn4DkThfoKIB9', 'https://www.graspop.be/en/bands/igorrr', 'https://igorrr.com/'],
+    ['Cryptopsy', 'af-402496cf9e4e7d658634', '29PgYwTelpNl6370XLqFtN', 'https://hellfest.fr/artiste/cryptopsy'],
+    ['Overkill', 'af-eb22854d5479ae52d5b1', '0NmYchKQ8JIR9QHYJA0FRe', 'https://hellfest.fr/artiste/overkill'],
+    ['Calva Louise', 'af-2eed203f2c57cf7c5836', '02nZLQtQ4vL5iHyp6atBrh', 'https://www.graspop.be/en/bands/calva-louise', 'https://calvalouise.com/'],
+    ['Helloween', 'af-021f7035ef58ff64da1e', '4pQN0GB0fNEEOfQCaWotsY', 'https://www.graspop.be/en/bands/helloween', 'https://www.helloween.org/'],
+  ].map(([name, id, verifiedSpotify, url, officialWebsite]) => ({ name, id, verifiedSpotify, sources: [{ name, url }], fields: { spotifyUrl: `https://open.spotify.com/artist/${verifiedSpotify}`, ...(officialWebsite && { officialWebsite }) }, locked: [] }));
+  directory.push({ name: 'Evanescence', id: 'af-33333333333333333333', sources: [], fields: {}, locked: [] });
+  const before = JSON.stringify(directory);
+  const edition = { id: 'rock-imperium-2027', reviewOnly: true, posterLineup: { source: pilot.poster, artists: pilot.artists.map(row => ({ name: row.name, programme: { date: row.date }, profile: { genre: 'Metal' } })) } };
+  const identities = await reviewIntakeIdentities(edition, directory);
+  assert.deepEqual(identities.results.filter(row => row.status === 'verified-spotify').map(row => row.name), ['Marilyn Manson', 'Igorrr', 'Cryptopsy', 'Overkill', 'Calva Louise', 'Helloween']);
+  assert.equal(identities.results.find(row => row.name === 'Evanescence').status, 'review');
+  const requested = [];
+  const photos = await reviewSpotifyPhotos(edition, directory, { lookup: async id => { requested.push(id); return { id, images: [{ url: 'https://i.scdn.co/image/test', width: 640, height: 640 }] }; } });
+  assert.equal(requested.length, 6);
+  const quality = await reviewIntakeQuality(edition, directory, identities, photos);
+  assert.equal(quality.minimum.identity, 6);
+  assert.equal(quality.minimum.genre, 33);
+  assert.equal(quality.minimum.complete, 6);
+  const changed = structuredClone(edition); changed.posterLineup.artists[0].programme.date = '2027-07-02';
+  assert.equal((await reviewIntakeIdentities(changed, directory)).results[0].status, 'review');
+  assert.equal((await reviewIntakeIdentities({ ...edition, reviewOnly: false }, directory)).counts['verified-spotify'], 0);
+  assert.equal(JSON.stringify(directory), before);
+});
+
+test('intake minimum excludes nominal photos and treats biography and origin as complementary', async () => {
+  const a = { name: 'Alpha', url, profile: { genre: 'Metal', youtubeUrl: 'https://www.youtube.com/watch?v=abc' } };
+  const b = { name: 'Unknown', url: 'https://festival.example/artist/unknown', profile: { genre: 'Rock' } };
+  const edition = { lineupWatch: { artists: [a, b] } };
+  const identities = await reviewIntakeIdentities(edition, [original]);
+  const photos = { results: [{ name: a.name, url, category: 'accredited', status: 'spotify', spotifyUrl: original.fields.spotifyUrl }, { name: b.name, url: b.url, category: 'candidate', status: 'needs-identity' }] };
+  const quality = await reviewIntakeQuality(edition, [original], identities, photos);
+  assert.deepEqual(quality.minimum, { identity: 1, artwork: 1, genre: 2, music: 1, complete: 1 });
+  assert.equal(quality.results[0].status, 'pending');
+});
+
+test('intake reuses a Spotify identity only after two unique exact official accounts corroborate it', async () => {
+  const record = { ...original, fields: { ...original.fields, facebookUrl: 'https://facebook.com/alpha-band' } };
+  const artist = { name: 'Alpha', url: 'https://new.example/alpha', profile: { instagramUrl: 'https://www.instagram.com/alpha/', facebookUrl: 'https://www.facebook.com/alpha-band/' } };
+  const edition = { lineupWatch: { artists: [artist] } };
+  const report = await reviewIntakeIdentities(edition, [record]);
+  assert.equal(report.results[0].status, 'verified-spotify');
+  assert.equal(report.results[0].artistId, record.id);
+  const photos = await reviewSpotifyPhotos(edition, [record], { lookup: async id => ({ id, images: [{ url: 'https://i.scdn.co/image/test', width: 640, height: 640 }] }) });
+  assert.equal(photos.results[0].status, 'spotify');
+  const one = { lineupWatch: { artists: [{ ...artist, profile: { instagramUrl: artist.profile.instagramUrl } }] } };
+  assert.equal((await reviewIntakeIdentities(one, [record])).results[0].status, 'review');
+  const duplicate = { ...record, id: 'af-22222222222222222222', name: 'Other', verifiedSpotify: undefined };
+  assert.equal((await reviewIntakeIdentities(edition, [record, duplicate])).results[0].status, 'review');
+  const reused = { lineupWatch: { artists: [artist, { ...artist, name: 'Other', url: 'https://new.example/other' }] } };
+  assert.equal((await reviewIntakeIdentities(reused, [record])).results[0].status, 'review');
+  const conflicting = { ...record, fields: { ...record.fields, tiktokUrl: 'https://www.tiktok.com/@alpha' } };
+  const wrong = { lineupWatch: { artists: [{ ...artist, profile: { ...artist.profile, tiktokUrl: 'https://www.tiktok.com/@different' } }] } };
+  assert.equal((await reviewIntakeIdentities(wrong, [conflicting])).results[0].status, 'review');
+  const proposal = await reviewSpotifyPhotos(one, [record], { search: async () => [{ id: record.verifiedSpotify, name: 'Alpha', images: [] }] });
+  assert.equal(proposal.results[0].status, 'needs-identity');
+  assert.equal(proposal.results[0].candidates[0].existingVerifiedArtistId, record.id);
+  assert.equal(proposal.results[0].preferredPhoto, undefined);
+});
 
 async function fixture(t) {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'af-artist-directory-'));

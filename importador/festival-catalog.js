@@ -258,14 +258,14 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
     try { identities = roster?.length ? await identityReview(reviewEdition) : { unavailable: true }; }
     catch { identities = { unavailable: true }; }
   }
-  let quality;
-  if (qualityReview) {
-    try { quality = roster?.length ? await qualityReview(reviewEdition, identities) : { unavailable: true }; }
-    catch { quality = { unavailable: true }; }
-  }
   if (photoReview) {
     try { spotifyPhotoReview = roster?.length ? await photoReview(reviewEdition) : { unavailable: true }; }
     catch { spotifyPhotoReview = { unavailable: true }; }
+  }
+  let quality;
+  if (qualityReview) {
+    try { quality = roster?.length ? await qualityReview(reviewEdition, identities, spotifyPhotoReview) : { unavailable: true }; }
+    catch { quality = { unavailable: true }; }
   }
   return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
     intakeReview: describeIntakeCoverage(edition, roster, news, spotifyPhotoReview),

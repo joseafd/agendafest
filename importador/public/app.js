@@ -96,6 +96,10 @@ if (catalogForm) {
       else if (quality) {
         const c = quality.counts;
         const item = appendText(intakeFields, `Calidad de fichas: ${c.error} con errores, ${c.review} con advertencias, ${c.pending} solo pendientes y ${c.clear} sin alertas de este control. No equivale a verificación factual.`);
+        if (quality.minimum) {
+          const m = quality.minimum;
+          appendText(intakeFields, `Mínimos prioritarios: ${m.identity}/${quality.total} identidades acreditadas en el directorio, ${m.artwork} fotos/logos disponibles o propuestos por ID, ${m.genre} géneros, ${m.music} enlaces musicales; ${m.complete} con los cuatro. Biografía y origen son complementarios.`);
+        }
         const labels = { description: 'Biografía', country: 'Origen', genre: 'Género', imageUrl: 'Foto', spotifyUrl: 'Spotify', logoUrl: 'Logo', officialWebsite: 'Web oficial' };
         for (const [level, title] of [['error', 'Errores'], ['review', 'Revisión'], ['pending', 'Datos pendientes']]) {
           const rows = quality.results.filter(row => row.issues.some(issue => issue.severity === level));
@@ -110,6 +114,19 @@ if (catalogForm) {
       else if (identities) {
         const c = identities.counts;
         appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
+        const corroborated = identities.results.filter(row => row.evidence);
+        if (corroborated.length) {
+          const item = appendText(intakeFields, 'Coincidencias contrastadas con fuentes independientes (sin guardar):');
+          const detail = document.createElement('details'), summary = document.createElement('summary'), list = document.createElement('ul');
+          summary.textContent = `${corroborated.length} identidades acreditadas`; detail.append(summary, list); item.append(detail);
+          for (const row of corroborated) {
+            const entry = appendText(list, `${row.name}: ${row.evidence.reason} `);
+            for (const source of [row.evidence.prior, row.evidence.witness, row.evidence.extra]) {
+              const href = officialLink(source); if (!href) continue;
+              const link = document.createElement('a'); link.href = href; link.rel = 'noopener noreferrer'; link.target = '_blank'; link.textContent = new URL(href).hostname; entry.append(link, ' ');
+            }
+          }
+        }
         const pending = identities.results.filter(row => row.status === 'review' || row.status === 'conflict');
         if (pending.length) {
           const item = appendText(intakeFields, 'No crear otra ficha sin resolver las coincidencias.');
@@ -149,7 +166,7 @@ if (catalogForm) {
             if (!/^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/.test(candidate.spotifyUrl)) continue;
             const link = document.createElement('a');
             link.href = candidate.spotifyUrl;
-            link.textContent = candidate.name + (result.spotifyUrl ? '' : candidate.hasPhoto ? ' (candidato con foto)' : ' (candidato sin foto)');
+            link.textContent = candidate.name + (result.spotifyUrl ? '' : candidate.hasPhoto ? ' (candidato con foto)' : ' (candidato sin foto)') + (candidate.existingVerifiedArtistId ? ' · ID acreditado en el directorio; confirmar esta aparición' : '');
             link.target = '_blank'; link.rel = 'noopener noreferrer';
             if (candidate.thumbnailUrl) {
               const src = officialLink(candidate.thumbnailUrl);

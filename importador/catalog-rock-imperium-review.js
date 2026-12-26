@@ -10,6 +10,29 @@ const announcement = source + 'rock-imperium-festival-2027-cierra-su-cartel-y-an
 // Official poster bytes downloaded on 2026-12-27 and visually checked against the reviewed archive.
 const reviewedHash = '38b778e61314c02809181c91127b6dc6d69cba8708ebbdca85be921e16131762';
 
+// Reviewed exceptions, not name matches. Both appearances were compared on the
+// cited official sources: distinctive album titles (Manson), the same two
+// musicians (Overkill), or the band's own dated tour listing (Helloween).
+// Require the original directory ID and its previously accredited Spotify ID.
+const corroborated = {
+  'Marilyn Manson': { artistId: 'af-bb27c7d7af28c62c5403', spotifyId: '2VYQTNDsvvKN9wmU5W7xpj', prior: 'https://www.graspop.be/en/bands/marilyn-manson', witness: 'https://www.rockimperiumfestival.es/en/bandas/marilyn-manson-2/', reason: 'Coinciden los álbumes Antichrist Superstar, Mechanical Animals y Holy Wood.' },
+  Igorrr: { artistId: 'af-da22cea2aafa96348cff', spotifyId: '2p2uE4i92Dn4DkThfoKIB9', prior: 'https://www.graspop.be/en/bands/igorrr', witness: 'https://www.rockimperiumfestival.es/es/bandas/igorrr/', extra: 'https://igorrr.com/', website: 'https://igorrr.com/', reason: 'Coinciden el músico Gautier Serre y Spirituality & Distortion con su web oficial.' },
+  Cryptopsy: { artistId: 'af-402496cf9e4e7d658634', spotifyId: '29PgYwTelpNl6370XLqFtN', prior: 'https://hellfest.fr/artiste/cryptopsy', witness: 'https://www.rockimperiumfestival.es/es/bandas/cryptopsy/', extra: 'https://www.season-of-mist.com/bands/cryptopsy/', reason: 'Coinciden el batería Flo Mounier y An Insatiable Violence con el sello; Hellfest confirma origen y género.' },
+  Overkill: { artistId: 'af-eb22854d5479ae52d5b1', spotifyId: '0NmYchKQ8JIR9QHYJA0FRe', prior: 'https://hellfest.fr/artiste/overkill', witness: 'https://www.rockimperiumfestival.es/es/bandas/overkill/', reason: 'Coinciden Bobby Ellsworth y D. D. Verni.' },
+  'Calva Louise': { artistId: 'af-2eed203f2c57cf7c5836', spotifyId: '02nZLQtQ4vL5iHyp6atBrh', prior: 'https://www.graspop.be/en/bands/calva-louise', witness: 'https://www.rockimperiumfestival.es/en/bandas/calva-louise-2/', extra: 'https://calvalouise.myshopify.com/pages/bio', website: 'https://calvalouise.com/', reason: 'Coinciden Jess Allanic, Alizon, Ben Parker y Edge of the Abyss con la biografía oficial.' },
+  Helloween: { artistId: 'af-021f7035ef58ff64da1e', spotifyId: '4pQN0GB0fNEEOfQCaWotsY', prior: 'https://www.graspop.be/en/bands/helloween', witness: 'https://www.helloween.org/', reason: 'La web oficial de la banda confirma el 4 de julio de 2027 en Rock Imperium.', website: 'https://www.helloween.org/' },
+};
+
+function reviewedIdentity(edition, appearance, directory) {
+  if (!edition.reviewOnly || edition.id !== 'rock-imperium-2027' || edition.posterLineup?.source !== reviewed.poster) return;
+  const proof = Object.hasOwn(corroborated, appearance.name) && corroborated[appearance.name];
+  if (!proof || appearance.url && appearance.url !== reviewed.poster || !reviewed.artists.some(row => row.name === appearance.name && row.date === appearance.programme?.date)) return;
+  const owners = directory.filter(row => row.verifiedSpotify === proof.spotifyId);
+  if (owners.length !== 1 || owners[0].id !== proof.artistId || !owners[0].sources?.some(row => row.url === proof.prior) ||
+      (proof.website && owners[0].fields?.officialWebsite !== proof.website)) return;
+  return proof;
+}
+
 function isRockImperiumReviewUrl(value) {
   try {
     const url = new URL(value);
@@ -44,4 +67,4 @@ async function reviewRockImperium({ getPage, download, expectedHash = reviewedHa
     posterLineup: { source: reviewed.poster, reviewedOn: reviewed.reviewedOn, artists } } };
 }
 
-module.exports = { source, announcement, reviewedHash, isRockImperiumReviewUrl, verifyReviewedPoster, reviewRockImperium };
+module.exports = { source, announcement, reviewedHash, isRockImperiumReviewUrl, verifyReviewedPoster, reviewRockImperium, reviewedIdentity };

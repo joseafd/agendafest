@@ -16,12 +16,12 @@ async function main() {
   const review = createSpotifyIntakeReviewer();
   const result = await previewFestivalIntake(url, { checkCompleteness: true,
     identityReview: edition => reviewIntakeIdentities(edition, directory),
-    qualityReview: (edition, identities) => reviewIntakeQuality(edition, directory, identities),
+    qualityReview: (edition, identities, photos) => reviewIntakeQuality(edition, directory, identities, photos),
     photoReview: edition => review(edition, directory, { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }) });
   const { edition, intakeReview, identities, quality, spotifyPhotoReview } = result;
   console.log(JSON.stringify({ edition: edition.id, name: edition.name, dates: [edition.startDate, edition.endDate], reviewOnly: !!edition.reviewOnly,
     roster: intakeReview?.roster, news: { status: intakeReview?.news?.status, total: intakeReview?.news?.items?.length },
-    identity: identities?.counts ?? 'unavailable', quality: quality?.counts ?? 'unavailable',
+    identity: identities?.counts ?? 'unavailable', quality: quality?.counts ?? 'unavailable', minimum: quality?.minimum,
     spotify: { configured: isSpotifyConfigured(), coverage: spotifyPhotoReview?.coverage, requests: spotifyPhotoReview?.requests,
       reused: spotifyPhotoReview?.reused, stopped: spotifyPhotoReview?.stopped, unavailable: spotifyPhotoReview?.unavailable ?? false } }, null, 2));
   if (!intakeReview?.roster || !spotifyPhotoReview?.coverage) process.exitCode = 1;

@@ -98,12 +98,13 @@ async function createQualityChecker(directory) {
   };
 }
 
-async function reviewIntakeQuality(edition, directory, identities) {
+async function reviewIntakeQuality(edition, directory, identities, photos) {
   const checker = await createQualityChecker(directory);
-  const { announcedArtistKey } = await identity;
+  const { announcedArtistKey, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const records = new Map(directory.map(row => [row.id, row]));
   const matches = new Map((identities?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
+  const photoRows = new Map((photos?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
   const results = roster.map(appearance => {
     const url = appearance.url ?? edition.posterLineup?.source;
     const match = matches.get(announcedArtistKey(appearance.name, url));
@@ -120,10 +121,21 @@ async function reviewIntakeQuality(edition, directory, identities) {
         .map(i => ({ ...i, origin: 'fuente/directorio' })),
     ];
     const status = ['error', 'review', 'pending'].find(level => issues.some(i => i.severity === level)) ?? 'clear';
-    return { name: appearance.name, url, ...(record && { artistId: record.id }), status, issues };
+    // Product priorities are distinct from the exhaustive quality checklist.
+    // Never use a nominal photo or the fields of an unlinked candidate.
+    const field = key => record?.locked?.includes(key) || record?.fields?.[key] === null ? record.fields[key] : record?.fields?.[key] || source[key];
+    const valid = key => validLink(field(key), key, spotifyArtistId) && !issues.some(i => i.field === key && i.severity === 'error');
+    const photo = photoRows.get(announcedArtistKey(appearance.name, url));
+    const artwork = match?.status !== 'conflict' && photo?.category !== 'conflict' && (photo?.existing || photo?.category === 'accredited' || valid('logoUrl'));
+    const genre = !!clean(field('genre')) && field('genre') !== '124' && !issues.some(i => i.field === 'genre' && i.severity === 'error');
+    const music = match?.status !== 'conflict' && (valid('youtubeUrl') || valid('bandcampUrl') || (valid('spotifyUrl') && !!(record?.verifiedSpotify || spotifyArtistId(source.spotifyUrl))) || (photo?.status === 'spotify' && !!photo.spotifyUrl));
+    const minimum = { identity: !!record, artwork: !!artwork, genre, music: !!music };
+    return { name: appearance.name, url, ...(record && { artistId: record.id }), status, issues, minimum };
   });
   const counts = Object.fromEntries(['error', 'review', 'pending', 'clear'].map(level => [level, results.filter(row => row.status === level).length]));
-  return { total: results.length, counts, results };
+  const minimum = Object.fromEntries(['identity', 'artwork', 'genre', 'music'].map(key => [key, results.filter(row => row.minimum[key]).length]));
+  minimum.complete = results.filter(row => Object.values(row.minimum).every(Boolean)).length;
+  return { total: results.length, counts, results, minimum };
 }
 
 // Legacy import wizard: examine proposed values before Excel comparison/save.

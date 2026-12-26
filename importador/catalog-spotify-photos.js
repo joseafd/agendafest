@@ -49,6 +49,8 @@ function photoCoverage(results) {
 }
 
 async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, enabled = true, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
+  const { createIntakeEvidence } = require('./intake-identity-evidence');
+  const proofFor = await createIntakeEvidence(edition, directory);
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const sourceIndex = new Map(), verified = new Map(), explicit = new Map();
@@ -59,7 +61,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   }
   const aliases = artist => [artist.name, artist.fields?.displayName, ...(artist.sources ?? []).map(s => s.name)].filter(Boolean).map(normalizeArtistName);
   for (const artist of roster) {
-    const id = spotifyArtistId(artist.profile?.spotifyUrl);
+    const id = spotifyArtistId(artist.profile?.spotifyUrl) || proofFor(artist)?.spotifyId;
     if (id) add(explicit, id, normalizeArtistName(artist.name));
   }
   const results = [], deadline = Date.now() + deadlineMs;
@@ -69,9 +71,11 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const item = { name: artist.name, url };
     const finish = (status, data = {}) => results.push({ ...item, status, ...data });
     const matches = [...new Set(sourceIndex.get(announcedArtistKey(artist.name, url)) ?? [])];
-    const officialId = spotifyArtistId(artist.profile?.spotifyUrl);
+    const proof = proofFor(artist);
+    const sourceId = spotifyArtistId(artist.profile?.spotifyUrl);
+    const officialId = sourceId || proof?.spotifyId;
     const owners = verified.get(officialId) ?? [];
-    if (matches.length > 1 || owners.length > 1) { finish('identity-conflict'); continue; }
+    if ((sourceId && proof && sourceId !== proof.spotifyId) || matches.length > 1 || owners.length > 1) { finish('identity-conflict'); continue; }
     const exact = matches[0];
     const byId = owners[0];
     if ((byId && !aliases(byId).includes(normalizeArtistName(artist.name)) && exact !== byId) ||
@@ -139,7 +143,11 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         } catch { result.searchState = 'unavailable'; stopped = true; continue; }
       }
       const candidates = suggestions.get(key);
-      if (candidates.length) result.candidates = candidates;
+      if (candidates.length) result.candidates = candidates.map(candidate => {
+        const owners = verified.get(spotifyArtistId(candidate.spotifyUrl)) ?? [];
+        const owner = owners.length === 1 && aliases(owners[0]).includes(key) ? owners[0] : undefined;
+        return { ...candidate, ...(owner && { existingVerifiedArtistId: owner.id }) };
+      });
       const photoCount = candidates.filter(candidate => candidate.hasPhoto).length;
       result.searchState = candidates.length > 1 ? 'ambiguous' : photoCount === 1 ? 'candidate-photo' : candidates.length ? 'no-photo' : 'no-match';
     }

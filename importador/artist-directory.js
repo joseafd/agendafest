@@ -2,6 +2,7 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
 const { createQualityChecker } = require('./artist-quality');
+const { createIntakeEvidence } = require('./intake-identity-evidence');
 
 const directoryFile = path.resolve(__dirname, '../src/data/artistProfiles.json');
 const identity = import('../src/data/artistIdentity.mjs');
@@ -15,6 +16,7 @@ const aliases = artist => [artist.name, artist.fields?.displayName, ...artist.so
 async function reviewIntakeIdentities(edition, directory) {
   const { artistSearchKey, normalizeArtistName, announcedArtistKey, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
+  const proofFor = await createIntakeEvidence(edition, directory);
   const names = new Map(), sources = new Map(), spotify = new Map(), explicit = new Map();
   const add = (map, key, artist) => { if (key) { const set = map.get(key) ?? new Set(); set.add(artist); map.set(key, set); } };
   for (const artist of directory) {
@@ -22,21 +24,23 @@ async function reviewIntakeIdentities(edition, directory) {
     for (const source of artist.sources) add(sources, announcedArtistKey(source.name, source.url), artist);
     add(spotify, artist.verifiedSpotify, artist);
   }
-  for (const appearance of roster) add(explicit, spotifyArtistId(appearance.profile?.spotifyUrl), normalizeArtistName(appearance.name));
+  for (const appearance of roster) add(explicit, spotifyArtistId(appearance.profile?.spotifyUrl) || proofFor(appearance)?.spotifyId, normalizeArtistName(appearance.name));
   const results = roster.map(appearance => {
     const url = appearance.url ?? edition.posterLineup?.source;
     const matches = [...(names.get(artistSearchKey(appearance.name)) ?? [])];
     const exact = [...(sources.get(announcedArtistKey(appearance.name, url)) ?? [])];
-    const officialId = spotifyArtistId(appearance.profile?.spotifyUrl);
+    const proof = proofFor(appearance);
+    const sourceId = spotifyArtistId(appearance.profile?.spotifyUrl);
+    const officialId = sourceId || proof?.spotifyId;
     const owners = [...(spotify.get(officialId) ?? [])];
     const record = exact[0] ?? owners[0];
-    const conflicts = exact.length > 1 || owners.length > 1 || (explicit.get(officialId)?.size ?? 0) > 1 || (exact[0] && owners[0] && exact[0] !== owners[0]) ||
+    const conflicts = (sourceId && proof && sourceId !== proof.spotifyId) || exact.length > 1 || owners.length > 1 || (explicit.get(officialId)?.size ?? 0) > 1 || (exact[0] && owners[0] && exact[0] !== owners[0]) ||
       (record?.verifiedSpotify && officialId && record.verifiedSpotify !== officialId) ||
       (owners[0] && !exact.length && !aliases(owners[0]).some(name => normalizeArtistName(name) === normalizeArtistName(appearance.name))) ||
       (officialId && record && ((record.fields?.spotifyUrl && spotifyArtistId(record.fields.spotifyUrl) && spotifyArtistId(record.fields.spotifyUrl) !== officialId) || record.fields?.spotifyUrl === null || (record.locked?.includes('spotifyUrl') && !record.verifiedSpotify)));
     const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
     const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : 'verified-spotify') : 'new';
-    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), candidates };
+    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), ...(proof && status === 'verified-spotify' && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), candidates };
   });
   const counts = Object.fromEntries(['linked', 'verified-spotify', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
   return { total: results.length, counts, results };

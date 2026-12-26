@@ -320,7 +320,7 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
     const { edition, spotifyPhotoReview, intakeReview, identities, quality } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
       identityReview: candidate => reviewIntakeIdentities(candidate, snapshot()),
-      qualityReview: (candidate, identities) => reviewIntakeQuality(candidate, snapshot(), identities),
+      qualityReview: (candidate, identities, photos) => reviewIntakeQuality(candidate, snapshot(), identities, photos),
       photoReview: candidate => reviewIntakePhotos(candidate, snapshot(), { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
