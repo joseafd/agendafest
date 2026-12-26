@@ -7,8 +7,8 @@ const { rockImperium: profiles } = require('../src/data/testPilots2027Profiles.j
 
 const source = 'https://www.rockimperiumfestival.es/es/';
 const announcement = source + 'rock-imperium-festival-2027-cierra-su-cartel-y-anuncia-la-distribucion-por-dias/';
-// Original poster from the user's reviewed local archive (not the resized UI copy).
-const reviewedHash = '90800770700d68faa490500c1400c4a1f451bcbea042a350d59bebc6ef3b9a19';
+// Official poster bytes downloaded on 2026-12-27 and visually checked against the reviewed archive.
+const reviewedHash = '38b778e61314c02809181c91127b6dc6d69cba8708ebbdca85be921e16131762';
 
 function isRockImperiumReviewUrl(value) {
   try {
