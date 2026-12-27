@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Dos vías de importación en Studio · 27 de diciembre de 2026
+
+El selector inicial muestra Alta por URL (predeterminada, consulta del catálogo) y Alta semiautomática (Gemini, adjuntos, avances y Excel). Cambiar de panel conserva los formularios. Para Karmøygeddon se activó Consultar festival en una prueba de interfaz con el texto y enlaces recuperados de portada, viaje y horarios oficiales, adaptados a HTML. Se obtuvieron 41 actuaciones (14/14/13) y dos escenarios. La consulta directa desde este entorno falló por DNS. Queda validar la descarga directa en el equipo del usuario. Sin alta, publicación ni ejecución de monitores.
+
 ### Anuncios revisados en AgendaFest · 27 de diciembre de 2026
 
 Studio permite preparar una ficha para la app tras guardar y revisar el avance. Se separan los borradores locales de src/data/studioAnnouncements.json, que comienza vacío y requiere sincronización y despliegue autorizado. Se muestran nombre, año, fuente, lugar, fechas completas, bandas y asignaciones conocidas. Las ediciones sin fechas aparecen después de las fechadas de su año y admiten seguimiento sin cuenta atrás ni avisos de solape. El catálogo validado y las ediciones de Excel tienen prioridad por ID. No se exportan adjuntos ni horarios desde este flujo. Comprobado con una edición ficticia, sin incorporar festivales reales ni publicar en producción. Siguiente paso pendiente de autorización: revisar un anuncio real antes de preparar su ficha.

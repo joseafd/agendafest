@@ -1,3 +1,14 @@
+// Switching the visible form must not reset either review or start a request.
+const intakeModes = [...document.querySelectorAll('.intake-options button')];
+function showIntakeMode(selected) {
+  for (const mode of intakeModes) {
+    const active = mode.id === selected;
+    mode.setAttribute('aria-pressed', String(active));
+    document.getElementById(mode.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+for (const mode of intakeModes) mode.addEventListener('click', () => showIntakeMode(mode.id));
+
 const catalogForm = document.getElementById('catalogForm');
 if (catalogForm) {
   const url = document.getElementById('catalogUrl');
@@ -380,10 +391,14 @@ if (catalogForm) {
         const input = document.getElementById('importUrl');
         status.textContent = 'Esta fuente se revisa en el asistente de alta. ';
         const open = actionButton('Abrir asistente', () => {
-          if (input.value !== preview.assistedSource && (selectedResourceFiles().length ||
+          const notice = document.getElementById('transferNotice');
+          notice.hidden = true;
+          if (input.value !== preview.assistedSource && (selectedAdvance() || activeImportId || selectedResourceFiles().length ||
               document.getElementById('importAnnouncement').value.trim() || document.getElementById('importAftermovieUrl').value.trim())) {
-            status.textContent = 'Hay recursos de otra consulta. Revísalos en el asistente antes de cambiar de fuente.';
+            notice.hidden = false;
+            notice.textContent = 'Se conserva la consulta anterior. Revisa la edición y sus recursos antes de cambiar de fuente.';
           } else input.value = preview.assistedSource;
+          showIntakeMode('assistedMode');
           input.focus();
         });
         status.append(open);
@@ -1656,6 +1671,7 @@ function drawProposals() {
 if (advanceList) {
   loadAdvances();
   advanceList.onchange = async () => {
+    document.getElementById('transferNotice').hidden = true;
     if (activeImportId) {
       if (advanceDirty && !confirm('¿Descartar la revisión sin guardar y cambiar de edición?')) {
         advanceList.value = advanceList.dataset.opened || '';
@@ -1669,7 +1685,7 @@ if (advanceList) {
       document.getElementById(id).value = '';
     updateManualResourceCount();
     document.getElementById('advanceHint').textContent = draft ?
-      'Abre sin extracción para editar lo guardado o indica una nueva fuente y pulsa Analizar fuente. Los adjuntos nuevos sustituyen a los del mismo tipo.' :
+      'Abre sin extracción para editar lo guardado o indica una nueva fuente y pulsa Analizar fuente con Gemini. Los adjuntos nuevos sustituyen a los del mismo tipo.' :
       'Nueva edición. Indica una fuente oficial para comenzar.';
   };
   document.getElementById('prepareAnnouncement').onclick = async event => {

@@ -358,6 +358,18 @@ test('Studio starts with only URL and keeps manual resources optional and visibl
     const doc = dom.window.document, details = doc.getElementById('importManualResources');
     assert.equal(details.open, false);
     assert.equal(doc.getElementById('importUrl').value, '');
+    const mode = id => doc.getElementById(id);
+    assert.equal(mode('urlPanel').hidden,false);
+    assert.equal(mode('assistedPanel').hidden,true);
+    assert.equal(mode('urlMode').getAttribute('aria-pressed'),'true');
+    mode('catalogUrl').value = 'https://example.org/';
+    mode('assistedMode').click();
+    assert.equal(mode('urlPanel').hidden,true);
+    assert.equal(mode('assistedPanel').hidden,false);
+    assert.equal(mode('assistedMode').getAttribute('aria-pressed'),'true');
+    mode('urlMode').click();
+    assert.equal(mode('catalogUrl').value,'https://example.org/');
+    assert.equal(mode('assistedPanel').hidden,true);
     const social = 'https://instagram.com/p/ABC/';
     dom.window.fetch = async () => ({ ok: true, json: async () => ({ assistedSource: social, publishEnabled: false }) });
     doc.getElementById('catalogUrl').value = social;
@@ -365,6 +377,9 @@ test('Studio starts with only URL and keeps manual resources optional and visibl
     await new Promise(resolve => setImmediate(resolve));
     doc.querySelector('#catalogStatus button').click();
     assert.equal(doc.getElementById('importUrl').value, social);
+    assert.equal(mode('assistedPanel').hidden,false);
+    assert.equal(mode('urlPanel').hidden,true);
+    assert.equal(doc.activeElement,mode('importUrl'));
     assert.equal(doc.getElementById('catalogFollow').hidden, true);
     const announcement = doc.getElementById('importAnnouncement');
     announcement.value = 'Anuncio';
