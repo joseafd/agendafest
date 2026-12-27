@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Horarios · cronología predeterminada · 27 de diciembre de 2026
+
+En las ediciones con horarios, entrar desde la ficha abre Cronología, incluso tras consultar Lista o Tarjetas. Las tres vistas comparten selector textual en ES, EN y FR, el día y la selección personal. Bandas mantiene sus tarjetas. La entrada directa a la selección personal sigue disponible. Comprobados los cambios en Chrome a 320 px en las ocho ediciones programadas, en la copia HTML local de Karmøygeddon y mediante 25 pruebas dirigidas y TypeScript. La copia HTML es de prueba y se mantiene fuera de Git. Sin publicación en main. Revisar la verificación de develop antes de promover.
+
 ### Alta de Karmøygeddon y horarios en desarrollo · 27 de diciembre de 2026
 
 Studio guardó la revisión 5 en Excel tras comparar los datos. Se añadieron 39 artistas y se conservaron los valores existentes de Fury y Harakiri for the Sky. Catálogo regenerado con sync-excel, que también limpia valores TikTok «124» al generar los enlaces. Las siete ediciones anteriores mantienen sus programas. Karmøygeddon Metal Festival (`karm-ygeddon-metal-festival-2027`) tiene cartel, 41 actuaciones (14/14/13) en dos escenarios y 41 vínculos explícitos a identidades del directorio. La parrilla de nuevas ediciones se adelanta si hay conciertos antes de las 14 h, respetando la madrugada. En esta edición comienza a las 12 h.

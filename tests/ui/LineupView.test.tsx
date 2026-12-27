@@ -23,7 +23,7 @@ describe('LINE-UP', () => {
     const select = vi.fn();
     render(<LineupView days={days} stages={stages} selectedDayId={days[0].id} onSelectDay={vi.fn()}
       onSelectAct={select} favorites={[acts.alpha.id]} onToggleFavorite={vi.fn()} onBackToHome={vi.fn()}
-      festivalName="Festival de prueba" editionId="prueba-2026" language="es" agendaMode onOpenTimetable={timetable} />);
+      festivalName="Festival de prueba" editionId="prueba-2026" language="es" agendaMode onScheduleChange={timetable} />);
     expect(screen.getByRole('heading', { name: 'Horarios' })).toBeTruthy();
     const card = screen.getByRole('button', { name: /Alpha, 18:00/ });
     const rows = [...card.querySelectorAll('.lineup-card-copy > span')];
@@ -33,8 +33,8 @@ describe('LINE-UP', () => {
     expect(screen.getByRole('button', { name: 'Quitar actuación de Mi agenda: Alpha' }).getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: 'Principal' }));
     expect(screen.queryByText('Beta')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Vista de horarios' }));
-    expect(timetable).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'Cronología' }));
+    expect(timetable).toHaveBeenCalledWith('stages');
     expect(select).not.toHaveBeenCalled();
   });
   it('cambia de día, restablece TODOS y muestra únicamente las actuaciones correctas', async () => {

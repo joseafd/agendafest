@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, LayoutGrid, SlidersHorizontal, Home, Share2, HelpCircle } from 'lucide-react';
+import { SlidersHorizontal, Home, Share2, HelpCircle } from 'lucide-react';
 import type { FestivalDay } from '../data/festivalData';
 import { t, getLocalizedDayLabel } from '../utils/translations';
 import type { Language } from '../utils/translations';
@@ -9,8 +9,6 @@ interface HeaderProps {
   days: FestivalDay[];
   selectedDayId: string;
   onSelectDay: (id: string) => void;
-  viewMode: 'hours' | 'stages';
-  onToggleViewMode: () => void;
   onOpenFilters: () => void;
   hasActiveFilters: boolean;
   onGoHome: () => void;
@@ -27,8 +25,6 @@ export const Header: React.FC<HeaderProps> = ({
   days,
   selectedDayId,
   onSelectDay,
-  viewMode,
-  onToggleViewMode,
   onOpenFilters,
   hasActiveFilters,
   onGoHome,
@@ -196,29 +192,6 @@ export const Header: React.FC<HeaderProps> = ({
               onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
             >
               <Share2 size={18} />
-            </button>
-
-            {/* View Toggle */}
-            <button
-              onClick={onToggleViewMode}
-              aria-label={viewMode === 'hours' ? t(language, 'viewStages') : t(language, 'viewHours')}
-              style={{
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid var(--border-color)',
-                color: 'var(--text-primary)',
-                padding: '10px',
-                borderRadius: '12px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                transition: 'background 0.2s, transform 0.1s',
-              }}
-              className="btn-interactive"
-              onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.95)'; }}
-              onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
-            >
-              {viewMode === 'hours' ? <LayoutGrid size={18} /> : <Clock size={18} />}
             </button>
 
             {/* Filter Drawer Trigger */}

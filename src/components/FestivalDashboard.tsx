@@ -1,3 +1,4 @@
+import { ScheduleViews, type ScheduleMode } from './ScheduleViews';
 import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Header } from './Header';
@@ -85,13 +86,16 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
   // 1. App Navigation State
   const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup' | 'agenda-grid'>('home');
-  const [returnToAgendaGrid, setReturnToAgendaGrid] = useState(false);
   const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
   const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
-  const [viewMode, setViewMode] = useLocalStorage<'hours' | 'stages'>(`af_${editionId}_view_mode`, 'hours');
+  const [viewMode, setViewMode] = useState<'hours' | 'stages'>('stages');
+  function showSchedule(mode: ScheduleMode) {
+    if (mode !== 'cards') setViewMode(mode);
+    setActiveTab(mode === 'cards' ? 'agenda-grid' : 'agenda');
+  }
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
@@ -610,8 +614,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
           onOpenSection={section => {
             if (!days.length) return false;
-            if (section === 'agenda') setOnlyFavorites(false);
-            setActiveTab(section === 'bandas' ? 'lineup' : 'agenda-grid');
+            if (section === 'bandas') setActiveTab('lineup');
+            else {
+              setOnlyFavorites(false);
+              showSchedule('stages');
+            }
             return true;
           }}
           savedNews={<NewsView embedded noticias={localNewsSorted}
@@ -646,7 +653,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           agendaMode={activeTab === 'agenda-grid'}
           personal={onlyFavorites}
           onChangePersonal={setOnlyFavorites}
-          onOpenTimetable={() => { setReturnToAgendaGrid(true); setActiveTab('agenda'); }}
+          onScheduleChange={showSchedule}
         />
       )}
 
@@ -657,8 +664,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             days={days}
             selectedDayId={selectedDayId}
             onSelectDay={setSelectedDayId}
-            viewMode={viewMode}
-            onToggleViewMode={() => setViewMode(viewMode === 'hours' ? 'stages' : 'hours')}
             onOpenFilters={() => setIsFilterOpen(true)}
             hasActiveFilters={hasActiveFilters}
             onGoHome={() => setActiveTab('home')}
@@ -678,11 +683,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onSearchGlobalToggle={setSearchGlobal}
             language={language}
           />
-          {returnToAgendaGrid && <div className="af-festival-agenda af-agenda-programme-toolbar">
-            <button type="button" className="af-agenda-view-change" onClick={() => setActiveTab('agenda-grid')}>
-              {{ es: 'Vista de tarjetas', en: 'Card view', fr: 'Vue des cartes' }[language]}
-            </button>
-          </div>}
+          <ScheduleViews language={language} mode={viewMode} onChange={showSchedule} />
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
             {renderView()}
@@ -693,7 +694,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onClick={handleScrollToCurrentTime}
             style={{
               position: 'absolute',
-              bottom: '16px',
+              bottom: viewMode === 'stages' ? '48px' : '16px',
               right: '24px',
               zIndex: 90,
               background: 'rgba(15, 17, 24, 0.9)',

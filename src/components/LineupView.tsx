@@ -1,3 +1,4 @@
+import { ScheduleViews, type ScheduleMode } from './ScheduleViews';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
@@ -30,7 +31,7 @@ interface LineupViewProps {
   agendaMode?: boolean;
   personal?: boolean;
   onChangePersonal?: (personal: boolean) => void;
-  onOpenTimetable?: () => void;
+  onScheduleChange?: (mode: ScheduleMode) => void;
 }
 
 export const LineupView: React.FC<LineupViewProps> = ({
@@ -48,7 +49,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
   agendaMode = false,
   personal = false,
   onChangePersonal,
-  onOpenTimetable,
+  onScheduleChange,
 }) => {
   const [selectedStage, setSelectedStage] = useState('ALL');
   const directory = useScheduledArtistDirectory();
@@ -143,11 +144,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
             </button>
           ))}
         </nav>
-        {agendaMode && onOpenTimetable && <div className="af-agenda-programme-toolbar">
-          <button type="button" className="af-agenda-view-change" onClick={onOpenTimetable}>
-            {{ es: 'Vista de horarios', en: 'Timetable view', fr: 'Vue des horaires' }[language]}
-          </button>
-        </div>}
+        {agendaMode && onScheduleChange && <ScheduleViews language={language} mode="cards" onChange={onScheduleChange} />}
       </div>
 
       <main className="lineup-grid" aria-live="polite">

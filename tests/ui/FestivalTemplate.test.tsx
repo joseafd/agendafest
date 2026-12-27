@@ -103,10 +103,12 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
-  expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Vista de horarios' }));
-  expect(screen.getByRole('button', { name: 'Vista de tarjetas' })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Vista de tarjetas' }));
+  const mode = (name: string) => screen.getByRole('button', { name });
+  expect(mode('Cronología').getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(mode('Lista'));
+  expect(mode('Lista').getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(mode('Tarjetas'));
+  expect(mode('Tarjetas').getAttribute('aria-pressed')).toBe('true');
   expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual([saved]);
 });
