@@ -185,6 +185,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 54. **Studio: contraste social, alias y aplicación de foto** - *27 de diciembre de 2026; solicitado por el usuario.* Una cuenta social artística exacta, exclusiva y sin contradicciones acredita una coincidencia; no se exige una segunda. Comparar cuentas de la banda, no de sus integrantes. Admitir alias aportados o acreditados (ERIK GRÖNWALL / GRÖNWALL) al buscar Spotify. La elección de foto conserva la tarjeta visible y permite preparar el editor con foto y cuenta Spotify; respetar bloqueos y confirmar guardado explícito local, sin publicación.
 
+55. **Studio: administración por excepción y confirmación binaria** - *27 de diciembre de 2026; solicitado por el usuario.* Mostrar por defecto las incidencias de foto e identidad; no cambiar de filtro al resolver una foto o identidad. La comparación de identidad ofrece CONFIRMAR y NO CONFIRMAR, sin justificación de texto obligatoria. Confirmar prepara la ficha para guardado explícito; no confirmar descarta la candidatura durante la consulta sin crear ni vincular una ficha. Conservar elecciones por guardar y descartes accesibles en filtros específicos; mantener protecciones y conflictos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

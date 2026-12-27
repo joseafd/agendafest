@@ -380,7 +380,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
       posterLineup: { source: 'https://festival.example/poster.jpg', artists: rows.map(row => ({ name: row.name, url: row.url, programme: { date: '2027-07-01' } })) } };
     const payload = { edition: now, publishEnabled: false, spotifyPhotoReview: { total: names.length, requests: 9, counts: {}, coverage: { current: 0, total: names.length, accreditedNew: 0, candidateNew: 6, counts: { ambiguous: 1, missing: 1 } }, results: rows },
       intakeReview: { roster: names.length, festival: { dates: true, poster: 'verified' }, coverage: Object.fromEntries(['country','genre','biography','music','website','video','day','stage'].map(k => [k, { count: 0, missing: [] }])), news: { status: 'complete', archive: 'https://festival.example/news', items: [{ title: 'News', url: 'https://festival.example/story', image: 'https://festival.example/news.jpg', date: '2026-12-22' }] } },
-      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }] : [] })) },
+      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }, { id:'prior-second', name:'First (homonym)', sources:[{name:'First',url:'https://previous.example/second'}] }] : [] })) },
       quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}] } };
     const calls = [];
     const { artistFields } = await import('../../src/data/artistIdentity.mjs');
@@ -389,6 +389,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     dom.window.fetch = async (endpoint, options) => {
       calls.push([endpoint, options?.method]);
       if (endpoint === '/api/catalog/preview') return { ok: true, json: async () => payload };
+      if (endpoint === '/api/artists/prior-second') return { ok: true, json: async () => ({ ...record, artist: { ...prior, id:'prior-second', name:'First (homonym)' } }) };
       if (endpoint === '/api/artists/prior-first') {
         if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.deepEqual(body.patch, { spotifyUrl: spotify(ids[0]), imageUrl: photo(300) }); return { ok: true, json: async () => ({ ...record, artist: { ...prior, fields: { ...prior.fields, ...body.patch }, sources: [...prior.sources, body.source] } }) }; }
         return { ok: true, json: async () => record };
@@ -420,12 +421,20 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     const choose = [...cards[3].querySelectorAll('button')].filter(button => button.textContent === 'Elegir esta foto');
     assert.equal(choose.length, 2);
     assert.ok(cards.slice(4, 8).every(card => ![...card.querySelectorAll('button')].some(button => button.textContent === 'Elegir esta foto' || button.textContent === 'Aceptar foto Spotify')));
+    const filter = byId('catalogPhotoFilter');
+    assert.equal(filter.value, 'exceptions');
+    filter.value = 'ambiguous'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(cards[3].hidden, false);
     const before = calls.length;
     choose[1].click();
     assert.equal(calls.length, before, 'local review cannot issue a write request');
     assert.equal(cards[3].dataset.photoDecision, 'chosen');
+    assert.equal(filter.value, 'ambiguous');
+    assert.equal(cards[3].hidden, true, 'resolved ambiguity leaves the current queue');
+    filter.value = 'to-save'; filter.dispatchEvent(new dom.window.Event('change'));
     assert.equal(cards[3].hidden, false);
-    const filter = byId('catalogPhotoFilter'); filter.value = 'accepted'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(cards[3].querySelector('.studio-photo-save').hidden, false);
+    filter.value = 'accepted'; filter.dispatchEvent(new dom.window.Event('change'));
     assert.equal(cards.filter(card => !card.hidden).length, 4);
     assert.equal(cards[3].querySelector('.studio-photo-option:not([hidden]) a').href, spotify(ids[4]));
     [...cards[3].querySelectorAll('button')].find(button => button.textContent === 'Cambiar elección').click();
@@ -440,13 +449,28 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     const compare = byId('catalogIdentityCompare');
     assert.match(compare.textContent, /ES · metal/);
     assert.ok([...compare.querySelectorAll('a')].some(a => a.href === 'https://previous.example/first'));
-    const confirm = [...compare.querySelectorAll('button')].find(button => button.textContent === 'Confirmar misma banda');
-    assert.equal(confirm.disabled, true);
-    const evidence = compare.querySelector('input'); evidence.value = 'Coincide la web oficial y el género'; evidence.dispatchEvent(new dom.window.Event('input'));
-    confirm.click();
+    const buttonByText = label => [...compare.querySelectorAll('button')].find(button => button.textContent === label);
+    assert.equal(compare.querySelector('input'), null);
+    assert.equal(buttonByText('CONFIRMAR').disabled, false);
+    buttonByText('NO CONFIRMAR').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.match(compare.textContent, /FIRST \(HOMONYM\)/);
+    assert.equal(cards[0].dataset.identityPending, 'yes');
+    buttonByText('NO CONFIRMAR').click();
     assert.equal(cards[0].dataset.identityPending, 'no');
+    assert.equal(cards[0].dataset.identityRejected, 'yes');
     assert.ok(!calls.some(([,method]) => method === 'PUT'));
-    [...compare.querySelectorAll('button')].find(button => button.textContent === 'Abrir ficha para guardar vínculo').click();
+    filter.value = 'rejected'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(cards[0].hidden, false);
+    [...cards[0].querySelectorAll('button')].find(button => button.textContent === 'Revisar de nuevo').click();
+    await new Promise(resolve => setImmediate(resolve));
+    filter.value = 'identity'; filter.dispatchEvent(new dom.window.Event('change'));
+    buttonByText('CONFIRMAR').click();
+    assert.equal(filter.value, 'identity');
+    assert.equal(cards[0].dataset.identityPending, 'no');
+    assert.equal(cards[0].dataset.savePending, 'yes');
+    assert.equal(cards[0].hidden, true);
+    assert.ok(!calls.some(([,method]) => method === 'PUT'));
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(byId('artistSourceName').value, 'First');
     assert.equal(byId('artistSourceUrl').value, source('First'));
@@ -455,6 +479,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     await new Promise(resolve => setImmediate(resolve));
     assert.ok(calls.some(([,method]) => method === 'PUT'));
     assert.match(cards[0].textContent, /Vinculada en el directorio local/);
+    assert.equal(cards[0].dataset.savePending, 'no');
     byId('catalogUrl').dispatchEvent(new dom.window.Event('input'));
     assert.equal(byId('catalogDashboard').hidden, true);
     assert.equal(byId('catalogSpotifyResults').children.length, 0);
