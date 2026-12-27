@@ -222,6 +222,7 @@ if (catalogForm) {
     addMetric('photo-pending', '—', 'Fotos por resolver');
     addMetric('identity-pending', identities?.counts ? identities.counts.review + identities.counts.conflict : '—', 'Identidades por resolver');
     addMetric('new', identities?.counts?.new ?? '—', 'Altas nuevas');
+    addMetric('biography', typeof quality?.biographies === 'number' ? `${quality.biographies}/${quality.total}` : '-', 'Biografías disponibles');
     addMetric('news', Array.isArray(review?.news?.items) ? `${review.news.items.length}/3` : '—', 'Noticias oficiales');
     const identityPending = identities?.results?.filter(row => ['review', 'conflict'].includes(row.status)) ?? [];
     const qualityErrors = quality?.results?.filter(row => row.issues.some(i => i.severity === 'error')) ?? [];
@@ -242,6 +243,7 @@ if (catalogForm) {
     }, !!identities?.results);
     const qualityRows = [...new Set([...qualityErrors, ...warnings])];
     createGroup('Errores y avisos de calidad', qualityRows, (list, row) => appendText(list, `${row.name.toUpperCase()} · ${row.issues.filter(i => i.severity !== 'pending').map(i => `${fieldLabels[i.field] ?? i.field}: ${i.message}`).join(' / ')}`), !!quality?.results);
+    createGroup('Biografías pendientes', quality?.results?.filter(row => !row.biography) ?? [], (list, row) => appendText(list, row.name.toUpperCase()), typeof quality?.biographies === 'number');
   }
   function renderIntakeReview(review) {
     if (!review) return;
@@ -300,7 +302,7 @@ if (catalogForm) {
         const item = appendText(intakeFields, `Calidad de fichas: ${c.error} con errores, ${c.review} con advertencias, ${c.pending} solo pendientes y ${c.clear} sin alertas de este control. No equivale a verificación factual.`);
         if (quality.minimum) {
           const m = quality.minimum;
-          appendText(intakeFields, `Mínimos prioritarios: ${m.identity}/${quality.total} identidades acreditadas en el directorio, ${m.artwork} fotos/logos disponibles o propuestos por ID, ${m.genre} géneros, ${m.music} enlaces musicales; ${m.complete} con los cuatro. Biografía y origen son complementarios.`);
+          appendText(intakeFields, `Identidades: ${m.identity}/${quality.total}; fotos/logos por ID: ${m.artwork}; géneros: ${m.genre}; enlaces musicales: ${m.music}. Biografías disponibles sin alertas: ${quality.biographies ?? 0}/${quality.total}.`);
         }
         for (const [level, title] of [['error', 'Errores'], ['review', 'Revisión'], ['pending', 'Datos pendientes']]) {
           const rows = quality.results.filter(row => row.issues.some(issue => issue.severity === level));
@@ -368,10 +370,10 @@ if (catalogForm) {
         appendText(intakeFields, `Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`);
         if (spotifyPhotoReview.stopped) status.textContent += ' Spotify ha interrumpido la consulta; los resultados válidos se conservan temporalmente.';
         appendText(intakeFields, `Fotos Spotify: ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`);
-        appendText(intakeFields, `Búsqueda por nombre: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin coincidencia exacta, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes. Las candidatas no acreditan identidad.`);
+        appendText(intakeFields, `Búsqueda por nombre y variantes: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin perfil localizado, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes. Las candidatas no acreditan identidad.`);
         intakeReviewPanel.hidden = false;
         const labels = { spotify: 'Foto por ID acreditado', protected: 'Protegida en Studio', 'needs-identity': 'Identidad por verificar', deferred: 'Consulta pendiente', unavailable: 'Spotify no disponible', 'no-photo': 'Sin foto válida', 'identity-conflict': 'Conflicto de identidad' };
-        const searchLabels = { 'candidate-photo': 'Candidata única', ambiguous: 'Varias coincidencias', 'no-photo': 'Coincidencia sin foto', 'no-match': 'Sin coincidencia exacta', deferred: 'Búsqueda pendiente', unavailable: 'Búsqueda no disponible' };
+        const searchLabels = { 'candidate-photo': 'Candidata única', ambiguous: 'Varias coincidencias', 'no-photo': 'Coincidencia sin foto', 'no-match': 'Sin perfil localizado', deferred: 'Búsqueda pendiente', unavailable: 'Búsqueda no disponible' };
         const spotifyImage = value => { const src = officialLink(value); return src && /(^|\.)(scdn\.co|spotifycdn\.com)$/.test(new URL(src).hostname) ? src : ''; };
         const photoOwners = new Map();
         for (const result of spotifyPhotoReview.results) for (const link of new Set([result.spotifyUrl, ...(result.candidates ?? []).map(c => c.spotifyUrl)].filter(validSpotify))) photoOwners.set(link, (photoOwners.get(link) ?? 0) + 1);
@@ -387,6 +389,18 @@ if (catalogForm) {
           photos.className = 'studio-band-photos'; body.className = 'studio-band-body'; title.textContent = result.name.toUpperCase();
           chip.className = 'studio-chip'; chip.textContent = result.searchState ? searchLabels[result.searchState] : labels[result.status] ?? 'Pendiente';
           body.append(title, chip);
+          const bio = qualityRows.get(key)?.biography;
+          if (qualityRows.has(key)) {
+            const detail = document.createElement('details'), summary = document.createElement('summary');
+            summary.textContent = bio ? 'BIO · disponible' : 'BIO · pendiente'; detail.append(summary);
+            if (bio) {
+              const p = document.createElement('p'); p.textContent = bio.text; detail.append(p);
+              const source = makeLink(bio.source, 'Fuente de la biografía');
+              if (source) detail.append(source); else { const p = document.createElement('p'); p.textContent = bio.source; detail.append(p); }
+            } else { const p = document.createElement('p'); p.textContent = 'Sin biografía suficiente o con alertas de calidad.'; detail.append(p); }
+            body.append(detail);
+          }
+          if (result.suppliedAccount) { const social = makeLink(result.instagramUrl, 'Instagram · aportado por el usuario'); if (social) body.append(social); }
           const match = identityRows.get(key);
           item.dataset.identityPending = ['review', 'conflict'].includes(match?.status) ? 'yes' : 'no';
           if (item.dataset.identityPending === 'yes') {
@@ -438,7 +452,7 @@ if (catalogForm) {
           for (const candidate of links) {
             if (!validSpotify(candidate.spotifyUrl)) continue;
             const link = makeLink(candidate.spotifyUrl, ''), caption = document.createElement('span');
-            caption.className = 'studio-photo-link'; caption.textContent = result.spotifyUrl ? 'Ver en Spotify' : `${candidate.name} · Spotify${candidate.existingVerifiedArtistId ? ' · ID previo' : ''}`;
+            caption.className = 'studio-photo-link'; caption.textContent = result.spotifyUrl ? `Ver en Spotify${result.genres?.length ? ' · ' + result.genres.join(', ') : ''}` : `${candidate.name} · Spotify${candidate.nameVariant ? ' · Variante del nombre' : ''}${candidate.existingVerifiedArtistId ? ' · ID previo' : ''}${candidate.genres?.length ? ' · ' + candidate.genres.join(', ') : ''}`;
             const src = spotifyImage(candidate.thumbnailUrl);
             if (!src && fallback && result.spotifyUrl) { link.append(caption); body.append(link); continue; }
             const holder = document.createElement('div'); holder.className = 'studio-photo-option'; holder.append(link);

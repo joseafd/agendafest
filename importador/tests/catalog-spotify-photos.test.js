@@ -73,6 +73,55 @@ test('name search only proposes review links, even a unique exact name never att
   assert.equal(report.results[0].preferredPhoto, undefined);
 });
 
+test('Spotify search accepts accent and apostrophe variants, retries only within budget, and never merges names', async () => {
+  const calls = [];
+  const report = await reviewSpotifyPhotos(edition([appearance('Órbita Kadáver'), appearance("Steve 'n' Seagulls")]), [], {
+    limit: 3, search: async name => {
+      calls.push(name);
+      if (name === 'Órbita Kadáver') return [];
+      if (name === 'Orbita Kadaver') return [{ ...response(a), name: 'ORBITA KADAVER' }];
+      return [{ ...response(b), name: "Steve'n'Seagulls" }, { ...response(c), name: "Steve 'n' Seagulls" }];
+    },
+  });
+  assert.deepEqual(calls, ['Órbita Kadáver', 'Orbita Kadaver', "Steve 'n' Seagulls"]);
+  assert.equal(report.results[0].searchState, 'candidate-photo');
+  assert.equal(report.results[0].candidates[0].nameVariant, true);
+  assert.equal(report.results[0].preferredPhoto, undefined);
+  assert.equal(report.results[1].searchState, 'ambiguous');
+});
+
+test('explicit user Spotify reference verifies the returned name and rejects mismatched IDs or names', async () => {
+  const input = { ...appearance('Órbita Kadáver', a), userSpotify: true };
+  const report = await reviewSpotifyPhotos(edition([input]), [], { lookup: async id => ({ ...response(id), name: 'ORBITA KADAVER' }) });
+  assert.equal(report.results[0].status, 'spotify');
+  assert.equal(report.results[0].suppliedAccount, true);
+  const mismatch = await reviewSpotifyPhotos(edition([input]), [], { lookup: async id => ({ ...response(id), name: 'Other' }) });
+  assert.equal(mismatch.results[0].status, 'identity-conflict');
+});
+
+test('short biography is composed from an explicitly named subject and sourced year, never a different band or event date', async () => {
+  const { load } = require('../html-reader');
+  const { reviewBiographies } = require('../intake-biography');
+  const roster = [appearance('Alpha', undefined, { genre: 'Metal' }), appearance('Beta'), appearance('Gamma'), appearance('Delta', undefined, { description: 'Existing source text.' })];
+  const before = JSON.stringify(roster);
+  const result = await reviewBiographies(roster, async url => load(url.endsWith('alpha') ? '<h1>Alpha</h1><main><p>Alpha was formed in 2020. Promotional wording.</p></main>' : '<h1>Beta</h1><main><p>Another band was formed in 2010. Festival starts in 2027.</p></main>'), '2026-12-27');
+  assert.match(result[0].profile.description, /2020/);
+  assert.equal(result[0].biographyEvidence, roster[0].url);
+  assert.doesNotMatch(result[0].profile.description, /Promotional/);
+  assert.equal(result[1].profile.description, undefined);
+  assert.equal(result[2].profile.description, undefined);
+  assert.equal(result[3].profile.description, 'Existing source text.');
+  assert.equal(JSON.stringify(roster), before);
+  const { readBiographyFacts } = require('../intake-biography');
+  assert.deepEqual(readBiographyFacts(load('<h1>Alpha</h1><script type="application/ld+json">{"@type":"MusicGroup","name":"Alpha","foundingDate":"2015"}</script>'), 'Alpha', '2026-12-27'), { formed: 2015 });
+  assert.equal(readBiographyFacts(load('<h1>Alpha</h1><main><p>Alpha formed in 2010.</p><p>Alpha formed in 2015.</p></main>'), 'Alpha', '2026-12-27'), undefined);
+  const { reviewIntakeQuality } = require('../artist-quality');
+  const quality = await reviewIntakeQuality(edition(result), [], undefined, undefined);
+  assert.equal(quality.biographies, 2);
+  assert.equal(quality.results[0].biography.source, roster[0].url);
+  assert.equal(quality.results[1].biography, null);
+});
+
 test('official website artist account distinguishes a band from a solo artist, playlists and spoofed links', async () => {
   const { load } = require('../html-reader');
   const { reviewOfficialSites } = require('../intake-official-sites');

@@ -3,6 +3,10 @@
 const { getSpotifyArtistById } = require('./spotify');
 const identity = import('../src/data/artistIdentity.mjs');
 
+// Search equivalence only: never use this key to merge directory identities.
+const spotifySearchKey = name => String(name ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[\s'’‘‐‑–-]+/g, '');
+const alternativeQuery = name => name.normalize('NFKD').replace(/\p{M}/gu, '').replace(/['’‘]/g, '').replace(/\s+/g, ' ').trim();
+
 function safePhoto(value) {
   try {
     const url = new URL(value);
@@ -71,7 +75,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   let requests = 0, reused = 0, stopped = false;
   for (const artist of roster) {
     const url = artist.url ?? edition.posterLineup?.source;
-    const item = { name: artist.name, url };
+    const item = { name: artist.name, url, ...(artist.userSpotify && { suppliedAccount: true, instagramUrl: artist.profile?.instagramUrl }) };
     if (artist.officialSiteAccounts) websites.set(announcedArtistKey(artist.name, url), artist.officialSiteAccounts);
     const finish = (status, data = {}) => results.push({ ...item, status, ...data });
     const matches = [...new Set(sourceIndex.get(announcedArtistKey(artist.name, url)) ?? [])];
@@ -109,7 +113,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
       requests++;
       try {
         const response = await lookup(id);
-        cache.set(id, response?.id === id ? { photos: selectPhotos(response, id) } : { conflict: true });
+        cache.set(id, response?.id === id ? { photos: selectPhotos(response, id), name: response.name,
+          genres: Array.isArray(response.genres) ? response.genres.filter(g => typeof g === 'string').slice(0, 3) : [] } : { conflict: true });
       } catch (error) {
         // Avoid repeated calls when authentication, network or rate limits fail.
         if (error.status !== 404) stopped = true;
@@ -118,10 +123,10 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
       }
     }
     const found = cache.get(id);
-    if (found.conflict) finish('identity-conflict', backup);
-    else if (found.failed) finish('unavailable', backup);
+    if (found.failed) finish('unavailable', backup);
+    else if (found.conflict || (artist.userSpotify && spotifySearchKey(found.name) !== spotifySearchKey(artist.name))) finish('identity-conflict', backup);
     else if (!found.photos) finish('no-photo', backup);
-    else finish('spotify', { ...backup, preferredPhoto: found.photos.imageUrl, ...found.photos });
+    else finish('spotify', { ...backup, preferredPhoto: found.photos.imageUrl, ...found.photos, ...(found.genres?.length && { genres: found.genres }) });
   }
   // Only after verified lookups, search unresolved names within the same
   // request budget. These are review links, never selected photographs.
@@ -137,11 +142,19 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         if (stopped || requests >= limit || Date.now() >= deadline) { result.searchState = 'deferred'; continue; }
         requests++;
         try {
-          const candidates = await search(result.name);
-          suggestions.set(key, [...new Map(candidates.filter(candidate => normalizeArtistName(candidate?.name) === key &&
-            /^[A-Za-z0-9]{22}$/.test(candidate.id)).map(candidate => {
+          let candidates = await search(result.name);
+          const eligible = candidate => spotifySearchKey(candidate?.name) === spotifySearchKey(result.name) && /^[A-Za-z0-9]{22}$/.test(candidate.id);
+          const alternate = alternativeQuery(result.name);
+          if (!candidates.some(eligible) && alternate !== result.name) {
+            if (requests >= limit || Date.now() >= deadline) { result.searchState = 'deferred'; continue; }
+            requests++;
+            candidates = await search(alternate);
+          }
+          suggestions.set(key, [...new Map(candidates.filter(eligible).map(candidate => {
               const photos = selectPhotos(candidate, candidate.id);
               return [candidate.id, { name: candidate.name, spotifyUrl: `https://open.spotify.com/artist/${candidate.id}`,
+                ...(normalizeArtistName(candidate.name) !== key && { nameVariant: true }),
+                ...(Array.isArray(candidate.genres) && candidate.genres.length && { genres: candidate.genres.filter(g => typeof g === 'string').slice(0, 3) }),
                 hasPhoto: !!photos, ...(photos && { thumbnailUrl: photos.thumbnailUrl, imageUrl: photos.imageUrl }) }];
             })).values()]);
         } catch { result.searchState = 'unavailable'; stopped = true; continue; }
@@ -167,6 +180,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         }
         result.status = candidate.hasPhoto ? 'spotify' : 'no-photo';
         result.spotifyUrl = candidate.spotifyUrl;
+        if (candidate.genres?.length) result.genres = candidate.genres;
         result.websiteEvidence = website.url;
         if (candidate.hasPhoto) Object.assign(result, { preferredPhoto: candidate.imageUrl, imageUrl: candidate.imageUrl, thumbnailUrl: candidate.thumbnailUrl });
         continue;
@@ -207,10 +221,10 @@ function createSpotifyIntakeReviewer({ now = Date.now, ttlMs = 15 * 60 * 1000, d
     state.busy = true;
     try {
       const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
-      return await reviewSpotifyPhotos(edition, directory, { ...options, limit: Math.min(600, roster.length), deadlineMs,
+      return await reviewSpotifyPhotos(edition, directory, { ...options, limit: Math.min(600, roster.length + Math.min(20, roster.filter(a => alternativeQuery(a.name) !== a.name).length)), deadlineMs,
         cache: state.cache, suggestions: state.suggestions });
     } finally { state.busy = false; }
   };
 }
 
-module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage };
+module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage, spotifySearchKey };

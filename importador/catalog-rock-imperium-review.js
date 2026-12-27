@@ -58,9 +58,17 @@ async function reviewRockImperium({ getPage, download, expectedHash = reviewedHa
     const observed = isPosterResponse(poster) ? ` SHA-256 observado: ${createHash('sha256').update(poster.body).digest('hex')}.` : ' Respuesta de imagen no válida.';
     throw new Error('Rock Imperium: el cartel oficial no coincide byte a byte con la copia original revisada. Es necesario contrastar su distribución; no se ha creado ninguna ficha.' + observed);
   }
-  const byName = new Map(profiles.filter(record => record.url === reviewed.poster).map(record => [record.name, record.profile]));
-  const artists = reviewed.artists.map(artist => ({ name: artist.name, ...(byName.has(artist.name) && { profile: byName.get(artist.name) }),
-    programme: { date: artist.date, updatedOn: reviewed.reviewedOn } }));
+  const byName = new Map(profiles.filter(record => record.url === reviewed.poster).map(record => [record.name, record]));
+  const artists = reviewed.artists.map(artist => {
+    const record = byName.get(artist.name);
+    const userSpotify = artist.name === 'Órbita Kadáver';
+    return { name: artist.name, ...(record && { profile: { ...record.profile }, biographySource: record.evidence?.[0] }),
+      ...(userSpotify && { userSpotify: true, profile: { ...record?.profile,
+        spotifyUrl: 'https://open.spotify.com/artist/6JGo4i8m9MBDkSChwssEHJ', instagramUrl: 'https://www.instagram.com/orbitakadaver',
+        description: 'ÓRBITA KADÁVER surgió en España en 2025 y se mueve entre el death rock y el punk rock. En Spotify figura como ORBITA KADAVER.' },
+        biographyEvidence: 'Aportación del usuario (27/12/2026); género y país: ficha del festival.' }),
+      programme: { date: artist.date, updatedOn: reviewed.reviewedOn } };
+  });
   return { home, edition: { id: 'rock-imperium-2027', festivalId: 'rock-imperium', name: 'Rock Imperium Festival',
     startDate: '2027-07-01', endDate: '2027-07-04', locality: 'Cartagena', venue: 'Parque El Batel', country: 'ES', region: 'Murcia', timezone: 'Europe/Madrid', genres: ['metal', 'rock'],
     source, lineup: reviewed.source, reviewOnly: true, evidence: { dates: announcement, location: announcement, genres: announcement },

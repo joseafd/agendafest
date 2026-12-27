@@ -252,6 +252,10 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
   } catch {
     // Keep an already verified roster even if its optional enrichment fails.
   }
+  if (checkCompleteness && roster?.length) {
+    const { reviewBiographies } = require('./intake-biography');
+    roster = await reviewBiographies(roster, page => getPage(page, download, 1024 * 1024), today);
+  }
   const withRoster = artists => edition.posterLineup ? { ...edition, lineupWatch: undefined, posterLineup: { ...edition.posterLineup, artists } } : { ...edition, lineupWatch: { artists } };
   let reviewEdition = roster ? withRoster(roster) : edition;
   let spotifyPhotoReview;
