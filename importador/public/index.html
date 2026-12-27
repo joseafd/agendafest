@@ -180,18 +180,24 @@
     .studio-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     #catalogSpotifyResults { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 12px; margin: 0; }
     .studio-band { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--studio-border); border-radius: 10px; overflow: hidden; background: var(--studio-panel); }
-    .studio-band[data-reviewed="yes"] { border-color: #64baa4; }
-    .studio-band[data-selected="yes"] { outline: 2px solid #91e3cc; outline-offset: 1px; }
+    .studio-band[data-photo-decision="chosen"] { border-color: #64baa4; }
     .studio-band-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); min-height: 132px; background: #11191a; }
     .studio-band-photos a, .studio-band-photos .studio-photo { display: flex; flex-direction: column; min-width: 0; padding: 0; text-align: center; text-decoration: none; }
     .studio-band-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #11191a; display: block; }
     .studio-band-photos .studio-photo-link { font-size: 11px; padding: 7px 4px; overflow-wrap: anywhere; }
+    .studio-photo-option { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+    .studio-photo-option .studio-action { margin: 0 5px 7px; padding: 7px 5px; }
+    .studio-identity-panel { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--studio-border); background: var(--studio-panel); border-radius: 9px; margin: 12px 0; }
+    .studio-identity-panel h4 { margin: 0; font-size: 16px; }
+    .studio-identity-record { padding: 12px; border: 1px solid var(--studio-border); border-radius: 8px; }
+    .studio-identity-record img { width: 130px; max-height: 100px; object-fit: contain; float: right; margin: 0 0 10px 10px; }
+    .studio-identity-record label { display: block; font-size: 13px; margin: 8px 0 4px; }
+    .studio-identity-record input[type="text"] { width: 100%; }
+    .studio-identity-record .studio-actions { clear: both; margin-top: 9px; }
     .studio-photo-placeholder { display: grid; place-items: center; flex: 1; min-height: 132px; font-size: 13px; color: #a7b3bd; background: #11191a; text-align: center; padding: 10px; }
     .studio-band-body { padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex: 1; }
     .studio-band-body h4 { font-size: 15px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
     .studio-band-body p { font-size: 12px; margin: 0; }
-    .studio-band-body label { margin-top: auto; display: flex; align-items: center; gap: 7px; padding-top: 6px; font-size: 13px; cursor: pointer; }
-    .studio-band-body input { width: 17px; height: 17px; accent-color: #91e3cc; }
     .studio-news { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
     .studio-news li { background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 9px; overflow: hidden; }
     .studio-news img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #11191a; }
@@ -390,16 +396,15 @@
           <div class="studio-toolbar">
             <div><label id="catalogPhotoFilterLabel" for="catalogPhotoFilter">Mostrar</label><select id="catalogPhotoFilter">
               <option value="exceptions">Por revisar</option>
-              <option value="candidate">Candidatas únicas con foto</option>
+                <option value="accepted">Fotos disponibles o aceptadas</option>
               <option value="ambiguous">Varias coincidencias</option>
               <option value="missing">Sin foto o coincidencia</option>
               <option value="pending">Consultas pendientes</option>
-              <option value="reviewed">Revisadas por mí</option>
+                <option value="identity">Identidad por comprobar</option>
               <option value="all">Todas las bandas</option>
             </select></div>
-            <div class="studio-actions"><button class="btn" id="catalogSelectPhotos" type="button" disabled>Seleccionar candidatas visibles</button><button class="btn" id="catalogApprovePhotos" type="button" disabled>Validar selección (0)</button></div>
           </div>
-          <p id="catalogPhotoSelection" role="status" aria-live="polite">Contrasta las fotos candidatas antes de validarlas. La revisión es temporal: no guarda ni vincula fichas.</p>
+            <p id="catalogPhotoSelection" role="status" aria-live="polite">Las fotos de Spotify con una única coincidencia válida se aceptan automáticamente. Si hay varias, elige la correcta.</p>
           <p id="catalogPhotoEmpty" hidden>No hay apariciones en esta vista.</p>
           <ul id="catalogSpotifyResults"></ul>
         </section>
@@ -412,6 +417,7 @@
         <section class="studio-section" aria-labelledby="catalogExceptionsTitle">
           <h3 id="catalogExceptionsTitle">Incidencias que requieren intervención</h3>
           <div id="catalogExceptions" class="studio-exceptions"></div>
+          <div id="catalogIdentityCompare" class="studio-identity-panel" hidden aria-live="polite"></div>
         </section>
         <details id="catalogIntakeReview" hidden>
           <summary>Ver informe técnico completo</summary>

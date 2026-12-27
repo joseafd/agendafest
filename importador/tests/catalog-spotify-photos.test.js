@@ -246,7 +246,7 @@ test('invalid placeholders and non-accredited Spotify artwork do not count as av
   assert.equal(report.coverage.protectedMissing, 1);
 });
 
-test('Studio photo panel shows only review tasks by default, allows all rows and renders a linked candidate thumbnail', async () => {
+test('Studio automatically accepts a unique Spotify photo and excludes it from review tasks', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');
   const path = require('node:path');
@@ -267,10 +267,11 @@ test('Studio photo panel shows only review tasks by default, allows all rows and
     const rows = [...doc.querySelectorAll('#catalogSpotifyResults > li')];
     assert.equal(rows.length, 2);
     assert.equal(rows[0].hidden, true);
-    assert.equal(rows[1].hidden, false);
+    assert.equal(rows[1].hidden, true);
+    assert.equal(rows[1].dataset.photoDecision, 'auto');
     assert.equal(rows[1].querySelector('a').href, spotify(b));
     assert.equal(rows[1].querySelector('img').src, photo(300));
-    assert.match(doc.getElementById('catalogPhotoCoverage').textContent, /1\/2/);
+    assert.match(doc.getElementById('catalogPhotoCoverage').textContent, /2\/2/);
     assert.equal(doc.getElementById('catalogFollow').hidden, true);
     const filter = doc.getElementById('catalogPhotoFilter');
     filter.value = 'all'; filter.dispatchEvent(new dom.window.Event('change'));
@@ -278,7 +279,7 @@ test('Studio photo panel shows only review tasks by default, allows all rows and
   } finally { dom.window.close(); }
 });
 
-test('Studio presents the four review blocks and validates only loaded, unique, unprotected photos temporarily', async () => {
+test('Studio accepts unique Spotify photos, resolves ambiguity and compares an actual directory record without automatic writes', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');
   const path = require('node:path');
@@ -298,11 +299,23 @@ test('Studio presents the four review blocks and validates only loaded, unique, 
       posterLineup: { source: 'https://festival.example/poster.jpg', artists: rows.map(row => ({ name: row.name, url: row.url, programme: { date: '2027-07-01' } })) } };
     const payload = { edition: now, publishEnabled: false, spotifyPhotoReview: { total: names.length, requests: 9, counts: {}, coverage: { current: 0, total: names.length, accreditedNew: 0, candidateNew: 6, counts: { ambiguous: 1, missing: 1 } }, results: rows },
       intakeReview: { roster: names.length, festival: { dates: true, poster: 'verified' }, coverage: Object.fromEntries(['country','genre','biography','music','website','video','day','stage'].map(k => [k, { count: 0, missing: [] }])), news: { status: 'complete', archive: 'https://festival.example/news', items: [{ title: 'News', url: 'https://festival.example/story', image: 'https://festival.example/news.jpg', date: '2026-12-22' }] } },
-      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 0, conflict: 1, new: 8 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : 'new', candidates: [] })) },
+      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }] : [] })) },
       quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}] } };
     const calls = [];
-    dom.window.fetch = async endpoint => { calls.push(endpoint); return endpoint === '/api/catalog/preview' ? { ok: true, json: async () => payload } : { ok: false, status: 503 }; };
+    const { artistFields } = await import('../../src/data/artistIdentity.mjs');
+    const prior = { id: 'prior-first', name: 'First', fields: { country: 'ES', genre: 'metal', officialWebsite: 'https://first.example/' }, sources: [{name:'First',url:'https://previous.example/first'}], locked: [] };
+    const record = { artist: prior, revision: 'test-revision', fields: artistFields, quality: [] };
+    dom.window.fetch = async (endpoint, options) => {
+      calls.push([endpoint, options?.method]);
+      if (endpoint === '/api/catalog/preview') return { ok: true, json: async () => payload };
+      if (endpoint === '/api/artists/prior-first') {
+        if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.deepEqual(body.patch, {}); return { ok: true, json: async () => ({ ...record, artist: { ...prior, sources: [...prior.sources, body.source] } }) }; }
+        return { ok: true, json: async () => record };
+      }
+      return { ok: false, status: 503 };
+    };
     dom.window.eval(script);
+    dom.window.eval(fs.readFileSync(path.join(__dirname, '../public/artist-studio.js'), 'utf8'));
     const doc = dom.window.document, byId = id => doc.getElementById(id);
     byId('catalogUrl').value = now.source;
     byId('catalogForm').dispatchEvent(new dom.window.Event('submit', { cancelable: true }));
@@ -315,33 +328,55 @@ test('Studio presents the four review blocks and validates only loaded, unique, 
     const cards = [...doc.querySelectorAll('#catalogSpotifyResults > li')];
     assert.equal(cards.length, names.length);
     assert.equal(cards[0].querySelector('h4').textContent, 'FIRST');
-    assert.equal(cards[0].querySelector('input').disabled, true);
-    assert.equal(cards[2].querySelector('input').disabled, true);
-    assert.ok(cards.slice(3).every(card => !card.querySelector('input')));
-    for (const card of cards.slice(0, 2)) card.querySelector('img').dispatchEvent(new dom.window.Event('load'));
-    byId('catalogSelectPhotos').click();
-    assert.match(byId('catalogApprovePhotos').textContent, /\(2\)/);
+    assert.equal(cards[0].dataset.photoDecision, 'auto');
+    assert.equal(cards[0].hidden, false, 'prior identity requires checking');
+    assert.equal(cards[1].dataset.photoDecision, 'auto');
+    assert.equal(cards[1].hidden, true, 'new artist with accepted photo requires no review');
+    assert.equal(cards[2].dataset.photoDecision, 'auto');
+    assert.ok(!cards[0].textContent.includes('2027-07-01'));
+    assert.ok(!byId('catalogExceptions').textContent.includes('Sin ficha en el directorio'));
+    assert.equal(doc.querySelector('[data-metric="new"] strong').textContent, '7');
+    const choose = [...cards[3].querySelectorAll('button')].filter(button => button.textContent === 'Elegir esta foto');
+    assert.equal(choose.length, 2);
+    assert.ok(cards.slice(4, 8).every(card => ![...card.querySelectorAll('button')].some(button => button.textContent === 'Elegir esta foto' || button.textContent === 'Aceptar foto Spotify')));
     const before = calls.length;
-    byId('catalogApprovePhotos').click();
+    choose[1].click();
     assert.equal(calls.length, before, 'local review cannot issue a write request');
-    assert.equal(cards[0].dataset.reviewed, 'yes');
-    assert.equal(cards[1].dataset.reviewed, 'yes');
-    assert.equal(cards[0].hidden, true);
-    assert.equal(cards[2].dataset.reviewed, 'no');
-    assert.equal(doc.querySelector('[data-metric="reviewed"] strong').textContent, '2');
-    const filter = byId('catalogPhotoFilter'); filter.value = 'reviewed'; filter.dispatchEvent(new dom.window.Event('change'));
-    assert.equal(cards.filter(card => !card.hidden).length, 2);
-    cards[0].querySelector('.studio-undo').click();
-    assert.equal(cards[0].dataset.reviewed, 'no');
-    assert.equal(cards[0].hidden, true);
-    assert.equal(doc.querySelector('[data-metric="reviewed"] strong').textContent, '1');
+    assert.equal(cards[3].dataset.photoDecision, 'chosen');
+    assert.equal(cards[3].hidden, true);
+    const filter = byId('catalogPhotoFilter'); filter.value = 'accepted'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(cards.filter(card => !card.hidden).length, 4);
+    assert.equal(cards[3].querySelector('.studio-photo-option:not([hidden]) a').href, spotify(ids[4]));
+    [...cards[3].querySelectorAll('button')].find(button => button.textContent === 'Cambiar elección').click();
+    assert.equal(cards[3].dataset.photoPending, 'yes');
+    assert.equal(cards[3].hidden, true);
     filter.value = 'all'; filter.dispatchEvent(new dom.window.Event('change'));
     cards[2].querySelector('img').dispatchEvent(new dom.window.Event('error'));
-    assert.equal(cards[2].querySelector('input').disabled, true);
+    assert.equal(cards[2].dataset.photoAccepted, 'no');
+    assert.equal(cards[2].querySelector('.studio-photo-option button').disabled, true);
+    cards[0].querySelector('.studio-identity-control button').click();
+    await new Promise(resolve => setImmediate(resolve));
+    const compare = byId('catalogIdentityCompare');
+    assert.match(compare.textContent, /ES · metal/);
+    assert.ok([...compare.querySelectorAll('a')].some(a => a.href === 'https://previous.example/first'));
+    const confirm = [...compare.querySelectorAll('button')].find(button => button.textContent === 'Confirmar misma banda');
+    assert.equal(confirm.disabled, true);
+    const evidence = compare.querySelector('input'); evidence.value = 'Coincide la web oficial y el género'; evidence.dispatchEvent(new dom.window.Event('input'));
+    confirm.click();
+    assert.equal(cards[0].dataset.identityPending, 'no');
+    assert.ok(!calls.some(([,method]) => method === 'PUT'));
+    [...compare.querySelectorAll('button')].find(button => button.textContent === 'Abrir ficha para guardar vínculo').click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(byId('artistSourceName').value, 'First');
+    assert.equal(byId('artistSourceUrl').value, source('First'));
+    assert.ok(!calls.some(([,method]) => method === 'PUT'));
+    byId('artistEditor').dispatchEvent(new dom.window.Event('submit', { cancelable: true }));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(calls.some(([,method]) => method === 'PUT'));
+    assert.match(cards[0].textContent, /Vinculada en el directorio local/);
     byId('catalogUrl').dispatchEvent(new dom.window.Event('input'));
     assert.equal(byId('catalogDashboard').hidden, true);
     assert.equal(byId('catalogSpotifyResults').children.length, 0);
-    assert.equal(byId('catalogApprovePhotos').disabled, true);
     assert.equal(payload.spotifyPhotoReview.results[0].status, 'needs-identity');
   } finally { dom.window.close(); }
 });
