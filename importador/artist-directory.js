@@ -14,7 +14,7 @@ const aliases = artist => [artist.name, artist.fields?.displayName, ...artist.so
 
 // Name matches only produce a review queue. Never choose an identity by name.
 async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
-  const { artistSearchKey, normalizeArtistName, announcedArtistKey, spotifyArtistId, canonicalArtistSource } = await identity;
+  const { artistSearchKey, normalizeArtistName, announcedArtistKey, spotifyArtistId, canonicalArtistSource, artistFields } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const proofFor = await createIntakeEvidence(edition, directory);
   const names = new Map(), sources = new Map(), spotify = new Map(), storedSpotify = new Map(), explicit = new Map();
@@ -84,7 +84,8 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
     const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
     const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : proof?.social && !officialId ? 'verified-social' : 'verified-spotify') : 'new';
     const websiteEvidence = !conflicts && appearance.verifiedWebsiteAccount && sourceId ? { website: appearance.verifiedWebsiteAccount, spotifyUrl: appearance.profile.spotifyUrl } : undefined;
-    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
+    const incomingProfile = Object.fromEntries(Object.entries(appearance.profile ?? {}).filter(([field, value]) => Object.hasOwn(artistFields, field) && typeof value === 'string' && value.trim()));
+    return { name: appearance.name, url, status, incomingProfile, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
   });
   const counts = Object.fromEntries(['linked', 'verified-spotify', 'verified-social', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
   return { total: results.length, counts, websiteAccredited: results.filter(row => row.websiteEvidence).length, results };

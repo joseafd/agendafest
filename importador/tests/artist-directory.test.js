@@ -30,6 +30,7 @@ test('reviewed Rock Imperium evidence reuses only the confirmed directory identi
   const identities = await reviewIntakeIdentities(edition, directory);
   assert.deepEqual(identities.results.filter(row => row.status === 'verified-spotify').map(row => row.name), ['Marilyn Manson', 'Igorrr', 'Cryptopsy', 'Overkill', 'Calva Louise', 'Helloween']);
   assert.equal(identities.results.find(row => row.name === 'Evanescence').status, 'review');
+  assert.deepEqual(identities.results.find(row => row.name === 'Evanescence').incomingProfile,{genre:'Metal'});
   const requested = [];
   const photos = await reviewSpotifyPhotos(edition, directory, { lookup: async id => { requested.push(id); return { id, images: [{ url: 'https://i.scdn.co/image/test', width: 640, height: 640 }] }; } });
   assert.equal(requested.length, 6);

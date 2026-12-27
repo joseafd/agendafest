@@ -194,6 +194,20 @@
     .studio-identity-record label { display: block; font-size: 13px; margin: 8px 0 4px; }
     .studio-identity-record input[type="text"] { width: 100%; }
     .studio-identity-record .studio-actions { clear: both; margin-top: 9px; }
+    .studio-compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px 12px; align-items: stretch; margin: 12px 0; }
+    .studio-compare-heading { padding: 9px 10px; background: #243f3b; border-radius: 6px; font-size: 15px; }
+    .studio-compare-heading.stored { background: #303740; }
+    .studio-compare-field { grid-column: 1 / -1; font-weight: 600; margin-top: 9px; color: var(--studio-muted); font-size: 13px; }
+    .studio-compare-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; padding: 10px; border: 1px solid var(--studio-border); border-radius: 7px; background: #171d21; }
+    .studio-compare-cell:has(.studio-compare-choice input:checked) { border-color: var(--studio-accent); }
+    .studio-compare-cell img { float: none; margin: 0; width: min(100%, 240px); max-height: 150px; object-fit: contain; }
+    .studio-compare-cell input[type=text], .studio-compare-cell textarea { width: 100%; box-sizing: border-box; min-width: 0; background: var(--input-bg); color: var(--text-color); border: 1px solid #41434b; border-radius: 5px; padding: 8px; font: inherit; }
+    .studio-compare-cell textarea { resize: vertical; }
+    .studio-compare-value { white-space: pre-wrap; overflow-wrap: anywhere; width: 100%; }
+    .studio-identity-record .studio-compare-choice { display: flex; gap: 6px; align-items: center; margin: auto 0 0; font-size: 13px; }
+    .studio-compare-choice input { accent-color: var(--studio-accent); flex: 0 0 auto; }
+    .studio-compare-source a { margin-right: 8px; }
+    @media (max-width: 560px) { .studio-compare-grid { gap: 4px; } .studio-compare-cell { padding: 6px; } .studio-compare-heading { padding: 7px 5px; font-size: 13px; } .studio-compare-cell input[type=text], .studio-compare-cell textarea { padding: 6px 4px; font-size: 13px; } }
     .studio-photo-placeholder { display: grid; place-items: center; flex: 1; min-height: 132px; font-size: 13px; color: #a7b3bd; background: #11191a; text-align: center; padding: 10px; }
     .studio-band-body { padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex: 1; }
     .studio-band-body h4 { font-size: 15px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
@@ -401,7 +415,7 @@
               <option value="ambiguous">Varias coincidencias</option>
               <option value="missing">Sin foto o coincidencia</option>
               <option value="pending">Consultas pendientes</option>
-                <option value="identity">Identidad por comprobar</option>
+                <option value="identity">Fichas previas por comprobar</option>
               <option value="rejected">Identidades no confirmadas</option>
               <option value="all">Todas las bandas</option>
             </select></div>

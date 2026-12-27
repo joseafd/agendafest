@@ -187,6 +187,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 55. **Studio: administración por excepción y confirmación binaria** - *27 de diciembre de 2026; solicitado por el usuario.* Mostrar por defecto las incidencias de foto e identidad; no cambiar de filtro al resolver una foto o identidad. La comparación de identidad ofrece CONFIRMAR y NO CONFIRMAR, sin justificación de texto obligatoria. Confirmar prepara la ficha para guardado explícito; no confirmar descarta la candidatura durante la consulta sin crear ni vincular una ficha. Conservar elecciones por guardar y descartes accesibles en filtros específicos; mantener protecciones y conflictos.
 
+56. **Studio: comparación de fichas y selección de campos** - *27 de diciembre de 2026; solicitado por el usuario.* Separar los datos obtenidos en la consulta de los de la ficha previa, en dos columnas de campos alineados; permitir conservar, aceptar o completar cada valor y guardar desde esa comparación tras confirmar la identidad. No equiparar coincidencia nominal pendiente a una discrepancia factual. Mantener los campos bloqueados, las ausencias protegidas y los controles de identidad, validación y revisión del servidor; conservar la ficha previa por defecto donde tenga dato y no cambiarla sin elección. La confirmación no guarda automáticamente, el guardado es explícito y local.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
