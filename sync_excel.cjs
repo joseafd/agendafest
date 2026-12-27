@@ -119,7 +119,8 @@ artistasData.forEach(art => {
   const instagramUrl = art['Instagram'] ? String(art['Instagram']).trim() : '';
   const facebookUrl = art['Facebook'] ? String(art['Facebook']).trim() : '';
   const officialWebsite = art['Web Oficial Artista'] ? String(art['Web Oficial Artista']).trim() : '';
-  const tiktokUrl = art['TikTok'] ? String(art['TikTok']).trim() : '';
+  const rawTikTok = art['TikTok'] ? String(art['TikTok']).trim() : '';
+  const tiktokUrl = rawTikTok === '124' ? '' : rawTikTok;
   const xUrl = art['X URL'] ? String(art['X URL']).trim() : '';
   
   const { title, description } = extractTitleAndDescription(rawDesc);

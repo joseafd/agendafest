@@ -248,4 +248,13 @@ function createSpotifyIntakeReviewer({ now = Date.now, ttlMs = 15 * 60 * 1000, d
   };
 }
 
-module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage, spotifySearchKey };
+// Only a directly provided artist URL is accepted; lookup uses Spotify's fixed API.
+async function resolveSpotifyPhoto(value,{lookup=getSpotifyArtistById,enabled=true}={}){
+  const fail=(status,message)=>Object.assign(new Error(message),{status});
+  let id;try{const u=new URL(value);if(u.origin==='https://open.spotify.com'&&!u.username&&!u.password&&!u.port)id=/^\/(?:intl-[a-z]{2}\/)?artist\/([A-Za-z0-9]{22})\/?$/.exec(u.pathname)?.[1];}catch{}
+  if(!id)throw fail(400,'Introduce una URL de artista de Spotify válida (no un álbum o lista).');
+  if(!enabled)throw fail(503,'Spotify no está configurado. Puedes aportar una foto directa.');
+  let profile;try{profile=await lookup(id);}catch(error){throw fail(error.status===429?429:503,error.status===429?'Spotify ha limitado las consultas. Inténtalo más tarde.':'No se pudo consultar ese artista en Spotify.');}if(profile?.id!==id||typeof profile.name!=='string'||!profile.name.trim())throw fail(422,'Spotify no devolvió el perfil solicitado.');
+  const photos=selectPhotos(profile,id);return {name:profile.name,spotifyUrl:'https://open.spotify.com/artist/'+id,...photos};
+}
+module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage, spotifySearchKey, resolveSpotifyPhoto };

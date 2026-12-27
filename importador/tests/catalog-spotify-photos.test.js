@@ -380,15 +380,16 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
       posterLineup: { source: 'https://festival.example/poster.jpg', artists: rows.map(row => ({ name: row.name, url: row.url, programme: { date: '2027-07-01' } })) } };
     const payload = { edition: now, publishEnabled: false, spotifyPhotoReview: { total: names.length, requests: 9, counts: {}, coverage: { current: 0, total: names.length, accreditedNew: 0, candidateNew: 6, counts: { ambiguous: 1, missing: 1 } }, results: rows },
       intakeReview: { roster: names.length, festival: { dates: true, poster: 'verified' }, coverage: Object.fromEntries(['country','genre','biography','music','website','video','day','stage'].map(k => [k, { count: 0, missing: [] }])), news: { status: 'complete', archive: 'https://festival.example/news', items: [{ title: 'News', url: 'https://festival.example/story', image: 'https://festival.example/news.jpg', date: '2026-12-22' }] } },
-      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', ...(row.name==='First' && {incomingProfile:{country:'FR',genre:'doom',description:'Source biography',officialWebsite:'https://new.example/'}}), candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }, { id:'prior-second', name:'First (homonym)', sources:[{name:'First',url:'https://previous.example/second'}] }] : [] })) },
-      quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}] } };
+      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', ...(row.name==='First' && {incomingProfile:{country:'Spain',genre:'Progressive Metal',description:'Source biography',officialWebsite:'https://new.example/'}}), candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }, { id:'prior-second', name:'First (homonym)', sources:[{name:'First',url:'https://previous.example/second'}] }] : [] })) },
+      quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}, {name:'Missing',url:source('Missing'),issues:[{field:'imageUrl',severity:'error',code:'placeholder',message:'Valor 124',origin:'directorio'}]}] } };
     const calls = [];
     const { artistFields } = await import('../../src/data/artistIdentity.mjs');
-    const prior = { id: 'prior-first', name: 'First', fields: { country: 'ES', genre: 'metal', imageUrl:'https://first.example/old.jpg', officialWebsite: 'https://first.example/' }, sources: [{name:'First',url:'https://previous.example/first'}], locked: ['country'] };
+    const prior = { id: 'prior-first', name: 'First', fields: { country: 'ES', genre: 'Metal progresivo', imageUrl:'https://first.example/old.jpg', officialWebsite: 'https://first.example/' }, sources: [{name:'First',url:'https://previous.example/first'}], locked: ['country'] };
     const record = { artist: prior, revision: 'test-revision', fields: artistFields, quality: [] };
     dom.window.fetch = async (endpoint, options) => {
       calls.push([endpoint, options?.method]);
       if (endpoint === '/api/catalog/preview') return { ok: true, json: async () => payload };
+      if (endpoint === '/api/catalog/spotify-artist') return {ok:true,json:async()=>({name:'Missing',spotifyUrl:spotify(ids[9]),imageUrl:photo(640),thumbnailUrl:photo(300)})};
       if (endpoint === '/api/artists/prior-second') return { ok: true, json: async () => ({ ...record, artist: { ...prior, id:'prior-second', name:'First (homonym)' } }) };
       if (endpoint === '/api/artists/prior-first') {
         if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.equal(body.revision,'test-revision'); assert.deepEqual(body.locked,['country']); assert.deepEqual(body.patch, { displayName:'FIRST',spotifyUrl:spotify(ids[0]),genre:'doom',description:'Corrected biography' }); return { ok: true, json: async () => ({ ...record, artist: { ...prior, fields: { ...prior.fields, ...body.patch }, sources: [...prior.sources, body.source] } }) }; }
@@ -447,7 +448,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     cards[0].querySelector('.studio-identity-control button').click();
     await new Promise(resolve => setImmediate(resolve));
     const compare = byId('catalogIdentityCompare');
-    assert.match(compare.textContent,/Consulta actual/); assert.match(compare.textContent,/Ficha del directorio/); assert.equal(byId('compare-field-country').value,'FR'); assert.equal(byId('compare-field-country').disabled,true); assert.match(compare.textContent,/ES/); assert.match(compare.textContent,/metal/);
+    assert.match(compare.textContent,/Consulta actual/); assert.match(compare.textContent,/Ficha del directorio/); assert.equal(byId('compare-field-country').value,'Spain'); assert.equal(compare.querySelectorAll('.studio-compare-status[data-state=checked]').length,2); assert.equal(byId('compare-field-country').disabled,true); assert.match(compare.textContent,/ES/); assert.match(compare.textContent,/Metal progresivo/);
     assert.ok([...compare.querySelectorAll('a')].some(a => a.href === 'https://previous.example/first'));
     const buttonByText = label => [...compare.querySelectorAll('button')].find(button => button.textContent === label);
     assert.ok(!compare.textContent.includes('¿Qué confirma')); assert.ok(compare.querySelector('input[type=radio]')); 
@@ -466,7 +467,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     await new Promise(resolve => setImmediate(resolve));
     filter.value = 'identity'; filter.dispatchEvent(new dom.window.Event('change'));
     const genre=compare.querySelector('input[name="compare-choice-genre"][value="incoming"]');
-    assert.equal(genre.checked,false); genre.click();
+    assert.equal(genre.checked,false); genre.click(); const editGenre=byId('compare-field-genre'); editGenre.value='doom'; editGenre.dispatchEvent(new dom.window.Event('input',{bubbles:true}));
     const bio=byId('compare-field-description'); bio.value='Corrected biography'; bio.dispatchEvent(new dom.window.Event('input',{bubbles:true}));
     assert.equal(compare.querySelector('input[name="compare-choice-officialWebsite"][value="stored"]').checked,true);
     assert.equal(compare.querySelector('input[name="compare-choice-imageUrl"][value="stored"]').checked,true);
@@ -493,6 +494,15 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(cards[0].dataset.savePending, 'no');
     assert.equal(filter.value,'to-save'); assert.equal(cards[0].hidden,true);
     assert.equal(cards[0].querySelector('.studio-band-photos img').src,'https://first.example/old.jpg');
+    filter.value='exceptions'; filter.dispatchEvent(new dom.window.Event('change'));
+    const missing=cards[8];assert.equal(missing.hidden,false);
+    const summaryButton=[...byId('catalogExceptions').querySelectorAll('li')].find(li=>li.textContent.includes('MISSING')&&li.querySelector('button')?.textContent==='Resolver foto').querySelector('button');summaryButton.click();
+    const resolver=missing.querySelector('.studio-photo-resolver');assert.equal(resolver.hidden,false);
+    resolver.querySelector('input').value=spotify(ids[9]);[...resolver.querySelectorAll('button')].find(b=>b.textContent==='Consultar perfil Spotify').click();
+    await new Promise(resolve=>setImmediate(resolve));
+    [...resolver.querySelectorAll('button')].find(b=>b.textContent==='Usar esta foto').click();
+    assert.equal(filter.value,'exceptions');assert.equal(missing.hidden,true);assert.equal(missing.dataset.photoDecision,'chosen');
+    filter.value='to-save';filter.dispatchEvent(new dom.window.Event('change'));assert.equal(missing.hidden,false);
     byId('catalogUrl').dispatchEvent(new dom.window.Event('input'));
     assert.equal(byId('catalogDashboard').hidden, true);
     assert.equal(byId('catalogSpotifyResults').children.length, 0);
@@ -512,4 +522,11 @@ test('alias and one exact Facebook profile distinguish Spotify accounts, excludi
   assert.equal(report.results[0].spotifyUrl,spotify(a));
   assert.ok(report.results[0].socialEvidence.endsWith('/band'));
   assert.deepEqual(readSpotifySocials(load('<link rel="canonical" href="'+spotify(b)+'"><a href="https://facebook.com/band">Facebook</a>'),spotify(a)),{});
+});
+
+test('manual Spotify profile lookup accepts localized artist URLs only and checks the returned ID',async()=>{
+ const {resolveSpotifyPhoto}=require('../catalog-spotify-photos');let calls=0;const lookup=async id=>{calls++;return {...response(id),name:'Example'};};
+ const result=await resolveSpotifyPhoto('https://open.spotify.com/intl-es/artist/'+a+'?si=test',{lookup});assert.equal(result.spotifyUrl,spotify(a));assert.equal(result.imageUrl,photo(640));assert.equal(calls,1);
+ await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com/album/'+a,{lookup}),/artista/);await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com.evil.example/artist/'+a,{lookup}),/artista/);assert.equal(calls,1);
+ await assert.rejects(resolveSpotifyPhoto(spotify(a),{lookup:async()=>({...response(b),name:'Wrong'})}),/perfil solicitado/);
 });

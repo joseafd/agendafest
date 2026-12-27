@@ -223,3 +223,9 @@ test('importación antigua distingue actuaciones repetidas de ID reutilizado y p
   const bad = await reviewLegacyQuality([{artistName: 'Beta', bio: 'Art Gates Records es un sello discográfico.'}], []);
   assert.ok(bad[0].issues.some(i => i.code === 'unrelated-subject'));
 });
+
+test('TikTok legacy cleanup deletes only the exact unlocked placeholder and is idempotent',()=>{
+ const {removeLegacyTikTok}=require('../repair-legacy-tiktok.cjs');const fs=require('node:fs');const dir=fs.mkdtempSync(path.join(os.tmpdir(),'af-tiktok-'));const file=path.join(dir,'directory.json');
+ const data={version:1,artists:[{id:'one',fields:{tiktokUrl:'124',genre:'Metal'},locked:[]},{id:'two',fields:{tiktokUrl:'124'},locked:['tiktokUrl']},{id:'three',fields:{tiktokUrl:'https://www.tiktok.com/@artist'},locked:[]},{id:'four',fields:{tiktokUrl:null},locked:[]}]};
+ try{fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');assert.deepEqual(removeLegacyTikTok(file),{found:2,removed:0,eligible:1,protected:1});assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),data);assert.equal(removeLegacyTikTok(file,{apply:true}).removed,1);delete data.artists[0].fields.tiktokUrl;assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),data);assert.equal(removeLegacyTikTok(file,{apply:true}).removed,0);}finally{fs.unlinkSync(file);fs.rmdirSync(dir);}
+});

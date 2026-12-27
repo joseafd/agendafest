@@ -11,7 +11,7 @@ const resu = read('../src/data/resurrection2027Lineup.json');
 const artists = new Map();
 const bySpotify = new Map();
 const idFor = key => 'af-' + createHash('sha256').update(key).digest('hex').slice(0, 20);
-const pack = profile => Object.fromEntries(Object.keys(artistFields).filter(field => typeof profile[field] === 'string' && profile[field].trim())
+const pack = profile => Object.fromEntries(Object.keys(artistFields).filter(field => typeof profile[field] === 'string' && profile[field].trim() && !(field === 'tiktokUrl' && profile[field].trim() === '124'))
   .map(field => [field, profile[field]]));
 
 for (const edition of Object.values(agendaFestData)) for (const day of edition.days) for (const act of day.acts) {

@@ -189,6 +189,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 56. **Studio: comparación de fichas y selección de campos** - *27 de diciembre de 2026; solicitado por el usuario.* Separar los datos obtenidos en la consulta de los de la ficha previa, en dos columnas de campos alineados; permitir conservar, aceptar o completar cada valor y guardar desde esa comparación tras confirmar la identidad. No equiparar coincidencia nominal pendiente a una discrepancia factual. Mantener los campos bloqueados, las ausencias protegidas y los controles de identidad, validación y revisión del servidor; conservar la ficha previa por defecto donde tenga dato y no cambiarla sin elección. La confirmación no guarda automáticamente, el guardado es explícito y local.
 
+57. **Studio: equivalencia de datos, fotos por excepción y limpieza de TikTok** - *27 de diciembre de 2026; solicitado por el usuario.* Considerar equivalentes países traducidos y códigos, y géneros realmente equivalentes en distintos idiomas sin reescribir los datos anteriores ni acreditar identidad por ello. Permitir resolver fotos pendientes aportando URL de artista Spotify o URL directa de foto; confirmar la propuesta y guardar explícitamente, preservando bloqueos y conflictos. Eliminar exactamente el marcador heredado 124 de TikTok no bloqueado como ausencia desconocida, mantener enlaces válidos y evitar regenerarlo desde Excel o inicialización. No autoriza publicación, fusiones automáticas ni monitores.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

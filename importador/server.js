@@ -20,7 +20,7 @@ const {
 const { scrapeFestival } = require('./scraper');
 const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
 const { isRockImperiumReviewUrl } = require('./catalog-rock-imperium-review');
-const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
+const { createSpotifyIntakeReviewer, resolveSpotifyPhoto } = require('./catalog-spotify-photos');
 const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('./artist-directory');
@@ -298,6 +298,7 @@ function artistEndpoint(handler) {
 app.get('/api/artists', requireAuth, artistEndpoint(req => findArtists(req.query.q ?? '')));
 app.get('/api/artists/:id', requireAuth, artistEndpoint(req => getArtist(req.params.id)));
 app.put('/api/artists/:id', requireAuth, artistEndpoint(req => saveArtist(req.params.id, req.body)));
+app.post('/api/catalog/spotify-artist', requireAuth, artistEndpoint(req => resolveSpotifyPhoto(req.body?.url, {enabled:isSpotifyConfigured()})));
 
 // Status API
 app.get('/api/status', requireAuth, (req, res) => {
