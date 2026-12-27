@@ -175,6 +175,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 49. **Control preventivo de calidad de las fichas en Studio** — *25 de diciembre de 2026; aprobado el control automático tras la auditoría de metadatos.* Separar errores objetivos de formato, enlaces compartidos y biografías descartadas de advertencias y datos pendientes; mostrar excepciones en Alta por URL y editor de bandas, impedir introducir datos erróneos en el guardado de fichas o importación tradicional y mantener las actuaciones aunque falte información. La coincidencia de nombre, texto o imagen no acredita identidad; la calidad de contenido exige contraste con fuentes. No eliminar datos preexistentes, saltar bloqueos, fusionar automáticamente, ejecutar monitores o publicar.
 
+50. **Studio: revisión visual del alta por excepciones** - *27 de diciembre de 2026; rediseño aprobado tras la consulta real de Rock Imperium.* Agrupar el resultado en datos/recursos de festival, bandas y fotografías en cuadrícula, noticias e incidencias; conservar el informe técnico desplegable. Facilitar la selección conjunta de candidatas únicas para revisión visual local, distinguiéndola de identidad acreditada y guardado de fichas; no incluir ambiguas, conflictos, protegidas ni imágenes que no se hayan cargado. Mantener los límites de publicación, no fusionar por nombre y no activar monitores. Pendiente comprobar la pantalla con el usuario y acordar la persistencia de las aprobaciones por separado.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

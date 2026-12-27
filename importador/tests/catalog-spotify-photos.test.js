@@ -277,3 +277,71 @@ test('Studio photo panel shows only review tasks by default, allows all rows and
     assert.ok(rows.every(row => !row.hidden));
   } finally { dom.window.close(); }
 });
+
+test('Studio presents the four review blocks and validates only loaded, unique, unprotected photos temporarily', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+  const script = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8');
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'http://127.0.0.1:3030/' });
+  try {
+    const names = ['First', 'Second', 'Unloaded', 'Ambiguous', 'Protected', 'Conflict', 'Shared one', 'Shared two', 'Missing'];
+    const ids = Array.from({ length: 10 }, (_, i) => String(i).repeat(22));
+    const nominal = (name, id) => ({ name, url: source(name), category: 'candidate', status: 'needs-identity', searchState: 'candidate-photo', candidates: [{ name, spotifyUrl: spotify(id), hasPhoto: true, thumbnailUrl: photo(300) }] });
+    const rows = [nominal(names[0], ids[0]), nominal(names[1], ids[1]), nominal(names[2], ids[2]),
+      { ...nominal(names[3], ids[3]), category: 'ambiguous', searchState: 'ambiguous', candidates: [nominal(names[3], ids[3]).candidates[0], nominal(names[3], ids[4]).candidates[0]] },
+      { ...nominal(names[4], ids[5]), category: 'protected', status: 'protected' },
+      nominal(names[5], ids[6]), nominal(names[6], ids[7]), nominal(names[7], ids[7]),
+      { name: names[8], url: source(names[8]), category: 'missing', status: 'needs-identity', searchState: 'no-match' }];
+    const now = { name: 'Festival', source: 'https://festival.example/', startDate: '2027-07-01', endDate: '2027-07-04', country: 'ES', locality: 'Cartagena', genres: ['metal'], reviewOnly: true,
+      posterLineup: { source: 'https://festival.example/poster.jpg', artists: rows.map(row => ({ name: row.name, url: row.url, programme: { date: '2027-07-01' } })) } };
+    const payload = { edition: now, publishEnabled: false, spotifyPhotoReview: { total: names.length, requests: 9, counts: {}, coverage: { current: 0, total: names.length, accreditedNew: 0, candidateNew: 6, counts: { ambiguous: 1, missing: 1 } }, results: rows },
+      intakeReview: { roster: names.length, festival: { dates: true, poster: 'verified' }, coverage: Object.fromEntries(['country','genre','biography','music','website','video','day','stage'].map(k => [k, { count: 0, missing: [] }])), news: { status: 'complete', archive: 'https://festival.example/news', items: [{ title: 'News', url: 'https://festival.example/story', image: 'https://festival.example/news.jpg', date: '2026-12-22' }] } },
+      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 0, conflict: 1, new: 8 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : 'new', candidates: [] })) },
+      quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}] } };
+    const calls = [];
+    dom.window.fetch = async endpoint => { calls.push(endpoint); return endpoint === '/api/catalog/preview' ? { ok: true, json: async () => payload } : { ok: false, status: 503 }; };
+    dom.window.eval(script);
+    const doc = dom.window.document, byId = id => doc.getElementById(id);
+    byId('catalogUrl').value = now.source;
+    byId('catalogForm').dispatchEvent(new dom.window.Event('submit', { cancelable: true }));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(byId('catalogDashboard').hidden, false);
+    assert.equal(byId('catalogIntakeReview').open, false);
+    assert.equal(byId('catalogPosterImage').src, now.posterLineup.source);
+    assert.equal(byId('catalogNewsItems').querySelector('img').src, payload.intakeReview.news.items[0].image);
+    assert.equal(byId('catalogFollow').hidden, true);
+    const cards = [...doc.querySelectorAll('#catalogSpotifyResults > li')];
+    assert.equal(cards.length, names.length);
+    assert.equal(cards[0].querySelector('h4').textContent, 'FIRST');
+    assert.equal(cards[0].querySelector('input').disabled, true);
+    assert.equal(cards[2].querySelector('input').disabled, true);
+    assert.ok(cards.slice(3).every(card => !card.querySelector('input')));
+    for (const card of cards.slice(0, 2)) card.querySelector('img').dispatchEvent(new dom.window.Event('load'));
+    byId('catalogSelectPhotos').click();
+    assert.match(byId('catalogApprovePhotos').textContent, /\(2\)/);
+    const before = calls.length;
+    byId('catalogApprovePhotos').click();
+    assert.equal(calls.length, before, 'local review cannot issue a write request');
+    assert.equal(cards[0].dataset.reviewed, 'yes');
+    assert.equal(cards[1].dataset.reviewed, 'yes');
+    assert.equal(cards[0].hidden, true);
+    assert.equal(cards[2].dataset.reviewed, 'no');
+    assert.equal(doc.querySelector('[data-metric="reviewed"] strong').textContent, '2');
+    const filter = byId('catalogPhotoFilter'); filter.value = 'reviewed'; filter.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(cards.filter(card => !card.hidden).length, 2);
+    cards[0].querySelector('.studio-undo').click();
+    assert.equal(cards[0].dataset.reviewed, 'no');
+    assert.equal(cards[0].hidden, true);
+    assert.equal(doc.querySelector('[data-metric="reviewed"] strong').textContent, '1');
+    filter.value = 'all'; filter.dispatchEvent(new dom.window.Event('change'));
+    cards[2].querySelector('img').dispatchEvent(new dom.window.Event('error'));
+    assert.equal(cards[2].querySelector('input').disabled, true);
+    byId('catalogUrl').dispatchEvent(new dom.window.Event('input'));
+    assert.equal(byId('catalogDashboard').hidden, true);
+    assert.equal(byId('catalogSpotifyResults').children.length, 0);
+    assert.equal(byId('catalogApprovePhotos').disabled, true);
+    assert.equal(payload.spotifyPhotoReview.results[0].status, 'needs-identity');
+  } finally { dom.window.close(); }
+});

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgendaFest - Importador Local</title>
   <style>
     :root {
@@ -146,6 +147,68 @@
     #artistEditor fieldset { margin-block: 18px; border: 1px solid var(--border-color); border-radius: 6px; }
     #artistEditor a { color: #93c5fd; }
     #artistMatches li { margin-bottom: 5px; }
+
+    /* Studio intake: operational summary, photographic review and exceptions. */
+    #catalogForm { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+    #catalogForm .form-group { flex: 1 1 300px; margin: 0; }
+    #catalogForm label, #catalogPhotoFilterLabel { display: block; margin-bottom: 6px; font-size: 13px; color: #b6bec7; }
+    #catalogUrl, #catalogPhotoFilter { box-sizing: border-box; padding: 10px 12px; border: 1px solid #41434b; border-radius: 8px; background: var(--input-bg); color: var(--text-color); font: inherit; max-width: 100%; }
+    #catalogUrl { width: 100%; }
+    #catalogStatus { color: #c8d0d5; font-size: 14px; line-height: 1.5; }
+    #catalogDashboard { --studio-accent: #91e3cc; --studio-muted: #a7b3bd; --studio-panel: #1b2025; --studio-border: #343e45; color: var(--text-color); }
+    #catalogDashboard [hidden] { display: none !important; }
+    #catalogDashboard a { color: #9de3d5; text-underline-offset: 3px; }
+    #catalogDashboard :focus-visible { outline: 2px solid #91e3cc; outline-offset: 3px; }
+    .studio-hero { display: flex; gap: 20px; align-items: center; padding: 20px; background: #192b2e; border: 1px solid #355354; border-radius: 12px; }
+    .studio-hero h3 { margin: 0 0 7px; font-size: clamp(20px, 3vw, 29px); }
+    .studio-hero p { margin: 5px 0; color: #c5d5d4; line-height: 1.5; }
+    .studio-hero img { display: block; width: 92px; max-height: 140px; object-fit: contain; border-radius: 6px; }
+    .studio-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; margin: 14px 0 22px; }
+    .studio-metric { padding: 13px; background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 9px; }
+    .studio-metric strong { display: block; font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--studio-accent); }
+    .studio-metric span { display: block; color: var(--studio-muted); font-size: 13px; margin-top: 5px; }
+    .studio-section { border-top: 1px solid var(--studio-border); padding: 18px 0; }
+    .studio-section h3 { margin: 0 0 10px; font-size: 18px; }
+    .studio-section p { color: var(--studio-muted); margin: 6px 0 12px; font-size: 14px; line-height: 1.5; }
+    .studio-resources { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 10px 0; }
+    .studio-resources li, .studio-chip { padding: 5px 8px; border-radius: 6px; background: #28242a; border: 1px solid #554b38; color: #f4cb83; font-size: 12px; line-height: 1.3; }
+    .studio-resources li[data-state="checked"], .studio-chip[data-state="checked"] { background: #19372f; border-color: #3a695a; color: #a8e8d1; }
+    .studio-chip[data-state="conflict"] { color: #ffbab7; border-color: #704644; background: #392729; }
+    .studio-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .studio-toolbar .btn, .studio-action { background: #284a48; color: #c8f6e8; border: 1px solid #49736e; border-radius: 7px; font-size: 13px; padding: 9px 12px; cursor: pointer; }
+    .studio-toolbar .btn:disabled, .studio-action:disabled { opacity: .46; cursor: not-allowed; }
+    .studio-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    #catalogSpotifyResults { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 12px; margin: 0; }
+    .studio-band { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--studio-border); border-radius: 10px; overflow: hidden; background: var(--studio-panel); }
+    .studio-band[data-reviewed="yes"] { border-color: #64baa4; }
+    .studio-band[data-selected="yes"] { outline: 2px solid #91e3cc; outline-offset: 1px; }
+    .studio-band-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); min-height: 132px; background: #11191a; }
+    .studio-band-photos a, .studio-band-photos .studio-photo { display: flex; flex-direction: column; min-width: 0; padding: 0; text-align: center; text-decoration: none; }
+    .studio-band-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #11191a; display: block; }
+    .studio-band-photos .studio-photo-link { font-size: 11px; padding: 7px 4px; overflow-wrap: anywhere; }
+    .studio-photo-placeholder { display: grid; place-items: center; flex: 1; min-height: 132px; font-size: 13px; color: #a7b3bd; background: #11191a; text-align: center; padding: 10px; }
+    .studio-band-body { padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex: 1; }
+    .studio-band-body h4 { font-size: 15px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+    .studio-band-body p { font-size: 12px; margin: 0; }
+    .studio-band-body label { margin-top: auto; display: flex; align-items: center; gap: 7px; padding-top: 6px; font-size: 13px; cursor: pointer; }
+    .studio-band-body input { width: 17px; height: 17px; accent-color: #91e3cc; }
+    .studio-news { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+    .studio-news li { background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 9px; overflow: hidden; }
+    .studio-news img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #11191a; }
+    .studio-news a { display: block; padding: 12px; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+    .studio-news time { display: block; padding: 0 12px 10px; color: var(--studio-muted); font-size: 12px; }
+    .studio-exceptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+    .studio-exceptions details, #catalogIntakeReview { background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 8px; padding: 12px; }
+    .studio-exceptions summary, #catalogIntakeReview summary { cursor: pointer; font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .studio-exceptions ul, #catalogIntakeFields { font-size: 13px; padding-left: 19px; line-height: 1.6; overflow-wrap: anywhere; }
+    #catalogIntakeFields details { margin: 3px 0 8px; }
+    @media (max-width: 650px) {
+      .studio-hero { padding: 13px; gap: 12px; }
+      .studio-hero img { width: 64px; }
+      #catalogSpotifyResults { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+      .studio-band-body { padding: 9px; }
+      .studio-band-body h4 { font-size: 13px; }
+    }
 
     input[type="text"] {
       width: 100%;
@@ -302,7 +365,7 @@
     </div>
     <div class="card">
       <h2>Catálogo automático · Alta por URL</h2>
-      <p>Consulta las fechas, el lugar y la clasificación que se pueden confirmar sin rellenar una ficha. No modifica la importación de horarios ni los enlaces de bandas.</p>
+      <p>Consulta el cartel, las bandas, las noticias y los recursos de la edición antes de darla de alta.</p>
       <form id="catalogForm">
         <div class="form-group">
           <label for="catalogUrl">URL oficial del festival (HTTPS)</label>
@@ -311,28 +374,51 @@
         <button class="btn" type="submit">Consultar festival</button>
       </form>
       <p id="catalogStatus" role="status" aria-live="polite"></p>
-      <details id="catalogIntakeReview" hidden open>
-        <summary>Completitud de la consulta de alta</summary>
-        <p>Datos comprobados en esta consulta. Lo pendiente puede existir en la aplicación o en una fuente todavía no revisada.</p>
-        <ul id="catalogIntakeFields"></ul>
-        <h3>Novedades oficiales</h3>
-        <p id="catalogNewsStatus"></p>
-        <ul id="catalogNewsItems"></ul>
-        <p><a id="catalogNewsArchive" target="_blank" rel="noopener noreferrer" hidden>Ver archivo oficial</a></p>
-      </details>
-      <details id="catalogSpotifyReview" hidden>
-        <summary>Revisar propuestas y excepciones de Spotify</summary>
-        <p id="catalogPhotoCoverage" role="status"></p>
-        <label for="catalogPhotoFilter">Mostrar fotografías</label>
-        <select id="catalogPhotoFilter">
-          <option value="exceptions">Solo propuestas y excepciones</option>
-          <option value="candidate">Candidatas por nombre</option>
-          <option value="pending">Consultas pendientes</option>
-          <option value="all">Todas las bandas</option>
-        </select>
-        <p id="catalogPhotoEmpty" hidden>No hay apariciones en esta vista.</p>
-        <ul id="catalogSpotifyResults"></ul>
-      </details>
+      <div id="catalogDashboard" hidden>
+        <section aria-label="Datos del festival">
+          <div class="studio-hero">
+            <a id="catalogPosterLink" target="_blank" rel="noopener noreferrer" hidden><img id="catalogPosterImage" alt="Cartel oficial de la edición" referrerpolicy="no-referrer"></a>
+            <div><h3 id="catalogEditionName"></h3><p id="catalogEditionPlace"></p><p id="catalogEditionDates"></p><a id="catalogEditionSource" target="_blank" rel="noopener noreferrer">Web oficial</a></div>
+          </div>
+          <div id="catalogMetrics" class="studio-metrics"></div>
+          <h3>Datos y recursos del festival</h3>
+          <ul id="catalogResources" class="studio-resources"></ul>
+        </section>
+        <section id="catalogSpotifyReview" class="studio-section" hidden aria-labelledby="catalogBandsTitle">
+          <h3 id="catalogBandsTitle">Bandas y fotografías</h3>
+          <p id="catalogPhotoCoverage" role="status"></p>
+          <div class="studio-toolbar">
+            <div><label id="catalogPhotoFilterLabel" for="catalogPhotoFilter">Mostrar</label><select id="catalogPhotoFilter">
+              <option value="exceptions">Por revisar</option>
+              <option value="candidate">Candidatas únicas con foto</option>
+              <option value="ambiguous">Varias coincidencias</option>
+              <option value="missing">Sin foto o coincidencia</option>
+              <option value="pending">Consultas pendientes</option>
+              <option value="reviewed">Revisadas por mí</option>
+              <option value="all">Todas las bandas</option>
+            </select></div>
+            <div class="studio-actions"><button class="btn" id="catalogSelectPhotos" type="button" disabled>Seleccionar candidatas visibles</button><button class="btn" id="catalogApprovePhotos" type="button" disabled>Validar selección (0)</button></div>
+          </div>
+          <p id="catalogPhotoSelection" role="status" aria-live="polite">Contrasta las fotos candidatas antes de validarlas. La revisión es temporal: no guarda ni vincula fichas.</p>
+          <p id="catalogPhotoEmpty" hidden>No hay apariciones en esta vista.</p>
+          <ul id="catalogSpotifyResults"></ul>
+        </section>
+        <section class="studio-section" aria-labelledby="catalogNewsTitle">
+          <h3 id="catalogNewsTitle">Novedades oficiales</h3>
+          <p id="catalogNewsStatus"></p>
+          <ul id="catalogNewsItems" class="studio-news"></ul>
+          <p><a id="catalogNewsArchive" target="_blank" rel="noopener noreferrer" hidden>Ver archivo oficial</a></p>
+        </section>
+        <section class="studio-section" aria-labelledby="catalogExceptionsTitle">
+          <h3 id="catalogExceptionsTitle">Incidencias que requieren intervención</h3>
+          <div id="catalogExceptions" class="studio-exceptions"></div>
+        </section>
+        <details id="catalogIntakeReview" hidden>
+          <summary>Ver informe técnico completo</summary>
+          <p>Datos comprobados en esta consulta. Lo pendiente puede existir en la aplicación o en una fuente todavía no revisada.</p>
+          <ul id="catalogIntakeFields"></ul>
+        </details>
+      </div>
       <button class="btn" type="button" id="catalogFollow" hidden>Publicar y seguir esta fuente</button>
       <p><a id="catalogRun" target="_blank" rel="noopener noreferrer" hidden>Ver comprobación en GitHub</a></p>
     </div>
