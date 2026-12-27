@@ -757,6 +757,16 @@ function selectedResourceFiles() {
   ];
 }
 
+// Keep a collapsed manual section honest: selected files/URL remain visible in
+// its summary, and the same existing validation/upload path still applies.
+function updateManualResourceCount() {
+  const count = selectedResourceFiles().length + Number(!!document.getElementById('importAftermovieUrl')?.value.trim());
+  const summary = document.getElementById('importManualResourceCount');
+  if (summary) summary.textContent = count ? ` · ${count} seleccionado${count === 1 ? '' : 's'}` : '';
+}
+document.getElementById('importManualResources')?.addEventListener('change', updateManualResourceCount);
+document.getElementById('importAftermovieUrl')?.addEventListener('input', updateManualResourceCount);
+
 function validateSelectedResources(resources) {
   const allowed = new Set(['image/jpeg', 'image/png', 'image/webp']);
   if (resources.filter(resource => resource.type === 'horario').length > 6) {

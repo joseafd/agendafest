@@ -347,6 +347,38 @@ test('repeat intake retains an explicitly linked saved photo without accrediting
   assert.equal(collision.coverage.current, 0);
 });
 
+test('Studio starts with only URL and keeps manual resources optional and visible in the collapsed summary', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dom = new JSDOM(fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8'), { runScripts: 'outside-only', url: 'http://127.0.0.1:3030/' });
+  try {
+    dom.window.fetch = async () => ({ ok: false, status: 503 });
+    dom.window.eval(fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8'));
+    const doc = dom.window.document, details = doc.getElementById('importManualResources');
+    assert.equal(details.open, false);
+    assert.equal(doc.getElementById('importUrl').value, '');
+    assert.equal(dom.window.selectedResourceFiles().length, 0);
+    for (const id of ['importAftermovieUrl','resourceCartel','resourceLogo','resourceMapa','resourceHorarios']) assert.ok(details.contains(doc.getElementById(id)));
+    details.open = true;
+    const poster = doc.getElementById('resourceCartel');
+    const file = new dom.window.File(['test'], 'cartel.png', {type:'image/png'});
+    Object.defineProperty(poster, 'files', { configurable:true, value:[file] });
+    poster.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+    assert.deepEqual(dom.window.selectedResourceFiles()[0].file, file);
+    const video = doc.getElementById('importAftermovieUrl');
+    video.value = 'https://www.youtube.com/watch?v=abcdefghijk';
+    video.dispatchEvent(new dom.window.Event('input', {bubbles:true}));
+    details.open = false;
+    assert.match(doc.getElementById('importManualResourceCount').textContent, /2 seleccionados/);
+    assert.equal(dom.window.selectedResourceFiles().length, 1);
+    Object.defineProperty(poster, 'files', {configurable:true, value:[]});
+    poster.dispatchEvent(new dom.window.Event('change', {bubbles:true}));
+    video.value = ''; video.dispatchEvent(new dom.window.Event('input', {bubbles:true}));
+    assert.equal(doc.getElementById('importManualResourceCount').textContent, '');
+  } finally { dom.window.close(); }
+});
+
 test('Studio automatically accepts a unique Spotify photo and excludes it from review tasks', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');

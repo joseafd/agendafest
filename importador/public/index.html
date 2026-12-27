@@ -273,6 +273,22 @@
       font-weight: 600;
     }
 
+    #importManualResources {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    #importManualResources summary {
+      cursor: pointer;
+      color: #d1d5db;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #importManualResources[open] summary { margin-bottom: 12px; }
+
     .field-help {
       margin: 5px 0 0;
       color: #9ca3af;
@@ -477,12 +493,14 @@
     </div>
 
     <div class="card">
-      <h2>Asistente de Alta Semiautomática (Incremento 2)</h2>
-      <p>Introduce la URL oficial de un festival para iniciar el proceso de descubrimiento y extracción escalonada.</p>
+      <h2>Asistente de Alta Semiautomática</h2>
+      <p>Introduce la URL oficial del festival. Adjunta recursos solo si necesitas completar o corregir una fuente.</p>
       <div class="form-group">
         <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Festival:</label>
-        <input type="text" id="importUrl" value="https://www.resurrectionfest.es/" placeholder="https://ejemplo.com">
+        <input type="url" id="importUrl" placeholder="https://ejemplo.com">
       </div>
+      <details id="importManualResources">
+        <summary>Aportar recursos manualmente (opcional)<span id="importManualResourceCount"></span></summary>
       <div class="form-group">
         <label for="importAftermovieUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Aftermovie (YouTube, opcional):</label>
         <input type="url" id="importAftermovieUrl" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX">
@@ -506,6 +524,7 @@
         </div>
       </div>
       <p class="field-help">Opcionales. JPEG, PNG o WebP; máximo 8 MB por archivo. Puedes adjuntar hasta 6 imágenes de horarios (12 MB en conjunto). No se guardará ningún recurso definitivamente hasta confirmar la importación.</p>
+      </details>
       <div class="form-group" style="margin-top: 15px;">
         <button class="btn" onclick="startImport()">Iniciar Alta de Festival</button>
       </div>

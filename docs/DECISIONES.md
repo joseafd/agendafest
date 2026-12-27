@@ -191,6 +191,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 57. **Studio: equivalencia de datos, fotos por excepción y limpieza de TikTok** - *27 de diciembre de 2026; solicitado por el usuario.* Considerar equivalentes países traducidos y códigos, y géneros realmente equivalentes en distintos idiomas sin reescribir los datos anteriores ni acreditar identidad por ello. Permitir resolver fotos pendientes aportando URL de artista Spotify o URL directa de foto; confirmar la propuesta y guardar explícitamente, preservando bloqueos y conflictos. Eliminar exactamente el marcador heredado 124 de TikTok no bloqueado como ausencia desconocida, mantener enlaces válidos y evitar regenerarlo desde Excel o inicialización. No autoriza publicación, fusiones automáticas ni monitores.
 
+58. **Studio: alta por URL y aportación manual por excepción** - *27 de diciembre de 2026; aprobado por el usuario.* Entrada inicial reducida a la URL oficial, con cartel, logo, mapa, horarios y aftermovie manuales en sección opcional plegada. Conservar la carga y los controles existentes. Objetivo funcional: Studio se emplea para alta inicial y resolver excepciones, no para repetir manualmente altas por cambios ordinarios; las fuentes oficiales deberán mantenerse actualizadas y la app consumir el último estado validado. La cobertura de actualización selectiva actual no equivale a mantenimiento integral; no se autoriza en este bloque activar o ampliar monitores ni unificar los dos procedimientos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
