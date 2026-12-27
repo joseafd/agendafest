@@ -41,7 +41,10 @@ it.each(audit.actions)('$name: conserva identidad, fuentes, actuaciones y seguim
   const record = d.findById(row.keptId)!;
   expect(record.id).toBe(row.keptId);
   expect(record.locked).toEqual(row.retainedLocks);
-  expect(Object.keys(record.fields)).toEqual(row.retainedFields);
+  // The documented cleanup removed only the unlocked legacy TikTok marker 124.
+  const removedLegacyTikTok = row.keptId === 'af-da32a3be4515492a9984';
+  expect(Object.keys(record.fields)).toEqual(removedLegacyTikTok ? row.retainedFields.filter(field => field !== 'tiktokUrl') : row.retainedFields);
+  if (removedLegacyTikTok) expect(record.fields).not.toHaveProperty('tiktokUrl');
   for (const id of row.retiredIds) {
     expect(d.findById(id)).toBe(record);
     expect(d.all.some(a => a.id === id)).toBe(false);

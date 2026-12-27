@@ -130,14 +130,16 @@
       if (context && (result.artist?.id === id || (id==='new' && !result.artist))) {
         sourceName.value = context.name; sourceUrl.value = context.url;
         for(const [key,value] of Object.entries(context.draft??{})) {
-          const field=fields.get(key); if(!field || !value || field.lock.checked || result.artist?.fields?.[key]===null) continue;
+          const field=fields.get(key); const explicitPhoto=!!context.replaceProtectedPhoto && key==='imageUrl' && !!result.artist && (field?.lock.checked || result.artist.fields?.imageUrl===null);
+          if(!field || !value || (!explicitPhoto && (field.lock.checked || result.artist?.fields?.[key]===null))) continue;
           if(field.initial && key!=='imageUrl') continue;
           field.input.value=value; field.input.dispatchEvent(new Event('input'));
         }
         feedback.textContent = `Propuesta: ${context.evidence}. Revisa los datos y pulsa Guardar ficha para conservarlos en el directorio local.`;
         editor.scrollIntoView?.({ block: 'start' });
       }
-      if (focusEditor) node('artist-field-displayName').focus();
+      if (context?.replaceProtectedPhoto) node('artist-field-imageUrl').focus();
+      else if (focusEditor) node('artist-field-displayName').focus();
     } catch (error) {
       if (current === requestVersion) status.textContent = error.message;
     }
@@ -201,7 +203,7 @@
         renderEditor(result, 'Ficha guardada en local. Pendiente de publicación en la web.');
         if (context && (result.artist?.id === context.id || context.id==='new') && result.artist.sources?.some(source =>
           source.name.trim() === context.name.trim() && source.url.replace(/\/$/, '') === context.url.replace(/\/$/, ''))) {
-          document.dispatchEvent(new CustomEvent('agendafest:intake-artist-saved', { detail: { source: { name: context.name, url: context.url }, artist: result.artist } }));
+          document.dispatchEvent(new CustomEvent('agendafest:intake-artist-saved', { detail: { source: { name: context.name, url: context.url }, artist: result.artist, protectedPhotoSaved: !!context.replaceProtectedPhoto && result.artist.fields?.imageUrl===context.draft?.imageUrl } }));
         }
         intakeContext = undefined;
       }

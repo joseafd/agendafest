@@ -380,19 +380,24 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
       posterLineup: { source: 'https://festival.example/poster.jpg', artists: rows.map(row => ({ name: row.name, url: row.url, programme: { date: '2027-07-01' } })) } };
     const payload = { edition: now, publishEnabled: false, spotifyPhotoReview: { total: names.length, requests: 9, counts: {}, coverage: { current: 0, total: names.length, accreditedNew: 0, candidateNew: 6, counts: { ambiguous: 1, missing: 1 } }, results: rows },
       intakeReview: { roster: names.length, festival: { dates: true, poster: 'verified' }, coverage: Object.fromEntries(['country','genre','biography','music','website','video','day','stage'].map(k => [k, { count: 0, missing: [] }])), news: { status: 'complete', archive: 'https://festival.example/news', items: [{ title: 'News', url: 'https://festival.example/story', image: 'https://festival.example/news.jpg', date: '2026-12-22' }] } },
-      identities: { counts: { linked: 0, 'verified-spotify': 0, review: 1, conflict: 1, new: 7 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : 'new', ...(row.name==='First' && {incomingProfile:{country:'Spain',genre:'Progressive Metal',description:'Source biography',officialWebsite:'https://new.example/'}}), candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }, { id:'prior-second', name:'First (homonym)', sources:[{name:'First',url:'https://previous.example/second'}] }] : [] })) },
+      identities: { counts: { linked: 0, 'verified-spotify': 1, review: 1, conflict: 1, new: 6 }, results: rows.map(row => ({ name: row.name, url: row.url, status: row.name === 'Conflict' ? 'conflict' : row.name === 'First' ? 'review' : row.name===names[4]?'verified-spotify':'new', ...(row.name===names[4]&&{artistId:'protected-id'}), ...(row.name==='First' && {incomingProfile:{country:'Spain',genre:'Progressive Metal',description:'Source biography',officialWebsite:'https://new.example/'}}), candidates: row.name === 'First' ? [{ id:'prior-first', name:'First', sources:[{name:'First',url:'https://previous.example/first'}] }, { id:'prior-second', name:'First (homonym)', sources:[{name:'First',url:'https://previous.example/second'}] }] : [] })) },
       quality: { counts: {error: 1, review: 0, pending: 8, clear: 0}, results: [{name: 'Conflict', url: source('Conflict'), issues: [{field:'spotifyUrl',severity:'error',message:'ID compartido',origin:'directorio'}]}, {name:'Missing',url:source('Missing'),issues:[{field:'imageUrl',severity:'error',code:'placeholder',message:'Valor 124',origin:'directorio'}]}] } };
     const calls = [];
     const { artistFields } = await import('../../src/data/artistIdentity.mjs');
-    const prior = { id: 'prior-first', name: 'First', fields: { country: 'ES', genre: 'Metal progresivo', imageUrl:'https://first.example/old.jpg', officialWebsite: 'https://first.example/' }, sources: [{name:'First',url:'https://previous.example/first'}], locked: ['country'] };
+    const prior = { id: 'prior-first', name: 'First', fields: { displayName:'First', country: 'ES', genre: 'Metal progresivo', imageUrl:'https://first.example/old.jpg', officialWebsite: 'https://first.example/' }, sources: [{name:'First',url:'https://previous.example/first'}], locked: ['country'] };
     const record = { artist: prior, revision: 'test-revision', fields: artistFields, quality: [] };
     dom.window.fetch = async (endpoint, options) => {
       calls.push([endpoint, options?.method]);
       if (endpoint === '/api/catalog/preview') return { ok: true, json: async () => payload };
       if (endpoint === '/api/catalog/spotify-artist') return {ok:true,json:async()=>({name:'Missing',spotifyUrl:spotify(ids[9]),imageUrl:photo(640),thumbnailUrl:photo(300)})};
-      if (endpoint === '/api/artists/prior-second') return { ok: true, json: async () => ({ ...record, artist: { ...prior, id:'prior-second', name:'First (homonym)' } }) };
+      if (endpoint === '/api/artists/protected-id') {
+        const artist={id:'protected-id',name:names[4],fields:{displayName:names[4],imageUrl:'https://old.example/photo.jpg',spotifyUrl:spotify(ids[5])},verifiedSpotify:ids[5],locked:['imageUrl','spotifyUrl'],sources:[]};
+        if(options?.method==='PUT'){const body=JSON.parse(options.body);assert.deepEqual(body.patch,{imageUrl:'https://new.example/photo.jpg'});assert.deepEqual(body.locked,['imageUrl','spotifyUrl']);artist.fields.imageUrl=body.patch.imageUrl;artist.sources.push(body.source);}
+        return {ok:true,json:async()=>({artist,revision:'test-revision',fields:artistFields,quality:[]})};
+      }
+      if (endpoint === '/api/artists/prior-second') return { ok: true, json: async () => ({ ...record, artist: { ...prior, id:'prior-second', name:'First (homonym)', fields:{...prior.fields,displayName:'First (homonym)'} } }) };
       if (endpoint === '/api/artists/prior-first') {
-        if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.equal(body.revision,'test-revision'); assert.deepEqual(body.locked,['country']); assert.deepEqual(body.patch, { displayName:'FIRST',spotifyUrl:spotify(ids[0]),genre:'doom',description:'Corrected biography' }); return { ok: true, json: async () => ({ ...record, artist: { ...prior, fields: { ...prior.fields, ...body.patch }, sources: [...prior.sources, body.source] } }) }; }
+        if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.equal(body.revision,'test-revision'); assert.deepEqual(body.locked,['country']); assert.deepEqual(body.patch, { spotifyUrl:spotify(ids[0]),genre:'doom',description:'Corrected biography' }); return { ok: true, json: async () => ({ ...record, artist: { ...prior, fields: { ...prior.fields, ...body.patch }, sources: [...prior.sources, body.source] } }) }; }
         return { ok: true, json: async () => record };
       }
       return { ok: false, status: 503 };
@@ -418,7 +423,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(cards[2].dataset.photoDecision, 'auto');
     assert.ok(!cards[0].textContent.includes('2027-07-01'));
     assert.ok(!byId('catalogExceptions').textContent.includes('Sin ficha en el directorio'));
-    assert.equal(doc.querySelector('[data-metric="new"] strong').textContent, '7');
+    assert.equal(doc.querySelector('[data-metric="new"] strong').textContent, '6');
     const choose = [...cards[3].querySelectorAll('button')].filter(button => button.textContent === 'Elegir esta foto');
     assert.equal(choose.length, 2);
     assert.ok(cards.slice(4, 8).every(card => ![...card.querySelectorAll('button')].some(button => button.textContent === 'Elegir esta foto' || button.textContent === 'Aceptar foto Spotify')));
@@ -448,7 +453,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     cards[0].querySelector('.studio-identity-control button').click();
     await new Promise(resolve => setImmediate(resolve));
     const compare = byId('catalogIdentityCompare');
-    assert.match(compare.textContent,/Consulta actual/); assert.match(compare.textContent,/Ficha del directorio/); assert.equal(byId('compare-field-country').value,'Spain'); assert.equal(compare.querySelectorAll('.studio-compare-status[data-state=checked]').length,2); assert.equal(byId('compare-field-country').disabled,true); assert.match(compare.textContent,/ES/); assert.match(compare.textContent,/Metal progresivo/);
+    assert.match(compare.textContent,/Consulta actual/); assert.match(compare.textContent,/Ficha del directorio/); assert.equal(byId('compare-field-country').value,'Spain'); assert.equal(compare.querySelectorAll('.studio-compare-status[data-state=checked]').length,3); assert.equal(byId('compare-field-country').disabled,true); assert.match(compare.textContent,/ES/); assert.match(compare.textContent,/Metal progresivo/);
     assert.ok([...compare.querySelectorAll('a')].some(a => a.href === 'https://previous.example/first'));
     const buttonByText = label => [...compare.querySelectorAll('button')].find(button => button.textContent === label);
     assert.ok(!compare.textContent.includes('¿Qué confirma')); assert.ok(compare.querySelector('input[type=radio]')); 
@@ -495,6 +500,16 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(filter.value,'to-save'); assert.equal(cards[0].hidden,true);
     assert.equal(cards[0].querySelector('.studio-band-photos img').src,'https://first.example/old.jpg');
     filter.value='exceptions'; filter.dispatchEvent(new dom.window.Event('change'));
+    const protectedCard=cards[4];const protectedButton=[...protectedCard.querySelectorAll('button')].find(b=>b.textContent==='Sustituir foto protegida');assert.equal(protectedButton.hidden,false);protectedButton.click();
+    const protectedResolver=protectedCard.querySelector('.studio-photo-resolver');assert.equal(protectedResolver.hidden,false);
+    protectedResolver.querySelector('[aria-label="URL de artista Spotify"]').value=spotify(ids[9]);[...protectedResolver.querySelectorAll('button')].find(b=>b.textContent==='Consultar perfil Spotify').click();await new Promise(resolve=>setImmediate(resolve));
+    assert.match(protectedResolver.textContent,/no coincide con el Spotify acreditado/);assert.ok(![...protectedResolver.querySelectorAll('button')].some(b=>b.textContent==='Usar esta foto'));
+    protectedResolver.querySelector('[aria-label="URL directa de la foto"]').value='https://new.example/photo.jpg';[...protectedResolver.querySelectorAll('button')].find(b=>b.textContent==='Previsualizar foto directa').click();
+    protectedResolver.querySelector('img').dispatchEvent(new dom.window.Event('load'));[...protectedResolver.querySelectorAll('button')].find(b=>b.textContent==='Usar esta foto').click();
+    protectedCard.querySelector('.studio-photo-save').click();await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(byId('artist-field-imageUrl').value,'https://new.example/photo.jpg');assert.equal(doc.querySelector('[aria-label="'+artistFields.imageUrl[0]+': verificado y bloqueado"]').checked,true);
+    byId('artistEditor').dispatchEvent(new dom.window.Event('submit',{cancelable:true}));await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(protectedCard.dataset.photoDecision,'saved');assert.equal(protectedCard.querySelector('.studio-band-photos img').src,'https://new.example/photo.jpg');
     const missing=cards[8];assert.equal(missing.hidden,false);
     const summaryButton=[...byId('catalogExceptions').querySelectorAll('li')].find(li=>li.textContent.includes('MISSING')&&li.querySelector('button')?.textContent==='Resolver foto').querySelector('button');summaryButton.click();
     const resolver=missing.querySelector('.studio-photo-resolver');assert.equal(resolver.hidden,false);
