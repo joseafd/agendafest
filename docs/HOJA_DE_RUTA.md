@@ -28,7 +28,7 @@ Mis amigos no es una red social genérica: el foco es la experiencia compartida 
 
 ## Catálogo 2027: ampliación selectiva
 
-Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken siguen siendo el conjunto de referencia para fiabilidad del seguimiento. Ya no son el límite del catálogo. Evaluar primero dos o tres candidatos adicionales, priorizando fuentes oficiales estructuradas que permitan automatizar y ediciones más maduras.
+Resurrection Fest, Roadburn, Hellfest, Graspop, Copenhell y Wacken siguen siendo el conjunto de referencia para fiabilidad del seguimiento. Ya no son el límite del catálogo. Evaluar primero dos o tres candidatos adicionales, priorizando fuentes oficiales verificables que permitan automatizar y ediciones más maduras. No exigir web propia: también existen festivales gestionados en RRSS o plataformas oficiales de entradas. El acceso y la extracción de cada fuente deben comprobarse (decisión 59); mantener aportación manual como excepción y no activar nuevos servicios por esta anotación.
 
 | Nivel | Evidencia oficial | Función que permite probar |
 |---|---|---|
@@ -69,11 +69,17 @@ Las fases no son compartimentos rígidos, pero la prioridad inmediata acordada e
 
 ### Próximo bloque de producto (23 de diciembre de 2026)
 
-Revisar primero AgendaFest en local y consolidar Mi agenda, cuya navegación, MA1 y MA2 ya están publicadas con las limitaciones registradas en [ESTADO.md](ESTADO.md). Comprobar la experiencia de selección, planificación por edición/día, actualización de horarios reales, solapamientos, persistencia y consulta sin cobertura en dispositivos reales; acordar las carencias y correcciones antes de implementar nuevos bloques. No iniciar el diseño técnico de Mis amigos o activar proveedores hasta nueva autorización. Se conserva el diseño funcional de [Mi agenda](MI_AGENDA.md) y [Mis amigos](MIS_AMIGOS.md) y la dependencia de MA3/A1 para sincronización y MA4/A2–A3 para agenda social. En paralelo, seguimiento ordinario del piloto sin lanzar monitores manualmente ni publicar sin autorización; la incidencia de seguridad sigue bloqueando producción.
+Revisar primero AgendaFest en local y consolidar Mi agenda, cuya navegación, MA1 y MA2 ya están publicadas con las limitaciones registradas en [ESTADO.md](ESTADO.md). Comprobar la experiencia de selección, planificación por edición/día, actualización de horarios reales, solapamientos, persistencia y consulta sin cobertura en dispositivos reales; acordar las carencias y correcciones antes de implementar nuevos bloques. No iniciar el diseño técnico de Mis amigos o activar proveedores hasta nueva autorización. Se conserva el diseño funcional de [Mi agenda](MI_AGENDA.md) y [Mis amigos](MIS_AMIGOS.md) y la dependencia de MA3/A1 para sincronización y MA4/A2-A3 para agenda social. En paralelo, seguimiento ordinario del piloto sin lanzar monitores manualmente ni publicar sin autorización; la incidencia de seguridad Cheerio/domutils fue resuelta y publicada el 25/12 (PR 23), sin que ello autorice nuevas publicaciones.
+
+**Actualización 27/12:** cerrar primero la revisión real de Karmøygeddon (41 actuaciones y horas/escenarios oficiales) tras el piloto Rock Imperium (33 fichas locales completadas). Usar el caso para probar solapamientos y cambios de programación sin alterar favoritos o selecciones. Consolidar Studio para alta inicial y revisión de excepciones, con mantenimiento automático de fuentes verificables como objetivo separado: hoy solo hay seguimiento selectivo, la ampliación y unificación de asistentes requieren sus bloques. No dar de alta masivamente los candidatos antes de validar Studio.
 
 ## Monetización: orientación futura
 
 Considerar desde el diseño enlaces oficiales de venta de entradas que puedan admitir eventual afiliación y medición agregada de conversiones; no presupone acuerdos ni ingresos. Otras vías a evaluar: acuerdos con organizadores, promoción identificada, alojamientos, merchandising, patrocinio y funciones prémium. Preferencia inicial por acceso gratuito y evitar publicidad invasiva; validar el modelo y las condiciones antes de activarlo. No vender ni usar la ubicación de los usuarios como vía de monetización. No incorporar trackers, pagos o proveedores por esta decisión documental.
+
+**AgendaFest para Organizadores (idea a evaluar, 27/12):** festivales pequeños que operan exclusivamente en redes sociales pueden necesitar una página oficial propia. Reutilizar la información verificada del catálogo y valorar una ficha pública, identidad visual/página personalizada, dominio propio, gestión de novedades/horarios, estadísticas agregadas y comunicación con asistentes. No basar el modelo únicamente en afiliación de entradas, porque no todos los organizadores la ofrecen. No se aprueban funcionalidades, precios ni acuerdos en este punto.
+
+**Complementos de utilidad para el asistente (ideas, 27/12):** reparto de gastos entre amigos y recordatorio de la fecha límite de devolución de saldo cashless una vez finalizado el festival, basados en las condiciones oficiales de cada edición. Conversor tokens/divisa solo cuando se use ese sistema; pagos con pulsera o tarjeta y modalidades distintas no deben forzarse a tokens. No iniciar desarrollo, cobrar ni integrar proveedores hasta cerrar Studio y Mi agenda y aprobar su alcance.
 
 ## Método y límites
 
