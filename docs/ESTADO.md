@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Alta progresiva en Studio · 27 de diciembre de 2026
+
+La PR 24 se fusionó y publicó en main (e0f7647, despliegue 52136931402). En producción se comprobaron ocho festivales y la ficha de Calva Louise en Resurrection. El bloque posterior de altas progresivas es de desarrollo. No incluye nuevas altas públicas, cambios en Excel ni monitores.
+
+El asistente guarda avances locales revisados con fuente, nombre y año, incluso sin fechas ni actuaciones. Se puede reabrir, añadir recursos y contrastar otra fuente sin eliminar actuaciones omitidas ni fusionar por nombre. Los adjuntos y revisiones se conservan en importador/drafts, fuera de Git. La comparación y confirmación de Excel siguen reservadas a programas completos. Pruebas de API, interfaz y reanudación con datos simulados hasta la comparación. Pendiente probar una edición real por etapas. No se ha habilitado actualización automática universal ni sincronización de avances entre equipos.
+
 ### Consolidación de Studio y artistas · 27 de diciembre
 
 Este bloque actualiza la situación descrita en el punto anterior, que se conserva debajo como referencia histórica. Studio deriva enlaces sociales, imágenes y PDF directos al asistente. Lee metadatos públicos cuando están disponibles y permite conservar el enlace con texto del anuncio, cartel u horarios. Requiere revisión de autoría y edición. Sin acceso privado, activación de monitores ni alta de nuevas ediciones. La importación a Excel sigue exigiendo actuaciones con horarios y escenarios. Se han probado respuestas simuladas, acceso restringido, adjuntos y navegación, sin certificar la extracción real de cada plataforma.

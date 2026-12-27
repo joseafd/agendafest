@@ -615,3 +615,32 @@ test('manual Spotify profile lookup accepts localized artist URLs only and check
  await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com/album/'+a,{lookup}),/artista/);await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com.evil.example/artist/'+a,{lookup}),/artista/);assert.equal(calls,1);
  await assert.rejects(resolveSpotifyPhoto(spotify(a),{lookup:async()=>({...response(b),name:'Wrong'})}),/perfil solicitado/);
 });
+
+test('Studio permite completar un anuncio y revisar una nueva fuente sin fusionar por nombre', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs'), path = require('node:path');
+  const dom = new JSDOM(fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8'),{runScripts:'outside-only',url:'http://localhost/'});
+  const w = dom.window, d = w.document;
+  try {
+    w.fetch = async endpoint => ({ ok:endpoint === '/api/import/advances', json:async()=>[] });
+    w.eval(fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8'));
+    await new Promise(resolve => setImmediate(resolve));
+    const edition = {name:'Festival',year:2027};
+    w.showAdvance({edition,lineup:[],pending:['bandas']},[]);
+    d.getElementById('advanceAdd').click();
+    assert.equal(w.collectApprovedLineup().length,1);
+    assert.equal(d.getElementById('btnApproveImport').disabled,true);
+    const lineup = [{artistName:'Banda',bio:'Texto conservado',day:'2027-07-12'}];
+    const proposal = {edition,lineup:[{artistName:'Banda',stage:'Norte',startTime:'23:00',endTime:'01:00'}]};
+    w.showAdvance({edition,lineup,proposal},[]);
+    assert.equal(w.collectApprovedLineup()[0].stage,'');
+    d.querySelector('#advanceProposal select').value = '0';
+    d.querySelector('#advanceProposal button').click();
+    const [row] = w.collectApprovedLineup();
+    assert.equal(row.day,'2027-07-12');
+    assert.equal(row.stage,'Norte');
+    assert.equal(row.bio,'Texto conservado');
+    assert.equal(row.endTime,'01:00');
+    assert.equal(d.getElementById('btnApproveImport').disabled,true);
+  } finally { w.close(); }
+});

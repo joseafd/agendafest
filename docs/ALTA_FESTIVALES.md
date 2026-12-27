@@ -1,5 +1,12 @@
 # Alta y revisión de festivales
 
+## Guardar y continuar una edición
+
+1. En el asistente selecciona «Nueva edición», indica el enlace oficial y pulsa «Analizar fuente». Si solo tienes el anuncio, puedes «Abrir sin extracción» y escribir el nombre y año. Deja vacíos los datos desconocidos.
+2. Pulsa «Guardar avance en Studio». El programa se guarda en este equipo, en importador/drafts, separado de los archivos temporales, de Excel y de la web pública. Cancelar la revisión no elimina el último avance guardado.
+3. Para continuar, selecciona la edición y ábrela sin extracción o cambia el enlace y analiza otra fuente. Revisa los cambios propuestos. Puedes añadir actuaciones independientes, actualizar los datos de programación de una fila concreta o ignorar una propuesta. La omisión de una banda no equivale a cancelación. Los adjuntos nuevos sustituyen a los del mismo tipo. Si cambian las imágenes de horarios, aporta el juego completo.
+4. Guarda el avance tras revisar los campos. Cuando esté completo, actualiza la comparación, revísala y confirma por separado la escritura en Excel. Usa la fecha oficial de la jornada aunque el concierto termine después de medianoche.
+
 ## Alcance vigente y continuidad (27/12/2026)
 
 Studio se utiliza para el alta inicial y para resolver excepciones, no para repetir manualmente cada actualización ordinaria. La fuente puede ser la web oficial, una cuenta/página oficial de RRSS, la plataforma oficial de entradas o documentación del organizador cuando no exista web propia. Las tres últimas modalidades requieren verificar qué acceso y extracción están realmente disponibles; no se presupone que cualquier red o plataforma sea legible por el sistema. No saltar restricciones de acceso. La actualización futura de una edición debe consumir datos oficiales verificados y conservar la última copia válida, las selecciones y los campos protegidos. El seguimiento actual es selectivo, no universal.

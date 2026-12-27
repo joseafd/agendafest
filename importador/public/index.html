@@ -361,6 +361,12 @@
       font-size: 11px;
       line-height: 1.35;
     }
+    #advanceFields {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+    #advanceFields input,#advanceList,#advanceProposal select {box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;background:var(--input-bg);color:inherit}
+    #advanceProposal > div {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+    #advanceProposal select {width:auto;max-width:100%}
+    #advanceProposal span {flex:1;min-width:180px}
+    #advanceStatus {overflow-wrap:anywhere;color:#6ee7b7}
   </style>
 </head>
 <body>
@@ -494,6 +500,9 @@
 
     <div class="card">
       <h2>Asistente de Alta Semiautomática</h2>
+      <label for="advanceList">Edición en Studio</label>
+      <select id="advanceList"><option value="">Nueva edición</option></select>
+      <p id="advanceHint" role="status">Puedes guardar el primer anuncio con nombre, año y fuente. Los avances se conservan en este equipo hasta completar los horarios.</p>
       <p>Usa la web, el perfil o una publicación oficial del festival, un cartel o un PDF público. Si la red exige iniciar sesión, aporta el anuncio o el cartel.</p>
       <div class="form-group">
         <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">Enlace a la fuente oficial</label>
@@ -531,7 +540,8 @@
       <p class="field-help">Opcionales. JPEG, PNG o WebP; máximo 8 MB por archivo. Puedes adjuntar hasta 6 imágenes de horarios (12 MB en conjunto). No se guardará ningún recurso definitivamente hasta confirmar la importación.</p>
       </details>
       <div class="form-group" style="margin-top: 15px;">
-        <button class="btn" onclick="startImport()">Iniciar Alta de Festival</button>
+        <button class="btn" onclick="startImport()">Analizar fuente</button>
+        <button class="btn btn-secondary" type="button" onclick="startImport(true)">Abrir sin extracción</button>
       </div>
 
       <div id="importProgress" style="display: none; margin-top: 20px;">
@@ -543,7 +553,13 @@
       </div>
 
       <div id="importReview" style="display: none; margin-top: 25px;">
-        <h3>Revisión de Datos del Cartel</h3>
+        <h3>Alta progresiva</h3>
+        <div id="advanceFields"></div>
+        <div id="advanceProposal"></div>
+        <p id="advanceStatus" role="status"></p>
+        <button class="btn btn-secondary" type="button" id="advanceAdd">Añadir actuación</button>
+        <button class="btn" type="button" id="advanceSave">Guardar avance en Studio</button>
+        <p>Deja en blanco los datos pendientes. Usa AAAA-MM-DD para el día de la jornada. Guardar aquí no modifica Excel ni publica la edición.</p>
         <div id="editionSummary" style="margin: 12px 0; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px;"></div>
         <div id="resourceSummary" style="margin: 12px 0; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; color:#d1d5db;"></div>
         <p style="color:#9ca3af; font-size:13px;">Haz doble clic en los campos para editarlos. Inicio y Fin se muestran en formato HH:MM. País, género y biografía se proponen en español; la bio debe tener entre 60 y 100 palabras. Los campos pendientes aparecen escritos directamente en cada fila.</p>

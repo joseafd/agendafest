@@ -195,6 +195,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 59. **Studio: fuentes oficiales de festivales sin web propia** - *27 de diciembre de 2026; necesidad identificada por el usuario.* No excluir festivales pequeños que solo tienen presencia oficial en RRSS. El criterio de admisión es evidencia oficial y de la edición, no disponer de un dominio propio. Contemplar cuentas/páginas sociales, plataformas oficiales de entradas y documentación del organizador; la recuperación automática depende del acceso autorizado y del contenido disponible. Si no es posible extraerlo, conservar la aportación manual y la revisión por excepción. No inferir identidad ni fechas por un perfil ambiguo, no saltar restricciones de acceso y no prometer seguimiento universal. La adaptación de Studio es un bloque diferenciado; esta anotación no acredita su implementación ni autoriza conectar proveedores, ejecutar monitores o publicar.
 
+60. **Altas progresivas** - *27 de diciembre de 2026.* Admitir el alta desde el anuncio inicial y completar la misma edición con cartel, distribución por días, escenarios y horarios cuando se publiquen. Mantener como pendientes los datos desconocidos y conservar la revisión previa a la escritura de horarios en Excel.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
