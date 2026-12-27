@@ -110,7 +110,7 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
     const match = matches.get(announcedArtistKey(appearance.name, url));
     // Review both the raw source and the actual linked record, never borrow
     // fields from a nominal candidate or alter either object.
-    const record = ['linked', 'verified-spotify'].includes(match?.status) ? records.get(match.artistId) : undefined;
+    const record = ['linked', 'verified-spotify','verified-social'].includes(match?.status) ? records.get(match.artistId) : undefined;
     const source = appearance.profile ?? {};
     const sourceIssues = checker({ name: appearance.name, fields: source, artistId: record?.id, matchByName: true });
     const ownIssues = record ? checker({ name: appearance.name, fields: record.fields, artistId: record.id, locked: record.locked }) : [];

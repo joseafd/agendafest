@@ -42,9 +42,8 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
         (record.fields?.officialWebsite && canonicalArtistSource(record.fields.officialWebsite) !== canonicalArtistSource(appearance.verifiedWebsiteAccount))) continue;
     // Multiple historical appearances may contain contradictory accounts;
     // leave those to the existing reconciliation rather than pick one.
-    if (record.sources?.length !== 1) continue;
     for (const source of record.sources ?? []) {
-      if (priorRequests >= 6 || Date.now() >= deadline) break;
+      if (priorRequests >= 12 || Date.now() >= deadline) break;
       const url = canonicalArtistSource(source.url);
       if (!url || normalizeArtistName(source.name) !== normalizeArtistName(appearance.name)) continue;
       const festivalId = /^https:\/\/hellfest\.fr\/artiste\/[^/]+$/.test(url) ? 'hellfest' :
@@ -53,12 +52,17 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
       priorRequests++;
       try {
         const { readArtistProfile } = require('./catalog-artist-profiles');
-        const prior = readArtistProfile({ festivalId }, { name: source.name, url }, await getPage(url), { identityEvidence: true });
-        if (!prior || prior.conflicts.some(field => ['spotifyUrl', 'officialWebsite'].includes(field))) continue;
-        const priorId = spotifyArtistId(prior.profile.spotifyUrl), priorSite = canonicalArtistSource(prior.profile.officialWebsite);
-        if ((priorId && priorId !== sourceId) || (priorSite && priorSite !== canonicalArtistSource(appearance.verifiedWebsiteAccount))) continue;
-        if (priorId === sourceId || (priorSite && priorSite === canonicalArtistSource(appearance.verifiedWebsiteAccount))) {
-          priorEvidence.set(appearance, { record, url }); break;
+        const html=await getPage(url);
+        const prior = readArtistProfile({ festivalId }, { name: source.name, url }, html, { identityEvidence: true });
+        const { matchingSocial, readSocialAccounts, artistHeadingMatches } = require('./intake-official-sites');
+        if (prior?.conflicts.some(field => ['spotifyUrl', 'officialWebsite'].includes(field))) continue;
+        const socials={...(await artistHeadingMatches(html,source.name)?readSocialAccounts(html):{}), ...prior?.profile};
+        const priorId = spotifyArtistId(prior?.profile.spotifyUrl), priorSite = canonicalArtistSource(prior?.profile.officialWebsite);
+        const social = matchingSocial(appearance.profile, socials);
+        if (social && (directory.some(other=>other!==record && matchingSocial(appearance.profile,other.fields)===social) || roster.some(other=>other!==appearance && normalizeArtistName(other.name)!==normalizeArtistName(appearance.name) && matchingSocial(appearance.profile,other.profile)===social))) continue;
+        if ((priorId && priorId !== sourceId) || (priorSite && priorSite !== canonicalArtistSource(appearance.verifiedWebsiteAccount) && !social)) continue;
+        if (priorId === sourceId || (priorSite && priorSite === canonicalArtistSource(appearance.verifiedWebsiteAccount)) || social) {
+          priorEvidence.set(appearance, { record, url, social }); break;
         }
       } catch { /* leave in the review queue */ }
     }
@@ -71,18 +75,18 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
     const sourceId = spotifyArtistId(appearance.profile?.spotifyUrl);
     const officialId = sourceId || proof?.spotifyId;
     const prior = priorEvidence.get(appearance);
-    const owners = [...new Set([...(spotify.get(officialId) ?? []), ...(appearance.verifiedWebsiteAccount && sourceId ? storedSpotify.get(sourceId) ?? [] : []), ...(prior ? [prior.record] : [])])];
+    const owners = [...new Set([...(spotify.get(officialId) ?? []), ...(appearance.verifiedWebsiteAccount && sourceId ? storedSpotify.get(sourceId) ?? [] : []), ...(prior ? [prior.record] : []), ...directory.filter(row=>proof?.social && row.id===proof.artistId)])];
     const record = exact[0] ?? owners[0];
-    const conflicts = (sourceId && proof && sourceId !== proof.spotifyId) || exact.length > 1 || owners.length > 1 || (explicit.get(officialId)?.size ?? 0) > 1 || (exact[0] && owners[0] && exact[0] !== owners[0]) ||
+    const conflicts = (sourceId && proof?.spotifyId && sourceId !== proof.spotifyId) || exact.length > 1 || owners.length > 1 || (explicit.get(officialId)?.size ?? 0) > 1 || (exact[0] && owners[0] && exact[0] !== owners[0]) ||
       (record?.verifiedSpotify && officialId && record.verifiedSpotify !== officialId) ||
-      (owners[0] && !exact.length && !aliases(owners[0]).some(name => normalizeArtistName(name) === normalizeArtistName(appearance.name))) ||
+      (owners[0] && !exact.length && !proof?.social && !aliases(owners[0]).some(name => normalizeArtistName(name) === normalizeArtistName(appearance.name))) ||
       (officialId && record && ((record.fields?.spotifyUrl && spotifyArtistId(record.fields.spotifyUrl) && spotifyArtistId(record.fields.spotifyUrl) !== officialId) || record.fields?.spotifyUrl === null || (record.locked?.includes('spotifyUrl') && !record.verifiedSpotify)));
     const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
-    const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : 'verified-spotify') : 'new';
+    const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : proof?.social && !officialId ? 'verified-social' : 'verified-spotify') : 'new';
     const websiteEvidence = !conflicts && appearance.verifiedWebsiteAccount && sourceId ? { website: appearance.verifiedWebsiteAccount, spotifyUrl: appearance.profile.spotifyUrl } : undefined;
-    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && status === 'verified-spotify' && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: websiteEvidence.spotifyUrl, reason: 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
+    return { name: appearance.name, url, status, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
   });
-  const counts = Object.fromEntries(['linked', 'verified-spotify', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
+  const counts = Object.fromEntries(['linked', 'verified-spotify', 'verified-social', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
   return { total: results.length, counts, websiteAccredited: results.filter(row => row.websiteEvidence).length, results };
 }
 

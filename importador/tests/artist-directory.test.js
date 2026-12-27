@@ -54,7 +54,7 @@ test('intake minimum excludes nominal photos and treats biography and origin as 
   assert.equal(quality.results[0].status, 'pending');
 });
 
-test('intake reuses a Spotify identity only after two unique exact official accounts corroborate it', async () => {
+test('intake reuses a Spotify identity after one unique exact official account corroborates it', async () => {
   const record = { ...original, fields: { ...original.fields, facebookUrl: 'https://facebook.com/alpha-band' } };
   const artist = { name: 'Alpha', url: 'https://new.example/alpha', profile: { instagramUrl: 'https://www.instagram.com/alpha/', facebookUrl: 'https://www.facebook.com/alpha-band/' } };
   const edition = { lineupWatch: { artists: [artist] } };
@@ -64,7 +64,7 @@ test('intake reuses a Spotify identity only after two unique exact official acco
   const photos = await reviewSpotifyPhotos(edition, [record], { lookup: async id => ({ id, images: [{ url: 'https://i.scdn.co/image/test', width: 640, height: 640 }] }) });
   assert.equal(photos.results[0].status, 'spotify');
   const one = { lineupWatch: { artists: [{ ...artist, profile: { instagramUrl: artist.profile.instagramUrl } }] } };
-  assert.equal((await reviewIntakeIdentities(one, [record])).results[0].status, 'review');
+  assert.equal((await reviewIntakeIdentities(one, [record])).results[0].status, 'verified-spotify');
   const duplicate = { ...record, id: 'af-22222222222222222222', name: 'Other', verifiedSpotify: undefined };
   assert.equal((await reviewIntakeIdentities(edition, [record, duplicate])).results[0].status, 'review');
   const reused = { lineupWatch: { artists: [artist, { ...artist, name: 'Other', url: 'https://new.example/other' }] } };
@@ -72,9 +72,8 @@ test('intake reuses a Spotify identity only after two unique exact official acco
   const conflicting = { ...record, fields: { ...record.fields, tiktokUrl: 'https://www.tiktok.com/@alpha' } };
   const wrong = { lineupWatch: { artists: [{ ...artist, profile: { ...artist.profile, tiktokUrl: 'https://www.tiktok.com/@different' } }] } };
   assert.equal((await reviewIntakeIdentities(wrong, [conflicting])).results[0].status, 'review');
-  const proposal = await reviewSpotifyPhotos(one, [record], { search: async () => [{ id: record.verifiedSpotify, name: 'Alpha', images: [] }] });
-  assert.equal(proposal.results[0].status, 'needs-identity');
-  assert.equal(proposal.results[0].candidates[0].existingVerifiedArtistId, record.id);
+  const proposal = await reviewSpotifyPhotos(one, [record], { lookup: async id => ({ id, images: [] }) });
+  assert.equal(proposal.results[0].status, 'no-photo');
   assert.equal(proposal.results[0].preferredPhoto, undefined);
 });
 

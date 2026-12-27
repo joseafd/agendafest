@@ -68,7 +68,7 @@ test('name search only proposes review links, even a unique exact name never att
     search: async () => [{ id: a, name: 'Alpha', images: response(a).images }, { id: b, name: 'Not Alpha' }],
   });
   assert.equal(report.results[0].status, 'needs-identity');
-  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a), hasPhoto: true, thumbnailUrl: photo(300) }]);
+  assert.deepEqual(report.results[0].candidates, [{ name: 'Alpha', spotifyUrl: spotify(a), hasPhoto: true, thumbnailUrl: photo(300), imageUrl: photo(640) }]);
   assert.equal(report.results[0].searchState, 'candidate-photo');
   assert.equal(report.results[0].preferredPhoto, undefined);
 });
@@ -390,7 +390,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
       calls.push([endpoint, options?.method]);
       if (endpoint === '/api/catalog/preview') return { ok: true, json: async () => payload };
       if (endpoint === '/api/artists/prior-first') {
-        if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.deepEqual(body.patch, {}); return { ok: true, json: async () => ({ ...record, artist: { ...prior, sources: [...prior.sources, body.source] } }) }; }
+        if (options?.method === 'PUT') { const body = JSON.parse(options.body); assert.deepEqual(body.source, {name:'First',url:source('First')}); assert.deepEqual(body.patch, { spotifyUrl: spotify(ids[0]), imageUrl: photo(300) }); return { ok: true, json: async () => ({ ...record, artist: { ...prior, fields: { ...prior.fields, ...body.patch }, sources: [...prior.sources, body.source] } }) }; }
         return { ok: true, json: async () => record };
       }
       return { ok: false, status: 503 };
@@ -424,7 +424,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     choose[1].click();
     assert.equal(calls.length, before, 'local review cannot issue a write request');
     assert.equal(cards[3].dataset.photoDecision, 'chosen');
-    assert.equal(cards[3].hidden, true);
+    assert.equal(cards[3].hidden, false);
     const filter = byId('catalogPhotoFilter'); filter.value = 'accepted'; filter.dispatchEvent(new dom.window.Event('change'));
     assert.equal(cards.filter(card => !card.hidden).length, 4);
     assert.equal(cards[3].querySelector('.studio-photo-option:not([hidden]) a').href, spotify(ids[4]));
@@ -460,4 +460,18 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(byId('catalogSpotifyResults').children.length, 0);
     assert.equal(payload.spotifyPhotoReview.results[0].status, 'needs-identity');
   } finally { dom.window.close(); }
+});
+
+test('alias and one exact Facebook profile distinguish Spotify accounts, excluding personal member links', async () => {
+  const { load } = require('../html-reader');
+  const { reviewOfficialSites, readSpotifySocials } = require('../intake-official-sites');
+  const entry = {...appearance('Erik Example', undefined, {officialWebsite:'https://artist.example/'}), spotifyAliases:['EXAMPLE']};
+  const sites = await reviewOfficialSites([entry], async () => load('<title>EXAMPLE | Official Website</title><a href="https://www.facebook.com/band">Band</a><h2>SOCIAL MEDIA OF THE BAND MEMBERS</h2><a href="https://www.facebook.com/member">Member</a>'));
+  assert.ok(sites.artists[0].officialSiteAccounts.social.facebookUrl.endsWith('/band'));
+  const calls=[];
+  const report=await reviewSpotifyPhotos(edition(sites.artists),[],{search:async name=>{calls.push(name);return name==='EXAMPLE'?[{...response(a),name:'EXAMPLE'},{...response(b),name:'EXAMPLE'}]:[];},getPage:async url=>load('<link rel="canonical" href="'+url+'"><a href="https://facebook.com/'+(url===spotify(a)?'band':'other')+'/?ref=test">Facebook</a>')});
+  assert.ok(calls.includes('EXAMPLE'));
+  assert.equal(report.results[0].spotifyUrl,spotify(a));
+  assert.ok(report.results[0].socialEvidence.endsWith('/band'));
+  assert.deepEqual(readSpotifySocials(load('<link rel="canonical" href="'+spotify(b)+'"><a href="https://facebook.com/band">Facebook</a>'),spotify(a)),{});
 });

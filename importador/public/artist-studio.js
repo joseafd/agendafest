@@ -127,9 +127,14 @@
       if (current !== requestVersion) return;
       renderEditor(result);
       intakeContext = context;
-      if (context && result.artist?.id === id) {
+      if (context && (result.artist?.id === id || (id==='new' && !result.artist))) {
         sourceName.value = context.name; sourceUrl.value = context.url;
-        feedback.textContent = `Correspondencia contrastada: ${context.evidence}. Revisa la aparición y pulsa Guardar ficha para vincularla al directorio local.`;
+        for(const [key,value] of Object.entries(context.draft??{})) {
+          const field=fields.get(key); if(!field || !value || field.lock.checked || result.artist?.fields?.[key]===null) continue;
+          if(field.initial && key!=='imageUrl') continue;
+          field.input.value=value; field.input.dispatchEvent(new Event('input'));
+        }
+        feedback.textContent = `Propuesta: ${context.evidence}. Revisa los datos y pulsa Guardar ficha para conservarlos en el directorio local.`;
         editor.scrollIntoView?.({ block: 'start' });
       }
       if (focusEditor) node('artist-field-displayName').focus();
@@ -194,7 +199,7 @@
       });
       if (state === current) {
         renderEditor(result, 'Ficha guardada en local. Pendiente de publicación en la web.');
-        if (context && result.artist?.id === context.id && result.artist.sources?.some(source =>
+        if (context && (result.artist?.id === context.id || context.id==='new') && result.artist.sources?.some(source =>
           source.name.trim() === context.name.trim() && source.url.replace(/\/$/, '') === context.url.replace(/\/$/, ''))) {
           document.dispatchEvent(new CustomEvent('agendafest:intake-artist-saved', { detail: { source: { name: context.name, url: context.url }, artist: result.artist } }));
         }

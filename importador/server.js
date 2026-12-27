@@ -321,7 +321,7 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       checkCompleteness: true,
       identityReview: (candidate, options) => reviewIntakeIdentities(candidate, snapshot(), options),
       qualityReview: (candidate, identities, photos) => reviewIntakeQuality(candidate, snapshot(), identities, photos),
-      photoReview: candidate => reviewIntakePhotos(candidate, snapshot(), { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
+      photoReview: (candidate, options) => reviewIntakePhotos(candidate, snapshot(), { ...options, enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });

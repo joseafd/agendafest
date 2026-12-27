@@ -269,12 +269,13 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
       if (roster?.length) {
         const sites = await reviewOfficialSites(roster, page => getPage(page, download, 1024 * 1024));
         if (sites.summary.eligible) officialSiteReview = sites.summary;
-        spotifyPhotoReview = await photoReview(withRoster(sites.artists));
+        spotifyPhotoReview = await photoReview(withRoster(sites.artists), { getPage: page => getPage(page, download, 2 * 1024 * 1024) });
         const accepted = new Map((spotifyPhotoReview?.results ?? []).filter(row => row.websiteEvidence && row.spotifyUrl &&
           ['spotify', 'no-photo'].includes(row.status)).map(row => [JSON.stringify([row.name, row.url]), row]));
-        const enriched = roster.map(artist => {
+        const enriched = sites.artists.map(artist => {
           const row = accepted.get(JSON.stringify([artist.name, artist.url ?? edition.posterLineup?.source]));
-          return row ? { ...artist, profile: { ...artist.profile, spotifyUrl: row.spotifyUrl }, verifiedWebsiteAccount: row.websiteEvidence } : artist;
+          const profile = { ...artist.officialSiteAccounts?.social, ...artist.profile };
+          return row ? { ...artist, profile: { ...row.socialProfiles, ...profile, spotifyUrl: row.spotifyUrl }, verifiedWebsiteAccount: row.websiteEvidence, ...(row.socialEvidence && { verifiedSocialAccount: row.socialEvidence }) } : { ...artist, profile };
         });
         reviewEdition = withRoster(enriched);
       } else spotifyPhotoReview = { unavailable: true };

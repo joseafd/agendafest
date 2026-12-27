@@ -62,7 +62,7 @@ async function reviewRockImperium({ getPage, download, expectedHash = reviewedHa
   const artists = reviewed.artists.map(artist => {
     const record = byName.get(artist.name);
     const userSpotify = artist.name === 'Órbita Kadáver';
-    return { name: artist.name, ...(record && { profile: { ...record.profile }, biographySource: record.evidence?.[0] }),
+    return { name: artist.name, ...(artist.name === 'Erik Grönwall' && { spotifyAliases: ['GRÖNWALL'] }), ...(record && { profile: { ...record.profile }, biographySource: record.evidence?.[0] }),
       ...(userSpotify && { userSpotify: true, profile: { ...record?.profile,
         spotifyUrl: 'https://open.spotify.com/artist/6JGo4i8m9MBDkSChwssEHJ', instagramUrl: 'https://www.instagram.com/orbitakadaver',
         description: 'ÓRBITA KADÁVER surgió en España en 2025 y se mueve entre el death rock y el punk rock. En Spotify figura como ORBITA KADAVER.' },

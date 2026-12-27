@@ -17,7 +17,7 @@ async function main() {
   const result = await previewFestivalIntake(url, { checkCompleteness: true,
     identityReview: (edition, options) => reviewIntakeIdentities(edition, directory, options),
     qualityReview: (edition, identities, photos) => reviewIntakeQuality(edition, directory, identities, photos),
-    photoReview: edition => review(edition, directory, { enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }) });
+    photoReview: (edition, options) => review(edition, directory, { ...options, enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }) });
   const { edition, intakeReview, identities, quality, spotifyPhotoReview, officialSiteReview } = result;
   console.log(JSON.stringify({ edition: edition.id, name: edition.name, dates: [edition.startDate, edition.endDate], reviewOnly: !!edition.reviewOnly,
     roster: intakeReview?.roster, news: { status: intakeReview?.news?.status, total: intakeReview?.news?.items?.length },

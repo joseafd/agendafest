@@ -41,7 +41,7 @@ if (catalogForm) {
       setMetric('photos', `${accepted}/${cards.length}`); setMetric('photo-pending', pending.length);
       photoCoverage.textContent = `${accepted}/${cards.length} fotos disponibles o aceptadas · ${pending.length} excepciones de fotografía${chosen ? ` · ${chosen} elegidas por ti` : ''}.`;
     }
-    photoSelection.textContent = `${initialSelectionMessage} La selección pertenece a esta revisión local; no acredita identidad ni guarda una ficha.`;
+    photoSelection.textContent = `${initialSelectionMessage} Preparar ficha tras la elección lleva la foto y Spotify al editor; solo Guardar ficha los guarda en local.`;
     if (photoIssuesGroup && cards.length) {
       photoIssuesGroup.summary.textContent = `Excepciones de fotografía · ${pending.length}`;
       photoIssuesGroup.list.replaceChildren();
@@ -143,6 +143,7 @@ if (catalogForm) {
     const appearance = roster.find(artist => artist.name === row.name && (artist.url ?? edition?.posterLineup?.source) === row.url);
     const info = document.createElement('p'); info.textContent = [appearance?.profile?.country, appearance?.profile?.genre].filter(Boolean).join(' · '); if (info.textContent) current.append(info);
     const website = makeLink(appearance?.profile?.officialWebsite, 'Web oficial de la banda'); if (website) current.append(website);
+    for (const field of ['facebookUrl','instagramUrl','tiktokUrl','xUrl','bandcampUrl']) { const link=makeLink(photo?.socialProfiles?.[field] || appearance?.profile?.[field],fieldLabels[field]||field); if(link) current.append(' ',link); }
     identityCompare.append(heading, close, current);
     const candidateList = document.createElement('div'); candidateList.className = 'studio-actions';
     const target = document.createElement('div'); target.className = 'studio-identity-record';
@@ -163,7 +164,7 @@ if (catalogForm) {
         const imgUrl = officialLink(fields.imageUrl); if (imgUrl) { const image = document.createElement('img'); image.src = imgUrl; image.alt = `Foto de la ficha ${record.name}`; image.referrerPolicy = 'no-referrer'; image.addEventListener('error', () => image.remove(), { once: true }); target.append(image); }
         const facts = document.createElement('p'); facts.textContent = [fields.country, fields.genre].filter(Boolean).join(' · ') || 'Origen y género no disponibles en la ficha.'; target.append(facts);
         if (fields.description) { const bio = document.createElement('p'); bio.textContent = fields.description; target.append(bio); }
-        for (const field of ['officialWebsite', 'spotifyUrl']) { const link = makeLink(fields[field], fieldLabels[field]); if (link) target.append(link, ' '); }
+    for (const field of ['officialWebsite', 'spotifyUrl','facebookUrl','instagramUrl','tiktokUrl','xUrl','bandcampUrl']) { const link = makeLink(fields[field], fieldLabels[field] || field); if (link) target.append(link, ' '); }
         const sources = document.createElement('ul'); for (const old of record.sources ?? []) { const li = document.createElement('li'), link = makeLink(old.url, `${old.name} · ${officialLink(old.url) ? new URL(old.url).hostname : 'Fuente'}`); if (link) { li.append(link); sources.append(li); } } target.append(sources);
         const chosen = photoDecisions.get(key)?.spotifyUrl;
         const existingSpotify = record.verifiedSpotify ? `https://open.spotify.com/artist/${record.verifiedSpotify}` : fields.spotifyUrl;
@@ -182,7 +183,9 @@ if (catalogForm) {
         });
         const edit = actionButton('Abrir ficha para guardar vínculo', () => {
           const decision = identityDecisions.get(key); if (decision?.artistId !== candidate.id) return;
-          document.dispatchEvent(new CustomEvent('agendafest:open-artist-intake', { detail: { id: candidate.id, name: row.name, url: row.url, evidence: decision.evidence } }));
+          const choice = photoDecisions.get(key);
+          document.dispatchEvent(new CustomEvent('agendafest:open-artist-intake', { detail: { id: candidate.id, name: row.name, url: row.url, evidence: decision.evidence,
+            ...(choice && { draft: { spotifyUrl: choice.spotifyUrl, imageUrl: choice.imageUrl || choice.thumbnailUrl }, selectedPhoto: true }) } }));
         });
         const undo = actionButton('Deshacer confirmación', () => { clearIdentityDecision(row); edit.hidden = true; undo.hidden = true; confirm.disabled = evidence.value.trim().length < 12; note.textContent = 'Pendiente de contrastar.'; });
         const note = document.createElement('p'); note.textContent = 'Contrasta las fuentes: el nombre por sí solo no acredita identidad.';
@@ -201,6 +204,8 @@ if (catalogForm) {
     const row = event.detail?.source, artist = event.detail?.artist;
     const decision = row && identityDecisions.get(appearanceKey(row));
     if (decision?.artistId === artist?.id) { applyIdentityDecision(decision.row, { id: artist.id, name: decision.name }, decision.evidence, true); identityCompare.hidden = true; dashboard.scrollIntoView?.({ block: 'start' }); }
+    const card = row && photoCards.get(appearanceKey(row));
+    if (card && artist?.id) { const choice=photoDecisions.get(appearanceKey(row)); const applied=choice && artist.fields?.imageUrl===(choice.imageUrl||choice.thumbnailUrl) && artist.fields?.spotifyUrl===choice.spotifyUrl; card._savedArtistId=artist.id; card._photoSaved=!!applied; card.dataset.identityPending='no'; const note=card.querySelector('.studio-photo-save'); if(note) { note.textContent=applied?'Ficha y foto guardadas en local':'Ficha guardada; revisar foto'; note.disabled=!!applied; } const change=card.querySelector('.studio-photo-change'); if(change && applied) change.hidden=true; filterPhotoRows(); }
   });
   function addMetric(key, value, label) {
     const item = document.createElement('div'), number = document.createElement('strong'), title = document.createElement('span');
@@ -317,7 +322,7 @@ if (catalogForm) {
       if (identities?.unavailable) appendText(intakeFields, 'Identidades: no se pudo comprobar el cartel contra el directorio. No se crean fichas por nombre.');
       else if (identities) {
         const c = identities.counts;
-        appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
+        appendText(intakeFields, `Identidades: ${c.linked} vinculadas, ${c['verified-spotify']} por Spotify acreditado, ${c['verified-social'] ?? 0} por red social, ${c.review} coincidencias para revisar, ${c.conflict} conflictos y ${c.new} sin ficha coincidente.`);
         const websiteAccounts = identities.results.filter(row => row.websiteEvidence);
         if (websiteAccounts.length) {
           const item = appendText(intakeFields, `${websiteAccounts.length} cuentas Spotify contrastadas con la web oficial (no implica que haya ficha vinculada):`);
@@ -407,7 +412,7 @@ if (catalogForm) {
             const info = document.createElement('div'); info.className = 'studio-identity-control';
             info.append(actionButton(match.status === 'conflict' ? 'Comprobar conflicto' : 'Comprobar ficha previa', () => openIdentityCompare(match, edition, result))); body.append(info);
           }
-          const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl}] : result.candidates ?? [];
+          const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl, imageUrl: result.imageUrl}] : result.candidates ?? [];
           const fallback = officialLink(result.fallbackPhoto || (result.status === 'protected' ? result.preferredPhoto : ''));
           const placeholder = text => { const el = document.createElement('div'); el.className = 'studio-photo-placeholder'; el.textContent = text; return el; };
           const qualityConflict = qualityRows.get(key)?.issues.some(i => i.severity === 'error' && ['spotifyUrl', 'imageUrl'].includes(i.field));
@@ -415,11 +420,24 @@ if (catalogForm) {
           const isAmbiguous = result.searchState === 'ambiguous';
           let fallbackAvailable = !!fallback, fallbackHolder, selection, rejected = false;
           const options = [];
+          const prepare = actionButton('Preparar ficha con esta foto', () => {
+            if(!selection || blocked) return;
+            const decision=identityDecisions.get(key);
+            if (match?.status==='review' && !decision) { openIdentityCompare(match,edition,result); return; }
+            const roster=edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [], appearance=roster.find(a=>a.name===result.name && (a.url??edition.posterLineup?.source)===result.url);
+            const id=item._savedArtistId || decision?.artistId || match?.artistId || (match?.status==='new'?'new':undefined);
+            if(!id) return;
+            const profile=appearance?.profile ?? {}, bio=qualityRows.get(key)?.biography;
+            const draft={ displayName:result.name.toUpperCase(), country:profile.country, genre:profile.genre, officialWebsite:profile.officialWebsite,
+              description:bio?.text, ...result.socialProfiles, spotifyUrl:selection.spotifyUrl, imageUrl:selection.imageUrl||selection.thumbnailUrl };
+            document.dispatchEvent(new CustomEvent('agendafest:open-artist-intake',{detail:{id,name:result.name,url:result.url,evidence:decision?.evidence||'Perfil Spotify seleccionado en Studio y aparición oficial',draft,selectedPhoto:true}}));
+          });
+          prepare.className='studio-photo-save'; prepare.hidden=true; body.append(prepare);
           const change = actionButton('Cambiar elección', () => {
             selection = undefined; rejected = !isAmbiguous; photoDecisions.delete(key);
             const decision = identityDecisions.get(key); if (decision && !decision.saved && match) clearIdentityDecision(match);
             refreshPhoto(); filterPhotoRows();
-          }); change.hidden = true;
+          }); change.className='studio-photo-change'; change.hidden = true;
           body.append(change);
           function refreshPhoto() {
             const accepted = !!selection || fallbackAvailable;
@@ -439,9 +457,10 @@ if (catalogForm) {
               option.holder.hidden = !!selection && selection.spotifyUrl !== option.candidate.spotifyUrl;
               if (option.button) option.button.hidden = !!selection;
             }
-            change.hidden = !selection || selection.kind === 'accredited';
+            change.hidden = !selection || selection.kind === 'accredited' || item._photoSaved;
             change.textContent = selection?.kind === 'auto' ? 'No corresponde' : 'Cambiar elección';
-            if (selection) photoDecisions.set(key, { spotifyUrl: selection.spotifyUrl, thumbnailUrl: selection.thumbnailUrl, kind: selection.kind }); else photoDecisions.delete(key);
+            prepare.hidden=!selection || blocked || !match; prepare.disabled=!!item._photoSaved;
+            if (selection) photoDecisions.set(key, { spotifyUrl: selection.spotifyUrl, thumbnailUrl: selection.thumbnailUrl, imageUrl: selection.imageUrl, kind: selection.kind }); else photoDecisions.delete(key);
           }
           if (fallback) {
             const holder = document.createElement('div'); holder.className = 'studio-photo'; fallbackHolder = holder;
@@ -473,6 +492,7 @@ if (catalogForm) {
               option.button = actionButton(isAmbiguous ? 'Elegir esta foto' : 'Aceptar foto Spotify', () => {
                 if (!option.eligible || selection) return;
                 selection = { ...candidate, kind: 'chosen' }; rejected = false;
+                photoFilter.value='all';
                 const decision = identityDecisions.get(key); if (decision && !decision.saved && match) clearIdentityDecision(match);
                 refreshPhoto(); filterPhotoRows();
               });
