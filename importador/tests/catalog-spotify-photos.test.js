@@ -327,6 +327,26 @@ test('invalid placeholders and non-accredited Spotify artwork do not count as av
   assert.equal(report.coverage.protectedMissing, 1);
 });
 
+test('repeat intake retains an explicitly linked saved photo without accrediting the Spotify identity', async () => {
+  const saved = artist('Saved', undefined, { spotifyUrl: spotify(a), imageUrl: photo(640) });
+  const before = JSON.stringify(saved);
+  const report = await reviewSpotifyPhotos(edition([appearance('Saved')]), [saved], {
+    lookup: async () => assert.fail('No lookup of unaccredited ID'), search: async () => assert.fail('No repeat nominal review') });
+  assert.equal(report.results[0].status, 'saved');
+  assert.equal(report.results[0].savedSpotifyUrl, spotify(a));
+  assert.equal(report.results[0].fallbackPhoto, photo(640));
+  assert.equal(report.coverage.current, 1);
+  assert.equal(report.coverage.accreditedNew, 0);
+  assert.equal(JSON.stringify(saved), before);
+  const offline = await reviewSpotifyPhotos(edition([appearance('Saved', a)]), [saved], {enabled:false});
+  assert.equal(offline.coverage.current, 1);
+  const nominal = await reviewSpotifyPhotos(edition([{...appearance('Saved'),url:source('different')}]), [saved], {enabled:false});
+  assert.equal(nominal.coverage.current, 0);
+  const collision = await reviewSpotifyPhotos(edition([appearance('Saved')]), [saved, artist('Other', undefined, {spotifyUrl:spotify(a)})], {enabled:false});
+  assert.equal(collision.results[0].status, 'identity-conflict');
+  assert.equal(collision.coverage.current, 0);
+});
+
 test('Studio automatically accepts a unique Spotify photo and excludes it from review tasks', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');

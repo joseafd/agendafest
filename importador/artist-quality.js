@@ -128,7 +128,7 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
     const photo = photoRows.get(announcedArtistKey(appearance.name, url));
     const artwork = match?.status !== 'conflict' && photo?.category !== 'conflict' && (photo?.existing || photo?.category === 'accredited' || valid('logoUrl'));
     const genre = !!clean(field('genre')) && field('genre') !== '124' && !issues.some(i => i.field === 'genre' && i.severity === 'error');
-    const music = match?.status !== 'conflict' && (valid('youtubeUrl') || valid('bandcampUrl') || (valid('spotifyUrl') && !!(record?.verifiedSpotify || spotifyArtistId(source.spotifyUrl))) || (photo?.status === 'spotify' && !!photo.spotifyUrl));
+    const music = match?.status !== 'conflict' && photo?.category !== 'conflict' && (valid('youtubeUrl') || valid('bandcampUrl') || (valid('spotifyUrl') && !!(record?.verifiedSpotify || spotifyArtistId(source.spotifyUrl) || (photo?.status === 'saved' && photo.savedSpotifyUrl === field('spotifyUrl')))) || (photo?.status === 'spotify' && !!photo.spotifyUrl));
     const description = field('description');
     const biography = clean(description) && description !== '124' && !issues.some(i => i.field === 'description' && ['error', 'review'].includes(i.severity))
       ? { text: description, source: record?.fields?.description === description ? 'Directorio de artistas' : appearance.biographyEvidence || url,

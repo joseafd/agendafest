@@ -104,7 +104,18 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const id = verifiedId || officialId;
     const directoryPhoto = existingPhoto(fields.imageUrl);
     const sourcePhoto = [artist.profile?.imageUrl, artist.profile?.thumbnailUrl].map(existingPhoto).find(photo => photo && (!safePhoto(photo) || officialId));
-    const fallbackPhoto = directoryPhoto && (!safePhoto(directoryPhoto) || verifiedId) ? directoryPhoto : sourcePhoto;
+    // A manually saved appearance is not a new nominal candidate. Keep its saved
+    // artwork on repeat intake, without promoting its Spotify ID to accredited.
+    // A shared account or conflicting official assignment still needs review.
+    const storedId = spotifyArtistId(fields.spotifyUrl);
+    const storedOwners = allOwners.get(storedId) ?? [];
+    const storedAssignment = [...new Set(explicit.get(storedId) ?? [])].every(name => name === normalizeArtistName(artist.name));
+    if (exact && storedId && (storedOwners.length !== 1 || storedOwners[0] !== exact || !storedAssignment)) { finish('identity-conflict'); continue; }
+    const savedAccount = exact && storedId && storedOwners.length === 1 && storedOwners[0] === exact && storedAssignment;
+    if (!id && savedAccount && directoryPhoto) {
+      finish('saved', { fallbackPhoto: directoryPhoto, savedSpotifyUrl: fields.spotifyUrl }); continue;
+    }
+    const fallbackPhoto = directoryPhoto && (!safePhoto(directoryPhoto) || verifiedId || savedAccount) ? directoryPhoto : sourcePhoto;
     const backup = fallbackPhoto ? { fallbackPhoto } : {};
     if (!id) { finish('needs-identity', backup); continue; }
     if (!enabled) { finish('deferred', backup); continue; }
