@@ -98,18 +98,19 @@ async function createQualityChecker(directory) {
   };
 }
 
-async function reviewIntakeQuality(edition, directory, identities) {
+async function reviewIntakeQuality(edition, directory, identities, photos) {
   const checker = await createQualityChecker(directory);
-  const { announcedArtistKey } = await identity;
+  const { announcedArtistKey, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const records = new Map(directory.map(row => [row.id, row]));
   const matches = new Map((identities?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
+  const photoRows = new Map((photos?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
   const results = roster.map(appearance => {
     const url = appearance.url ?? edition.posterLineup?.source;
     const match = matches.get(announcedArtistKey(appearance.name, url));
     // Review both the raw source and the actual linked record, never borrow
     // fields from a nominal candidate or alter either object.
-    const record = ['linked', 'verified-spotify'].includes(match?.status) ? records.get(match.artistId) : undefined;
+    const record = ['linked', 'verified-spotify','verified-social'].includes(match?.status) ? records.get(match.artistId) : undefined;
     const source = appearance.profile ?? {};
     const sourceIssues = checker({ name: appearance.name, fields: source, artistId: record?.id, matchByName: true });
     const ownIssues = record ? checker({ name: appearance.name, fields: record.fields, artistId: record.id, locked: record.locked }) : [];
@@ -120,10 +121,27 @@ async function reviewIntakeQuality(edition, directory, identities) {
         .map(i => ({ ...i, origin: 'fuente/directorio' })),
     ];
     const status = ['error', 'review', 'pending'].find(level => issues.some(i => i.severity === level)) ?? 'clear';
-    return { name: appearance.name, url, ...(record && { artistId: record.id }), status, issues };
+    // Product priorities are distinct from the exhaustive quality checklist.
+    // Never use a nominal photo or the fields of an unlinked candidate.
+    const field = key => record?.locked?.includes(key) || record?.fields?.[key] === null ? record.fields[key] : record?.fields?.[key] || source[key];
+    const valid = key => validLink(field(key), key, spotifyArtistId) && !issues.some(i => i.field === key && i.severity === 'error');
+    const photo = photoRows.get(announcedArtistKey(appearance.name, url));
+    const artwork = match?.status !== 'conflict' && photo?.category !== 'conflict' && (photo?.existing || photo?.category === 'accredited' || valid('logoUrl'));
+    const genre = !!clean(field('genre')) && field('genre') !== '124' && !issues.some(i => i.field === 'genre' && i.severity === 'error');
+    const music = match?.status !== 'conflict' && photo?.category !== 'conflict' && (valid('youtubeUrl') || valid('bandcampUrl') || (valid('spotifyUrl') && !!(record?.verifiedSpotify || spotifyArtistId(source.spotifyUrl) || (photo?.status === 'saved' && photo.savedSpotifyUrl === field('spotifyUrl')))) || (photo?.status === 'spotify' && !!photo.spotifyUrl));
+    const description = field('description');
+    const biography = clean(description) && description !== '124' && !issues.some(i => i.field === 'description' && ['error', 'review'].includes(i.severity))
+      ? { text: description, source: record?.fields?.description === description ? 'Directorio de artistas' : appearance.biographyEvidence || url,
+        ...(record?.fields?.description !== description && appearance.biographySourceType && { sourceType: appearance.biographySourceType }),
+        ...(record?.fields?.description !== description && appearance.biographyInitial && { initial: true }) } : null;
+    const minimum = { identity: !!record, artwork: !!artwork, genre, music: !!music };
+    return { name: appearance.name, url, ...(record && { artistId: record.id }), status, issues, minimum, biography };
   });
   const counts = Object.fromEntries(['error', 'review', 'pending', 'clear'].map(level => [level, results.filter(row => row.status === level).length]));
-  return { total: results.length, counts, results };
+  const minimum = Object.fromEntries(['identity', 'artwork', 'genre', 'music'].map(key => [key, results.filter(row => row.minimum[key]).length]));
+  minimum.complete = results.filter(row => Object.values(row.minimum).every(Boolean)).length;
+  return { total: results.length, counts, results, minimum, biographies: results.filter(row => row.biography && !row.biography.initial).length,
+    initialBiographies: results.filter(row => row.biography?.initial).length };
 }
 
 // Legacy import wizard: examine proposed values before Excel comparison/save.

@@ -17,9 +17,10 @@ const {
   validateOrigin
 } = require('./security');
 
-const { scrapeFestival } = require('./scraper');
+const { officialSource, readOfficialSource } = require('./official-source');
 const { previewFestivalIntake, sourceProfile } = require('./festival-catalog');
-const { createSpotifyIntakeReviewer } = require('./catalog-spotify-photos');
+const { isRockImperiumReviewUrl } = require('./catalog-rock-imperium-review');
+const { createSpotifyIntakeReviewer, resolveSpotifyPhoto } = require('./catalog-spotify-photos');
 const reviewIntakePhotos = createSpotifyIntakeReviewer();
 const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('./artist-directory');
@@ -34,7 +35,6 @@ const {
   publicResource,
   storeTemporaryResource,
   applyResourceNamesToEdition,
-  mergeScheduleImages,
   commitTemporaryResources,
   rollbackResourceCommit,
   finalizeResourceCommit,
@@ -297,6 +297,7 @@ function artistEndpoint(handler) {
 app.get('/api/artists', requireAuth, artistEndpoint(req => findArtists(req.query.q ?? '')));
 app.get('/api/artists/:id', requireAuth, artistEndpoint(req => getArtist(req.params.id)));
 app.put('/api/artists/:id', requireAuth, artistEndpoint(req => saveArtist(req.params.id, req.body)));
+app.post('/api/catalog/spotify-artist', requireAuth, artistEndpoint(req => resolveSpotifyPhoto(req.body?.url, {enabled:isSpotifyConfigured()})));
 
 // Status API
 app.get('/api/status', requireAuth, (req, res) => {
@@ -314,31 +315,36 @@ app.get('/api/status', requireAuth, (req, res) => {
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   res.set('Cache-Control', 'no-store');
   try {
+    const input = officialSource(req.body?.url);
+    if (input.kind !== 'web') return res.json({ assistedSource: input.url, publishEnabled: false });
     let directory;
     const snapshot = () => directory ??= readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
-    const { edition, spotifyPhotoReview, intakeReview, identities, quality } = await previewFestivalIntake(req.body?.url, {
+    const { edition, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
-      identityReview: candidate => reviewIntakeIdentities(candidate, snapshot()),
-      qualityReview: (candidate, identities) => reviewIntakeQuality(candidate, snapshot(), identities),
-      photoReview: isSpotifyConfigured() ? candidate => reviewIntakePhotos(candidate,
-        snapshot(), { search: findSpotifyArtistCandidates }) : undefined,
+      identityReview: (candidate, options) => reviewIntakeIdentities(candidate, snapshot(), options),
+      qualityReview: (candidate, identities, photos) => reviewIntakeQuality(candidate, snapshot(), identities, photos),
+      photoReview: (candidate, options) => reviewIntakePhotos(candidate, snapshot(), { ...options, enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, quality, spotifyPhotoReview: spotifyPhotoReview ?? { notConfigured: true }, publishEnabled: await canPublishCatalog() });
+    return res.json({ edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }
 });
 
 app.post('/api/catalog/follow', requireAuth, async (req, res) => {
+  if (isRockImperiumReviewUrl(req.body?.url)) return res.status(422).json({ error: 'Rock Imperium 2027 está en revisión local. No se puede publicar ni activar seguimiento desde esta prueba.' });
   if (!PUBLISH_ENABLED) {
     return res.status(503).json({ error: 'La publicación automática del catálogo no está configurada en Studio.' });
   }
   let source;
-  try { ({ source } = sourceProfile(req.body?.url)); }
+  try {
+    if (officialSource(req.body?.url).kind !== 'web') throw new Error('Esta fuente requiere revisión en el asistente de alta.');
+    ({ source } = sourceProfile(req.body?.url));
+  }
   catch (error) { return res.status(422).json({ error: error.message }); }
   try {
     if (!CATALOG_GITHUB_TOKEN) {
@@ -528,8 +534,9 @@ app.post('/api/import/init', requireAuth, (req, res) => {
     return res.status(400).json({ error: 'Falta la URL del festival.' });
   }
 
-  let normalizedAftermovieUrl;
+  let normalizedAftermovieUrl, source;
   try {
+    source = officialSource(url, req.body.announcement);
     normalizedAftermovieUrl = normalizeAftermovieUrl(aftermovieUrl);
   } catch (error) {
     return res.status(400).json({ error: error.message });
@@ -538,12 +545,13 @@ app.post('/api/import/init', requireAuth, (req, res) => {
   const importId = 'IMP-' + Date.now();
   activeImports[importId] = {
     id: importId,
-    url: url,
+    source,
+    url: source.url,
     name: name || '',
     edition: edition || '',
     aftermovieUrl: normalizedAftermovieUrl,
     state: 'CREADA',
-    logs: [`[${new Date().toISOString()}] Transacción de importación iniciada para URL: ${url}`],
+    logs: [`[${new Date().toISOString()}] Transacción de importación iniciada para URL: ${source.url}`],
     resourceUploads: [],
     result: null,
     publicationFiles: [],
@@ -613,14 +621,13 @@ app.post('/api/import/process', requireAuth, (req, res) => {
 
   // Set state to EXTRAYENDO
   transaction.state = 'EXTRAYENDO';
-  transaction.logs.push(`[${new Date().toISOString()}] Iniciando descarga y scraping de la web oficial...`);
+  transaction.logs.push(`[${new Date().toISOString()}] Leyendo la fuente oficial y los recursos aportados...`);
 
   // Run asynchronously
   (async () => {
     try {
-      // 1. Scraping official website
-      const scrapedData = await scrapeFestival(transaction.url);
-      scrapedData.images = mergeScheduleImages(transaction.resourceUploads, scrapedData.images);
+      const scrapedData = await readOfficialSource(transaction);
+      if (scrapedData.requireEvidence) transaction.logs.push('Comprueba la autoría, las fechas y las actuaciones con el anuncio original antes de confirmar.');
       transaction.logs.push(`[${new Date().toISOString()}] Descubrimiento completado. Recursos clasificados.`);
       
       if (scrapedData.pdfs.length > 0) {

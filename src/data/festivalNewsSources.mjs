@@ -7,6 +7,7 @@ export const officialNewsArchives = {
   'wacken-open-air': 'https://www.wacken.com/en/news-infos/all-news/',
   roadburn: 'https://roadburn.com/news/',
   'resurrection-fest': 'https://www.resurrectionfest.es/category/resurrection-fest/',
+  'rock-imperium': 'https://www.rockimperiumfestival.es/es/category/noticias/',
 };
 
 // These two editions are not part of the ordinary catalog's editions list.

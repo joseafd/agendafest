@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgendaFest - Importador Local</title>
   <style>
     :root {
@@ -147,6 +148,94 @@
     #artistEditor a { color: #93c5fd; }
     #artistMatches li { margin-bottom: 5px; }
 
+    /* Studio intake: operational summary, photographic review and exceptions. */
+    #catalogForm { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+    #catalogForm .form-group { flex: 1 1 300px; margin: 0; }
+    #catalogForm label, #catalogPhotoFilterLabel { display: block; margin-bottom: 6px; font-size: 13px; color: #b6bec7; }
+    #catalogUrl, #catalogPhotoFilter { box-sizing: border-box; padding: 10px 12px; border: 1px solid #41434b; border-radius: 8px; background: var(--input-bg); color: var(--text-color); font: inherit; max-width: 100%; }
+    #catalogUrl { width: 100%; }
+    #catalogStatus { color: #c8d0d5; font-size: 14px; line-height: 1.5; }
+    #catalogDashboard { --studio-accent: #91e3cc; --studio-muted: #a7b3bd; --studio-panel: #1b2025; --studio-border: #343e45; color: var(--text-color); }
+    #catalogDashboard [hidden] { display: none !important; }
+    #catalogDashboard a { color: #9de3d5; text-underline-offset: 3px; }
+    #catalogDashboard :focus-visible { outline: 2px solid #91e3cc; outline-offset: 3px; }
+    .studio-hero { display: flex; gap: 20px; align-items: center; padding: 20px; background: #192b2e; border: 1px solid #355354; border-radius: 12px; }
+    .studio-hero h3 { margin: 0 0 7px; font-size: clamp(20px, 3vw, 29px); }
+    .studio-hero p { margin: 5px 0; color: #c5d5d4; line-height: 1.5; }
+    .studio-hero img { display: block; width: 92px; max-height: 140px; object-fit: contain; border-radius: 6px; }
+    .studio-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; margin: 14px 0 22px; }
+    .studio-metric { padding: 13px; background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 9px; }
+    .studio-metric strong { display: block; font-size: 25px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--studio-accent); }
+    .studio-metric span { display: block; color: var(--studio-muted); font-size: 13px; margin-top: 5px; }
+    .studio-section { border-top: 1px solid var(--studio-border); padding: 18px 0; }
+    .studio-section h3 { margin: 0 0 10px; font-size: 18px; }
+    .studio-section p { color: var(--studio-muted); margin: 6px 0 12px; font-size: 14px; line-height: 1.5; }
+    .studio-resources { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 10px 0; }
+    .studio-resources li, .studio-chip { padding: 5px 8px; border-radius: 6px; background: #28242a; border: 1px solid #554b38; color: #f4cb83; font-size: 12px; line-height: 1.3; }
+    .studio-resources li[data-state="checked"], .studio-chip[data-state="checked"] { background: #19372f; border-color: #3a695a; color: #a8e8d1; }
+    .studio-chip[data-state="conflict"] { color: #ffbab7; border-color: #704644; background: #392729; }
+    .studio-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+    .studio-toolbar .btn, .studio-action { background: #284a48; color: #c8f6e8; border: 1px solid #49736e; border-radius: 7px; font-size: 13px; padding: 9px 12px; cursor: pointer; }
+    .studio-toolbar .btn:disabled, .studio-action:disabled { opacity: .46; cursor: not-allowed; }
+    .studio-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    #catalogSpotifyResults { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 12px; margin: 0; }
+    .studio-band { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--studio-border); border-radius: 10px; overflow: hidden; background: var(--studio-panel); }
+    .studio-band[data-photo-decision="chosen"] { border-color: #64baa4; }
+    .studio-band-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); min-height: 132px; background: #11191a; }
+    .studio-band-photos a, .studio-band-photos .studio-photo { display: flex; flex-direction: column; min-width: 0; padding: 0; text-align: center; text-decoration: none; }
+    .studio-band-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #11191a; display: block; }
+    .studio-band-photos .studio-photo-link { font-size: 11px; padding: 7px 4px; overflow-wrap: anywhere; }
+    .studio-photo-option { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+    .studio-photo-option .studio-action { margin: 0 5px 7px; padding: 7px 5px; }
+    .studio-identity-panel { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--studio-border); background: var(--studio-panel); border-radius: 9px; margin: 12px 0; }
+    .studio-identity-panel h4 { margin: 0; font-size: 16px; }
+    .studio-identity-record { padding: 12px; border: 1px solid var(--studio-border); border-radius: 8px; }
+    .studio-identity-record img { width: 130px; max-height: 100px; object-fit: contain; float: right; margin: 0 0 10px 10px; }
+    .studio-identity-record label { display: block; font-size: 13px; margin: 8px 0 4px; }
+    .studio-identity-record input[type="text"] { width: 100%; }
+    .studio-identity-record .studio-actions { clear: both; margin-top: 9px; }
+    .studio-compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px 12px; align-items: stretch; margin: 12px 0; }
+    .studio-compare-heading { padding: 9px 10px; background: #243f3b; border-radius: 6px; font-size: 15px; }
+    .studio-compare-heading.stored { background: #303740; }
+    .studio-compare-field { grid-column: 1 / -1; font-weight: 600; margin-top: 9px; color: var(--studio-muted); font-size: 13px; }
+    .studio-compare-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; padding: 10px; border: 1px solid var(--studio-border); border-radius: 7px; background: #171d21; }
+    .studio-compare-cell:has(.studio-compare-choice input:checked) { border-color: var(--studio-accent); }
+    .studio-compare-cell img { float: none; margin: 0; width: min(100%, 240px); max-height: 150px; object-fit: contain; }
+    .studio-compare-cell input[type=text], .studio-compare-cell textarea { width: 100%; box-sizing: border-box; min-width: 0; background: var(--input-bg); color: var(--text-color); border: 1px solid #41434b; border-radius: 5px; padding: 8px; font: inherit; }
+    .studio-compare-cell textarea { resize: vertical; }
+    .studio-compare-value { white-space: pre-wrap; overflow-wrap: anywhere; width: 100%; }
+    .studio-identity-record .studio-compare-choice { display: flex; gap: 6px; align-items: center; margin: auto 0 0; font-size: 13px; }
+    .studio-compare-choice input { accent-color: var(--studio-accent); flex: 0 0 auto; }
+    .studio-compare-source a { margin-right: 8px; }
+    @media (max-width: 560px) { .studio-compare-grid { gap: 4px; } .studio-compare-cell { padding: 6px; } .studio-compare-heading { padding: 7px 5px; font-size: 13px; } .studio-compare-cell input[type=text], .studio-compare-cell textarea { padding: 6px 4px; font-size: 13px; } }
+    .studio-photo-resolver { width: 100%; display: grid; gap: 6px; border-top: 1px solid var(--studio-border); padding-top: 8px; }
+    .studio-photo-resolver input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px; border: 1px solid #41434b; border-radius: 6px; color: var(--text-color); background: var(--input-bg); }
+    .studio-photo-manual-preview { display: grid; gap: 5px; }
+    .studio-photo-manual-preview img { width: 100%; max-height: 180px; object-fit: contain; }
+    .studio-compare-status { font-weight: normal; font-size: 12px; color: var(--studio-muted); margin-left: 5px; }
+    .studio-compare-status[data-state=checked] { color: var(--studio-accent); }
+    .studio-photo-placeholder { display: grid; place-items: center; flex: 1; min-height: 132px; font-size: 13px; color: #a7b3bd; background: #11191a; text-align: center; padding: 10px; }
+    .studio-band-body { padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; flex: 1; }
+    .studio-band-body h4 { font-size: 15px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+    .studio-band-body p { font-size: 12px; margin: 0; }
+    .studio-news { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+    .studio-news li { background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 9px; overflow: hidden; }
+    .studio-news img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #11191a; }
+    .studio-news a { display: block; padding: 12px; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+    .studio-news time { display: block; padding: 0 12px 10px; color: var(--studio-muted); font-size: 12px; }
+    .studio-exceptions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+    .studio-exceptions details, #catalogIntakeReview { background: var(--studio-panel); border: 1px solid var(--studio-border); border-radius: 8px; padding: 12px; }
+    .studio-exceptions summary, #catalogIntakeReview summary { cursor: pointer; font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .studio-exceptions ul, #catalogIntakeFields { font-size: 13px; padding-left: 19px; line-height: 1.6; overflow-wrap: anywhere; }
+    #catalogIntakeFields details { margin: 3px 0 8px; }
+    @media (max-width: 650px) {
+      .studio-hero { padding: 13px; gap: 12px; }
+      .studio-hero img { width: 64px; }
+      #catalogSpotifyResults { grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr)); gap: 8px; }
+      .studio-band-body { padding: 9px; }
+      .studio-band-body h4 { font-size: 13px; }
+    }
+
     input[type="text"] {
       width: 100%;
       box-sizing: border-box;
@@ -183,6 +272,22 @@
       font-size: 13px;
       font-weight: 600;
     }
+
+    #importManualResources {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    #importManualResources summary {
+      cursor: pointer;
+      color: #d1d5db;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    #importManualResources[open] summary { margin-bottom: 12px; }
 
     .field-help {
       margin: 5px 0 0;
@@ -302,28 +407,62 @@
     </div>
     <div class="card">
       <h2>Catálogo automático · Alta por URL</h2>
-      <p>Consulta las fechas, el lugar y la clasificación que se pueden confirmar sin rellenar una ficha. No modifica la importación de horarios ni los enlaces de bandas.</p>
+      <p>Consulta el cartel, las bandas, las noticias y los recursos de la edición antes de darla de alta.</p>
       <form id="catalogForm">
         <div class="form-group">
-          <label for="catalogUrl">URL oficial del festival (HTTPS)</label>
-          <input type="url" id="catalogUrl" placeholder="https://hellfest.fr/" required maxlength="300">
+          <label for="catalogUrl">Fuente oficial del festival (HTTPS)</label>
+          <input type="url" id="catalogUrl" placeholder="Web, red social, cartel o PDF" required maxlength="2048">
         </div>
         <button class="btn" type="submit">Consultar festival</button>
       </form>
       <p id="catalogStatus" role="status" aria-live="polite"></p>
-      <details id="catalogIntakeReview" hidden open>
-        <summary>Completitud de la consulta de alta</summary>
-        <p>Datos comprobados en esta consulta. Lo pendiente puede existir en la aplicación o en una fuente todavía no revisada.</p>
-        <ul id="catalogIntakeFields"></ul>
-        <h3>Novedades oficiales</h3>
-        <p id="catalogNewsStatus"></p>
-        <ul id="catalogNewsItems"></ul>
-        <p><a id="catalogNewsArchive" target="_blank" rel="noopener noreferrer" hidden>Ver archivo oficial</a></p>
-      </details>
-      <details id="catalogSpotifyReview" hidden>
-        <summary>Revisar propuestas y excepciones de Spotify</summary>
-        <ul id="catalogSpotifyResults"></ul>
-      </details>
+      <div id="catalogDashboard" hidden>
+        <section aria-label="Datos del festival">
+          <div class="studio-hero">
+            <a id="catalogPosterLink" target="_blank" rel="noopener noreferrer" hidden><img id="catalogPosterImage" alt="Cartel oficial de la edición" referrerpolicy="no-referrer"></a>
+            <div><h3 id="catalogEditionName"></h3><p id="catalogEditionPlace"></p><p id="catalogEditionDates"></p><a id="catalogEditionSource" target="_blank" rel="noopener noreferrer">Web oficial</a></div>
+          </div>
+          <div id="catalogMetrics" class="studio-metrics"></div>
+          <h3>Datos y recursos del festival</h3>
+          <ul id="catalogResources" class="studio-resources"></ul>
+        </section>
+        <section id="catalogSpotifyReview" class="studio-section" hidden aria-labelledby="catalogBandsTitle">
+          <h3 id="catalogBandsTitle">Bandas y fotografías</h3>
+          <p id="catalogPhotoCoverage" role="status"></p>
+          <div class="studio-toolbar">
+            <div><label id="catalogPhotoFilterLabel" for="catalogPhotoFilter">Mostrar</label><select id="catalogPhotoFilter">
+              <option value="exceptions" selected>Por revisar</option>
+              <option value="to-save">Elecciones por guardar (0)</option>
+                <option value="accepted">Fotos disponibles o aceptadas</option>
+              <option value="ambiguous">Varias coincidencias</option>
+              <option value="missing">Sin foto o coincidencia</option>
+              <option value="pending">Consultas pendientes</option>
+                <option value="identity">Fichas previas por comprobar</option>
+              <option value="rejected">Identidades no confirmadas</option>
+              <option value="all">Todas las bandas</option>
+            </select></div>
+          </div>
+            <p id="catalogPhotoSelection" role="status" aria-live="polite">Las fotos de Spotify con una única coincidencia válida se aceptan automáticamente. Si hay varias, elige la correcta.</p>
+          <p id="catalogPhotoEmpty" hidden>No hay apariciones en esta vista.</p>
+          <ul id="catalogSpotifyResults"></ul>
+        </section>
+        <section class="studio-section" aria-labelledby="catalogNewsTitle">
+          <h3 id="catalogNewsTitle">Novedades oficiales</h3>
+          <p id="catalogNewsStatus"></p>
+          <ul id="catalogNewsItems" class="studio-news"></ul>
+          <p><a id="catalogNewsArchive" target="_blank" rel="noopener noreferrer" hidden>Ver archivo oficial</a></p>
+        </section>
+        <section class="studio-section" aria-labelledby="catalogExceptionsTitle">
+          <h3 id="catalogExceptionsTitle">Incidencias que requieren intervención</h3>
+          <div id="catalogExceptions" class="studio-exceptions"></div>
+          <div id="catalogIdentityCompare" class="studio-identity-panel" hidden aria-live="polite"></div>
+        </section>
+        <details id="catalogIntakeReview" hidden>
+          <summary>Ver informe técnico completo</summary>
+          <p>Datos comprobados en esta consulta. Lo pendiente puede existir en la aplicación o en una fuente todavía no revisada.</p>
+          <ul id="catalogIntakeFields"></ul>
+        </details>
+      </div>
       <button class="btn" type="button" id="catalogFollow" hidden>Publicar y seguir esta fuente</button>
       <p><a id="catalogRun" target="_blank" rel="noopener noreferrer" hidden>Ver comprobación en GitHub</a></p>
     </div>
@@ -354,11 +493,18 @@
     </div>
 
     <div class="card">
-      <h2>Asistente de Alta Semiautomática (Incremento 2)</h2>
-      <p>Introduce la URL oficial de un festival para iniciar el proceso de descubrimiento y extracción escalonada.</p>
+      <h2>Asistente de Alta Semiautomática</h2>
+      <p>Usa la web, el perfil o una publicación oficial del festival, un cartel o un PDF público. Si la red exige iniciar sesión, aporta el anuncio o el cartel.</p>
       <div class="form-group">
-        <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Festival:</label>
-        <input type="text" id="importUrl" value="https://www.resurrectionfest.es/" placeholder="https://ejemplo.com">
+        <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">Enlace a la fuente oficial</label>
+        <input type="url" id="importUrl" maxlength="2048" placeholder="https://…">
+      </div>
+      <details id="importManualResources">
+        <summary>Aportar recursos manualmente (opcional)<span id="importManualResourceCount"></span></summary>
+      <div class="form-group">
+        <label for="importAnnouncement">Texto del anuncio oficial (opcional)</label>
+        <textarea id="importAnnouncement" maxlength="12000" rows="5" style="width:100%;box-sizing:border-box" placeholder="Pega el anuncio con nombre, fechas, localidad y bandas."></textarea>
+        <small>Al pegar texto se analizará junto con los adjuntos en lugar de consultar el enlace. Para redes y documentos también puedes sustituir la lectura con el cartel o los horarios. Comprueba que la fuente sea oficial. Sin horarios completos podrás revisar el borrador, pero no confirmarlo.</small>
       </div>
       <div class="form-group">
         <label for="importAftermovieUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Aftermovie (YouTube, opcional):</label>
@@ -383,6 +529,7 @@
         </div>
       </div>
       <p class="field-help">Opcionales. JPEG, PNG o WebP; máximo 8 MB por archivo. Puedes adjuntar hasta 6 imágenes de horarios (12 MB en conjunto). No se guardará ningún recurso definitivamente hasta confirmar la importación.</p>
+      </details>
       <div class="form-group" style="margin-top: 15px;">
         <button class="btn" onclick="startImport()">Iniciar Alta de Festival</button>
       </div>

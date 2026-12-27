@@ -12,6 +12,8 @@ const { urls: copenhellUrls, year: copenhellYear, readEdition: readCopenhellEdit
 const { urls: wackenUrls, readWackenDates, observeWacken, key: wackenNameKey } = require('./catalog-wacken');
 
 const spanish = require('./catalog-spanish');
+const { isRockImperiumReviewUrl, reviewRockImperium } = require('./catalog-rock-imperium-review');
+const { reviewOfficialSites } = require('./intake-official-sites');
 
 const baselinePath = path.join(__dirname, '../src/data/festivalCatalogSeed.json');
 const maxEntries = 1000;
@@ -139,6 +141,7 @@ function readGraspop($, home, profile) {
 
 function readStructured($, profile) {
   const candidates = [];
+  let hasFestivalEvent = false;
   function visit(value) {
     if (Array.isArray(value)) return value.forEach(visit);
     if (!value || typeof value !== 'object') return;
@@ -146,6 +149,7 @@ function readStructured($, profile) {
     const types = [value['@type']].flat().map(type => String(type).split('/').pop());
     if (!types.some(type => type === 'Festival' || type === 'MusicFestival' ||
       (['Event', 'MusicEvent'].includes(type) && /\bfestival\b/i.test(clean(value.name))))) return;
+    hasFestivalEvent = true;
     if (/EventCancelled|EventPostponed|EventMovedOnline/i.test(String(value.eventStatus ?? ''))) return;
     const venue = value.location;
     const address = venue?.address;
@@ -171,7 +175,11 @@ function readStructured($, profile) {
   });
   const unique = [...new Map(candidates.map(entry => [JSON.stringify(entry), entry])).values()];
   if (unique.length > 1) throw new CatalogConflict('La fuente anuncia varias ediciones y no identifica una única edición.');
-  if (!unique.length) throw new Error('La fuente no confirma una edición de un festival con fechas y localidad.');
+  if (!unique.length) {
+    const error = new Error('Studio no confirma automáticamente una edición con fechas y localidad a partir de los datos estructurados de la web.');
+    error.noFestivalSchema = !hasFestivalEvent;
+    throw error;
+  }
   return unique[0];
 }
 
@@ -194,16 +202,23 @@ function readWacken(home, profile) {
   };
 }
 
-async function describeFestival(url, download) {
+async function describeFestival(url, download, { reviewVisible = false } = {}) {
   const profile = sourceProfile(url);
   const home = await getPage(profile.source, download);
   if (Object.values(spanish.profiles).includes(profile)) {
     return { edition: await spanish.readSpanishEdition(profile, home, page => getPage(page, download), download), home };
   }
-  const data = profile.id === 'hellfest' ? readHellfest(home, profile)
+  let data;
+  try { data = profile.id === 'hellfest' ? readHellfest(home, profile)
     : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
     : profile.id === 'copenhell' ? readCopenhell(home, profile)
     : profile.id === 'wacken-open-air' ? readWacken(home, profile) : readStructured(home, profile);
+  } catch (error) {
+    if (!reviewVisible || !error.noFestivalSchema) throw error;
+    const alternative = await require('./catalog-visible-review').reviewVisibleFestival(home, profile, page => getPage(page, download, 4 * 1024 * 1024));
+    if (alternative) return alternative;
+    throw new Error('Studio no ha podido interpretar automáticamente las fechas y localidad en esta web. No significa que la información no esté publicada.');
+  }
   const place = municipalities[data.country + ':' + slug(data.locality)];
   const region = place?.region || data.region || '';
   const timezone = place?.timezone || data.timezone || '';
@@ -228,7 +243,8 @@ async function discoverFestival(url, { download = secureDownload } = {}) {
 // Studio only: extend the existing one-URL intake with a photo proposal.
 // The published-state workflow deliberately does not call this function.
 async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, qualityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
-  const { edition, home } = await describeFestival(url, download);
+  sourceProfile(url); // Apply the same URL security checks to the review pilot.
+  const { edition, home } = isRockImperiumReviewUrl(url) ? await reviewRockImperium({ download, getPage: page => getPage(page, download) }) : await describeFestival(url, download, { reviewVisible: true });
   if ((!photoReview && !identityReview && !qualityReview && !checkCompleteness) || edition.endDate < today) return { edition };
   const news = checkCompleteness ? await reviewFestivalNews(edition, home, today, page => getPage(page, download)) : undefined;
   let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;
@@ -249,23 +265,46 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
   } catch {
     // Keep an already verified roster even if its optional enrichment fails.
   }
-  const reviewEdition = roster ? { ...edition, lineupWatch: edition.posterLineup ? undefined : { artists: roster } } : edition;
+  if (checkCompleteness && roster?.length) {
+    const { reviewBiographies } = require('./intake-biography');
+    const { composeIntakeBiographyFallback } = require('./gemini');
+    roster = await reviewBiographies(roster, page => getPage(page, download, 1024 * 1024), today, {
+      festivalSource: edition.source, getJson: url => getConcertJson(url, download), composeFallback: composeIntakeBiographyFallback,
+    });
+  }
+  const withRoster = artists => edition.posterLineup ? { ...edition, lineupWatch: undefined, posterLineup: { ...edition.posterLineup, artists } } : { ...edition, lineupWatch: { artists } };
+  let reviewEdition = roster ? withRoster(roster) : edition;
   let spotifyPhotoReview;
   let identities;
+  let officialSiteReview;
+  if (photoReview) {
+    try {
+      if (roster?.length) {
+        const sites = await reviewOfficialSites(roster, page => getPage(page, download, 1024 * 1024));
+        if (sites.summary.eligible) officialSiteReview = sites.summary;
+        spotifyPhotoReview = await photoReview(withRoster(sites.artists), { getPage: page => getPage(page, download, 2 * 1024 * 1024) });
+        const accepted = new Map((spotifyPhotoReview?.results ?? []).filter(row => row.websiteEvidence && row.spotifyUrl &&
+          ['spotify', 'no-photo'].includes(row.status)).map(row => [JSON.stringify([row.name, row.url]), row]));
+        const enriched = sites.artists.map(artist => {
+          const row = accepted.get(JSON.stringify([artist.name, artist.url ?? edition.posterLineup?.source]));
+          const profile = { ...artist.officialSiteAccounts?.social, ...artist.profile };
+          return row ? { ...artist, profile: { ...row.socialProfiles, ...profile, spotifyUrl: row.spotifyUrl }, verifiedWebsiteAccount: row.websiteEvidence, ...(row.socialEvidence && { verifiedSocialAccount: row.socialEvidence }) } : { ...artist, profile };
+        });
+        reviewEdition = withRoster(enriched);
+      } else spotifyPhotoReview = { unavailable: true };
+    }
+    catch { spotifyPhotoReview = { unavailable: true }; }
+  }
   if (identityReview) {
-    try { identities = roster?.length ? await identityReview(reviewEdition) : { unavailable: true }; }
+    try { identities = roster?.length ? await identityReview(reviewEdition, { getPage: page => getPage(page, download, 1024 * 1024) }) : { unavailable: true }; }
     catch { identities = { unavailable: true }; }
   }
   let quality;
   if (qualityReview) {
-    try { quality = roster?.length ? await qualityReview(reviewEdition, identities) : { unavailable: true }; }
+    try { quality = roster?.length ? await qualityReview(reviewEdition, identities, spotifyPhotoReview) : { unavailable: true }; }
     catch { quality = { unavailable: true }; }
   }
-  if (photoReview) {
-    try { spotifyPhotoReview = roster?.length ? await photoReview(reviewEdition) : { unavailable: true }; }
-    catch { spotifyPhotoReview = { unavailable: true }; }
-  }
-  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
+  return { edition, ...(photoReview && { spotifyPhotoReview }), ...(officialSiteReview && { officialSiteReview }), ...(identityReview && { identities }), ...(qualityReview && { quality }), ...(checkCompleteness && {
     intakeReview: describeIntakeCoverage(edition, roster, news, spotifyPhotoReview),
   }) };
 }

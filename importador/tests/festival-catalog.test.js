@@ -13,6 +13,7 @@ const resuSeed = require('../../src/data/resurrection2027Lineup.json');
 const { urls: copenhellUrls, readAnnouncement: readCopenhellAnnouncement, replayCopenhell } = require('../copenhell-pilot');
 const { urls: wackenUrls, concertsUrl: wackenConcerts, readAnnouncement: readWackenAnnouncement, replayWacken } = require('../wacken-pilot');
 const { newsUrl: wackenNewsUrl } = require('../catalog-wacken');
+const rockPilot = require('../catalog-rock-imperium-review');
 
 const hellfest = 'https://hellfest.fr/';
 const graspop = 'https://www.graspop.be/en';
@@ -23,6 +24,21 @@ const graspopLineup = graspop + '/line-up/list';
 const graspopPoster = graspop + '/line-up/poster';
 const today = '2026-12-08';
 const page = html => ({ body: Buffer.from(html), contentType: 'text/html; charset=utf-8', statusCode: 200 });
+
+test('Rock Imperium pilot verifies official announcement and exact reviewed image, preserving 33 day assignments without hours', async () => {
+  const { createHash } = require('node:crypto');
+  const poster = { contentType: 'image/jpeg', statusCode: 200, body: Buffer.from('ffd8ff000000000000000000', 'hex') };
+  const expectedHash = createHash('sha256').update(poster.body).digest('hex');
+  const getPage = async url => load(url === rockPilot.source ? '<title>Rock Imperium Festival 2027</title>' : '<p>Rock Imperium Festival 2027 presenta su cartel completo, del 1 al 4 de julio en el Parque El Batel de Cartagena.</p>');
+  const download = async (url, max, redirects, origin) => { assert.equal(url, 'https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg'); assert.equal(origin, 'https://www.madnesslive.es'); return poster; };
+  const { edition } = await rockPilot.reviewRockImperium({ getPage, download, expectedHash });
+  assert.equal(edition.reviewOnly, true);
+  assert.equal(edition.posterLineup.artists.length, 33);
+  assert.deepEqual([1, 2, 3, 4].map(day => edition.posterLineup.artists.filter(a => a.programme.date === `2027-07-0${day}`).length), [4, 10, 10, 9]);
+  assert.ok(edition.posterLineup.artists.every(a => !a.programme.stage && !a.programme.startTime));
+  await assert.rejects(rockPilot.reviewRockImperium({ getPage, download }), /no coincide byte a byte/);
+  await assert.rejects(rockPilot.reviewRockImperium({ getPage: async () => load('<title>2027</title><p>Otro evento</p>'), download, expectedHash }), /no confirma/);
+});
 const exampleArtists = [['alpha', 'Alpha'], ['beta', 'Béta'], ['gamma', 'Gamma'], ['delta', 'Delta']];
 const hellfestRoster = (artists = exampleArtists, year = 2027, extra = '') => page(
   '<div class="device-content"><div class="subtitle">hellfest ' + year + '</div></div>' +
@@ -757,4 +773,50 @@ test('Spanish reviewed posters register 90 assignments once, then retain the who
     [z.hash, l.hash] = originalHashes;
     await fs.rm(dir, { recursive: true, force: true });
   }
+});
+
+test('Fuentes oficiales de Studio: procedencia, lectura pública y acceso restringido', async () => {
+  const { officialSource, readOfficialSource } = require('../official-source');
+  const source = officialSource('https://www.instagram.com/p/ABC/?igsh=abc#more');
+  assert.equal(source.url, 'https://www.instagram.com/p/ABC/');
+  assert.equal(source.kind, 'social');
+  assert.equal(officialSource('https://m.facebook.com/permalink.php?story_fbid=123&id=4&fbclid=5').url, 'https://m.facebook.com/permalink.php?story_fbid=123&id=4');
+  assert.equal(officialSource('https://instagram.com.example.org/fest').kind, 'web');
+  for (const bad of ['https://instagram.com/', 'http://x.com/fest', 'file:///test', 'https://user:pass@facebook.com/fest']) assert.throws(() => officialSource(bad));
+  assert.throws(() => officialSource(source.url, 'a'.repeat(12001)));
+  const transaction = { source, resourceUploads: [] };
+  const page = description => async (url, max, redirects, origin) => {
+    assert.equal(origin, 'https://www.instagram.com');
+    return { statusCode: 200, contentType: 'text/html; charset=UTF-8', body: Buffer.from('<meta property="og:description" content="' + description + '">') };
+  };
+  const data = await readOfficialSource(transaction, page('Festival 2027, Avilés'));
+  assert.match(data.pages[0].text, /Avilés/);
+  assert.equal(data.url, source.url);
+  await assert.rejects(readOfficialSource(transaction, page('Inicia sesión 2027')), /pega el anuncio/);
+  await assert.rejects(readOfficialSource(transaction, async () => { throw Error('403'); }), /cartel/);
+});
+
+test('El anuncio y el cartel se leen sin visitar la red y sin crear horarios de ejemplo', async () => {
+  const { officialSource, readOfficialSource } = require('../official-source');
+  const { extractLineupWithAi } = require('../gemini');
+  const url = 'https://facebook.com/events/123';
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'af-source-'));
+  const tempPath = path.join(folder, 'cartel.png');
+  try {
+    await fs.writeFile(tempPath, png);
+    const poster = { type: 'cartel', tempPath, originalName: 'cartel.png', mimeType: 'image/png' };
+    const manual = await readOfficialSource({ source: officialSource(url, 'Anuncio oficial'), resourceUploads: [poster] }, () => assert.fail());
+    assert.equal(manual.pages[0].text, 'Anuncio oficial');
+    assert.equal(manual.images[0].data, png.toString('base64'));
+    assert.equal(poster.type, 'cartel');
+    const old = process.env.AI_PROVIDER;
+    try {
+      process.env.AI_PROVIDER = 'mock';
+      await assert.rejects(extractLineupWithAi(manual), /Gemini configurado/);
+    } finally { if (old === undefined) delete process.env.AI_PROVIDER; else process.env.AI_PROVIDER = old; }
+    const image = await readOfficialSource({ source: officialSource('https://example.org/cartel.png'), resourceUploads: [] }, async () => ({ statusCode: 200, contentType: 'image/png', body: png }));
+    assert.equal(image.images[0].mimeType, 'image/png');
+    await assert.rejects(readOfficialSource({ source: officialSource('https://example.org/cartel.pdf'), resourceUploads: [] }, async () => ({ statusCode: 200, contentType: 'application/pdf', body: png })), /anuncio/);
+  } finally { await fs.unlink(tempPath); await fs.rmdir(folder); }
 });

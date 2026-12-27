@@ -8,6 +8,7 @@ const cardLayouts = {
   'wacken-open-air': { card: '.card', title: '.card-body [itemprop="headline"]', link: '.card-body a[href]', image: '.card-img-top', date: 'time[itemprop="datePublished"]' },
   roadburn: { card: '.tmb', title: '.t-entry-title a', link: '.t-entry-title a[href]', image: '.t-entry-visual img' },
   'resurrection-fest': { card: 'a.section__news-item[href]', title: '.news-item-title h3', image: '.news-item-image img' },
+  'rock-imperium': { card: 'article.type-post.status-publish.category-noticias', title: 'h2.entry-title', link: 'h2.entry-title a[href][rel="bookmark"]', image: '.blog-media img', date: '.entry-meta time.entry-date[datetime]', density: true },
 };
 const generic = { card: 'main article', title: 'h2, h3', link: 'h2 a[href], h3 a[href]', image: 'img', date: 'time[datetime]' };
 const months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -50,12 +51,19 @@ function publishedDate(node, festivalId, validNewsDate) {
   return '';
 }
 
-function choosePhoto(node, archive, newsPhotoUrl) {
+function choosePhoto(node, archive, newsPhotoUrl, density = false) {
   const sizes = ['data-lazy-srcset', 'data-srcset', 'srcset'].flatMap(attr => String(node.attr(attr) ?? '').split(',').map(part => {
     const match = /^(\S+)\s+(\d+)w$/.exec(part.trim());
     return match && { url: newsPhotoUrl(match[1], archive), width: Number(match[2]) };
   })).filter(item => item && item.url && item.width > 0 && item.width <= 640);
   if (sizes.length) return sizes.sort((a, b) => Math.abs(a.width - 480) - Math.abs(b.width - 480))[0].url;
+  if (density) {
+    const normal = ['data-lazy-srcset', 'data-srcset', 'srcset'].flatMap(attr => String(node.attr(attr) ?? '').split(',').map(part => {
+      const match = /^(\S+)\s+1x$/.exec(part.trim());
+      return match && newsPhotoUrl(match[1], archive);
+    })).find(Boolean);
+    if (normal) return normal;
+  }
   return ['data-lazy-src', 'data-src', 'src'].map(attr => newsPhotoUrl(node.attr(attr), archive)).find(Boolean) ?? '';
 }
 
@@ -78,11 +86,12 @@ async function readNewsArchive($, edition, archive, today) {
     if (edition.festivalId === 'leyendas-del-rock' && !/^\/[a-z0-9-]+\/$/.test(route) ||
         edition.festivalId === 'hellfest' && !/^\/news\/[^/]+\/?$/.test(route) ||
         edition.festivalId === 'graspop-metal-meeting' && !/^\/en\/news\/[^/]+\/?$/.test(route) ||
-        edition.festivalId === 'wacken-open-air' && !/^\/en\/(?:news-infos\/)?news-details\/[^/]+\/?$/.test(route)) return;
+        edition.festivalId === 'wacken-open-air' && !/^\/en\/(?:news-infos\/)?news-details\/[^/]+\/?$/.test(route) ||
+        edition.festivalId === 'rock-imperium' && !/^\/es\/[a-z0-9-]+\/$/.test(route)) return;
     const date = layout.date ? publishedDate(card.find(layout.date).first(), edition.festivalId, validNewsDate) : '';
-    if (((!known || edition.festivalId === 'leyendas-del-rock') && !date) || (date && date > today)) return;
+    if (((!known || edition.festivalId === 'leyendas-del-rock' || edition.festivalId === 'rock-imperium') && !date) || (date && date > today)) return;
     seen.add(key);
-    const image = choosePhoto(card.find(layout.image).first(), archive, newsPhotoUrl);
+    const image = choosePhoto(card.find(layout.image).first(), archive, newsPhotoUrl, layout.density);
     items.push({ title, url, ...(date && { date }), ...(image && { image }) });
   });
   if (!items.length) throw new Error('El archivo no devuelve noticias reconocibles.');

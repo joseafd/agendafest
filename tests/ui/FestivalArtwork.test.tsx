@@ -96,7 +96,7 @@ it('usa el nuevo cartel publicado y vuelve al último incluido si la imagen fall
   expect(getPoster().getAttribute('src')).toContain('Logos-v7');
 });
 
-it('prioriza la foto oficial de Calva Louise sobre su logo y mantiene el acceso a la ficha', async () => {
+it('prioriza la foto guardada de Calva Louise sobre su logo y mantiene el acceso a la ficha', async () => {
   const name = 'CALVA LOUISE';
   const expected = getOfficialFestivalPhoto(name, resu.source)?.image;
   expect(expected).toContain('graspop.be');
@@ -109,8 +109,11 @@ it('prioriza la foto oficial de Calva Louise sobre su logo y mantiene el acceso 
   const panel = within(screen.getByRole('dialog', { name }));
   await panel.findByText(/Jess Allanic/);
   const image = panel.getByRole('figure').querySelector('img')!;
-  expect(image.getAttribute('src')).toBe(expected);
+  expect(image.getAttribute('src')).toBe('https://i.scdn.co/image/ab676161000051743a00156967b538abe9a749e4');
   fireEvent.error(image);
+  const fallback = panel.getByRole('figure').querySelector('img')!;
+  expect(fallback.getAttribute('src')).toBe(expected);
+  fireEvent.error(fallback);
   expect(panel.getByRole('figure').querySelector('img')?.getAttribute('data-artwork-kind')).toBe('logo');
 });
 

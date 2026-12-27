@@ -12,6 +12,7 @@
   const fields = new Map();
   let state;
   let requestVersion = 0;
+  let intakeContext;
 
   async function request(url, options) {
     const response = await fetch('/api/artists' + url, options);
@@ -93,7 +94,7 @@
       lockLine.append(lockLabel);
       group.append(lockLine);
       container.append(group);
-      fields.set(key, { input, lock, initial: input.value });
+      fields.set(key, { input, lock, initial: input.value, initialLock: lock.checked });
     }
     const sources = node('artistSources');
     sources.replaceChildren();
@@ -118,18 +119,39 @@
     editor.hidden = false;
   }
 
-  async function open(id, focusEditor = true) {
+  async function open(id, focusEditor = true, context) {
     const current = ++requestVersion;
     status.textContent = 'Abriendo ficha…';
     try {
       const result = await request('/' + encodeURIComponent(id));
       if (current !== requestVersion) return;
       renderEditor(result);
-      if (focusEditor) node('artist-field-displayName').focus();
+      intakeContext = context;
+      if (context && (result.artist?.id === id || (id==='new' && !result.artist))) {
+        sourceName.value = context.name; sourceUrl.value = context.url;
+        for(const [key,value] of Object.entries(context.draft??{})) {
+          const field=fields.get(key); const explicitPhoto=!!context.replaceProtectedPhoto && key==='imageUrl' && !!result.artist && (field?.lock.checked || result.artist.fields?.imageUrl===null);
+          if(!field || !value || (!explicitPhoto && (field.lock.checked || result.artist?.fields?.[key]===null))) continue;
+          if(field.initial && key!=='imageUrl') continue;
+          field.input.value=value; field.input.dispatchEvent(new Event('input'));
+        }
+        feedback.textContent = `Propuesta: ${context.evidence}. Revisa los datos y pulsa Guardar ficha para conservarlos en el directorio local.`;
+        editor.scrollIntoView?.({ block: 'start' });
+      }
+      if (context?.replaceProtectedPhoto) node('artist-field-imageUrl').focus();
+      else if (focusEditor) node('artist-field-displayName').focus();
     } catch (error) {
       if (current === requestVersion) status.textContent = error.message;
     }
   }
+
+  document.addEventListener('agendafest:open-artist-intake', event => {
+    const detail = event.detail;
+    if (!detail?.id || !detail.name || !detail.url || !detail.evidence || save.disabled) return;
+    const dirty = state && ([...fields.values()].some(field => field.input.value !== field.initial || field.lock.checked !== field.initialLock) || sourceName.value || sourceUrl.value);
+    if (dirty && !window.confirm('Hay cambios sin guardar en el editor de bandas. ¿Abrir otra ficha y descartar esos cambios?')) return;
+    void open(detail.id, false, detail);
+  });
 
   search.addEventListener('submit', async event => {
     event.preventDefault();
@@ -161,6 +183,7 @@
     event.preventDefault();
     if (!state || save.disabled) return;
     const current = state;
+    const context = intakeContext;
     const patch = {};
     const locked = [];
     for (const [key, { input, lock, initial }] of fields) {
@@ -176,7 +199,14 @@
           name: sourceName.value, url: sourceUrl.value,
         } : null, distinctIdentity: !state.artist && node('artistHomonymUrl').value ? { url: node('artistHomonymUrl').value, reason: node('artistHomonymReason').value } : undefined }),
       });
-      if (state === current) renderEditor(result, 'Ficha guardada en local. Pendiente de publicación en la web.');
+      if (state === current) {
+        renderEditor(result, 'Ficha guardada en local. Pendiente de publicación en la web.');
+        if (context && (result.artist?.id === context.id || context.id==='new') && result.artist.sources?.some(source =>
+          source.name.trim() === context.name.trim() && source.url.replace(/\/$/, '') === context.url.replace(/\/$/, ''))) {
+          document.dispatchEvent(new CustomEvent('agendafest:intake-artist-saved', { detail: { source: { name: context.name, url: context.url }, artist: result.artist, protectedPhotoSaved: !!context.replaceProtectedPhoto && result.artist.fields?.imageUrl===context.draft?.imageUrl } }));
+        }
+        intakeContext = undefined;
+      }
     } catch (error) {
       if (state === current) feedback.textContent = error.message;
     } finally { save.disabled = false; }
