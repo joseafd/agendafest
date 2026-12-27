@@ -409,8 +409,10 @@ async function runRemediationTests() {
     const cssContent = fs.readFileSync(path.join(projectRoot, 'src', 'index.css'), 'utf8');
 
     assert.ok(dashboardContent.includes('<FestivalPreviewLayout'), 'La ficha con horarios debe entrar por la plantilla común');
-    assert.ok(dashboardContent.includes("setActiveTab(section === 'bandas' ? 'lineup' : 'agenda-grid')"), 'La ficha debe abrir el Line-up o la cuadrícula de agenda');
-    assert.ok(dashboardContent.includes('onOpenTimetable=') && dashboardContent.includes("setActiveTab('agenda')"), 'La agenda debe conservar el acceso a su planificador horario');
+    assert.ok(dashboardContent.includes("section === 'bandas') setActiveTab('lineup')"), 'Bandas debe abrir el Line-up');
+    assert.ok(dashboardContent.includes("showSchedule('stages')"), 'Horarios debe abrir la cronología');
+    assert.ok(dashboardContent.includes('<ScheduleViews') && lineupContent.includes('<ScheduleViews') &&
+      dashboardContent.includes('onScheduleChange={showSchedule}'), 'El selector debe permitir cambiar de vista también desde Tarjetas');
     assert.ok(dashboardContent.includes("activeTab === 'lineup'"), 'Debe renderizarse una vista propia de Line-up');
     assert.ok(templateContent.includes("['cartel', 'bandas', 'agenda', 'novedades', 'recinto', 'historico']"), 'La navegación debe conservar los seis apartados del Resu');
     assert.ok(lineupContent.includes("useState('ALL')"), 'Debe existir el filtro TODOS');
