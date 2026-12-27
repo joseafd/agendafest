@@ -131,14 +131,17 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
     const music = match?.status !== 'conflict' && (valid('youtubeUrl') || valid('bandcampUrl') || (valid('spotifyUrl') && !!(record?.verifiedSpotify || spotifyArtistId(source.spotifyUrl))) || (photo?.status === 'spotify' && !!photo.spotifyUrl));
     const description = field('description');
     const biography = clean(description) && description !== '124' && !issues.some(i => i.field === 'description' && ['error', 'review'].includes(i.severity))
-      ? { text: description, source: record?.fields?.description === description ? 'Directorio de artistas' : appearance.biographyEvidence || url } : null;
+      ? { text: description, source: record?.fields?.description === description ? 'Directorio de artistas' : appearance.biographyEvidence || url,
+        ...(record?.fields?.description !== description && appearance.biographySourceType && { sourceType: appearance.biographySourceType }),
+        ...(record?.fields?.description !== description && appearance.biographyInitial && { initial: true }) } : null;
     const minimum = { identity: !!record, artwork: !!artwork, genre, music: !!music };
     return { name: appearance.name, url, ...(record && { artistId: record.id }), status, issues, minimum, biography };
   });
   const counts = Object.fromEntries(['error', 'review', 'pending', 'clear'].map(level => [level, results.filter(row => row.status === level).length]));
   const minimum = Object.fromEntries(['identity', 'artwork', 'genre', 'music'].map(key => [key, results.filter(row => row.minimum[key]).length]));
   minimum.complete = results.filter(row => Object.values(row.minimum).every(Boolean)).length;
-  return { total: results.length, counts, results, minimum, biographies: results.filter(row => row.biography).length };
+  return { total: results.length, counts, results, minimum, biographies: results.filter(row => row.biography && !row.biography.initial).length,
+    initialBiographies: results.filter(row => row.biography?.initial).length };
 }
 
 // Legacy import wizard: examine proposed values before Excel comparison/save.

@@ -122,6 +122,38 @@ test('short biography is composed from an explicitly named subject and sourced y
   assert.equal(quality.results[1].biography, null);
 });
 
+test('BIO uses official site, matched Wikipedia, festival, then factual initial draft; no formation date required', async () => {
+  const { load } = require('../html-reader');
+  const { reviewBiographies } = require('../intake-biography');
+  const roster = ['Alpha','Beta','Gamma','Delta','Epsilon'].map(name => ({ ...appearance(name, undefined, { country:'Spain', genre:'Metal', ...(name==='Alpha' && {officialWebsite:'https://alpha.example/'}) }), biographySource:source(name) }));
+  const calls=[];
+  const wikiPage = (name, extract, lang) => ({title:name,extract,fullurl:`https://${lang}.wikipedia.org/wiki/${name}`});
+  const result = await reviewBiographies(roster, async url => {
+    calls.push(url);
+    if(url==='https://alpha.example/') return load('<title>Alpha | Official Website</title><a href="/bio">Biography</a>');
+    if(url==='https://alpha.example/bio') return load('<title>Biography | Alpha</title><main><p>Alpha released their debut album, "First Record".</p><p>See them at the 2027 festival!</p></main>');
+    if(url===source('Gamma')) return load('<h1>Gamma</h1><article><p>Gamma released their debut album "Third Record".</p></article>');
+    return load('<h1>Other artist</h1><p>Other artist formed in 2000.</p>');
+  }, '2026-12-27',{concurrency:1, festivalSource:'https://festival.example/',getJson:async url=>{
+    calls.push(url);const u=new URL(url), lang=u.hostname.split('.')[0],name=u.searchParams.get('titles').split('|')[0];
+    return {query:{pages:name==='Beta'?[wikiPage('Beta', 'Beta is a Spanish metal band. Beta released their debut album "Second Record".',lang)]:name==='Gamma'?[wikiPage('Gamma','Gamma is a Swedish metal band formed in 2001.',lang)]:name==='Epsilon'?[wikiPage('Epsilon','Epsilon is a Spanish metal band.',lang)]:[]}};
+  },composeFallback:async rows=>new Map(rows.map(r=>[r.name,r.text]))});
+  assert.equal(result[0].biographySourceType,'Web oficial'); assert.match(result[0].profile.description,/First Record/);assert.doesNotMatch(result[0].profile.description,/2027|festival/i);
+  assert.equal(result[1].biographySourceType,'Wikipedia');assert.match(result[1].profile.description,/Second Record/);
+  assert.equal(result[2].biographySourceType,'Ficha de artista del festival');assert.doesNotMatch(result[2].profile.description,/2001/);
+  assert.equal(result[3].biographyInitial,true);assert.equal(result[3].biographySourceType,'IA · datos contrastados');
+  assert.equal(result[4].biographyInitial,true);assert.equal(result[4].biographySourceType,'Wikipedia');
+  assert.equal(calls.some(url=>url.includes('titles=Alpha')),false);
+  const quality=await require('../artist-quality').reviewIntakeQuality(edition(result),[],undefined,undefined);
+  assert.equal(quality.biographies,3); assert.equal(quality.initialBiographies,2);
+  const { readBiographyFacts, bioFromFacts }=require('../intake-biography');
+  const city=readBiographyFacts(load('<h1>Alpha</h1><main><p>Alpha is a Spanish metal band from Madrid.</p></main>'),'Alpha','2026-12-27');
+  const cityBio=bioFromFacts(roster[0],city);
+  assert.match(cityBio.text,/Madrid/);assert.equal(cityBio.initial,false);
+  const vocalist=readBiographyFacts(load('<h1>Alpha</h1><main><p>Alpha is a Spanish singer and lead vocalist of Iron Example.</p></main>'),'Alpha','2026-12-27');
+  assert.equal(vocalist.vocalistOf,'Iron Example');assert.equal(bioFromFacts(roster[0],vocalist).initial,false);
+});
+
 test('official website artist account distinguishes a band from a solo artist, playlists and spoofed links', async () => {
   const { load } = require('../html-reader');
   const { reviewOfficialSites } = require('../intake-official-sites');

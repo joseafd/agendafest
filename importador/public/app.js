@@ -222,7 +222,7 @@ if (catalogForm) {
     addMetric('photo-pending', '—', 'Fotos por resolver');
     addMetric('identity-pending', identities?.counts ? identities.counts.review + identities.counts.conflict : '—', 'Identidades por resolver');
     addMetric('new', identities?.counts?.new ?? '—', 'Altas nuevas');
-    addMetric('biography', typeof quality?.biographies === 'number' ? `${quality.biographies}/${quality.total}` : '-', 'Biografías disponibles');
+    addMetric('biography', typeof quality?.biographies === 'number' ? `${quality.biographies}/${quality.total}` : '-', `Biografías disponibles${quality?.initialBiographies ? ` · ${quality.initialBiographies} iniciales` : ''}`);
     addMetric('news', Array.isArray(review?.news?.items) ? `${review.news.items.length}/3` : '—', 'Noticias oficiales');
     const identityPending = identities?.results?.filter(row => ['review', 'conflict'].includes(row.status)) ?? [];
     const qualityErrors = quality?.results?.filter(row => row.issues.some(i => i.severity === 'error')) ?? [];
@@ -243,7 +243,7 @@ if (catalogForm) {
     }, !!identities?.results);
     const qualityRows = [...new Set([...qualityErrors, ...warnings])];
     createGroup('Errores y avisos de calidad', qualityRows, (list, row) => appendText(list, `${row.name.toUpperCase()} · ${row.issues.filter(i => i.severity !== 'pending').map(i => `${fieldLabels[i.field] ?? i.field}: ${i.message}`).join(' / ')}`), !!quality?.results);
-    createGroup('Biografías pendientes', quality?.results?.filter(row => !row.biography) ?? [], (list, row) => appendText(list, row.name.toUpperCase()), typeof quality?.biographies === 'number');
+    createGroup('Biografías pendientes o iniciales', quality?.results?.filter(row => !row.biography || row.biography.initial) ?? [], (list, row) => appendText(list, row.name.toUpperCase() + (row.biography?.initial ? ' · BIO inicial' : '')), typeof quality?.biographies === 'number');
   }
   function renderIntakeReview(review) {
     if (!review) return;
@@ -302,7 +302,7 @@ if (catalogForm) {
         const item = appendText(intakeFields, `Calidad de fichas: ${c.error} con errores, ${c.review} con advertencias, ${c.pending} solo pendientes y ${c.clear} sin alertas de este control. No equivale a verificación factual.`);
         if (quality.minimum) {
           const m = quality.minimum;
-          appendText(intakeFields, `Identidades: ${m.identity}/${quality.total}; fotos/logos por ID: ${m.artwork}; géneros: ${m.genre}; enlaces musicales: ${m.music}. Biografías disponibles sin alertas: ${quality.biographies ?? 0}/${quality.total}.`);
+          appendText(intakeFields, `Identidades: ${m.identity}/${quality.total}; fotos/logos por ID: ${m.artwork}; géneros: ${m.genre}; enlaces musicales: ${m.music}. Biografías disponibles sin alertas: ${quality.biographies ?? 0}/${quality.total}; iniciales: ${quality.initialBiographies ?? 0}.`);
         }
         for (const [level, title] of [['error', 'Errores'], ['review', 'Revisión'], ['pending', 'Datos pendientes']]) {
           const rows = quality.results.filter(row => row.issues.some(issue => issue.severity === level));
@@ -392,10 +392,10 @@ if (catalogForm) {
           const bio = qualityRows.get(key)?.biography;
           if (qualityRows.has(key)) {
             const detail = document.createElement('details'), summary = document.createElement('summary');
-            summary.textContent = bio ? 'BIO · disponible' : 'BIO · pendiente'; detail.append(summary);
+            summary.textContent = bio ? (bio.initial ? 'BIO · inicial' : 'BIO · disponible') : 'BIO · pendiente'; detail.append(summary);
             if (bio) {
               const p = document.createElement('p'); p.textContent = bio.text; detail.append(p);
-              const source = makeLink(bio.source, 'Fuente de la biografía');
+              const source = makeLink(bio.source, bio.sourceType || 'Fuente de la biografía');
               if (source) detail.append(source); else { const p = document.createElement('p'); p.textContent = bio.source; detail.append(p); }
             } else { const p = document.createElement('p'); p.textContent = 'Sin biografía suficiente o con alertas de calidad.'; detail.append(p); }
             body.append(detail);

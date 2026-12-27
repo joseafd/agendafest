@@ -254,7 +254,10 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
   }
   if (checkCompleteness && roster?.length) {
     const { reviewBiographies } = require('./intake-biography');
-    roster = await reviewBiographies(roster, page => getPage(page, download, 1024 * 1024), today);
+    const { composeIntakeBiographyFallback } = require('./gemini');
+    roster = await reviewBiographies(roster, page => getPage(page, download, 1024 * 1024), today, {
+      festivalSource: edition.source, getJson: url => getConcertJson(url, download), composeFallback: composeIntakeBiographyFallback,
+    });
   }
   const withRoster = artists => edition.posterLineup ? { ...edition, lineupWatch: undefined, posterLineup: { ...edition.posterLineup, artists } } : { ...edition, lineupWatch: { artists } };
   let reviewEdition = roster ? withRoster(roster) : edition;

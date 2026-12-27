@@ -181,6 +181,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 52. **Studio: prioridad Spotify y biografía breve** - *27 de diciembre de 2026; solicitada por el usuario.* Aprovechar variantes ortográficas (tildes, espacios, apóstrofos y guiones) para localizar cuentas y fotografías; un resultado nominal único no fusiona fichas, varios perfiles requieren elección. Aprovechar los géneros devueltos por Spotify cuando existen, las referencias aportadas y las fuentes de artista ya conocidas. La biografía tiene métrica propia y debe ser breve, de uno o dos párrafos, priorizando datos fiables y reutilización del directorio acreditado; no inventar textos ni sobrescribir campos protegidos. La consulta permanece local y no publica.
 
+53. **Studio: orden de fuentes para la biografía común de la banda** - *27 de diciembre de 2026; indicado por el usuario.* Reutilizar la BIO válida del directorio acreditado; para cubrir huecos, priorizar web oficial de la banda, Wikipedia, texto de su ficha del festival y, finalmente, redacción asistida por IA a partir de hechos comprobados. No exigir año de formación ni personalizar la biografía para una edición; uno o dos párrafos, en español, sin datos inventados ni copia de prosa promocional. Diferenciar una ficha inicial con solo origen y género de una BIO con datos de trayectoria. Respetar bloqueos y conservar las fuentes. No autoriza publicación ni monitores.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

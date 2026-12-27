@@ -252,6 +252,27 @@ async function enrichArtistsWithAi(lineup, edition) {
   return lineup.map(item => normalizeSpanishArtistMetadata({ ...item, ...(metadata.get(item.artistName.toLowerCase()) || {}) }));
 }
 
+// Studio last resort: only already sourced facts, not model memory, Spotify
+// data, search grounding or edition context. The accepted wording is bounded
+// to equivalent factual formulations, so the model cannot add a claim.
+async function composeIntakeBiographyFallback(items) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if ((process.env.AI_PROVIDER || 'mock') === 'mock' || !apiKey || !items.length) return new Map();
+  const offered = items.slice(0, 40).flatMap(({ name, text }) => {
+    const match = /^(.*?) es un proyecto musical de (.*?) vinculado al (.*?)\.$/u.exec(text);
+    if (!match) return [];
+    return [{ name, options: [text, `${match[1]} desarrolla una propuesta de ${match[3]} y tiene su origen en ${match[2]}.`] }];
+  });
+  if (!offered.length) return new Map();
+  await throttleFreeTier();
+  const response = await callGeminiApi(process.env.IA_MODEL || ENRICHMENT_GEMINI_MODEL, apiKey, {
+    contents: [{ role: 'user', parts: [{ text: 'Elige para cada artista una de las dos formulaciones, sin modificarla ni añadir datos. Devuelve un objeto JSON con una lista drafts: nombre exacto y text elegido. No investigues ni hagas referencia a ninguna actuación. Datos: ' + JSON.stringify(offered) }] }],
+    generationConfig: { responseMimeType: 'application/json' },
+  }, 20000);
+  const rows = JSON.parse(response)?.drafts;
+  return new Map((Array.isArray(rows) ? rows : []).filter(row => offered.some(item => item.name === row.name && item.options.includes(row.text))).map(row => [row.name, row.text]));
+}
+
 /**
  * Invokes Gemini API to structure festival content. Falls back to mock if no API key is set.
  * @param {object} scrapedData Output from scrapeFestival.
@@ -390,6 +411,7 @@ async function extractLineupWithAi(scrapedData) {
 module.exports = {
   extractLineupWithAi,
   enrichArtistsWithAi,
+  composeIntakeBiographyFallback,
   getModelCandidates,
   DEFAULT_GEMINI_MODEL,
   ENRICHMENT_GEMINI_MODEL,
