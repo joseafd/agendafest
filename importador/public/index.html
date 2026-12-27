@@ -390,6 +390,10 @@
       .intake-options small { font-size:13px; }
       #catalogForm .btn { width:100%; }
     }
+    details.card > summary {cursor:pointer;font-weight:650;padding:6px 0}
+    #localFinish {border:1px solid var(--border-color);border-left:4px solid #21cea1;border-radius:12px;padding:18px;margin:18px 0}
+    #localFinish h3 {margin-top:0}
+    #localFinish [hidden] {display:none}
   </style>
 </head>
 <body>
@@ -412,8 +416,8 @@
         </button>
       </div>
     <div class="card" id="urlPanel" role="region" aria-labelledby="urlMode">
-      <h3>Catálogo automático</h3>
-      <p>Pega la dirección de la web oficial. Consultar el festival no guarda ni publica cambios.</p>
+      <h3>Consultar, revisar y guardar</h3>
+      <p>Pega la web oficial y revisa las incidencias. Confirma la importación al final para guardar la edición y las fichas en Studio.</p>
       <form id="catalogForm">
         <div class="form-group">
           <label for="catalogUrl">Fuente oficial del festival (HTTPS)</label>
@@ -469,6 +473,13 @@
           <ul id="catalogIntakeFields"></ul>
         </details>
       </div>
+      <section id="localFinish" class="studio-section" hidden>
+        <h3 id="finishTitle">Revisión</h3>
+        <p id="finishSummary" role="status" aria-live="polite"></p>
+        <button type="button" class="btn" id="confirmLocal">Confirmar importación</button>
+        <button type="button" class="studio-action" id="openLocal" hidden>Ver edición guardada</button>
+        <button type="button" class="studio-action" id="anotherLocal" hidden>Importar otro festival</button>
+      </section>
       <button class="btn" type="button" id="catalogFollow" hidden>Publicar y seguir esta fuente</button>
       <p><a id="catalogRun" target="_blank" rel="noopener noreferrer" hidden>Ver comprobación en GitHub</a></p>
     </div>
@@ -588,8 +599,8 @@
     </div>
 
     </section>
-    <div class="card">
-      <h2>Fichas de bandas</h2>
+    <details class="card" id="artistDirectory">
+      <summary>Fichas de bandas · Buscar y editar</summary>
       <p>Una ficha por banda, compartida entre festivales. Revisa los enlaces y marca los campos que el seguimiento automático no debe tocar.</p>
       <form id="artistSearchForm">
         <div class="form-group">
@@ -622,11 +633,11 @@
         <button class="btn" id="artistSave" type="submit">Guardar ficha</button>
         <p id="artistSaveStatus" role="status" aria-live="polite"></p>
       </form>
-    </div>
-    <div class="card">
-      <h2>Servidor de Seguridad & Estado (Incremento 1)</h2>
-      <p>Este panel demuestra que el servidor local está funcionando en <code>127.0.0.1</code> de manera segura.</p>
-      
+    </details>
+    <details class="card">
+      <summary>Configuración técnica y publicación</summary>
+      <div>
+      <h2>Estado del servidor local</h2>
       <div class="grid">
         <div>
           <h3>Entorno</h3>
@@ -734,19 +745,7 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>Prueba de Petición Segura (SSRF / DNS Rebinding Safe)</h2>
-      <p>Envía una petición de scraping a través del servidor local. Las IPs locales o privadas serán bloqueadas de forma inmediata por el motor de seguridad.</p>
-      
-      <div class="form-group">
-        <input type="text" id="targetUrl" value="https://www.google.com" placeholder="Introduce la URL del festival o recurso">
-      </div>
-      <div class="form-group">
-        <button class="btn" onclick="testUrl()">Testear URL con Scraper</button>
-      </div>
-
-      <div class="console" id="consoleOutput">Listo para realizar pruebas...</div>
-    </div>
+    </details>
   </main>
 
   <script src="/app.js"></script>

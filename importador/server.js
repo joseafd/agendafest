@@ -314,6 +314,21 @@ app.get('/api/status', requireAuth, (req, res) => {
   });
 });
 
+const localReviews = new Map();
+app.post('/api/catalog/confirm', requireAuth, async (req,res)=>{
+  const {reviewId,choices}=req.body;
+  const entry=localReviews.get(reviewId);
+  if(!entry || entry.busy) return res.status(409).json({error:'Consulta caducada o ya procesada. Vuelve a consultar la fuente.'});
+  entry.busy=true;
+  try {
+    const test=process.env.NODE_ENV==='test' && process.env.AF_TEST_ADVANCES;
+    const directory=test ? path.join(test,'artistProfiles.json') : path.join(__dirname,'../src/data/artistProfiles.json');
+    const result=await require('./catalog-local').importLocal(entry,choices,directory,test || path.join(__dirname,'drafts'));
+    localReviews.delete(reviewId);
+    res.json(result);
+  } catch(error){entry.busy=false;res.status(422).json({error:error.message});}
+});
+
 // The one-URL catalog does not write to Excel or touch verified artist links.
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -332,7 +347,11 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
+    const reviewId=crypto.randomUUID();
+    if(localReviews.size>=10) localReviews.delete(localReviews.keys().next().value);
+    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview});
+    const localDraft=advances.list().find(d=>d.url===edition.source && d.year===Number(edition.startDate.slice(0,4)));
+    return res.json({ reviewId, localDraft, edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }

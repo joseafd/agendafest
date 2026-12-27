@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Confirmación local por URL y prueba de Karmøygeddon · 27 de diciembre de 2026
+
+Alta por URL distingue consulta, revisión y confirmación. El lote pasa por los controles del directorio y genera un avance local recuperable desde Alta semiautomática. La edición no se publica ni se escribe en Excel. El directorio y la configuración técnica se despliegan por separado. Se ha retirado el formulario de prueba de red.
+
+Karmøygeddon 2027, Kopervik, 29 de abril a 1 de mayo. Prueba de interfaz simulada con texto del programa oficial recuperado externamente y metadatos contrastados. Guardado y reapertura real del avance local con 41 actuaciones, dos escenarios y horarios. El avance queda fuera de Git. Directorio de 759 identidades, 33 altas y 8 reutilizadas. La web de Erik Grönwall confirma ambos festivales pese a la grafía Grønwall del programa. Las 41 fichas tienen foto, biografía, país, género y enlace musical. Faltan perfiles Spotify confirmados de Blood Fire Death y Sublime Eyes, ambos con YouTube. Divided Multitude usa una foto individual de Christer Harøy. Pendiente comprobar la sesión de escritorio y el acceso directo a la web desde ese servidor. Evitar repetir el alta. No se han ejecutado monitores.
+
+Pruebas locales con Node 26 y --no-experimental-webstorage. Pasaron 288 pruebas de interfaz (2 omitidas), el importador, compilación y comprobación del paquete. El puerto 3031 estaba ocupado, por lo que las 25 pruebas de seguridad se ejecutaron aparte con el puerto 19341. CI conserva la configuración original.
+
 ### Dos vías de importación en Studio · 27 de diciembre de 2026
 
 El selector inicial muestra Alta por URL (predeterminada, consulta del catálogo) y Alta semiautomática (Gemini, adjuntos, avances y Excel). Cambiar de panel conserva los formularios. Para Karmøygeddon se activó Consultar festival en una prueba de interfaz con el texto y enlaces recuperados de portada, viaje y horarios oficiales, adaptados a HTML. Se obtuvieron 41 actuaciones (14/14/13) y dos escenarios. La consulta directa desde este entorno falló por DNS. Queda validar la descarga directa en el equipo del usuario. Sin alta, publicación ni ejecución de monitores.

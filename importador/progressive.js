@@ -84,7 +84,7 @@ function createStore(root = path.join(__dirname, 'drafts')) {
     for (const row of data.lineup) {
       const earlier = old?.lineup.find(r => r.appearanceKey && r.appearanceKey === row.appearanceKey && r.artistName === row.artistName);
       row.appearanceKey = earlier?.appearanceKey || crypto.randomUUID();
-      row.announcedAt = earlier?.announcedAt || tx.url;
+      row.announcedAt = earlier?.announcedAt || (tx.catalog && row.sourceUrl) || tx.url;
     }
     const saved = { id, revision, ...data, resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
       sources:[...new Set([...(old?.sources || []),tx.url])] };

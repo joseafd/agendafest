@@ -214,7 +214,10 @@
         "instagramUrl": "https://instagram.com/aephanemerofficial",
         "facebookUrl": "https://facebook.com/Aephanemer",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebeaaa023d6ff3a950c7eba9c6",
-        "spotifyUrl": "https://open.spotify.com/artist/1M2nK2dOXJjcCuW3SQEzET"
+        "spotifyUrl": "https://open.spotify.com/artist/1M2nK2dOXJjcCuW3SQEzET",
+        "description": "Aephanemer nació en Toulouse como proyecto del guitarrista Martin Hamiche. Tras el instrumental Know Thyself, la incorporación de Marion Bascoul a la voz y guitarra contribuyó a definir el sonido de la formación francesa. Las melodías de inspiración clásica y los arreglos orquestales ocupan un lugar central en Prokopton y A Dream of Wilderness.",
+        "officialWebsite": "https://aephanemer.com/",
+        "bandcampUrl": "https://aephanemer.bandcamp.com"
       }
     },
     {
@@ -248,6 +251,26 @@
         "instagramUrl": "https://instagram.com/aetheriaconscientia",
         "facebookUrl": "https://facebook.com/aetheriaconscientia"
       }
+    },
+    {
+      "id": "af-e2a2c90d498a46abb4e29423a181a16b",
+      "name": "AFSKY",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "AFSKY",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Dinamarca",
+        "genre": "Black metal atmosférico",
+        "description": "Afsky es el proyecto danés de Ole Luk, antiguo integrante de Solbrud. Sus composiciones de black metal se desarrollan en pasajes largos donde alternan guitarras acústicas, ráfagas de batería y melodías repetitivas. En Ofte jeg drømmer mig død puso música a textos de poetas daneses.",
+        "imageUrl": "https://www.metal.de/images/2024/09/03/party-san-2024-afsky-01741-600x400.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/1djxnRn6jJcQtVGJ4lTDvP",
+        "bandcampUrl": "https://afsky.bandcamp.com"
+      },
+      "locked": []
     },
     {
       "id": "af-dc119f54b0d3f99f1215",
@@ -572,6 +595,27 @@
       "locked": []
     },
     {
+      "id": "af-ffe87a91f23244fea084fee37f9d8957",
+      "name": "AN ABSTRACT ILLUSION",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "AN ABSTRACT ILLUSION",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Suecia",
+        "genre": "Death metal progresivo",
+        "description": "An Abstract Illusion es una formación sueca de death metal progresivo. Amplía la instrumentación habitual del género con sintetizadores, piano y pasajes acústicos. Su álbum Woe está concebido como una composición continua repartida en siete movimientos, con transiciones entre ambientes delicados y secciones de gran intensidad.",
+        "imageUrl": "https://lastfm.freetls.fastly.net/i/u/ar0/eb7f5ae1b8639fc5a77daff8286cc28f.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/6xcZE3tpECSAi8wXiK7SdT",
+        "officialWebsite": "https://anabstractillusion.com/",
+        "bandcampUrl": "https://anabstractillusion.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-5374ae6d12428a0bf515",
       "name": "ANEUMA",
       "scheduled": [
@@ -844,7 +888,8 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=awY22ZC-6AI",
         "instagramUrl": "https://www.instagram.com/anygivenday",
         "facebookUrl": "https://www.facebook.com/AnyxGivenxDay/",
-        "xUrl": "https://x.com/anyxgivenxday"
+        "xUrl": "https://x.com/anyxgivenxday",
+        "description": "Any Given Day se formó en 2012 en Gelsenkirchen, en la cuenca alemana del Ruhr. La voz de Dennis Diehl alterna registros limpios y guturales sobre guitarras afinadas en grave. Su primer álbum, My Longest Way Home, abrió una trayectoria que continuó con Everlasting y Overpower."
       }
     },
     {
@@ -949,6 +994,25 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=x8Ku8xs3LJA&list=RDEMx9F7gSD6CPp5z3JPCDu3FA&start_radio=1",
         "instagramUrl": "https://www.instagram.com/tides._/",
         "facebookUrl": "124"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-2d382695b71f49fe8a9aeee6c5541387",
+      "name": "ARTCH",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "ARTCH",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Heavy metal",
+        "description": "Artch se formó en Sarpsborg en 1983 por iniciativa de Cato André Olsen y Bernt Jansen. La incorporación del vocalista islandés Eiríkur Hauksson marcó la etapa de Another Return y For the Sake of Mankind, dos discos de heavy metal clásico con guitarras gemelas y melodías vocales agudas.",
+        "imageUrl": "https://www.divebombrecords.com/uploads/bands/_1735x915/artch.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/5fEdVGLZRDRDvXXw9IkyGp"
       },
       "locked": []
     },
@@ -1065,6 +1129,26 @@
       "locked": []
     },
     {
+      "id": "af-66219ee597474a0e8f726a1431a70bc9",
+      "name": "AXEL RUDI PELL",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "AXEL RUDI PELL",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Hard rock, Heavy metal",
+        "description": "Axel Rudi Pell inició su carrera en solitario tras abandonar Steeler. El guitarrista alemán publicó Wild Obsession en 1989 y ha construido desde entonces un repertorio de hard rock melódico, baladas y composiciones extensas. La voz de Johnny Gioeli acompaña sus solos de guitarra desde finales de los noventa.",
+        "imageUrl": "https://www.der-hirsch.com/files/cbf/veranstaltungen/bilder/2026/A/AxelRudiPell_900.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/7dWw3TXxNe2aEhng9vVRNl",
+        "officialWebsite": "https://www.axel-rudi-pell.de/"
+      },
+      "locked": []
+    },
+    {
       "id": "af-98484ab70f8084790419",
       "name": "Azrael",
       "scheduled": [
@@ -1100,6 +1184,25 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=TE9esVuSvEs",
         "instagramUrl": "https://instagram.com/babehavenband"
       }
+    },
+    {
+      "id": "af-d7aad42cdb8940b2bbb515a19d96d0c9",
+      "name": "BACKSTREET GIRLS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BACKSTREET GIRLS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Hard rock, Boogie rock",
+        "description": "Backstreet Girls se formó en Oslo en 1984. El grupo noruego construyó su repertorio sobre el pulso del boogie, las guitarras eléctricas y la actitud del punk. Su trayectoria en los escenarios y en discos como Boogie Till You Puke recibió el reconocimiento del Rockheim Hall of Fame en 2023.",
+        "imageUrl": "https://cdn.backstreetgirls.no/uploads/sites/21/2022/03/BSG-svarthvitt-skjaert.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/4kmChp6OaS0xAvpxWetEg4"
+      },
+      "locked": []
     },
     {
       "id": "af-b3d0dc22d7460cbcff89",
@@ -1163,6 +1266,25 @@
         "instagramUrl": "https://instagram.com/basementuk",
         "facebookUrl": "https://facebook.com/Basementuk"
       }
+    },
+    {
+      "id": "af-40d48efa0fda495286e046b673fb90ab",
+      "name": "BATTLE BEAST",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BATTLE BEAST",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Finlandia",
+        "genre": "Heavy metal, Power metal",
+        "description": "Battle Beast nació en Helsinki en 2008. La banda finlandesa combina guitarras de heavy metal tradicional con teclados, ritmos bailables y estribillos de gran amplitud vocal. Tras ganar la competición internacional Metal Battle de Wacken, debutó con Steel y amplió su público con discos como Bringer of Pain.",
+        "imageUrl": "https://d12y285rxlbnxt.cloudfront.net/2025-09/%20%E2%80%93%20Square%20afbeelding%20only%20battlebeast.png",
+        "spotifyUrl": "https://open.spotify.com/artist/7k5jeohQCF20a8foBD9ize"
+      },
+      "locked": []
     },
     {
       "id": "af-b53a6ab06efe6e511ceb",
@@ -1466,6 +1588,26 @@
       }
     },
     {
+      "id": "af-00bb809409894dd997ae09d953c5143c",
+      "name": "BLODØRN",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BLODØRN",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Viking metal, Black metal",
+        "description": "Blodørn procede de Sauda, en el oeste de Noruega. La formación alterna voces limpias y extremas, guitarras de black metal y melodías de carácter épico. Sus letras en noruego y los contrastes entre pasajes corales y riffs rápidos se escuchan en Fandens Inntog y Dødsjakt.",
+        "imageUrl": "https://r2-media.webmetalextremo.workers.dev/uploads/editor/1776063722029-2lhaud.jpg",
+        "bandcampUrl": "https://blodornnorway.bandcamp.com",
+        "spotifyUrl": "https://open.spotify.com/artist/3ScbJ59uFxOsaRi6iqvJYM"
+      },
+      "locked": []
+    },
+    {
       "id": "af-c35b5d3fadf7490076a3",
       "name": "BLOOD COMMAND",
       "scheduled": [
@@ -1481,6 +1623,25 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=hcDyDii-Low",
         "instagramUrl": "https://www.instagram.com/bloodcommand/",
         "facebookUrl": "https://www.facebook.com/bloodcommand"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-740855ca4937498296cbbc6018c53fe3",
+      "name": "BLOOD FIRE DEATH",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BLOOD FIRE DEATH",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega / Suecia",
+        "genre": "Black metal, Viking metal",
+        "description": "Blood Fire Death reúne a músicos de la escena extrema para interpretar en directo el repertorio de Bathory. El homenaje a Quorthon recupera tanto la crudeza de los primeros discos como la dimensión épica que adquirió después su música. El proyecto se presentó en el festival Beyond the Gates de Bergen.",
+        "imageUrl": "https://knockoutprod.net/assets/front/images/content/XJZMU0QF9GT6lvox6qdYW6PkoNpTx1AkWosx7GROnZSUfu4vucwBWTFEbp5f_mf-2025-blood-fire-death-1jpg-image%28660x_%29.jpg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xRTWhHJ0HJs"
       },
       "locked": []
     },
@@ -1911,13 +2072,15 @@
       ],
       "locked": [],
       "fields": {
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebff0e9a0500671c8d12296076",
+        "imageUrl": "https://f4.bcbits.com/img/0046007880_10.jpg",
         "country": "Finlandia",
         "genre": "Melodic Death Metal",
         "spotifyUrl": "https://open.spotify.com/artist/3YDtlBGmfvE2Xw0avhHeK5",
         "youtubeUrl": "https://www.youtube.com/watch?v=Vt4WxokdZgg",
         "instagramUrl": "https://www.instagram.com/brymirband/?hl=fi",
-        "facebookUrl": "https://www.facebook.com/Brymir/"
+        "facebookUrl": "https://www.facebook.com/Brymir/",
+        "description": "Brymir se formó en Finlandia en 2006. La banda combina guitarras rápidas y voces guturales con arreglos sinfónicos y estribillos corales. Desde su debut con Breathe Fire to the Sun hasta Voices in the Sky, ha ido dando más espacio a los contrastes entre melodía y velocidad.",
+        "officialWebsite": "https://www.brymir.com/"
       }
     },
     {
@@ -2638,6 +2801,27 @@
       "fields": {}
     },
     {
+      "id": "af-30a54a8ae0384c7392dc6b42a14c06bd",
+      "name": "COUNTLESS SKIES",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "COUNTLESS SKIES",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Reino Unido",
+        "genre": "Death metal melódico, Metal progresivo",
+        "description": "Countless Skies toma su nombre de una canción de los australianos Be’lakor. El grupo británico publicó su primer álbum, New Dawn, en 2016. En Glow desarrolló piezas más largas donde el piano, las voces limpias y las guitarras melódicas contrastan con los registros guturales.",
+        "imageUrl": "https://www.countlessskies.com/img/cs2020.png",
+        "spotifyUrl": "https://open.spotify.com/artist/4C2Ql0yYOdgv6yYiWfJ7jd",
+        "officialWebsite": "https://www.countlessskies.com/",
+        "bandcampUrl": "https://countlessskies.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-1b47e10acb039a6f5b21",
       "name": "COWBOY HUNTERS",
       "scheduled": [],
@@ -2747,6 +2931,26 @@
       "fields": {
         "logoUrl": "https://www.crisixband.com/wp-content/uploads/2026/05/crisix-logotip2.png"
       }
+    },
+    {
+      "id": "af-c4688cd111e749168298f331c45e4fdb",
+      "name": "CROM",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "CROM",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Heavy metal épico, Power metal",
+        "description": "Crom es el proyecto alemán de Walter Grosse, antiguo integrante de Dark Fortress. En su repertorio alterna guitarras acústicas y eléctricas, voces limpias superpuestas y ritmos de marcha. Vengeance y The Era of Darkness recogen su vertiente épica, influida por la etapa vikinga de Bathory.",
+        "imageUrl": "https://f4.bcbits.com/img/0035432325_25.jpg",
+        "bandcampUrl": "https://crom.bandcamp.com",
+        "spotifyUrl": "https://open.spotify.com/artist/0ukDUhG6lNGrGT1ghr7AUJ"
+      },
+      "locked": []
     },
     {
       "id": "af-2f705037e0bb7f037e33",
@@ -3351,6 +3555,26 @@
       "locked": []
     },
     {
+      "id": "af-80db143ffb1a42f0944cd3607672c8ee",
+      "name": "DECEPTION",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DECEPTION",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Death metal sinfónico",
+        "description": "Deception es una formación de death metal de Stavanger. Adoptó este nombre después de una primera etapa como Art of Deception. Sus arreglos orquestales amplían el sonido de las guitarras y la batería de doble bombo en discos como The Mire y Daenacteh.",
+        "imageUrl": "https://mightymusic.dk/wp-content/uploads/2023/10/DECEPTION_PROMO01.jpg",
+        "bandcampUrl": "https://deceptionnorway.bandcamp.com",
+        "spotifyUrl": "https://open.spotify.com/artist/3oXBKKoJa7sXNBJJTVXWGL"
+      },
+      "locked": []
+    },
+    {
       "id": "af-d68eb74efcf97fc9d897",
       "name": "DECESSUS",
       "scheduled": [],
@@ -3394,6 +3618,27 @@
         "instagramUrl": "https://www.instagram.com/def_con_dos",
         "facebookUrl": "https://www.facebook.com/defcondos",
         "xUrl": "https://x.com/def_con_dos"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-b860ee76542b42e8810cefb6fdfc32b3",
+      "name": "DEFECTO",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DEFECTO",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Dinamarca",
+        "genre": "Metal progresivo, Metal melódico",
+        "description": "Defecto se formó en Dinamarca en 2011 alrededor de Nicklas Sonne, Frederik Møller y Thomas Bartholin. El grupo combina riffs de guitarra sincopados con arreglos orquestales y estribillos melódicos. Su debut Excluded tuvo continuidad en Nemesis y Duality, donde amplió el uso de voces y texturas electrónicas.",
+        "imageUrl": "https://jaczaqqdtgyeczacppoi.supabase.co/storage/v1/object/public/locais/noticias_imagem/defecto-incendeia-emocoes-em-heart-on-fire-novo-clipe-com-pa-2829.webp",
+        "spotifyUrl": "https://open.spotify.com/artist/2o6fdLOyFmR2e94aYpQoAs",
+        "officialWebsite": "https://defecto.dk/",
+        "bandcampUrl": "https://defecto.bandcamp.com/"
       },
       "locked": []
     },
@@ -3528,6 +3773,26 @@
       "fields": {}
     },
     {
+      "id": "af-708727d6e92c49bf9af0f9c42f919e9f",
+      "name": "DHG",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DHG",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Black metal, Metal de vanguardia",
+        "description": "Dødheimsgard, también conocido como DHG, se formó en Oslo en 1994. Tras el black metal de Kronet til konge, el grupo dirigido por Vicotnik incorporó electrónica, ritmos industriales y voces teatrales. En Black Medium Current, el piano y los pasajes ambientales comparten espacio con las guitarras extremas.",
+        "imageUrl": "https://peaceville.com/dhg/promo/images/_DSC8023.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/4EzPNgGmh8l2xPoTEgivT8",
+        "bandcampUrl": "https://peaceville.bandcamp.com/album/black-medium-current"
+      },
+      "locked": []
+    },
+    {
       "id": "af-b55dd602f52da34d57cf",
       "name": "Dimmu Borgir",
       "scheduled": [],
@@ -3624,6 +3889,25 @@
         "instagramUrl": "https://www.instagram.com/distorsionpunk/",
         "facebookUrl": "https://www.facebook.com/DistorsionPunk/",
         "xUrl": "https://x.com/distorsionpunk"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-177d44548bc541c981622310c5bd50ae",
+      "name": "DIVIDED MULTITUDE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DIVIDED MULTITUDE",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Metal progresivo, Power metal",
+        "description": "Divided Multitude se formó en la localidad noruega de Brekstad en los años noventa. Sus canciones combinan cambios de compás y largos desarrollos de guitarra y teclado con estribillos de power metal. Inner Self y Falling to Pieces pertenecen a la primera etapa discográfica del grupo.",
+        "imageUrl": "https://www.festivalguide.no/bilder/2021/2/19/_image_28372.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/0eGRPjhS64ZOjxQsBTUd9A"
       },
       "locked": []
     },
@@ -3870,6 +4154,25 @@
       "locked": []
     },
     {
+      "id": "af-e871f14f8b5a4226a820dd340bc80047",
+      "name": "DYNAZTY",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DYNAZTY",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Suecia",
+        "genre": "Power metal, Metal melódico",
+        "description": "Dynazty se formó en Estocolmo en 2007. La banda de Nils Molin evolucionó desde el hard rock hacia un metal de ritmos más rápidos, con teclados y guitarras muy sincronizados. Esa transición se escucha al comparar los primeros trabajos con Renatus, The Dark Delight y Final Advent.",
+        "imageUrl": "https://c02.purpledshub.com/uploads/sites/16/2025/02/Dynazty2024c.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/5deRBvKxJssHVa9n6B7tWV"
+      },
+      "locked": []
+    },
+    {
       "id": "af-f13c2da7fe32b7404606",
       "name": "EARTH",
       "scheduled": [],
@@ -4102,6 +4405,25 @@
       "locked": []
     },
     {
+      "id": "af-927af227e75b45c5944166ab154f561f",
+      "name": "EMIL BULLS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "EMIL BULLS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Metal alternativo, Metalcore",
+        "description": "Emil Bulls nació en Múnich en 1995. En sus canciones, la voz de Christoph von Freydorf pasa del canto melódico al grito sobre guitarras graves y bases electrónicas. Angel Delivery Service dio proyección al grupo alemán, que ha seguido explorando esa mezcla en trabajos como Love Will Fix It.",
+        "imageUrl": "https://media.bandsintown.com/500x500/21043977.webp",
+        "spotifyUrl": "https://open.spotify.com/artist/1scIUjz7Jbq1mOph50OLQO"
+      },
+      "locked": []
+    },
+    {
       "id": "af-0dae04e42c3c294bfdde",
       "name": "Emma Ruth Rundle",
       "scheduled": [],
@@ -4240,7 +4562,7 @@
       ],
       "locked": [],
       "fields": {
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0a5ef9d5834390b5ebdee107",
+        "imageUrl": "https://i.scdn.co/image/499848717fd67aadb4b55ffe37d5d76f6cf65b49",
         "country": "Finlandia",
         "genre": "Folk Metal",
         "spotifyUrl": "https://open.spotify.com/artist/0krXCIkthz13P8o0v2tksH",
@@ -4248,7 +4570,8 @@
         "instagramUrl": "https://www.instagram.com/ensiferummetal",
         "facebookUrl": "https://www.facebook.com/Ensiferum/",
         "tiktokUrl": "https://www.tiktok.com/@ensiferummetal",
-        "xUrl": "https://x.com/ensiferummetal"
+        "xUrl": "https://x.com/ensiferummetal",
+        "description": "Ensiferum nació en Helsinki en 1995. El grupo finlandés traslada melodías de raíz tradicional a las guitarras eléctricas y combina voces guturales con coros y canto limpio. Su debut homónimo y el posterior Iron asentaron una forma de contar historias de viajes y batallas que se mantiene en su repertorio."
       }
     },
     {
@@ -4316,6 +4639,26 @@
       "fields": {}
     },
     {
+      "id": "af-cff196fd4596480a9daa7baf4272b418",
+      "name": "EPICA",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "EPICA",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Países Bajos",
+        "genre": "Metal sinfónico",
+        "description": "Epica se formó en los Países Bajos en 2002 por iniciativa del guitarrista Mark Jansen. La voz de Simone Simons dialoga con los registros guturales de Jansen, los coros y los arreglos orquestales. Desde The Phantom Agony, el grupo ha integrado en su metal sinfónico elementos progresivos y de death metal.",
+        "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/30/97/d7/3097d77d-eeec-68b0-06d6-dc80afe4265c/ami-identity-70c2f7535e2cabac2d8a88524c74a3fe-2025-01-30T06-54-38.594Z_cropped.png/3741x3741bb.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/5HA5aLY3jJV7eimXWkRBBp",
+        "officialWebsite": "https://www.epica.nl/"
+      },
+      "locked": []
+    },
+    {
       "id": "af-7d912ade2f744c468a001d4ce18cd6da",
       "name": "Erik Grönwall",
       "scheduled": [],
@@ -4323,6 +4666,10 @@
         {
           "name": "Erik Grönwall",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "ERIK GRØNWALL",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "fields": {
@@ -4333,7 +4680,7 @@
         "spotifyUrl": "https://open.spotify.com/artist/5dg3YtsiR8ux6amJv9m9AG",
         "officialWebsite": "https://gronwallofficial.com/",
         "youtubeUrl": "https://www.youtube.com/watch?v=-BExkLiuhHc",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb3bbe6465af023c48c3428b73"
+        "imageUrl": "https://images.ctfassets.net/ds6dz7ilx8up/4jO4t8nDRObvlDZPsyvdf5/97a7fadd1a59d6fa41b6f791016848d5/Erik_Gro%C3%8C_nwall_1000x1000.png?fit=fill&fm=png&h=1000&q=70&w=1000"
       },
       "locked": []
     },
@@ -4460,6 +4807,27 @@
         "instagramUrl": "https://www.instagram.com/evergreyofficial/",
         "facebookUrl": "https://www.facebook.com/Evergrey/",
         "xUrl": "https://x.com/evergrey"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-2aa184ee277e49ecb95d4398b1c41384",
+      "name": "EVIG NATT",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "EVIG NATT",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Metal gótico, Doom metal",
+        "description": "Evig Natt procede de Karmøy, en la costa occidental noruega. La voz limpia de Kirsten Jørgensen contrasta con registros guturales y guitarras pesadas. En sus composiciones, las melodías de teclado y los pasajes de tempo lento conviven con aceleraciones cercanas al black metal.",
+        "imageUrl": "https://terrarelicta.com/images/News_Photos/E/evignatt.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/79j81xxv1gUEziyyFocbZd",
+        "officialWebsite": "https://evignatt.com/",
+        "bandcampUrl": "https://evignatt.bandcamp.com"
       },
       "locked": []
     },
@@ -4956,11 +5324,12 @@
         "description": "Potente banda británica de heavy metal clásico con riffs dinámicos y gran puesta en escena.",
         "country": "UK",
         "genre": "Heavy Metal",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517405e5c32722b5ae52c4f8376b",
+        "imageUrl": "https://f4.bcbits.com/img/0032931796_10.jpg",
         "spotifyUrl": "https://open.spotify.com/artist/0WodW8A13GujZQyAUynr82",
         "youtubeUrl": "https://www.youtube.com/watch?v=acCkBUtYK68",
         "instagramUrl": "https://www.instagram.com/furyoffic1al/",
-        "facebookUrl": "https://www.facebook.com/furyofficial"
+        "facebookUrl": "https://www.facebook.com/furyofficial",
+        "officialWebsite": "https://furyofficial.co.uk/"
       },
       "locked": []
     },
@@ -5271,6 +5640,25 @@
       "fields": {}
     },
     {
+      "id": "af-15a6432f98474ca2911b757ab5b014d7",
+      "name": "GREEN CARNATION",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "GREEN CARNATION",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Metal progresivo",
+        "description": "Green Carnation se formó en Kristiansand por iniciativa de Terje Vik Schei, conocido como Tchort. Su trayectoria abarca desde el metal extremo hasta las canciones acústicas. Light of Day, Day of Darkness reúne en una sola pieza de aproximadamente una hora voces, guitarras y arreglos de teclado.",
+        "imageUrl": "https://vampster.com/wp-content/uploads/green-carnation-bandfoto-2025.png",
+        "spotifyUrl": "https://open.spotify.com/artist/1ZaJhNBAhJ3HjPsWiB9sDc"
+      },
+      "locked": []
+    },
+    {
       "id": "af-2b574c8480c4ff7e30d4",
       "name": "GRIDIRON",
       "scheduled": [
@@ -5509,6 +5897,26 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=1vwJfeXJRmQ",
         "instagramUrl": "https://www.instagram.com/half_me.mp3/",
         "facebookUrl": "https://www.facebook.com/halfmeband"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-25375332390f4fdfba878493f5d87c86",
+      "name": "HALYSIS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HALYSIS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Finlandia",
+        "genre": "Death metal melódico, Metalcore",
+        "description": "Halysis se formó en Lahti en 2015. El grupo finlandés combina la agilidad de las guitarras del death metal melódico con cortes rítmicos y pasajes progresivos. Los contrastes entre voces limpias y extremas se escuchan en las canciones de Of Static Slumber, entre ellas A Fleeting Memoir.",
+        "imageUrl": "https://media.bandsintown.com/500x500/25435675.webp",
+        "spotifyUrl": "https://open.spotify.com/artist/7dcXKa4jB0OkerAz0SXVzk",
+        "bandcampUrl": "https://halysis.bandcamp.com"
       },
       "locked": []
     },
@@ -5812,6 +6220,27 @@
       "locked": []
     },
     {
+      "id": "af-2fe2f924037e48dbb09b6636de25db18",
+      "name": "HERETOIR",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HERETOIR",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Post-metal, Blackgaze",
+        "description": "Heretoir comenzó en Alemania en 2006 como proyecto de David Conrad. Su música acerca las voces rasgadas del black metal a las capas de guitarra del shoegaze. El álbum The Circle explora ese contraste con pasajes acústicos y voces limpias que dan paso a largos crescendos instrumentales.",
+        "imageUrl": "https://images.squarespace-cdn.com/content/v1/657c5a0226c5151c0b35febe/3497f6dc-a076-4312-aed2-91a09b874df1/Bandshooting_Heretoir_TG_230304_0134%2BFINAL%2Bsw.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/4W1aTc1mS8IudqNaxfGKar",
+        "officialWebsite": "https://www.heretoir.com/",
+        "bandcampUrl": "https://heretoir.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-00e7be02980223125b25",
       "name": "Hermana Furia",
       "scheduled": [
@@ -5896,6 +6325,27 @@
       "fields": {}
     },
     {
+      "id": "af-779c1d042d2740aca3162871e78d7a37",
+      "name": "HIRAES",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HIRAES",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Death metal melódico",
+        "description": "Hiraes surgió tras la disolución de Dawn of Disease. Sus cuatro instrumentistas se unieron a la vocalista Britta Görtz, conocida por su etapa en Cripper. En Solitary y Dormant, las melodías a dos guitarras se alternan con riffs rítmicos y registros vocales que van del grave al grito rasgado.",
+        "imageUrl": "https://www.hiraes.com/img/2023_hiraes_band_1.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/1Djkm24RzECe7M6KuxKZzt",
+        "officialWebsite": "https://hiraes.com/",
+        "bandcampUrl": "https://hiraes.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-0b388bb52ca346ee901e",
       "name": "Hitten",
       "scheduled": [
@@ -5965,6 +6415,26 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-4767120aaad943cf9667ac3e821cbd18",
+      "name": "HOSTILIA",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HOSTILIA",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Suecia",
+        "genre": "Thrash metal",
+        "description": "Hostilia se formó en Gotemburgo en 2021 por iniciativa de los hermanos William y Albert Lindeblad. La banda sueca recupera la velocidad y los riffs cortantes del thrash de los años ochenta. Sus primeros lanzamientos dieron paso al álbum The Curse of Khamun.",
+        "imageUrl": "https://metalobs.com/app/uploads/2026/02/HOSTILIA-vertical-band-photo-scaled.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/5IV92WPQOj8IPukzAzdx5c",
+        "bandcampUrl": "https://hostiliathrash.bandcamp.com"
+      },
+      "locked": []
     },
     {
       "id": "af-a11200b35389f49888d1",
@@ -6619,6 +7089,26 @@
       "locked": []
     },
     {
+      "id": "af-6ac0925fcf8843b4942cfd16db75d3b7",
+      "name": "JORDSJUK",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "JORDSJUK",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Black metal, Thrash metal",
+        "description": "Jordsjuk reúne en Oslo a músicos de la escena extrema noruega. El grupo concentra en canciones breves guitarras ásperas, voces en noruego y una base rítmica que alterna el empuje del punk con la velocidad del thrash. El EP Råtner på rot presentó esa mezcla de estilos.",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb5971d8711f582be92ff5df04",
+        "spotifyUrl": "https://open.spotify.com/artist/1djKz8Y6CxZDmIOBf8oAnE",
+        "bandcampUrl": "https://jordsjuk.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-1db59c6731e8e611c4b7",
       "name": "JOSETXU PIPERRAK",
       "scheduled": [
@@ -6698,6 +7188,25 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-22e2665b61234baab710c594ffefd919",
+      "name": "KANONENFIEBER",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "KANONENFIEBER",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Death metal, Black metal",
+        "description": "Kanonenfieber aborda la Primera Guerra Mundial desde la experiencia de los soldados. Noise, músico alemán responsable del proyecto, recurre a cartas y testimonios para narrar episodios del conflicto. Las voces rasgadas, las guitarras melódicas y las muestras de archivo tienen su equivalente visual en una puesta en escena con uniformes y rostros cubiertos.",
+        "imageUrl": "https://cdn-p.smehost.net/sites/374be6422f2b494ab9128079a4bd7dfd/artist-pictures/kanonenfieber-promopic.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/5VI8SBEX7uSvoHsdI5xNVJ"
+      },
+      "locked": []
     },
     {
       "id": "af-5ebaa8b496c69f2ccb66",
@@ -7899,6 +8408,26 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-81fe7501ef434442bc43674d619ac767",
+      "name": "MARIANAS REST",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "MARIANAS REST",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Finlandia",
+        "genre": "Death metal melódico, Doom metal",
+        "description": "Marianas Rest procede de Kotka, en la costa finlandesa. El grupo combina la voz gutural de Jaakko Mäntymaa con guitarras de tempo pausado y fondos de teclado. En Fata Morgana y Auer, las melodías se desarrollan lentamente sobre una base de death metal y doom.",
+        "imageUrl": "https://f4.bcbits.com/img/0031186685_10.jpg",
+        "spotifyUrl": "https://open.spotify.com/artist/0k4zMzhcTcF2wQcbOMVZxD",
+        "officialWebsite": "https://www.marianasrest.com/"
+      },
+      "locked": []
     },
     {
       "id": "af-bb27c7d7af28c62c5403",
@@ -10149,6 +10678,26 @@
       "fields": {}
     },
     {
+      "id": "af-a93fd7008c1243b89d9a7e1014eb9e60",
+      "name": "SAKIS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SAKIS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Grecia",
+        "genre": "Black metal, Metal gótico",
+        "description": "Sakis Tolis es el cantante y guitarrista griego que fundó Rotting Christ junto a su hermano Themis. Bajo su propio nombre desarrolla una faceta más atmosférica, con guitarras de fraseo pausado, coros y pasajes de teclado. Among the Fires of Hell fue su primer álbum en solitario.",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb37a73acecd5a40390d292426",
+        "spotifyUrl": "https://open.spotify.com/artist/2Mbwnv9a97OLrSoClsRd9D",
+        "bandcampUrl": "https://sakis-tolis.bandcamp.com"
+      },
+      "locked": []
+    },
+    {
       "id": "af-f33136398b8e09f66ccc",
       "name": "SALDUIE",
       "scheduled": [
@@ -11293,6 +11842,25 @@
       "verifiedSpotify": "1O8CSXsPwEqxcoBE360PPO"
     },
     {
+      "id": "af-6d7acfdb54fe4d34b88eacb6090adfed",
+      "name": "SUBLIME EYES",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SUBLIME EYES",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Death metal melódico",
+        "description": "Sublime Eyes procede de Stavanger. La banda noruega alterna la velocidad del thrash con líneas de guitarra propias del death metal melódico escandinavo. Los cambios de ritmo y la voz áspera articulan las composiciones de sus discos Sermons & Blindfolds y IV — The Serpent’s Coil.",
+        "imageUrl": "https://www.festivalguide.no/fgv2/?crop=0&id=14435&p=image&x=778&y=",
+        "youtubeUrl": "https://www.youtube.com/watch?v=7LMb8ps_OMo"
+      },
+      "locked": []
+    },
+    {
       "id": "af-83a08be99de010427a72",
       "name": "Suicidal Tendencies",
       "scheduled": [],
@@ -11403,6 +11971,46 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-8ff24d7d0c1649a59b4b6b386a69826a",
+      "name": "SWORN",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SWORN",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Noruega",
+        "genre": "Black metal melódico",
+        "description": "Sworn nació en Bergen en 2005 como proyecto individual y pronto se convirtió en una banda. El grupo noruego desarrolla melodías de guitarra sobre ritmos rápidos y voces de black metal. A Journey Told Through Fire retomó su trayectoria discográfica después de The Alleviation y Bastards and Conquerors.",
+        "imageUrl": "https://static.wixstatic.com/media/137267_a7b904001b3243efbc4652ffe3563e02~mv2.png/v1/fill/w_2500%2Ch_1640%2Cal_c/137267_a7b904001b3243efbc4652ffe3563e02~mv2.png",
+        "spotifyUrl": "https://open.spotify.com/artist/08gKW64lS9Yfg79BZIc4PS",
+        "officialWebsite": "https://www.sworn.no/",
+        "bandcampUrl": "https://swornnorway.bandcamp.com/"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-b0015fd40d2e4da6b3d4d5ebd47ac988",
+      "name": "SYLOSIS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SYLOSIS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Reino Unido",
+        "genre": "Thrash metal, Death metal melódico",
+        "description": "Sylosis nació en Reading en 2000 alrededor del guitarrista Josh Middleton. La banda británica combina la precisión rítmica del thrash con guitarras melódicas y voces extremas. En Conclusion of an Age ya convivían los riffs entrecortados y las largas secciones instrumentales que desarrollaría en Edge of the Earth.",
+        "imageUrl": "https://photos.bandsintown.com/large/23994929.jpeg",
+        "spotifyUrl": "https://open.spotify.com/artist/2RiGIRDi4GoJpDbjDnPVJl"
+      },
+      "locked": []
     },
     {
       "id": "af-f0dd7c5d8757699ee77a",
@@ -11890,6 +12498,26 @@
         "instagramUrl": "https://www.instagram.com/thelizardsbcn/",
         "facebookUrl": "https://www.facebook.com/thelizardsmusic",
         "xUrl": "https://x.com/TheLizardsBCN"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-f85012ebb3964ede8a1f68f5552b8b05",
+      "name": "THE MAN EATING TREE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "THE MAN EATING TREE",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Finlandia",
+        "genre": "Metal atmosférico, Metal gótico",
+        "description": "The Man-Eating Tree nació en Oulu, en el norte de Finlandia. En su música, las guitarras de sonido denso dejan espacio a voces melódicas y capas de teclado. El grupo inició su discografía con Vine y continuó explorando ese contraste entre peso y melancolía en Harvest y In the Absence of Light.",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf0027391923085d13d659d4b",
+        "spotifyUrl": "https://open.spotify.com/artist/6WXlGSfgUApP9UCG8npAM8",
+        "officialWebsite": "https://themaneatingtree.fi/"
       },
       "locked": []
     },
@@ -12714,6 +13342,25 @@
       "fields": {}
     },
     {
+      "id": "af-2b06131851a14b24b56a83fb92a85494",
+      "name": "VICIOUS RUMORS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "VICIOUS RUMORS",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Estados Unidos",
+        "genre": "Heavy metal, Power metal",
+        "description": "Vicious Rumors se formó en la bahía de San Francisco por iniciativa del guitarrista Geoff Thorpe. Frente al auge del thrash en la zona, la banda mantuvo el protagonismo de las voces agudas y las guitarras gemelas. Digital Dictator y Welcome to the Ball son dos referencias de su etapa clásica.",
+        "imageUrl": "https://c02.purpledshub.com/uploads/sites/16/2018/07/Vicious_Rumors.jpeg?q=75&w=3840",
+        "spotifyUrl": "https://open.spotify.com/artist/5qF6qgroDoDIKpPChRqhX3"
+      },
+      "locked": []
+    },
+    {
       "id": "af-4a66a1a64e5aeab142cf",
       "name": "VINDICTA",
       "scheduled": [],
@@ -13049,6 +13696,27 @@
         "instagramUrl": "https://www.instagram.com/wittrofficial/",
         "facebookUrl": "https://www.facebook.com/wolvesinthethroneroom/",
         "xUrl": "https://twitter.com/wittrofficial"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-8ef2af8cecc346f3b2b7822e00951e90",
+      "name": "WORDS OF FAREWELL",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "WORDS OF FAREWELL",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
+      "fields": {
+        "country": "Alemania",
+        "genre": "Death metal melódico",
+        "description": "Words of Farewell surgió en Alemania en 2006. Sus arreglos combinan líneas de guitarra de inspiración escandinava con teclados atmosféricos y voces guturales. Immersion, The Black Wild Yonder y A Quiet World muestran la evolución del grupo hacia estructuras más progresivas sin abandonar la melodía.",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb12ae32dbfe6bf9a55f384fed",
+        "spotifyUrl": "https://open.spotify.com/artist/1tcrgTKBUpGVRGnPz4breO",
+        "officialWebsite": "https://www.wordsoffarewell.com/",
+        "bandcampUrl": "https://wordsoffarewell.bandcamp.com"
       },
       "locked": []
     },
