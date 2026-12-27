@@ -141,6 +141,7 @@ function readGraspop($, home, profile) {
 
 function readStructured($, profile) {
   const candidates = [];
+  let hasFestivalEvent = false;
   function visit(value) {
     if (Array.isArray(value)) return value.forEach(visit);
     if (!value || typeof value !== 'object') return;
@@ -148,6 +149,7 @@ function readStructured($, profile) {
     const types = [value['@type']].flat().map(type => String(type).split('/').pop());
     if (!types.some(type => type === 'Festival' || type === 'MusicFestival' ||
       (['Event', 'MusicEvent'].includes(type) && /\bfestival\b/i.test(clean(value.name))))) return;
+    hasFestivalEvent = true;
     if (/EventCancelled|EventPostponed|EventMovedOnline/i.test(String(value.eventStatus ?? ''))) return;
     const venue = value.location;
     const address = venue?.address;
@@ -173,7 +175,11 @@ function readStructured($, profile) {
   });
   const unique = [...new Map(candidates.map(entry => [JSON.stringify(entry), entry])).values()];
   if (unique.length > 1) throw new CatalogConflict('La fuente anuncia varias ediciones y no identifica una única edición.');
-  if (!unique.length) throw new Error('La fuente no confirma una edición de un festival con fechas y localidad.');
+  if (!unique.length) {
+    const error = new Error('Studio no confirma automáticamente una edición con fechas y localidad a partir de los datos estructurados de la web.');
+    error.noFestivalSchema = !hasFestivalEvent;
+    throw error;
+  }
   return unique[0];
 }
 
@@ -196,16 +202,23 @@ function readWacken(home, profile) {
   };
 }
 
-async function describeFestival(url, download) {
+async function describeFestival(url, download, { reviewVisible = false } = {}) {
   const profile = sourceProfile(url);
   const home = await getPage(profile.source, download);
   if (Object.values(spanish.profiles).includes(profile)) {
     return { edition: await spanish.readSpanishEdition(profile, home, page => getPage(page, download), download), home };
   }
-  const data = profile.id === 'hellfest' ? readHellfest(home, profile)
+  let data;
+  try { data = profile.id === 'hellfest' ? readHellfest(home, profile)
     : profile.id === 'graspop-metal-meeting' ? readGraspop(await getPage(profile.venuePage, download), home, profile)
     : profile.id === 'copenhell' ? readCopenhell(home, profile)
     : profile.id === 'wacken-open-air' ? readWacken(home, profile) : readStructured(home, profile);
+  } catch (error) {
+    if (!reviewVisible || !error.noFestivalSchema) throw error;
+    const alternative = await require('./catalog-visible-review').reviewVisibleFestival(home, profile, page => getPage(page, download, 4 * 1024 * 1024));
+    if (alternative) return alternative;
+    throw new Error('Studio no ha podido interpretar automáticamente las fechas y localidad en esta web. No significa que la información no esté publicada.');
+  }
   const place = municipalities[data.country + ':' + slug(data.locality)];
   const region = place?.region || data.region || '';
   const timezone = place?.timezone || data.timezone || '';
@@ -231,7 +244,7 @@ async function discoverFestival(url, { download = secureDownload } = {}) {
 // The published-state workflow deliberately does not call this function.
 async function previewFestivalIntake(url, { download = secureDownload, photoReview, identityReview, qualityReview, checkCompleteness = false, today = new Date().toISOString().slice(0, 10) } = {}) {
   sourceProfile(url); // Apply the same URL security checks to the review pilot.
-  const { edition, home } = isRockImperiumReviewUrl(url) ? await reviewRockImperium({ download, getPage: page => getPage(page, download) }) : await describeFestival(url, download);
+  const { edition, home } = isRockImperiumReviewUrl(url) ? await reviewRockImperium({ download, getPage: page => getPage(page, download) }) : await describeFestival(url, download, { reviewVisible: true });
   if ((!photoReview && !identityReview && !qualityReview && !checkCompleteness) || edition.endDate < today) return { edition };
   const news = checkCompleteness ? await reviewFestivalNews(edition, home, today, page => getPage(page, download)) : undefined;
   let roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists;

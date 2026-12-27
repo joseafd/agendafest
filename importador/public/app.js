@@ -380,6 +380,7 @@ if (catalogForm) {
       status.textContent = edition.reviewOnly ? 'Piloto local · Consulta completada. No se puede publicar desde esta revisión.' : publishEnabled ? 'Consulta completada. Revisa las excepciones antes del alta.' : 'Consulta completada · Vista previa local, sin publicación.';
       follow.hidden = !publishEnabled;
       renderDashboard(edition, intakeReview, spotifyPhotoReview, identities, quality, place);
+      if (edition.intakeScheduleIssue) status.textContent += ' ' + edition.intakeScheduleIssue;
       renderIntakeReview(intakeReview);
       if (quality?.unavailable) appendText(intakeFields, 'Calidad de fichas: revisión no disponible. No se acredita la información.');
       else if (quality) {
