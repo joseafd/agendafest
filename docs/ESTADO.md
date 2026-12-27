@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Karmøygeddon · comprobación visual en Chrome · 27 de diciembre de 2026
+
+El avance local, revisión 5, incluye el cartel de Tikkio (evento 64166). El directorio conserva las 759 identidades. Divided Multitude tiene foto de grupo del perfil de Spotify. Blood Fire Death tiene foto en directo de Headliner, enlace de representación y cronología contrastada con Revelations Music. Siguen 39 perfiles Spotify confirmados. No confundir el homenaje con Bathory ni usar el ID del álbum de Sublime Eyes como artista.
+
+Prueba temporal con la app de Vite en Chrome y datos del avance en memoria, sin editar el catálogo generado. Imágenes obtenidas de sus fuentes y servidas desde caché para la prueba. Se abrieron las 41 fichas, el cartel ampliado y el horario de los dos escenarios. Las 41 actuaciones coinciden con la web oficial. Los 14 solapes potenciales se reparten en 5, 5 y 4. Comprobados cancelar, mantener ambas y sustituir con Sylosis, Fury y Blood Fire Death. Pendiente revisar la repetición del día en Bandas, el contraste de Horarios completos y la cabecera y el botón Ahora sobre la navegación en móvil. El avance y el cartel siguen en Studio local, sin alta en Excel ni publicación.
+
 ### Confirmación local por URL y prueba de Karmøygeddon · 27 de diciembre de 2026
 
 Alta por URL distingue consulta, revisión y confirmación. El lote pasa por los controles del directorio y genera un avance local recuperable desde Alta semiautomática. La edición no se publica ni se escribe en Excel. El directorio y la configuración técnica se despliegan por separado. Se ha retirado el formulario de prueba de red.
