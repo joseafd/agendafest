@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Alta de Karmøygeddon y horarios en desarrollo · 27 de diciembre de 2026
+
+Studio guardó la revisión 5 en Excel tras comparar los datos. Se añadieron 39 artistas y se conservaron los valores existentes de Fury y Harakiri for the Sky. Catálogo regenerado con sync-excel, que también limpia valores TikTok «124» al generar los enlaces. Las siete ediciones anteriores mantienen sus programas. Karmøygeddon Metal Festival (`karm-ygeddon-metal-festival-2027`) tiene cartel, 41 actuaciones (14/14/13) en dos escenarios y 41 vínculos explícitos a identidades del directorio. La parrilla de nuevas ediciones se adelanta si hay conciertos antes de las 14 h, respetando la madrugada. En esta edición comienza a las 12 h.
+
+Corregidos el día repetido, las mayúsculas de los países, los iconos de agenda, el contraste de Horarios completos, la cabecera y la posición de Ahora. Chrome comprobó Bandas, Horarios y escenarios en las ocho ediciones programadas, incluida la cabecera y la separación de Ahora respecto a la navegación a 320, 412 y 1280 px. Pruebas locales de Excel 10/10, interfaz 288 superadas y 2 omitidas, compilación y controles del paquete correctos. La prueba de diseño bloqueó las peticiones externas. Sin publicación en main. Antes de promover, revisar CI de develop y solicitar autorización de publicación.
+
 ### Karmøygeddon · comprobación visual en Chrome · 27 de diciembre de 2026
 
 El avance local, revisión 5, incluye el cartel de Tikkio (evento 64166). El directorio conserva las 759 identidades. Divided Multitude tiene foto de grupo del perfil de Spotify. Blood Fire Death tiene foto en directo de Headliner, enlace de representación y cronología contrastada con Revelations Music. Siguen 39 perfiles Spotify confirmados. No confundir el homenaje con Bathory ni usar el ID del álbum de Sublime Eyes como artista.

@@ -367,6 +367,11 @@ async function saveImportToExcel(approvedData, user, importId) {
       if (endSerial < startSerial) throw new Error('La fecha final de la edición es anterior a la inicial.');
       startDateSerial = startSerial;
       editionRow = edicionSheet.addRow([]);
+      // Los conciertos anteriores al cierre de las 04:00 pertenecen a la madrugada.
+      const gridStartHour = approvedData.lineup.reduce((first, act) => {
+        const hour = Number(act.startTime.split(':')[0]);
+        return hour >= 4 ? Math.min(first, hour) : first;
+      }, 14);
       const editionValues = {
         'Festival ID': festivalId,
         'Edicion ID': edicionId,
@@ -378,7 +383,7 @@ async function saveImportToExcel(approvedData, user, importId) {
         'Localidad': edition.location || '',
         'Zona horaria': edition.timezone || 'Europe/Madrid',
         'Inicio cuenta atrás': startSerial,
-        'Hora inicio parrilla': 14 / 24,
+        'Hora inicio parrilla': gridStartHour / 24,
         'Hora fin parrilla': 4 / 24,
         'URL Oficial': edition.url,
         'Aftermovie': edition.aftermovieUrl || '',

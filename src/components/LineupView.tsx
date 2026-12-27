@@ -117,8 +117,8 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 className={active ? 'active' : ''}
                 aria-pressed={active}
               >
-                <strong>{agendaMode ? new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.weekdayEs || day.dayLabel}</strong>
-                <span>{agendaMode ? new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.dayLabel}</span>
+                <strong>{new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z'))}</strong>
+                <span>{new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z'))}</span>
               </button>
             );
           })}
@@ -183,7 +183,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 aria-pressed={isFavorite}
                 aria-label={agendaLabel} title={agendaLabel}
               >
-                {agendaMode ? (isFavorite ? <CalendarCheck size={20} aria-hidden="true" /> : <CalendarPlus size={20} aria-hidden="true" />) : <img src="./icon.svg" alt="" aria-hidden="true" />}
+                {isFavorite ? <CalendarCheck size={22} aria-hidden="true" /> : <CalendarPlus size={22} aria-hidden="true" />}
               </button>
             </article>
           );

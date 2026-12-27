@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, MapPin } from 'lucide-react';
+import { Clock, MapPin, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, StageConfig, FestivalDay } from '../data/festivalData';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
@@ -279,11 +279,12 @@ export const HoursView: React.FC<HoursViewProps> = ({
                           e.stopPropagation();
                           onToggleFavorite(act.id, e);
                         }}
+                        aria-pressed={isFavorite}
                         aria-label={isFavorite ? "Quitar de favoritos" : "Añadir a favoritos"}
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: isFavorite ? '#ffd600' : 'rgba(255, 255, 255, 0.7)',
+                          color: isFavorite ? '#84eed5' : '#fff',
                           cursor: 'pointer',
                           padding: '6px',
                           display: 'flex',
@@ -294,18 +295,7 @@ export const HoursView: React.FC<HoursViewProps> = ({
                         onMouseDown={(e) => { e.stopPropagation(); e.currentTarget.style.transform = 'scale(0.85)'; }}
                         onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
                       >
-                        <img
-                          src="./images/favicon.png"
-                          alt=""
-                          style={{
-                            width: '20px',
-                            height: '20px',
-                            objectFit: 'contain',
-                            filter: isFavorite 
-                              ? 'drop-shadow(0 0 5px rgba(255, 42, 133, 0.7))' 
-                              : 'grayscale(100%) opacity(0.3) brightness(1.5)',
-                          }}
-                        />
+                        {isFavorite ? <CalendarCheck aria-hidden="true" size={20} /> : <CalendarPlus aria-hidden="true" size={20} />}
                       </button>
                     </div>
                   );

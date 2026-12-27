@@ -72,7 +72,10 @@ describe('LINE-UP', () => {
     expect(screen.queryByText('Beta')).toBeNull();
     expect(metadata()[1]).toBe('Principal');
 
-    await user.click(screen.getByRole('button', { name: /Domingo/ }));
+    const sunday = screen.getByRole('button', { name: /domingo/i });
+    expect(sunday.textContent?.match(/domingo/gi)).toHaveLength(1);
+    expect(sunday.textContent).toContain('2');
+    await user.click(sunday);
 
     expect(screen.queryByText('Alpha')).toBeNull();
     expect(screen.getByText('Gamma')).toBeTruthy();

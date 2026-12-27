@@ -25,6 +25,20 @@
   text-transform: uppercase;
 }
 .af-festival-agenda .lineup-heading span { color: #e1f3ef; }
+.af-festival-agenda .af-agenda-edition-tabs {
+  padding: 8px 10px;
+  margin: 0;
+}
+.af-festival-agenda .af-agenda-edition-tabs button {
+  flex: 1;
+  background: var(--agenda-surface);
+  border-color: var(--agenda-accent);
+  color: var(--agenda-ink);
+}
+.af-festival-agenda .af-agenda-edition-tabs button[aria-pressed='true'] {
+  background: var(--agenda-petrol);
+  color: #fff;
+}
 .af-festival-agenda .lineup-day-tabs,
 .af-festival-agenda .lineup-stage-tabs {
   background: var(--agenda-surface);

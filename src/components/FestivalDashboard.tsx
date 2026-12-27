@@ -601,7 +601,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   };
 
   return (
-    <div style={{ width: '100%', height: '100dvh', display: 'flex', flexDirection: 'column', overflow: activeTab === 'home' ? 'auto' : 'hidden', position: 'relative' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', overflow: activeTab === 'home' ? 'auto' : 'hidden', position: 'relative' }}>
       
       {activeTab === 'home' && (
         <FestivalPreviewLayout key={overviewSection} config={edicionConfig} language={language} onBack={onBackToSelector}
@@ -692,8 +692,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           <button
             onClick={handleScrollToCurrentTime}
             style={{
-              position: 'fixed',
-              bottom: '24px',
+              position: 'absolute',
+              bottom: '16px',
               right: '24px',
               zIndex: 90,
               background: 'rgba(15, 17, 24, 0.9)',

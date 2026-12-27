@@ -105,7 +105,7 @@ describe('Mis bandas', () => {
     fireEvent.click(await screen.findByText('Filtros', { selector: 'summary' }));
     fireEvent.click(screen.getByText('País de origen', { selector: '.af-band-filter > span' }).parentElement!.querySelector('summary')!);
     const countries = within(screen.getByRole('group', { name: 'País de origen' }));
-    expect(countries.getAllByRole('checkbox', { name: 'Estados unidos', exact: true })).toHaveLength(1);
+    expect(countries.getAllByRole('checkbox', { name: 'Estados Unidos', exact: true })).toHaveLength(1);
     expect(countries.queryByRole('checkbox', { name: 'EEUU', exact: true })).toBeNull();
     expect(countries.getByRole('checkbox', { name: 'Origen sin confirmar' })).toBeTruthy();
   });

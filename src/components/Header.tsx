@@ -55,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div className="responsive-content" style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
         {/* Top row: Home button, Logo, Action buttons container */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="schedule-heading">
           {/* Left: Home Button */}
           <button
             onClick={onGoHome}
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Center: Logo */}
-          <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
+          <div className="schedule-title">
             <h1 className="font-metal" style={{ fontSize: '1.15rem', lineHeight: 1.1, textTransform: 'uppercase' }}>
               {festivalName}
             </h1>
@@ -122,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Right: Flags + Share + View Toggle + Filters Button Container */}
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div className="schedule-actions">
             {/* Language Toggle Button (ES -> EN -> FR -> ES) */}
             <button
               onClick={() => {
@@ -266,6 +266,7 @@ export const Header: React.FC<HeaderProps> = ({
           style={{
             display: 'flex',
             background: 'rgba(0, 0, 0, 0.3)',
+            overflowX: 'auto',
             borderRadius: '14px',
             padding: '3px',
             border: '1px solid var(--border-color)',

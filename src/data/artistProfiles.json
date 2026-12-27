@@ -195,7 +195,9 @@
     {
       "id": "af-c57fb1fd30622c1a1b6f",
       "name": "AEPHANEMER",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-aephanemer-4\"]"
+      ],
       "sources": [
         {
           "name": "AEPHANEMER",
@@ -255,7 +257,9 @@
     {
       "id": "af-e2a2c90d498a46abb4e29423a181a16b",
       "name": "AFSKY",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-afsky-3\"]"
+      ],
       "sources": [
         {
           "name": "AFSKY",
@@ -597,7 +601,9 @@
     {
       "id": "af-ffe87a91f23244fea084fee37f9d8957",
       "name": "AN ABSTRACT ILLUSION",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-anabstractillusion-5\"]"
+      ],
       "sources": [
         {
           "name": "AN ABSTRACT ILLUSION",
@@ -867,7 +873,9 @@
     {
       "id": "af-6f8835c814ab97011424",
       "name": "ANY GIVEN DAY",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-anygivenday-9\"]"
+      ],
       "sources": [
         {
           "name": "ANY GIVEN DAY",
@@ -1000,7 +1008,9 @@
     {
       "id": "af-2d382695b71f49fe8a9aeee6c5541387",
       "name": "ARTCH",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-artch-4\"]"
+      ],
       "sources": [
         {
           "name": "ARTCH",
@@ -1131,7 +1141,9 @@
     {
       "id": "af-66219ee597474a0e8f726a1431a70bc9",
       "name": "AXEL RUDI PELL",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-axelrudipell-7\"]"
+      ],
       "sources": [
         {
           "name": "AXEL RUDI PELL",
@@ -1188,7 +1200,9 @@
     {
       "id": "af-d7aad42cdb8940b2bbb515a19d96d0c9",
       "name": "BACKSTREET GIRLS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-backstreetgirls-2\"]"
+      ],
       "sources": [
         {
           "name": "BACKSTREET GIRLS",
@@ -1270,7 +1284,9 @@
     {
       "id": "af-40d48efa0fda495286e046b673fb90ab",
       "name": "BATTLE BEAST",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-battlebeast-10\"]"
+      ],
       "sources": [
         {
           "name": "BATTLE BEAST",
@@ -1590,7 +1606,9 @@
     {
       "id": "af-00bb809409894dd997ae09d953c5143c",
       "name": "BLODØRN",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-blodrn-0\"]"
+      ],
       "sources": [
         {
           "name": "BLODØRN",
@@ -1629,7 +1647,9 @@
     {
       "id": "af-740855ca4937498296cbbc6018c53fe3",
       "name": "BLOOD FIRE DEATH",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-bloodfiredeath-13\"]"
+      ],
       "sources": [
         {
           "name": "BLOOD FIRE DEATH",
@@ -2060,7 +2080,9 @@
     {
       "id": "af-bffc38c5cda7ebf1e9c9",
       "name": "BRYMIR",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-brymir-7\"]"
+      ],
       "sources": [
         {
           "name": "BRYMIR",
@@ -2528,7 +2550,9 @@
     {
       "id": "af-f6c4a15caf1eb1d4b2fb",
       "name": "CHILDREN OF BODOM",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-childrenofbodom-13\"]"
+      ],
       "sources": [
         {
           "name": "CHILDREN OF BODOM",
@@ -2804,7 +2828,9 @@
     {
       "id": "af-30a54a8ae0384c7392dc6b42a14c06bd",
       "name": "COUNTLESS SKIES",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-countlessskies-2\"]"
+      ],
       "sources": [
         {
           "name": "COUNTLESS SKIES",
@@ -2936,7 +2962,9 @@
     {
       "id": "af-c4688cd111e749168298f331c45e4fdb",
       "name": "CROM",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-crom-8\"]"
+      ],
       "sources": [
         {
           "name": "CROM",
@@ -3558,7 +3586,9 @@
     {
       "id": "af-80db143ffb1a42f0944cd3607672c8ee",
       "name": "DECEPTION",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-deception-3\"]"
+      ],
       "sources": [
         {
           "name": "DECEPTION",
@@ -3625,7 +3655,9 @@
     {
       "id": "af-b860ee76542b42e8810cefb6fdfc32b3",
       "name": "DEFECTO",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-defecto-5\"]"
+      ],
       "sources": [
         {
           "name": "DEFECTO",
@@ -3776,7 +3808,9 @@
     {
       "id": "af-708727d6e92c49bf9af0f9c42f919e9f",
       "name": "DHG",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-dhg-12\"]"
+      ],
       "sources": [
         {
           "name": "DHG",
@@ -3896,7 +3930,9 @@
     {
       "id": "af-177d44548bc541c981622310c5bd50ae",
       "name": "DIVIDED MULTITUDE",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-dividedmultitude-1\"]"
+      ],
       "sources": [
         {
           "name": "DIVIDED MULTITUDE",
@@ -4157,7 +4193,9 @@
     {
       "id": "af-e871f14f8b5a4226a820dd340bc80047",
       "name": "DYNAZTY",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-dynazty-8\"]"
+      ],
       "sources": [
         {
           "name": "DYNAZTY",
@@ -4408,7 +4446,9 @@
     {
       "id": "af-927af227e75b45c5944166ab154f561f",
       "name": "EMIL BULLS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-emilbulls-6\"]"
+      ],
       "sources": [
         {
           "name": "EMIL BULLS",
@@ -4550,7 +4590,9 @@
     {
       "id": "af-a98b9536118d129fb8fe",
       "name": "ENSIFERUM",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-ensiferum-11\"]"
+      ],
       "sources": [
         {
           "name": "ENSIFERUM",
@@ -4642,7 +4684,9 @@
     {
       "id": "af-cff196fd4596480a9daa7baf4272b418",
       "name": "EPICA",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-epica-12\"]"
+      ],
       "sources": [
         {
           "name": "EPICA",
@@ -4662,7 +4706,9 @@
     {
       "id": "af-7d912ade2f744c468a001d4ce18cd6da",
       "name": "Erik Grönwall",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-GasscoStage-erikgrnwall-10\"]"
+      ],
       "sources": [
         {
           "name": "Erik Grönwall",
@@ -4814,7 +4860,9 @@
     {
       "id": "af-2aa184ee277e49ecb95d4398b1c41384",
       "name": "EVIG NATT",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-evignatt-5\"]"
+      ],
       "sources": [
         {
           "name": "EVIG NATT",
@@ -5313,7 +5361,8 @@
       "id": "af-f5933c12baaf9f792180",
       "name": "Fury",
       "scheduled": [
-        "[\"legacy\",\"0WodW8A13GujZQyAUynr82\",\"fury\"]"
+        "[\"legacy\",\"0WodW8A13GujZQyAUynr82\",\"fury\"]",
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-fury-12\"]"
       ],
       "sources": [
         {
@@ -5643,7 +5692,9 @@
     {
       "id": "af-15a6432f98474ca2911b757ab5b014d7",
       "name": "GREEN CARNATION",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-greencarnation-6\"]"
+      ],
       "sources": [
         {
           "name": "GREEN CARNATION",
@@ -5904,7 +5955,9 @@
     {
       "id": "af-25375332390f4fdfba878493f5d87c86",
       "name": "HALYSIS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-halysis-9\"]"
+      ],
       "sources": [
         {
           "name": "HALYSIS",
@@ -5965,7 +6018,8 @@
       "id": "af-19ed4c7ed147dc364910",
       "name": "HARAKIRI FOR THE SKY",
       "scheduled": [
-        "[\"legacy\",\"58KBq6qkQnfWYRqCjffQQq\",\"harakiri for the sky\"]"
+        "[\"legacy\",\"58KBq6qkQnfWYRqCjffQQq\",\"harakiri for the sky\"]",
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-harakiriforthesky-8\"]"
       ],
       "sources": [
         {
@@ -6223,7 +6277,9 @@
     {
       "id": "af-2fe2f924037e48dbb09b6636de25db18",
       "name": "HERETOIR",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-heretoir-2\"]"
+      ],
       "sources": [
         {
           "name": "HERETOIR",
@@ -6328,7 +6384,9 @@
     {
       "id": "af-779c1d042d2740aca3162871e78d7a37",
       "name": "HIRAES",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-hiraes-4\"]"
+      ],
       "sources": [
         {
           "name": "HIRAES",
@@ -6420,7 +6478,9 @@
     {
       "id": "af-4767120aaad943cf9667ac3e821cbd18",
       "name": "HOSTILIA",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-hostilia-0\"]"
+      ],
       "sources": [
         {
           "name": "HOSTILIA",
@@ -7092,7 +7152,9 @@
     {
       "id": "af-6ac0925fcf8843b4942cfd16db75d3b7",
       "name": "JORDSJUK",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-jordsjuk-11\"]"
+      ],
       "sources": [
         {
           "name": "JORDSJUK",
@@ -7193,7 +7255,9 @@
     {
       "id": "af-22e2665b61234baab710c594ffefd919",
       "name": "KANONENFIEBER",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-kanonenfieber-10\"]"
+      ],
       "sources": [
         {
           "name": "KANONENFIEBER",
@@ -8413,7 +8477,9 @@
     {
       "id": "af-81fe7501ef434442bc43674d619ac767",
       "name": "MARIANAS REST",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-30-Ovenpaa-marianasrest-7\"]"
+      ],
       "sources": [
         {
           "name": "MARIANAS REST",
@@ -10681,7 +10747,9 @@
     {
       "id": "af-a93fd7008c1243b89d9a7e1014eb9e60",
       "name": "SAKIS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-sakis-6\"]"
+      ],
       "sources": [
         {
           "name": "SAKIS",
@@ -11845,7 +11913,9 @@
     {
       "id": "af-6d7acfdb54fe4d34b88eacb6090adfed",
       "name": "SUBLIME EYES",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-sublimeeyes-0\"]"
+      ],
       "sources": [
         {
           "name": "SUBLIME EYES",
@@ -11976,7 +12046,9 @@
     {
       "id": "af-8ff24d7d0c1649a59b4b6b386a69826a",
       "name": "SWORN",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-Ovenpaa-sworn-1\"]"
+      ],
       "sources": [
         {
           "name": "SWORN",
@@ -11997,7 +12069,9 @@
     {
       "id": "af-b0015fd40d2e4da6b3d4d5ebd47ac988",
       "name": "SYLOSIS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-GasscoStage-sylosis-11\"]"
+      ],
       "sources": [
         {
           "name": "SYLOSIS",
@@ -12505,7 +12579,9 @@
     {
       "id": "af-f85012ebb3964ede8a1f68f5552b8b05",
       "name": "THE MAN EATING TREE",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-themaneatingtree-1\"]"
+      ],
       "sources": [
         {
           "name": "THE MAN EATING TREE",
@@ -13345,7 +13421,9 @@
     {
       "id": "af-2b06131851a14b24b56a83fb92a85494",
       "name": "VICIOUS RUMORS",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-04-29-Ovenpaa-viciousrumors-9\"]"
+      ],
       "sources": [
         {
           "name": "VICIOUS RUMORS",
@@ -13703,7 +13781,9 @@
     {
       "id": "af-8ef2af8cecc346f3b2b7822e00951e90",
       "name": "WORDS OF FAREWELL",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"karm-ygeddon-metal-festival-2027\",\"2027-05-01-GasscoStage-wordsoffarewell-3\"]"
+      ],
       "sources": [
         {
           "name": "WORDS OF FAREWELL",

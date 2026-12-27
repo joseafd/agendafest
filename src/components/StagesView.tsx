@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useMemo } from 'react';
-
+import { CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, StageConfig } from '../data/festivalData';
 
 const getStageGlassStyle = (color: string, isPlayingNow: boolean, isFavorite: boolean) => {
@@ -351,11 +351,13 @@ export const StagesView: React.FC<StagesViewProps> = ({
                             </span>
                             
                             <button
-                              onClick={(e) => onToggleFavorite(act.id, e)}
+                              aria-pressed={isFavorite}
+                              aria-label={isFavorite ? "Quitar de favoritos" : "Añadir a favoritos"}
+                              onClick={(e) => { e.stopPropagation(); onToggleFavorite(act.id, e); }}
                               style={{
                                 background: 'none',
                                 border: 'none',
-                                color: isFavorite ? '#ffd600' : 'rgba(255, 255, 255, 0.8)',
+                                color: isFavorite ? '#84eed5' : '#fff',
                                 cursor: 'pointer',
                                 padding: '2px',
                                 display: 'flex',
@@ -363,16 +365,7 @@ export const StagesView: React.FC<StagesViewProps> = ({
                                 justifyContent: 'center',
                               }}
                             >
-                              <img 
-                                src="./images/favicon.png" 
-                                alt="" 
-                                style={{ 
-                                  width: '14px', 
-                                  height: '14px', 
-                                  objectFit: 'contain', 
-                                  filter: isFavorite ? 'drop-shadow(0 0 3px rgba(255, 42, 133, 0.7))' : 'grayscale(100%) opacity(0.3) brightness(1.5)' 
-                                }} 
-                              />
+                              {isFavorite ? <CalendarCheck aria-hidden="true" size={16} /> : <CalendarPlus aria-hidden="true" size={16} />}
                             </button>
                           </div>
 
