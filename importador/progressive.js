@@ -80,6 +80,12 @@ function createStore(root = path.join(__dirname, 'drafts')) {
       if (!fs.existsSync(dest)) fs.copyFileSync(r.tempPath,dest,fs.constants.COPYFILE_EXCL);
       return { type:r.type, originalName:r.originalName, mimeType:r.mimeType, sha256:r.sha256 };
     });
+    // A row retains its own announcement when a later source adds more bands.
+    for (const row of data.lineup) {
+      const earlier = old?.lineup.find(r => r.appearanceKey && r.appearanceKey === row.appearanceKey && r.artistName === row.artistName);
+      row.appearanceKey = earlier?.appearanceKey || crypto.randomUUID();
+      row.announcedAt = earlier?.announcedAt || tx.url;
+    }
     const saved = { id, revision, ...data, resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
       sources:[...new Set([...(old?.sources || []),tx.url])] };
     const tmp = file(id) + '.' + crypto.randomUUID();

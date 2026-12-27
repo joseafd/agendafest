@@ -1,3 +1,4 @@
+import { hasEnded } from '../utils/editionDates';
 import type { Act, FestivalEdition } from '../data/festivalData';
 import type { BandProfileData } from '../components/BandProfile';
 import type { ArtistDirectory, ArtistRecord } from './artistDirectory';
@@ -89,7 +90,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
       const thumbnail = getCatalogArtistPhoto(editionId, { name, url });
       const tiny = thumbnail ? `./images/artist-thumbnails/${thumbnail.file}` : photo;
       return [announcedProfile(official, artist, photo) ?? {}, announcedProfile(official, artist, tiny, true) ?? {}];
-    }, { reference, config, upcoming: config.endDate >= today, detectedOn, programme });
+    }, { reference, config, upcoming: !hasEnded(config, today), detectedOn, programme });
   }
 
   const resuDates = new Map(resurrectionWatch?.changes.filter(change => change.kind === 'addition')
@@ -105,7 +106,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
     for (const day of days ?? []) for (const act of day.acts) {
       const reference: BandReference = { kind: 'scheduled', editionId: config.edicionId, name: act.band, actId: act.id };
       const artist = directory.findScheduled(act.band, act.bio?.spotifyUrl, config.edicionId, act.id);
-      add(reference, artist, () => scheduledProfiles(act, artist), { reference, config, upcoming: config.endDate >= today,
+      add(reference, artist, () => scheduledProfiles(act, artist), { reference, config, upcoming: !hasEnded(config, today),
         show: { day: day.id, start: act.start, end: act.end, stage: act.stage } });
     }
   }

@@ -1,3 +1,4 @@
+import { dateOrder, hasEnded } from '../utils/editionDates';
 import { ArrowLeft, CalendarDays, CalendarMinus, ChevronRight, Clock, Info, Users } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import type { Language } from '../utils/translations';
@@ -96,10 +97,11 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     const validIds = shows.map(({ act }) => act.id);
     const conflicts = findFavoriteConflicts(edition.days, validIds);
     return { edition, count: shows.length + unresolved.length + announcements.length, shows, unresolved, announcements, editionSelections, conflicts };
-  }).filter(({ edition, count }) => count > 0 && (history ? edition.config.endDate < today : edition.config.endDate >= today))
-    .sort((a, b) => (history ? -1 : 1) * a.edition.config.startDate.localeCompare(b.edition.config.startDate));
+  }).filter(({ edition, count }) => count > 0 && (history === hasEnded(edition.config, today)))
+    .sort((a, b) => (history ? -1 : 1) * dateOrder(a.edition.config, b.edition.config));
   const activeRows = rows.filter(row => row.shows.length || row.unresolved.length || row.announcements.some(item => !item.cancelled));
   const dateOverlaps = history ? [] : activeRows.flatMap((first, index) => activeRows.slice(index + 1).filter(second =>
+    first.edition.config.startDate && second.edition.config.startDate &&
     first.edition.config.festivalId !== second.edition.config.festivalId &&
     first.edition.config.startDate <= second.edition.config.endDate && second.edition.config.startDate <= first.edition.config.endDate)
     .map(second => [first.edition.config.visibleName, second.edition.config.visibleName]));
@@ -143,7 +145,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
       <div className="af-pillar-tabs af-personal-period-tabs"><button type="button" aria-pressed={!history} onClick={() => setHistory(false)}>{text.upcoming}</button><button type="button" aria-pressed={history} onClick={() => setHistory(true)}>{text.history}</button></div>
       {dateOverlaps.length > 0 && <section className="af-agenda-conflicts" aria-label={view.dateOverlap}><div className="af-agenda-alert-title"><Info size={20} aria-hidden="true" /><strong>{view.dateOverlap}</strong></div><ul>{dateOverlaps.map(([first, second]) => <li key={JSON.stringify([first, second])}>{first} / {second}</li>)}</ul></section>}
       {[...groups].map(([month, entries]) => <section key={month} className="af-agenda-month">
-        <h2>{monthFormat.format(new Date(month + '-01T00:00:00Z'))}</h2>
+        <h2>{month ? monthFormat.format(new Date(month + '-01T00:00:00Z')) : formatDatesByLang(language, '', '')}</h2>
         <ul className="af-personal-agenda-list">{entries.map(row => {
           const { edition, count, conflicts, announcements, editionSelections } = row;
           const config = edition.config;

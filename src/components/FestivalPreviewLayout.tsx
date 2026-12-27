@@ -90,7 +90,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   const officialNews = useContext(FestivalNewsContext).get(config.edicionId);
   const archive = editions.filter(edition => edition.config.festivalId === config.festivalId && edition.config.year < config.year)
     .sort((a, b) => b.config.year - a.config.year);
-  const start = festivalStartInstant(config.startDate, config.timezone);
+  const start = config.startDate && config.timezone ? festivalStartInstant(config.startDate, config.timezone) : undefined;
   const accessPlan = editionAccessPlan(config.edicionId);
   const interiorPending = { es: 'Plano interior del recinto aún no disponible', en: 'Detailed festival grounds map not yet available', fr: 'Plan détaillé du site pas encore disponible' }[language];
   const accessPlanLabel = { es: 'Plano oficial de accesos y campings', en: 'Official access and camping map', fr: 'Plan officiel des accès et campings' }[language];

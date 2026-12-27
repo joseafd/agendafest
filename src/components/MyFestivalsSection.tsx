@@ -1,3 +1,4 @@
+import { dateOrder, hasEnded } from '../utils/editionDates';
 import React, { useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -47,15 +48,15 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
       return isFollowed || (!standalone && hasFavs);
     });
 
-    return filtered.sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
+    return filtered.sort((a, b) => dateOrder(a.config, b.config));
   }, [editions, followedEditions, revision, standalone]);
 
   // Filter followed/favorited festivals that are active or upcoming (endDate >= todayStr)
   const myActiveOrFutureEditions = useMemo(() => {
-    return allMyEditions.filter(ed => ed.config.endDate >= todayStr);
+    return allMyEditions.filter(ed => !hasEnded(ed.config, todayStr));
   }, [allMyEditions, todayStr]);
 
-  const displayedMyFestivals = standalone ? (history ? allMyEditions.filter(ed => ed.config.endDate < todayStr).reverse() : myActiveOrFutureEditions) : myActiveOrFutureEditions.slice(0, homeFestivalLimit);
+  const displayedMyFestivals = standalone ? (history ? allMyEditions.filter(ed => hasEnded(ed.config, todayStr)).reverse() : myActiveOrFutureEditions) : myActiveOrFutureEditions.slice(0, homeFestivalLimit);
 
   return (
     <section

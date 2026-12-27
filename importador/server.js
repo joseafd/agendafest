@@ -555,6 +555,20 @@ app.post('/api/import/advance', requireAuth, (req,res) => {
   } catch (error) { res.status(400).json({error:error.message}); }
 });
 
+app.post('/api/import/announcement', requireAuth, (req,res) => {
+  const tx = activeImports[req.body.importId];
+  if (!tx?.draft || tx.state !== 'PENDIENTE_REVISION' || tx.result.proposal ||
+      req.body.revision !== tx.draft.revision || req.body.reviewed !== true)
+    return res.status(409).json({error:'Guarda y revisa el avance antes de preparar la ficha.'});
+  try {
+    const saved = advances.current(tx.draft);
+    if (saved.url !== tx.url) throw Error('Guarda el cambio de fuente antes de preparar la ficha.');
+    const file = process.env.NODE_ENV === 'test' && process.env.AF_TEST_ADVANCES
+      ? path.join(process.env.AF_TEST_ADVANCES,'announcements.json') : undefined;
+    res.json(require('./announcement').prepareAnnouncement(saved,slugify,file));
+  } catch(error) { res.status(400).json({error:error.message}); }
+});
+
 // POST /api/import/init
 app.post('/api/import/init', requireAuth, (req, res) => {
   const { url, name, edition, aftermovieUrl } = req.body;

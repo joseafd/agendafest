@@ -1,5 +1,11 @@
 # Alta y revisión de festivales
 
+## Preparar el anuncio para la app
+
+Después de guardar en Studio, verifica que el enlace es público, pertenece al organizador y acredita esa edición. Pulsa «Preparar ficha para AgendaFest» y confirma los datos. Se actualiza el archivo de anuncios revisados del proyecto para el siguiente despliegue autorizado. Guardar un avance por sí solo no lo incorpora a la app. Cada nueva revisión requiere repetir la preparación si debe llegar al catálogo.
+
+Se incluyen el nombre, año y enlace, además de la localidad, fechas de inicio y fin confirmadas, bandas y distribución disponible. Los adjuntos, notas internas y horas parciales no se publican por esta vía. Mantén el identificador de festival y año para conservar el seguimiento. Los programas definitivos se incorporan por Excel.
+
 ## Guardar y continuar una edición
 
 1. En el asistente selecciona «Nueva edición», indica el enlace oficial y pulsa «Analizar fuente». Si solo tienes el anuncio, puedes «Abrir sin extracción» y escribir el nombre y año. Deja vacíos los datos desconocidos.

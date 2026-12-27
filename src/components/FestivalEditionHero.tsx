@@ -1,7 +1,8 @@
+import { hasEnded } from '../utils/editionDates';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Heart } from 'lucide-react';
 import type { EdicionConfig } from '../data/festivalData';
-import type { Language } from '../utils/translations';
+import { formatDatesByLang, type Language } from '../utils/translations';
 import './FestivalEditionHero.css';
 import { festivalToday } from '../services/festivalFollowing';
 
@@ -95,10 +96,10 @@ function EditionCountdown({ startsAt, language }: { startsAt: string; language: 
 
 export function FestivalEditionHero({ config, country, place, language, startsAt, logo, video, tickets, followed, onFollow }: HeroProps) {
   const labels = copy[language];
-  const archived = config.endDate < festivalToday();
+  const archived = hasEnded(config, festivalToday());
   const archiveLabel = { es: 'Guardar edición histórica', en: 'Save past edition', fr: 'Enregistrer l’édition passée' }[language];
   const [failedLogo, setFailedLogo] = useState<string>();
-  const date = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatRange(
+  const date = !config.startDate ? formatDatesByLang(language, '', '') : new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatRange(
     new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'));
   return <header className="af-edition-hero">
     {video && <HeroVideo key={video} src={video} />}

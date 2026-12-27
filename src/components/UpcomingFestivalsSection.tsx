@@ -41,14 +41,14 @@ export function UpcomingFestivalsSection({
           {editions.slice(0, homeFestivalLimit).map(({ config }) => {
             const id = config.edicionId;
             const followed = followedEditions.includes(id);
-            const dates = formatDatesByLang(language, config.startDate, config.endDate);
+            const dates = [!config.startDate && config.year, formatDatesByLang(language, config.startDate, config.endDate), formatFestivalLocation(config.location, language)].filter(Boolean).join(' · ');
             return (
               <article className="af-spotlight-card" key={id}>
                 <button type="button" className="af-spotlight-open" onClick={() => onSelectEdition(id)}
-                  aria-label={`${config.visibleName}. ${dates} · ${formatFestivalLocation(config.location, language)}`}>
+                  aria-label={`${config.visibleName}. ${dates}`}>
                   <FestivalPosterArtwork festival={config} />
                   <strong>{config.visibleName}</strong>
-                  <span>{dates} · {formatFestivalLocation(config.location, language)}</span>
+                  <span>{dates}</span>
                 </button>
                 <button type="button" className="af-explorer-follow af-spotlight-follow"
                   aria-label={`${followCopy[language][Number(followed)]}: ${config.visibleName}`}

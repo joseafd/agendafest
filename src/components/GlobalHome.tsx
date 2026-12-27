@@ -1,3 +1,4 @@
+import { dateOrder, hasEnded } from '../utils/editionDates';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import type { Pillar } from './AppShell';
 import { pillarCopy } from './AppShell';
@@ -129,13 +130,13 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
       const favs = storage.getJson<unknown>(`af_${edId}_favorites`, []);
       const hasFavs = Array.isArray(favs) && favs.length > 0;
       return isFollowed || hasFavs;
-    }).sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
+    }).sort((a, b) => dateOrder(a.config, b.config));
   }, [editions, followedEditions, revision]);
 
   const upcomingEditions = useMemo(() => {
     return editions
-      .filter(ed => ed.config.endDate >= todayStr)
-      .sort((a, b) => a.config.startDate.localeCompare(b.config.startDate));
+      .filter(ed => !hasEnded(ed.config, todayStr))
+      .sort((a, b) => dateOrder(a.config, b.config));
   }, [editions, todayStr]);
 
   const personalChoices = useMemo(() => {
@@ -178,10 +179,10 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     const updated = readFollowedFestivals(editions);
     setExplorerOpen(showExplorer);
     setFollowedFestivals(updated);
-    if (edition.config.endDate < todayStr) return;
+    if (hasEnded(edition.config, todayStr)) return;
     if (following && preferredFestival === festivalId) {
       setPreferredFestival(null);
-    } else if (!following && !preferredEdition && edition.config.endDate >= todayStr) {
+    } else if (!following && !preferredEdition && !hasEnded(edition.config, todayStr)) {
       storage.setString(preferredKey, festivalId);
       setPreferredFestival(festivalId);
     }
@@ -220,7 +221,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const editionsWithFavs = useMemo(() => {
     return editions.filter((ed) => {
       // Excluir festivales ya finalizados
-      if (ed.config.endDate < todayStr) return false;
+      if (hasEnded(ed.config, todayStr)) return false;
       const favs = readScheduledAgenda(ed.config.edicionId);
       return Array.isArray(favs) && favs.length > 0;
     });
@@ -269,7 +270,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const posterList = activeSelectorModal === 'upcoming'
     ? { title: t(language, 'upcomingFestivals'), editions: upcomingEditions }
     : activeSelectorModal === 'myFestivals'
-        ? { title: t(language, 'myFestivals'), editions: allMyEditions.filter(edition => edition.config.endDate >= todayStr) }
+        ? { title: t(language, 'myFestivals'), editions: allMyEditions.filter(edition => !hasEnded(edition.config, todayStr)) }
         : null;
 
   const bands = <MyBandsSection editions={editions} catalog={catalog} resurrectionWatch={resurrectionWatch} language={language}

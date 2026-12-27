@@ -35,6 +35,7 @@ export function FestivalCard({
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
+    if (!config.startDate) return { label: String(config.year), tone: 'neutral' };
     if (todayStr > config.endDate) return { label: t(language, 'finalizado'), tone: 'neutral' };
     if (todayStr >= config.startDate) return { label: t(language, 'enVivo'), tone: 'live' };
 
@@ -65,7 +66,7 @@ export function FestivalCard({
         <FestivalPosterArtwork festival={config} />
         <strong>{config.visibleName}</strong>
         <span className="af-saved-card-status" data-tone={status.tone}>{status.label}</span>
-        <span>{dates} · {formatFestivalLocation(config.location, language)}</span>
+        <span>{[dates, formatFestivalLocation(config.location, language)].filter(Boolean).join(' · ')}</span>
       </button>
 
       {onToggleFollow && (

@@ -1,3 +1,4 @@
+import { hasEnded } from '../utils/editionDates';
 import type { FestivalEdition, EdicionConfig } from '../data/festivalData';
 import { storage } from './storage';
 
@@ -37,12 +38,12 @@ function explicitEditions(): string[] {
 export function readFollowedEditionIds(editions: readonly FestivalEdition[], today = festivalToday()): string[] {
   const followed = new Set(readFollowedFestivals(editions));
   const explicit = new Set(explicitEditions());
-  return editions.filter(({ config }) => config.endDate < today
+  return editions.filter(({ config }) => hasEnded(config, today)
     ? explicit.has(config.edicionId) : followed.has(config.festivalId)).map(({ config }) => config.edicionId);
 }
 export function toggleEditionFollow(config: EdicionConfig, editions: readonly FestivalEdition[], today = festivalToday()): string[] {
   const explicit = new Set(explicitEditions());
-  if (config.endDate < today) {
+  if (hasEnded(config, today)) {
     if (explicit.has(config.edicionId)) explicit.delete(config.edicionId);
     else explicit.add(config.edicionId);
   } else {
@@ -50,7 +51,7 @@ export function toggleEditionFollow(config: EdicionConfig, editions: readonly Fe
     if (followed.includes(config.festivalId)) explicit.add(config.edicionId);
     else {
       for (const { config: item } of editions) {
-        if (item.festivalId === config.festivalId && item.endDate >= today) explicit.delete(item.edicionId);
+        if (item.festivalId === config.festivalId && !hasEnded(item, today)) explicit.delete(item.edicionId);
       }
       explicit.delete(config.edicionId);
     }

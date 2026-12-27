@@ -217,7 +217,7 @@ function LibraryDetail({ band, festivalLabel, language, directory, onSelectEditi
       </button>
       {show ? <><small>{date.format(new Date(show.day + 'T00:00:00Z'))} · {show.start}–{show.end}</small><small>{show.stage}</small></> : programme ?
         <><small>{date.format(new Date(programme.date + 'T00:00:00Z'))}</small>{programme.stage && <small>{programme.stage}</small>}</> :
-        <small>{text.festival}: {date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}</small>}
+        <small>{text.festival}: {!config.startDate ? config.year : date.formatRange(new Date(config.startDate + 'T00:00:00Z'), new Date(config.endDate + 'T00:00:00Z'))}</small>}
       {reference.kind === 'scheduled' && <SavedScheduledAppearance editionId={reference.editionId} actId={reference.actId} name={reference.name} language={language} />}
       {reference.kind === 'announced' && <AgendaAppearanceToggle appearance={{ editionId: reference.editionId, name: reference.name, url: reference.url, festival: `${config.visibleName} · ${config.year}`, programme }} selected={agenda} language={language} />}
     </li>)}

@@ -1091,6 +1091,7 @@ function collectApprovedLineup() {
 
 function invalidateExcelComparison() {
   advanceDirty = true;
+  document.getElementById('prepareAnnouncement').disabled = true;
   if (advanceList.dataset.opened) advanceNeedsSave = true;
   currentPreviewHash = '';
   const checkbox = document.getElementById('comparisonReviewed');
@@ -1583,6 +1584,7 @@ function drawAdvance(rows) {
 }
 function showAdvance(result, resources) {
   advanceResources = resources;
+  document.getElementById('prepareAnnouncement').disabled = !selectedAdvance() || !!result.proposal;
   document.getElementById('advanceSave').disabled = false;
   advanceProposals = [...(result.proposal?.lineup || [])];
   advanceFields.replaceChildren();
@@ -1670,6 +1672,22 @@ if (advanceList) {
       'Abre sin extracción para editar lo guardado o indica una nueva fuente y pulsa Analizar fuente. Los adjuntos nuevos sustituyen a los del mismo tipo.' :
       'Nueva edición. Indica una fuente oficial para comenzar.';
   };
+  document.getElementById('prepareAnnouncement').onclick = async event => {
+    const draft = selectedAdvance(), e = advanceEdition();
+    if (!draft || advanceDirty) return;
+    if (!confirm('¿Has comprobado la fuente oficial y los datos de ' + e.name + ' ' + e.year +
+      '? Se prepararán para la app el enlace público, datos de la edición y ' + collectApprovedLineup().length +
+      ' actuaciones con los días y escenarios disponibles. No se publicará ahora.')) return;
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/import/announcement',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ importId:activeImportId, revision:draft.revision, reviewed:true })});
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error);
+      advanceStatus.textContent = 'Ficha preparada en desarrollo · ' + result.id + ' · Pendiente de publicación.';
+    } catch (error) { advanceStatus.textContent = error.message; button.disabled = advanceDirty; }
+  };
   advanceFields.oninput = () => { advanceNeedsSave = true; invalidateExcelComparison(); validateReviewRows(); };
   document.getElementById('advanceAdd').onclick = () => {
     drawAdvance([...collectApprovedLineup(),{artistName:''}]);
@@ -1692,6 +1710,7 @@ if (advanceList) {
       advanceStatus.textContent = 'Avance guardado · Revisión ' + data.draft.revision + '. ' + advanceStatus.textContent;
       advanceList.dataset.opened = data.draft.id;
       await loadAdvances(data.draft.id);
+      document.getElementById('prepareAnnouncement').disabled = !selectedAdvance();
     } catch (error) { advanceStatus.textContent = error.message; }
     finally { button.disabled = false; }
   };

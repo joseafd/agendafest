@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
+### Anuncios revisados en AgendaFest · 27 de diciembre de 2026
+
+Studio permite preparar una ficha para la app tras guardar y revisar el avance. Se separan los borradores locales de src/data/studioAnnouncements.json, que comienza vacío y requiere sincronización y despliegue autorizado. Se muestran nombre, año, fuente, lugar, fechas completas, bandas y asignaciones conocidas. Las ediciones sin fechas aparecen después de las fechadas de su año y admiten seguimiento sin cuenta atrás ni avisos de solape. El catálogo validado y las ediciones de Excel tienen prioridad por ID. No se exportan adjuntos ni horarios desde este flujo. Comprobado con una edición ficticia, sin incorporar festivales reales ni publicar en producción. Siguiente paso pendiente de autorización: revisar un anuncio real antes de preparar su ficha.
+
 ### Alta progresiva en Studio · 27 de diciembre de 2026
 
 La PR 24 se fusionó y publicó en main (e0f7647, despliegue 52136931402). En producción se comprobaron ocho festivales y la ficha de Calva Louise en Resurrection. El bloque posterior de altas progresivas es de desarrollo. No incluye nuevas altas públicas, cambios en Excel ni monitores.

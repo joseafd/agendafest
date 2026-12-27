@@ -34,7 +34,7 @@ export const FestivalSelector: React.FC<FestivalSelectorProps> = ({
     // Normalize today date
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     
-    if (todayStr < start) {
+    if (!start || todayStr < start) {
       return { label: t(language, 'proximamente'), color: '#ffd600', bg: 'rgba(255, 214, 0, 0.12)' };
     } else if (todayStr >= start && todayStr <= end) {
       return { label: t(language, 'enVivo'), color: '#ff003c', bg: 'rgba(255, 0, 60, 0.15)', pulse: true };
@@ -58,7 +58,7 @@ export const FestivalSelector: React.FC<FestivalSelectorProps> = ({
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         if (todayStr >= start && todayStr <= end) return 1; // Live
-        if (todayStr < start) return 2; // Upcoming
+        if (!start || todayStr < start) return 2; // Upcoming
         return 3; // Past
       };
 

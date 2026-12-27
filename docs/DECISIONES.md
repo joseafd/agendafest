@@ -197,6 +197,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 60. **Altas progresivas** - *27 de diciembre de 2026.* Admitir el alta desde el anuncio inicial y completar la misma edición con cartel, distribución por días, escenarios y horarios cuando se publiquen. Mantener como pendientes los datos desconocidos y conservar la revisión previa a la escritura de horarios en Excel.
 
+61. **Ediciones anunciadas en la app** - *27 de diciembre de 2026.* Mostrar fichas revisadas desde el anuncio inicial, aunque todavía falten fechas, cartel u horarios. Conservar la identidad de la edición y su seguimiento al completar el programa.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

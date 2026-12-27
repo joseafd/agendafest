@@ -1,3 +1,4 @@
+import { dateOrder, hasEnded } from '../utils/editionDates';
 import { formatFestivalLocation } from '../utils/festivalLocation';
 import { useMemo, useState } from 'react';
 import type { ReactNode, RefObject } from 'react';
@@ -81,11 +82,11 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
       region: metadata?.region ?? '',
       genres: metadata?.genres ?? [],
       months: monthsCovered(config.startDate, config.endDate),
-      searchText: normalize([config.festivalName, config.visibleName, config.location, ...previewNames, ...bands, ...monitored].join(' ')),
-      past: config.endDate < today,
+      searchText: normalize([config.festivalName, config.visibleName, String(config.year), config.location, ...previewNames, ...bands, ...monitored].join(' ')),
+      past: hasEnded(config, today),
     };
   }).sort((a, b) => Number(a.past) - Number(b.past) ||
-    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : a.config.startDate.localeCompare(b.config.startDate))), [editions, metadataByEdition, resurrectionNames, today]);
+    (a.past ? b.config.startDate.localeCompare(a.config.startDate) : dateOrder(a.config, b.config))), [editions, metadataByEdition, resurrectionNames, today]);
 
   const candidates = catalog.filter(entry => includePast || !entry.past);
   const countries = [...new Set(candidates.flatMap(entry => entry.country ? [entry.country] : []))]
@@ -193,16 +194,16 @@ export function FestivalExplorer({ editions, catalogEntries, resurrectionWatch, 
                 return (
                   <li key={id} className="af-explorer-row">
                     <button className="af-explorer-festival" type="button" onClick={() => onSelectEdition(id)}
-                      aria-label={`${config.visibleName} ${dates} · ${formatFestivalLocation(config.location, language)}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
+                      aria-label={`${config.visibleName} ${[!valid && config.year, dates, formatFestivalLocation(config.location, language)].filter(Boolean).join(' · ')}${past ? ' · ' + t(language, 'finalizado') : ''}`}>
                       <span className="af-programme-date" aria-hidden="true">
-                        <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : '—'}</b>
+                        <b>{valid ? (config.startDate === config.endDate ? day : sameMonth ? `${day}–${lastDay}` : `${day} / ${String(lastDay).padStart(2, '0')}`) : config.year}</b>
                         <span>{sameMonth ? startMonth : valid ? `${startMonth} / ${endMonth}` : ''}</span>
                         {valid && <span className="af-programme-year">{start.getUTCFullYear() === end.getUTCFullYear() ? start.getUTCFullYear() : `${start.getUTCFullYear()}–${end.getUTCFullYear()}`}</span>}
                       </span>
                       <FestivalArtworkThumb editionId={id} localPoster={config.cartel} />
                       <span className="af-programme-result-copy">
                         <strong>{config.visibleName}</strong>
-                        <span>{formatFestivalLocation(config.location, language)}{past ? ' · ' + t(language, 'finalizado') : ''}</span>
+                        <span>{!valid && dates}{!valid && config.location && " · "}{formatFestivalLocation(config.location, language)}{past ? ' · ' + t(language, 'finalizado') : ''}</span>
                       </span>
                     </button>
                     <button className="af-explorer-follow" type="button" aria-pressed={followed}
