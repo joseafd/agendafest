@@ -374,7 +374,22 @@ if (catalogForm) {
     clearPhotoReview();
     status.textContent = 'Consultando cartel, novedades y fotografías. Los carteles grandes pueden tardar varios minutos.';
     try {
-      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = await catalogRequest('preview', requestedUrl);
+      const preview = await catalogRequest('preview', requestedUrl);
+      if (preview.assistedSource) {
+        checkedSource = '';
+        const input = document.getElementById('importUrl');
+        status.textContent = 'Esta fuente se revisa en el asistente de alta. ';
+        const open = actionButton('Abrir asistente', () => {
+          if (input.value !== preview.assistedSource && (selectedResourceFiles().length ||
+              document.getElementById('importAnnouncement').value.trim() || document.getElementById('importAftermovieUrl').value.trim())) {
+            status.textContent = 'Hay recursos de otra consulta. Revísalos en el asistente antes de cambiar de fuente.';
+          } else input.value = preview.assistedSource;
+          input.focus();
+        });
+        status.append(open);
+        return;
+      }
+      const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = preview;
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.reviewOnly ? 'Piloto local · Consulta completada. No se puede publicar desde esta revisión.' : publishEnabled ? 'Consulta completada. Revisa las excepciones antes del alta.' : 'Consulta completada · Vista previa local, sin publicación.';
@@ -760,10 +775,11 @@ function selectedResourceFiles() {
 // Keep a collapsed manual section honest: selected files/URL remain visible in
 // its summary, and the same existing validation/upload path still applies.
 function updateManualResourceCount() {
-  const count = selectedResourceFiles().length + Number(!!document.getElementById('importAftermovieUrl')?.value.trim());
+  const count = selectedResourceFiles().length + Number(!!document.getElementById('importAnnouncement')?.value.trim()) + Number(!!document.getElementById('importAftermovieUrl')?.value.trim());
   const summary = document.getElementById('importManualResourceCount');
   if (summary) summary.textContent = count ? ` · ${count} seleccionado${count === 1 ? '' : 's'}` : '';
 }
+document.getElementById('importAnnouncement')?.addEventListener('input', updateManualResourceCount);
 document.getElementById('importManualResources')?.addEventListener('change', updateManualResourceCount);
 document.getElementById('importAftermovieUrl')?.addEventListener('input', updateManualResourceCount);
 
@@ -852,7 +868,7 @@ async function startImport() {
     const initRes = await fetch('/api/import/init', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url, aftermovieUrl })
+      body: JSON.stringify({ url, aftermovieUrl, announcement: document.getElementById('importAnnouncement').value.trim() })
     });
     const initData = await initRes.json();
     

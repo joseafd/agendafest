@@ -171,18 +171,24 @@
       "scheduled": [
         "[\"legacy\",\"3JDIAtVrJdQ7GFOX26LYpv\",\"accept\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Accept",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
       "fields": {
         "description": "Accept es una de las bandas más influyentes en la historia del heavy metal alemán. Durante la década de los ochenta, definieron el sonido de este género con álbumes históricos como Balls to the Wall. Con su estilo marcado por guitarras potentes y voces inconfundibles, fueron pieza clave en el nacimiento del speed metal. A pesar de los años, siguen girando con éxito mundial, demostrando que su influencia sigue vigente. Son considerados pioneros por su impacto duradero en la música heavy, manteniendo siempre su esencia tradicional mientras continúan lanzando material de alta calidad para sus seguidores leales.",
         "country": "Alemania",
         "genre": "Heavy metal",
-        "imageUrl": "https://www.acceptworldwide.com/images/band-photo.jpg",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0b273e92a175c1dea33b148d",
         "officialWebsite": "https://www.acceptworldwide.com/",
         "spotifyUrl": "https://open.spotify.com/artist/3JDIAtVrJdQ7GFOX26LYpv",
         "youtubeUrl": "https://www.youtube.com/watch?v=yV8USmxRzw0",
         "instagramUrl": "https://www.instagram.com/acceptworldwide/",
         "facebookUrl": "https://www.facebook.com/accepttheband",
-        "xUrl": "https://x.com/accepttheband"
+        "xUrl": "https://x.com/accepttheband",
+        "displayName": "ACCEPT"
       },
       "locked": []
     },
@@ -194,6 +200,10 @@
         {
           "name": "AEPHANEMER",
           "url": "https://hellfest.fr/artiste/aephanemer"
+        },
+        {
+          "name": "AEPHANEMER",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "locked": [],
@@ -202,7 +212,9 @@
         "genre": "DEATH METAL MELODIQUE",
         "youtubeUrl": "https://www.youtube.com/watch?v=i93FMILl5JM",
         "instagramUrl": "https://instagram.com/aephanemerofficial",
-        "facebookUrl": "https://facebook.com/Aephanemer"
+        "facebookUrl": "https://facebook.com/Aephanemer",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebeaaa023d6ff3a950c7eba9c6",
+        "spotifyUrl": "https://open.spotify.com/artist/1M2nK2dOXJjcCuW3SQEzET"
       }
     },
     {
@@ -380,7 +392,12 @@
       "scheduled": [
         "[\"legacy\",\"0d5ZwMtCer8dQdOPAgWhe7\",\"alcest\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Alcest",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
       "fields": {
         "description": "Alcest es una banda francesa fundamental en el desarrollo del género conocido como blackgaze, que fusiona elementos del black metal con el shoegaze y el post-rock. Liderados por Neige, han creado un sonido etéreo, melancólico y profundamente emotivo que busca explorar paisajes sonoros oníricos. Su música se distingue por sus texturas envolventes y una atmósfera introspectiva que transporta al oyente a estados de serenidad y melancolía. Considerados visionarios, han influenciado a una vasta cantidad de proyectos modernos, manteniendo una identidad artística única que ha logrado trascender las etiquetas tradicionales del metal extremo a nivel mundial.",
         "country": "Francia",
@@ -388,12 +405,24 @@
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf93fcb88bd2805b3cbb4490f",
         "officialWebsite": "https://alcest-music.com/",
         "spotifyUrl": "https://open.spotify.com/artist/0d5ZwMtCer8dQdOPAgWhe7",
-        "youtubeUrl": "https://www.youtube.com/watch?v=PZ30sZy51bI",
+        "youtubeUrl": "https://www.youtube.com/watch?v=vPQ2S5A_Uy4",
         "instagramUrl": "https://www.instagram.com/alcestofficial/",
-        "facebookUrl": "https://www.facebook.com/alcest.official",
-        "xUrl": "https://twitter.com/alcestofficial"
+        "facebookUrl": "https://www.facebook.com/alcest.official/",
+        "xUrl": "https://twitter.com/alcestofficial",
+        "displayName": "ALCEST"
       },
-      "locked": []
+      "locked": [
+        "displayName",
+        "description",
+        "country",
+        "genre",
+        "imageUrl",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl"
+      ],
+      "verifiedSpotify": "0d5ZwMtCer8dQdOPAgWhe7"
     },
     {
       "id": "af-931959e2f01701cc5719",
@@ -799,10 +828,24 @@
         {
           "name": "ANY GIVEN DAY",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "ANY GIVEN DAY",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb92b9df4e7e271b8532a433dd",
+        "country": "Alemania",
+        "genre": "Metalcore",
+        "spotifyUrl": "https://open.spotify.com/artist/4p6RoajGbtqLSfYZpFxHyU",
+        "officialWebsite": "https://www.anygivenday.eu/",
+        "youtubeUrl": "https://www.youtube.com/watch?v=awY22ZC-6AI",
+        "instagramUrl": "https://www.instagram.com/anygivenday",
+        "facebookUrl": "https://www.facebook.com/AnyxGivenxDay/",
+        "xUrl": "https://x.com/anyxgivenxday"
+      }
     },
     {
       "id": "af-afbcc9b733e9388a95a2",
@@ -1726,6 +1769,10 @@
         {
           "name": "BRITISH LION",
           "url": "https://hellfest.fr/artiste/british-lion"
+        },
+        {
+          "name": "British Lion",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
@@ -1736,8 +1783,31 @@
         "officialWebsite": "https://britishlionuk.com/",
         "instagramUrl": "https://instagram.com/britishlionuk",
         "facebookUrl": "https://facebook.com/BritishLionUK",
-        "displayName": "British Lion"
+        "displayName": "British Lion",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb2fae320d3bfca6983119741a",
+        "description": "BRITISH LION es un proyecto musical de Reino Unido vinculado al hard rock."
       }
+    },
+    {
+      "id": "af-7d085142c24340b99e18d3ed56136345",
+      "name": "Broken by the Scream",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Broken by the Scream",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "BROKEN BY THE SCREAM",
+        "country": "Japón",
+        "genre": "Metal extremo, Idol metal",
+        "description": "Broken By The Scream es un grupo japonés que fusiona el mundo idol con metal extremo. Alterna voces limpias, gritos agudos y guturales graves sobre composiciones que incorporan metalcore y djent.",
+        "spotifyUrl": "https://open.spotify.com/artist/0QJjaDqswcLyjDOgcBBf1Z",
+        "imageUrl": "https://i.scdn.co/image/ab676161000051740b9c6fe9bbff0e9d2ebc6e0d",
+        "officialWebsite": "https://www.brokenbythescream.jp/"
+      },
+      "locked": []
     },
     {
       "id": "af-8fc3cab165c0532f238d",
@@ -1751,6 +1821,10 @@
         {
           "name": "BRUCE DICKINSON",
           "url": "https://hellfest.fr/artiste/bruce-dickinson"
+        },
+        {
+          "name": "Bruce Dickinson",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
@@ -1760,7 +1834,10 @@
         "spotifyUrl": "https://open.spotify.com/artist/7Iffw1nP3NjCWkRIx3Ily9",
         "officialWebsite": "https://www.themandrakeproject.com/",
         "instagramUrl": "https://instagram.com/brucedickinsonhq",
-        "tiktokUrl": "https://tiktok.com/@brucedickinsonhq"
+        "tiktokUrl": "https://tiktok.com/@brucedickinsonhq",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb3c9a2707c712052cd56c4d31",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Do3SlNI-Mzg",
+        "description": "Bruce Dickinson es un cantante británico conocido por su trayectoria como vocalista de Iron Maiden. Ha desarrollado además una carrera en solitario que incluye Balls to Picasso, publicado en 1994, y que explora distintas vertientes del hard rock y el heavy metal."
       }
     },
     {
@@ -1826,10 +1903,22 @@
         {
           "name": "BRYMIR",
           "url": "https://hellfest.fr/artiste/brymir"
+        },
+        {
+          "name": "BRYMIR",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebff0e9a0500671c8d12296076",
+        "country": "Finlandia",
+        "genre": "Melodic Death Metal",
+        "spotifyUrl": "https://open.spotify.com/artist/3YDtlBGmfvE2Xw0avhHeK5",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Vt4WxokdZgg",
+        "instagramUrl": "https://www.instagram.com/brymirband/?hl=fi",
+        "facebookUrl": "https://www.facebook.com/Brymir/"
+      }
     },
     {
       "id": "af-554455c2fdfe17c4712d",
@@ -1973,6 +2062,10 @@
         {
           "name": "CALVA LOUISE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98/"
+        },
+        {
+          "name": "Calva Louise",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
@@ -1985,7 +2078,8 @@
         "youtubeUrl": "https://www.youtube.com/channel/UCX5nO4iN5zQZpM4qXJq8GZw",
         "instagramUrl": "https://www.instagram.com/calvalouise/",
         "facebookUrl": "https://www.facebook.com/calvalouise",
-        "xUrl": "https://x.com/calvalouise"
+        "xUrl": "https://x.com/calvalouise",
+        "imageUrl": "https://i.scdn.co/image/ab676161000051743a00156967b538abe9a749e4"
       },
       "locked": [
         "spotifyUrl"
@@ -2161,6 +2255,26 @@
       "fields": {}
     },
     {
+      "id": "af-83d9c233494c4f838d8844c0bcc3c88e",
+      "name": "Celtian",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Celtian",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "CELTIAN",
+        "country": "España",
+        "genre": "Folk metal",
+        "description": "Celtian une guitarras de metal con instrumentos de tradición celta, como flautas, gaitas y violines, y arreglos orquestales. Tras una primera etapa instrumental incorporó a Xana Lavey a la voz en 2018; En tierra de hadas, grabado en 2019, consolidó su orientación melódica.",
+        "spotifyUrl": "https://open.spotify.com/artist/0VpsiJTEi0fQsp0SEekO2K",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000517464e0fc201e4b68ba649fbc6a"
+      },
+      "locked": []
+    },
+    {
       "id": "af-d955c7795b5c9fafe295",
       "name": "CELTIBEERIAN",
       "scheduled": [
@@ -2263,13 +2377,27 @@
         {
           "name": "Children Of Bodom",
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/children-of-bodom#artistdetail"
+        },
+        {
+          "name": "Children of Bodom",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "CHILDREN OF BODOM",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "locked": [],
       "fields": {
         "facebookUrl": "https://facebook.com/childrenofbodom",
         "instagramUrl": "https://instagram.com/cobhc",
-        "displayName": "CHILDREN OF BODOM"
+        "displayName": "CHILDREN OF BODOM",
+        "country": "Finlandia",
+        "genre": "Death metal melódico",
+        "description": "Children of Bodom surgió en Finlandia en 1993 bajo el nombre Inearthed. La banda de Alexi Laiho combinó death metal melódico con elementos neoclásicos, solos virtuosos y teclados. Su regreso a los escenarios celebra el legado musical de Laiho.",
+        "spotifyUrl": "https://open.spotify.com/artist/1xUhNgw4eJDZfvumIpcz1B",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174e51866b7c973c8aafaf1fece",
+        "officialWebsite": "https://www.cobhc.com/"
       }
     },
     {
@@ -2721,14 +2849,18 @@
         {
           "name": "CRYPTOPSY",
           "url": "https://copenhell.dk/artist/cryptopsy"
+        },
+        {
+          "name": "Cryptopsy",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
-        "description": "Cryptopsy es una banda canadiense reconocida mundialmente por llevar el death metal técnico a niveles extremos de complejidad y velocidad. Con una discografía fundamental para entender el género, el grupo se caracteriza por una batería frenética, riffs de guitarra intrincados y una entrega vocal cruda e inigualable. A pesar de los cambios en su formación, han logrado mantener una coherencia técnica que los sitúa en la cima de la pirámide del metal extremo. Su influencia en el desarrollo de subgéneros como el brutal death metal es absoluta, convirtiéndolos en una presencia indispensable en cualquier festival que presuma de una selección…",
+        "description": "Cryptopsy surgió en Montreal a comienzos de los años noventa y se convirtió en una de las referencias del death metal técnico y brutal. La batería de Flo Mounier y la complejidad de sus composiciones marcaron discos como None So Vile. Su actividad discográfica continúa con As Gomorrah Burns y An Insatiable Violence.",
         "country": "Canadá",
         "genre": "Death metal técnico",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb90b4e336fd157130844a9371",
-        "officialWebsite": "http://www.myspace.com/cryptopsy",
+        "officialWebsite": "https://linktr.ee/Cryptopsy",
         "spotifyUrl": "https://open.spotify.com/artist/29PgYwTelpNl6370XLqFtN",
         "youtubeUrl": "https://www.youtube.com/watch?v=MYjdfXLFHqA",
         "instagramUrl": "https://www.instagram.com/cryptopsyofficial/",
@@ -3804,6 +3936,26 @@
       "locked": []
     },
     {
+      "id": "af-cba9e57fc6554e55a2d9c124cb7a2a2a",
+      "name": "Edguy",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Edguy",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "EDGUY",
+        "country": "Alemania",
+        "genre": "Power metal",
+        "description": "Edguy nació en Fulda en 1992, cuando Tobias Sammet, Jens Ludwig y sus compañeros eran adolescentes. La banda desarrolló su estilo de power metal a través de discos como Savage Poetry y Kingdom of Madness y amplió su proyección internacional tras fichar por Nuclear Blast.",
+        "spotifyUrl": "https://open.spotify.com/artist/3AGFqPP3gt5rMSvhR87Xxu",
+        "imageUrl": "https://i.scdn.co/image/ab6772690000dd22ec078670d746fddbe7674e78"
+      },
+      "locked": []
+    },
+    {
       "id": "af-34bf826b878830c07903",
       "name": "EIHWAR",
       "scheduled": [
@@ -4080,10 +4232,24 @@
         {
           "name": "ENSIFERUM",
           "url": "https://hellfest.fr/artiste/ensiferum"
+        },
+        {
+          "name": "ENSIFERUM",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0a5ef9d5834390b5ebdee107",
+        "country": "Finlandia",
+        "genre": "Folk Metal",
+        "spotifyUrl": "https://open.spotify.com/artist/0krXCIkthz13P8o0v2tksH",
+        "officialWebsite": "https://ensiferum.com/",
+        "instagramUrl": "https://www.instagram.com/ensiferummetal",
+        "facebookUrl": "https://www.facebook.com/Ensiferum/",
+        "tiktokUrl": "https://www.tiktok.com/@ensiferummetal",
+        "xUrl": "https://x.com/ensiferummetal"
+      }
     },
     {
       "id": "af-b0aac0d27182172cccb3",
@@ -4150,6 +4316,28 @@
       "fields": {}
     },
     {
+      "id": "af-7d912ade2f744c468a001d4ce18cd6da",
+      "name": "Erik Grönwall",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Erik Grönwall",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "ERIK GRÖNWALL",
+        "country": "Suecia",
+        "genre": "Hard rock",
+        "description": "Erik Grönwall es un cantante sueco que ganó el concurso Idol en 2009 y pasó a liderar H.E.A.T., con quienes grabó Address the Nation. Posteriormente fue vocalista de Skid Row y emprendió una etapa solista bajo el nombre GRÖNWALL.",
+        "spotifyUrl": "https://open.spotify.com/artist/5dg3YtsiR8ux6amJv9m9AG",
+        "officialWebsite": "https://gronwallofficial.com/",
+        "youtubeUrl": "https://www.youtube.com/watch?v=-BExkLiuhHc",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb3bbe6465af023c48c3428b73"
+      },
+      "locked": []
+    },
+    {
       "id": "af-cef2fb24a6299e24fa6c",
       "name": "ESCUELA GRIND",
       "scheduled": [],
@@ -4212,13 +4400,19 @@
         {
           "name": "EVANESCENCE",
           "url": "https://hellfest.fr/artiste/evanescence"
+        },
+        {
+          "name": "Evanescence",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
         "country": "Estados Unidos",
         "genre": "Rock alternativo, metal alternativo",
         "description": "Banda liderada por Amy Lee que combina guitarras pesadas, arreglos de piano y melodías vocales. Fallen, su primer álbum de estudio, incluye Bring Me to Life y My Immortal.",
-        "officialWebsite": "https://www.evanescence.com/"
+        "officialWebsite": "https://www.evanescence.com/",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf42c2c9bead41b262780ea89",
+        "spotifyUrl": "https://open.spotify.com/artist/5nGIFgo0shDenQYSE0Sn7c"
       },
       "locked": [
         "country",
@@ -4410,6 +4604,27 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=mmP3MmImXi0",
         "instagramUrl": "https://www.instagram.com/fallenatdawnofficial/",
         "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-a78ed0f5693a4490ac32a9f550510241",
+      "name": "Fear Factory",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Fear Factory",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "FEAR FACTORY",
+        "country": "Estados Unidos",
+        "genre": "Metal industrial, Metal extremo",
+        "description": "Fear Factory surgió en Los Ángeles y ha sido decisiva en el desarrollo del metal industrial. Su sello musical combina guitarras rítmicas de gran precisión, percusión mecanizada, electrónica y contrastes entre voz melódica y extrema.",
+        "spotifyUrl": "https://open.spotify.com/artist/74Hj7BmnUXyx2udrIEIKwX",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174e6e6dd05db1cee3dacd9aa16",
+        "officialWebsite": "https://fearfactory.com/"
       },
       "locked": []
     },
@@ -4731,7 +4946,12 @@
       "scheduled": [
         "[\"legacy\",\"0WodW8A13GujZQyAUynr82\",\"fury\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "FURY",
+          "url": "https://www.karmoygeddon.no/schedule"
+        }
+      ],
       "fields": {
         "description": "Potente banda británica de heavy metal clásico con riffs dinámicos y gran puesta en escena.",
         "country": "UK",
@@ -5177,12 +5397,21 @@
         {
           "name": "GWAR",
           "url": "https://copenhell.dk/artist/gwar-2"
+        },
+        {
+          "name": "GWAR",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
       "fields": {
         "displayName": "GWAR",
-        "officialWebsite": "https://gwar.net/"
+        "officialWebsite": "https://gwar.net/",
+        "country": "Estados Unidos",
+        "genre": "Thrash metal",
+        "description": "GWAR es un colectivo musical y artístico formado en Richmond, Virginia, en 1984. Combina thrash metal, humor satírico y espectáculos teatrales con disfraces inspirados en una mitología ficticia de guerreros extraterrestres.",
+        "spotifyUrl": "https://open.spotify.com/artist/3dnH7fdVm2X07MK6Fkbhbt",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebbbab28e590c93b1ce3dcccc3"
       }
     },
     {
@@ -5333,6 +5562,10 @@
         {
           "name": "HARAKIRI FOR THE SKY",
           "url": "https://hellfest.fr/artiste/harakiri-for-the-sky"
+        },
+        {
+          "name": "HARAKIRI FOR THE SKY",
+          "url": "https://www.karmoygeddon.no/schedule"
         }
       ],
       "fields": {
@@ -5344,7 +5577,8 @@
         "spotifyUrl": "https://open.spotify.com/artist/58KBq6qkQnfWYRqCjffQQq",
         "youtubeUrl": "https://www.youtube.com/channel/UCRz2Vn8x57X_tX3Z_P2R15A",
         "instagramUrl": "https://www.instagram.com/harakiriforthesky_official/",
-        "facebookUrl": "https://www.facebook.com/HarakiriForTheSky"
+        "facebookUrl": "https://www.facebook.com/HarakiriForTheSky",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb88edd0a596c80d915689b1d3"
       },
       "locked": []
     },
@@ -5509,13 +5743,17 @@
         {
           "name": "HELLOWEEN – 40TH ANNIVERSARY SHOW",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98/"
+        },
+        {
+          "name": "Helloween",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
         "description": "Helloween es reconocida mundialmente como la creadora del power metal europeo tal y como lo conocemos. Con sus álbumes Keeper of the Seven Keys, establecieron las bases de un sonido veloz, melódico y épico que ha influido en miles de bandas posteriores. Tras décadas de historia y diversas formaciones, lograron reunir a miembros clave para crear una experiencia definitiva en su última etapa. Su legado musical es inmenso, siendo una de las bandas más queridas por su capacidad para crear himnos que han marcado la historia del metal. Siguen demostrando una vitalidad y técnica excepcionales en cada actuación.",
         "country": "Alemania",
         "genre": "Power metal",
-        "imageUrl": "https://www.helloween.org/images/promo.jpg",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb7d6b878498239115a09316d3",
         "officialWebsite": "https://www.helloween.org/",
         "spotifyUrl": "https://open.spotify.com/artist/4pQN0GB0fNEEOfQCaWotsY",
         "youtubeUrl": "https://www.youtube.com/watch?v=88Nn7CIpmWQ",
@@ -5822,6 +6060,26 @@
       "locked": []
     },
     {
+      "id": "af-a8d3018761064766bed141142bfc17eb",
+      "name": "I Am Morbid",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "I Am Morbid",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "I AM MORBID",
+        "country": "Estados Unidos",
+        "genre": "Death metal",
+        "description": "I Am Morbid se formó a finales de 2016 por iniciativa de David Vincent y Tim Yeung, exintegrantes de Morbid Angel. Su proyecto revisita en directo la primera etapa de esa banda, con repertorio de discos como Altars of Madness, Covenant y Domination.",
+        "spotifyUrl": "https://open.spotify.com/artist/6hYrMIagu9UiIJc7bME1gX",
+        "imageUrl": "https://alcatraz.be/img/bands/i-am-morbid.jpg"
+      },
+      "locked": []
+    },
+    {
       "id": "af-356c1fa613eddbc7ef95",
       "name": "I Prevail",
       "scheduled": [],
@@ -5865,6 +6123,27 @@
       "fields": {}
     },
     {
+      "id": "af-c8eb761b67c04c8bbc89e323a99df2c3",
+      "name": "Ignea",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Ignea",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "IGNEA",
+        "country": "Ucrania",
+        "genre": "Metal melódico, Metal sinfónico",
+        "description": "Ignea es una formación ucraniana que combina riffs de metal melódico con arreglos sinfónicos, electrónica y recursos folclóricos. Su pieza Alga, grabada con orquesta, refleja el peso que tienen la narrativa y la composición cinematográfica en su música.",
+        "spotifyUrl": "https://open.spotify.com/artist/7E7V95LId9MPJ6anIK1qrM",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174122c57b6390ef2f2a3221cd7",
+        "officialWebsite": "https://ignea.band/"
+      },
+      "locked": []
+    },
+    {
       "id": "af-da22cea2aafa96348cff",
       "name": "IGORRR",
       "scheduled": [
@@ -5874,6 +6153,10 @@
         {
           "name": "Igorrr",
           "url": "https://www.graspop.be/en/bands/igorrr"
+        },
+        {
+          "name": "Igorrr",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
@@ -6512,16 +6795,22 @@
       "scheduled": [
         "[\"legacy\",\"0c44C54LrAHha0u92agfHM\",\"killus\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Killus",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
       "fields": {
         "description": "Killus ( /kɪləs/ ) es una banda de metal industrial formada en 1997 en Villarreal, España. Se caracteriza por su sonido agresivo, inspirado por bandas como Nine Inch Nails, Marilyn Manson, White Zombie o Ministry, y por su estética oscura y teatral, que combina el metal con elementos electrónicos y visuales impactantes.​ Después de haber tenido diferentes configuraciones, actualmente está formada por cuatro miembros: Ruk como guitarrista, Premutoxx al bajo, Javi Ssagittar voz principal y Anhell Stixx a la batería.",
         "country": "España",
         "genre": "Metal Industrial",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174cdcfff294626def3c5cb85b9",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebcdcfff294626def3c5cb85b9",
         "spotifyUrl": "https://open.spotify.com/artist/0c44C54LrAHha0u92agfHM",
         "youtubeUrl": "https://www.youtube.com/playlist?list=OLAK5uy_l9fRGqB0eRiw0WBkqiKQ3nEV5ezIc87qY",
         "instagramUrl": "https://www.instagram.com/killusband/",
-        "facebookUrl": "https://www.facebook.com/Killusband"
+        "facebookUrl": "https://www.facebook.com/Killusband",
+        "displayName": "KILLUS"
       },
       "locked": []
     },
@@ -7054,6 +7343,26 @@
       "fields": {}
     },
     {
+      "id": "af-fae47d0090d243e2a630f08d9b127fb3",
+      "name": "Lex Lüger",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Lex Lüger",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "LEX LÜGER",
+        "country": "España",
+        "genre": "Horror punk, Hard rock",
+        "description": "Lex Lüger desarrolla un proyecto que cruza rock duro, punk y sintetizadores. Su estética bebe del cine de terror, la cultura alternativa y la década de los ochenta; sus letras y puesta en escena exploran ese imaginario con una identidad visual propia.",
+        "spotifyUrl": "https://open.spotify.com/artist/4MbvQ2nqlyxNXWhtL7mp7A",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb9ed0faf5a987cb8f45d9d076"
+      },
+      "locked": []
+    },
+    {
       "id": "af-4f9d8331d72b94e04a91",
       "name": "LIMP BIZKIT",
       "scheduled": [
@@ -7176,10 +7485,46 @@
         {
           "name": "LORD OF THE LOST",
           "url": "https://hellfest.fr/artiste/lord-of-the-lost"
+        },
+        {
+          "name": "Lord of the Lost",
+          "url": "https://lordofthelost.de"
+        },
+        {
+          "name": "Lord of the Lost",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
-      "locked": [],
-      "fields": {}
+      "locked": [
+        "displayName",
+        "description",
+        "country",
+        "imageUrl",
+        "logoUrl",
+        "officialWebsite",
+        "spotifyUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "facebookUrl",
+        "tiktokUrl",
+        "xUrl"
+      ],
+      "fields": {
+        "displayName": "LORD OF THE LOST",
+        "description": "LORD OF THE LOST se han consolidado como uno de los nombres más destacados de la escena dark y metal europea. Desde su formación en Hamburgo hace más de quince años, la banda ha desarrollado una identidad propia a través de una mezcla de metal, industrial, glam, rock y pop, explorando constantemente nuevos territorios tanto en lo musical como en lo visual.",
+        "country": "Alemania",
+        "genre": "Metal Gótico",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebc25a3a516c93df4d74ab0f17",
+        "logoUrl": "https://lordofthelost.de/assets/LOTL_ON_White_Texture.png",
+        "officialWebsite": "https://lordofthelost.de",
+        "spotifyUrl": "https://open.spotify.com/artist/28eLrVsohdXynlnIzQ2VvI",
+        "youtubeUrl": "https://www.youtube.com/channel/UCKmi2SZRPoCqXA01qtzIqrw",
+        "instagramUrl": "https://www.instagram.com/officiallordofthelost",
+        "facebookUrl": "https://www.facebook.com/lordofthelost",
+        "tiktokUrl": "https://www.tiktok.com/@lordofthelostofficial",
+        "xUrl": "https://x.com/lordofthelost?lang=de"
+      },
+      "verifiedSpotify": "28eLrVsohdXynlnIzQ2VvI"
     },
     {
       "id": "af-1eed5ebc32cba38361c3",
@@ -7569,13 +7914,17 @@
         {
           "name": "Marilyn Manson",
           "url": "https://www.graspop.be/en/bands/marilyn-manson"
+        },
+        {
+          "name": "Marilyn Manson",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
         "description": "Marilyn Manson es una banda estadounidense de metal industrial/alternativo​ formada en el año 1989 por el cantante homónimo Marilyn Manson y el guitarrista Scott Putesky, inicialmente bajo el nombre de Marilyn Manson & The Spooky Kids. ​ Sin embargo, aunque su supuesta influencia se desmintió, decidieron alejarse de los escenarios hasta el año 2000, cuando regresaron con el disco Holy Wood (In the Shadow of the Valley of Death).",
         "country": "EEUU",
         "genre": "Metal Industrial",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174df97decd4f8f568310bd0031",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebdf97decd4f8f568310bd0031",
         "officialWebsite": "https://marilynmanson.com/",
         "spotifyUrl": "https://open.spotify.com/artist/2VYQTNDsvvKN9wmU5W7xpj",
         "youtubeUrl": "https://www.youtube.com/watch?v=yjWtkQSF8dA",
@@ -7700,6 +8049,26 @@
       "locked": []
     },
     {
+      "id": "af-c67a1e5f86e7431681878e8e4eaef53f",
+      "name": "Mayhem",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Mayhem",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "MAYHEM",
+        "country": "Noruega",
+        "genre": "Black metal",
+        "description": "Mayhem se fundó en Oslo en 1984 y fue una de las formaciones que definieron la segunda oleada del black metal noruego. Su discografía abarca desde el EP Deathcrush hasta De Mysteriis Dom Sathanas y trabajos posteriores que exploran estructuras más experimentales.",
+        "spotifyUrl": "https://open.spotify.com/artist/0dR10i73opHXuRuLbgxltM",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174e60e1c595b887e90c6065620"
+      },
+      "locked": []
+    },
+    {
       "id": "af-874940df98674d4c9a5f",
       "name": "ME AND THAT MAN",
       "scheduled": [],
@@ -7792,10 +8161,21 @@
         {
           "name": "METAL CHURCH",
           "url": "https://hellfest.fr/artiste/metal-church"
+        },
+        {
+          "name": "Metal Church",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "METAL CHURCH",
+        "imageUrl": "https://i.scdn.co/image/ab6772690000dd223ca4ece56e5fd4324ff7bd36",
+        "country": "United States",
+        "genre": "Heavy metal, Power metal",
+        "description": "METAL CHURCH es un proyecto musical de Estados Unidos vinculado al heavy metal y power metal.",
+        "spotifyUrl": "https://open.spotify.com/artist/0exvkfkATkqWOJgugTjJhP"
+      }
     },
     {
       "id": "af-963ea52a3da6f154f66d",
@@ -7974,12 +8354,21 @@
         {
           "name": "MOTIONLESS IN WHITE",
           "url": "https://copenhell.dk/artist/motionless-in-white-2"
+        },
+        {
+          "name": "Motionless in White",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
       "fields": {
         "displayName": "Motionless In White",
-        "officialWebsite": "https://www.motionlessinwhite.net/"
+        "officialWebsite": "https://www.motionlessinwhite.net/",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebacf2f5e02232e0aeb176be50",
+        "country": "United States",
+        "genre": "Metalcore, Industrial metal",
+        "description": "MOTIONLESS IN WHITE es un proyecto musical de Estados Unidos vinculado al metalcore y metal industrial.",
+        "spotifyUrl": "https://open.spotify.com/artist/6MwPCCR936cYfM1dLsGVnl"
       }
     },
     {
@@ -8116,6 +8505,27 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=7iJ7oj-dAVY",
         "instagramUrl": "https://www.instagram.com/mushroomheadofficial/",
         "facebookUrl": "https://www.facebook.com/mushroomheadofficial"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-ec3fdfbe3aee4b67af540c9d5a4abf78",
+      "name": "Myrath",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Myrath",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "MYRATH",
+        "country": "Túnez",
+        "genre": "Metal progresivo",
+        "description": "Myrath combina el metal progresivo con elementos melódicos de la tradición musical norteafricana. El grupo, vinculado a Túnez y Francia, publicó Tales of the Sands en 2011 durante la revolución tunecina y ha desarrollado una trayectoria internacional.",
+        "spotifyUrl": "https://open.spotify.com/artist/72500XOYPw5e7OgFWuW2Gl",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174297b52b3d83707b6b81ff0f5",
+        "officialWebsite": "https://www.myrath.com/"
       },
       "locked": []
     },
@@ -8657,6 +9067,30 @@
       "verifiedSpotify": "7k29FbDq69ju2fe6zTskxY"
     },
     {
+      "id": "af-8ea6992fcc074c4e9657dd8655846c03",
+      "name": "Órbita Kadáver",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Órbita Kadáver",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "ÓRBITA KADÁVER",
+        "country": "España",
+        "genre": "Death rock, Punk rock",
+        "spotifyUrl": "https://open.spotify.com/artist/6JGo4i8m9MBDkSChwssEHJ",
+        "instagramUrl": "https://www.instagram.com/orbitakadaver",
+        "description": "ÓRBITA KADÁVER surgió en España en 2025 y se mueve entre el death rock y el punk rock. En Spotify figura como ORBITA KADAVER.",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf49a07b3500544b25cb5c637"
+      },
+      "locked": [
+        "spotifyUrl"
+      ],
+      "verifiedSpotify": "6JGo4i8m9MBDkSChwssEHJ"
+    },
+    {
       "id": "af-3952f39ea4a998fdf025",
       "name": "OSLO OVNIES",
       "scheduled": [
@@ -8689,13 +9123,17 @@
         {
           "name": "Overkill",
           "url": "https://www.graspop.be/en/bands/overkill"
+        },
+        {
+          "name": "Overkill",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "fields": {
         "description": "Pioneros indiscutibles del thrash metal estadounidense procedentes de Nueva Jersey.",
         "country": "EEUU",
         "genre": "Thrash Metal",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517403cb77f96e45ca6fdb18debe",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb03cb77f96e45ca6fdb18debe",
         "spotifyUrl": "https://open.spotify.com/artist/0NmYchKQ8JIR9QHYJA0FRe",
         "youtubeUrl": "https://www.youtube.com/watch?v=NZ8XxTkXc2c",
         "instagramUrl": "https://www.instagram.com/overkillofficial/",
@@ -8825,10 +9263,22 @@
         {
           "name": "PARADISE LOST",
           "url": "https://hellfest.fr/artiste/paradise-lost"
+        },
+        {
+          "name": "Paradise Lost",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "displayName": "PARADISE LOST",
+        "country": "Reino Unido",
+        "genre": "Doom metal, Metal gótico",
+        "description": "Paradise Lost se formó en Halifax en 1988 y contribuyó a establecer el metal gótico con discos como Gothic. A lo largo de su carrera pasó de raíces doom y death metal a propuestas melódicas y experimentales, con Draconian Times y Ascension entre sus referencias.",
+        "spotifyUrl": "https://open.spotify.com/artist/0gIo6kGl4KsCeIbqtZVHYp",
+        "imageUrl": "https://i.scdn.co/image/ab676161000051749e99bd6572df986efcdc5bd6",
+        "officialWebsite": "https://paradiselost.co.uk/"
+      }
     },
     {
       "id": "af-8ca0efceb4eeaaab9190",
@@ -9880,6 +10330,27 @@
       "locked": []
     },
     {
+      "id": "af-c242995bc2b84bb4b380843127bd6cf9",
+      "name": "Scar Symmetry",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Scar Symmetry",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "SCAR SYMMETRY",
+        "country": "Suecia",
+        "genre": "Death metal melódico, Metal progresivo",
+        "description": "Scar Symmetry se formó en Suecia en 2004. Desde su debut Symmetric in Design combina la intensidad del death metal melódico con sintetizadores, solos técnicos, estructuras progresivas y voces limpias y guturales.",
+        "spotifyUrl": "https://open.spotify.com/artist/2PQVMx0BpRQhzMWLa7X0T6",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174371a2a051989643acde8cd83",
+        "officialWebsite": "https://www.scarsymmetryofficial.com/"
+      },
+      "locked": []
+    },
+    {
       "id": "af-000b079560d7492c2f90",
       "name": "Scour",
       "scheduled": [],
@@ -10443,6 +10914,26 @@
       "locked": []
     },
     {
+      "id": "af-17c0ab742be24ffc81af4b1ee87144d2",
+      "name": "Sôber",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Sôber",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "SÔBER",
+        "country": "España",
+        "genre": "Hard rock, Metal alternativo",
+        "description": "Sôber se formó en Madrid a comienzos de los años noventa. Los hermanos Carlos y Jorge Escobedo desarrollaron una propuesta de rock y metal alternativo que volvió a los escenarios en 2010 tras una pausa. Entre sus trabajos figuran La Sinfonía del Paradÿsso y Elegía.",
+        "spotifyUrl": "https://open.spotify.com/artist/3Y2UMfxP15qisezhYgjTKN",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174aca4c826c98a1cd4a3bc013f"
+      },
+      "locked": []
+    },
+    {
       "id": "af-0393c547e9b9c716192b",
       "name": "SOEN",
       "scheduled": [
@@ -10727,6 +11218,27 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-4086abace1b548fa8adece6ef46b6230",
+      "name": "Steve 'n' Seagulls",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Steve 'n' Seagulls",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "STEVE 'N' SEAGULLS",
+        "country": "Finlandia",
+        "genre": "Bluegrass, Folk rock",
+        "description": "Steve ’n’ Seagulls es una formación finlandesa que transforma clásicos del rock y el metal en arreglos acústicos de bluegrass y música de raíces. Sus vídeos en directo de 2014 impulsaron su reconocimiento internacional y dieron paso al disco Farm Machine en 2015.",
+        "spotifyUrl": "https://open.spotify.com/artist/77A9XsX4SDJlhB23yyUwQt",
+        "officialWebsite": "https://stevenseagulls.com/",
+        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb976a678028c8f39a634bb5a4"
+      },
+      "locked": []
     },
     {
       "id": "af-ad6b06f55f91b3b85d8e",
@@ -11697,6 +12209,27 @@
         "instagramUrl": "https://www.instagram.com/thyartismurder/",
         "facebookUrl": "https://www.facebook.com/thyartismurder",
         "xUrl": "https://x.com/thyartismurder"
+      },
+      "locked": []
+    },
+    {
+      "id": "af-141d5afde2d0492e95cabe9e8eedb447",
+      "name": "Tierra Santa",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Tierra Santa",
+          "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        }
+      ],
+      "fields": {
+        "displayName": "TIERRA SANTA",
+        "country": "España",
+        "genre": "Heavy metal, Power metal",
+        "description": "Tierra Santa nació en La Rioja en 1997 y se distingue por un heavy metal melódico en castellano con temática histórica, literaria y mitológica. Legendario, Sangre de Reyes y Apocalipsis figuran entre los discos que consolidaron su trayectoria.",
+        "spotifyUrl": "https://open.spotify.com/artist/3854DTPVGm3wxqNeRMnKqn",
+        "imageUrl": "https://i.scdn.co/image/ab67616100005174c5dda512e677f944fe816336",
+        "officialWebsite": "https://www.tierrasantarock.es/"
       },
       "locked": []
     },

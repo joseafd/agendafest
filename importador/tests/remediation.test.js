@@ -157,7 +157,8 @@ async function runRemediationTests() {
     const appContent = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
     const htmlContent = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
     assert.ok(htmlContent.includes('id="importAftermovieUrl"'));
-    assert.ok(appContent.includes('JSON.stringify({ url, aftermovieUrl })'));
+    assert.ok(htmlContent.includes('id="importAnnouncement"'));
+    assert.ok(appContent.includes("JSON.stringify({ url, aftermovieUrl, announcement: document.getElementById('importAnnouncement').value.trim() })"));
   });
 
   // Authenticate once to obtain sessionCookie for all endpoint tests

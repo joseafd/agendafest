@@ -774,3 +774,49 @@ test('Spanish reviewed posters register 90 assignments once, then retain the who
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+test('Fuentes oficiales de Studio: procedencia, lectura pública y acceso restringido', async () => {
+  const { officialSource, readOfficialSource } = require('../official-source');
+  const source = officialSource('https://www.instagram.com/p/ABC/?igsh=abc#more');
+  assert.equal(source.url, 'https://www.instagram.com/p/ABC/');
+  assert.equal(source.kind, 'social');
+  assert.equal(officialSource('https://m.facebook.com/permalink.php?story_fbid=123&id=4&fbclid=5').url, 'https://m.facebook.com/permalink.php?story_fbid=123&id=4');
+  assert.equal(officialSource('https://instagram.com.example.org/fest').kind, 'web');
+  for (const bad of ['https://instagram.com/', 'http://x.com/fest', 'file:///test', 'https://user:pass@facebook.com/fest']) assert.throws(() => officialSource(bad));
+  assert.throws(() => officialSource(source.url, 'a'.repeat(12001)));
+  const transaction = { source, resourceUploads: [] };
+  const page = description => async (url, max, redirects, origin) => {
+    assert.equal(origin, 'https://www.instagram.com');
+    return { statusCode: 200, contentType: 'text/html; charset=UTF-8', body: Buffer.from('<meta property="og:description" content="' + description + '">') };
+  };
+  const data = await readOfficialSource(transaction, page('Festival 2027, Avilés'));
+  assert.match(data.pages[0].text, /Avilés/);
+  assert.equal(data.url, source.url);
+  await assert.rejects(readOfficialSource(transaction, page('Inicia sesión 2027')), /pega el anuncio/);
+  await assert.rejects(readOfficialSource(transaction, async () => { throw Error('403'); }), /cartel/);
+});
+
+test('El anuncio y el cartel se leen sin visitar la red y sin crear horarios de ejemplo', async () => {
+  const { officialSource, readOfficialSource } = require('../official-source');
+  const { extractLineupWithAi } = require('../gemini');
+  const url = 'https://facebook.com/events/123';
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+  const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'af-source-'));
+  const tempPath = path.join(folder, 'cartel.png');
+  try {
+    await fs.writeFile(tempPath, png);
+    const poster = { type: 'cartel', tempPath, originalName: 'cartel.png', mimeType: 'image/png' };
+    const manual = await readOfficialSource({ source: officialSource(url, 'Anuncio oficial'), resourceUploads: [poster] }, () => assert.fail());
+    assert.equal(manual.pages[0].text, 'Anuncio oficial');
+    assert.equal(manual.images[0].data, png.toString('base64'));
+    assert.equal(poster.type, 'cartel');
+    const old = process.env.AI_PROVIDER;
+    try {
+      process.env.AI_PROVIDER = 'mock';
+      await assert.rejects(extractLineupWithAi(manual), /Gemini configurado/);
+    } finally { if (old === undefined) delete process.env.AI_PROVIDER; else process.env.AI_PROVIDER = old; }
+    const image = await readOfficialSource({ source: officialSource('https://example.org/cartel.png'), resourceUploads: [] }, async () => ({ statusCode: 200, contentType: 'image/png', body: png }));
+    assert.equal(image.images[0].mimeType, 'image/png');
+    await assert.rejects(readOfficialSource({ source: officialSource('https://example.org/cartel.pdf'), resourceUploads: [] }, async () => ({ statusCode: 200, contentType: 'application/pdf', body: png })), /anuncio/);
+  } finally { await fs.unlink(tempPath); await fs.rmdir(folder); }
+});

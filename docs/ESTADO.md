@@ -6,7 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (27 de diciembre de 2026)
 
-### Punto de reanudación consolidado
+### Consolidación de Studio y artistas · 27 de diciembre
+
+Este bloque actualiza la situación descrita en el punto anterior, que se conserva debajo como referencia histórica. Studio deriva enlaces sociales, imágenes y PDF directos al asistente. Lee metadatos públicos cuando están disponibles y permite conservar el enlace con texto del anuncio, cartel u horarios. Requiere revisión de autoría y edición. Sin acceso privado, activación de monitores ni alta de nuevas ediciones. La importación a Excel sigue exigiendo actuaciones con horarios y escenarios. Se han probado respuestas simuladas, acceso restringido, adjuntos y navegación, sin certificar la extracción real de cada plataforma.
+
+Se incluye el directorio guardado en Studio con 726 identidades (15 nuevas y 24 actualizadas respecto de las 711 anteriores). Se mantienen las fuentes, identificadores y campos bloqueados previos. Las pruebas distinguen las conciliaciones históricas de los enriquecimientos y vínculos posteriores, y comprueban la foto guardada, la alternativa de festival y el logo. No se han editado Excel ni el catálogo inicial. Verificación local por etapas con Node 26 sin Web Storage nativo y servidor de pruebas de seguridad en un puerto libre por ocupación del 3031. La promoción requiere la comprobación de GitHub y autorización de fusión. Confirmar el estado de las ramas en GitHub antes de continuar, ya que las referencias Git de esta copia están atrasadas.
+
+### Punto de reanudación anterior a la consolidación de Studio
 
 **Prioridad:** terminar y validar Studio con festivales reales, consolidar Mi agenda y comprobar solapamientos con horas reales antes de iniciar Mis amigos. No abrir altas masivas, nuevas integraciones/proveedores ni publicar por rutina. Los cuatro pilares mantienen el mismo rango y la entrega final sigue siendo iOS/Android, con PWA adicional.
 

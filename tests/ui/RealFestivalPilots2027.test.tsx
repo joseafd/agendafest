@@ -184,11 +184,20 @@ it('vincula solo identidades con evidencia en el directorio de revision y preser
   expect(reviewedProfiles.identityLinks).toHaveLength(20);
   expect(reviewed).toHaveLength(base.length);
   for (const link of reviewedProfiles.identityLinks) {
-    expect(normal.findAnnounced(link.name, link.url)).toBeUndefined();
+    const saved = normal.findAnnounced(link.name, link.url);
+    if (link.url.includes('es_2027_rif_poster_web_1.jpg')) expect(saved?.id).toBe(link.artistId);
+    else expect(saved).toBeUndefined();
     expect(overlay.findAnnounced(link.name, link.url)?.id).toBe(link.artistId);
     expect(overlay.findById(link.artistId)?.fields).toBe(normal.findById(link.artistId)?.fields);
     expect(overlay.findById(link.artistId)?.locked).toBe(normal.findById(link.artistId)?.locked);
   }
-  for (const pending of reviewedProfiles.identityReview.filter(item => item.status === 'pending'))
-    expect(overlay.findAnnounced(pending.name, pending.url)).toBeUndefined();
+  for (const pending of reviewedProfiles.identityReview.filter(item => item.status === 'pending')) {
+    // The Rock Imperium candidates were resolved in Studio after this audit.
+    const saved = normal.findAnnounced(pending.name, pending.url);
+    if (pending.festival === 'rockImperium') {
+      expect(saved).toBeDefined();
+      expect(pending.candidateIds).toContain(saved?.id);
+    } else expect(saved).toBeUndefined();
+    expect(overlay.findAnnounced(pending.name, pending.url)?.id).toBe(saved?.id);
+  }
 });

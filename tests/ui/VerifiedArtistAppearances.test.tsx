@@ -234,7 +234,9 @@ it('las 15 conciliaciones reales mantienen las dos fuentes y resuelven los ident
     const record = directory.findById(id)!;
     expect(directory.findById(oldId)).toBe(record);
     expect(directory.all.some(a => a.id === oldId)).toBe(false);
-    expect(record.sources).toHaveLength(2);
+    // British Lion also appears on the reviewed Rock Imperium poster.
+    if (id === 'af-5a09c942a6d16b01b3df') refs.push({ name: 'British Lion', url: 'https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg' });
+    expect(record.sources).toHaveLength(refs.length);
     for (const ref of refs) expect(directory.findAnnounced(ref.name, ref.url)).toBe(record);
     expect(directory.findAnnounced(refs[0].name, 'https://another.example/artist')).toBeUndefined();
   }

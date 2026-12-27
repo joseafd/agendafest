@@ -410,8 +410,8 @@
       <p>Consulta el cartel, las bandas, las noticias y los recursos de la edición antes de darla de alta.</p>
       <form id="catalogForm">
         <div class="form-group">
-          <label for="catalogUrl">URL oficial del festival (HTTPS)</label>
-          <input type="url" id="catalogUrl" placeholder="https://hellfest.fr/" required maxlength="300">
+          <label for="catalogUrl">Fuente oficial del festival (HTTPS)</label>
+          <input type="url" id="catalogUrl" placeholder="Web, red social, cartel o PDF" required maxlength="2048">
         </div>
         <button class="btn" type="submit">Consultar festival</button>
       </form>
@@ -494,13 +494,18 @@
 
     <div class="card">
       <h2>Asistente de Alta Semiautomática</h2>
-      <p>Introduce la URL oficial del festival. Adjunta recursos solo si necesitas completar o corregir una fuente.</p>
+      <p>Usa la web, el perfil o una publicación oficial del festival, un cartel o un PDF público. Si la red exige iniciar sesión, aporta el anuncio o el cartel.</p>
       <div class="form-group">
-        <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Festival:</label>
-        <input type="url" id="importUrl" placeholder="https://ejemplo.com">
+        <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">Enlace a la fuente oficial</label>
+        <input type="url" id="importUrl" maxlength="2048" placeholder="https://…">
       </div>
       <details id="importManualResources">
         <summary>Aportar recursos manualmente (opcional)<span id="importManualResourceCount"></span></summary>
+      <div class="form-group">
+        <label for="importAnnouncement">Texto del anuncio oficial (opcional)</label>
+        <textarea id="importAnnouncement" maxlength="12000" rows="5" style="width:100%;box-sizing:border-box" placeholder="Pega el anuncio con nombre, fechas, localidad y bandas."></textarea>
+        <small>Al pegar texto se analizará junto con los adjuntos en lugar de consultar el enlace. Para redes y documentos también puedes sustituir la lectura con el cartel o los horarios. Comprueba que la fuente sea oficial. Sin horarios completos podrás revisar el borrador, pero no confirmarlo.</small>
+      </div>
       <div class="form-group">
         <label for="importAftermovieUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">URL del Aftermovie (YouTube, opcional):</label>
         <input type="url" id="importAftermovieUrl" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX">
