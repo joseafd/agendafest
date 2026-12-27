@@ -130,7 +130,7 @@ if (catalogForm) {
   function clearIdentityDecision(row) {
     const key = appearanceKey(row); identityDecisions.delete(key); identityDrafts.delete(key); identityRejected.delete(key);
     const card = photoCards.get(key);
-    if (card) { card.dataset.identityPending = 'yes'; card.dataset.identityRejected = 'no'; card.dataset.savePending = card.dataset.photoDecision === 'chosen' && !card._photoSaved ? 'yes' : 'no'; const control = card.querySelector('.studio-identity-control'); if (control) { control.replaceChildren(actionButton('Comprobar ficha previa', () => openIdentityCompare(row, card._edition, card._photoResult))); } }
+    if (card) { card.dataset.identityPending = 'yes'; card.dataset.identityRejected = 'no'; card.dataset.savePending = card.dataset.photoDecision === 'chosen' && !card._photoSaved ? 'yes' : 'no'; const control = card.querySelector('.studio-identity-control'); if (control) { control.replaceChildren(actionButton('Comprobar y completar ficha', () => openIdentityCompare(row, card._edition, card._photoResult))); } }
     filterPhotoRows();
   }
   // Compare meanings, not language/capitalization. Preserve the actual stored value.
@@ -490,7 +490,7 @@ if (catalogForm) {
           item.dataset.identityPending = ['review', 'conflict'].includes(match?.status) ? 'yes' : 'no';
           if (item.dataset.identityPending === 'yes') {
             const info = document.createElement('div'); info.className = 'studio-identity-control';
-            info.append(actionButton(match.status === 'conflict' ? 'Comprobar conflicto' : 'Comprobar ficha previa', () => openIdentityCompare(match, edition, result))); body.append(info);
+            info.append(actionButton(match.status === 'conflict' ? 'Comprobar conflicto' : 'Comprobar y completar ficha', () => openIdentityCompare(match, edition, result))); body.append(info);
           }
           const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl, imageUrl: result.imageUrl}] : result.candidates ?? [];
           const fallback = officialLink(result.fallbackPhoto || (result.status === 'protected' ? result.preferredPhoto : ''));
@@ -503,7 +503,7 @@ if (catalogForm) {
           let fallbackAvailable = !!fallback, fallbackHolder, selection, rejected = false;
           const options = [];
           let manualHolder, manualSequence=0;
-          const prepare = actionButton('Preparar ficha con esta foto', () => {
+          const prepare = actionButton(protectedArtistId ? 'Revisar cambio de foto' : match?.status==='new' ? 'Preparar alta de banda' : 'Revisar actualización de ficha', () => {
             if(!selection || (blocked && !(protectedArtistId && selection.manual))) return;
             if(protectedArtistId && selection.manual) {
               document.dispatchEvent(new CustomEvent('agendafest:open-artist-intake',{detail:{id:protectedArtistId,name:result.name,url:result.url,evidence:'Sustitución manual de una foto protegida; se conserva el bloqueo',draft:{imageUrl:selection.imageUrl},selectedPhoto:true,replaceProtectedPhoto:true}})); return;
@@ -561,7 +561,7 @@ if (catalogForm) {
             if(manualHolder)manualHolder.hidden=!selection?.manual; resolve.hidden=!manualAllowed||(!protectedArtistId&&!pending); if(!pending)resolver.hidden=true;
             change.hidden = !selection || selection.kind === 'accredited' || item._photoSaved;
             change.textContent = selection?.kind === 'auto' ? 'No corresponde' : 'Cambiar elección';
-            prepare.hidden=!selection || (blocked && !(protectedArtistId && selection.manual)) || !match; prepare.disabled=!!item._photoSaved;
+            prepare.hidden=!selection || (blocked && !(protectedArtistId && selection.manual)) || !match || (match.status==='review' && !identityDecisions.get(key)?.saved); prepare.disabled=!!item._photoSaved;
             if (selection) photoDecisions.set(key, { spotifyUrl: selection.spotifyUrl, thumbnailUrl: selection.thumbnailUrl, imageUrl: selection.imageUrl, kind: selection.kind }); else photoDecisions.delete(key);
           }
           if (fallback) {

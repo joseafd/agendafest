@@ -418,6 +418,8 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(cards[0].querySelector('h4').textContent, 'FIRST');
     assert.equal(cards[0].dataset.photoDecision, 'auto');
     assert.equal(cards[0].hidden, false, 'prior identity requires checking');
+    assert.equal(cards[0].querySelector('.studio-photo-save').hidden,true,'no duplicate preparation action for prior identity');
+    assert.equal(cards[0].querySelector('.studio-identity-control button').textContent,'Comprobar y completar ficha');
     assert.equal(cards[1].dataset.photoDecision, 'auto');
     assert.equal(cards[1].hidden, true, 'new artist with accepted photo requires no review');
     assert.equal(cards[2].dataset.photoDecision, 'auto');
@@ -440,6 +442,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     filter.value = 'to-save'; filter.dispatchEvent(new dom.window.Event('change'));
     assert.equal(cards[3].hidden, false);
     assert.equal(cards[3].querySelector('.studio-photo-save').hidden, false);
+    assert.equal(cards[3].querySelector('.studio-photo-save').textContent,'Preparar alta de banda');
     filter.value = 'accepted'; filter.dispatchEvent(new dom.window.Event('change'));
     assert.equal(cards.filter(card => !card.hidden).length, 4);
     assert.equal(cards[3].querySelector('.studio-photo-option:not([hidden]) a').href, spotify(ids[4]));
@@ -480,6 +483,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.equal(filter.value, 'identity');
     assert.equal(cards[0].dataset.identityPending, 'no');
     assert.equal(cards[0].dataset.savePending, 'yes');
+    assert.equal(cards[0].querySelector('.studio-photo-save').hidden,true,'confirmed draft uses only review and save');
     assert.equal(cards[0].hidden, true);
     assert.ok(!calls.some(([,method]) => method === 'PUT'));
     await new Promise(resolve => setImmediate(resolve));
@@ -506,6 +510,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
     assert.match(protectedResolver.textContent,/no coincide con el Spotify acreditado/);assert.ok(![...protectedResolver.querySelectorAll('button')].some(b=>b.textContent==='Usar esta foto'));
     protectedResolver.querySelector('[aria-label="URL directa de la foto"]').value='https://new.example/photo.jpg';[...protectedResolver.querySelectorAll('button')].find(b=>b.textContent==='Previsualizar foto directa').click();
     protectedResolver.querySelector('img').dispatchEvent(new dom.window.Event('load'));[...protectedResolver.querySelectorAll('button')].find(b=>b.textContent==='Usar esta foto').click();
+    assert.equal(protectedCard.querySelector('.studio-photo-save').textContent,'Revisar cambio de foto');
     protectedCard.querySelector('.studio-photo-save').click();await new Promise(resolve=>setImmediate(resolve));
     assert.equal(byId('artist-field-imageUrl').value,'https://new.example/photo.jpg');assert.equal(doc.querySelector('[aria-label="'+artistFields.imageUrl[0]+': verificado y bloqueado"]').checked,true);
     byId('artistEditor').dispatchEvent(new dom.window.Event('submit',{cancelable:true}));await new Promise(resolve=>setImmediate(resolve));
