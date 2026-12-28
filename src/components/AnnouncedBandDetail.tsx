@@ -64,7 +64,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
   const official = readCatalogArtistProfile(officialProfile, url);
   const artist = directory?.findAnnounced(name, url, official.spotifyUrl);
   const profile = directory && announcedProfile(official, artist, photo);
-  const artwork = directory && <div className={editionId ? 'af-announced-detail-photo' : undefined}><ArtistArtwork mode="detail" photos={[profile?.imageUrl, profile?.fallbackImageUrl, candidate?.imageUrl]} logo={profile?.logoUrl} uncroppedPhoto={candidate?.imageUrl} /></div>;
+  const artwork = directory && <ArtistArtwork mode="detail" photos={[profile?.imageUrl, profile?.fallbackImageUrl, candidate?.imageUrl]} logo={profile?.logoUrl} uncroppedPhoto={candidate?.imageUrl} />;
   return (
     <BandDetailFrame name={profile?.displayName || name} festival={festival} language={language} onClose={onClose} artwork={artwork}
       artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}

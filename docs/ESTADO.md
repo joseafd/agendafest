@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Coherencia visual de favoritos y Mi agenda · 28 de diciembre de 2026
+
+- Se eliminan la banda de color del día y la reserva de 54 px de la ficha de artista anunciado. La protección especial para imágenes temporales se limita a la candidata mostrada. Un único estilo de controles sobre fotos incluye Bandas, fichas, Line Up y Mi agenda. Se amplía el halo a los favoritos de festivales y a las filas, y se unifican las pestañas de Bandas con los demás apartados.
+- Compilación y 100 pruebas de interfaz correctas. Comprobados en Chrome los cinco destinos principales a 320 y 1200 px, la ruta Mi agenda → ficha a 375 px y las tarjetas de Karmøygeddon y Resurrection Fest 2027. Las pruebas sin red utilizan fotos locales o el recurso alternativo. Revisar CI de develop antes de promover. Producción sin cambios.
+
 ### Mi agenda y revisión de Festivales · 28 de diciembre de 2026
 
 - Se elimina la franja de 54 px sobre las fotos de Mi agenda. Los controles de las tarjetas de actuaciones y anuncios vigentes comparten estilos con Line Up. Las referencias sin identificar, bajas o no disponibles no generan nuevos seguimientos. Novedades adopta la cabecera común y Recinto muestra el aviso de plano no disponible cuando falla la imagen.

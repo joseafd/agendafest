@@ -205,6 +205,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 64. **Tarjetas de Mi agenda** - *28 de diciembre de 2026.* Aplicar a las actuaciones guardadas la misma disposición de Line Up. La foto comienza en el borde superior y lleva el calendario a la izquierda y el corazón a la derecha, a 5 px de los bordes, con botones de 44 px e iconos de 20 px. El verde y el halo rojo señalan cada estado activo de forma independiente. Mantener la identificación por actuación o anuncio.
 
+65. **Coherencia de favoritos** - *28 de diciembre de 2026.* En Bandas, Inicio, Festivales y Mi agenda, mostrar el halo rojo al activar el corazón, también en móvil y dentro de la ficha de artista. En filas claras conservar el verde oscuro por contraste. Presentar la fecha de Mi agenda sin franja de color y las fotos de las fichas sin cabecera vacía. Conservar atribución y protección de las imágenes temporales de revisión.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

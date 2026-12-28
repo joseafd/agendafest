@@ -105,7 +105,7 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
         <ArrowLeft size={18} aria-hidden="true" />{text.back}
       </button>}
       <h1 ref={heading} tabIndex={-1}>{embedded ? shared.saved : discover ? shared.discover : shared.saved}</h1>
-      <nav className="af-library-nav" aria-label={`${shared.saved} / ${shared.discover}`}>
+      <nav className="af-library-nav af-pillar-tabs" aria-label={`${shared.saved} / ${shared.discover}`}>
         <button type="button" aria-pressed={!discover} onClick={() => onView('saved')}>{shared.saved}</button>
         <button type="button" aria-pressed={discover} onClick={() => onView('discover')}>{shared.discover}</button>
       </nav>

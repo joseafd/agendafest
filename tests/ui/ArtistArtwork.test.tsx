@@ -63,11 +63,20 @@ it('usa el mismo verde de favorito activo sobre imágenes de bandas y festivales
   const hero = readFileSync('src/components/FestivalEditionHero.css', 'utf8');
   expect(home).toContain('--af-follow-active-on-image: #84eed5');
   for (const css of [frame, home, hero]) {
-    expect(css).toMatch(/aria-pressed='true'\]\s*\{ color: var\(--af-follow-active-on-image/);
+    expect(css).toMatch(/aria-pressed='true'\]\s*\{\s*color: var\(--af-follow-active-on-image/);
     expect(css).not.toContain('#f3b39f');
   }
   expect(frame).toMatch(/\.af-band-quick-row \.af-band-quick-follow\[aria-pressed='true'\]\s*\{ color: var\(--af-accent/);
   expect(frame).not.toMatch(/\.af-catalog-artists \.af-band-quick-follow\[aria-pressed='true'\]/);
+});
+
+it('comparte el halo en las tarjetas y fichas de bandas sin reservar franjas sobre las fotos', () => {
+  const css = (name: string) => readFileSync(`src/components/${name}.css`, 'utf8');
+  const frame = css('BandDetailFrame');
+  expect(frame).toMatch(/^\.af-band-quick-card > button:is\(\.af-band-quick-follow, [^)]*\)\[aria-pressed='true'\]\s*\{[^}]*box-shadow: 0 0 16px rgba\(255, 0, 60,/m);
+  expect(css('LineupThumbnail')).not.toContain('padding-top: 54px');
+  expect(css('PersonalAgenda')).not.toMatch(/\.af-agenda-itinerary-day > h2\s*\{[^}]*background:/);
+  expect(css('AgendaSelection')).toMatch(/\.af-agenda-photo-grid \.af-agenda-photo-card\s*\{[^}]*padding: 0;/);
 });
 
 it('resuelve las fotos oficiales ligeras revisadas de Roadburn por actuación exacta', () => {
