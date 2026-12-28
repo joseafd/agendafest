@@ -92,7 +92,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
-  const [viewMode, setViewMode] = useState<ScheduleMode>('stages');
+  const [viewMode, setPreferredView] = useState<ScheduleMode>('stages');
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
@@ -109,6 +109,10 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     setSearchQuery('');
   };
   const [searchGlobal, setSearchGlobal] = useState<boolean>(false);
+  const setViewMode = (mode: ScheduleMode) => {
+    if (mode === 'stages') setSearchGlobal(false);
+    setPreferredView(mode);
+  };
   const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
   const [selectedAct, setSelectedAct] = useState<Act | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState<boolean>(false);
@@ -680,10 +684,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               onNow={handleScrollToCurrentTime}
               language={language}
             >
-              <ScheduleViews language={language} mode={searchGlobal ? 'hours' : viewMode} onChange={mode => {
-                if (mode === 'stages') setSearchGlobal(false);
-                setViewMode(mode);
-              }} />
+              <ScheduleViews language={language} mode={searchGlobal ? 'hours' : viewMode} onChange={setViewMode} />
             </SearchBar>
           </Header>
 
