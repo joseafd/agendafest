@@ -229,3 +229,28 @@ test('TikTok legacy cleanup deletes only the exact unlocked placeholder and is i
  const data={version:1,artists:[{id:'one',fields:{tiktokUrl:'124',genre:'Metal'},locked:[]},{id:'two',fields:{tiktokUrl:'124'},locked:['tiktokUrl']},{id:'three',fields:{tiktokUrl:'https://www.tiktok.com/@artist'},locked:[]},{id:'four',fields:{tiktokUrl:null},locked:[]}]};
  try{fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');assert.deepEqual(removeLegacyTikTok(file),{found:2,removed:0,eligible:1,protected:1});assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),data);assert.equal(removeLegacyTikTok(file,{apply:true}).removed,1);delete data.artists[0].fields.tiktokUrl;assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),data);assert.equal(removeLegacyTikTok(file,{apply:true}).removed,0);}finally{fs.unlinkSync(file);fs.rmdirSync(dir);}
 });
+
+test('Studio contrasta la cuenta exclusiva de una página anterior sin exigir Spotify ni modificar la ficha', async () => {
+  const prior = 'https://hellfest.fr/artiste/alpha';
+  const artist = { ...original, sources: [{ name: 'Alpha', url: prior }], fields: {}, locked: [], verifiedSpotify: undefined };
+  const entry = { name: 'ALPHA', url, profile: { instagramUrl: 'https://instagram.com/alpha' } };
+  const html = '<div class="artist__head"><h1 class="artist__title">Alpha</h1></div>' +
+    '<div class="artist__socials"><a href="https://instagram.com/Alpha">IG</a></div>';
+  async function review(record, artists = [entry], page = html) {
+    const report = await reviewIntakeIdentities({ lineupWatch: { artists } }, [record], {
+      getPage: async target => { assert.equal(target, prior); return require('../html-reader').load(page); },
+    });
+    return report.results[0];
+  }
+  const linked = await review(artist);
+  assert.equal(linked.status, 'verified-social');
+  assert.equal(linked.artistId, artist.id);
+  assert.equal(linked.evidence.prior, prior);
+  assert.equal(linked.evidence.witness, entry.profile.instagramUrl);
+  assert.deepEqual(artist.fields, {});
+  assert.equal((await review(artist, [entry, { ...entry, name: 'Beta' }])).status, 'review');
+  assert.equal((await review({ ...artist, locked: ['instagramUrl'] })).status, 'review');
+  assert.equal((await review(artist, [entry], html.replace('>Alpha<', '>Beta<'))).status, 'review');
+  assert.equal((await review(artist, [entry], html.replace('/Alpha"', '/other"'))).status, 'review');
+  assert.equal((await review({ ...artist, fields: { instagramUrl: 'https://instagram.com/other' } })).status, 'review');
+});

@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Bandas · revisión de las 65 coincidencias · 28 de diciembre de 2026
+
+[Auditoría individual](AUDITORIA_BANDAS_20261228.md). Se han añadido 12 referencias de Wacken mediante el guardado de Studio, sin cambiar otros datos. Explorar bandas pasa de 984 a 972 fichas y de 65 a 53 grupos pendientes. Las 12 referencias previas resuelven el favorito al mismo ID que la ficha de destino. Studio puede contrastar la cuenta exclusiva de una ficha oficial previa de Graspop o Hellfest dentro del límite de consultas existente. No se ha publicado. Siguiente revisión propuesta para Copenhell y las cinco coincidencias de Spotify sin acreditar. La prueba móvil sigue pendiente.
+
 ### Diagnóstico y propuesta de consolidación · 28 de diciembre de 2026
 
 Se ha actualizado la [hoja de ruta](HOJA_DE_RUTA.md) con la prueba móvil propuesta, la revisión de identidades, el cierre progresivo de Studio y los criterios visuales para la beta. La reconstrucción local de Explorar bandas arroja 65 grupos candidatos a revisión, 57 con referencias de Copenhell o Wacken. No se han modificado datos ni código. Pendiente comprobar la versión publicada en dispositivos físicos, empezando por el recorrido de Karmøygeddon en iPhone. No se ha iniciado otro bloque de implementación.

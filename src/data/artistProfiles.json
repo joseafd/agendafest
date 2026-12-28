@@ -1348,6 +1348,10 @@
         {
           "name": "BELPHEGOR",
           "url": "https://hellfest.fr/artiste/belphegor"
+        },
+        {
+          "name": "Belphegor",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/belphegor#artistdetail"
         }
       ],
       "locked": [],
@@ -2435,6 +2439,10 @@
         {
           "name": "CELESTIAL SANCTUARY",
           "url": "https://hellfest.fr/artiste/celestial-sanctuary"
+        },
+        {
+          "name": "Celestial Sanctuary",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail"
         }
       ],
       "locked": [],
@@ -2884,7 +2892,12 @@
       "scheduled": [
         "[\"legacy\",\"0nV7SiEIVtPLTSJ6NwWDGj\",\"creeper\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Creeper",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/creeper#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Creeper es una banda británica que fusiona elementos del horror punk, el glam rock y el goth rock. Formados en Southampton, han logrado destacar gracias a una propuesta visual y sonora sumamente teatral, inspirada en estéticas de los años ochenta y el cine de terror. Con álbumes que funcionan como narrativas conceptuales, el grupo invita a sus oyentes a un universo oscuro y fascinante. Su capacidad para combinar estribillos melódicos con una atmósfera inquietante ha hecho que se posicionen como una de las agrupaciones más distintivas y originales de la escena rock contemporánea.",
         "country": "Reino Unido",
@@ -4961,7 +4974,12 @@
       "scheduled": [
         "[\"legacy\",\"6bAM7jeIX4pI5lZ0QoSZjt\",\"faetooth\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Faetooth",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/faetooth#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Banda de Los Ángeles que combina doom metal, sludge y texturas de shoegaze. Define su propia propuesta como fairy doom.",
         "country": "EEUU",
@@ -6136,7 +6154,12 @@
       "scheduled": [
         "[\"legacy\",\"4sy5qWfwUwpGYBnCKnwfcW\",\"heaven shall burn\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Heaven Shall Burn",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Heaven Shall Burn es una banda alemana de metal extremo proveniente de Saalfeld, Alemania. Combinan la agresividad del metal con letras antirracistas y contra la injusticia social. Cuatro miembros de la banda son veganos y Straight Edge, siendo Alexander Dietz (guitarra) el único integrante de la banda que no ha adoptado estas ideas. Sin embargo, esto no parece ser motivo de discordia dentro de la misma. Su estilo musical es descrito como una mezcla de death metal melódico y metalcore.",
         "country": "Alemania",
@@ -7358,6 +7381,10 @@
         {
           "name": "KILLSWITCH ENGAGE",
           "url": "https://hellfest.fr/artiste/killswitch-engage"
+        },
+        {
+          "name": "Killswitch Engage",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/killswitch-engage#artistdetail"
         }
       ],
       "locked": [],
@@ -7942,7 +7969,12 @@
       "scheduled": [
         "[\"legacy\",\"165ZgPlLkK7bf5bDoFc6Sb\",\"limp bizkit\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Limp Bizkit",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/limp-bizkit#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Limp Bizkit es una banda estadounidense de nu metal y rap metal formada en la ciudad de Jacksonville, Florida, en 1994. Sus creadores son el líder y vocalista Fred Durst y el bajista Sam Rivers. Posteriormente se unirían el primo de Rivers John Otto como baterista, y el guitarrista Rob Waters, sustituido más tarde por Wes Borland. Un tiempo después se unió el exmiembro de House of Pain DJ Lethal, completando la formación. La banda ha vendido hasta la fecha más de 40 millones de copias en todo el mundo.",
         "country": "EEUU",
@@ -8761,6 +8793,10 @@
         {
           "name": "Metal Church",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Metal Church",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/metal-church#artistdetail"
         }
       ],
       "locked": [],
@@ -10227,7 +10263,12 @@
       "scheduled": [
         "[\"legacy\",\"1yfiDL3YUEJlQCgb5Pun6g\",\"primal fear\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Primal Fear",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Primal Fear es una banda alemana formada en 1997 por Ralf Scheepers y Mat Sinner. Desde sus inicios, se han consolidado como uno de los referentes indiscutibles del power metal y heavy metal tradicional. Su estilo se distingue por riffs potentes, una base rítmica sólida y la inconfundible voz aguda de Scheepers. A lo largo de su carrera, han lanzado numerosos álbumes que destacan por su sonido técnico y profesional, manteniendo siempre la esencia clásica del metal europeo. Son reconocidos por sus giras internacionales constantes y su contribución innegable al desarrollo del power metal moderno.",
         "country": "Alemania",
@@ -12132,7 +12173,12 @@
       "scheduled": [
         "[\"legacy\",\"6Wl6VXLasmiON3BDiha6e1\",\"tailgunner\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Tailgunner",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tailgunner#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Tailgunner es una banda de heavy metal originaria de Reino Unido. Inspirados por la clásica Nueva Ola del Heavy Metal Británico (NWOBHM), su propuesta musical destaca por guitarras gemelas veloces, agudos falsetes y temáticas bélicas e históricas.",
         "country": "Reino Unido",
@@ -12325,7 +12371,12 @@
       "scheduled": [
         "[\"legacy\",\"4DSNcg40nf6T3eNAObq1Lo\",\"the browning\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "The Browning",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-browning#artistdetail"
+        }
+      ],
       "fields": {
         "description": "The Browning is an estadounidense electronicore band formed in Kansas City, Missouri, in 2005. The band's musical style is characterized by an eclectic blending of electronicore, deathcore, and metalcore. The group currently consists of vocalist Jonny McBee, drummer Keenan Bivens, and bassist/guitarist Akeem Bivens. They are currently signed to FiXT. The band has released six studio albums and two EPs.",
         "country": "EEUU",
@@ -12986,6 +13037,10 @@
         {
           "name": "Towards The Sinister",
           "url": "https://www.graspop.be/en/bands/towards-the-sinister"
+        },
+        {
+          "name": "Towards The Sinister",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/towards-the-sinister#artistdetail"
         }
       ],
       "locked": [],
