@@ -5,7 +5,6 @@ import { Header } from './Header';
 import { SearchBar } from './SearchBar';
 import { HoursView } from './HoursView';
 import { StagesView } from './StagesView';
-import { FilterDrawer } from './FilterDrawer';
 import { BandDetailModal } from './BandDetailModal';
 import { NewsView } from './NewsView';
 import { LineupView } from './LineupView';
@@ -28,6 +27,9 @@ import {
   getConflictingActIds,
 } from '../services/scheduleConflicts';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
+
+// Fetch the drawer with the timetable so filters remain available after going offline.
+const FilterDrawer = React.lazy(() => import('./FilterDrawer').then(module => ({ default: module.FilterDrawer })));
 
 interface FestivalDashboardProps {
   editionId: string;
@@ -692,27 +694,31 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       )}
 
       {/* GLOBAL MODALS AND OVERLAYS */}
-      <FilterDrawer
-        isOpen={isFilterOpen}
-        onClose={() => setIsFilterOpen(false)}
-        onlyFavorites={onlyFavorites}
-        visibleStages={visibleStages}
-        stagesOrder={stagesOrder}
-        selectedCountries={selectedCountries}
-        selectedGenres={selectedGenres}
-        allCountries={allCountries}
-        allGenres={allGenres}
-        stagesConfig={edition.stages}
-        onSave={handleSaveFilters}
-        defaultStages={defaultStages}
-        onShare={handleShareFavorites}
-        onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
-        onClearFavorites={handleClearFavorites}
-        favoriteRemindersEnabled={favoriteRemindersEnabled}
-        notificationPermission={notificationPermission}
-        onToggleFavoriteReminders={handleToggleFavoriteReminders}
-        language={language}
-      />
+      {activeTab === 'agenda' && (
+        <React.Suspense fallback={null}>
+          <FilterDrawer
+            isOpen={isFilterOpen}
+            onClose={() => setIsFilterOpen(false)}
+            onlyFavorites={onlyFavorites}
+            visibleStages={visibleStages}
+            stagesOrder={stagesOrder}
+            selectedCountries={selectedCountries}
+            selectedGenres={selectedGenres}
+            allCountries={allCountries}
+            allGenres={allGenres}
+            stagesConfig={edition.stages}
+            onSave={handleSaveFilters}
+            defaultStages={defaultStages}
+            onShare={handleShareFavorites}
+            onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
+            onClearFavorites={handleClearFavorites}
+            favoriteRemindersEnabled={favoriteRemindersEnabled}
+            notificationPermission={notificationPermission}
+            onToggleFavoriteReminders={handleToggleFavoriteReminders}
+            language={language}
+          />
+        </React.Suspense>
+      )}
 
       <BandDetailModal
         act={selectedAct}
