@@ -1,3 +1,4 @@
+import { agendaLabels } from './AgendaAppearanceToggle';
 import { ScheduleViews, type ScheduleMode } from './ScheduleViews';
 import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
@@ -86,17 +87,13 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [days, edicionConfig]);
 
   // 1. App Navigation State
-  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup' | 'agenda-grid'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup'>('home');
   const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
   const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
-  const [viewMode, setViewMode] = useState<'hours' | 'stages'>('stages');
-  function showSchedule(mode: ScheduleMode) {
-    if (mode !== 'cards') setViewMode(mode);
-    setActiveTab(mode === 'cards' ? 'agenda-grid' : 'agenda');
-  }
+  const [viewMode, setViewMode] = useState<ScheduleMode>('stages');
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
@@ -170,7 +167,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const openAgendaFavs = storage.getString(`af_${editionId}_open_agenda_favs`);
     if (openAgendaFavs === 'true') {
       storage.remove(`af_${editionId}_open_agenda_favs`);
-      setActiveTab('agenda-grid');
+      setActiveTab('agenda');
       setOnlyFavorites(true);
     }
     const openMap = storage.getString(`af_${editionId}_open_map`);
@@ -568,6 +565,14 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [currentDay, days, searchQuery, searchGlobal, visibleStages, onlyFavorites, favorites, selectedCountries, selectedGenres]);
 
   const renderView = () => {
+    if (onlyFavorites && !filteredActs.length && !searchQuery.trim() &&
+        !currentDay?.acts.some(act => favorites.includes(act.id))) {
+      return <p className="af-selection-empty" role="status">{{
+        es: 'No tienes conciertos guardados para este día.',
+        en: 'You have no saved shows for this day.',
+        fr: 'Aucun concert enregistré pour ce jour.',
+      }[language]}</p>;
+    }
     if (viewMode === 'hours') {
       return (
         <HoursView
@@ -588,7 +593,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         />
       );
     } else {
-      const orderedVisibleStages = stagesOrder.filter((stage) => visibleStages.includes(stage));
+      const orderedVisibleStages = stagesOrder.filter(stage => visibleStages.includes(stage) &&
+        (!onlyFavorites || filteredActs.some(act => act.stage === stage && act.duration > 0)));
       return (
         <StagesView
           editionId={edicionConfig.edicionId}
@@ -623,7 +629,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             if (section === 'bandas') setActiveTab('lineup');
             else {
               setOnlyFavorites(false);
-              showSchedule('stages');
+              setViewMode('stages');
+              setActiveTab('agenda');
             }
             return true;
           }}
@@ -643,7 +650,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       )}
 
       {/* VIEW 7: FESTIVAL LINE-UP */}
-      {(activeTab === 'lineup' || activeTab === 'agenda-grid') && (
+      {activeTab === 'lineup' && (
         <LineupView
           days={days}
           stages={edition.stages}
@@ -656,10 +663,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           festivalName={edicionConfig.visibleName}
           editionId={edicionConfig.edicionId}
           language={language}
-          agendaMode={activeTab === 'agenda-grid'}
-          personal={onlyFavorites}
-          onChangePersonal={setOnlyFavorites}
-          onScheduleChange={showSchedule}
         />
       )}
 
@@ -684,8 +687,12 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               onNow={handleScrollToCurrentTime}
               language={language}
             >
-              <ScheduleViews language={language} mode={viewMode} onChange={showSchedule} />
+              <ScheduleViews language={language} mode={viewMode} onChange={setViewMode} />
             </SearchBar>
+            <div className="af-pillar-tabs af-agenda-edition-tabs">
+              <button type="button" aria-pressed={onlyFavorites} onClick={() => setOnlyFavorites(true)}>{agendaLabels[language].selected}</button>
+              <button type="button" aria-pressed={!onlyFavorites} onClick={() => setOnlyFavorites(false)}>{agendaLabels[language].complete}</button>
+            </div>
           </Header>
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>

@@ -39,7 +39,7 @@ it('permite filtrar Rock Imperium por dia sin atribuir escenarios', () => {
   fireEvent.click(panel.getByRole('button', { name: 'sábado, 3 de julio' }));
   expect(panel.getByRole('button', { name: /^Bruce Dickinson/i })).toBeTruthy();
   expect(panel.queryByRole('button', { name: /Evanescence/i })).toBeNull();
-  expect(within(panel.getByRole('navigation', { name: 'Escenario' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Todos']);
+  expect(panel.queryByRole('navigation', { name: 'Escenario' })).toBeNull();
 });
 
 it('mantiene selecciones distintas de un cartel compartido, sin enlaces horarios automaticos', () => {

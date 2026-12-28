@@ -107,7 +107,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
   const titleId = useId();
   const labels = bandListCopy[language];
   const [selected, setSelected] = useState<AnnouncedBand | null>(null);
-  const [localView, setLocalView] = useState(initialBandListView);
+  const [localView, setLocalView] = useState<BandListView>(() => programmeView ? { ...initialBandListView, layout: 'list' } : initialBandListView);
   const current = view ?? localView;
   const update = (next: Partial<BandListView>) => (onChangeView ?? setLocalView)({ ...current, ...next });
   const directory = useArtistDirectory(Boolean(editionId && artists?.length));
@@ -140,10 +140,10 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           <input type="search" aria-label={labels.search} placeholder={labels.search} value={current.query}
             onChange={event => update({ query: event.target.value, limit: pageSize })} />
         </label>
-        <div className="af-catalog-layout-switch">
+        {!programmeView && <div className="af-catalog-layout-switch">
           <button type="button" aria-label={labels.grid} aria-pressed={current.layout === 'grid'} onClick={() => update({ layout: 'grid' })}><LayoutGrid size={18} aria-hidden="true" /></button>
           <button type="button" aria-label={labels.list} aria-pressed={current.layout === 'list'} onClick={() => update({ layout: 'list' })}><List size={20} aria-hidden="true" /></button>
-        </div>
+        </div>}
       </div>
       {villageCount > 0 && <div className="af-catalog-areas af-catalog-layout-switch" role="group" aria-label={labels.area}>
         <button type="button" aria-pressed={!current.villageOnly} onClick={() => update({ villageOnly: false, limit: pageSize })}>{labels.all}</button>
@@ -172,7 +172,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
             <button type="button" aria-haspopup="dialog" aria-description={pending || undefined} onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} reviewPhoto={candidate?.thumbnailUrl} />}
               <span className="af-catalog-artist-name"><span><span className="af-catalog-artist-title">{name}</span>
-                {programmeView ? <small className="af-catalog-artist-area" data-pending="true">{agendaLabels[language].time}</small> : (day || grid) && <small className="af-catalog-artist-area" data-pending={!day || undefined} aria-hidden={!day || undefined}>{day ?? agendaLabels[language].day}</small>}
+                {!programmeView && (day || grid) && <small className="af-catalog-artist-area" data-pending={!day || undefined} aria-hidden={!day || undefined}>{day ?? agendaLabels[language].day}</small>}
                 {(stage || grid) && <small className="af-catalog-artist-area" data-pending={!stage || undefined} aria-hidden={!stage || undefined}>{stage ?? agendaLabels[language].stage}</small>}
                 {artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>
             </button>

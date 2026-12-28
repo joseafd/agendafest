@@ -34,7 +34,7 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   fireEvent.click(follow);
   expect(readAnnouncedAgenda()).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Día pendiente' }));
-  fireEvent.click(screen.getByRole('button', { name: /^Probe B.*Horario pendiente/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Probe B/ }));
   const detail = within(screen.getByRole('dialog', { name: 'Probe B' }));
   fireEvent.click(detail.getByRole('button', { name: /^Guardar en Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(2);

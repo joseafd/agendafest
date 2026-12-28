@@ -26,12 +26,10 @@ it('presenta fechas y escenarios oficiales en Agenda, deja horas pendientes y co
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
   expect(panel.queryByText('Programación por días')).toBeNull();
   expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
-  expect(panel.getByRole('button', { name: 'Cuadrícula' }).getAttribute('aria-pressed')).toBe('true');
+  expect(panel.queryByRole('button', { name: 'Cuadrícula' })).toBeNull();
+  expect(panel.getByRole('list').getAttribute('data-layout')).toBe('list');
   const card = panel.getByRole('button', { name: /Probe A.*Metal Dome/ });
-  expect([...card.querySelectorAll('small')].map(node => node.textContent)).toEqual(['Horario pendiente', 'Metal Dome']);
-  fireEvent.click(panel.getByRole('button', { name: 'Lista' }));
-  expect(panel.getByRole('button', { name: 'Lista' }).getAttribute('aria-pressed')).toBe('true');
-  fireEvent.click(panel.getByRole('button', { name: 'Cuadrícula' }));
+  expect([...card.querySelectorAll('small')].map(node => node.textContent)).toEqual(['Metal Dome']);
   expect(panel.getByText('1 banda aún sin día confirmado.')).toBeTruthy();
   expect(panel.getByRole('button', { name: /Probe A.*Metal Dome/ })).toBeTruthy();
   expect(panel.getByRole('button', { name: /Probe B.*Marquee/ })).toBeTruthy();
@@ -55,7 +53,7 @@ it('cambia de día, permite día sin escenario y mantiene todas las bandas en su
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   fireEvent.click(screen.getByRole('button', { name: 'viernes, 18 de junio' }));
   expect(screen.getByRole('button', { name: /^Probe C/ })).toBeTruthy();
-  expect(within(screen.getByRole('navigation', { name: 'Escenario' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Todos']);
+  expect(screen.queryByRole('navigation', { name: 'Escenario' })).toBeNull();
   expect(screen.queryByRole('button', { name: /Probe A/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
   expect(screen.getByRole('heading', { name: '4 bandas anunciadas' })).toBeTruthy();
@@ -66,7 +64,7 @@ it('conserva la agenda pendiente de festivales sin reparto', () => {
   render(preview(entry([artists[3]])));
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
-  expect(within(screen.getByRole('navigation', { name: 'Día' })).getAllByRole('button').map(button => button.textContent)).toEqual(['Día pendiente']);
+  expect(screen.queryByRole('navigation', { name: 'Día' })).toBeNull();
 });
 
 it('descarta asignaciones inválidas sin rechazar el cartel válido y conserva la última versión ante copias antiguas o falta de red', async () => {

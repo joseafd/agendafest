@@ -101,7 +101,7 @@ export const HoursView: React.FC<HoursViewProps> = ({
       <div className="responsive-content">
         {sortedHourKeys.map(hour => (
           <section key={hour}>
-            <h2>{hour}</h2>
+            {hour === pending && <h2>{hour}</h2>}
             {hourBlocks[hour].sort((a,b) => a.startMinutes - b.startMinutes).map(act => (
               <ScheduleAct key={act.id} act={act} language={language} favorite={favorites.includes(act.id)}
                 conflict={conflictActIds.has(act.id)} conflicts={conflicts} now={currentTimeMinutes}

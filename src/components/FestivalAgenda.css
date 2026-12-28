@@ -59,24 +59,35 @@
 .af-festival-agenda .lineup-day-tabs button[aria-pressed='true'] span { color: white; }
 .af-festival-agenda button:focus-visible { outline: 2px solid var(--agenda-accent); outline-offset: -2px; }
 .af-festival-agenda .lineup-header button:focus-visible { outline-color: var(--agenda-mint); }
-.af-festival-agenda .lineup-grid { width: min(100%, 1280px); }
-.af-festival-agenda .lineup-card-open {
-  color: var(--agenda-ink);
-  background: var(--agenda-surface);
-  overflow: hidden;
-}
-.af-festival-agenda .lineup-card-open .af-artist-card-media { border-radius: 0; }
-.af-festival-agenda .lineup-card-copy .lineup-card-stage { color: var(--agenda-ink); }
-.af-festival-agenda .lineup-card-copy strong,
-.af-festival-agenda .af-catalog-artist-title { font-weight: 800; font-size: clamp(.9rem, 2.3vw, 1.12rem); }
 /* Only cards inside a festival. The global library and agenda have separate layouts. */
-.af-edition-preview .af-agenda-selection-group { container-type: inline-size; }
-@container (max-width: 267px) {
-  .af-edition-preview .af-agenda-selection-list.af-agenda-photo-grid { grid-template-columns: 1fr; }
+.af-edition-preview .af-agenda-selection-list.af-agenda-photo-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 .af-edition-preview .af-agenda-photo-grid .af-agenda-photo-card.af-band-quick-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--af-border);
+  border-radius: 0;
+}
+.af-edition-preview .af-agenda-photo-grid .af-agenda-photo-card > div {
   padding: 0;
-  background: var(--af-surface);
+  grid-column: 2;
+  grid-row: 1 / 3;
+  overflow-wrap: anywhere;
+}
+.af-edition-preview .af-agenda-photo-card > :is(.af-agenda-photo-open, .af-artist-card-media) {
+  grid-row: 1 / 3;
+}
+.af-edition-preview .af-agenda-photo-card .af-artist-card-media { aspect-ratio: 1; border-radius: 8px; }
+.af-edition-preview .af-agenda-photo-grid li.af-agenda-photo-card.af-band-quick-card > :is(.af-agenda-remove, .af-band-quick-follow) {
+  position: static;
+  grid-column: 3;
 }
 :is(.lineup-card, .af-edition-preview li).af-band-quick-card >
 :is(.af-band-quick-follow, .af-agenda-compact, .af-agenda-remove, .lineup-favorite) {
@@ -100,11 +111,31 @@
   box-shadow: 0 0 16px rgba(255, 0, 60, .65);
 }
 /* Keep temporary review artwork clear of the controls and its attribution. */
-.af-edition-preview li.af-band-quick-card:has(> .af-spotify-review-credit) .af-artist-card-media img {
+.af-edition-preview li.af-catalog-artist-with-photo.af-band-quick-card:has(> .af-spotify-review-credit) .af-artist-card-media img {
   object-fit: contain;
   padding-top: 50px;
 }
 .af-festival-agenda .lineup-empty { color: #465563; }
+.af-programme .af-agenda-edition-tabs {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 4px 8px;
+  gap: 4px;
+}
+.af-programme .af-agenda-edition-tabs button {
+  min-height: 44px;
+  padding: 4px;
+  font-size: .82rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.af-programme .af-agenda-edition-tabs button[aria-pressed='true'] {
+  background: transparent;
+  color: var(--agenda-petrol);
+  border-bottom-color: var(--agenda-accent);
+}
 .af-schedule-tools {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -132,7 +163,6 @@
   gap: 4px;
   background: #eef6f5;
 }
-.lineup-sticky-shell .af-schedule-views { padding: 3px; border-bottom: 1px solid #c8dfdc; }
 .af-schedule-views button {
   display: grid;
   place-items: center;
@@ -152,14 +182,14 @@
   padding: 8px 10px 0;
   font-size: .82rem;
 }
-.af-festival-agenda.af-partial-programme .af-catalog-lineup {
-  padding: 6px 10px 12px;
+.af-edition-preview .af-edition-panel :is(.af-partial-programme, .af-programme-selection, .af-programme-selection .af-agenda-selection-group, .af-partial-programme .af-catalog-lineup) {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
 }
 .af-festival-agenda.af-partial-programme .af-catalog-lineup h2 { font-size: .92rem; color: #465563; }
 .af-festival-agenda.af-partial-programme .af-catalog-controls { margin-top: 6px; }
-.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li {
-  background: var(--agenda-surface);
-}
 .af-festival-agenda .af-catalog-artist-area { font-size: .82rem; }
 .af-edition-preview .af-agenda-edition-heading {
   padding: 15px 12px;
@@ -193,7 +223,15 @@
   border: 0; border-radius: 16px; cursor: pointer;
 }
 .af-hours, .af-timeline { flex: 1; overflow: auto; padding-bottom: 12px; }
-.af-hours .responsive-content { padding: 0 12px; }
+.af-hours .responsive-content { padding: 10px 12px; }
+.af-selection-empty { text-align: center; padding: 32px 16px; color: var(--agenda-ink); }
+.af-programme .af-hours .af-show {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  margin-bottom: 0;
+}
+.af-programme .af-hours .af-show[data-saved=false] { --show-bg: transparent; }
+.af-programme .af-hours .af-show[data-clash=true] { border-left: 4px solid #c45808; }
 .af-stage-pending { position: sticky; left: 0; width: min(100%, 800px); padding: 0 12px; }
 .af-stage-pending h2, .af-hours h2 { color: #075e64; font: 800 1rem var(--font-sans); margin: 18px 0 8px; }
 .af-show {

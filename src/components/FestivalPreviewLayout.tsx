@@ -119,13 +119,13 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
             <button type="button" aria-pressed={personal} onClick={() => setPersonal(true)}>{agendaText.selected}</button>
             <button type="button" aria-pressed={!personal} onClick={() => setPersonal(false)}>{agendaText.complete}</button>
           </div>
-          {personal ? <section aria-label={agendaText.selected}>
+          {personal ? <section className="af-programme-selection" aria-label={agendaText.selected}>
             <AgendaStorageNotice language={language} />
             {resolvedAgenda.length ? <AgendaSelectionList festivalCards items={resolvedAgenda} language={language} appearances={appearances} /> : <p>{agendaText.empty}</p>}
           </section> : hasArtists && announcedLineup?.artists
             ? <>{!programme && <p className="af-edition-subtitle">{text.pending}</p>}<PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} /></>
             : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>
-              <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
+              <AnnouncedBandList programmeView {...announcedLineup} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
             </section>}
         </>;
       }

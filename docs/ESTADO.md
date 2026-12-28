@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Horarios · Cronología y Lista · 28 de diciembre de 2026
+
+- Se retira la vista de tarjetas de Horarios. Con horas publicadas, Cronología abre por defecto y Lista muestra filas con la hora exacta. Ambas permiten alternar Mi selección y Horarios completos. El acceso a conciertos guardados abre Cronología y se ocultan escenarios vacíos de la selección. Sin horas, se usa lista con los filtros que permiten elegir. Bandas y Mi agenda general conservan su diseño.
+- Compilación y 67 pruebas dirigidas correctas. Comprobado en Chrome a 320 px con Karmøygeddon y Resurrection Fest 2027, incluida la selección vacía. Consultar CI de develop antes de promover. Producción sin cambios.
+
 ### Festivales · tarjetas de bandas · 28 de diciembre de 2026
 
 - Dentro de cada festival, Bandas y las tarjetas de Horarios (incluida Mi selección) comparten foto sin franja superior, calendario a la izquierda y corazón a la derecha. Ambos muestran un halo rojo al activarse y funcionan de forma independiente. Se conserva la atribución de fotos en revisión. Sin cambios en los apartados generales Mis bandas y Mi agenda.

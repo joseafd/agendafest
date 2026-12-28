@@ -106,7 +106,7 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   expect(preview.container.querySelectorAll('.schedule-heading .lineup-header button')).toHaveLength(2);
   expect(screen.queryByRole('button', { name: /cambiar idioma|instalación y ayuda|compartir favoritos/i })).toBeNull();
   const mode = (name: string) => screen.getByRole('button', { name });
-  for (const name of ['Cronología', 'Lista', 'Tarjetas']) {
+  for (const name of ['Cronología', 'Lista']) {
     expect(mode(name).textContent).toBe('');
     expect(mode(name).querySelector('svg')).toBeTruthy();
     expect(mode(name).title).toBe(name);
@@ -114,9 +114,18 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   expect(mode('Cronología').getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(mode('Lista'));
   expect(mode('Lista').getAttribute('aria-pressed')).toBe('true');
-  fireEvent.click(mode('Tarjetas'));
-  expect(mode('Tarjetas').getAttribute('aria-pressed')).toBe('true');
-  expect(preview.container.querySelector('.af-festival-agenda .lineup-grid')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Tarjetas' })).toBeNull();
+  expect(preview.container.querySelector('.af-hours')).toBeTruthy();
+  const dayButtons = preview.container.querySelectorAll<HTMLButtonElement>('.lineup-day-tabs button');
+  fireEvent.click(dayButtons[1]);
+  fireEvent.click(mode('Mi selección'));
+  expect(screen.getByText('No tienes conciertos guardados para este día.')).toBeTruthy();
+  fireEvent.click(dayButtons[0]);
+  fireEvent.click(mode('Cronología'));
+  expect(mode('Mi selección').getAttribute('aria-pressed')).toBe('true');
+  expect(preview.container.querySelector('.af-timeline')).toBeTruthy();
+  fireEvent.click(mode('Horarios completos'));
+  expect(mode('Horarios completos').getAttribute('aria-pressed')).toBe('true');
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual([saved]);
 });
 

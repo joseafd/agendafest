@@ -199,6 +199,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 61. **Ediciones anunciadas en la app** - *27 de diciembre de 2026.* Mostrar fichas revisadas desde el anuncio inicial, aunque todavía falten fechas, cartel u horarios. Conservar la identidad de la edición y su seguimiento al completar el programa.
 
+62. **Horarios sin vista de tarjetas** - *28 de diciembre de 2026.* En Festivales, reservar la cuadrícula para Bandas. Con horas publicadas, abrir Cronología con fotos y ofrecer Lista como única alternativa mediante iconos. Mantener Mi selección y Horarios completos en ambas vistas. Si aún faltan las horas, mostrar solo la lista con los datos confirmados y los filtros disponibles. Esta decisión sustituye la presentación en tarjetas de las decisiones 43 y 46 solo dentro de Horarios. Mi agenda general conserva su diseño.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
