@@ -55,7 +55,7 @@ it('cambia de día, permite día sin escenario y mantiene todas las bandas en su
   expect(screen.getByRole('button', { name: /^Probe C/ })).toBeTruthy();
   expect(screen.queryByRole('navigation', { name: 'Escenario' })).toBeNull();
   expect(screen.queryByRole('button', { name: /Probe A/ })).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(screen.getByRole('heading', { name: '4 bandas anunciadas' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Probe D' })).toBeTruthy();
 });
@@ -90,7 +90,7 @@ it('descarta asignaciones inválidas sin rechazar el cartel válido y conserva l
 
 it('muestra la fecha confirmada en Mis bandas sin guardar una actuación con horas', async () => {
   const view = render(preview(entry()));
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Seguir banda: Probe A' }));
   view.unmount();
   render(<GlobalHome editions={[catalogEdition(entry())]} catalog={[entry()]} language="es" onSelectEdition={vi.fn()} onChangeLanguage={vi.fn()} />);

@@ -165,7 +165,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   const openProgramme = (edId: string, destination: FestivalHomeDestination) => {
     if (destination === 'agenda') {
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
-      storage.setString(`af_${edId}_only_favorites`, 'true');
     }
     selectEdition(edId);
   };
@@ -233,7 +232,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
     if (editionsWithFavs.length === 1) {
       const edId = editionsWithFavs[0].config.edicionId;
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
-      storage.setString(`af_${edId}_only_favorites`, 'true');
       selectEdition(edId);
     } else if (editionsWithFavs.length > 1) {
       setActiveSelectorModal('agenda');
@@ -255,7 +253,6 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
 
     if (action === 'agenda') {
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
-      storage.setString(`af_${edId}_only_favorites`, 'true');
     } else if (action === 'map') {
       storage.setString(`af_${edId}_open_map`, 'true');
     } else if (action === 'news') {

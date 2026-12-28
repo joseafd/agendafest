@@ -17,7 +17,7 @@ import type { FestivalEdition } from '../../src/data/festivalData';
 import { AppShell } from '../../src/components/AppShell';
 import type { Language } from '../../src/utils/translations';
 
-const sections = ['Cartel', 'Bandas', 'Horarios', 'Novedades', 'Recinto', 'Histórico'];
+const sections = ['Cartel', 'Line Up', 'Horarios', 'Novedades', 'Recinto', 'Histórico'];
 const earlier: FestivalEdition = { ...resurrection2027, config: {
   ...resurrection2027.config, year: 2026, edicionId: 'resurrection-fest-2026',
   startDate: '2026-07-01', endDate: '2026-07-04',
@@ -95,9 +95,10 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   const saved = day.acts[0].id;
   const key = `af_${view.config.edicionId}_favorites`;
   localStorage.setItem(key, JSON.stringify([saved]));
+  localStorage.setItem(`af_${view.config.edicionId}_only_favorites`, 'true');
   const preview = render(<FestivalDashboard editionId={view.config.edicionId} edition={view} language="es"
     onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(preview.container.querySelector('.lineup-sticky-shell')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: /volver al inicio/i }));
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
@@ -117,15 +118,13 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   expect(screen.queryByRole('button', { name: 'Tarjetas' })).toBeNull();
   expect(preview.container.querySelector('.af-hours')).toBeTruthy();
   const dayButtons = preview.container.querySelectorAll<HTMLButtonElement>('.lineup-day-tabs button');
-  fireEvent.click(dayButtons[1]);
-  fireEvent.click(mode('Mi selección'));
-  expect(screen.getByText('No tienes conciertos guardados para este día.')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /Mi selección|Horarios completos/ })).toBeNull();
   fireEvent.click(dayButtons[0]);
-  fireEvent.click(mode('Cronología'));
-  expect(mode('Mi selección').getAttribute('aria-pressed')).toBe('true');
-  expect(preview.container.querySelector('.af-timeline')).toBeTruthy();
-  fireEvent.click(mode('Horarios completos'));
-  expect(mode('Horarios completos').getAttribute('aria-pressed')).toBe('true');
+  for (const name of ['Lista', 'Cronología']) {
+    fireEvent.click(mode(name));
+    expect(preview.container.querySelector('.af-show[data-saved="true"]')).toBeTruthy();
+    expect(preview.container.querySelector('.af-show[data-saved="false"]')).toBeTruthy();
+  }
   expect(JSON.parse(localStorage.getItem(key)!)).toEqual([saved]);
 });
 
@@ -176,7 +175,7 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(within(screen.getByRole('dialog')).queryByRole('link')).toBeNull();
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Volver al cartel' }));
 
-    fireEvent.click(nav.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(nav.getByRole('button', { name: 'Line Up' }));
     const title = isResu ? '72 bandas anunciadas' : '1 banda anunciada';
     const region = await screen.findByRole('region', { name: title });
     const bands = within(region);
@@ -192,9 +191,8 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     fireEvent.click(nav.getByRole('button', { name: 'Horarios' }));
     const agenda = within(screen.getByRole('region', { name: 'Programación por días' }));
     expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
-    expect(screen.getByText('Todavía no tienes actuaciones guardadas en esta edición.')).toBeTruthy();
-    fireEvent.click(nav.getByRole('button', { name: 'Bandas' }));
+    expect(screen.queryByRole('button', { name: /Mi selección|Horarios completos/ })).toBeNull();
+    fireEvent.click(nav.getByRole('button', { name: 'Line Up' }));
     expect(within(screen.getByRole('region', { name: title })).getByRole('list').getAttribute('data-layout')).toBe('list');
     expect(within(screen.getByRole('region', { name: title })).getAllByRole('listitem')).toHaveLength(1);
     fireEvent.click(nav.getByRole('button', { name: 'Novedades' }));

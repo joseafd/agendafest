@@ -79,14 +79,14 @@ export const LineupView: React.FC<LineupViewProps> = ({
   };
 
   return (
-    <div ref={scrollContainerRef} className="app-container animate-fade-in lineup-view">
+    <div ref={scrollContainerRef} className="app-container animate-fade-in lineup-view af-festival-agenda">
       <div className="lineup-sticky-shell">
         <header className="lineup-header">
           <button onClick={onBackToHome} aria-label="Volver al inicio" className="lineup-back btn-interactive">
             <ArrowLeft size={20} />
           </button>
           <div className="lineup-heading">
-            <h1>LINE-UP</h1>
+            <h1>Line Up</h1>
             <span>{festivalName}</span>
           </div>
           <div className="lineup-header-spacer" />

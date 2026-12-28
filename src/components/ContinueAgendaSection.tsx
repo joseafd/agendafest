@@ -177,9 +177,8 @@ export const ContinueAgendaSection: React.FC<ContinueAgendaSectionProps> = ({
   const handleContinueClick = () => {
     if (primaryAgenda) {
       const edId = primaryAgenda.edition.config.edicionId;
-      // Pre-set persistent navigation state to load Agenda with favorites.
+      // Open the full schedule with saved acts highlighted.
       storage.setString(`af_${edId}_open_agenda_favs`, 'true');
-      storage.setString(`af_${edId}_only_favorites`, 'true');
       onSelectEdition(edId);
     }
   };

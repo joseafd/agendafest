@@ -39,7 +39,7 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   fireEvent.click(detail.getByRole('button', { name: /^Guardar en Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(2);
   fireEvent.keyDown(document, { key: 'Escape' });
-  fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
+  fireEvent.click(screen.getByRole('button', { name: 'jueves, 17 de junio' }));
   const heart = await screen.findByRole('button', { name: 'Seguir banda: Probe A' });
   expect(heart.getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(heart);
@@ -63,38 +63,37 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   expect(screen.queryByText('Probe B')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Todos los días' }));
   expect(screen.getByText('Probe B')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Abrir mi selección en Horarios' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Ver horarios del festival' }));
   expect(open).toHaveBeenCalledWith(entry.id);
   fireEvent.click(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(1);
   global.unmount();
   storage.setString(`af_${entry.id}_open_agenda_favs`, 'true');
   render(preview());
-  expect(screen.getByRole('button', { name: 'Mi selección' }).getAttribute('aria-pressed')).toBe('true');
-  expect(screen.getByText('Probe A')).toBeTruthy();
-  expect(screen.getByText('Probe A').closest('.af-agenda-photo-grid')).toBeTruthy();
-  const photoCard = screen.getByRole('button', { name: 'Probe A' });
-  expect(photoCard.querySelector('.af-artist-card-media')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Probe A' }));
+  expect(screen.queryByRole('button', { name: /Mi selección|Horarios completos/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe A/ }).getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByRole('button', { name: /^Probe A/ }));
   expect(screen.getByRole('dialog', { name: 'Probe A' })).toBeTruthy();
   fireEvent.keyDown(screen.getByRole('dialog', { name: 'Probe A' }), { key: 'Escape' });
   expect(screen.queryByText('Probe B')).toBeNull();
   expect(localStorage.getItem(followedBandsKey)).not.toBeNull();
 });
 
-it('reutiliza una fotografía admitida de la fuente oficial en Mi selección', async () => {
+it('reutiliza una fotografía admitida de la fuente oficial en Line Up', async () => {
   const artist = { name: 'Probe Photo', url: 'https://copenhell.dk/artist/probe-photo/', profile: { imageUrl: 'https://copenhell.dk/wp-content/uploads/2026/11/probe-photo.jpg' } };
   const fixture: CatalogEntry = { ...base, id: 'copenhell-2027', festivalId: 'copenhell', lineupWatch: { artists: [artist], updates: [] } };
   toggleAgendaAppearance({ ...artist, editionId: fixture.id, festival: 'Copenhell' });
   storage.setString(`af_${fixture.id}_open_agenda_favs`, 'true');
   render(<CatalogFestivalPreview entry={fixture} config={catalogEdition(fixture).config} language="es" onBack={vi.fn()} />);
+  expect(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe Photo/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   const card = screen.getByRole('button', { name: 'Probe Photo' });
   await waitFor(() => expect(card.querySelector('img')?.getAttribute('src')).toBe(artist.profile.imageUrl));
 });
 
 it('permite guardar desde el catálogo global de bandas', async () => {
   const view = render(preview());
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Seguir banda: Probe A' }));
   view.unmount();
   render(<GlobalHome editions={[edition]} catalog={[entry]} language="es" onSelectEdition={vi.fn()} onChangeLanguage={vi.fn()} />);

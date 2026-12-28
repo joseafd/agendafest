@@ -201,6 +201,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 62. **Horarios sin vista de tarjetas** - *28 de diciembre de 2026.* En Festivales, reservar la cuadrícula para Bandas. Con horas publicadas, abrir Cronología con fotos y ofrecer Lista como única alternativa mediante iconos. Mantener Mi selección y Horarios completos en ambas vistas. Si aún faltan las horas, mostrar solo la lista con los datos confirmados y los filtros disponibles. Esta decisión sustituye la presentación en tarjetas de las decisiones 43 y 46 solo dentro de Horarios. Mi agenda general conserva su diseño.
 
+63. **Line Up y programa completo** - *28 de diciembre de 2026.* Dentro de Festivales, llamar Line Up al apartado de artistas y usar la paleta clara y verde de la app. Mantener Bandas en la navegación general. En Horarios, tanto Cronología como Lista muestran conjuntamente todas las actuaciones del día y destacan las guardadas, sin selector personal ni filtro de solo favoritos. También se aplica al acceso desde Mi agenda y a los programas pendientes. Sustituye la alternancia prevista en la decisión 62.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

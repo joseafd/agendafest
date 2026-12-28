@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Festivales · Line Up y Horarios sin selector personal · 28 de diciembre de 2026
+
+- Line Up sustituye a Bandas solo dentro del festival. La vista con horarios usa cabecera verde, tarjetas claras y filtros verdes. Conserva los halos de calendario y corazón. Horarios destaca los conciertos guardados entre los demás, tanto desde el festival como desde Mi agenda. Se retiran el selector y el filtro de solo favoritos. Las selecciones guardadas se conservan.
+- Probado en Chrome a 320 px en Karmøygeddon y Resurrection Fest 2027, con y sin horas confirmadas. Compilación y 80 pruebas dirigidas correctas. Comprobar la verificación integral de develop antes de promover. Producción sin cambios.
+
 ### Horarios · Cronología y Lista · 28 de diciembre de 2026
 
 - Se retira la vista de tarjetas de Horarios. Con horas publicadas, Cronología abre por defecto y Lista muestra filas con la hora exacta. Ambas permiten alternar Mi selección y Horarios completos. El acceso a conciertos guardados abre Cronología y se ocultan escenarios vacíos de la selección. Sin horas, se usa lista con los filtros que permiten elegir. Bandas y Mi agenda general conservan su diseño.

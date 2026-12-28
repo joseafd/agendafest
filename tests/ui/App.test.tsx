@@ -61,11 +61,11 @@ describe('Carga progresiva de AgendaFest', () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole('button', { name: 'Abrir Hellfest 2027' }));
-    await user.click(await screen.findByRole('button', { name: 'Bandas' }));
+    await user.click(await screen.findByRole('button', { name: 'Line Up' }));
     expect(await screen.findByText('No se ha podido cargar el cartel de bandas.')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Volver a intentar' }));
     expect(await screen.findByRole('button', { name: 'Artista de prueba' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Bandas' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Line Up' }).getAttribute('aria-pressed')).toBe('true');
     expect(request).toHaveBeenCalledTimes(2);
   });
 
@@ -112,7 +112,7 @@ describe('Carga progresiva de AgendaFest', () => {
     await user.click(within(poster).getByRole('button', { name: 'Volver al cartel' }));
     await user.click(screen.getByRole('button', { name: 'Horarios' }));
     expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Bandas' }));
+    await user.click(screen.getByRole('button', { name: 'Line Up' }));
     expect(await screen.findByRole('heading', { name: '72 bandas anunciadas' })).toBeTruthy();
     expect(screen.getAllByRole('listitem')).toHaveLength(40);
     await user.click(screen.getByRole('button', { name: 'Ver más bandas' }));

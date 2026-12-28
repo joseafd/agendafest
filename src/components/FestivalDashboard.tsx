@@ -1,4 +1,3 @@
-import { agendaLabels } from './AgendaAppearanceToggle';
 import { ScheduleViews, type ScheduleMode } from './ScheduleViews';
 import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
@@ -97,7 +96,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
-  const [onlyFavorites, setOnlyFavorites] = useLocalStorage<boolean>(`af_${editionId}_only_favorites`, false);
   const [selectedCountries, setSelectedCountries] = useLocalStorage<string[]>(`af_${editionId}_selected_countries`, []);
   const [selectedGenres, setSelectedGenres] = useLocalStorage<string[]>(`af_${editionId}_selected_genres`, []);
   const [favoriteRemindersEnabled, setFavoriteRemindersEnabled] = useLocalStorage<boolean>('af_favorite_reminders_enabled', false);
@@ -168,7 +166,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     if (openAgendaFavs === 'true') {
       storage.remove(`af_${editionId}_open_agenda_favs`);
       setActiveTab('agenda');
-      setOnlyFavorites(true);
     }
     const openMap = storage.getString(`af_${editionId}_open_map`);
     if (openMap === 'true') {
@@ -184,7 +181,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       storage.remove(`af_${editionId}_open_lineup`);
       setActiveTab('lineup');
     }
-  }, [editionId, setOnlyFavorites]);
+  }, [editionId]);
 
   // 5b. Visitor Counter fetcher (CounterAPI.dev) & Title Updater
   useEffect(() => {
@@ -489,13 +486,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   };
 
   const handleSaveFilters = (
-    newOnlyFavorites: boolean,
     newVisibleStages: string[],
     newStagesOrder: string[],
     newSelectedCountries: string[],
     newSelectedGenres: string[]
   ) => {
-    setOnlyFavorites(newOnlyFavorites);
     setVisibleStages(newVisibleStages);
     setStagesOrder(newStagesOrder);
     setSelectedCountries(newSelectedCountries);
@@ -506,8 +501,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const isStagesModified = 
       visibleStages.length !== defaultStages.length ||
       stagesOrder.some((s, idx) => s !== defaultStages[idx]);
-    return onlyFavorites || isStagesModified || selectedCountries.length > 0 || selectedGenres.length > 0;
-  }, [onlyFavorites, visibleStages, stagesOrder, selectedCountries, selectedGenres, defaultStages]);
+    return isStagesModified || selectedCountries.length > 0 || selectedGenres.length > 0;
+  }, [visibleStages, stagesOrder, selectedCountries, selectedGenres, defaultStages]);
 
   const allCountries = useMemo(() => {
     const countries = new Set<string>();
@@ -552,7 +547,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         (act.bio?.genre?.toLowerCase().includes(query));
       
       const matchStage = visibleStages.includes(act.stage);
-      const matchFavorite = !onlyFavorites || favorites.includes(act.id);
       
       const matchCountry = selectedCountries.length === 0 || 
         (act.bio?.country && selectedCountries.includes(act.bio.country.trim()));
@@ -560,19 +554,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       const matchGenre = selectedGenres.length === 0 || 
         (act.bio?.genre && selectedGenres.includes(act.bio.genre.trim()));
 
-      return matchSearch && matchStage && matchFavorite && matchCountry && matchGenre;
+      return matchSearch && matchStage && matchCountry && matchGenre;
     });
-  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, onlyFavorites, favorites, selectedCountries, selectedGenres]);
+  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, selectedCountries, selectedGenres]);
 
   const renderView = () => {
-    if (onlyFavorites && !filteredActs.length && !searchQuery.trim() &&
-        !currentDay?.acts.some(act => favorites.includes(act.id))) {
-      return <p className="af-selection-empty" role="status">{{
-        es: 'No tienes conciertos guardados para este día.',
-        en: 'You have no saved shows for this day.',
-        fr: 'Aucun concert enregistré pour ce jour.',
-      }[language]}</p>;
-    }
     if (viewMode === 'hours') {
       return (
         <HoursView
@@ -593,8 +579,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         />
       );
     } else {
-      const orderedVisibleStages = stagesOrder.filter(stage => visibleStages.includes(stage) &&
-        (!onlyFavorites || filteredActs.some(act => act.stage === stage && act.duration > 0)));
+      const orderedVisibleStages = stagesOrder.filter(stage => visibleStages.includes(stage));
       return (
         <StagesView
           editionId={edicionConfig.edicionId}
@@ -628,7 +613,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             if (!days.length) return false;
             if (section === 'bandas') setActiveTab('lineup');
             else {
-              setOnlyFavorites(false);
               setViewMode('stages');
               setActiveTab('agenda');
             }
@@ -689,10 +673,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             >
               <ScheduleViews language={language} mode={viewMode} onChange={setViewMode} />
             </SearchBar>
-            <div className="af-pillar-tabs af-agenda-edition-tabs">
-              <button type="button" aria-pressed={onlyFavorites} onClick={() => setOnlyFavorites(true)}>{agendaLabels[language].selected}</button>
-              <button type="button" aria-pressed={!onlyFavorites} onClick={() => setOnlyFavorites(false)}>{agendaLabels[language].complete}</button>
-            </div>
           </Header>
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
@@ -708,7 +688,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           <FilterDrawer
             isOpen={isFilterOpen}
             onClose={() => setIsFilterOpen(false)}
-            onlyFavorites={onlyFavorites}
             visibleStages={visibleStages}
             stagesOrder={stagesOrder}
             selectedCountries={selectedCountries}

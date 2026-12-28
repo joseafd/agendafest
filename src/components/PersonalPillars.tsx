@@ -26,9 +26,9 @@ const copy = {
 };
 const emptyCatalog: readonly CatalogEntry[] = [];
 const agendaViewCopy = {
-  es: { back: 'Volver a Mi agenda', allDays: 'Todos los días', open: 'Abrir mi selección en Horarios', one: 'actuación guardada', dateOverlap: 'Festivales con fechas coincidentes', unknownDates: 'Edición no disponible', noShowsDay: 'No hay actuaciones guardadas para este día.' },
-  en: { back: 'Back to My schedule', allDays: 'All days', open: 'Open my selection in Schedule', one: 'saved show', dateOverlap: 'Festivals with overlapping dates', unknownDates: 'Edition unavailable', noShowsDay: 'No saved shows for this day.' },
-  fr: { back: 'Retour à Mon agenda', allDays: 'Tous les jours', open: 'Ouvrir ma sélection dans Horaires', one: 'concert enregistré', dateOverlap: 'Festivals aux dates qui se chevauchent', unknownDates: 'Édition indisponible', noShowsDay: 'Aucun concert enregistré pour ce jour.' },
+  es: { back: 'Volver a Mi agenda', allDays: 'Todos los días', open: 'Ver horarios del festival', one: 'actuación guardada', dateOverlap: 'Festivales con fechas coincidentes', unknownDates: 'Edición no disponible', noShowsDay: 'No hay actuaciones guardadas para este día.' },
+  en: { back: 'Back to My schedule', allDays: 'All days', open: 'View festival schedule', one: 'saved show', dateOverlap: 'Festivals with overlapping dates', unknownDates: 'Edition unavailable', noShowsDay: 'No saved shows for this day.' },
+  fr: { back: 'Retour à Mon agenda', allDays: 'Tous les jours', open: 'Voir les horaires du festival', one: 'concert enregistré', dateOverlap: 'Festivals aux dates qui se chevauchent', unknownDates: 'Édition indisponible', noShowsDay: 'Aucun concert enregistré pour ce jour.' },
 };
 
 function agendaEditionName(edition: FestivalEdition) {
