@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Horarios en móvil · 28 de diciembre de 2026
+
+En desarrollo, Cronología deja de estirar las filas según el número de escenarios. Cada fila ocupa 150 px en vertical en móvil y 142 px en horizontal desde 640 px de ancho y hasta 540 px de alto. En ese formato se agrupan título, controles y días en una línea. Se conservan las fotos y la escala de minutos. Pasaron las tres pruebas de StagesView. El navegador no pudo abrir el servidor local. Pendiente comprobar visualmente en iPhone con Karmøygeddon, incluyendo nombres largos, solapes y búsqueda al girar. Sin publicar.
+
 ### Prueba de Horarios y Calendario · 28 de diciembre de 2026
 
 Producción `c722d4f`, Karmøygeddon 2027, navegador de escritorio con ventana simulada de 440 × 956 y 956 × 440. En Line Up, seguir a Sylosis dejó la actuación sin marcar. Al añadir Sylosis y Fury, cancelar, sustituir y mantener ambas dieron el resultado previsto. Cronología, Lista y Mi agenda indicaron 5 minutos de solape. Tras recargar persistieron ambas actuaciones y el favorito. Se revirtieron las selecciones de prueba. El .ics descargado desde Filtros contiene los dos conciertos del 29 de abril a las 22:05 y 23:05 de Oslo con sendos avisos de 15 minutos.
