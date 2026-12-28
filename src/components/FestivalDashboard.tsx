@@ -44,7 +44,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   edition,
   onBackToSelector,
   language,
-  onChangeLanguage,
   editions,
   onOpenEdition,
 }) => {
@@ -577,6 +576,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           showGlobalDayBadge={searchGlobal && searchQuery.trim() !== ''}
           currentTimeMinutes={currentFestivalMinutes}
           shouldShowLive={shouldShowLive}
+          language={language}
+          conflicts={favoriteConflicts}
           conflictActIds={conflictActIds}
           dayStartHour={edicionConfig.dayStartHour}
           editionStages={edition.stages}
@@ -595,6 +596,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           onSelectAct={handleSelectAct}
           currentTimeMinutes={currentFestivalMinutes}
           shouldShowLive={shouldShowLive}
+          language={language}
+          conflicts={favoriteConflicts}
           conflictActIds={conflictActIds}
           dayStartHour={edicionConfig.dayStartHour}
           dayEndHour={edicionConfig.dayEndHour}
@@ -659,7 +662,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
       {/* VIEW 4: AGENDA (SCHEDULER) */}
       {activeTab === 'agenda' && (
-        <div className="app-container">
+        <div className="app-container af-festival-agenda af-programme">
           <Header
             days={days}
             selectedDayId={selectedDayId}
@@ -667,13 +670,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onOpenFilters={() => setIsFilterOpen(true)}
             hasActiveFilters={hasActiveFilters}
             onGoHome={() => setActiveTab('home')}
-            onShare={handleShareFavorites}
-            onOpenPwaGuide={() => setIsPwaModalOpen(true)}
             festivalName={edicionConfig.visibleName}
-            location={edicionConfig.location}
-            year={edicionConfig.year}
             language={language}
-            onChangeLanguage={onChangeLanguage}
           />
 
           <SearchBar
@@ -681,6 +679,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onSearchChange={setSearchQuery}
             searchGlobal={searchGlobal}
             onSearchGlobalToggle={setSearchGlobal}
+            onNow={handleScrollToCurrentTime}
             language={language}
           />
           <ScheduleViews language={language} mode={viewMode} onChange={showSchedule} />
@@ -689,45 +688,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             {renderView()}
           </main>
 
-          {/* Floating Action Button: Go to Current Time */}
-          <button
-            onClick={handleScrollToCurrentTime}
-            style={{
-              position: 'absolute',
-              bottom: viewMode === 'stages' ? '48px' : '16px',
-              right: '24px',
-              zIndex: 90,
-              background: 'rgba(15, 17, 24, 0.9)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              border: '1px solid rgba(255, 42, 133, 0.6)',
-              color: '#ffffff',
-              borderRadius: '24px',
-              padding: '10px 16px',
-              fontSize: '0.80rem',
-              fontWeight: '800',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 4px 16px rgba(255, 42, 133, 0.25)',
-              transition: 'transform 0.1s, background-color 0.2s',
-            }}
-            className="btn-interactive"
-          >
-            <span
-              style={{
-                display: 'inline-block',
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                background: '#ff2a85',
-                boxShadow: '0 0 8px #ff2a85',
-                animation: 'pulseYellow 1.5s infinite ease-in-out',
-              }}
-            />
-            {language === 'en' ? 'NOW' : language === 'fr' ? 'MAINTENANT' : 'AHORA'}
-          </button>
         </div>
       )}
 
@@ -745,6 +705,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         stagesConfig={edition.stages}
         onSave={handleSaveFilters}
         defaultStages={defaultStages}
+        onShare={handleShareFavorites}
+        onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
         onClearFavorites={handleClearFavorites}
         favoriteRemindersEnabled={favoriteRemindersEnabled}
         notificationPermission={notificationPermission}

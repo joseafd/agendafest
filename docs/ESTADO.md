@@ -4,7 +4,13 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (27 de diciembre de 2026)
+## Resumen vigente para reanudar (28 de diciembre de 2026)
+
+### Presentación de Horarios · 28 de diciembre de 2026
+
+Cronología y Lista usan la cabecera y la paleta clara de Tarjetas. La cabecera conserva volver y filtros. Idioma se gestiona desde la navegación general. Compartir favoritos y ayuda siguen como texto en el panel de filtros. Ahora se sitúa junto a la búsqueda. Las actuaciones guardadas muestran el calendario marcado sobre verde. Los solapes entre actuaciones seleccionadas muestran minutos, tramo ámbar en Cronología y la otra banda en Lista. Los conciertos sin duración válida se muestran aparte en ambas vistas, sin modificar los datos originales.
+
+27 pruebas dirigidas superadas. En Chrome se comprobó la navegación en las ocho ediciones y la copia HTML local de Karmøygeddon, el solape Sylosis/Fury de 5 minutos y las 17 actuaciones sin horario válido de Sun & Thunder del día 27 de agosto. Las pruebas de diseño bloquearon las fotos externas. Sin publicación en main. Revisar la verificación de develop antes de promover.
 
 ### Horarios · cronología predeterminada · 27 de diciembre de 2026
 

@@ -103,6 +103,8 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
+  expect(preview.container.querySelectorAll('.schedule-heading .lineup-header button')).toHaveLength(2);
+  expect(screen.queryByRole('button', { name: /cambiar idioma|instalación y ayuda|compartir favoritos/i })).toBeNull();
   const mode = (name: string) => screen.getByRole('button', { name });
   expect(mode('Cronología').getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(mode('Lista'));

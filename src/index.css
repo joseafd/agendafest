@@ -660,32 +660,6 @@ body {
   overflow: hidden;
 }
 
-.schedule-heading, .schedule-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.schedule-title {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.schedule-actions, .schedule-heading > button { flex: none; }
-@media (max-width: 600px) {
-  .schedule-heading {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .schedule-actions {
-    grid-column: 1 / -1;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-  }
-}
-
 /* Responsive Content Wrapper for desktop sizing (centers content) */
 .responsive-content {
   width: 100%;

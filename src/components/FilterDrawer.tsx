@@ -27,6 +27,8 @@ interface FilterDrawerProps {
     selectedGenres: string[]
   ) => void;
   defaultStages: string[];
+  onShare?: () => void;
+  onOpenPwaGuide?: () => void;
   onClearFavorites?: () => void;
   favoriteRemindersEnabled: boolean;
   notificationPermission: PlatformNotificationPermission;
@@ -47,6 +49,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   stagesConfig,
   onSave,
   defaultStages,
+  onShare,
+  onOpenPwaGuide,
   onClearFavorites,
   favoriteRemindersEnabled,
   notificationPermission,
@@ -250,6 +254,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               </label>
             </div>
 
+            {onShare && <button className="af-programme-option" onClick={onShare}>{t(language, 'shareFavs')}</button>}
+            {onOpenPwaGuide && <button className="af-programme-option" onClick={onOpenPwaGuide}>{t(language, 'helpTitle')}</button>}
             {onClearFavorites && (
               <button
                 onClick={() => {

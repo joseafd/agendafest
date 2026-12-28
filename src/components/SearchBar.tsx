@@ -7,6 +7,7 @@ interface SearchBarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   searchGlobal: boolean;
+  onNow: () => void;
   onSearchGlobalToggle: (global: boolean) => void;
   language: Language;
 }
@@ -15,18 +16,19 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   searchQuery,
   onSearchChange,
   searchGlobal,
+  onNow,
   onSearchGlobalToggle,
   language,
 }) => {
   return (
     <div
       style={{
-        padding: '0 16px 12px 16px',
+        padding: '8px 12px 4px',
         borderBottom: '1px solid rgba(255, 255, 255, 0.02)',
         width: '100%',
       }}
     >
-      <div className="responsive-content" style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
+      <div className="responsive-content" style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%' }}>
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
         <Search
           size={16}
@@ -47,7 +49,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           }
           style={{
             width: '100%',
-            background: '#151722',
+            background: '#fff',
             border: '1px solid var(--border-color)',
             borderRadius: '10px',
             padding: '10px 36px 10px 36px',
@@ -56,7 +58,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             outline: 'none',
             transition: 'border-color 0.2s',
           }}
-          onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(255, 0, 60, 0.3)'; }}
+          onFocus={(e) => { e.currentTarget.style.borderColor = '#075e64'; }}
           onBlur={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
         />
         {searchQuery && (
@@ -81,13 +83,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
       </div>
 
       {/* Global vs Local search toggle button */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
+        <button type="button" className="af-schedule-now" onClick={onNow}>
+          {{ es: 'Ahora', en: 'Now', fr: 'Maintenant' }[language]}
+        </button>
         <button
+          aria-pressed={searchGlobal}
           onClick={() => onSearchGlobalToggle(!searchGlobal)}
           style={{
             background: 'none',
             border: 'none',
-            color: searchGlobal ? 'var(--accent-red)' : 'var(--text-secondary)',
+            color: searchGlobal ? 'var(--agenda-accent)' : 'var(--text-secondary)',
             fontSize: '0.85rem',
             fontWeight: '600',
             cursor: 'pointer',
@@ -99,7 +105,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             transition: 'color 0.2s',
           }}
         >
-          <Calendar size={12} color={searchGlobal ? 'var(--accent-red)' : 'var(--text-muted)'} />
+          <Calendar size={12} color={searchGlobal ? 'var(--agenda-accent)' : 'var(--text-muted)'} />
           {searchGlobal 
             ? (language === 'en' ? "Searching in all days" : language === 'fr' ? "Recherche sur tous les jours" : "Buscando en todos los días") 
             : t(language, 'searchGlobalLabel')

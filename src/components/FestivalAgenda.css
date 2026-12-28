@@ -125,3 +125,91 @@
 @media (min-width: 680px) {
   .af-festival-agenda .lineup-day-tabs { justify-content: safe center; }
 }
+
+/* Official timetable and list */
+.app-container.af-programme {
+  --text-primary: #16323a;
+  --text-secondary: #34535a;
+  --text-muted: #52696f;
+  --border-color: #b6d4d0;
+  background: var(--agenda-canvas);
+  color: var(--agenda-ink);
+}
+.af-programme .lineup-heading span { white-space: normal; letter-spacing: 1px; }
+.af-programme .lineup-back { flex: none; border-color: #ffffff60; }
+.af-programme .lineup-back[data-active=true] { background: var(--agenda-mint); color: var(--agenda-ink); }
+.af-programme input::placeholder { color: #52696f; }
+.af-programme-option { background: none; color: inherit; border: 0; cursor: pointer; padding: 10px 0; display: block; text-decoration: underline; }
+.af-schedule-now {
+  background: #075e64; color: white; font: 800 .78rem var(--font-sans); padding: 7px 14px;
+  border: 0; border-radius: 16px; cursor: pointer;
+}
+.af-hours, .af-timeline { flex: 1; overflow: auto; padding-bottom: 76px; }
+.af-hours .responsive-content { padding: 0 12px; }
+.af-stage-pending { position: sticky; left: 0; width: min(100%, 800px); padding: 0 12px; }
+.af-stage-pending h2, .af-hours h2 { color: #075e64; font: 800 1rem var(--font-sans); margin: 18px 0 8px; }
+.af-show {
+  --show-bg: #eef6f5; --show-color: #16323a;
+  background: var(--show-bg); color: var(--show-color); border: 1px solid #c8dfdc;
+  border-radius: 13px; position: relative; overflow: clip; margin-bottom: 8px;
+}
+.af-show[data-saved=true] { --show-bg: #075e64; --show-color: #fff; border-color: #075e64; }
+.af-show[data-clash=true] { border: 2px solid #c45808; }
+.af-show[data-live=true] { box-shadow: inset 0 0 0 3px #23cfab; }
+.af-show button { cursor: pointer; color: inherit; border: none; background: none; font: inherit; }
+.af-show-info { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 48px 10px 10px; text-align: left; }
+.af-show-copy { display: grid; gap: 3px; font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.af-show-copy strong { font: 800 1rem/1.2 var(--font-sans); }
+.af-show-time { font-variant-numeric: tabular-nums; }
+.af-show-stage, .af-show-state, .af-clash-label { display: flex; gap: 5px; align-items: center; }
+.af-show-stage i, .af-stage-name i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.af-show-state { font-size: .74rem; flex-wrap: wrap; }
+.af-show-state:empty { display: none; }
+.af-clash-label { color: #532b06; background: #ffda95; padding: 3px 6px; border-radius: 6px; font-weight: 800; }
+.af-clash-detail { font-size: .78rem; }
+.af-show-photo { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; flex: none; }
+.af-show .af-show-save {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  color: #075e64; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+}
+.af-show-save[aria-pressed=true] { color: #073f40; background: #55e8c9; }
+.af-show button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* The time axis and stage names remain visible while scrolling. */
+.af-time-canvas { position: relative; padding-right: 28px; box-sizing: content-box; }
+.af-time-scale { position: sticky; top: 0; z-index: 5; height: 38px; background: white; }
+.af-time-scale > span { position: absolute; top: 10px; color: #075e64; font-size: .82rem; font-weight: 800; transform: translateX(-50%); }
+.af-time-scale > span:first-of-type { transform: translateX(4px); }
+.af-time-scale > span[data-half=true] { font-weight: 600; color: #52696f; }
+.af-stage-row { display: flex; height: 132px; border-top: 1px solid #c8dfdc; }
+.af-stage-name {
+  position: sticky; left: 0; z-index: 3; width: 88px; height: 100%; flex: none;
+  background: #fff; border-right: 1px solid #bfd9d6; padding: 8px; display: flex; align-items: center;
+  gap: 6px; overflow-wrap: anywhere; color: #075e64; font-size: .72rem; font-weight: 800;
+}
+.af-stage-track {
+  flex: 1; position: relative;
+  background-image: linear-gradient(to right,#c1d9d6 1px,transparent 1px,transparent 50%,#dfebe9 50%,#dfebe9 calc(50% + 1px),transparent calc(50% + 1px));
+}
+#timeline-now-marker { position: absolute; top: 38px; bottom: 0; width: 2px; background: #ce3045; z-index: 2; pointer-events: none; }
+.af-stage-track .af-show { position: absolute; top: 8px; height: 114px; container-type: inline-size; }
+.af-stage-track .af-show-info { height: 100%; align-items: stretch; padding: 7px 6px 10px; }
+.af-stage-track .af-show-copy { display: flex; flex-direction: column; width: min(100%, 220px); position: sticky; left: 94px; }
+.af-stage-track strong { padding-right: 33px; font-size: .85rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.af-stage-track .af-show-save { top: 3px; right: 3px; transform: none; width: 34px; height: 34px; }
+.af-stage-track .af-show-time { margin-top: auto; font-size: .76rem; }
+@container (max-width: 155px) {
+  .af-stage-track .af-show-copy strong { font-size: .75rem; }
+  .af-stage-track .af-clash-label { font-size: .67rem; padding: 2px; gap: 2px; }
+  .af-stage-track .af-show-time { font-size: .68rem; }
+}
+
+.af-overlap-segment {
+  position: absolute; bottom: 0; height: 6px; background: #ffba52; pointer-events: none;
+}
+@container (max-width: 115px) {
+  .af-stage-track strong { padding-right: 28px; }
+  .af-stage-track .af-show-save { width: 28px; height: 28px; }
+  .af-stage-track .af-show-time { font-size: .62rem; }
+  .af-stage-track .af-clash-label svg { display: none; }
+}
