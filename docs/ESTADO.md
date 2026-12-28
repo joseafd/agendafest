@@ -8,7 +8,7 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ### Horarios en móvil · 28 de diciembre de 2026
 
-En desarrollo, Cronología deja de estirar las filas según el número de escenarios. Cada fila ocupa 150 px en vertical en móvil y 142 px en horizontal desde 640 px de ancho y hasta 540 px de alto. En ese formato se agrupan título, controles y días en una línea. Se conservan las fotos y la escala de minutos. Pasaron las tres pruebas de StagesView. El navegador no pudo abrir el servidor local. Pendiente comprobar visualmente en iPhone con Karmøygeddon, incluyendo nombres largos, solapes y búsqueda al girar. Sin publicar.
+[PR 29](https://github.com/joseafd/agendafest/pull/29) fusionada y desplegada en producción (`ca921c9`). Verificación y publicación de Pages superadas. Comprobado en agendafest.app con Karmøygeddon 2027 en navegador simulado. En 440 × 956 las filas miden 150 px y queda espacio libre bajo los dos escenarios. En 956 × 440 miden 142 px y se ven ambos completos con la búsqueda cerrada. La cabecera ocupa una línea y abrevia el nombre del festival. Búsqueda y filtros accesibles. Web Push sigue desactivado. Pendiente comprobar en Safari del iPhone físico.
 
 ### Prueba de Horarios y Calendario · 28 de diciembre de 2026
 
