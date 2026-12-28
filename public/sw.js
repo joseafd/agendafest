@@ -156,3 +156,25 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+
+self.addEventListener('push', event => {
+  let payload;
+  try { payload = event.data?.json(); } catch { /* still show a visible notification */ }
+  const {band,detail,tag,lang} = payload || {};
+  const title = {en:'Starting soon',fr:'Début imminent',es:'Empieza pronto'}[lang] || 'AgendaFest';
+  const valid = typeof band === 'string' && typeof detail === 'string' && /^[\w-]{32}$/.test(tag);
+  event.waitUntil(self.registration.showNotification(valid ? title + ' · ' + band : 'AgendaFest', {
+    body: valid ? detail : 'AgendaFest', tag: valid ? 'af-' + tag : 'af-agenda',
+    icon: new URL('./icon.svg',self.registration.scope).href,
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type:'window'});
+    const app = windows.find(client => client.url.startsWith(self.registration.scope));
+    if (app) return app.focus();
+    return self.clients.openWindow(self.registration.scope);
+  })());
+});

@@ -5,6 +5,7 @@ import {
   findDueFavoriteReminders,
   getActStartTime,
 } from '../services/favoriteReminders';
+import { changed, pushConfigured, pushEnabled, syncPush } from '../services/webPush';
 import { platform } from '../services/platform';
 import { readScheduledAgenda, subscribeAgenda } from '../services/agendaSelections';
 import { validVenueAct } from '../services/agendaReconciliation';
@@ -98,6 +99,10 @@ export const FavoriteReminderManager = ({
     };
 
     const checkWebReminders = async () => {
+      if (pushConfigured) {
+        if (pushEnabled()) await syncPush(editions,language);
+        return;
+      }
       if (
         storage.getJson<boolean>('af_favorite_reminders_enabled', false) !== true
         || await platform.checkNotificationPermission() !== 'granted'
@@ -169,6 +174,7 @@ export const FavoriteReminderManager = ({
     const refresh = () => { void check(); };
     const resume = () => { if (!document.hidden) refresh(); };
     const unsubscribe = subscribeAgenda(refresh);
+    window.addEventListener(changed, refresh);
     window.addEventListener('af:reminder-preference', refresh);
     document.addEventListener('visibilitychange', resume);
     void check();
@@ -177,6 +183,7 @@ export const FavoriteReminderManager = ({
     return () => {
       cancelled = true;
       unsubscribe();
+      window.removeEventListener(changed, refresh);
       window.removeEventListener('af:reminder-preference', refresh);
       document.removeEventListener('visibilitychange', resume);
       window.clearInterval(timer);

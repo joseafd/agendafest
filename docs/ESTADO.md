@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Calendario publicado y Web Push en preparación · 28 de diciembre de 2026
+
+[PR 28](https://github.com/joseafd/agendafest/pull/28) fusionada y desplegada. Comprobada la descarga .ics en producción con Sublime Eyes en Karmøygeddon, retirando después la selección temporal. Pendiente comprobar la importación, la alarma y la entrega en el iPhone real.
+
+[Web Push](../push/README.md) preparado como prototipo desactivado. Cliente, recepción en segundo plano, programa validado, cola y simulación de 5.000 avisos. Hay pruebas de consentimiento, reprogramación, revocación y caducidad. Pendientes decidir alojamiento, auditar e instalar el transporte, conectar la actualización del programa y probar con dispositivos reales. No se han creado servicios, claves ni suscripciones reales.
+
 ### Publicación móvil y avisos · 28 de diciembre de 2026
 
 [PR 27](https://github.com/joseafd/agendafest/pull/27) publicada en main (e8faef8). Tras la propagación se verificaron en agendafest.app el filtro y la ausencia del plano erróneo de Karmøygeddon, y en Graspop el aviso de horarios pendientes y los filtros de Line Up. Pendiente la comprobación en el teléfono del usuario.

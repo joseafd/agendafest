@@ -1,0 +1,8 @@
+{
+  "name": "agendafest-push",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "test": "node --test queue.test.mjs", "start": "node server.mjs" },
+  "dependencies": { "web-push": "3.6.7" }
+}

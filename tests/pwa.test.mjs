@@ -124,3 +124,21 @@ test('la caché de miniaturas no vuelve a pedir una foto y conserva como máximo
   assert.equal(fetchCalls, 51);
   assert.equal(entries.size, 48);
 });
+
+test('Web Push muestra el aviso y solo abre el ámbito de AgendaFest', async () => {
+  const handlers = {};
+  const scope = 'https://agendafest.app/';
+  let title, options, task, opened;
+  const self = {registration: {scope, showNotification: async (t,o) => { title=t; options=o; }},
+    clients:{matchAll:async()=>[],openWindow:async url=>{opened=url;}},
+    addEventListener:(name,fn)=>{handlers[name]=fn;}};
+  runInNewContext(await readProjectFile('public/sw.js'),{self,URL});
+  const waitUntil = promise => { task=promise; };
+  handlers.push({waitUntil,data:{json:()=>({band:'Prueba',detail:'12:00 · Main',lang:'es',tag:'a'.repeat(32),url:'https://example.org'})}});
+  await task;
+  assert.equal(title,'Empieza pronto · Prueba');
+  assert.equal(options.body,'12:00 · Main');
+  handlers.notificationclick({waitUntil,notification:{close(){}}});
+  await task;
+  assert.equal(opened,scope);
+});

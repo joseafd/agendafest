@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { X, ArrowUp, ArrowDown, RefreshCw, Eye, EyeOff, ChevronDown, ChevronUp, Globe, Music, Bell } from 'lucide-react';
+import { PushPreference } from './PushPreference';
+import { pushConfigured, pushEnabled } from '../services/webPush';
 import { CalendarReminders } from './CalendarReminders';
 import type { FestivalEdition, StageConfig } from '../data/festivalData';
 import { t } from '../utils/translations';
@@ -244,6 +246,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             </h3>
             
             {!native && <CalendarReminders edition={edition} selected={selectedActs} language={language} ios={ios} />}
+            {!native && pushConfigured && (!installFirst || pushEnabled()) ?
+              <PushPreference language={language} /> :
             <div className="switch-container">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Bell size={16} color={favoriteRemindersEnabled ? 'var(--agenda-accent)' : 'var(--text-muted)'} />
@@ -265,7 +269,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                 />
                 <span className="slider"></span>
               </label>
-            </div>
+            </div>}
 
             {onShare && <button className="af-programme-option" onClick={onShare}>{t(language, 'shareFavs')}</button>}
             {onOpenPwaGuide && <button className="af-programme-option" onClick={onOpenPwaGuide}>{t(language, 'helpTitle')}</button>}
