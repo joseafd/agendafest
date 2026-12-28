@@ -1,7 +1,8 @@
+import { BandFollowButton } from './BandFollowButton';
 import { useContext, useState } from 'react';
 import { AgendaReviewContext } from './AgendaReconciler';
 import { linkFor } from '../services/agendaReconciliation';
-import { CalendarMinus } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import type { Language } from '../utils/translations';
 import { agendaSelectionKey, removeAgendaAppearance, linkAgendaSelection } from '../services/agendaSelections';
 import type { AgendaAppearance, ResolvedSelection } from '../services/agendaSelections';
@@ -41,7 +42,7 @@ export function AgendaSelectionList({ items, language, showDayHeading = true, ap
       const thumbnail = getCatalogArtistPhoto(item.editionId, item);
       const source = thumbnail ? `./images/artist-thumbnails/${thumbnail.file}` : getOfficialFestivalPhoto(item.name, item.url)?.image;
       const candidate = photoReview.index && directory ? selectSpotifyReviewPhoto(photoReview.index, item.editionId, item.name, item.url, record, announcedProfile(official, record, source, true)) : undefined;
-      return <li className="af-agenda-selection-row af-agenda-photo-card" key={agendaSelectionKey(item)}>
+      return <li className="af-agenda-selection-row af-agenda-photo-card af-band-quick-card" key={agendaSelectionKey(item)}>
       {current && !item.cancelled && !item.unavailable ? <button className="af-agenda-photo-open" type="button" aria-haspopup="dialog" aria-label={record?.fields.displayName ?? item.name} onClick={() => setDetail({ item, candidate, band: { name: current.name, source: { type: current.sourceType ?? 'artist', url: current.url }, profile: current.profile, programme: current.programme } })}>
         <LineupThumbnail name={item.name} officialUrl={item.url} profile={current.profile} src={source} width={thumbnail?.width} height={thumbnail?.height} reviewPhoto={candidate?.thumbnailUrl} />
       </button> : <LineupThumbnail name={item.name} officialUrl={item.url} profile={current?.profile} src={source} width={thumbnail?.width} height={thumbnail?.height} reviewPhoto={candidate?.thumbnailUrl} />}
@@ -58,8 +59,12 @@ export function AgendaSelectionList({ items, language, showDayHeading = true, ap
           </button>)}
         </div>}
       </div>
-      <button type="button" className="af-agenda-remove" aria-label={`${labels.remove}: ${item.name} · ${item.festival}`}
-        title={labels.remove} onClick={() => removeAgendaAppearance(item)}><CalendarMinus size={20} aria-hidden="true" /></button>
+      <button type="button" className="af-agenda-remove" aria-pressed="true" aria-label={`${labels.remove}: ${item.name} · ${item.festival}`}
+        title={labels.remove} onClick={() => removeAgendaAppearance(item)}><CalendarCheck size={20} aria-hidden="true" /></button>
+      {directory && current && !item.cancelled && !item.unavailable &&
+        <BandFollowButton compact language={language} name={record?.fields.displayName ?? item.name}
+          directory={directory} artistId={record?.id}
+          reference={{ kind: 'announced', editionId: item.editionId, name: current.name, url: current.url }} />}
       {candidate && <SpotifyReviewLink candidate={candidate} language={language} compact />}
     </li>})}</ul>
   </section>)}{detail && <AnnouncedBandDetail band={detail.band} festival={detail.item.festival} editionId={detail.item.editionId} language={language} candidate={detail.candidate} onClose={() => setDetail(undefined)} />}</>;

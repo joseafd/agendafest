@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Mi agenda y revisión de Festivales · 28 de diciembre de 2026
+
+- Se elimina la franja de 54 px sobre las fotos de Mi agenda. Los controles de las tarjetas de actuaciones y anuncios vigentes comparten estilos con Line Up. Las referencias sin identificar, bajas o no disponibles no generan nuevos seguimientos. Novedades adopta la cabecera común y Recinto muestra el aviso de plano no disponible cuando falla la imagen.
+- Chrome a 320 y 1200 px, Karmøygeddon y Resurrection Fest 2027. Revisados los seis apartados y comparados posición, tamaño, color y halo de ambos controles. Compilación y 70 pruebas dirigidas correctas. No se ha incorporado un plano nuevo. Consultar CI de develop antes de promover. Producción sin cambios.
+
 ### Festivales · Line Up y Horarios sin selector personal · 28 de diciembre de 2026
 
 - Line Up sustituye a Bandas solo dentro del festival. La vista con horarios usa cabecera verde, tarjetas claras y filtros verdes. Conserva los halos de calendario y corazón. Horarios destaca los conciertos guardados entre los demás, tanto desde el festival como desde Mi agenda. Se retiran el selector y el filtro de solo favoritos. Las selecciones guardadas se conservan.

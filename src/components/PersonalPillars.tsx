@@ -1,5 +1,6 @@
+import { BandFollowButton } from './BandFollowButton';
 import { dateOrder, hasEnded } from '../utils/editionDates';
-import { ArrowLeft, CalendarDays, CalendarMinus, ChevronRight, Clock, Info, Users } from 'lucide-react';
+import { ArrowLeft, CalendarCheck, CalendarDays, CalendarMinus, ChevronRight, Clock, Info, Users } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
 import type { Language } from '../utils/translations';
 import { formatDatesByLang } from '../utils/translations';
@@ -16,7 +17,8 @@ import { findFavoriteConflicts } from '../services/scheduleConflicts';
 import { validVenueAct } from '../services/agendaReconciliation';
 import { AgendaSelectionList } from './AgendaSelectionList';
 import type { AgendaSelectionAppearance } from './AgendaSelectionList';
-import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
+import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
+import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import './PersonalAgenda.css';
 
 const copy = {
@@ -107,9 +109,10 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     .map(second => [first.edition.config.visibleName, second.edition.config.visibleName]));
   const unknownEditions = resolved.filter(item => !editions.some(edition => edition.config.edicionId === item.editionId));
   const removeLegacy = (editionId: string, id: string) => { removeScheduledAgenda(editionId, id); refresh(value => value + 1); };
-  const removeButton = (editionId: string, id: string, name: string) => <button type="button" className="af-agenda-remove"
-    aria-label={`${labels.remove}: ${name}`} title={labels.remove} onClick={() => removeLegacy(editionId, id)}><CalendarMinus size={20} aria-hidden="true" /></button>;
+  const removeButton = (editionId: string, id: string, name: string, savedCard = false) => <button type="button" className="af-agenda-remove" aria-pressed={savedCard || undefined}
+    aria-label={`${labels.remove}: ${name}`} title={labels.remove} onClick={() => removeLegacy(editionId, id)}>{savedCard ? <CalendarCheck size={22} aria-hidden="true" /> : <CalendarMinus size={20} aria-hidden="true" />}</button>;
   const current = rows.find(row => row.edition.config.edicionId === selectedEdition);
+  const directory = useScheduledArtistDirectory(active && !!current?.shows.length);
   const unknown = !history && selectedEdition ? unknownEditions.filter(item => item.editionId === selectedEdition) : [];
   const inDetail = Boolean(current || unknown.length);
   const monthFormat = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -183,14 +186,19 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
         const shows = current?.shows.filter(item => item.day === day) ?? [];
         const announcements = (current?.announcements ?? unknown).filter(item => (item.date ?? '') === day);
         return <section key={day} className="af-agenda-itinerary-day"><h2>{dayLabel(day)}</h2>
-          {shows.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{shows.map(({ act }) => <li className="af-agenda-selection-row af-agenda-photo-card" key={act.id}>
-            <span className="af-artist-card-media"><ScheduledArtworkForAct act={act} editionId={current!.edition.config.edicionId} compact={false} /></span>
+          {shows.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{shows.map(({ act }) => {
+            const editionId = current!.edition.config.edicionId;
+            const record = directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id);
+            return <li className="af-agenda-selection-row af-agenda-photo-card af-band-quick-card" key={act.id}>
+            <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
             <div><strong className="af-artist-name-text">{act.band}</strong><small className="af-agenda-stage">{act.stage}</small><small className="af-agenda-time">{act.start}-{act.end}</small>
               <small>{labels.venueTime} · {current!.edition.config.timezone}</small>
               {current!.editionSelections.some(item => item.link?.actId === act.id && item.link.changed) && <small>{labels.changed}</small>}
               {current!.editionSelections.filter(item => item.link?.actId === act.id).slice(0, 1).map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{labels.official}</a>)}
-            </div>{removeButton(current!.edition.config.edicionId, act.id, act.band)}
-          </li>)}</ul>}
+            </div>{removeButton(editionId, act.id, act.band, true)}
+            {directory && <BandFollowButton compact language={language} name={record?.fields.displayName ?? act.band}
+              artistId={record?.id} directory={directory} reference={{ kind: 'scheduled', editionId, name: act.band, actId: act.id }} />}
+          </li>})}</ul>}
           {announcements.length > 0 && <AgendaSelectionList items={announcements} language={language} showDayHeading={false} appearances={appearances} />}
         </section>;
       })}

@@ -55,7 +55,11 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   expect(screen.getByRole('heading', { name: 'jueves, 17 de junio' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Día pendiente' })).toBeTruthy();
   expect(screen.getAllByText('Horario pendiente')).toHaveLength(2);
-  expect(screen.queryByRole('button', { name: 'Seguir banda: Probe A' })).toBeNull();
+  const agendaHeart = await screen.findByRole('button', { name: 'Seguir banda: Probe A' });
+  expect(agendaHeart.getAttribute('aria-pressed')).toBe('false');
+  fireEvent.click(agendaHeart);
+  expect(agendaHeart.getAttribute('aria-pressed')).toBe('true');
+  expect(readAnnouncedAgenda()).toHaveLength(2);
   expect(screen.getByText('Metal Dome')).toBeTruthy();
   expect(screen.getByText('Escenario pendiente')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'jueves, 17 de junio' }));
@@ -118,7 +122,7 @@ it('distingue cartel compartido, ediciones y actualización exacta sin borrar se
   expect(readAnnouncedAgenda()).toHaveLength(3);
 });
 
-it('conserva horarios existentes, histórico y referencias desconocidas hasta retirar explícitamente', () => {
+it('conserva horarios existentes, histórico y referencias desconocidas hasta retirar explícitamente', async () => {
   localStorage.setItem(historicKey, JSON.stringify([acts.alpha.id, 'reference-missing']));
   toggleAgendaAppearance(ref);
   render(agenda());
@@ -129,6 +133,10 @@ it('conserva horarios existentes, histórico y referencias desconocidas hasta re
   fireEvent.click(screen.getByRole('button', { name: /2 actuaciones guardadas/ }));
   expect(screen.getByText('Alpha')).toBeTruthy();
   expect(screen.getByText('18:00-19:00')).toBeTruthy();
+  const follow = await screen.findByRole('button', { name: 'Seguir banda: Alpha' });
+  fireEvent.click(follow);
+  expect(follow.getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 'Quitar de Mi agenda: Alpha' }).getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByText('Principal')).toBeTruthy();
   expect(screen.queryByText('Probe A')).toBeNull();
   expect(screen.getByText('reference-missing')).toBeTruthy();

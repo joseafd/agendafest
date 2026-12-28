@@ -26,7 +26,7 @@ export function NewsView({ noticias, onBackToHome, festivalName, language, embed
   return (
     <div className={embedded ? 'af-edition-news' : 'app-container animate-fade-in'}
       style={embedded ? undefined : { background: 'var(--bg-primary)', display: 'flex', flexDirection: 'column', height: '100%' }}>
-      {embedded ? <h2>{t(language, 'newsTitle')}</h2> :
+      {!embedded &&
       <header
         style={{
           position: 'sticky',
@@ -79,8 +79,8 @@ export function NewsView({ noticias, onBackToHome, festivalName, language, embed
       </header>}
 
       {/* Main Content: News Feed */}
-      <Feed style={{ flex: 1, overflowY: embedded ? 'visible' : 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {noticias.length === 0 ? (
+      <Feed style={{ flex: 1, overflowY: embedded ? 'visible' : 'auto', padding: embedded ? 0 : '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {noticias.length === 0 && embedded ? <p>{t(language, 'emptyNews')}</p> : noticias.length === 0 ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--text-muted)', gap: '12px', padding: '32px' }}>
             <Newspaper size={48} style={{ opacity: 0.3 }} />
             <p style={{ textAlign: 'center', fontSize: '0.9rem' }}>{t(language, 'emptyNews')}</p>

@@ -72,6 +72,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
   savedNews, country, place, website, venueInfo, historyInfo, venuePlace, announcedLineup, news, tickets, logo, video, artworkFallback, posterExtra }: FestivalPreviewLayoutProps) {
   const text = editionLabels[language];
   const panelId = useId();
+  const [failedMap, setFailedMap] = useState<string>();
   const followingEditions = editions.some(edition => edition.config.edicionId === config.edicionId) ? editions : [...editions, { config, days: [], stages: [], noticias: [] }];
   const [section, setSection] = useState(() => initialSection ?? readFestivalSection(config.edicionId));
   const [followed, setFollowed] = useState(() => readFollowedEditionIds(followingEditions).includes(config.edicionId));
@@ -113,12 +114,17 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
         </>;
       }
-      case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : savedNews;
+      case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : (
+        <section className="af-catalog-updates" aria-labelledby={`${panelId}-news`}>
+          <h2 id={`${panelId}-news`}>{text.sections[3]}</h2>
+          {savedNews}
+        </section>
+      );
       case 'recinto':
         return <section aria-labelledby={`${panelId}-venue`}>
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>
           <p>{[venuePlace ?? place ?? config.location, country].filter(Boolean).join(' · ')}</p>
-          {config.mapa ? <img className="af-edition-map" src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
+          {config.mapa && config.mapa !== failedMap ? <img className="af-edition-map" onError={() => setFailedMap(config.mapa)} src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
             : <p>{accessPlan ? interiorPending : text.pendingMap}</p>}
           {accessPlan && <p><a href={accessPlan} target="_blank" rel="noopener noreferrer">{accessPlanLabel} · {config.year}</a></p>}
           {venueInfo && <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>}

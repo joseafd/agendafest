@@ -86,7 +86,12 @@ it('gives saved editions the same entry screen and retains an existing real venu
   expect(screen.queryByText('Horarios no disponibles')).toBeNull();
   expect(screen.queryByText('Ilustración oficial')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
-  expect(screen.getByRole('img', { name: /Recinto · Resurrection/ }).getAttribute('src')).toContain('mapa-resu.jpg');
+  const map = screen.getByRole('img', { name: /Recinto · Resurrection/ });
+  expect(map.getAttribute('src')).toContain('mapa-resu.jpg');
+  fireEvent.error(map);
+  expect(screen.getByText('Plano de esta edición no disponible en AgendaFest')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
+  expect(screen.getByRole('region', { name: 'Novedades' })).toBeTruthy();
 });
 
 it('opens the actual legacy line-up and agenda without replacing scheduled favorites', () => {
