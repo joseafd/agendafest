@@ -121,7 +121,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
           </div>
           {personal ? <section aria-label={agendaText.selected}>
             <AgendaStorageNotice language={language} />
-            {resolvedAgenda.length ? <AgendaSelectionList items={resolvedAgenda} language={language} appearances={appearances} /> : <p>{agendaText.empty}</p>}
+            {resolvedAgenda.length ? <AgendaSelectionList festivalCards items={resolvedAgenda} language={language} appearances={appearances} /> : <p>{agendaText.empty}</p>}
           </section> : hasArtists && announcedLineup?.artists
             ? <>{!programme && <p className="af-edition-subtitle">{text.pending}</p>}<PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} /></>
             : <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2>

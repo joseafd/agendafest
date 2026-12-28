@@ -38,6 +38,13 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   const detail = within(screen.getByRole('dialog', { name: 'Probe B' }));
   fireEvent.click(detail.getByRole('button', { name: /^Guardar en Mi agenda: Probe B/ }));
   expect(readAnnouncedAgenda()).toHaveLength(2);
+  fireEvent.keyDown(document, { key: 'Escape' });
+  fireEvent.click(screen.getByRole('button', { name: 'Mi selección' }));
+  const heart = await screen.findByRole('button', { name: 'Seguir banda: Probe A' });
+  expect(heart.getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(heart);
+  expect(heart.getAttribute('aria-pressed')).toBe('false');
+  expect(readAnnouncedAgenda()).toHaveLength(2);
   view.unmount();
   const open = vi.fn();
   const global = render(agenda(open));
@@ -48,6 +55,7 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   expect(screen.getByRole('heading', { name: 'jueves, 17 de junio' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Día pendiente' })).toBeTruthy();
   expect(screen.getAllByText('Horario pendiente')).toHaveLength(2);
+  expect(screen.queryByRole('button', { name: 'Seguir banda: Probe A' })).toBeNull();
   expect(screen.getByText('Metal Dome')).toBeTruthy();
   expect(screen.getByText('Escenario pendiente')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'jueves, 17 de junio' }));

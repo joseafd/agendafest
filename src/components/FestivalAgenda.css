@@ -62,17 +62,48 @@
 .af-festival-agenda .lineup-grid { width: min(100%, 1280px); }
 .af-festival-agenda .lineup-card-open {
   color: var(--agenda-ink);
-  padding-top: 54px;
-  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
+  background: var(--agenda-surface);
   overflow: hidden;
 }
 .af-festival-agenda .lineup-card-open .af-artist-card-media { border-radius: 0; }
 .af-festival-agenda .lineup-card-copy .lineup-card-stage { color: var(--agenda-ink); }
 .af-festival-agenda .lineup-card-copy strong,
 .af-festival-agenda .af-catalog-artist-title { font-weight: 800; font-size: clamp(.9rem, 2.3vw, 1.12rem); }
-.af-festival-agenda .lineup-favorite.active { border-color: var(--agenda-mint); box-shadow: 0 0 0 2px var(--agenda-mint); }
-.af-festival-agenda .lineup-favorite { color: white; }
-.af-festival-agenda .lineup-favorite.active { color: var(--agenda-mint); }
+/* Only cards inside a festival. The global library and agenda have separate layouts. */
+.af-edition-preview .af-agenda-selection-group { container-type: inline-size; }
+@container (max-width: 267px) {
+  .af-edition-preview .af-agenda-selection-list.af-agenda-photo-grid { grid-template-columns: 1fr; }
+}
+.af-edition-preview .af-agenda-photo-grid .af-agenda-photo-card.af-band-quick-card {
+  padding: 0;
+  background: var(--af-surface);
+}
+:is(.lineup-card, .af-edition-preview li).af-band-quick-card >
+:is(.af-band-quick-follow, .af-agenda-compact, .af-agenda-remove, .lineup-favorite) {
+  position: absolute;
+  top: 5px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  background: rgba(5, 7, 11, .78);
+  color: #fff;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  box-shadow: none;
+  backdrop-filter: blur(5px);
+}
+:is(.lineup-card, .af-edition-preview li).af-band-quick-card >
+:is(.af-band-quick-follow, .af-agenda-compact, .lineup-favorite)[aria-pressed='true'],
+.af-edition-preview li.af-band-quick-card > .af-agenda-remove {
+  color: #84eed5;
+  border-color: rgba(255, 0, 60, .9);
+  box-shadow: 0 0 16px rgba(255, 0, 60, .65);
+}
+/* Keep temporary review artwork clear of the controls and its attribution. */
+.af-edition-preview li.af-band-quick-card:has(> .af-spotify-review-credit) .af-artist-card-media img {
+  object-fit: contain;
+  padding-top: 50px;
+}
 .af-festival-agenda .lineup-empty { color: #465563; }
 .af-schedule-tools {
   display: grid;
@@ -128,9 +159,6 @@
 .af-festival-agenda.af-partial-programme .af-catalog-controls { margin-top: 6px; }
 .af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li {
   background: var(--agenda-surface);
-}
-.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li[data-card-actions='true'] {
-  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
 }
 .af-festival-agenda .af-catalog-artist-area { font-size: .82rem; }
 .af-edition-preview .af-agenda-edition-heading {

@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Festivales · tarjetas de bandas · 28 de diciembre de 2026
+
+- Dentro de cada festival, Bandas y las tarjetas de Horarios (incluida Mi selección) comparten foto sin franja superior, calendario a la izquierda y corazón a la derecha. Ambos muestran un halo rojo al activarse y funcionan de forma independiente. Se conserva la atribución de fotos en revisión. Sin cambios en los apartados generales Mis bandas y Mi agenda.
+- Comprobados en Chrome Karmøygeddon 2027 con horarios y Resurrection Fest 2027 con fechas de actuación pendientes. En Mi selección se usa una columna si no hay espacio para los dos controles por tarjeta. Pasaron 54 pruebas dirigidas. Consultar la verificación integral en CI de develop antes de promover. Producción sin cambios.
+
 ### Horarios · fotos en Cronología · 28 de diciembre de 2026
 
 Cronología reutiliza las fotos de Lista y Tarjetas con la identidad vinculada a la edición y la actuación, también en Sin horario confirmado. Tocar la foto abre la ficha. La selección sigue en un botón independiente. Se mantiene la escala horizontal. Las filas miden ahora 150 px en móvil y 172 px en escritorio.
