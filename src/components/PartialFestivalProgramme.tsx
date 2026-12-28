@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage } from './AnnouncedBandDetail';
-import type { AnnouncedBand } from './AnnouncedBandDetail';
+import type { AnnouncedBand, AnnouncedLineup, BandListView } from './AnnouncedBandDetail';
 import type { Language } from '../utils/translations';
 import './FestivalAgenda.css';
 
 const copy = {
-  es: { title: 'Programación por días', pending: 'Horarios pendientes de publicación', day: 'Día', pendingDay: 'Día pendiente', stage: 'Escenario', all: 'Todos los escenarios', unknown: 'Escenario pendiente', missing: (n: number) => `${n} ${n === 1 ? 'banda' : 'bandas'} aún sin día confirmado.` },
-  en: { title: 'Programme by day', pending: 'Set times not yet published', day: 'Day', pendingDay: 'Day pending', stage: 'Stage', all: 'All stages', unknown: 'Stage pending', missing: (n: number) => `${n} ${n === 1 ? 'artist' : 'artists'} without a confirmed day yet.` },
-  fr: { title: 'Programme par jour', pending: 'Horaires non encore publiés', day: 'Jour', pendingDay: 'Jour à confirmer', stage: 'Scène', all: 'Toutes les scènes', unknown: 'Scène à confirmer', missing: (n: number) => `${n} ${n === 1 ? 'artiste' : 'artistes'} sans jour confirmé.` },
+  es: { title: 'Programación por días', day: 'Día', pendingDay: 'Día pendiente', stage: 'Escenario', all: 'Todos los escenarios', unknown: 'Escenario pendiente', missing: (n: number) => `${n} ${n === 1 ? 'banda' : 'bandas'} aún sin día confirmado.` },
+  en: { title: 'Programme by day', day: 'Day', pendingDay: 'Day pending', stage: 'Stage', all: 'All stages', unknown: 'Stage pending', missing: (n: number) => `${n} ${n === 1 ? 'artist' : 'artists'} without a confirmed day yet.` },
+  fr: { title: 'Programme par jour', day: 'Jour', pendingDay: 'Jour à confirmer', stage: 'Scène', all: 'Toutes les scènes', unknown: 'Scène à confirmer', missing: (n: number) => `${n} ${n === 1 ? 'artiste' : 'artistes'} sans jour confirmé.` },
 };
 const unknownDay = '__af_pending_day';
 const unknownStage = '__af_pending_stage';
 
-export function PartialFestivalProgramme({ artists, festival, editionId, language }: {
+export function PartialFestivalProgramme({ artists, festival, editionId, language, ...list }: AnnouncedLineup & {
+  view: BandListView; onChangeView: (next: BandListView) => void;
   artists: readonly AnnouncedBand[]; festival: string; editionId: string; language: Language;
 }) {
   const labels = copy[language];
@@ -20,8 +21,8 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
   const [selectedDate, setSelectedDate] = useState('');
   const [selectedStage, setSelectedStage] = useState('');
   const missing = artists.filter(artist => !artist.programme).length;
-  const date = dates.includes(selectedDate) || (missing > 0 && selectedDate === unknownDay) ? selectedDate : dates[0] ?? unknownDay;
-  const dayArtists = artists.filter(artist => date === unknownDay ? !artist.programme : artist.programme?.date === date && !!artist.programme);
+  const date = dates.includes(selectedDate) || (missing > 0 && selectedDate === unknownDay) ? selectedDate : '';
+  const dayArtists = !date ? artists : artists.filter(artist => date === unknownDay ? !artist.programme : artist.programme?.date === date && !!artist.programme);
   const stages = [...new Set(dayArtists.map(artist => artist.programme?.stage ?? unknownStage))]
     .sort((a, b) => a === unknownStage ? 1 : b === unknownStage ? -1 : a.localeCompare(b, language));
   const stage = stages.includes(selectedStage) ? selectedStage : '';
@@ -32,6 +33,7 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
   const dayMonth = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   return <section className="af-partial-programme af-festival-agenda" aria-label={labels.title}>
     {dates.length > 0 && <nav className="lineup-day-tabs" aria-label={labels.day}>
+      <button type="button" aria-pressed={!date} onClick={() => chooseDay('')}><strong>{all}</strong></button>
       {dates.map(day => {
         const instant = new Date(day + 'T00:00:00Z');
         return <button type="button" key={day} aria-label={formatProgrammeDay(day, language)} aria-pressed={date === day} onClick={() => chooseDay(day)}>
@@ -46,8 +48,7 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
         {value === unknownStage ? labels.unknown : formatProgrammeStage(value)}
       </button>)}
     </nav>}
-    {dates.length > 0 && <p className="af-agenda-programme-note">{labels.pending}</p>}
     {dates.length > 0 && !!missing && <p className="af-agenda-programme-note">{labels.missing(missing)}</p>}
-    <AnnouncedBandList programmeView key={JSON.stringify([date, stage])} artists={shown} festival={festival} editionId={editionId} language={language} />
+    <AnnouncedBandList {...list} key={JSON.stringify([date, stage])} artists={shown} festival={festival} editionId={editionId} language={language} />
   </section>;
 }

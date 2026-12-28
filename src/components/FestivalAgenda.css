@@ -245,3 +245,35 @@
   .af-festival-agenda .lineup-header { padding: calc(6px + var(--safe-top)) 10px 6px; min-height: 60px; }
   .af-schedule-tools .af-schedule-now { font-size: .73rem; padding: 8px 5px; }
 }
+
+/* Keep controls inside the shell and distribute unused space between stages. */
+.app-container.af-programme { height: 100%; min-height: 0; }
+.af-filter-overlay {
+  --text-primary: var(--agenda-ink);
+  --text-secondary: #34535a;
+  --text-muted: #425f65;
+  --border-color: #bed8d5;
+  color-scheme: light;
+  height: 100dvh;
+  overscroll-behavior: contain;
+}
+.af-filter-overlay [role=dialog] { box-sizing: border-box; }
+.af-filter-header { background: var(--agenda-petrol); color: white; }
+.af-filter-content > div { flex-shrink: 0; }
+.af-filter-overlay button { min-height: 44px; min-width: 44px; }
+.af-filter-overlay .switch-container { background: var(--agenda-surface); gap: 12px; }
+.af-filter-overlay .switch { flex: 0 0 44px; }
+.af-filter-overlay .slider { background: #61757a; }
+.af-filter-overlay input:checked + .slider { background: var(--agenda-accent); }
+.af-filter-overlay input:disabled + .slider { opacity: .6; cursor: default; }
+.af-filter-overlay input:focus-visible + .slider { outline: 3px solid var(--agenda-petrol); }
+#af-reminder-hint { display: block; margin-top: 5px; font-size: .84rem; color: var(--text-muted); line-height: 1.4; }
+@media (orientation: portrait) and (max-width: 680px) {
+  .af-timeline { min-height: 0; padding-bottom: 0; }
+  .af-time-canvas { display: flex; flex-direction: column; min-height: 100%; }
+  .af-time-scale { flex: none; }
+  .af-stage-row { flex: 1 0 158px; height: auto; min-height: 158px; }
+  .af-stage-row > .af-stage-name { height: auto; }
+  .af-stage-track .af-show-photo { height: 52%; max-height: 200px; max-width: 100%; flex-shrink: 1; }
+  .af-stage-track .af-show-copy { min-height: 75px; }
+}

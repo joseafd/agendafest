@@ -34,8 +34,10 @@ it('conserva los 33 nombres de Rock Imperium, cuatro dias y ninguna hora o escen
 it('permite filtrar Rock Imperium por dia sin atribuir escenarios', () => {
   render(<CatalogFestivalPreview entry={rockImperium} config={catalogEdition(rockImperium).config} language="es" onBack={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
+  expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
+  expect(screen.queryByRole('list')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
-  expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   fireEvent.click(panel.getByRole('button', { name: 'sábado, 3 de julio' }));
   expect(panel.getByRole('button', { name: /^Bruce Dickinson/i })).toBeTruthy();
   expect(panel.queryByRole('button', { name: /Evanescence/i })).toBeNull();
@@ -89,8 +91,10 @@ it('valida los 120 artistas de Alcatraz, sus URLs oficiales, cuatro días y cuat
 it('permite explorar el día y escenario confirmado de Alcatraz sin crear horarios', () => {
   render(<CatalogFestivalPreview entry={alcatraz} config={catalogEdition(alcatraz).config} language="es" onBack={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
+  expect(screen.getByText('Horarios no disponibles')).toBeTruthy();
+  expect(screen.queryByRole('list')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   const panel = within(screen.getByRole('region', { name: 'Programación por días' }));
-  expect(panel.getByText('Horarios pendientes de publicación')).toBeTruthy();
   fireEvent.click(panel.getByRole('button', { name: 'sábado, 7 de agosto' }));
   fireEvent.click(within(panel.getByRole('navigation', { name: 'Escenario' })).getByRole('button', { name: 'Prison' }));
   expect(panel.getByRole('button', { name: /THE CULT.*prison/i })).toBeTruthy();

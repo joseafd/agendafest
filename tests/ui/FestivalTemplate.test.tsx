@@ -194,8 +194,9 @@ it.each(['resurrection-fest-2027', 'roadburn-2027', 'hellfest-2027', 'graspop-me
     expect(bands.getAllByRole('listitem')).toHaveLength(1);
 
     fireEvent.click(nav.getByRole('button', { name: 'Horarios' }));
-    const agenda = within(screen.getByRole('region', { name: 'Programación por días' }));
-    expect(agenda.getAllByRole('button', { name: /^Guardar en Mi agenda:/ }).length).toBeGreaterThan(0);
+    const agenda = within(screen.getByRole('region', { name: 'Horarios no disponibles' }));
+    expect(agenda.queryByRole('list')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Guardar en Mi agenda:/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Mi selección|Horarios completos/ })).toBeNull();
     fireEvent.click(nav.getByRole('button', { name: 'Line Up' }));
     expect(within(screen.getByRole('region', { name: title })).getByRole('list').getAttribute('data-layout')).toBe('list');
@@ -238,4 +239,29 @@ it('diferencia la información del recinto de las entradas de Wacken', () => {
   expect(venue.getByRole('link', { name: 'Información oficial del recinto' }).getAttribute('href')).toBe('https://www.wacken.com/en/info/festival-abc-1/');
   expect(venue.getByRole('link', { name: 'Web oficial' }).getAttribute('href')).toBe('https://www.wacken.com/en/');
   expect(venue.getAllByRole('link').some(link => link.getAttribute('href') === wackenTicketsUrl)).toBe(false);
+});
+
+it('Karmøygeddon no hereda el plano genérico del Resu', () => {
+  const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
+  expect(view.config.mapa).toBe('');
+  render(<FestivalDashboard editionId={view.config.edicionId} edition={view} language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', {name:'Recinto'}));
+  expect(screen.getByText('Plano de esta edición no disponible en AgendaFest')).toBeTruthy();
+  expect(screen.queryByRole('img', {name:/Recinto/})).toBeNull();
+});
+
+it('en Safari del iPhone explica la instalación en vez de atribuir un bloqueo', async () => {
+  const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
+  const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS like Mac OS X)');
+  try {
+    render(<FestivalDashboard editionId={view.config.edicionId} edition={view} language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
+    fireEvent.click(screen.getByRole('button', {name:'Horarios'}));
+    fireEvent.click(screen.getByRole('button', {name:/filtros/i}));
+    const panel = within(await screen.findByRole('dialog'));
+    expect(panel.getByText(/Añadir a pantalla de inicio/)).toBeTruthy();
+    expect(panel.queryByText(/Permiso bloqueado/)).toBeNull();
+    expect(panel.getByRole('checkbox', {name:'Avisarme 15 min antes'}).hasAttribute('disabled')).toBe(true);
+    fireEvent.click(panel.getByRole('button', {name:'Guardar'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  } finally { agent.mockRestore(); }
 });

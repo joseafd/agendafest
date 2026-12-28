@@ -3,7 +3,8 @@ import { X, ArrowUp, ArrowDown, RefreshCw, Eye, EyeOff, ChevronDown, ChevronUp, 
 import type { StageConfig } from '../data/festivalData';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
-import type { PlatformNotificationPermission } from '../services/platform';
+import { createPortal } from 'react-dom';
+import { platform, type PlatformNotificationPermission } from '../services/platform';
 
 interface FilterDrawerProps {
   isOpen: boolean;
@@ -74,7 +75,42 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
     }
   }, [isOpen, propVisibleStages, propStagesOrder, selectedCountries, selectedGenres]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
+
+  const native = platform.isNativeApp();
+  const ios = !native && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const installed = window.matchMedia?.('(display-mode: standalone)').matches ||
+    ('standalone' in navigator && navigator.standalone === true);
+  const installFirst = ios && !installed && notificationPermission !== 'granted';
+  const unavailable = installFirst || notificationPermission === 'denied' || notificationPermission === 'unsupported';
+  const reminderLabel = { es: 'Avisarme 15 min antes', en: 'Notify me 15 min before', fr: 'Me prévenir 15 min avant' }[language];
+  const hint = installFirst ? {
+    es: 'En Safari, pulsa Compartir y Añadir a pantalla de inicio. Abre AgendaFest desde su icono y activa los avisos.',
+    en: 'In Safari, tap Share and Add to Home Screen. Open AgendaFest from its icon and enable alerts.',
+    fr: 'Dans Safari, touchez Partager puis Sur l’écran d’accueil. Ouvrez AgendaFest depuis son icône et activez les alertes.',
+  } : notificationPermission === 'unsupported' ? {
+    es: 'Los avisos no están disponibles en este dispositivo.', en: 'Alerts are unavailable on this device.', fr: 'Alertes indisponibles sur cet appareil.',
+  } : notificationPermission === 'denied' ? (ios || native ? {
+    es: 'Permite las notificaciones de AgendaFest en los ajustes del dispositivo.',
+    en: 'Allow AgendaFest notifications in device settings.', fr: 'Autorisez les notifications AgendaFest dans les réglages de l’appareil.',
+  } : {
+    es: 'Permite las notificaciones de este sitio en los ajustes del navegador.',
+    en: 'Allow notifications in site settings.', fr: 'Autorisez les notifications dans les paramètres du site.',
+  }) : native ? {
+    es: 'Para conciertos de Mi agenda.', en: 'For shows in My agenda.', fr: 'Pour les concerts de Mon agenda.',
+  } : {
+    es: 'Para conciertos de Mi agenda. Mantén la app abierta y en primer plano.',
+    en: 'For shows in My agenda. Keep the app open and in the foreground.',
+    fr: 'Pour les concerts de Mon agenda. Gardez l’application ouverte au premier plan.',
+  };
 
   // Toggle stage visibility
   const handleToggleStageVisibility = (stage: string) => {
@@ -127,15 +163,15 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
     onClose();
   };
 
-  return (
-    <div
+  return createPortal(
+    <div className="af-festival-agenda af-filter-overlay"
       style={{
         position: 'fixed',
         top: 0,
         bottom: 0,
         left: 0,
         right: 0,
-        zIndex: 100,
+        zIndex: 10000,
         display: 'flex',
         justifyContent: 'flex-end',
         animation: 'fadeIn 0.2s ease-out forwards',
@@ -145,12 +181,12 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
       onClick={onClose}
     >
       {/* Drawer Panel */}
-      <div
+      <div role="dialog" aria-modal="true" aria-label={t(language, 'filterTitle')}
         style={{
-          width: '85%',
-          maxWidth: '380px',
+          width: '100%',
+          maxWidth: '440px',
           height: '100%',
-          background: '#0d0f14',
+          background: 'var(--agenda-canvas)',
           borderLeft: '1px solid var(--border-color)',
           display: 'flex',
           flexDirection: 'column',
@@ -162,25 +198,25 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div
+        <div className="af-filter-header"
           style={{
-            padding: '16px',
+            padding: '8px 16px',
             borderBottom: '1px solid var(--border-color)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
-          <h2 className="font-metal" style={{ fontSize: '1.1rem', fontWeight: '800', letterSpacing: '0.5px' }}>
+          <h2 className="af-filter-title" style={{ fontSize: '1.1rem', fontWeight: '800', letterSpacing: '0.5px' }}>
             {t(language, 'filterTitle')}
           </h2>
           <button
-            onClick={onClose}
+            autoFocus onClick={onClose}
             aria-label={t(language, 'closeFilters')}
             style={{
-              background: 'rgba(255,255,255,0.05)',
+              background: 'transparent',
               border: 'none',
-              color: 'var(--text-secondary)',
+              color: 'white',
               padding: '6px',
               borderRadius: '8px',
               cursor: 'pointer',
@@ -194,7 +230,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
         </div>
 
         {/* Drawer Content */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 16px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="af-filter-content" style={{ flex: 1, overflowY: 'auto', minHeight: 0, padding: '20px 16px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           
           {/* Preferences */}
           <div>
@@ -204,29 +240,21 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             
             <div className="switch-container">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Bell size={16} color={favoriteRemindersEnabled ? 'var(--accent-red)' : 'var(--text-muted)'} />
+                <Bell size={16} color={favoriteRemindersEnabled ? 'var(--agenda-accent)' : 'var(--text-muted)'} />
                 <div>
                   <span style={{ display: 'block', fontSize: '0.88rem', fontWeight: '600' }}>
-                    {language === 'en'
-                      ? 'Notify me 15 min before'
-                      : language === 'fr'
-                        ? 'Me prévenir 15 min avant'
-                        : 'Avisarme 15 min antes'}
+                    {reminderLabel}
                   </span>
-                  <span style={{ display: 'block', marginTop: '2px', fontSize: '0.66rem', color: 'var(--text-muted)' }}>
-                    {notificationPermission === 'unsupported'
-                      ? (language === 'en' ? 'Not supported on this device' : language === 'fr' ? 'Non pris en charge sur cet appareil' : 'No compatible con este dispositivo')
-                      : notificationPermission === 'denied'
-                        ? (language === 'en' ? 'Permission blocked in browser' : language === 'fr' ? 'Autorisation bloquée dans le navigateur' : 'Permiso bloqueado en el navegador')
-                        : (language === 'en' ? 'For your favorite bands' : language === 'fr' ? 'Pour vos groupes favoris' : 'Para tus bandas favoritas')}
-                  </span>
+                  <span id="af-reminder-hint">{hint[language]}</span>
                 </div>
               </div>
               <label className="switch">
                 <input
                   type="checkbox"
+                  aria-label={reminderLabel}
+                  aria-describedby="af-reminder-hint"
                   checked={favoriteRemindersEnabled}
-                  disabled={notificationPermission === 'unsupported' || notificationPermission === 'denied'}
+                  disabled={unavailable && !favoriteRemindersEnabled}
                   onChange={onToggleFavoriteReminders}
                 />
                 <span className="slider"></span>
@@ -239,10 +267,10 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               <button
                 onClick={() => {
                   const confirmMsg = language === 'en'
-                    ? "Are you sure you want to clear all favorite bands? This action cannot be undone."
+                    ? "Remove this edition’s shows from My agenda? This cannot be undone."
                     : language === 'fr'
-                      ? "Voulez-vous vraiment effacer tous vos favoris ? Cette action est irréversible."
-                      : "¿Seguro que deseas borrar todas las bandas de tus favoritos? Esta acción no se puede deshacer.";
+                      ? "Retirer les concerts de cette édition de Mon agenda ? Cette action est irréversible."
+                      : "¿Quitar de Mi agenda los conciertos de esta edición? Esta acción no se puede deshacer.";
                   if (window.confirm(confirmMsg)) {
                     onClearFavorites();
                     onClose();
@@ -251,9 +279,9 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                 style={{
                   marginTop: '14px',
                   width: '100%',
-                  background: 'rgba(255, 0, 60, 0.05)',
-                  border: '1px solid rgba(255, 0, 60, 0.25)',
-                  color: '#ff2a85',
+                  background: '#fff6f6',
+                  border: '1px solid #efcdd2',
+                  color: '#982537',
                   borderRadius: '12px',
                   padding: '10px 14px',
                   fontSize: '0.82rem',
@@ -268,7 +296,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                 className="btn-interactive"
               >
                 <RefreshCw size={12} />
-                {language === 'en' ? 'Clear all my favorites' : language === 'fr' ? 'Effacer tous mes favoris' : 'Borrar todos mis favoritos'}
+                {language === 'en' ? 'Clear this edition’s schedule' : language === 'fr' ? 'Vider ma sélection de cette édition' : 'Vaciar mi selección de esta edición'}
               </button>
             )}
           </div>
@@ -306,7 +334,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                     }}
                     style={{
                       fontSize: '0.7rem',
-                      color: 'var(--accent-red)',
+                      color: 'var(--agenda-accent)',
                       fontWeight: '700',
                       cursor: 'pointer',
                     }}
@@ -327,7 +355,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                   maxHeight: '150px',
                   overflowY: 'auto',
                   padding: '8px 4px',
-                  background: 'rgba(255, 255, 255, 0.01)',
+                  background: 'var(--agenda-surface)',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                 }}
@@ -350,8 +378,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         fontSize: '0.8rem',
                         fontWeight: '600',
                         cursor: 'pointer',
-                        background: isActive ? 'rgba(255, 0, 60, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                        border: isActive ? '1px solid var(--accent-red)' : '1px solid var(--border-color)',
+                        background: isActive ? 'var(--agenda-accent)' : 'white',
+                        border: isActive ? '1px solid var(--agenda-accent)' : '1px solid var(--border-color)',
                         color: isActive ? '#ffffff' : 'var(--text-secondary)',
                         transition: 'all 0.15s ease',
                       }}
@@ -397,7 +425,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                     }}
                     style={{
                       fontSize: '0.7rem',
-                      color: 'var(--accent-red)',
+                      color: 'var(--agenda-accent)',
                       fontWeight: '700',
                       cursor: 'pointer',
                     }}
@@ -418,7 +446,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                   maxHeight: '150px',
                   overflowY: 'auto',
                   padding: '8px 4px',
-                  background: 'rgba(255, 255, 255, 0.01)',
+                  background: 'var(--agenda-surface)',
                   borderRadius: '8px',
                   border: '1px solid var(--border-color)',
                 }}
@@ -441,8 +469,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         fontSize: '0.8rem',
                         fontWeight: '600',
                         cursor: 'pointer',
-                        background: isActive ? 'rgba(255, 0, 60, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                        border: isActive ? '1px solid var(--accent-red)' : '1px solid var(--border-color)',
+                        background: isActive ? 'var(--agenda-accent)' : 'white',
+                        border: isActive ? '1px solid var(--agenda-accent)' : '1px solid var(--border-color)',
                         color: isActive ? '#ffffff' : 'var(--text-secondary)',
                         transition: 'all 0.15s ease',
                       }}
@@ -470,7 +498,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               {localStagesOrder.map((stage, idx) => {
                 const isVisible = localVisibleStages.includes(stage);
                 const stageObj = stagesConfig.find(s => s.name === stage);
-                const stageColor = stageObj ? stageObj.color : '#ffffff';
+                const stageColor = stageObj ? stageObj.color : '#075e64';
 
                 return (
                   <div
@@ -480,8 +508,9 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '10px 12px',
-                      background: isVisible ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.01)',
-                      border: `1px solid ${isVisible ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.02)'}`,
+                      background: isVisible ? 'white' : 'var(--agenda-surface)',
+                      border: '1px solid var(--border-color)',
+                      borderLeft: `4px solid ${stageColor}`,
                       borderRadius: '12px',
                       opacity: isVisible ? 1 : 0.6,
                       transition: 'opacity 0.2s',
@@ -494,7 +523,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: isVisible ? stageColor : 'var(--text-muted)',
+                        color: isVisible ? 'var(--agenda-accent)' : 'var(--text-muted)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -512,7 +541,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         marginLeft: '12px',
                         fontSize: '0.88rem',
                         fontWeight: '700',
-                        color: isVisible ? '#fff' : 'var(--text-secondary)',
+                        color: isVisible ? 'var(--agenda-ink)' : 'var(--text-secondary)',
                       }}
                     >
                       {stage}
@@ -573,7 +602,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             borderTop: '1px solid var(--border-color)',
             display: 'flex',
             gap: '12px',
-            background: '#0a0b0d',
+            background: 'white',
           }}
         >
           {/* Reset Button */}
@@ -581,7 +610,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             onClick={handleReset}
             style={{
               flex: 1,
-              background: 'rgba(255, 255, 255, 0.04)',
+              background: 'var(--agenda-surface)',
               border: '1px solid var(--border-color)',
               color: 'var(--text-secondary)',
               borderRadius: '12px',
@@ -595,8 +624,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               gap: '6px',
               transition: 'background 0.2s',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.04)'; }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#d6ece9'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--agenda-surface)'; }}
           >
             <RefreshCw size={14} />
             {language === 'en' ? 'Reset' : language === 'fr' ? 'Réinitialiser' : 'Restablecer'}
@@ -607,7 +636,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             onClick={handleSave}
             style={{
               flex: 1,
-              background: 'var(--accent-red)',
+              background: 'var(--agenda-accent)',
               border: 'none',
               color: '#ffffff',
               borderRadius: '12px',
@@ -615,7 +644,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               fontSize: '0.85rem',
               fontWeight: '700',
               cursor: 'pointer',
-              boxShadow: '0 4px 15px rgba(255, 0, 60, 0.3)',
+              boxShadow: '0 4px 15px rgba(7,94,100,.18)',
               transition: 'background-color 0.2s, transform 0.1s',
             }}
             className="btn-interactive"
@@ -626,6 +655,6 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>, document.body
   );
 };
