@@ -674,17 +674,18 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onGoHome={() => setActiveTab('home')}
             festivalName={edicionConfig.visibleName}
             language={language}
-          />
-
-          <SearchBar
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            searchGlobal={searchGlobal}
-            onSearchGlobalToggle={setSearchGlobal}
-            onNow={handleScrollToCurrentTime}
-            language={language}
-          />
-          <ScheduleViews language={language} mode={viewMode} onChange={showSchedule} />
+          >
+            <SearchBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              searchGlobal={searchGlobal}
+              onSearchGlobalToggle={setSearchGlobal}
+              onNow={handleScrollToCurrentTime}
+              language={language}
+            >
+              <ScheduleViews language={language} mode={viewMode} onChange={showSchedule} />
+            </SearchBar>
+          </Header>
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
             {renderView()}

@@ -102,6 +102,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
           </div>
           <div className="lineup-header-spacer" />
         </header>
+        {agendaMode && onScheduleChange && <ScheduleViews language={language} mode="cards" onChange={onScheduleChange} />}
 
         {agendaMode && onChangePersonal && <div className="af-pillar-tabs af-agenda-edition-tabs">
           <button type="button" aria-pressed={personal} onClick={() => onChangePersonal(true)}>{agendaLabels[language].selected}</button>
@@ -144,7 +145,6 @@ export const LineupView: React.FC<LineupViewProps> = ({
             </button>
           ))}
         </nav>
-        {agendaMode && onScheduleChange && <ScheduleViews language={language} mode="cards" onChange={onScheduleChange} />}
       </div>
 
       <main className="lineup-grid" aria-live="polite">

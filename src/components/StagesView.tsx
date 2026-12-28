@@ -38,28 +38,24 @@ export const StagesView: React.FC<StagesViewProps> = ({
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const MINUTE_WIDTH = 3.8;
-  const HOUR_WIDTH = 60 * MINUTE_WIDTH;
-  
   const TIMELINE_START_HOUR = dayStartHour;
   const TIMELINE_END_HOUR = dayEndHour < dayStartHour ? dayEndHour + 24 : dayEndHour;
   const TOTAL_HOURS = TIMELINE_END_HOUR - TIMELINE_START_HOUR;
-  const TIMELINE_WIDTH = TOTAL_HOURS * HOUR_WIDTH;
 
   const pending = acts.filter(act => act.duration <= 0);
   const firstStart = Math.min(...acts.filter(act => act.duration > 0).map(a => a.startMinutes));
   // Auto-scroll to the first act of the day when day changes
   useEffect(() => {
     if (scrollContainerRef.current && Number.isFinite(firstStart)) {
-      const scrollPos = Math.max(0, firstStart * MINUTE_WIDTH - 16);
+      const scale = parseFloat(getComputedStyle(scrollContainerRef.current).getPropertyValue('--minute')) || 3.8;
+      const scrollPos = Math.max(0, Math.floor(firstStart / 30) * 30 * scale - 24);
       scrollContainerRef.current.scrollLeft = scrollPos;
     }
-  }, [firstStart, MINUTE_WIDTH]);
+  }, [firstStart]);
 
   // Generate half-hour marks for the header and vertical grid lines
   const hourMarks = useMemo(() => {
     const marks = [];
-    const HALF_HOUR_WIDTH = 30 * MINUTE_WIDTH;
     const TOTAL_HALF_HOURS = TOTAL_HOURS * 2;
     for (let i = 0; i <= TOTAL_HALF_HOURS; i++) {
       const totalMinutes = i * 30;
@@ -69,7 +65,7 @@ export const StagesView: React.FC<StagesViewProps> = ({
       const timeStr = `${displayHour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
       marks.push({
         timeStr,
-        offset: i * HALF_HOUR_WIDTH,
+        offset: totalMinutes,
         isHalfHour: minutes === 30,
       });
     }
@@ -87,25 +83,25 @@ export const StagesView: React.FC<StagesViewProps> = ({
 
   return (
     <div className="af-timeline" ref={scrollContainerRef}>
-      <div className="af-time-canvas" style={{ width: TIMELINE_WIDTH + 88 }}>
+      <div className="af-time-canvas" style={{ width: `calc(var(--stage) + ${TOTAL_HOURS * 60} * var(--minute))` }}>
         <div className="af-time-scale">
           <div className="af-stage-name">{{ es: 'Escenario', en: 'Stage', fr: 'Scène' }[language]}</div>
           {hourMarks.map(mark => <span key={mark.offset} data-half={mark.isHalfHour}
-            style={{ left: 88 + mark.offset }}>{mark.timeStr}</span>)}
+            style={{ left: `calc(var(--stage) + ${mark.offset} * var(--minute))` }}>{mark.timeStr}</span>)}
         </div>
         {shouldShowLive && currentTimeMinutes >= 0 && currentTimeMinutes < TOTAL_HOURS * 60 &&
-          <div id="timeline-now-marker" style={{ left: 88 + currentTimeMinutes * MINUTE_WIDTH }} />}
+          <div id="timeline-now-marker" style={{ left: `calc(var(--stage) + ${currentTimeMinutes} * var(--minute))` }} />}
         {stages.map(stage => (
           <div key={stage} className="af-stage-row">
             <div className="af-stage-name">
               <i style={{ background: editionStages.find(s => s.name === stage)?.color }} />{stage}
             </div>
-            <div className="af-stage-track" style={{ backgroundSize: HOUR_WIDTH + 'px 100%' }}>
+            <div className="af-stage-track">
               {actsByStage[stage].map(act => (
                 <ScheduleAct key={act.id} act={act} language={language} favorite={favorites.includes(act.id)}
                   conflict={conflictActIds.has(act.id)} conflicts={conflicts} now={currentTimeMinutes}
                   live={shouldShowLive} onToggleFavorite={onToggleFavorite} onSelectAct={onSelectAct}
-                  style={{ left: act.startMinutes * MINUTE_WIDTH + 2, width: act.duration * MINUTE_WIDTH - 4 }} />
+                  style={{ left: `calc(${act.startMinutes} * var(--minute) + 2px)`, width: `calc(${act.duration} * var(--minute) - 4px)` }} />
               ))}
             </div>
           </div>

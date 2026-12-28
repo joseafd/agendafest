@@ -1,7 +1,10 @@
+import { ChartGantt, List, LayoutGrid } from 'lucide-react';
 import type { Language } from '../utils/translations';
 import './FestivalAgenda.css';
 
 export type ScheduleMode = 'stages' | 'hours' | 'cards';
+
+const icons = { stages: ChartGantt, hours: List, cards: LayoutGrid };
 
 const labels = {
   es: { group: 'Vista de horarios', stages: 'Cronología', hours: 'Lista', cards: 'Tarjetas' },
@@ -17,11 +20,15 @@ export function ScheduleViews({ language, mode, onChange }: {
   const copy = labels[language];
   return (
     <div className="af-schedule-views" role="group" aria-label={copy.group}>
-      {(['stages', 'hours', 'cards'] as const).map(value => (
-        <button key={value} type="button" aria-pressed={mode === value} onClick={() => onChange(value)}>
-          {copy[value]}
-        </button>
-      ))}
+      {(['stages', 'hours', 'cards'] as const).map(value => {
+        const Icon = icons[value];
+        return (
+          <button key={value} type="button" aria-label={copy[value]} title={copy[value]}
+            aria-pressed={mode === value} onClick={() => onChange(value)}>
+            <Icon size={22} aria-hidden="true" />
+          </button>
+        );
+      })}
     </div>
   );
 }

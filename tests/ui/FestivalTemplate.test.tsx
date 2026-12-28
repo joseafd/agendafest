@@ -106,6 +106,11 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
   expect(preview.container.querySelectorAll('.schedule-heading .lineup-header button')).toHaveLength(2);
   expect(screen.queryByRole('button', { name: /cambiar idioma|instalación y ayuda|compartir favoritos/i })).toBeNull();
   const mode = (name: string) => screen.getByRole('button', { name });
+  for (const name of ['Cronología', 'Lista', 'Tarjetas']) {
+    expect(mode(name).textContent).toBe('');
+    expect(mode(name).querySelector('svg')).toBeTruthy();
+    expect(mode(name).title).toBe(name);
+  }
   expect(mode('Cronología').getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(mode('Lista'));
   expect(mode('Lista').getAttribute('aria-pressed')).toBe('true');

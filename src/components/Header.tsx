@@ -5,6 +5,7 @@ import { t, getLocalizedDayLabel } from '../utils/translations';
 import type { Language } from '../utils/translations';
 
 interface HeaderProps {
+  children: React.ReactNode;
   days: FestivalDay[];
   selectedDayId: string;
   onSelectDay: (id: string) => void;
@@ -16,6 +17,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  children,
   days,
   selectedDayId,
   onSelectDay,
@@ -36,6 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button className="lineup-back" data-active={hasActiveFilters} onClick={onOpenFilters}
           aria-label={t(language, 'openFilters')}><SlidersHorizontal size={20} /></button>
       </div>
+      {children}
       <nav className="lineup-day-tabs">
         {days.map(day => {
           const [name, number] = getLocalizedDayLabel(day.dayLabel, language).split(' ');

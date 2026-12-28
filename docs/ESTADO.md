@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Horarios · selector de iconos y cronología móvil · 28 de diciembre de 2026
+
+El selector de Cronología, Lista y Tarjetas usa iconos con nombres accesibles y títulos ES, EN y FR bajo la cabecera de las tres vistas. Se mantiene la entrada por Cronología. La lupa despliega la búsqueda, cerrarla limpia el texto. A 600 px o menos, la escala es de 3,2 px/min, la columna de escenario mide 74 px y las filas 112 px. Se conservan las proporciones temporales y los avisos de solape.
+
+Chrome comprobó las ocho ediciones, la copia HTML local de Karmøygeddon, las tres vistas a 320, 390 y 1280 px, la búsqueda y el solape Sylosis/Fury. Fotos externas bloqueadas en la revisión visual. 27 pruebas dirigidas y cuatro controles del paquete superados. Sin publicación. Verificar develop antes de promover.
+
 ### Presentación de Horarios · 28 de diciembre de 2026
 
 Cronología y Lista usan la cabecera y la paleta clara de Tarjetas. La cabecera conserva volver y filtros. Idioma se gestiona desde la navegación general. Compartir favoritos y ayuda siguen como texto en el panel de filtros. Ahora se sitúa junto a la búsqueda. Las actuaciones guardadas muestran el calendario marcado sobre verde. Los solapes entre actuaciones seleccionadas muestran minutos, tramo ámbar en Cronología y la otra banda en Lista. Los conciertos sin duración válida se muestran aparte en ambas vistas, sin modificar los datos originales.
