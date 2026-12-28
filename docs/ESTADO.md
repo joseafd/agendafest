@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Horarios · fotos en Cronología · 28 de diciembre de 2026
+
+Cronología reutiliza las fotos de Lista y Tarjetas con la identidad vinculada a la edición y la actuación, también en Sin horario confirmado. Tocar la foto abre la ficha. La selección sigue en un botón independiente. Se mantiene la escala horizontal. Las filas miden ahora 150 px en móvil y 172 px en escritorio.
+
+Chrome comprobó la navegación en las ocho ediciones, la presencia de imágenes y la lectura de las horas a 320 px. En la copia HTML local de Karmøygeddon se verificaron las 41 actuaciones y el solape Sylosis/Fury. La copia incluye 40 fotos sin conexión. Divided Multitude conserva su enlace externo. Las fotos externas no se incorporan a Git. 30 pruebas dirigidas, compilación y cuatro controles del paquete superados. Sin publicación en main.
+
 ### Horarios · selector de iconos y cronología móvil · 28 de diciembre de 2026
 
 El selector de Cronología, Lista y Tarjetas usa iconos con nombres accesibles y títulos ES, EN y FR bajo la cabecera de las tres vistas. Se mantiene la entrada por Cronología. La lupa despliega la búsqueda, cerrarla limpia el texto. A 600 px o menos, la escala es de 3,2 px/min, la columna de escenario mide 74 px y las filas 112 px. Se conservan las proporciones temporales y los avisos de solape.

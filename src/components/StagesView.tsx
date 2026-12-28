@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useMemo } from 'react';
 import type { Act, StageConfig } from '../data/festivalData';
 
+import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
+import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 import { ScheduleAct } from './ScheduleAct';
 import type { Language } from '../utils/translations';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
@@ -19,6 +21,7 @@ interface StagesViewProps {
   dayStartHour: number;
   dayEndHour: number;
   editionStages: StageConfig[];
+  editionId?: string;
 }
 
 export const StagesView: React.FC<StagesViewProps> = ({
@@ -35,7 +38,15 @@ export const StagesView: React.FC<StagesViewProps> = ({
   dayStartHour,
   dayEndHour,
   editionStages,
+  editionId,
 }) => {
+  const directory = useScheduledArtistDirectory();
+  const photo = (act: Act) => (
+    <span className="af-show-photo">
+      <ScheduledArtistArtwork compact act={act}
+        record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
+    </span>
+  );
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const TIMELINE_START_HOUR = dayStartHour;
@@ -101,7 +112,9 @@ export const StagesView: React.FC<StagesViewProps> = ({
                 <ScheduleAct key={act.id} act={act} language={language} favorite={favorites.includes(act.id)}
                   conflict={conflictActIds.has(act.id)} conflicts={conflicts} now={currentTimeMinutes}
                   live={shouldShowLive} onToggleFavorite={onToggleFavorite} onSelectAct={onSelectAct}
-                  style={{ left: `calc(${act.startMinutes} * var(--minute) + 2px)`, width: `calc(${act.duration} * var(--minute) - 4px)` }} />
+                  style={{ left: `calc(${act.startMinutes} * var(--minute) + 2px)`, width: `calc(${act.duration} * var(--minute) - 4px)` }}>
+                  {photo(act)}
+                </ScheduleAct>
               ))}
             </div>
           </div>
@@ -111,7 +124,9 @@ export const StagesView: React.FC<StagesViewProps> = ({
         <h2>{{ es: 'Sin horario confirmado', en: 'Time to be confirmed', fr: 'Horaire à confirmer' }[language]}</h2>
         {pending.map(act => <ScheduleAct key={act.id} act={act} language={language} favorite={favorites.includes(act.id)}
           conflict={false} now={currentTimeMinutes} live={false} stageColor="#075e64"
-          onToggleFavorite={onToggleFavorite} onSelectAct={onSelectAct} />)}
+          onToggleFavorite={onToggleFavorite} onSelectAct={onSelectAct}>
+          {photo(act)}
+        </ScheduleAct>)}
       </section>}
     </div>
   );

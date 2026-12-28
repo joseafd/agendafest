@@ -591,6 +591,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       const orderedVisibleStages = stagesOrder.filter((stage) => visibleStages.includes(stage));
       return (
         <StagesView
+          editionId={edicionConfig.edicionId}
           acts={filteredActs}
           stages={orderedVisibleStages}
           favorites={favorites}
