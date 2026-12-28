@@ -2,7 +2,7 @@ const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
 const { createQualityChecker } = require('./artist-quality');
-const { createIntakeEvidence } = require('./intake-identity-evidence');
+const { createIntakeEvidence, hasSocial, matchPriorSocial } = require('./intake-identity-evidence');
 
 const directoryFile = path.resolve(__dirname, '../src/data/artistProfiles.json');
 const identity = import('../src/data/artistIdentity.mjs');
@@ -67,6 +67,32 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
       } catch { /* leave in the review queue */ }
     }
   }
+  // Use the remaining request budget for artists without a verified Spotify
+  // account. Only accept the artist-specific links parsed from a known page.
+  if (getPage) for (const appearance of roster) {
+    if (priorRequests >= 12 || Date.now() >= deadline) break;
+    if (!hasSocial(appearance.profile) || proofFor(appearance) || priorEvidence.has(appearance) ||
+        sources.has(announcedArtistKey(appearance.name, appearance.url ?? edition.posterLineup?.source))) continue;
+    const matches = [...(names.get(artistSearchKey(appearance.name)) ?? [])];
+    if (matches.length !== 1) continue;
+    const record = matches[0];
+    const pages = record.sources.filter(source =>
+      normalizeArtistName(source.name) === normalizeArtistName(appearance.name) &&
+      /^https:\/\/(?:hellfest\.fr\/artiste|www\.graspop\.be\/en\/bands)\/[^/?#]+$/.test(source.url));
+    if (pages.length !== 1) continue;
+    const source = pages[0];
+    const url = canonicalArtistSource(source.url);
+    if (!url || url === canonicalArtistSource(appearance.url)) continue;
+    const festivalId = url.startsWith('https://hellfest.fr/') ? 'hellfest' : 'graspop-metal-meeting';
+    priorRequests++;
+    try {
+      const { readArtistProfile } = require('./catalog-artist-profiles');
+      const prior = readArtistProfile({ festivalId }, { name: source.name, url }, await getPage(url), { identityEvidence: true });
+      if (!prior || prior.conflicts.length) continue;
+      const social = await matchPriorSocial(appearance, prior.profile, record, directory, roster);
+      if (social) priorEvidence.set(appearance, { record, url, social, socialOnly: true });
+    } catch { /* An unavailable prior page leaves the identity pending. */ }
+  }
   const results = roster.map(appearance => {
     const url = appearance.url ?? edition.posterLineup?.source;
     const matches = [...(names.get(artistSearchKey(appearance.name)) ?? [])];
@@ -82,10 +108,12 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
       (owners[0] && !exact.length && !proof?.social && !aliases(owners[0]).some(name => normalizeArtistName(name) === normalizeArtistName(appearance.name))) ||
       (officialId && record && ((record.fields?.spotifyUrl && spotifyArtistId(record.fields.spotifyUrl) && spotifyArtistId(record.fields.spotifyUrl) !== officialId) || record.fields?.spotifyUrl === null || (record.locked?.includes('spotifyUrl') && !record.verifiedSpotify)));
     const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
-    const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : proof?.social && !officialId ? 'verified-social' : 'verified-spotify') : 'new';
+    const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : (prior?.socialOnly || (proof?.social && !officialId)) ? 'verified-social' : 'verified-spotify') : 'new';
     const websiteEvidence = !conflicts && appearance.verifiedWebsiteAccount && sourceId ? { website: appearance.verifiedWebsiteAccount, spotifyUrl: appearance.profile.spotifyUrl } : undefined;
     const incomingProfile = Object.fromEntries(Object.entries(appearance.profile ?? {}).filter(([field, value]) => Object.hasOwn(artistFields, field) && typeof value === 'string' && value.trim()));
-    return { name: appearance.name, url, status, incomingProfile, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
+    return { name: appearance.name, url, status, incomingProfile, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior?.socialOnly && status === 'verified-social' && { evidence: {
+      prior: prior.url, witness: prior.social, extra: url, reason: 'Una cuenta artística exclusiva coincide con la ficha oficial de otro festival.',
+    } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
   });
   const counts = Object.fromEntries(['linked', 'verified-spotify', 'verified-social', 'review', 'conflict', 'new'].map(status => [status, results.filter(row => row.status === status).length]));
   return { total: results.length, counts, websiteAccredited: results.filter(row => row.websiteEvidence).length, results };

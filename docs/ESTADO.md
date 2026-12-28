@@ -6,6 +6,45 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Seguimiento web y alta progresiva · 28 de diciembre de 2026
+
+Preparado para revisión en develop. La consulta web se refuerza durante los 30 días previos y pasa a frecuencia horaria los cinco últimos y durante la edición. Roadburn tiene su propio calendario de 2027. La app actualiza el catálogo al recuperar actividad y periódicamente. Copenhell conserva el histórico de Marilyn Manson y excluye la baja de las actuaciones activas. Karmøygeddon admite cambios de día, hora y escenario sobre 41 identificadores revisados. Un cartel incompleto o incompatible conserva la parrilla anterior. No hay lectura automática de redes ni avisos push.
+
+Studio puede completar una edición guardada de la misma URL y año con una nueva consulta. Conserva ausencias y valores previos, comprueba la revisión y deriva discrepancias a Alta semiautomática. Validados con datos locales la ampliación progresiva, los límites del calendario, la baja, el cambio horario, la compilación y el presupuesto de tamaño. Pendientes el control integral en GitHub, la aprobación de la promoción, comprobar las primeras consultas programadas y probar en iPhone real. No se han ejecutado monitores manualmente.
+
+### Antecedente de avisos de última hora · 28 de diciembre de 2026
+
+Registrada la necesidad de recoger avisos oficiales en redes y cambios encadenados de programa en la decisión 66. La [hoja de ruta](HOJA_DE_RUTA.md) incluye una prueba ficticia del Resu y criterios de revisión, sincronización y aviso personal. Solo documentación. Siguen pendientes la validación del flujo, el desarrollo y la prueba en dispositivos reales. No se han activado servicios ni modificado el seguimiento.
+
+### Copenhell 2027 · diagnóstico de baja confirmada · 28 de diciembre de 2026
+
+El [aviso oficial](https://copenhell.dk/en/schedule-change-marilyn-manson-moves-to-k-b-hallen-copenhagen/) figura en las noticias del [estado del 27 de diciembre](https://github.com/joseafd/agendafest/blob/d362c8b6f9e4ff89f63f00b84a696a98d668e64c/festival-catalog.json) con fecha 16 de diciembre. El [programa](https://copenhell.dk/program/) contiene 60 nombres frente a 61 en el catálogo. Solo falta Marilyn Manson, trasladado fuera del festival al K.B. Hallen el 8 de junio de 2027.
+
+Reproducción aislada con los servicios de producción de main cec8a54, los nombres oficiales y las URL de la copia guardada. No se ejecutó el monitor ni se modificaron datos de usuarios.
+
+- En tres actualizaciones simuladas, mergeLineup conserva 61 aunque recibe 60. Preserva ausencias por seguridad y no distingue una baja acreditada. La noticia no genera un evento de baja.
+- Con una lista corregida de 60, mergeCatalogs conserva 61 si había 61 en caché. Sin la copia anterior muestra 60. En este último caso la elección de agenda queda no disponible, sin indicación de cancelación. El favorito se conserva. cancellationChanges solo procesa Resurrection Fest 2027.
+- En la validación inicial de Studio, matchArtists acepta los 40 nombres iniciales y rechaza el segundo anuncio de 21 porque exige que Manson siga activo. La consulta puede quedarse sin cartel.
+
+Pendiente de aprobación funcional. Probar una baja por edición y referencia exacta con fuente oficial persistente, independiente de las noticias rotatorias. Debe prevalecer sobre la caché y los anuncios antiguos, conservar favoritos, identificar la cancelación en la agenda y admitir una reincorporación posterior confirmada. Una ausencia aislada no debe retirar artistas. No se ha corregido ni publicado el comportamiento.
+
+### Bandas · segunda revisión de identidades · 28 de diciembre de 2026
+
+[Auditoría y comprobantes](AUDITORIA_BANDAS_20261228.md). Resueltos otros 44 grupos mediante 55 referencias. Quedan nueve grupos abiertos y 158 referencias sin vincular que no equivalen a duplicados. Hay 767 identidades y 925 fichas visibles. Sin cambios en las 1.176 apariciones. Se verificaron 91 favoritos simulados y se actualizó el Instagram de FEUERSCHWANZ. Pendiente prioritario para el catálogo de Copenhell: confirmar la retirada de Marilyn Manson en la próxima actualización. El organizador trasladó su concierto fuera del festival. No se han ejecutado monitores ni publicado cambios.
+
+### Bandas · revisión de las 65 coincidencias · 28 de diciembre de 2026
+
+[Auditoría individual](AUDITORIA_BANDAS_20261228.md). Se han añadido 12 referencias de Wacken mediante el guardado de Studio, sin cambiar otros datos. Explorar bandas pasa de 984 a 972 fichas y de 65 a 53 grupos pendientes. Las 12 referencias previas resuelven el favorito al mismo ID que la ficha de destino. Studio puede contrastar la cuenta exclusiva de una ficha oficial previa de Graspop o Hellfest dentro del límite de consultas existente. No se ha publicado. Siguiente revisión propuesta para Copenhell y las cinco coincidencias de Spotify sin acreditar. La prueba móvil sigue pendiente.
+
+### Diagnóstico y propuesta de consolidación · 28 de diciembre de 2026
+
+Se ha actualizado la [hoja de ruta](HOJA_DE_RUTA.md) con la prueba móvil propuesta, la revisión de identidades, el cierre progresivo de Studio y los criterios visuales para la beta. La reconstrucción local de Explorar bandas arroja 65 grupos candidatos a revisión, 57 con referencias de Copenhell o Wacken. No se han modificado datos ni código. Pendiente comprobar la versión publicada en dispositivos físicos, empezando por el recorrido de Karmøygeddon en iPhone. No se ha iniciado otro bloque de implementación.
+
+### Publicación en producción · 28 de diciembre de 2026
+
+- [PR 25](https://github.com/joseafd/agendafest/pull/25) fusionada en main con autorización de publicación. Los 18 commits de develop hasta 12dec024 están incluidos en cec8a54b. [Verificar AgendaFest](https://github.com/joseafd/agendafest/actions/runs/52278265637), [auditoría y despliegue](https://github.com/joseafd/agendafest/actions/runs/52278546447) y [Pages](https://github.com/joseafd/agendafest/actions/runs/52278786156) correctos. Quedan publicados los avances de los bloques anteriores, incluidos Karmøygeddon, Line Up, Horarios y los controles de favoritos. Studio sigue siendo local.
+- Comprobado en https://agendafest.app/ tras recargar la portada inicialmente almacenada en caché. Los archivos index-DQl-YwKt.js e index-Ds_1m0Wt.css coinciden con gh-pages (391f25f6). Nueve festivales, 41 actuaciones de Karmøygeddon en Line Up (14, 14 y 13), Cronología inicial y cambio a Lista. Mi agenda y Mis bandas cargan sin alterar selecciones. Los halos y las tarjetas guardadas se probaron en desarrollo. No se repitieron importaciones ni se lanzaron monitores manuales. Siguiente paso sugerido, validar en un móvil con la PWA instalada.
+
 ### Coherencia visual de favoritos y Mi agenda · 28 de diciembre de 2026
 
 - Se eliminan la banda de color del día y la reserva de 54 px de la ficha de artista anunciado. La protección especial para imágenes temporales se limita a la candidata mostrada. Un único estilo de controles sobre fotos incluye Bandas, fichas, Line Up y Mi agenda. Se amplía el halo a los favoritos de festivales y a las filas, y se unifican las pestañas de Bandas con los demás apartados.

@@ -101,6 +101,8 @@ function matchArtists(program, list, finalSentence = false) {
 
 async function readCopenhellLineup($, home, getPage, bootstrap) {
   const program = readProgram($, home);
+  const withdrawals = require('../src/data/reviewedLineupChanges.json').filter(c =>
+    c.editionId === 'copenhell-' + year && c.cancelled);
   if (bootstrap) {
     // The program page itself has no year. Check its first roster against
     // both dated, edition-specific official announcements before registering it.
@@ -110,7 +112,11 @@ async function readCopenhellLineup($, home, getPage, bootstrap) {
     if (baseline?.kind !== 'baseline' || additions?.kind !== 'additions' || baseline.date >= additions.date) {
       throw new Error('No se pudieron verificar los dos anuncios que identifican el programa de Copenhell 2027.');
     }
-    const names = new Set([...matchArtists(program, baseline.artists), ...matchArtists(program, additions.artists, true)].map(artist => artist.url));
+    // These are historical announcements. An explicitly withdrawn act need
+    // not appear on the current programme to verify the original roster.
+    const historical = new Map(program);
+    for (const change of withdrawals) if (!historical.has(key(change.name))) historical.set(key(change.name), change);
+    const names = new Set([...matchArtists(historical, baseline.artists), ...matchArtists(historical, additions.artists, true)].map(artist => artist.url));
     if (names.size !== baseline.artists.length + additions.artists.length) {
       throw new Error('Los anuncios de Copenhell no separan inequívocamente las incorporaciones del cartel base.');
     }

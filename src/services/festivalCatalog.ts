@@ -1,3 +1,5 @@
+import reviewedChanges from '../data/reviewedLineupChanges.json';
+import { announcedArtistKey } from '../data/artistIdentity.mjs';
 import { formatPlaceParts } from '../utils/festivalLocation';
 import initialCatalog from '../data/festivalCatalogSeed.json';
 import type { FestivalEdition } from '../data/festivalData';
@@ -31,7 +33,10 @@ export interface CatalogProgramme { date: string; stage?: string; updatedOn: str
 export type CatalogArtistProfile = Partial<Record<'country' | 'genre' | 'spotifyUrl' | 'youtubeUrl' |
   'officialWebsite' | 'instagramUrl' | 'facebookUrl' | 'tiktokUrl' | 'xUrl' | 'bandcampUrl' | 'imageUrl' | 'thumbnailUrl' | 'logoUrl', string>>;
 
+export type LineupChange = typeof reviewedChanges[number];
+
 export interface CatalogLineupWatch {
+  changes?: LineupChange[];
   artists: CatalogArtist[];
   updates: { detectedOn: string; urls: string[] }[];
 }
@@ -105,9 +110,31 @@ function sanitizeProgramme(entry: CatalogEntry): CatalogEntry {
   }) } };
 }
 
+// Keep withdrawal evidence separately from the active programme. Never let
+// an older or longer cached roster silently restore a cancelled appearance.
+export function lineupChanges(entry: CatalogEntry, saved?: CatalogLineupWatch) {
+  const events = new Map<string, LineupChange>();
+  for (const list of [reviewedChanges, saved?.changes, entry.lineupWatch?.changes]) {
+    if (!Array.isArray(list)) continue;
+    for (const change of list) {
+      if (!change || change.editionId !== entry.id || typeof change.cancelled !== 'boolean' ||
+          typeof change.name !== 'string' || typeof change.date !== 'string' || !dateIsValid(change.date) ||
+          !isHttps(change.source) || !isHttps(entry.source) ||
+          new URL(change.source).origin !== new URL(entry.source).origin) continue;
+      const key = announcedArtistKey(change.name, change.url);
+      if (key && (!events.has(key) || events.get(key)!.date < change.date)) events.set(key, change);
+    }
+  }
+  return events;
+}
+
 // Keep poster references stable; trusted development review profiles may supplement them.
 export function getCatalogArtists(entry?: CatalogEntry): CatalogArtist[] | undefined {
-  if (entry?.lineupWatch) return entry.lineupWatch.artists;
+  if (entry?.lineupWatch) {
+    const changes = lineupChanges(entry);
+    return changes.size ? entry.lineupWatch.artists.filter(a => !changes.get(announcedArtistKey(a.name,a.url))?.cancelled)
+      : entry.lineupWatch.artists;
+  }
   return entry?.posterLineup?.artists.map(artist => ({ ...artist, url: entry.posterLineup!.source, sourceType: 'announcement' }));
 }
 
@@ -254,7 +281,8 @@ function mergeCatalogs(...lists: CatalogEntry[][]) {
           ? observedProgramme : savedProgramme;
         return { ...artist, ...(area && { area }), programme, profile: Object.keys(profile).length ? profile : undefined };
       });
-      byId.set(entry.id, { ...entry, lineupWatch: { ...roster, artists } });
+      const changes = [...lineupChanges(entry, savedWatch).values()];
+      byId.set(entry.id, { ...entry, lineupWatch: { ...roster, artists, ...(changes.length && { changes }) } });
     } else {
       byId.set(entry.id, entry);
     }
@@ -291,7 +319,7 @@ export const getInitialFestivalPosters = () => readFestivalPosters(storage.getJs
 
 export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (posters: Map<string, WatchedFestivalPoster>) => void,
   onResurrection?: (watch: ResurrectionLineupWatch | undefined) => void,
-  onNews?: (news: Map<string, OfficialFestivalNews>) => void): Promise<CatalogEntry[]> {
+  onNews?: (news: Map<string, OfficialFestivalNews>) => void, onTimetable?: (value:unknown) => void): Promise<CatalogEntry[]> {
   const response = await fetch(feedUrl, { signal, cache: 'no-cache' });
   if (!response.ok) throw new Error('No se pudo consultar el catálogo.');
   const payload = await response.json();
@@ -313,6 +341,7 @@ export async function fetchFestivalCatalog(signal: AbortSignal, onPosters?: (pos
     onResurrection?.(resurrection);
     const news = cacheFestivalNews(payload.news, editions);
     onNews?.(news);
+    if (payload.timetable) onTimetable?.(payload.timetable);
   }
   return editions;
 }

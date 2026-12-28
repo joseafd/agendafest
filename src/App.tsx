@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { initialTimetable, cacheTimetable, applyTimetable } from './services/officialTimetable';
 import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
@@ -53,7 +54,9 @@ const LoadingScreen = ({ language }: { language: Language }) => (
 );
 
 export default function App() {
-  const [agendaFestData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
+  const [baseData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
+  const [timetable,setTimetable] = useState(initialTimetable);
+  const agendaFestData = useMemo(() => applyTimetable(baseData,timetable),[baseData,timetable]);
   const [loadError, setLoadError] = useState(false);
   const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
   const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -136,7 +139,8 @@ export default function App() {
     const controller = new AbortController();
     let active = true;
     const timeout = window.setTimeout(() => controller.abort(), 8000);
-    void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch, setFestivalNews).then(editions => {
+    void fetchFestivalCatalog(controller.signal, setPosters, setResurrectionWatch, setFestivalNews,
+      value => setTimetable(cacheTimetable(value))).then(editions => {
       if (active && !controller.signal.aborted) {
         setCatalog(editions);
         setCatalogStatus('ready');
@@ -151,6 +155,23 @@ export default function App() {
       controller.abort();
     };
   }, [catalogAttempt]);
+
+  useEffect(() => {
+    let last = Date.now();
+    const refresh = () => {
+      if (document.hidden || !navigator.onLine || Date.now() - last < 60000) return;
+      last = Date.now();
+      setCatalogAttempt(n => n + 1);
+    };
+    const timer = window.setInterval(refresh, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('online', refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('online', refresh);
+    };
+  }, []);
 
   useEffect(() => {
     storage.setString('af_language', language);
@@ -215,7 +236,7 @@ export default function App() {
 
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={reviewPosters}>
-      <AgendaReconciler editions={editionsList} watch={resurrectionWatch}>
+      <AgendaReconciler catalog={catalog} editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
         {testPilots && <p role="status" style={{ textAlign: "center" }}>{testPilots.label}</p>}

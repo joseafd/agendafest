@@ -207,6 +207,10 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 65. **Coherencia de favoritos** - *28 de diciembre de 2026.* En Bandas, Inicio, Festivales y Mi agenda, mostrar el halo rojo al activar el corazón, también en móvil y dentro de la ficha de artista. En filas claras conservar el verde oscuro por contraste. Presentar la fecha de Mi agenda sin franja de color y las fotos de las fichas sin cabecera vacía. Conservar atribución y protección de las imágenes temporales de revisión.
 
+66. **Cambios de última hora durante el festival** — *28 de diciembre de 2026, necesidad identificada por el usuario.* Contemplar bajas, sustituciones, cambios de día, hora o escenario y reprogramaciones que afectan a varias actuaciones, incluso la misma mañana. Admitir como evidencia un aviso oficial en redes sociales aunque aún no exista noticia en la web. Considerar su impacto en Mi agenda, solapamientos y avisos. Mantener la separación entre identidad, actuación y favorito. La estrategia de detección y entrega queda pendiente de validación. No se autoriza con ello activar monitores, proveedores o notificaciones.
+
+67. **Seguimiento de la web oficial** — *28 de diciembre de 2026.* Mantener la consulta diaria ordinaria, añadir otra entre 30 y 6 días antes y consultar cada hora desde cinco días antes hasta el último día local de la edición. Reservar la revisión humana para excepciones. Una ausencia aislada no acredita una cancelación. Aplazar la automatización de redes sociales.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

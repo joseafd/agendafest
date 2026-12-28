@@ -50,24 +50,18 @@ if (catalogForm) {
   document.addEventListener('agendafest:open-artist-intake',()=>{document.getElementById('artistDirectory').open=true;});
   function localSummary(cards) {
     if(!finish || !review?.reviewId || savedLocal || savingLocal) return;
-    if(review.localDraft){
-      savedLocal=review.localDraft;
-      finish.hidden=openLocal.hidden=anotherLocal.hidden=false;
-      confirmLocal.hidden=true;
-      finishTitle.textContent='Edición ya guardada en Studio';
-      finishSummary.textContent=savedLocal.name+' '+savedLocal.year+' · '+savedLocal.count+' actuaciones. La consulta no ha modificado la edición.';
-      return;
-    }
+    openLocal.hidden=anotherLocal.hidden=!review.localDraft;
+    confirmLocal.textContent=review.localDraft?'Completar edición guardada':'Confirmar importación';
     const total=review.edition.lineupWatch?.artists?.length ?? review.edition.posterLineup?.artists?.length ?? 0;
     const unresolved=cards.filter(c=>c.dataset.identityPending==='yes' || c.dataset.identityRejected==='yes' || c.dataset.photoPending==='yes').length;
     const auto=cards.filter(c=>c.dataset.photoDecision==='auto').length;
     finish.hidden=false;
     confirmLocal.hidden=false;
     confirmLocal.disabled=!total || cards.length!==total || unresolved>0 || !review.identities?.results;
-    finishTitle.textContent=confirmLocal.disabled?'Revisión pendiente':'Listo para importar';
+    finishTitle.textContent=confirmLocal.disabled?'Revisión pendiente':review.localDraft?'Listo para completar la edición':'Listo para importar';
     finishSummary.textContent=total+' actuaciones · '+unresolved+' por revisar · '+auto+' fotos propuestas automáticamente. '+
       (!total || cards.length!==total?'Falta comprobar el cartel. ':auto?'Comprueba las propuestas en «Fotos disponibles o aceptadas». ':'')+
-      'Al confirmar se guardan las fichas y la edición en Studio, sin publicar.';
+      (review.localDraft?'Hay '+review.localDraft.count+' actuaciones guardadas. Se añadirán novedades y se completarán huecos sin borrar actuaciones ni sustituir horarios. Sin publicar.':'Al confirmar se guardan las fichas y la edición en Studio, sin publicar.');
   }
   confirmLocal?.addEventListener('click',async()=>{
     if(!review || savingLocal || savedLocal || confirmLocal.disabled) return;
@@ -84,7 +78,7 @@ if (catalogForm) {
       const result=await catalogRequest('confirm',{reviewId:review.reviewId,choices});
       savedLocal=result;
       finishTitle.textContent='Importación completada · '+result.name+' '+result.year;
-      finishSummary.textContent=result.count+' actuaciones · '+result.created+' fichas nuevas · '+result.linked+' vinculadas. '+
+      finishSummary.textContent=(review.localDraft?'Revisión '+result.revision+' · '+result.added+' altas · '+result.updated+' completadas · '+result.retained+' conservadas sin aparecer en la consulta. ':'')+result.count+' actuaciones · '+result.created+' fichas nuevas · '+result.linked+' vinculadas. '+
         (result.incomplete.length?'Fichas incompletas ('+result.incomplete.length+') — '+result.incomplete.join(', ')+'. ':'Fichas con foto, país, género, biografía y enlace musical. ')+
         (result.missingSpotify?.length?'Sin Spotify confirmado — '+result.missingSpotify.join(', ')+'. ':'')+
         (result.pending.length?'Datos pendientes — '+result.pending.join(', ')+'. ':'')+'Guardado local. Sin publicar.';
@@ -108,7 +102,7 @@ if (catalogForm) {
       await loadAdvances(advanceList.value);
       return;
     }
-    const requested=savedLocal.id;
+    const requested=(savedLocal || review.localDraft).id;
     await loadAdvances(requested);
     if(advanceList.value!==requested) {
       document.getElementById('advanceHint').textContent='No se ha podido abrir la edición guardada. Actualiza la lista.';

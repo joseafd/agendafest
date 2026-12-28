@@ -349,8 +349,8 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
     const reviewId=crypto.randomUUID();
     if(localReviews.size>=10) localReviews.delete(localReviews.keys().next().value);
-    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview});
     const localDraft=advances.list().find(d=>d.url===edition.source && d.year===Number(edition.startDate.slice(0,4)));
+    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview,localDraft});
     return res.json({ reviewId, localDraft, edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });

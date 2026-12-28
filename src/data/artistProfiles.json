@@ -564,6 +564,10 @@
         {
           "name": "Amon Amarth",
           "url": "https://zliverock.com/artistas/amon-amarth/"
+        },
+        {
+          "name": "AMON AMARTH",
+          "url": "https://copenhell.dk/artist/amon-amarth-2"
         }
       ],
       "locked": [],
@@ -1187,6 +1191,10 @@
         {
           "name": "BABE HAVEN",
           "url": "https://hellfest.fr/artiste/babe-haven"
+        },
+        {
+          "name": "BABE HAVEN",
+          "url": "https://copenhell.dk/artist/babe-haven-2"
         }
       ],
       "locked": [],
@@ -1291,6 +1299,10 @@
         {
           "name": "BATTLE BEAST",
           "url": "https://www.karmoygeddon.no/schedule"
+        },
+        {
+          "name": "Battlebeast",
+          "url": "https://zliverock.com/artistas/battlebeast"
         }
       ],
       "fields": {
@@ -1328,6 +1340,23 @@
       }
     },
     {
+      "id": "af-a2ae8c9c42304391b2f7e3d2c556ffaa",
+      "name": "Beast in Black",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Beast in Black",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Beast In Black",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
       "id": "af-2cc4be30ba9a76e14ffd",
       "name": "Believe In Nothing",
       "scheduled": [],
@@ -1348,6 +1377,10 @@
         {
           "name": "BELPHEGOR",
           "url": "https://hellfest.fr/artiste/belphegor"
+        },
+        {
+          "name": "Belphegor",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/belphegor#artistdetail"
         }
       ],
       "locked": [],
@@ -1431,6 +1464,10 @@
         {
           "name": "BIG ASS TRUCK IE",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "BIG ASS TRUCK I.E.",
+          "url": "https://copenhell.dk/artist/big-ass-truck-i-e"
         }
       ],
       "locked": [],
@@ -1707,6 +1744,23 @@
         "instagramUrl": "https://www.instagram.com/bloodincantationofficial/",
         "facebookUrl": "https://www.facebook.com/Blood-incantation-508899805936788"
       },
+      "locked": []
+    },
+    {
+      "id": "af-7e2340fae4dc4fd29b2a1a071fe3aea2",
+      "name": "Bloodhunter",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Bloodhunter",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Bloodhunter",
+          "url": "https://zliverock.com/artistas/bloodhunter"
+        }
+      ],
+      "fields": {},
       "locked": []
     },
     {
@@ -2341,6 +2395,10 @@
         {
           "name": "CARNIVORE A.D.",
           "url": "https://hellfest.fr/artiste/carnivore-a-d"
+        },
+        {
+          "name": "Carnivore A.D.",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnivore-ad#artistdetail"
         }
       ],
       "locked": [],
@@ -2410,7 +2468,12 @@
       "scheduled": [
         "[\"legacy\",\"7F1K4WlMshx23V2TTz4KwV\",\"cavalera conspiracy\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Cavalera Conspiracy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cavalera-conspiracy#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Cavalera Conspiracy es una banda estadounidense de groove metal formada en 2007 por los hermanos brasileños Max Cavalera en voz y guitarra rítmica e Igor Cavalera en batería, ambos ex-Sepultura, Marc Rizzo (guitarrista de Soulfly) y Joe Duplantier en el bajo (voz y guitarrista de Gojira). Si bien originalmente se llamaron Inflikted, la banda cambió su nombre a Cavalera Conspiracy por razones legales. Su álbum debut, Inflikted, fue lanzado por Roadrunner Records el 24 de marzo de 2008. Fue grabado en Undercity Studios en Los Ángeles.",
         "country": "EEUU",
@@ -2435,6 +2498,10 @@
         {
           "name": "CELESTIAL SANCTUARY",
           "url": "https://hellfest.fr/artiste/celestial-sanctuary"
+        },
+        {
+          "name": "Celestial Sanctuary",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail"
         }
       ],
       "locked": [],
@@ -2645,6 +2712,10 @@
         {
           "name": "CLUTCH",
           "url": "https://hellfest.fr/artiste/clutch"
+        },
+        {
+          "name": "CLUTCH",
+          "url": "https://copenhell.dk/artist/clutch-2"
         }
       ],
       "locked": [],
@@ -2884,7 +2955,12 @@
       "scheduled": [
         "[\"legacy\",\"0nV7SiEIVtPLTSJ6NwWDGj\",\"creeper\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Creeper",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/creeper#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Creeper es una banda británica que fusiona elementos del horror punk, el glam rock y el goth rock. Formados en Southampton, han logrado destacar gracias a una propuesta visual y sonora sumamente teatral, inspirada en estéticas de los años ochenta y el cine de terror. Con álbumes que funcionan como narrativas conceptuales, el grupo invita a sus oyentes a un universo oscuro y fascinante. Su capacidad para combinar estribillos melódicos con una atmósfera inquietante ha hecho que se posicionen como una de las agrupaciones más distintivas y originales de la escena rock contemporánea.",
         "country": "Reino Unido",
@@ -4285,6 +4361,14 @@
         {
           "name": "Edguy",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Edguy",
+          "url": "https://zliverock.com/artistas/edguy"
+        },
+        {
+          "name": "Edguy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/edguy#artistdetail"
         }
       ],
       "fields": {
@@ -4961,7 +5045,12 @@
       "scheduled": [
         "[\"legacy\",\"6bAM7jeIX4pI5lZ0QoSZjt\",\"faetooth\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Faetooth",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/faetooth#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Banda de Los Ángeles que combina doom metal, sludge y texturas de shoegaze. Define su propia propuesta como fairy doom.",
         "country": "EEUU",
@@ -4999,6 +5088,10 @@
         {
           "name": "FAITH NO MORE",
           "url": "https://hellfest.fr/artiste/faith-no-more"
+        },
+        {
+          "name": "FAITH NO MORE",
+          "url": "https://copenhell.dk/artist/faith-no-more-2"
         }
       ],
       "locked": [],
@@ -5064,7 +5157,16 @@
       "scheduled": [
         "[\"legacy\",\"2Ct54gNxKnYLnXk9HhviMI\",\"feuerschwanz\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "FEUERSCHWANZ",
+          "url": "https://copenhell.dk/artist/feuerschwanz"
+        },
+        {
+          "name": "Feuerschwanz",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/feuerschwanz#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Feuerschwanz es una banda alemana de folk metal, famosa por sus presentaciones teatrales, estética medieval y un enfoque festivo de la música. Lo que comenzó como un proyecto enfocado en la parodia y la diversión se ha transformado en una banda seria con una producción grandiosa y pegadiza. Combinando elementos del metal con instrumentos tradicionales, logran crear himnos épicos sobre historias de héroes, batallas y banquetes. Su creciente popularidad en Alemania y el resto de Europa se debe a su capacidad para convertir cada concierto en un espectáculo lleno de energía, color y camaradería entre sus seguidores.",
         "country": "Alemania",
@@ -5073,7 +5175,7 @@
         "officialWebsite": "https://www.feuerschwanz.de/",
         "spotifyUrl": "https://open.spotify.com/artist/2Ct54gNxKnYLnXk9HhviMI",
         "youtubeUrl": "https://www.youtube.com/watch?v=zT_vR5t630M",
-        "instagramUrl": "https://www.instagram.com/feuerschwanz/",
+        "instagramUrl": "https://instagram.com/feuerschwanzband",
         "facebookUrl": "https://www.facebook.com/feuerschwanz/",
         "xUrl": "https://x.com/metundmiezen"
       },
@@ -5304,6 +5406,10 @@
         {
           "name": "Fu Manchu",
           "url": "https://www.graspop.be/en/bands/fu-manchu"
+        },
+        {
+          "name": "FU MANCHU",
+          "url": "https://copenhell.dk/artist/fu-manchu-2"
         }
       ],
       "fields": {
@@ -5408,7 +5514,12 @@
       "scheduled": [
         "[\"legacy\",\"1wXoI3Ajpv4WwQ3LmcrSBw\",\"gaerea\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Gaerea",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/gaerea#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Gaerea es una formación portuguesa de black metal que ha emergido con fuerza en la escena extrema global. Se caracterizan por su puesta en escena enigmática y minimalista, donde los miembros visten capuchas y máscaras, centrando la atención en la intensidad del sonido. Su música ofrece un black metal atmosférico y visceral, lleno de matices oscuros y letras que exploran el nihilismo y la condición humana. Con cada lanzamiento, Gaerea ha logrado capturar una audiencia dedicada, consolidándose como una de las propuestas más interesantes e innovadoras del metal negro contemporáneo a nivel europeo.",
         "country": "Portugal",
@@ -5934,6 +6045,23 @@
       "locked": []
     },
     {
+      "id": "af-030fb043657046318126bcd5d64ec6fb",
+      "name": "Halestorm",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Halestorm",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Halestorm",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
       "id": "af-f47e1a4404855851e088",
       "name": "HALF ME",
       "scheduled": [
@@ -6136,7 +6264,12 @@
       "scheduled": [
         "[\"legacy\",\"4sy5qWfwUwpGYBnCKnwfcW\",\"heaven shall burn\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Heaven Shall Burn",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Heaven Shall Burn es una banda alemana de metal extremo proveniente de Saalfeld, Alemania. Combinan la agresividad del metal con letras antirracistas y contra la injusticia social. Cuatro miembros de la banda son veganos y Straight Edge, siendo Alexander Dietz (guitarra) el único integrante de la banda que no ha adoptado estas ideas. Sin embargo, esto no parece ser motivo de discordia dentro de la misma. Su estilo musical es descrito como una mezcla de death metal melódico y metalcore.",
         "country": "Alemania",
@@ -6391,6 +6524,10 @@
         {
           "name": "HIRAES",
           "url": "https://www.karmoygeddon.no/schedule"
+        },
+        {
+          "name": "Hiraes",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hiraes#artistdetail"
         }
       ],
       "fields": {
@@ -6564,6 +6701,10 @@
         {
           "name": "Humanity’s Last Breath",
           "url": "https://www.graspop.be/en/bands/humanity-s-last-breath"
+        },
+        {
+          "name": "HUMANITY’S LAST BREATH",
+          "url": "https://copenhell.dk/artist/humanitys-last-breath-2"
         }
       ],
       "locked": [],
@@ -6622,6 +6763,10 @@
         {
           "name": "I PREVAIL",
           "url": "https://hellfest.fr/artiste/i-prevail"
+        },
+        {
+          "name": "I PREVAIL",
+          "url": "https://copenhell.dk/artist/i-prevail-2"
         }
       ],
       "locked": [],
@@ -7200,6 +7345,10 @@
         {
           "name": "JUDAS PRIEST",
           "url": "https://hellfest.fr/artiste/judas-priest"
+        },
+        {
+          "name": "JUDAS PRIEST",
+          "url": "https://copenhell.dk/artist/judas-priest-2"
         }
       ],
       "locked": [],
@@ -7262,6 +7411,14 @@
         {
           "name": "KANONENFIEBER",
           "url": "https://www.karmoygeddon.no/schedule"
+        },
+        {
+          "name": "KANONENFIEBER",
+          "url": "https://copenhell.dk/artist/kanonenfieber-2"
+        },
+        {
+          "name": "Kanonenfieber",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/kanonenfieber#artistdetail"
         }
       ],
       "fields": {
@@ -7281,6 +7438,10 @@
         {
           "name": "Kansas",
           "url": "https://www.graspop.be/en/bands/kansas"
+        },
+        {
+          "name": "KANSAS",
+          "url": "https://copenhell.dk/artist/kansas"
         }
       ],
       "locked": [],
@@ -7358,6 +7519,10 @@
         {
           "name": "KILLSWITCH ENGAGE",
           "url": "https://hellfest.fr/artiste/killswitch-engage"
+        },
+        {
+          "name": "Killswitch Engage",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/killswitch-engage#artistdetail"
         }
       ],
       "locked": [],
@@ -7430,6 +7595,23 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-f2cfbe3572104595bc0c32ad432d7403",
+      "name": "Knocked Loose",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Knocked Loose",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Knocked Loose",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
     },
     {
       "id": "af-4954ec350f734616492d",
@@ -7638,6 +7820,10 @@
         {
           "name": "Ladrones",
           "url": "https://www.graspop.be/en/bands/ladrones"
+        },
+        {
+          "name": "LADRONES",
+          "url": "https://copenhell.dk/artist/ladrones-2"
         }
       ],
       "locked": [],
@@ -7829,6 +8015,23 @@
       "locked": []
     },
     {
+      "id": "af-21503e24549044408ab67cbb7267b0a0",
+      "name": "Left to Suffer",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Left to Suffer",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Left To Suffer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
       "id": "af-03f1c0c94276f1045295",
       "name": "Legion Of The Damned",
       "scheduled": [],
@@ -7942,7 +8145,12 @@
       "scheduled": [
         "[\"legacy\",\"165ZgPlLkK7bf5bDoFc6Sb\",\"limp bizkit\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Limp Bizkit",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/limp-bizkit#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Limp Bizkit es una banda estadounidense de nu metal y rap metal formada en la ciudad de Jacksonville, Florida, en 1994. Sus creadores son el líder y vocalista Fred Durst y el bajista Sam Rivers. Posteriormente se unirían el primo de Rivers John Otto como baterista, y el guitarrista Rob Waters, sustituido más tarde por Wes Borland. Un tiempo después se unió el exmiembro de House of Pain DJ Lethal, completando la formación. La banda ha vendido hasta la fecha más de 40 millones de copias en todo el mundo.",
         "country": "EEUU",
@@ -8291,6 +8499,23 @@
       "locked": []
     },
     {
+      "id": "af-adfe7f89f93d4173b95077bd83a64b0a",
+      "name": "Make Them Suffer",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Make Them Suffer",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Make Them Suffer",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
       "id": "af-b92989e3d454d1387108",
       "name": "MALDITO MATAS",
       "scheduled": [
@@ -8317,7 +8542,12 @@
       "scheduled": [
         "[\"legacy\",\"7KFv5Cni7kseXWHJnnejXk\",\"malevolence\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Malevolence",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/malevolence#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Malevolence es una banda británica originaria de Sheffield, destacada por su potente mezcla de metalcore, hardcore y thrash metal. Desde su formación, se han ganado una reputación por su sonido agresivo y su intensa presencia en directo. La banda ha evolucionado constantemente, refinando un estilo que equilibra riffs técnicos con una actitud directa y cruda. Su capacidad para conectar con el público mediante una energía desbordante los ha llevado a los escenarios más importantes de la música pesada a nivel global, consolidándose como referentes indiscutibles del metal moderno.",
         "country": "Reino Unido",
@@ -8761,6 +8991,10 @@
         {
           "name": "Metal Church",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Metal Church",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/metal-church#artistdetail"
         }
       ],
       "locked": [],
@@ -9372,6 +9606,10 @@
         {
           "name": "NILE",
           "url": "https://hellfest.fr/artiste/nile"
+        },
+        {
+          "name": "NILE",
+          "url": "https://copenhell.dk/artist/nile"
         }
       ],
       "locked": [],
@@ -9642,6 +9880,10 @@
         {
           "name": "Orbit Culture",
           "url": "https://www.graspop.be/en/bands/orbit-culture"
+        },
+        {
+          "name": "ORBIT CULTURE",
+          "url": "https://copenhell.dk/artist/orbit-culture-2"
         }
       ],
       "fields": {
@@ -9863,6 +10105,10 @@
         {
           "name": "Paradise Lost",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "PARADISE LOST",
+          "url": "https://copenhell.dk/artist/paradise-lost"
         }
       ],
       "locked": [],
@@ -10085,6 +10331,10 @@
         {
           "name": "Pierce The Veil",
           "url": "https://www.graspop.be/en/bands/pierce-the-veil"
+        },
+        {
+          "name": "PIERCE THE VEIL",
+          "url": "https://copenhell.dk/artist/pierce-the-veil-2"
         }
       ],
       "locked": [],
@@ -10227,7 +10477,12 @@
       "scheduled": [
         "[\"legacy\",\"1yfiDL3YUEJlQCgb5Pun6g\",\"primal fear\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Primal Fear",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Primal Fear es una banda alemana formada en 1997 por Ralf Scheepers y Mat Sinner. Desde sus inicios, se han consolidado como uno de los referentes indiscutibles del power metal y heavy metal tradicional. Su estilo se distingue por riffs potentes, una base rítmica sólida y la inconfundible voz aguda de Scheepers. A lo largo de su carrera, han lanzado numerosos álbumes que destacan por su sonido técnico y profesional, manteniendo siempre la esencia clásica del metal europeo. Son reconocidos por sus giras internacionales constantes y su contribución innegable al desarrollo del power metal moderno.",
         "country": "Alemania",
@@ -10282,6 +10537,10 @@
         {
           "name": "PRIMUS",
           "url": "https://hellfest.fr/artiste/primus"
+        },
+        {
+          "name": "PRIMUS",
+          "url": "https://copenhell.dk/artist/primus"
         }
       ],
       "locked": [],
@@ -11174,10 +11433,31 @@
         {
           "name": "SEVENDUST",
           "url": "https://hellfest.fr/artiste/sevendust"
+        },
+        {
+          "name": "SEVENDUST",
+          "url": "https://copenhell.dk/artist/sevendust"
         }
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-00e4a537691b46fb805d553ca80019e7",
+      "name": "Shadow of Intent",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Shadow of Intent",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        },
+        {
+          "name": "Shadow Of Intent",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
     },
     {
       "id": "af-ea04a128d65a404217e9",
@@ -11187,6 +11467,10 @@
         {
           "name": "SHOWING TEETH",
           "url": "https://hellfest.fr/artiste/showing-teeth"
+        },
+        {
+          "name": "SHOWING TEETH",
+          "url": "https://copenhell.dk/artist/showing-teeth"
         }
       ],
       "locked": [],
@@ -11539,6 +11823,10 @@
         {
           "name": "Sôber",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Sôber",
+          "url": "https://zliverock.com/artistas/sober"
         }
       ],
       "fields": {
@@ -11787,6 +12075,10 @@
         {
           "name": "STATIC-X",
           "url": "https://hellfest.fr/artiste/static-x"
+        },
+        {
+          "name": "STATIC-X",
+          "url": "https://copenhell.dk/artist/static-x-2"
         }
       ],
       "locked": [],
@@ -12076,6 +12368,10 @@
         {
           "name": "SYLOSIS",
           "url": "https://www.karmoygeddon.no/schedule"
+        },
+        {
+          "name": "Sylosis",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/sylosis#artistdetail"
         }
       ],
       "fields": {
@@ -12132,7 +12428,12 @@
       "scheduled": [
         "[\"legacy\",\"6Wl6VXLasmiON3BDiha6e1\",\"tailgunner\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Tailgunner",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tailgunner#artistdetail"
+        }
+      ],
       "fields": {
         "description": "Tailgunner es una banda de heavy metal originaria de Reino Unido. Inspirados por la clásica Nueva Ola del Heavy Metal Británico (NWOBHM), su propuesta musical destaca por guitarras gemelas veloces, agudos falsetes y temáticas bélicas e históricas.",
         "country": "Reino Unido",
@@ -12293,6 +12594,10 @@
         {
           "name": "THE BARBARIANS OF CALIFORNIA",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "THE BARBARIANS OF CALIFORNIA",
+          "url": "https://copenhell.dk/artist/the-barbarians-of-california-2"
         }
       ],
       "locked": [],
@@ -12325,7 +12630,12 @@
       "scheduled": [
         "[\"legacy\",\"4DSNcg40nf6T3eNAObq1Lo\",\"the browning\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "The Browning",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-browning#artistdetail"
+        }
+      ],
       "fields": {
         "description": "The Browning is an estadounidense electronicore band formed in Kansas City, Missouri, in 2005. The band's musical style is characterized by an eclectic blending of electronicore, deathcore, and metalcore. The group currently consists of vocalist Jonny McBee, drummer Keenan Bivens, and bassist/guitarist Akeem Bivens. They are currently signed to FiXT. The band has released six studio albums and two EPs.",
         "country": "EEUU",
@@ -12925,6 +13235,10 @@
         {
           "name": "Tierra Santa",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Tierra Santa",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
         }
       ],
       "fields": {
@@ -12986,6 +13300,10 @@
         {
           "name": "Towards The Sinister",
           "url": "https://www.graspop.be/en/bands/towards-the-sinister"
+        },
+        {
+          "name": "Towards The Sinister",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/towards-the-sinister#artistdetail"
         }
       ],
       "locked": [],
@@ -13222,6 +13540,10 @@
         {
           "name": "U.D.O",
           "url": "https://hellfest.fr/artiste/u-d-o"
+        },
+        {
+          "name": "U.D.O.",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/udo#artistdetail"
         }
       ],
       "locked": [],
@@ -13630,6 +13952,10 @@
         {
           "name": "WATAIN",
           "url": "https://hellfest.fr/artiste/watain"
+        },
+        {
+          "name": "WATAIN",
+          "url": "https://copenhell.dk/artist/watain-2"
         }
       ],
       "locked": [],
@@ -13660,6 +13986,23 @@
       ],
       "locked": [],
       "fields": {}
+    },
+    {
+      "id": "af-ab926e051fb744c5996db63fb6848a80",
+      "name": "WIND ROSE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "WIND ROSE",
+          "url": "https://copenhell.dk/artist/wind-rose"
+        },
+        {
+          "name": "Wind Rose",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
     },
     {
       "id": "af-a88b65c616e8e1a9e953",
@@ -13809,6 +14152,10 @@
         {
           "name": "WYATT E.",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "WYATT E.",
+          "url": "https://copenhell.dk/artist/wyatt-e"
         }
       ],
       "locked": [],
@@ -13822,6 +14169,10 @@
         {
           "name": "XCOMM",
           "url": "https://hellfest.fr/artiste/xcomm"
+        },
+        {
+          "name": "XCOMM",
+          "url": "https://copenhell.dk/artist/xcomm"
         }
       ],
       "locked": [],

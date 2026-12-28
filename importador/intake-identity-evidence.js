@@ -35,4 +35,35 @@ async function createIntakeEvidence(edition, directory) {
   };
 }
 
-module.exports = { createIntakeEvidence };
+// A prior festival profile is evidence only for its existing owner. Never copy
+// its fields into the directory or infer ownership from a display name.
+function hasSocial(profile) {
+  return fields.some(field => canonicalSocial(field, profile?.[field]));
+}
+
+async function matchPriorSocial(appearance, prior, record, directory, roster) {
+  const { spotifyArtistId } = await identity;
+  const incoming = appearance.profile;
+  const ids = new Set([record.verifiedSpotify, ...[incoming, prior, record.fields]
+    .map(profile => spotifyArtistId(profile?.spotifyUrl))].filter(Boolean));
+  if (ids.size > 1 || (ids.size && (record.fields.spotifyUrl === null ||
+      (record.locked.includes('spotifyUrl') && !record.fields.spotifyUrl)))) return;
+  if (ids.size && directory.some(other => other !== record &&
+      (ids.has(other.verifiedSpotify) || ids.has(spotifyArtistId(other.fields.spotifyUrl))))) return;
+  let shared;
+  for (const field of fields) {
+    const current = canonicalSocial(field, incoming?.[field]);
+    const previous = canonicalSocial(field, prior?.[field]);
+    if (!current && !previous) continue;
+    const stored = record.fields[field];
+    if (stored === null || (record.locked.includes(field) && !stored)) return;
+    const account = current || previous;
+    if ((stored && canonicalSocial(field, stored) !== account) || (current && previous && current !== previous)) return;
+    if (directory.some(other => other !== record && canonicalSocial(field, other.fields[field]) === account) ||
+        roster.some(other => other !== appearance && canonicalSocial(field, other.profile?.[field]) === account)) return;
+    if (current && previous) shared = account;
+  }
+  return shared;
+}
+
+module.exports = { createIntakeEvidence, hasSocial, matchPriorSocial };
