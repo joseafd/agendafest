@@ -6,11 +6,17 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Primera revisión en iPhone · 28 de diciembre de 2026
+
+Tras la prueba del usuario en iPhone 17 Pro Max, se ha adaptado el filtro de Horarios a la paleta clara y a las áreas seguras. En vertical la cronología reparte el espacio libre entre escenarios. En ediciones sin horas, Horarios muestra solo la indisponibilidad. Line Up conserva los días, escenarios, selección y filtros. Se ha eliminado el plano por defecto al sincronizar Excel y se ha regenerado el dato de Karmøygeddon. Las pruebas dirigidas, compilación y control de tamaño han pasado.
+
+Safari en iPhone indica cómo abrir la web desde la pantalla de inicio. Se distinguen permisos denegados y falta de soporte. Los avisos web dependen de la app abierta y no se garantiza la entrega en segundo plano. Pendiente comprobar la vista y los avisos en el dispositivo tras publicar. El navegador de prueba no pudo alcanzar el servidor local.
+
 ### Seguimiento web y alta progresiva · 28 de diciembre de 2026
 
-Preparado para revisión en develop. La consulta web se refuerza durante los 30 días previos y pasa a frecuencia horaria los cinco últimos y durante la edición. Roadburn tiene su propio calendario de 2027. La app actualiza el catálogo al recuperar actividad y periódicamente. Copenhell conserva el histórico de Marilyn Manson y excluye la baja de las actuaciones activas. Karmøygeddon admite cambios de día, hora y escenario sobre 41 identificadores revisados. Un cartel incompleto o incompatible conserva la parrilla anterior. No hay lectura automática de redes ni avisos push.
+Publicado mediante [PR 26](https://github.com/joseafd/agendafest/pull/26) en main (5f2d513). La consulta web se refuerza durante los 30 días previos y pasa a frecuencia horaria los cinco últimos y durante la edición. Roadburn tiene su propio calendario de 2027. La app actualiza el catálogo al recuperar actividad y periódicamente. Copenhell conserva el histórico de Marilyn Manson y excluye la baja de las actuaciones activas. Karmøygeddon admite cambios de día, hora y escenario sobre 41 identificadores revisados. Un cartel incompleto o incompatible conserva la parrilla anterior. No hay lectura automática de redes ni avisos push.
 
-Studio puede completar una edición guardada de la misma URL y año con una nueva consulta. Conserva ausencias y valores previos, comprueba la revisión y deriva discrepancias a Alta semiautomática. Validados con datos locales la ampliación progresiva, los límites del calendario, la baja, el cambio horario, la compilación y el presupuesto de tamaño. Pendientes el control integral en GitHub, la aprobación de la promoción, comprobar las primeras consultas programadas y probar en iPhone real. No se han ejecutado monitores manualmente.
+Studio puede completar una edición guardada de la misma URL y año con una nueva consulta. Conserva ausencias y valores previos, comprueba la revisión y deriva discrepancias a Alta semiautomática. Validados con datos locales la ampliación progresiva, los límites del calendario, la baja, el cambio horario, la compilación y el presupuesto de tamaño. [Despliegue verificado](https://github.com/joseafd/agendafest/actions/runs/52330599646) al segundo intento con el mismo código tras un fallo intermitente del corazón en AgendaMA1. En agendafest.app se comprobó la cronología de Karmøygeddon y el listado de 60 bandas de Copenhell sin Marilyn Manson. Durante la actualización se observó una pantalla vacía al cargar un módulo anterior. Se recuperó al recargar. Pendientes las primeras consultas programadas, revisar la recuperación tras actualizaciones y probar en iPhone real. No se han ejecutado monitores manualmente.
 
 ### Antecedente de avisos de última hora · 28 de diciembre de 2026
 

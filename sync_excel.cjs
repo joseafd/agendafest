@@ -71,7 +71,7 @@ function normalizeAssetFilename(value, fallback) {
 
 function syncResourceAsset(filename) {
   const source = path.join(__dirname, 'Recursos', filename);
-  if (!fs.existsSync(source)) return;
+  if (!filename || !fs.existsSync(source)) return;
 
   const publicImagesDir = path.join(__dirname, 'public', 'images');
   const target = path.join(publicImagesDir, filename);
@@ -163,7 +163,7 @@ edicionData.forEach(edRow => {
     timezone: edRow['Zona horaria'] ? String(edRow['Zona horaria']).trim() : 'Europe/Madrid',
     logo: normalizeAssetFilename(edRow['Logo'], 'logo.svg'),
     cartel: normalizeAssetFilename(edRow['Cartel'], 'PORTADA.jpg'),
-    mapa: normalizeAssetFilename(edRow['Mapa'], 'MAPA.jpg'),
+    mapa: normalizeAssetFilename(edRow['Mapa'], ''),
     dayStartHour: excelFractionalDayToHour(edRow['Hora inicio parrilla']),
     dayEndHour: excelFractionalDayToHour(edRow['Hora fin parrilla']),
     aftermovieUrl: edRow['Aftermovie'] ? String(edRow['Aftermovie']).trim() : '',

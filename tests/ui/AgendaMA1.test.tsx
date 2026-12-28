@@ -26,7 +26,7 @@ afterEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); storage.remove(annou
 
 it('guarda desde programa y ficha, también día pendiente, separado del corazón y persistente entre vistas', async () => {
   const view = render(preview());
-  fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   fireEvent.click(screen.getByRole('button', { name: /^Guardar en Mi agenda: Probe A/ }));
   expect(screen.getByRole('button', { name: /^Quitar de Mi agenda: Probe A/ }).getAttribute('aria-pressed')).toBe('true');
   expect(localStorage.getItem(followedBandsKey)).toBeNull();
@@ -79,7 +79,7 @@ it('guarda desde programa y ficha, también día pendiente, separado del corazó
   fireEvent.click(screen.getByRole('button', { name: /^Probe A/ }));
   expect(screen.getByRole('dialog', { name: 'Probe A' })).toBeTruthy();
   fireEvent.keyDown(screen.getByRole('dialog', { name: 'Probe A' }), { key: 'Escape' });
-  expect(screen.queryByText('Probe B')).toBeNull();
+  expect(screen.getByRole('button', {name: /^Guardar en Mi agenda: Probe B/})).toBeTruthy();
   expect(localStorage.getItem(followedBandsKey)).not.toBeNull();
 });
 

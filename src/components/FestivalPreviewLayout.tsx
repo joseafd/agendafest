@@ -27,7 +27,7 @@ export const editionLabels = {
   fr: { sections: ['Affiche', 'Line Up', t('fr', 'tabAgenda'), 'Actualités', 'Site', 'Historique'], nav: 'Rubriques du festival', back: 'Retour aux festivals', pending: 'Horaires indisponibles', pendingMap: 'Le plan de cette édition n’est pas disponible dans AgendaFest', info: 'Informations officielles sur le site', poster: 'L’affiche n’est pas disponible dans AgendaFest', artists: 'Aucun artiste n’est disponible dans AgendaFest.', updates: 'Aucune actualité enregistrée.', archive: 'Aucune édition précédente enregistrée.', website: 'Site officiel' },
 };
 
-const shortcuts = { lineup: 'bandas', agenda_favs: 'agenda', news: 'novedades', map: 'recinto' } as const;
+const shortcuts = { lineup: 'bandas', agenda_favs: 'bandas', news: 'novedades', map: 'recinto' } as const;
 const noEditions: readonly FestivalEdition[] = [];
 
 export function readFestivalSection(editionId: string): FestivalSection {
@@ -104,16 +104,16 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
             localPoster={config.cartel} viewer fallback={artworkFallback ?? <p className="af-edition-subtitle">{text.poster}</p>} />
           {posterExtra}
         </>;
-      case 'bandas': return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
+      case 'bandas':
+        if (announcedLineup?.artists?.some(artist => artist.programme)) {
+          return <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`}
+            editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView}
+            status={announcedLineup.status} onRetry={announcedLineup.onRetry} />;
+        }
+        return <AnnouncedBandList {...announcedLineup} festival={`${config.visibleName} · ${config.year}`}
         editionId={config.edicionId} language={language} view={bandView} onChangeView={setBandView} />;
-      case 'agenda': {
-        const programme = announcedLineup?.artists?.some(artist => artist.programme);
-        if (!announcedLineup?.artists?.length) return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
-        return <>
-          {!programme && <p className="af-edition-subtitle">{text.pending}</p>}
-          <PartialFestivalProgramme artists={announcedLineup.artists} festival={`${config.visibleName} · ${config.year}`} editionId={config.edicionId} language={language} />
-        </>;
-      }
+      case 'agenda':
+        return <section aria-labelledby={`${panelId}-agenda`}><h2 id={`${panelId}-agenda`}>{text.pending}</h2></section>;
       case 'novedades': return officialNews || !savedNews ? <FestivalNewsPanel news={news} official={officialNews} language={language} /> : (
         <section className="af-catalog-updates" aria-labelledby={`${panelId}-news`}>
           <h2 id={`${panelId}-news`}>{text.sections[3]}</h2>
@@ -124,7 +124,7 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
         return <section aria-labelledby={`${panelId}-venue`}>
           <h2 id={`${panelId}-venue`}>{text.sections[4]}</h2>
           <p>{[venuePlace ?? place ?? config.location, country].filter(Boolean).join(' · ')}</p>
-          {config.mapa && config.mapa !== failedMap ? <img className="af-edition-map" onError={() => setFailedMap(config.mapa)} src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
+          {config.mapa && config.mapa !== 'MAPA.jpg' && config.mapa !== failedMap ? <img className="af-edition-map" onError={() => setFailedMap(config.mapa)} src={`./images/${config.mapa}?v=2`} alt={`${text.sections[4]} · ${config.visibleName}`} />
             : <p>{accessPlan ? interiorPending : text.pendingMap}</p>}
           {accessPlan && <p><a href={accessPlan} target="_blank" rel="noopener noreferrer">{accessPlanLabel} · {config.year}</a></p>}
           {venueInfo && <a href={venueInfo} target="_blank" rel="noopener noreferrer">{text.info}</a>}

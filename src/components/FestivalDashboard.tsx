@@ -120,14 +120,18 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   useEffect(() => {
     let active = true;
 
-    void platform.checkNotificationPermission().then((permission) => {
-      if (active) setNotificationPermission(permission);
-    });
-
+    const refresh = () => {
+      if (!document.hidden) void platform.checkNotificationPermission().then(permission => {
+        if (active) setNotificationPermission(permission);
+      });
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
     return () => {
       active = false;
+      document.removeEventListener('visibilitychange', refresh);
     };
-  }, []);
+  }, [isFilterOpen]);
 
   // 4. Days list shortcut
   const currentDay = useMemo(() => {
@@ -270,7 +274,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           ? 'Favorite reminders disabled'
           : language === 'fr'
             ? 'Rappels des favoris désactivés'
-            : 'Avisos de favoritos desactivados'
+            : 'Avisos de Mi agenda desactivados'
       );
       setTimeout(() => setToastMessage(null), 2500);
       return;
@@ -410,7 +414,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   // 10. Clear Favorites Handler
   const handleClearFavorites = () => {
     setFavorites([]);
-    setToastMessage('🗑️ Se han borrado todos tus favoritos');
+    setToastMessage({ es: 'Se ha vaciado tu selección de esta edición', en: 'Selection cleared for this edition', fr: 'Sélection effacée pour cette édition' }[language]);
     setTimeout(() => setToastMessage(null), 2500);
   };
 
@@ -699,7 +703,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             defaultStages={defaultStages}
             onShare={handleShareFavorites}
             onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
-            onClearFavorites={handleClearFavorites}
+            onClearFavorites={favorites.length ? handleClearFavorites : undefined}
             favoriteRemindersEnabled={favoriteRemindersEnabled}
             notificationPermission={notificationPermission}
             onToggleFavoriteReminders={handleToggleFavoriteReminders}

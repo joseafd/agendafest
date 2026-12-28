@@ -7009,7 +7009,7 @@ const rawAgendaFestData: any = {
       "timezone": "Europe/Oslo",
       "logo": "logo.svg",
       "cartel": "cartelkarmygeddonmetalfestival2027.jpg",
-      "mapa": "MAPA.jpg",
+      "mapa": "",
       "dayStartHour": 12,
       "dayEndHour": 4,
       "aftermovieUrl": ""
