@@ -71,6 +71,9 @@ function getFileSha256(filePath) {
 }
 
 const activeImports = {};
+const { createStore, progress } = require('./progressive');
+const advances = createStore(process.env.NODE_ENV === 'test' ? process.env.AF_TEST_ADVANCES : undefined);
+const savingAdvances = new Set();
 
 function slugify(value) {
   return String(value || '')
@@ -311,6 +314,21 @@ app.get('/api/status', requireAuth, (req, res) => {
   });
 });
 
+const localReviews = new Map();
+app.post('/api/catalog/confirm', requireAuth, async (req,res)=>{
+  const {reviewId,choices}=req.body;
+  const entry=localReviews.get(reviewId);
+  if(!entry || entry.busy) return res.status(409).json({error:'Consulta caducada o ya procesada. Vuelve a consultar la fuente.'});
+  entry.busy=true;
+  try {
+    const test=process.env.NODE_ENV==='test' && process.env.AF_TEST_ADVANCES;
+    const directory=test ? path.join(test,'artistProfiles.json') : path.join(__dirname,'../src/data/artistProfiles.json');
+    const result=await require('./catalog-local').importLocal(entry,choices,directory,test || path.join(__dirname,'drafts'));
+    localReviews.delete(reviewId);
+    res.json(result);
+  } catch(error){entry.busy=false;res.status(422).json({error:error.message});}
+});
+
 // The one-URL catalog does not write to Excel or touch verified artist links.
 app.post('/api/catalog/preview', requireAuth, async (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -329,7 +347,11 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
     }
     // Review only: neither the response nor Spotify URLs are sent to GitHub.
-    return res.json({ edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
+    const reviewId=crypto.randomUUID();
+    if(localReviews.size>=10) localReviews.delete(localReviews.keys().next().value);
+    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview});
+    const localDraft=advances.list().find(d=>d.url===edition.source && d.year===Number(edition.startDate.slice(0,4)));
+    return res.json({ reviewId, localDraft, edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }
@@ -527,6 +549,45 @@ app.get('/api/check-git', requireAuth, (req, res) => {
   });
 });
 
+function reviewAdvance(tx, data) {
+  const edition = { ...data.edition, aftermovieUrl:tx.aftermovieUrl, url:tx.url };
+  if (edition.name && edition.year) {
+    edition.festivalId = slugify(edition.name.replace(new RegExp('\\s*' + Number(edition.year) + '\\s*$'), ''));
+    edition.id = edition.festivalId + '-' + edition.year;
+    tx.resourceUploads = applyResourceNamesToEdition(edition, tx.resourceUploads);
+  }
+  tx.result = { edition, lineup:data.lineup, pending:data.pending, sources:data.sources || [tx.url] };
+  tx.state = 'PENDIENTE_REVISION';
+}
+
+app.get('/api/import/advances', requireAuth, (_req,res) => {
+  try { res.set('Cache-Control','no-store').json(advances.list()); }
+  catch { res.status(500).json({error:'No se pudieron leer los avances locales.'}); }
+});
+app.post('/api/import/advance', requireAuth, (req,res) => {
+  const tx = activeImports[req.body.importId];
+  if (tx?.state !== 'PENDIENTE_REVISION' || tx.saving || savingAdvances.has(tx.draft?.id)) return res.status(409).json({error:'Abre una revisión activa.'});
+  try {
+    const saved = advances.save(tx, req.body.edition, req.body.lineup);
+    reviewAdvance(tx, saved);
+    res.json({draft:tx.draft, result:tx.result, resources:tx.resourceUploads.map(publicResource)});
+  } catch (error) { res.status(400).json({error:error.message}); }
+});
+
+app.post('/api/import/announcement', requireAuth, (req,res) => {
+  const tx = activeImports[req.body.importId];
+  if (!tx?.draft || tx.state !== 'PENDIENTE_REVISION' || tx.result.proposal ||
+      req.body.revision !== tx.draft.revision || req.body.reviewed !== true)
+    return res.status(409).json({error:'Guarda y revisa el avance antes de preparar la ficha.'});
+  try {
+    const saved = advances.current(tx.draft);
+    if (saved.url !== tx.url) throw Error('Guarda el cambio de fuente antes de preparar la ficha.');
+    const file = process.env.NODE_ENV === 'test' && process.env.AF_TEST_ADVANCES
+      ? path.join(process.env.AF_TEST_ADVANCES,'announcements.json') : undefined;
+    res.json(require('./announcement').prepareAnnouncement(saved,slugify,file));
+  } catch(error) { res.status(400).json({error:error.message}); }
+});
+
 // POST /api/import/init
 app.post('/api/import/init', requireAuth, (req, res) => {
   const { url, name, edition, aftermovieUrl } = req.body;
@@ -542,7 +603,7 @@ app.post('/api/import/init', requireAuth, (req, res) => {
     return res.status(400).json({ error: error.message });
   }
 
-  const importId = 'IMP-' + Date.now();
+  const importId = 'IMP-' + crypto.randomUUID();
   activeImports[importId] = {
     id: importId,
     source,
@@ -619,6 +680,20 @@ app.post('/api/import/process', requireAuth, (req, res) => {
     return res.status(404).json({ error: 'Transacción no encontrada.' });
   }
 
+  if (transaction.state !== 'CREADA') return res.status(409).json({error:'La consulta ya está iniciada.'});
+  let previous;
+  try {
+    previous = advances.current(req.body.draft);
+    if (previous) {
+      transaction.draft = {id:previous.id, revision:previous.revision};
+      transaction.aftermovieUrl ||= previous.aftermovieUrl;
+    }
+    if (req.body.manual === true) {
+      if (previous) advances.restore(transaction, previous);
+      reviewAdvance(transaction, previous || {edition:{},lineup:[],pending:['nombre y año']});
+      return res.json({success:true,state:transaction.state});
+    }
+  } catch(error) { return res.status(400).json({error:error.message}); }
   // Set state to EXTRAYENDO
   transaction.state = 'EXTRAYENDO';
   transaction.logs.push(`[${new Date().toISOString()}] Leyendo la fuente oficial y los recursos aportados...`);
@@ -638,10 +713,19 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       
       // 2. Structuring with Gemini AI
       transaction.logs.push(`[${new Date().toISOString()}] Analizando contenidos con inteligencia artificial (Gemini)...`);
-      const lineupResult = await extractLineupWithAi(scrapedData);
-      normalizeAndValidateImport(lineupResult, transaction.url);
+      const lineupResult = await extractLineupWithAi({...scrapedData, requireEvidence:true});
+      const partial = progress(lineupResult.edition, lineupResult.lineup);
+      if (previous && partial.edition.year !== previous.edition.year) throw Error('La fuente corresponde a otro año. El avance se conserva.');
+      if (!partial.lineup.length) {
+        if (previous) advances.restore(transaction,previous);
+        reviewAdvance(transaction, previous || partial);
+        if (previous) transaction.result.proposal = partial;
+        return;
+      }
+      Object.assign(lineupResult, partial, {validationIssues:[]});
+      if (!partial.pending.length) normalizeAndValidateImport(lineupResult, transaction.url);
       lineupResult.edition.aftermovieUrl = transaction.aftermovieUrl;
-      transaction.resourceUploads = applyResourceNamesToEdition(lineupResult.edition, transaction.resourceUploads);
+      if (!partial.pending.length && !previous) transaction.resourceUploads = applyResourceNamesToEdition(lineupResult.edition, transaction.resourceUploads);
       if (lineupResult.validationIssues.length > 0) {
         const firstIssue = lineupResult.validationIssues[0];
         transaction.logs.push(`[${new Date().toISOString()}] ${lineupResult.validationIssues.length} actuación(es) requieren corrección manual. Primera: fila ${firstIssue.row}, ${firstIssue.artistName}, ${firstIssue.reasons.join('; ')}.`);
@@ -705,6 +789,12 @@ app.post('/api/import/process', requireAuth, (req, res) => {
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
       lineupResult.lineup = lineupResult.lineup.map(normalizeSpanishArtistMetadata);
+      if (previous || partial.pending.length) {
+        if (previous) advances.restore(transaction,previous);
+        reviewAdvance(transaction, previous || lineupResult);
+        if (previous) transaction.result.proposal = {edition:partial.edition, lineup:lineupResult.lineup};
+        return;
+      }
       lineupResult.quality = await reviewProposals(lineupResult.lineup);
 
       transaction.logs.push(`[${new Date().toISOString()}] Comparando la propuesta con los artistas existentes en AgendaFest.xlsx...`);
@@ -743,7 +833,10 @@ app.post('/api/import/preview', requireAuth, async (req, res) => {
     return res.status(400).json({ error: 'Datos de cartel inválidos.' });
   }
   try {
+    advances.current(transaction.draft);
+    if (transaction.result.proposal || transaction.result.pending?.length) throw Error('Guarda primero el avance con todos los datos.');
     const candidate = { ...transaction.result, lineup };
+    progress(candidate.edition, lineup);
     normalizeAndValidateImport(candidate, transaction.url);
     if (candidate.validationIssues.length > 0) {
       const issue = candidate.validationIssues[0];
@@ -770,9 +863,16 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
     return res.status(400).json({ error: 'Datos de cartel inválidos.' });
   }
 
+  if (transaction.state !== 'PENDIENTE_REVISION' || transaction.saving || savingAdvances.has(transaction.draft?.id))
+    return res.status(409).json({error:'Esta revisión no está disponible para confirmar.'});
+  transaction.saving = true;
+  if (transaction.draft) savingAdvances.add(transaction.draft.id);
   try {
     transaction.logs.push(`[${new Date().toISOString()}] Aplicando revisión manual e iniciando escritura transaccional...`);
     
+    advances.current(transaction.draft);
+    if (transaction.result.proposal || transaction.result.pending?.length) throw Error('Completa y guarda el avance antes de confirmar.');
+    progress(transaction.result.edition, lineup);
     // Update the transaction in-memory lineup with approved user edits
     transaction.result.lineup = lineup;
     normalizeAndValidateImport(transaction.result, transaction.url);
@@ -814,6 +914,9 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
   } catch (err) {
     transaction.logs.push(`[${new Date().toISOString()}] ERROR al guardar en Excel: ${err.message}`);
     res.status(400).json({ error: err.message });
+  } finally {
+    transaction.saving = false;
+    if (transaction.draft) savingAdvances.delete(transaction.draft.id);
   }
 });
 

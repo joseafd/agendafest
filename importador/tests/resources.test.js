@@ -17,6 +17,8 @@ const {
   finalizeResourceCommit,
   cleanupImportResources
 } = require('../resources');
+const draftRoot = fs.mkdtempSync(path.join(require('os').tmpdir(), 'af-progress-'));
+process.env.AF_TEST_ADVANCES = draftRoot;
 const { server, getPairingCode } = require('../server');
 
 const PNG_1X1 = Buffer.from(
@@ -172,6 +174,73 @@ async function run() {
     assert.strictEqual(cancel.res.statusCode, 200);
   });
 
+  await test('alta progresiva con revisión, reanudación, fechas reales y comparación final', async () => {
+    async function post(action, data, status = 200) {
+      const result = await request({path:'/api/import/' + action, method:'POST',
+        headers:{ Cookie:sessionCookie, 'Content-Type':'application/json' }, body:Buffer.from(JSON.stringify(data))});
+      assert.equal(result.res.statusCode, status, result.body.slice(0,200));
+      return JSON.parse(result.body);
+    }
+    const url = 'https://instagram.com/p/ABC/';
+    const open = async draft => {
+      const {importId} = await post('init',{url});
+      await post('process',{importId,manual:true,draft});
+      return importId;
+    };
+    const { importId:first } = await post('init',{url});
+    const upload = await request({path:'/api/import/resources?importId=' + first + '&type=cartel',method:'POST',
+      headers:{Cookie:sessionCookie,'Content-Type':'image/png','X-File-Name':'anuncio.png'},body:PNG_1X1});
+    assert.equal(upload.res.statusCode,200);
+    await post('process',{importId:first,manual:true});
+    const edition = {name:'Festival Prueba 2027',year:2027};
+    const publicFile = path.join(draftRoot,'announcements.json');
+    fs.writeFileSync(publicFile,'[]');
+    const announcement = await post('advance',{importId:first,edition,lineup:[]});
+    assert.equal(fs.readFileSync(publicFile,'utf8'),'[]');
+    await post('announcement',{importId:first,revision:1},409);
+    await post('announcement',{importId:first,revision:1,reviewed:true});
+    const initial = JSON.parse(fs.readFileSync(publicFile,'utf8'))[0];
+    assert.equal(initial.startDate,'');
+    assert.equal(initial.artists.length,0);
+    assert.ok(!JSON.stringify(initial).includes('anuncio.png'));
+    assert.ok(announcement.result.pending.includes('bandas'));
+    assert.equal(announcement.result.edition.id,'festival-prueba-2027');
+    await post('cancel',{importId:first});
+    const importId = await open(announcement.draft);
+    const stale = await open(announcement.draft);
+    const act = {artistName:'Banda de prueba'};
+    const poster = await post('advance',{importId,edition,lineup:[act]});
+    assert.equal(poster.draft.id, announcement.draft.id);
+    assert.equal(poster.resources[0].originalName,'anuncio.png');
+    assert.equal(poster.resources[0].sha256,announcement.resources[0].sha256);
+    assert.equal(poster.resources[0].tempPath,undefined);
+    await post('advance',{importId:stale,edition,lineup:[]},400);
+    await post('preview',{importId,lineup:[act]},400);
+    await post('save',{importId,lineup:[act]},400);
+    Object.assign(edition,{startDate:'2027-07-12',endDate:'2027-07-14',location:'Avilés, España',timezone:'Europe/Madrid'});
+    await post('advance',{importId,edition:{...edition,year:2028},lineup:[]},400);
+    for (const day of ['2027-07-11','2027-02-30']) await post('advance',{importId,edition,lineup:[{...act,day}]},400);
+    act.day = edition.startDate;
+    const days = await post('advance',{importId,edition,lineup:[act]});
+    assert.deepEqual(days.result.pending,['escenarios (1)','horarios (1)']);
+    Object.assign(act,{stage:'Principal',startTime:'23:30',endTime:'01:00'});
+    const complete = await post('advance',{importId,edition,lineup:[act]});
+    assert.deepEqual(complete.result.pending,[]);
+    await post('announcement',{importId,revision:poster.draft.revision,reviewed:true},409);
+    await post('announcement',{importId,revision:complete.draft.revision,reviewed:true});
+    const updated = JSON.parse(fs.readFileSync(publicFile,'utf8'));
+    assert.equal(updated.length,1);
+    assert.equal(updated[0].id,initial.id);
+    assert.deepEqual(updated[0].artists,[{name:act.artistName,source:url,day:act.day,stage:act.stage}]);
+    const check = await post('preview',{importId,lineup:[act]});
+    assert.ok(check.preview.previewHash);
+    await post('save',{importId,lineup:[act],previewHash:'obsoleto'},400);
+    const reopened = require('../progressive').createStore(draftRoot);
+    assert.equal(reopened.list().length,1);
+    assert.equal(reopened.current(complete.draft).lineup[0].endTime,'01:00');
+    for (const id of [importId,stale]) await post('cancel',{importId:id});
+  });
+  fs.rmSync(draftRoot,{recursive:true,force:true});
   server.close(() => {
     console.log(`\nPruebas de recursos: ${passed} / ${tests} superadas.`);
     process.exit(passed === tests ? 0 : 1);

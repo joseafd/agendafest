@@ -25,6 +25,7 @@ dist-ssr
 # Local Importador files
 importador/.env*
 !importador/.env.example
+importador/drafts/
 importador/backups/
 importador/temp/
 importador/logs/

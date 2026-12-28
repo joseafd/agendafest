@@ -63,6 +63,11 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/helloween"
   },
+  "fury": {
+    "officialWebsite": "https://furyofficial.co.uk/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
   "therealmckenzies": {
     "officialWebsite": "http://therealmckenzies.com/",
     "tiktokUrl": "",
@@ -100,47 +105,47 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "reversethemoment": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "crowbar": {
     "officialWebsite": "https://crowbarmusic.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/crowbarmusic"
   },
   "heavenshallburn": {
     "officialWebsite": "https://www.heavenshallburn.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/hsb_official"
   },
   "implantpentrurefuz": {
     "officialWebsite": "https://www.implantpentrurefuz.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/IPRMusicBand"
   },
   "blacklabelsociety": {
     "officialWebsite": "https://blacklabelsociety.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/ZakkWyldeBLS"
   },
   "marilynmanson": {
     "officialWebsite": "https://marilynmanson.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/marilynmanson"
   },
   "necrotted": {
     "officialWebsite": "https://necrotted.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "panzerfaust": {
     "officialWebsite": "https://panzerfaust.bandcamp.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "hackneyed": {
     "officialWebsite": "http://www.hackneyed.de/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/hackneyedband"
   },
   "vended": {
@@ -150,67 +155,67 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "majestica": {
     "officialWebsite": "https://majestica.nu/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/majesticametal"
   },
   "alcest": {
     "officialWebsite": "https://alcest-music.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/alcestofficial"
   },
   "deathangel": {
     "officialWebsite": "https://www.deathangel.us/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/deathangel"
   },
   "fumanchu": {
     "officialWebsite": "https://fu-manchu.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/fumanchuband"
   },
   "elder": {
     "officialWebsite": "https://beholdtheelder.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/elder_band"
   },
   "bleedfromwithin": {
     "officialWebsite": "https://bleedfromwithin.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/bleedfromwithin"
   },
   "igorrr": {
     "officialWebsite": "https://igorrr.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/igorrr"
   },
   "hatebreed": {
     "officialWebsite": "https://hatebreed.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/hatebreed"
   },
   "rotheads": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "gutalax": {
     "officialWebsite": "https://bandzone.cz/gutalax?at=info",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/GutalaxGore"
   },
   "orbitculture": {
     "officialWebsite": "https://orbitculture.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/orbitculture"
   },
   "nevermore": {
     "officialWebsite": "http://www.nevermore.tv",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/nevermoreband"
   },
   "inflames": {
     "officialWebsite": "https://www.inflames.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/InFlames_SWE"
   },
   "employedtoserve": {
@@ -220,32 +225,32 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "tribulation": {
     "officialWebsite": "https://www.tribulation.se/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/TribulationBand"
   },
   "cryptopsy": {
     "officialWebsite": "http://www.myspace.com/cryptopsy",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/Cryptopsy"
   },
   "nonestdeus": {
     "officialWebsite": "https://noisebringer.de/index.php/de/projekte/non-est-deus",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "immolation": {
     "officialWebsite": "https://www.everlastingfire.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/immolation"
   },
   "deafheaven": {
     "officialWebsite": "https://deafheaven.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/deafheavenband"
   },
   "grave": {
     "officialWebsite": "https://www.grave.se/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "allt": {
@@ -255,17 +260,17 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "municipalwaste": {
     "officialWebsite": "https://www.municipalwaste.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/municipalwaste"
   },
   "inextremo": {
     "officialWebsite": "https://www.inextremo.de/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "archenemy": {
     "officialWebsite": "https://www.archenemy.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/archenemy"
   },
   "lambofgod": {
@@ -275,22 +280,22 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "underwaves": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "vader": {
     "officialWebsite": "https://vader.pl/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/vaderband"
   },
   "thyartismurder": {
     "officialWebsite": "https://www.thyartismurder.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/thyartismurder"
   },
   "accept": {
     "officialWebsite": "https://www.acceptworldwide.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/accepttheband"
   },
   "slaughtertoprevail": {
@@ -300,47 +305,47 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "novembersdoom": {
     "officialWebsite": "https://www.novembersdoom.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/novembersdoom"
   },
   "animalsasleaders": {
     "officialWebsite": "https://www.animalsasleaders.org/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/animalsasleaders"
   },
   "theghostinside": {
     "officialWebsite": "https://www.theghostinside.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/theghostinside"
   },
   "perturbator": {
     "officialWebsite": "https://perturbator.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/Perturbator"
   },
   "candlemass": {
     "officialWebsite": "https://www.candlemass.se/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/candlemass"
   },
   "raisedbyowls": {
     "officialWebsite": "https://raisedbyowls.bigcartel.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/raisedbyowls"
   },
   "fitforanautopsy": {
     "officialWebsite": "https://fitforanautopsy.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/fitforanautopsy"
   },
   "trooper": {
     "officialWebsite": "https://trooper.ro/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/Trooper_Salute"
   },
   "satyricon": {
     "officialWebsite": "https://www.satyricon.no/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/Satyricon"
   },
   "cripplingalcoholism": {
@@ -355,12 +360,12 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "airbourne": {
     "officialWebsite": "https://airbourneairbourne.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/airbourne"
   },
   "amorphis": {
     "officialWebsite": "https://amorphis.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/amorphis"
   },
   "machukha": {
@@ -370,27 +375,27 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "slowcrush": {
     "officialWebsite": "https://slowcrush.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/slowcrushband"
   },
   "conservativemilitaryimage": {
     "officialWebsite": "https://www.conservativemilitaryimage.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "monolord": {
     "officialWebsite": "https://monolord.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/monolordofficial"
   },
   "bucovina": {
     "officialWebsite": "https://bucovina.band/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "malevolence": {
     "officialWebsite": "https://mlvst.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/malevolenceriff"
   },
   "alexandracapitanescu": {
@@ -400,27 +405,27 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "coroner": {
     "officialWebsite": "https://coroner-band.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/coronerband"
   },
   "wolvesinthethroneroom": {
     "officialWebsite": "https://wittr.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://twitter.com/wittrofficial"
   },
   "parnaie": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "decapitated": {
     "officialWebsite": "https://www.decapitatedband.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/decapitated"
   },
   "periphery": {
     "officialWebsite": "https://periphery.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/peripheryband"
   },
   "grandson": {
@@ -430,7 +435,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "theprodigy": {
     "officialWebsite": "https://theprodigy.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/the_prodigy"
   },
   "signsoftheswarm": {
@@ -440,17 +445,17 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "carcass": {
     "officialWebsite": "https://www.reekofcarcass.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/CarcassBand"
   },
   "thegathering": {
     "officialWebsite": "https://www.gathering.nl/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/TheGatheringBand"
   },
   "soulfly": {
     "officialWebsite": "https://www.soulfly.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/TheSoulflyTribe"
   },
   "heavyhitter": {
@@ -460,107 +465,107 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "voivod": {
     "officialWebsite": "https://voivod.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/voivoddotnet"
   },
   "evergrey": {
     "officialWebsite": "https://evergrey.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/evergrey"
   },
   "lefttodie": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "hvnds": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "insomnium": {
     "officialWebsite": "https://insomnium.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/insomniumband"
   },
   "sventevith": {
     "officialWebsite": "http://www.cocoon.net/svenvath",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/svenvaeth"
   },
   "dakidarria": {
     "officialWebsite": "https://dakidarria.gal/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/dakidarria"
   },
   "soziedadalkoholika": {
     "officialWebsite": "https://www.soziedadalkoholika.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/soziedadalk"
   },
   "thetoydolls": {
     "officialWebsite": "https://thetoydolls.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/thetoydolls"
   },
   "reincidentes": {
     "officialWebsite": "https://reincidentes.info/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/reincidentes"
   },
   "eukz": {
     "officialWebsite": "https://eukz.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/eukz_oficial"
   },
   "sonsofaguirrescila": {
     "officialWebsite": "https://sonsofaguirre.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/sonsofaguirre"
   },
   "sinkope": {
     "officialWebsite": "https://sinkope.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/sinkope_oficial"
   },
   "parabellum": {
     "officialWebsite": "https://parabellum.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/parabellum_ofic"
   },
   "gritandoensilencio": {
     "officialWebsite": "https://gritandoensilencio.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/gritando_rock"
   },
   "pedra": {
     "officialWebsite": "http://www.extremoduro.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/_extremoduro"
   },
   "deafdevils": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "ratzinger": {
     "officialWebsite": "https://ratzinger.band/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/ratzinger_oficial"
   },
   "ktulu": {
     "officialWebsite": "https://ktulu.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/ktulu_oficial"
   },
   "bihotza": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "ebriknight": {
     "officialWebsite": "https://ebriknight.cat/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/ebriknight"
   },
   "trastiendarc": {
@@ -570,102 +575,102 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "desastre": {
     "officialWebsite": "https://desastre.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/desastreoficial"
   },
   "lauradsk": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "thebirrasterror": {
     "officialWebsite": "https://thebirrasterror.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/birrasterror"
   },
   "evaristo": {
     "officialWebsite": "http://www.lapollarecords.net/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "narco": {
     "officialWebsite": "https://narco.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/narco_oficial"
   },
   "talco": {
     "officialWebsite": "https://talco.punkchanka.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/talcopunkchanka"
   },
   "porretas": {
     "officialWebsite": "https://porretas.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/porretasoficial"
   },
   "josetxupiperrak": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "envidiakotxina": {
     "officialWebsite": "https://envidiakotxina.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/envidiakotxina"
   },
   "kaosetiliko": {
     "officialWebsite": "https://kaosetiliko.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/kaosetiliko"
   },
   "manifa": {
     "officialWebsite": "https://manifa.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/manifapunk"
   },
   "manolokabezabolo": {
     "officialWebsite": "https://manolokabezabolo.com/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/manolokabezabol"
   },
   "arpaviejas": {
     "officialWebsite": "https://arpaviejas.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/arpaviejas"
   },
   "periferia": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "distorsion": {
     "officialWebsite": "https://distorsion.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/distorsionpunk"
   },
   "iratxo": {
     "officialWebsite": "https://iratxo.es/",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/iratxo_oficial"
   },
   "lonchavelasco": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "malosvicios": {
     "officialWebsite": "https://malosvicios.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "malditomatas": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "groggyrude": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "lapegatina": {
@@ -680,82 +685,82 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "boikot": {
     "officialWebsite": "https://boikot.com.es",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/boikotoficial"
   },
   "segismundotoxicomano": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "defcondos": {
     "officialWebsite": "https://defcondos.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/def_con_dos"
   },
   "losdemarras": {
     "officialWebsite": "https://losdemarras.es",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/losdemarras"
   },
   "markyramonesblitzkrieg": {
     "officialWebsite": "https://markyramone.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/markyramone"
   },
   "trashtucada": {
     "officialWebsite": "https://trashtucada.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/trashtucada"
   },
   "kamikazes": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "mefritosandthegimmecheetos": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "mamaladilla": {
     "officialWebsite": "https://mamaladilla.com",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "aguabendita": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "skaparapid": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "crim": {
     "officialWebsite": "https://crim.cat",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/crimpunk"
   },
   "kantepinreliko": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "https://x.com/Kante_Pinrelico"
   },
   "sinpropina": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "avancarga": {
     "officialWebsite": "124",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "4dziki": {
     "officialWebsite": "https://4dziki.pl",
-    "tiktokUrl": "124",
+    "tiktokUrl": "",
     "xUrl": "124"
   },
   "airos": {
@@ -827,6 +832,101 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://deblermusic.com/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/DeblerOfficial"
+  },
+  "bloodfiredeath": {
+    "officialWebsite": "https://revelationsmusic.no/blood-fire-death",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "evignatt": {
+    "officialWebsite": "https://evignatt.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "brymir": {
+    "officialWebsite": "https://www.brymir.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "hiraes": {
+    "officialWebsite": "https://hiraes.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "themaneatingtree": {
+    "officialWebsite": "https://themaneatingtree.fi/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "childrenofbodom": {
+    "officialWebsite": "https://www.cobhc.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "ensiferum": {
+    "officialWebsite": "https://ensiferum.com/",
+    "tiktokUrl": "https://www.tiktok.com/@ensiferummetal",
+    "xUrl": "https://x.com/ensiferummetal"
+  },
+  "erikgrnwall": {
+    "officialWebsite": "https://gronwallofficial.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "aephanemer": {
+    "officialWebsite": "https://aephanemer.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "marianasrest": {
+    "officialWebsite": "https://www.marianasrest.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "anabstractillusion": {
+    "officialWebsite": "https://anabstractillusion.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "countlessskies": {
+    "officialWebsite": "https://www.countlessskies.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "epica": {
+    "officialWebsite": "https://www.epica.nl/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "anygivenday": {
+    "officialWebsite": "https://www.anygivenday.eu/",
+    "tiktokUrl": "",
+    "xUrl": "https://x.com/anyxgivenxday"
+  },
+  "axelrudipell": {
+    "officialWebsite": "https://www.axel-rudi-pell.de/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "wordsoffarewell": {
+    "officialWebsite": "https://www.wordsoffarewell.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "defecto": {
+    "officialWebsite": "https://defecto.dk/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "heretoir": {
+    "officialWebsite": "https://www.heretoir.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
+  "sworn": {
+    "officialWebsite": "https://www.sworn.no/",
+    "tiktokUrl": "",
+    "xUrl": ""
   }
 };
 

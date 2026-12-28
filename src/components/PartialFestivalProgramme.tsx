@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage, initialBandListView } from './AnnouncedBandDetail';
-import type { AnnouncedBand, BandListView } from './AnnouncedBandDetail';
+import { AnnouncedBandList, formatProgrammeDay, formatProgrammeStage } from './AnnouncedBandDetail';
+import type { AnnouncedBand } from './AnnouncedBandDetail';
 import type { Language } from '../utils/translations';
 import './FestivalAgenda.css';
 
@@ -31,7 +31,7 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
   const weekday = new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' });
   const dayMonth = new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   return <section className="af-partial-programme af-festival-agenda" aria-label={labels.title}>
-    <nav className="lineup-day-tabs" aria-label={labels.day}>
+    {dates.length > 0 && <nav className="lineup-day-tabs" aria-label={labels.day}>
       {dates.map(day => {
         const instant = new Date(day + 'T00:00:00Z');
         return <button type="button" key={day} aria-label={formatProgrammeDay(day, language)} aria-pressed={date === day} onClick={() => chooseDay(day)}>
@@ -39,22 +39,15 @@ export function PartialFestivalProgramme({ artists, festival, editionId, languag
         </button>;
       })}
       {missing > 0 && <button type="button" aria-pressed={date === unknownDay} onClick={() => chooseDay(unknownDay)}><strong>{labels.pendingDay}</strong></button>}
-    </nav>
-    <nav className="lineup-stage-tabs" aria-label={labels.stage}>
+    </nav>}
+    {stages.length > 1 && <nav className="lineup-stage-tabs" aria-label={labels.stage}>
       <button type="button" aria-pressed={!stage} onClick={() => setSelectedStage('')}>{all}</button>
       {stages.filter(value => value !== unknownStage || stages.length > 1).map(value => <button type="button" key={value} aria-pressed={stage === value} onClick={() => setSelectedStage(value)}>
         {value === unknownStage ? labels.unknown : formatProgrammeStage(value)}
       </button>)}
-    </nav>
-    <p className="af-agenda-programme-note">{labels.pending}</p>
-    {!!missing && <p className="af-agenda-programme-note">{labels.missing(missing)}</p>}
-    <AgendaBands key={JSON.stringify([date, stage])} artists={shown} festival={festival} editionId={editionId} language={language} />
+    </nav>}
+    {dates.length > 0 && <p className="af-agenda-programme-note">{labels.pending}</p>}
+    {dates.length > 0 && !!missing && <p className="af-agenda-programme-note">{labels.missing(missing)}</p>}
+    <AnnouncedBandList programmeView key={JSON.stringify([date, stage])} artists={shown} festival={festival} editionId={editionId} language={language} />
   </section>;
-}
-
-function AgendaBands(props: { artists: readonly AnnouncedBand[]; festival: string; editionId: string; language: Language }) {
-  // Default to the standard photo grid; reuse the cards,
-  // search, official artist detail and the existing (separate) band follows.
-  const [view, setView] = useState<BandListView>(initialBandListView);
-  return <AnnouncedBandList {...props} view={view} onChangeView={setView} programmeView />;
 }

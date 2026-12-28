@@ -4,7 +4,88 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (27 de diciembre de 2026)
+## Resumen vigente para reanudar (28 de diciembre de 2026)
+
+### Coherencia visual de favoritos y Mi agenda · 28 de diciembre de 2026
+
+- Se eliminan la banda de color del día y la reserva de 54 px de la ficha de artista anunciado. La protección especial para imágenes temporales se limita a la candidata mostrada. Un único estilo de controles sobre fotos incluye Bandas, fichas, Line Up y Mi agenda. Se amplía el halo a los favoritos de festivales y a las filas, y se unifican las pestañas de Bandas con los demás apartados.
+- Compilación y 100 pruebas de interfaz correctas. Comprobados en Chrome los cinco destinos principales a 320 y 1200 px, la ruta Mi agenda → ficha a 375 px y las tarjetas de Karmøygeddon y Resurrection Fest 2027. Las pruebas sin red utilizan fotos locales o el recurso alternativo. Revisar CI de develop antes de promover. Producción sin cambios.
+
+### Mi agenda y revisión de Festivales · 28 de diciembre de 2026
+
+- Se elimina la franja de 54 px sobre las fotos de Mi agenda. Los controles de las tarjetas de actuaciones y anuncios vigentes comparten estilos con Line Up. Las referencias sin identificar, bajas o no disponibles no generan nuevos seguimientos. Novedades adopta la cabecera común y Recinto muestra el aviso de plano no disponible cuando falla la imagen.
+- Chrome a 320 y 1200 px, Karmøygeddon y Resurrection Fest 2027. Revisados los seis apartados y comparados posición, tamaño, color y halo de ambos controles. Compilación y 70 pruebas dirigidas correctas. No se ha incorporado un plano nuevo. Consultar CI de develop antes de promover. Producción sin cambios.
+
+### Festivales · Line Up y Horarios sin selector personal · 28 de diciembre de 2026
+
+- Line Up sustituye a Bandas solo dentro del festival. La vista con horarios usa cabecera verde, tarjetas claras y filtros verdes. Conserva los halos de calendario y corazón. Horarios destaca los conciertos guardados entre los demás, tanto desde el festival como desde Mi agenda. Se retiran el selector y el filtro de solo favoritos. Las selecciones guardadas se conservan.
+- Probado en Chrome a 320 px en Karmøygeddon y Resurrection Fest 2027, con y sin horas confirmadas. Compilación y 80 pruebas dirigidas correctas. Comprobar la verificación integral de develop antes de promover. Producción sin cambios.
+
+### Horarios · Cronología y Lista · 28 de diciembre de 2026
+
+- Se retira la vista de tarjetas de Horarios. Con horas publicadas, Cronología abre por defecto y Lista muestra filas con la hora exacta. Ambas permiten alternar Mi selección y Horarios completos. El acceso a conciertos guardados abre Cronología y se ocultan escenarios vacíos de la selección. Sin horas, se usa lista con los filtros que permiten elegir. Bandas y Mi agenda general conservan su diseño.
+- Compilación y 67 pruebas dirigidas correctas. Comprobado en Chrome a 320 px con Karmøygeddon y Resurrection Fest 2027, incluida la selección vacía. Consultar CI de develop antes de promover. Producción sin cambios.
+
+### Festivales · tarjetas de bandas · 28 de diciembre de 2026
+
+- Dentro de cada festival, Bandas y las tarjetas de Horarios (incluida Mi selección) comparten foto sin franja superior, calendario a la izquierda y corazón a la derecha. Ambos muestran un halo rojo al activarse y funcionan de forma independiente. Se conserva la atribución de fotos en revisión. Sin cambios en los apartados generales Mis bandas y Mi agenda.
+- Comprobados en Chrome Karmøygeddon 2027 con horarios y Resurrection Fest 2027 con fechas de actuación pendientes. En Mi selección se usa una columna si no hay espacio para los dos controles por tarjeta. Pasaron 54 pruebas dirigidas. Consultar la verificación integral en CI de develop antes de promover. Producción sin cambios.
+
+### Horarios · fotos en Cronología · 28 de diciembre de 2026
+
+Cronología reutiliza las fotos de Lista y Tarjetas con la identidad vinculada a la edición y la actuación, también en Sin horario confirmado. Tocar la foto abre la ficha. La selección sigue en un botón independiente. Se mantiene la escala horizontal. Las filas miden ahora 150 px en móvil y 172 px en escritorio.
+
+Chrome comprobó la navegación en las ocho ediciones, la presencia de imágenes y la lectura de las horas a 320 px. En la copia HTML local de Karmøygeddon se verificaron las 41 actuaciones y el solape Sylosis/Fury. La copia incluye 40 fotos sin conexión. Divided Multitude conserva su enlace externo. Las fotos externas no se incorporan a Git. 30 pruebas dirigidas, compilación y cuatro controles del paquete superados. Sin publicación en main.
+
+### Horarios · selector de iconos y cronología móvil · 28 de diciembre de 2026
+
+El selector de Cronología, Lista y Tarjetas usa iconos con nombres accesibles y títulos ES, EN y FR bajo la cabecera de las tres vistas. Se mantiene la entrada por Cronología. La lupa despliega la búsqueda, cerrarla limpia el texto. A 600 px o menos, la escala es de 3,2 px/min, la columna de escenario mide 74 px y las filas 112 px. Se conservan las proporciones temporales y los avisos de solape.
+
+Chrome comprobó las ocho ediciones, la copia HTML local de Karmøygeddon, las tres vistas a 320, 390 y 1280 px, la búsqueda y el solape Sylosis/Fury. Fotos externas bloqueadas en la revisión visual. 27 pruebas dirigidas y cuatro controles del paquete superados. Sin publicación. Verificar develop antes de promover.
+
+### Presentación de Horarios · 28 de diciembre de 2026
+
+Cronología y Lista usan la cabecera y la paleta clara de Tarjetas. La cabecera conserva volver y filtros. Idioma se gestiona desde la navegación general. Compartir favoritos y ayuda siguen como texto en el panel de filtros. Ahora se sitúa junto a la búsqueda. Las actuaciones guardadas muestran el calendario marcado sobre verde. Los solapes entre actuaciones seleccionadas muestran minutos, tramo ámbar en Cronología y la otra banda en Lista. Los conciertos sin duración válida se muestran aparte en ambas vistas, sin modificar los datos originales.
+
+27 pruebas dirigidas superadas. En Chrome se comprobó la navegación en las ocho ediciones y la copia HTML local de Karmøygeddon, el solape Sylosis/Fury de 5 minutos y las 17 actuaciones sin horario válido de Sun & Thunder del día 27 de agosto. Las pruebas de diseño bloquearon las fotos externas. Sin publicación en main. Revisar la verificación de develop antes de promover.
+
+### Horarios · cronología predeterminada · 27 de diciembre de 2026
+
+En las ediciones con horarios, entrar desde la ficha abre Cronología, incluso tras consultar Lista o Tarjetas. Las tres vistas comparten selector textual en ES, EN y FR, el día y la selección personal. Bandas mantiene sus tarjetas. La entrada directa a la selección personal sigue disponible. Comprobados los cambios en Chrome a 320 px en las ocho ediciones programadas, en la copia HTML local de Karmøygeddon y mediante 25 pruebas dirigidas y TypeScript. La copia HTML es de prueba y se mantiene fuera de Git. Sin publicación en main. Revisar la verificación de develop antes de promover.
+
+### Alta de Karmøygeddon y horarios en desarrollo · 27 de diciembre de 2026
+
+Studio guardó la revisión 5 en Excel tras comparar los datos. Se añadieron 39 artistas y se conservaron los valores existentes de Fury y Harakiri for the Sky. Catálogo regenerado con sync-excel, que también limpia valores TikTok «124» al generar los enlaces. Las siete ediciones anteriores mantienen sus programas. Karmøygeddon Metal Festival (`karm-ygeddon-metal-festival-2027`) tiene cartel, 41 actuaciones (14/14/13) en dos escenarios y 41 vínculos explícitos a identidades del directorio. La parrilla de nuevas ediciones se adelanta si hay conciertos antes de las 14 h, respetando la madrugada. En esta edición comienza a las 12 h.
+
+Corregidos el día repetido, las mayúsculas de los países, los iconos de agenda, el contraste de Horarios completos, la cabecera y la posición de Ahora. Chrome comprobó Bandas, Horarios y escenarios en las ocho ediciones programadas, incluida la cabecera y la separación de Ahora respecto a la navegación a 320, 412 y 1280 px. Pruebas locales de Excel 10/10, interfaz 288 superadas y 2 omitidas, compilación y controles del paquete correctos. La prueba de diseño bloqueó las peticiones externas. Sin publicación en main. Antes de promover, revisar CI de develop y solicitar autorización de publicación.
+
+### Karmøygeddon · comprobación visual en Chrome · 27 de diciembre de 2026
+
+El avance local, revisión 5, incluye el cartel de Tikkio (evento 64166). El directorio conserva las 759 identidades. Divided Multitude tiene foto de grupo del perfil de Spotify. Blood Fire Death tiene foto en directo de Headliner, enlace de representación y cronología contrastada con Revelations Music. Siguen 39 perfiles Spotify confirmados. No confundir el homenaje con Bathory ni usar el ID del álbum de Sublime Eyes como artista.
+
+Prueba temporal con la app de Vite en Chrome y datos del avance en memoria, sin editar el catálogo generado. Imágenes obtenidas de sus fuentes y servidas desde caché para la prueba. Se abrieron las 41 fichas, el cartel ampliado y el horario de los dos escenarios. Las 41 actuaciones coinciden con la web oficial. Los 14 solapes potenciales se reparten en 5, 5 y 4. Comprobados cancelar, mantener ambas y sustituir con Sylosis, Fury y Blood Fire Death. Pendiente revisar la repetición del día en Bandas, el contraste de Horarios completos y la cabecera y el botón Ahora sobre la navegación en móvil. El avance y el cartel siguen en Studio local, sin alta en Excel ni publicación.
+
+### Confirmación local por URL y prueba de Karmøygeddon · 27 de diciembre de 2026
+
+Alta por URL distingue consulta, revisión y confirmación. El lote pasa por los controles del directorio y genera un avance local recuperable desde Alta semiautomática. La edición no se publica ni se escribe en Excel. El directorio y la configuración técnica se despliegan por separado. Se ha retirado el formulario de prueba de red.
+
+Karmøygeddon 2027, Kopervik, 29 de abril a 1 de mayo. Prueba de interfaz simulada con texto del programa oficial recuperado externamente y metadatos contrastados. Guardado y reapertura real del avance local con 41 actuaciones, dos escenarios y horarios. El avance queda fuera de Git. Directorio de 759 identidades, 33 altas y 8 reutilizadas. La web de Erik Grönwall confirma ambos festivales pese a la grafía Grønwall del programa. Las 41 fichas tienen foto, biografía, país, género y enlace musical. Faltan perfiles Spotify confirmados de Blood Fire Death y Sublime Eyes, ambos con YouTube. Divided Multitude usa una foto individual de Christer Harøy. Pendiente comprobar la sesión de escritorio y el acceso directo a la web desde ese servidor. Evitar repetir el alta. No se han ejecutado monitores.
+
+Pruebas locales con Node 26 y --no-experimental-webstorage. Pasaron 288 pruebas de interfaz (2 omitidas), el importador, compilación y comprobación del paquete. El puerto 3031 estaba ocupado, por lo que las 25 pruebas de seguridad se ejecutaron aparte con el puerto 19341. CI conserva la configuración original.
+
+### Dos vías de importación en Studio · 27 de diciembre de 2026
+
+El selector inicial muestra Alta por URL (predeterminada, consulta del catálogo) y Alta semiautomática (Gemini, adjuntos, avances y Excel). Cambiar de panel conserva los formularios. Para Karmøygeddon se activó Consultar festival en una prueba de interfaz con el texto y enlaces recuperados de portada, viaje y horarios oficiales, adaptados a HTML. Se obtuvieron 41 actuaciones (14/14/13) y dos escenarios. La consulta directa desde este entorno falló por DNS. Queda validar la descarga directa en el equipo del usuario. Sin alta, publicación ni ejecución de monitores.
+
+### Anuncios revisados en AgendaFest · 27 de diciembre de 2026
+
+Studio permite preparar una ficha para la app tras guardar y revisar el avance. Se separan los borradores locales de src/data/studioAnnouncements.json, que comienza vacío y requiere sincronización y despliegue autorizado. Se muestran nombre, año, fuente, lugar, fechas completas, bandas y asignaciones conocidas. Las ediciones sin fechas aparecen después de las fechadas de su año y admiten seguimiento sin cuenta atrás ni avisos de solape. El catálogo validado y las ediciones de Excel tienen prioridad por ID. No se exportan adjuntos ni horarios desde este flujo. Comprobado con una edición ficticia, sin incorporar festivales reales ni publicar en producción. Siguiente paso pendiente de autorización: revisar un anuncio real antes de preparar su ficha.
+
+### Alta progresiva en Studio · 27 de diciembre de 2026
+
+La PR 24 se fusionó y publicó en main (e0f7647, despliegue 52136931402). En producción se comprobaron ocho festivales y la ficha de Calva Louise en Resurrection. El bloque posterior de altas progresivas es de desarrollo. No incluye nuevas altas públicas, cambios en Excel ni monitores.
+
+El asistente guarda avances locales revisados con fuente, nombre y año, incluso sin fechas ni actuaciones. Se puede reabrir, añadir recursos y contrastar otra fuente sin eliminar actuaciones omitidas ni fusionar por nombre. Los adjuntos y revisiones se conservan en importador/drafts, fuera de Git. La comparación y confirmación de Excel siguen reservadas a programas completos. Pruebas de API, interfaz y reanudación con datos simulados hasta la comparación. Pendiente probar una edición real por etapas. No se ha habilitado actualización automática universal ni sincronización de avances entre equipos.
 
 ### Consolidación de Studio y artistas · 27 de diciembre
 

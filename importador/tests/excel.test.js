@@ -14,7 +14,7 @@ async function createMockWorkbook(filePath) {
   const workbook = new ExcelJS.Workbook();
   
   const edicion = workbook.addWorksheet('Edición');
-  edicion.addRow(['Festival ID', 'Edicion ID', 'Nombre Festival', 'Nombre visible', 'Año', 'Fecha inicio', 'Fecha fin']);
+  edicion.addRow(['Festival ID', 'Edicion ID', 'Nombre Festival', 'Nombre visible', 'Año', 'Fecha inicio', 'Fecha fin', 'Hora inicio parrilla']);
   edicion.addRow(['resurrection-fest', 'resurrection-fest-2026', 'Resurrection Fest', 'Resurrection Fest E.G.', 2026, 46204, 46207]);
 
   const artistas = workbook.addWorksheet('Artistas');
@@ -353,6 +353,9 @@ async function runExcelTests() {
       },
       lineup: [
         {
+          artistName: 'Early Band', day: '2026-08-01', stage: 'Andrei Calmuc Stage', startTime: '12:10', endTime: '13:00'
+        },
+        {
           artistName: 'Test Rockstadt Band', day: '2026-08-01', stage: 'Andrei Calmuc Stage', startTime: '02:00', endTime: '03:00',
           country: 'Rumanía', genre: 'Metal', description: 'Banda de prueba.', bio: 'Biografía verificada de prueba.',
           youtubeUrl: 'https://youtube.com/watch?v=test', imageUrl: 'https://example.com/image.jpg',
@@ -373,6 +376,9 @@ async function runExcelTests() {
     const editionIds = [];
     edition.eachRow((row, rn) => { if (rn > 1) editionIds.push(row.getCell(2).value); });
     assert.ok(editionIds.includes('rockstadt-extreme-fest-2026'));
+
+    const gridStart = edition.getRow(editionIds.indexOf('rockstadt-extreme-fest-2026') + 2).getCell(8).value;
+    assert.strictEqual(gridStart, 12 / 24, 'La parrilla incluye el mediodía sin comenzar de madrugada');
 
     let rockstadtAct = null;
     acts.eachRow((row, rn) => {

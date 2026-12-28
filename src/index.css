@@ -853,18 +853,12 @@ h1, h2, h3 {
   cursor: pointer;
   backdrop-filter: blur(5px);
 }
-.lineup-favorite img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: grayscale(1) brightness(1.7);
-  opacity: 0.62;
-}
+.lineup-favorite { color: #fff; }
 .lineup-favorite.active {
   border-color: rgba(255, 0, 60, 0.9);
   box-shadow: 0 0 16px rgba(255, 0, 60, 0.65);
 }
-.lineup-favorite.active img { filter: none; opacity: 1; }
+.lineup-favorite.active { color: #84eed5; }
 .lineup-card-copy {
   display: grid;
   gap: 3px;

@@ -9,7 +9,6 @@ interface FilterDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   // Current values
-  onlyFavorites: boolean;
   visibleStages: string[];
   stagesOrder: string[];
   selectedCountries: string[];
@@ -20,13 +19,14 @@ interface FilterDrawerProps {
   stagesConfig: StageConfig[];
   // Save callbacks
   onSave: (
-    onlyFavorites: boolean,
     visibleStages: string[],
     stagesOrder: string[],
     selectedCountries: string[],
     selectedGenres: string[]
   ) => void;
   defaultStages: string[];
+  onShare?: () => void;
+  onOpenPwaGuide?: () => void;
   onClearFavorites?: () => void;
   favoriteRemindersEnabled: boolean;
   notificationPermission: PlatformNotificationPermission;
@@ -37,7 +37,6 @@ interface FilterDrawerProps {
 export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   isOpen,
   onClose,
-  onlyFavorites: propOnlyFavorites,
   visibleStages: propVisibleStages,
   stagesOrder: propStagesOrder,
   selectedCountries,
@@ -47,6 +46,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   stagesConfig,
   onSave,
   defaultStages,
+  onShare,
+  onOpenPwaGuide,
   onClearFavorites,
   favoriteRemindersEnabled,
   notificationPermission,
@@ -54,7 +55,6 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   language,
 }) => {
   // Local state to manage changes before committing on "Guardar"
-  const [localOnlyFavorites, setLocalOnlyFavorites] = useState(propOnlyFavorites);
   const [localVisibleStages, setLocalVisibleStages] = useState<string[]>([]);
   const [localStagesOrder, setLocalStagesOrder] = useState<string[]>([]);
   const [localSelectedCountries, setLocalSelectedCountries] = useState<string[]>([]);
@@ -67,13 +67,12 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   // Synchronize local state with props when drawer opens
   useEffect(() => {
     if (isOpen) {
-      setLocalOnlyFavorites(propOnlyFavorites);
       setLocalVisibleStages([...propVisibleStages]);
       setLocalStagesOrder([...propStagesOrder]);
       setLocalSelectedCountries([...selectedCountries]);
       setLocalSelectedGenres([...selectedGenres]);
     }
-  }, [isOpen, propOnlyFavorites, propVisibleStages, propStagesOrder, selectedCountries, selectedGenres]);
+  }, [isOpen, propVisibleStages, propStagesOrder, selectedCountries, selectedGenres]);
 
   if (!isOpen) return null;
 
@@ -106,7 +105,6 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
 
   // Reset to default settings
   const handleReset = () => {
-    setLocalOnlyFavorites(false);
     setLocalVisibleStages([...defaultStages]);
     setLocalStagesOrder([...defaultStages]);
     setLocalSelectedCountries([]);
@@ -125,7 +123,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
       );
       return;
     }
-    onSave(localOnlyFavorites, localVisibleStages, localStagesOrder, localSelectedCountries, localSelectedGenres);
+    onSave(localVisibleStages, localStagesOrder, localSelectedCountries, localSelectedGenres);
     onClose();
   };
 
@@ -198,28 +196,13 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
         {/* Drawer Content */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '20px 16px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           
-          {/* Favorites Filter Section */}
+          {/* Preferences */}
           <div>
             <h3 style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: '800', letterSpacing: '1px', marginBottom: '10px', textTransform: 'uppercase' }}>
               {language === 'en' ? "PREFERENCES" : language === 'fr' ? "PRÉFÉRENCES" : "PREFERENCIAS"}
             </h3>
             
             <div className="switch-container">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <img src="./images/favicon.png" alt="" style={{ width: '16px', height: '16px', objectFit: 'contain' }} />
-                <span style={{ fontSize: '0.88rem', fontWeight: '600' }}>{t(language, 'filterFavorites')}</span>
-              </div>
-              <label className="switch">
-                <input
-                  type="checkbox"
-                  checked={localOnlyFavorites}
-                  onChange={(e) => setLocalOnlyFavorites(e.target.checked)}
-                />
-                <span className="slider"></span>
-              </label>
-            </div>
-
-            <div className="switch-container" style={{ marginTop: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Bell size={16} color={favoriteRemindersEnabled ? 'var(--accent-red)' : 'var(--text-muted)'} />
                 <div>
@@ -250,6 +233,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               </label>
             </div>
 
+            {onShare && <button className="af-programme-option" onClick={onShare}>{t(language, 'shareFavs')}</button>}
+            {onOpenPwaGuide && <button className="af-programme-option" onClick={onOpenPwaGuide}>{t(language, 'helpTitle')}</button>}
             {onClearFavorites && (
               <button
                 onClick={() => {

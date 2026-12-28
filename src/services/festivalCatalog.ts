@@ -37,6 +37,7 @@ export interface CatalogLineupWatch {
 }
 
 export interface CatalogEntry {
+  announcementYear?: number;
   id: string;
   festivalId: string;
   name: string;
@@ -320,7 +321,7 @@ export function catalogEdition(entry: CatalogEntry): FestivalEdition {
   return {
     config: {
       festivalId: entry.festivalId, edicionId: entry.id, festivalName: entry.name, visibleName: entry.name,
-      year: Number(entry.startDate.slice(0, 4)), startDate: entry.startDate, endDate: entry.endDate,
+      year: entry.announcementYear ?? Number(entry.startDate.slice(0, 4)), startDate: entry.startDate, endDate: entry.endDate,
       location: formatPlaceParts([entry.venue, entry.locality, entry.region || entry.country]),
       timezone: entry.timezone, logo: '', cartel: '', mapa: '', dayStartHour: 0, dayEndHour: 0, aftermovieUrl: '',
     },

@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
-import { t, type Language } from '../utils/translations';
+import type { Language } from '../utils/translations';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 import { BandFollowToggle } from './BandFollowButton';
 import { useFollowedBands } from '../services/bandFollowing';
-import { agendaLabels } from './AgendaAppearanceToggle';
 import './FestivalAgenda.css';
 
 const agendaCopy = {
@@ -27,10 +26,6 @@ interface LineupViewProps {
   festivalName: string;
   editionId?: string;
   language: Language;
-  agendaMode?: boolean;
-  personal?: boolean;
-  onChangePersonal?: (personal: boolean) => void;
-  onOpenTimetable?: () => void;
 }
 
 export const LineupView: React.FC<LineupViewProps> = ({
@@ -45,10 +40,6 @@ export const LineupView: React.FC<LineupViewProps> = ({
   festivalName,
   editionId,
   language,
-  agendaMode = false,
-  personal = false,
-  onChangePersonal,
-  onOpenTimetable,
 }) => {
   const [selectedStage, setSelectedStage] = useState('ALL');
   const directory = useScheduledArtistDirectory();
@@ -68,9 +59,8 @@ export const LineupView: React.FC<LineupViewProps> = ({
     if (!selectedDay) return [];
     return selectedDay.acts
       .filter((act) => selectedStage === 'ALL' || act.stage === selectedStage)
-      .filter((act) => !agendaMode || !personal || favorites.includes(act.id))
       .sort((a, b) => a.startMinutes - b.startMinutes || a.stage.localeCompare(b.stage));
-  }, [selectedDay, selectedStage, agendaMode, personal, favorites]);
+  }, [selectedDay, selectedStage]);
 
   useEffect(() => {
     if (selectedStage !== 'ALL' && !availableStages.some((stage) => stage.name === selectedStage)) {
@@ -89,24 +79,18 @@ export const LineupView: React.FC<LineupViewProps> = ({
   };
 
   return (
-    <div ref={scrollContainerRef} className={`app-container animate-fade-in lineup-view${agendaMode ? ' af-festival-agenda' : ''}`}>
+    <div ref={scrollContainerRef} className="app-container animate-fade-in lineup-view af-festival-agenda">
       <div className="lineup-sticky-shell">
         <header className="lineup-header">
           <button onClick={onBackToHome} aria-label="Volver al inicio" className="lineup-back btn-interactive">
             <ArrowLeft size={20} />
           </button>
           <div className="lineup-heading">
-            <h1>{agendaMode ? t(language, 'tabAgenda') : 'LINE-UP'}</h1>
+            <h1>Line Up</h1>
             <span>{festivalName}</span>
           </div>
           <div className="lineup-header-spacer" />
         </header>
-
-        {agendaMode && onChangePersonal && <div className="af-pillar-tabs af-agenda-edition-tabs">
-          <button type="button" aria-pressed={personal} onClick={() => onChangePersonal(true)}>{agendaLabels[language].selected}</button>
-          <button type="button" aria-pressed={!personal} onClick={() => onChangePersonal(false)}>{agendaLabels[language].complete}</button>
-        </div>}
-
         <nav className="lineup-day-tabs" aria-label="Filtrar por día">
           {days.map((day) => {
             const active = day.id === selectedDay?.id;
@@ -117,8 +101,8 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 className={active ? 'active' : ''}
                 aria-pressed={active}
               >
-                <strong>{agendaMode ? new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.weekdayEs || day.dayLabel}</strong>
-                <span>{agendaMode ? new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z')) : day.dayLabel}</span>
+                <strong>{new Intl.DateTimeFormat(language, { weekday: 'long', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z'))}</strong>
+                <span>{new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(day.id + 'T00:00:00Z'))}</span>
               </button>
             );
           })}
@@ -143,11 +127,6 @@ export const LineupView: React.FC<LineupViewProps> = ({
             </button>
           ))}
         </nav>
-        {agendaMode && onOpenTimetable && <div className="af-agenda-programme-toolbar">
-          <button type="button" className="af-agenda-view-change" onClick={onOpenTimetable}>
-            {{ es: 'Vista de horarios', en: 'Timetable view', fr: 'Vue des horaires' }[language]}
-          </button>
-        </div>}
       </div>
 
       <main className="lineup-grid" aria-live="polite">
@@ -168,10 +147,9 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
                 <span className="lineup-card-copy">
                   <strong>{visibleName}</strong>
-                  {!agendaMode && <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>}
-                  {agendaMode && <span>{act.start} · {act.end}</span>}
+                  <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>
                   <span className="lineup-card-stage">{act.stage}</span>
-                  {!agendaMode && <span>{act.start} · {act.end}</span>}
+                  <span>{act.start} · {act.end}</span>
                 </span>
               </button>
               {editionId && directory && <BandFollowToggle compact name={visibleName} directory={directory} language={language}
@@ -183,7 +161,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
                 aria-pressed={isFavorite}
                 aria-label={agendaLabel} title={agendaLabel}
               >
-                {agendaMode ? (isFavorite ? <CalendarCheck size={20} aria-hidden="true" /> : <CalendarPlus size={20} aria-hidden="true" />) : <img src="./icon.svg" alt="" aria-hidden="true" />}
+                {isFavorite ? <CalendarCheck size={22} aria-hidden="true" /> : <CalendarPlus size={22} aria-hidden="true" />}
               </button>
             </article>
           );

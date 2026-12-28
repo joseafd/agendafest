@@ -36,7 +36,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
       <span>{labels.archive} · {identity.year}</span> · <a href={identity.source} target="_blank" rel="noopener noreferrer">{identity.author} (Wikimedia Commons)</a> · <a href={identity.license} target="_blank" rel="noopener noreferrer">{identity.licenseName}</a>
     </figcaption>
   </figure>;
-  const country = new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
+  const country = !entry.country ? '' : new Intl.DisplayNames(language, { type: 'region' }).of(entry.country) ?? entry.country;
   const venueInfo = entry.festivalId === 'z-live' ? 'https://zliverock.com/como-llegar/'
     : entry.festivalId === 'leyendas-del-rock' ? 'https://www.leyendasdelrockfestival.com/recinto/'
     : entry.festivalId === 'wacken-open-air' ? 'https://www.wacken.com/en/info/festival-abc-1/' : entry.evidence.location;
@@ -48,7 +48,7 @@ export function CatalogFestivalPreview({ entry, config, language, onBack, editio
       place={formatPlaceParts([entry.locality, entry.region], language)} country={country} website={website}
       venuePlace={formatPlaceParts([entry.venue, entry.locality, entry.region], language, ' · ')} venueInfo={reviewMedia?.venueInfo ?? venueInfo} historyInfo={reviewMedia?.historyInfo}
       logo={reviewMedia?.logo} posterExtra={reviewMedia && <p><a href={reviewMedia.aftermovie} target="_blank" rel="noopener noreferrer">{labels.aftermovie}</a></p>}
-      video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={reviewMedia?.tickets ?? editionTicketPage(entry.id)} artworkFallback={archive || undefined}
+      video={watchedHeroVideo(entry.id, entry.heroClip)} tickets={reviewMedia?.tickets ?? editionTicketPage(entry.id)} artworkFallback={entry.announcementYear ? <p className="af-edition-subtitle"><a href={entry.source} target="_blank" rel="noopener noreferrer">{{ es:'Anuncio oficial', en:'Official announcement', fr:'Annonce officielle' }[language]}</a></p> : archive || undefined}
       announcedLineup={{ artists, status: catalogStatus, onRetry: onRetryCatalog }} news={reviewMedia?.news ?? reviewedNews ?? { status: catalogStatus }}
     />;
 }

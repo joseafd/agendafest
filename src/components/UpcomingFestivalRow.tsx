@@ -26,6 +26,7 @@ export const UpcomingFestivalRow: React.FC<UpcomingFestivalRowProps> = ({
     const now = new Date();
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
+    if (!config.startDate) return { label: String(config.year), color: '#ffd600', bg: 'rgba(255,214,0,0.12)' };
     if (todayStr > config.endDate) {
       return { label: t(language, 'finalizado'), color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.1)' };
     }

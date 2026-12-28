@@ -1,3 +1,14 @@
+// Switching the visible form must not reset either review or start a request.
+const intakeModes = [...document.querySelectorAll('.intake-options button')];
+function showIntakeMode(selected) {
+  for (const mode of intakeModes) {
+    const active = mode.id === selected;
+    mode.setAttribute('aria-pressed', String(active));
+    document.getElementById(mode.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+for (const mode of intakeModes) mode.addEventListener('click', () => showIntakeMode(mode.id));
+
 const catalogForm = document.getElementById('catalogForm');
 if (catalogForm) {
   const url = document.getElementById('catalogUrl');
@@ -23,7 +34,7 @@ if (catalogForm) {
   const posterImage = document.getElementById('catalogPosterImage');
   const photoSelection = document.getElementById('catalogPhotoSelection');
   const identityCompare = document.getElementById('catalogIdentityCompare');
-  const initialSelectionMessage = 'Las fotos de Spotify con una única coincidencia válida se aceptan automáticamente. Si hay varias, elige la correcta.';
+  const initialSelectionMessage = 'Revisa las coincidencias únicas de Spotify antes de confirmar. Si hay varias, elige la correcta.';
   const fieldLabels = { description: 'Biografía', country: 'Origen', genre: 'Género', imageUrl: 'Foto', spotifyUrl: 'Spotify', logoUrl: 'Logo', officialWebsite: 'Web oficial', youtubeUrl: 'YouTube', instagramUrl: 'Instagram', facebookUrl: 'Facebook', tiktokUrl: 'TikTok', xUrl: 'X', bandcampUrl: 'Bandcamp' };
   let checkedSource = '';
   let compareVersion = 0;
@@ -32,8 +43,84 @@ if (catalogForm) {
   const appearanceKey = row => JSON.stringify([row.name, row.url]);
   const validSpotify = value => /^https:\/\/open\.spotify\.com\/artist\/[A-Za-z0-9]{22}$/.test(value ?? '');
   function setMetric(key, value) { const number = metrics.querySelector(`[data-metric="${key}"] strong`); if (number) number.textContent = value; }
+  const finish=document.getElementById('localFinish'), confirmLocal=document.getElementById('confirmLocal');
+  const finishTitle=document.getElementById('finishTitle'), finishSummary=document.getElementById('finishSummary');
+  const openLocal=document.getElementById('openLocal'), anotherLocal=document.getElementById('anotherLocal');
+  let review, savedLocal, savingLocal=false;
+  document.addEventListener('agendafest:open-artist-intake',()=>{document.getElementById('artistDirectory').open=true;});
+  function localSummary(cards) {
+    if(!finish || !review?.reviewId || savedLocal || savingLocal) return;
+    if(review.localDraft){
+      savedLocal=review.localDraft;
+      finish.hidden=openLocal.hidden=anotherLocal.hidden=false;
+      confirmLocal.hidden=true;
+      finishTitle.textContent='Edición ya guardada en Studio';
+      finishSummary.textContent=savedLocal.name+' '+savedLocal.year+' · '+savedLocal.count+' actuaciones. La consulta no ha modificado la edición.';
+      return;
+    }
+    const total=review.edition.lineupWatch?.artists?.length ?? review.edition.posterLineup?.artists?.length ?? 0;
+    const unresolved=cards.filter(c=>c.dataset.identityPending==='yes' || c.dataset.identityRejected==='yes' || c.dataset.photoPending==='yes').length;
+    const auto=cards.filter(c=>c.dataset.photoDecision==='auto').length;
+    finish.hidden=false;
+    confirmLocal.hidden=false;
+    confirmLocal.disabled=!total || cards.length!==total || unresolved>0 || !review.identities?.results;
+    finishTitle.textContent=confirmLocal.disabled?'Revisión pendiente':'Listo para importar';
+    finishSummary.textContent=total+' actuaciones · '+unresolved+' por revisar · '+auto+' fotos propuestas automáticamente. '+
+      (!total || cards.length!==total?'Falta comprobar el cartel. ':auto?'Comprueba las propuestas en «Fotos disponibles o aceptadas». ':'')+
+      'Al confirmar se guardan las fichas y la edición en Studio, sin publicar.';
+  }
+  confirmLocal?.addEventListener('click',async()=>{
+    if(!review || savingLocal || savedLocal || confirmLocal.disabled) return;
+    const e=review.edition;
+    const choices=(e.lineupWatch?.artists ?? e.posterLineup.artists).map(a=>{
+      const row={name:a.name,url:a.url || e.posterLineup?.source || e.source}, key=appearanceKey(row);
+      return {...row,artistId:identityDecisions.get(key)?.artistId,photo:photoDecisions.get(key)};
+    });
+    savingLocal=true;
+    confirmLocal.disabled=query.disabled=url.disabled=true;
+    document.getElementById('catalogDashboard').inert=true;
+    finishTitle.textContent='Guardando la edición y las fichas…';
+    try {
+      const result=await catalogRequest('confirm',{reviewId:review.reviewId,choices});
+      savedLocal=result;
+      finishTitle.textContent='Importación completada · '+result.name+' '+result.year;
+      finishSummary.textContent=result.count+' actuaciones · '+result.created+' fichas nuevas · '+result.linked+' vinculadas. '+
+        (result.incomplete.length?'Fichas incompletas ('+result.incomplete.length+') — '+result.incomplete.join(', ')+'. ':'Fichas con foto, país, género, biografía y enlace musical. ')+
+        (result.missingSpotify?.length?'Sin Spotify confirmado — '+result.missingSpotify.join(', ')+'. ':'')+
+        (result.pending.length?'Datos pendientes — '+result.pending.join(', ')+'. ':'')+'Guardado local. Sin publicar.';
+      status.textContent='Importación completada en Studio.';
+      confirmLocal.hidden=true;
+      follow.hidden=true;
+      openLocal.hidden=anotherLocal.hidden=false;
+      document.getElementById('catalogDashboard').hidden=true;
+      finish.scrollIntoView?.({block:'center'});
+    } catch(err) {
+      finishTitle.textContent='No se ha completado la importación';
+      finishSummary.textContent=err.message;
+      confirmLocal.disabled=false;
+    } finally { savingLocal=false; query.disabled=url.disabled=false; document.getElementById('catalogDashboard').inert=false; }
+  });
+  openLocal?.addEventListener('click',async()=>{
+    showIntakeMode('assistedMode');
+    if(activeImportId || document.getElementById('importAftermovieUrl').value.trim() || selectedResourceFiles().length || document.getElementById('importAnnouncement').value.trim() || document.getElementById('importUrl').value.trim()){
+      const notice=document.getElementById('transferNotice');notice.hidden=false;
+      notice.textContent='Se conserva el formulario abierto. Selecciona la edición guardada en el listado cuando termines.';
+      await loadAdvances(advanceList.value);
+      return;
+    }
+    const requested=savedLocal.id;
+    await loadAdvances(requested);
+    if(advanceList.value!==requested) {
+      document.getElementById('advanceHint').textContent='No se ha podido abrir la edición guardada. Actualiza la lista.';
+      return;
+    }
+    await advanceList.onchange();
+    await startImport(true);
+  });
+  anotherLocal?.addEventListener('click',()=>{url.value='';url.dispatchEvent(new Event('input'));url.focus();});
   function updateSummary() {
     const cards = [...photoResults.children];
+    localSummary(cards);
     const accepted = cards.filter(card => card.dataset.photoAccepted === 'yes').length;
     const pending = cards.filter(card => card.dataset.photoPending === 'yes');
     const chosen = cards.filter(card => card.dataset.photoDecision === 'chosen').length;
@@ -44,7 +131,7 @@ if (catalogForm) {
       setMetric('photos', `${accepted}/${cards.length}`); setMetric('photo-pending', pending.length);
       photoCoverage.textContent = `${accepted}/${cards.length} fotos disponibles o aceptadas · ${pending.length} excepciones de fotografía${chosen ? ` · ${chosen} elegidas por ti` : ''}.`;
     }
-    photoSelection.textContent = `${initialSelectionMessage} Las elecciones resueltas pasan a Elecciones por guardar. Solo Guardar ficha conserva los cambios en local.`;
+    photoSelection.textContent = `${initialSelectionMessage} Las elecciones resueltas pasan a Elecciones por guardar. Confirma la importación para guardarlas juntas o usa Guardar ficha para una sola banda.`;
     if (photoIssuesGroup && cards.length) {
       photoIssuesGroup.summary.textContent = `Excepciones de fotografía · ${pending.length}`;
       photoIssuesGroup.list.replaceChildren();
@@ -79,7 +166,7 @@ if (catalogForm) {
 
   async function catalogRequest(endpoint, value) {
     const response = await fetch('/api/catalog/' + endpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: value }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(endpoint==='confirm'?value:{ url: value }),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'No se pudo consultar el catálogo.');
@@ -87,6 +174,8 @@ if (catalogForm) {
   }
 
   function clearPhotoReview() {
+    review=savedLocal=undefined;
+    if(finish) finish.hidden=openLocal.hidden=anotherLocal.hidden=true;
     photoReview.hidden = true; photoResults.replaceChildren();
     photoCoverage.textContent = ''; photoFilter.value = 'exceptions'; photoEmpty.hidden = true;
     intakeReviewPanel.hidden = true; intakeFields.replaceChildren(); newsItems.replaceChildren();
@@ -306,7 +395,7 @@ if (catalogForm) {
     addMetric('photos', coverage ? `${coverage.current + coverage.accreditedNew}/${coverage.total}` : '—', 'Fotos disponibles o aceptadas');
     addMetric('photo-pending', '—', 'Fotos por resolver');
     addMetric('identity-pending', identities?.counts ? identities.counts.review + identities.counts.conflict : '—', 'Fichas previas por comprobar');
-    addMetric('new', identities?.counts?.new ?? '—', 'Altas nuevas');
+    addMetric('new', identities?.counts?.new ?? '—', 'Fichas por crear');
     addMetric('biography', typeof quality?.biographies === 'number' ? `${quality.biographies}/${quality.total}` : '-', `Biografías disponibles${quality?.initialBiographies ? ` · ${quality.initialBiographies} iniciales` : ''}`);
     addMetric('news', Array.isArray(review?.news?.items) ? `${review.news.items.length}/3` : '—', 'Noticias oficiales');
     const identityPending = identities?.results?.filter(row => ['review', 'conflict'].includes(row.status)) ?? [];
@@ -380,16 +469,21 @@ if (catalogForm) {
         const input = document.getElementById('importUrl');
         status.textContent = 'Esta fuente se revisa en el asistente de alta. ';
         const open = actionButton('Abrir asistente', () => {
-          if (input.value !== preview.assistedSource && (selectedResourceFiles().length ||
+          const notice = document.getElementById('transferNotice');
+          notice.hidden = true;
+          if (input.value !== preview.assistedSource && (selectedAdvance() || activeImportId || selectedResourceFiles().length ||
               document.getElementById('importAnnouncement').value.trim() || document.getElementById('importAftermovieUrl').value.trim())) {
-            status.textContent = 'Hay recursos de otra consulta. Revísalos en el asistente antes de cambiar de fuente.';
+            notice.hidden = false;
+            notice.textContent = 'Se conserva la consulta anterior. Revisa la edición y sus recursos antes de cambiar de fuente.';
           } else input.value = preview.assistedSource;
+          showIntakeMode('assistedMode');
           input.focus();
         });
         status.append(open);
         return;
       }
       const { edition, publishEnabled, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = preview;
+      review=preview;
       checkedSource = edition.source;
       const place = [edition.venue, edition.locality, edition.region, new Intl.DisplayNames('es', { type: 'region' }).of(edition.country)].filter(Boolean);
       status.textContent = edition.reviewOnly ? 'Piloto local · Consulta completada. No se puede publicar desde esta revisión.' : publishEnabled ? 'Consulta completada. Revisa las excepciones antes del alta.' : 'Consulta completada · Vista previa local, sin publicación.';
@@ -574,11 +668,11 @@ if (catalogForm) {
               option.holder.hidden = !!selection && (selection.manual || selection.spotifyUrl !== option.candidate.spotifyUrl);
               if (option.button) option.button.hidden = !!selection;
             }
-            if(manualHolder)manualHolder.hidden=!selection?.manual; resolve.hidden=!manualAllowed||(!protectedArtistId&&!pending); if(!pending)resolver.hidden=true;
+            if(manualHolder)manualHolder.hidden=!selection?.manual; resolve.hidden=!manualAllowed||(!protectedArtistId&&!pending&&(!fallbackAvailable||!!selection)); if(!pending)resolver.hidden=true;
             change.hidden = !selection || selection.kind === 'accredited' || item._photoSaved;
             change.textContent = selection?.kind === 'auto' ? 'No corresponde' : 'Cambiar elección';
             prepare.hidden=!selection || (blocked && !(protectedArtistId && selection.manual)) || !match || (match.status==='review' && !identityDecisions.get(key)?.saved); prepare.disabled=!!item._photoSaved;
-            if (selection) photoDecisions.set(key, { spotifyUrl: selection.spotifyUrl, thumbnailUrl: selection.thumbnailUrl, imageUrl: selection.imageUrl, kind: selection.kind }); else photoDecisions.delete(key);
+            if (selection) photoDecisions.set(key, { spotifyUrl: selection.spotifyUrl, thumbnailUrl: selection.thumbnailUrl, imageUrl: selection.imageUrl, genres:selection.genres, kind: selection.kind }); else photoDecisions.delete(key);
           }
           if (fallback) {
             const holder = document.createElement('div'); holder.className = 'studio-photo'; fallbackHolder = holder;
@@ -624,6 +718,14 @@ if (catalogForm) {
         }
         photoReview.hidden = !spotifyPhotoReview.results.length;
         filterPhotoRows();
+      }
+      if(review.reviewId){
+        status.textContent=review.localDraft?'Consulta completada. Ya tienes una edición guardada en Studio.':'Consulta completada. Aún no se ha guardado la edición.';
+        if(edition.intakeScheduleIssue)status.textContent+=' '+edition.intakeScheduleIssue;
+        if(spotifyPhotoReview?.stopped)status.textContent+=' Spotify ha interrumpido la consulta.';
+        localSummary([...photoResults.children]);
+      } else if(edition.reviewOnly) {
+        status.textContent+=' Reinicia el servidor de Studio para habilitar el guardado conjunto.';
       }
     } catch (error) { checkedSource = ''; follow.hidden = true; clearPhotoReview(); status.textContent = error.message; }
     finally { query.disabled = false; url.disabled = false; }
@@ -713,35 +815,6 @@ async function checkGit() {
     }
   } catch (err) {
     console.error('Error al comprobar git:', err);
-  }
-}
-
-// Test secure fetch endpoint for SSRF
-async function testUrl() {
-  const url = document.getElementById('targetUrl').value;
-  const consoleOutput = document.getElementById('consoleOutput');
-  consoleOutput.textContent = 'Enviando petición a la cola de verificación del servidor...\n';
-
-  try {
-    const res = await fetch('/api/fetch-url', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ url })
-    });
-
-    const data = await res.json();
-    if (res.ok) {
-      consoleOutput.textContent = `Petición EXITOSA.\n` +
-        `HTTP Status: ${data.status}\n` +
-        `Content-Type: ${data.contentType}\n` +
-        `Extracto del Body Sanitizado:\n${data.body}`;
-    } else {
-      consoleOutput.textContent = `Petición BLOQUEADA / ERROR:\n${data.error}`;
-    }
-  } catch (err) {
-    consoleOutput.textContent = `Error al comunicar con la API: ${err.message}`;
   }
 }
 
@@ -849,9 +922,16 @@ function renderMetadataSources(item, hasSocial) {
     : '';
 }
 
-async function startImport() {
+async function startImport(manual = false) {
+  if (advanceDirty && !confirm('¿Descartar los cambios de revisión sin guardar?')) return;
+  const draft = selectedAdvance();
+  if (activeImportId && document.getElementById('importReview').style.display === 'block') await cancelActiveImportQuietly();
+  activeImportId = null;
+  advanceDirty = false;
+  if (statusPollInterval) clearInterval(statusPollInterval);
   const url = document.getElementById('importUrl').value;
   const aftermovieUrl = document.getElementById('importAftermovieUrl').value.trim();
+  advanceList.dataset.opened = draft?.id || '';
   const selectedResources = selectedResourceFiles();
   const progressDiv = document.getElementById('importProgress');
   const logsDiv = document.getElementById('importLogs');
@@ -889,7 +969,7 @@ async function startImport() {
     const processRes = await fetch('/api/import/process', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ importId: activeImportId })
+      body: JSON.stringify({ importId: activeImportId, manual, draft })
     });
     const processData = await processRes.json();
 
@@ -921,10 +1001,12 @@ async function pollImportStatus() {
   const reviewDiv = document.getElementById('importReview');
 
   try {
-    const res = await fetch(`/api/import/status/${activeImportId}`);
+    const requested = activeImportId;
+    const res = await fetch(`/api/import/status/${requested}`);
     if (!res.ok) return;
     const data = await res.json();
 
+    if (requested !== activeImportId || !statusPollInterval) return;
     stateSpan.textContent = data.state;
     logsDiv.textContent = data.logs.join('\n');
     // Scroll logs to bottom
@@ -932,7 +1014,8 @@ async function pollImportStatus() {
 
     if (data.state === 'PENDIENTE_REVISION') {
       clearInterval(statusPollInterval);
-      renderReviewTable(data.result, data.resources || []);
+      statusPollInterval = null;
+      showAdvance(data.result, data.resources || []);
       reviewDiv.style.display = 'block';
     } else if (data.state === 'FALLIDA') {
       clearInterval(statusPollInterval);
@@ -954,7 +1037,7 @@ function renderReviewTable(result, resources = []) {
   const edition = result && result.edition;
   if (edition) {
     const aftermovieSummary = edition.aftermovieUrl ? ` · Aftermovie: ${edition.aftermovieUrl}` : '';
-    editionSummary.textContent = `${edition.name} · ${edition.startDate} → ${edition.endDate} · ${edition.location || ''} · ID: ${edition.id || ''}${aftermovieSummary}`;
+    editionSummary.textContent = `${edition.name || 'Nueva edición'} · ${edition.startDate || 'Inicio pendiente'} → ${edition.endDate || 'Fin pendiente'} · ${edition.location || 'Localidad pendiente'}${aftermovieSummary}`;
   } else {
     editionSummary.textContent = 'Faltan los datos obligatorios de la edición.';
   }
@@ -967,7 +1050,10 @@ function renderReviewTable(result, resources = []) {
     resourceSummary.innerHTML = '<strong>Recursos adjuntos:</strong> ninguno.';
   }
 
-  if (!result || !result.lineup || result.lineup.length === 0 || !edition || !edition.id || !edition.startDate || !edition.endDate) {
+  reviewLineup = result?.lineup || [];
+  if (!reviewLineup.length || !edition) {
+    renderExcelComparison(null);
+    validateReviewRows();
     tbody.innerHTML = '<tr><td colspan="14" style="text-align:center; padding:15px;">No se detectaron actuaciones.</td></tr>';
     return;
   }
@@ -1014,7 +1100,7 @@ function renderReviewTable(result, resources = []) {
       <td class="completion-cell" title="${basicComplete ? 'País, género y bio disponibles' : `Faltan: ${basicMissing.join(', ')}`}">${renderCompletionStatus(basicMissing, 'Completa')}</td>
       <td class="completion-cell" title="${contentComplete ? 'Vídeo, imagen y RRSS disponibles' : `Faltan: ${contentMissing.join(', ')}`}">${renderCompletionStatus(contentMissing, 'Completo')}${renderMetadataSources(item, hasSocial)}</td>
       <td style="padding: 8px; min-width:220px;" data-field="validation"></td>
-      <td style="padding: 8px; color: #9ca3af;">${item.spotifyPopularity !== undefined ? item.spotifyPopularity : '-'}</td>
+      <td style="padding: 8px; color: #9ca3af;">${escapeHtml(item.spotifyPopularity ?? '-')}</td>
       <td style="padding: 8px; text-align: center;">
         <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;" onclick="deleteRow(this)">Borrar</button>
       </td>
@@ -1077,6 +1163,9 @@ function collectApprovedLineup() {
 }
 
 function invalidateExcelComparison() {
+  advanceDirty = true;
+  document.getElementById('prepareAnnouncement').disabled = true;
+  if (advanceList.dataset.opened) advanceNeedsSave = true;
   currentPreviewHash = '';
   const checkbox = document.getElementById('comparisonReviewed');
   checkbox.checked = false;
@@ -1096,7 +1185,7 @@ function renderExcelComparison(preview) {
   checkbox.disabled = !currentPreviewHash;
 
   if (!preview || !Array.isArray(preview.artists)) {
-    summary.textContent = 'No se pudo generar la comparación. Pulsa “Actualizar comparación”.';
+    summary.textContent = advanceNeedsSave ? 'Puedes guardar el avance sin completar el programa. Excel requiere fechas, localidad, zona horaria, días, escenarios y horas.' : 'Pulsa “Actualizar comparación” antes de confirmar.';
     return;
   }
   const totals = preview.totals || {};
@@ -1145,6 +1234,10 @@ function renderExcelComparison(preview) {
 
 async function refreshExcelComparison() {
   const feedback = document.getElementById('saveFeedback');
+  if (advanceNeedsSave || advanceProposals.length) {
+    document.getElementById('advanceStatus').textContent = 'Resuelve las propuestas y guarda el avance antes de comparar.';
+    return;
+  }
   if (!validateReviewRows()) return;
   const button = document.getElementById('btnRefreshComparison');
   button.disabled = true;
@@ -1186,9 +1279,9 @@ function validateReviewRows() {
       return Boolean(match && Number(match[1]) <= 23 && Number(match[2]) <= 59);
     };
     if (!value('artistName')) issues.push('sin artista');
-    if (!value('stage')) issues.push('sin escenario');
-    if (!validTime(value('startTime')) || !validTime(value('endTime'))) issues.push('hora inválida');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) issues.push('fecha no ISO');
+    if (!value('stage')) issues.push('escenario pendiente');
+    if (!validTime(value('startTime')) || !validTime(value('endTime'))) issues.push('horario pendiente o inválido');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) issues.push('día pendiente o inválido');
     else if (startDate && endDate && (day < startDate || day > endDate)) {
       issues.push(`${day} fuera de ${startDate}–${endDate}`);
     }
@@ -1208,7 +1301,7 @@ function validateReviewRows() {
 
   const summary = document.getElementById('reviewValidation');
   summary.style.display = invalidRows ? 'block' : 'none';
-  summary.textContent = invalidRows ? `${invalidRows} actuación(es) requieren corrección. Las filas aparecen resaltadas en rojo.` : '';
+  summary.textContent = invalidRows ? `${invalidRows} actuaciones pendientes para Excel. Puedes guardar el avance en Studio.` : '';
   const comparisonReviewed = document.getElementById('comparisonReviewed')?.checked;
   document.getElementById('btnApproveImport').disabled = rows.length === 0 || invalidRows > 0 || !currentPreviewHash || !comparisonReviewed;
   return invalidRows === 0 && rows.length > 0;
@@ -1250,6 +1343,8 @@ async function approveImport() {
     const data = await res.json();
     if (res.ok) {
       feedback.style.color = 'var(--success-color)';
+      advanceDirty = false;
+      document.getElementById('advanceSave').disabled = true;
       feedback.textContent = `¡Importación finalizada con éxito! ${approvedLineup.length} actuaciones guardadas en AgendaFest.xlsx.`;
       document.getElementById('publishCard').style.display = 'block';
       
@@ -1269,6 +1364,7 @@ let activePlanId = null;
 let publishPollInterval = null;
 
 async function resetImport() {
+  advanceDirty = false;
   await cancelActiveImportQuietly();
   activeImportId = null;
   activePlanId = null;
@@ -1527,3 +1623,169 @@ async function publishValidate() {
 // Auto load
 loadStatus();
 checkGit();
+ 
+// Progressive review shares the existing editable performance table.
+const advanceList = document.getElementById('advanceList');
+const advanceStatus = document.getElementById('advanceStatus');
+const advanceFields = document.getElementById('advanceFields');
+const advanceLabels = { name:'Festival', year:'Año', startDate:'Inicio', endDate:'Fin', location:'Localidad y país', timezone:'Zona horaria (Europe/Madrid)' };
+let advances = [], advanceProposals = [], advanceResources = [], advanceDirty = false, advanceNeedsSave = false;
+function selectedAdvance() {
+  const d = advances.find(item => item.id === advanceList.value);
+  return d && { id:d.id, revision:d.revision };
+}
+async function loadAdvances(selected = '') {
+  try {
+    const response = await fetch('/api/import/advances', {cache:'no-store'});
+    if (!response.ok) throw Error();
+    advances = await response.json();
+    advanceList.replaceChildren(new Option('Nueva edición',''));
+    for (const d of advances) advanceList.add(new Option(d.name + ' · ' + d.year + ' · ' + d.count + ' actuaciones · ' +
+      (d.pending.length ? 'Pendiente de ' + d.pending.join(', ') : 'Programa completo'), d.id));
+    advanceList.value = selected;
+  } catch {
+    document.getElementById('advanceHint').textContent = 'No se pudieron cargar los avances. Recarga Studio antes de continuar una edición.';
+  }
+}
+function advanceEdition() {
+  return Object.fromEntries([...advanceFields.querySelectorAll('input')].map(i => [i.name,i.value.trim()]));
+}
+function drawAdvance(rows) {
+  advanceNeedsSave = true;
+  invalidateExcelComparison();
+  renderReviewTable({edition:advanceEdition(),lineup:rows}, advanceResources);
+}
+function showAdvance(result, resources) {
+  advanceResources = resources;
+  document.getElementById('prepareAnnouncement').disabled = !selectedAdvance() || !!result.proposal;
+  document.getElementById('advanceSave').disabled = false;
+  advanceProposals = [...(result.proposal?.lineup || [])];
+  advanceFields.replaceChildren();
+  for (const [key,label] of Object.entries(advanceLabels)) {
+    const wrapper = document.createElement('label'), input = document.createElement('input');
+    const proposed = result.proposal?.edition[key];
+    input.name = key;
+    input.value = result.edition[key] || proposed || '';
+    if (key.endsWith('Date')) input.type = 'date';
+    wrapper.append(label, input);
+    if (proposed && String(proposed) !== input.value) wrapper.append('Nueva fuente propone ' + proposed);
+    advanceFields.append(wrapper);
+  }
+  advanceNeedsSave = !!result.proposal || !!result.pending?.length;
+  advanceDirty = !!result.proposal;
+  advanceStatus.textContent = (result.pending?.length ? 'Pendiente de ' + result.pending.join(', ') :
+    'Programa completo. Revisa la comparación antes de confirmar.') + ' ' + (result.sources || []).join(' · ');
+  renderReviewTable(result,resources);
+  drawProposals();
+}
+function drawProposals() {
+  const panel = document.getElementById('advanceProposal');
+  panel.replaceChildren();
+  if (!advanceProposals.length) return;
+  panel.append('Nuevas propuestas. Confirma la actuación correspondiente antes de incorporar cambios. Se conservan las filas anteriores y sus metadatos.');
+  const rows = collectApprovedLineup();
+  const names = new Set(rows.map(r => r.artistName.toLowerCase()));
+  const additions = advanceProposals.filter(p => !names.has(p.artistName.toLowerCase()));
+  if (additions.length > 1) {
+    const add = document.createElement('button');
+    add.className = 'btn btn-secondary';
+    add.textContent = 'Añadir las ' + additions.length + ' actuaciones sin coincidencia de nombre';
+    add.onclick = () => {
+      const current = collectApprovedLineup();
+      if (current.length !== rows.length || current.some((r,i) => rows[i].artistName !== r.artistName)) return drawProposals();
+      advanceProposals = advanceProposals.filter(p => !additions.includes(p));
+      drawAdvance([...current,...additions]); drawProposals();
+    };
+    panel.append(add);
+  }
+  for (const proposed of advanceProposals) {
+    const line = document.createElement('div'), label = document.createElement('span'), target = document.createElement('select');
+    const format = r => [r.artistName,r.day,r.stage,r.startTime,r.endTime].filter(Boolean).join(' · ');
+    label.textContent = format(proposed);
+    target.add(new Option('Selecciona una acción',''));
+    target.add(new Option('Añadir como otra actuación','add'));
+    target.add(new Option('Omitir esta propuesta','skip'));
+    rows.forEach((r,i) => {
+      if (r.artistName.toLowerCase() === proposed.artistName.toLowerCase())
+        target.add(new Option('Actualizar ' + (i+1) + ' · ' + format(r),String(i)));
+    });
+    const button = document.createElement('button');
+    button.className = 'btn btn-secondary'; button.textContent = 'Aplicar';
+    button.onclick = () => {
+      const current = collectApprovedLineup(), action = target.value;
+      if (!action) return;
+      if (action === 'add') current.push(proposed);
+      else if (action !== 'skip') {
+        const row = current[Number(action)];
+        if (!row || format(row) !== format(rows[Number(action)])) return drawProposals();
+        for (const k of ['day','stage','startTime','endTime']) if (proposed[k]) row[k] = proposed[k];
+      }
+      advanceProposals = advanceProposals.filter(p => p !== proposed);
+      drawAdvance(current); drawProposals();
+    };
+    line.append(label,target,button); panel.append(line);
+  }
+}
+if (advanceList) {
+  loadAdvances();
+  advanceList.onchange = async () => {
+    document.getElementById('transferNotice').hidden = true;
+    if (activeImportId) {
+      if (advanceDirty && !confirm('¿Descartar la revisión sin guardar y cambiar de edición?')) {
+        advanceList.value = advanceList.dataset.opened || '';
+        return;
+      }
+      await resetImport();
+    }
+    const draft = advances.find(d => d.id === advanceList.value);
+    document.getElementById('importUrl').value = draft?.url || '';
+    for (const id of ['importAnnouncement','importAftermovieUrl','resourceCartel','resourceLogo','resourceMapa','resourceHorarios'])
+      document.getElementById(id).value = '';
+    updateManualResourceCount();
+    document.getElementById('advanceHint').textContent = draft ?
+      'Abre sin extracción para editar lo guardado o indica una nueva fuente y pulsa Analizar fuente con Gemini. Los adjuntos nuevos sustituyen a los del mismo tipo.' :
+      'Nueva edición. Indica una fuente oficial para comenzar.';
+  };
+  document.getElementById('prepareAnnouncement').onclick = async event => {
+    const draft = selectedAdvance(), e = advanceEdition();
+    if (!draft || advanceDirty) return;
+    if (!confirm('¿Has comprobado la fuente oficial y los datos de ' + e.name + ' ' + e.year +
+      '? Se prepararán para la app el enlace público, datos de la edición y ' + collectApprovedLineup().length +
+      ' actuaciones con los días y escenarios disponibles. No se publicará ahora.')) return;
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/import/announcement',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ importId:activeImportId, revision:draft.revision, reviewed:true })});
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error);
+      advanceStatus.textContent = 'Ficha preparada en desarrollo · ' + result.id + ' · Pendiente de publicación.';
+    } catch (error) { advanceStatus.textContent = error.message; button.disabled = advanceDirty; }
+  };
+  advanceFields.oninput = () => { advanceNeedsSave = true; invalidateExcelComparison(); validateReviewRows(); };
+  document.getElementById('advanceAdd').onclick = () => {
+    drawAdvance([...collectApprovedLineup(),{artistName:''}]);
+    document.querySelector('#lineupTableBody tr:last-child [data-field="artistName"]')?.focus();
+  };
+  document.getElementById('advanceSave').onclick = async event => {
+    if (advanceProposals.length) { advanceStatus.textContent = 'Revisa primero las propuestas pendientes.'; return; }
+    const button = event.currentTarget, importId = activeImportId;
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/import/advance', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ importId, edition:advanceEdition(), lineup:collectApprovedLineup() })});
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error);
+      if (activeImportId !== importId) return;
+      showAdvance(data.result,data.resources);
+      for (const id of ['importAnnouncement','importAftermovieUrl','resourceCartel','resourceLogo','resourceMapa','resourceHorarios'])
+        document.getElementById(id).value = '';
+      updateManualResourceCount();
+      advanceStatus.textContent = 'Avance guardado · Revisión ' + data.draft.revision + '. ' + advanceStatus.textContent;
+      advanceList.dataset.opened = data.draft.id;
+      await loadAdvances(data.draft.id);
+      document.getElementById('prepareAnnouncement').disabled = !selectedAdvance();
+    } catch (error) { advanceStatus.textContent = error.message; }
+    finally { button.disabled = false; }
+  };
+}

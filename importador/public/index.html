@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgendaFest - Importador Local</title>
+  <title>AgendaFest Studio · Importar festival</title>
   <style>
     :root {
       --bg-color: #0d0d0f;
@@ -361,57 +361,67 @@
       font-size: 11px;
       line-height: 1.35;
     }
+    #advanceFields {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+    #advanceFields input,#advanceList,#advanceProposal select {box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--border-color);border-radius:8px;background:var(--input-bg);color:inherit}
+    #advanceProposal > div {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+    #advanceProposal select {width:auto;max-width:100%}
+    #advanceProposal span {flex:1;min-width:180px}
+    #advanceStatus {overflow-wrap:anywhere;color:#6ee7b7}
+    .intake { --mint:#91e3cc; margin-bottom:28px; }
+    .intake h2 { font-size:22px; margin:0 0 16px; }
+    .intake-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    .intake-options button { cursor:pointer; display:grid; grid-template-columns:26px 1fr 16px; align-items:center; gap:7px 12px; text-align:left; font:inherit; background:#18191e; border:1px solid #444651; border-radius:12px; color:#f3f4f6; padding:18px; }
+    .intake-options svg { width:23px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .intake-options strong { font-size:17px; }
+    .intake-options small { grid-column:2/-1; color:#c0c6ce; font-size:14px; line-height:1.45; }
+    .intake-options button::before { content:''; grid-area:1/3; border:1px solid #89939d; border-radius:50%; width:14px; height:14px; }
+    .intake-options button:hover { border-color:#aab8bf; }
+    .intake-options button[aria-pressed=true] { border-color:var(--mint); background:#192b2e; color:var(--mint); }
+    .intake-options button[aria-pressed=true]::before { border-color:var(--mint); background:var(--mint); box-shadow:inset 0 0 0 3px #192b2e; }
+    .intake-options button:focus-visible { outline:3px solid white; outline-offset:3px; }
+    .intake > [hidden] { display:none !important; }
+    .intake > .card > h3 { margin:0 0 10px; }
+    .intake > .card > p { line-height:1.5; font-size:14px; color:#c0c6ce; }
+    #catalogForm .btn { min-height:42px; }
+    @media(max-width:640px) {
+      .intake-options { grid-template-columns:1fr; gap:8px; }
+      .intake-options button { padding:12px; gap:4px 8px; }
+      .intake-options strong { font-size:16px; }
+      .intake-options small { font-size:13px; }
+      #catalogForm .btn { width:100%; }
+    }
+    details.card > summary {cursor:pointer;font-weight:650;padding:6px 0}
+    #localFinish {border:1px solid var(--border-color);border-left:4px solid #21cea1;border-radius:12px;padding:18px;margin:18px 0}
+    #localFinish h3 {margin-top:0}
+    #localFinish [hidden] {display:none}
   </style>
 </head>
 <body>
   <header>
-    <h1>🤘 AgendaFest <span>• Importador Local</span></h1>
+    <h1>🤘 AgendaFest <span>Studio</span></h1>
     <button class="btn btn-secondary" onclick="logout()">Cerrar Sesión</button>
   </header>
 
   <main>
-    <div class="card">
-      <h2>Fichas de bandas</h2>
-      <p>Una ficha por banda, compartida entre festivales. Revisa los enlaces y marca los campos que el seguimiento automático no debe tocar.</p>
-      <form id="artistSearchForm">
-        <div class="form-group">
-          <label for="artistSearch">Buscar una banda</label>
-          <input type="search" id="artistSearch" maxlength="150" required>
-        </div>
-        <button class="btn" type="submit">Buscar banda</button>
-        <button class="btn btn-secondary" type="button" id="artistNew">Nueva ficha</button>
-      </form>
-      <p id="artistStatus" role="status" aria-live="polite"></p>
-      <ul id="artistMatches"></ul>
-      <form id="artistEditor" hidden>
-        <h3 id="artistEditorTitle"></h3>
-        <section id="artistQuality" aria-label="Control de calidad de la ficha" hidden></section>
-        <p>Marca «Verificado y bloqueado» solo tras comprobar el dato. Dejar vacío un campo existente lo oculta.</p>
-        <div class="grid" id="artistEditorFields"></div>
-        <fieldset>
-          <legend>Vincular a otro cartel</legend>
-          <p>Usa el nombre exacto de la banda tal como aparece en el cartel. Comprueba que se trata del mismo artista.</p>
-          <ul id="artistSources"></ul>
-          <div class="form-group"><label for="artistSourceName">Nombre en el cartel</label><input id="artistSourceName" maxlength="150"></div>
-          <div class="form-group"><label for="artistSourceUrl">URL oficial de la banda o del anuncio</label><input id="artistSourceUrl" type="url" placeholder="https://…" maxlength="500"></div>
-          <div id="artistHomonymReview" hidden>
-            <p>Solo si has comprobado que es otro artista con el mismo nombre.</p>
-            <div class="form-group"><label for="artistHomonymUrl">Fuente que acredita el homónimo</label><input id="artistHomonymUrl" type="url" maxlength="500"></div>
-            <div class="form-group"><label for="artistHomonymReason">Justificación de identidad distinta</label><textarea id="artistHomonymReason" maxlength="1000"></textarea></div>
-          </div>
-        </fieldset>
-        <p>Guardar modifica el directorio local. Los cambios se verán en la web al publicar la versión.</p>
-        <button class="btn" id="artistSave" type="submit">Guardar ficha</button>
-        <p id="artistSaveStatus" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="card">
-      <h2>Catálogo automático · Alta por URL</h2>
-      <p>Consulta el cartel, las bandas, las noticias y los recursos de la edición antes de darla de alta.</p>
+    <section class="intake" aria-labelledby="intakeTitle">
+      <h2 id="intakeTitle">Importar festival</h2>
+      <div class="intake-options" role="group" aria-labelledby="intakeTitle">
+        <button type="button" aria-controls="urlPanel" aria-pressed="true" id="urlMode">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+          <strong>Alta por URL</strong><small>Consulta la web oficial y revisa el cartel, los horarios y las fichas de bandas.</small>
+        </button>
+        <button type="button" aria-controls="assistedPanel" aria-pressed="false" id="assistedMode">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v5h5M9 12h6M9 16h6"/></svg>
+          <strong>Alta semiautomática</strong><small>Analiza fuentes con Gemini o completa una edición por etapas con anuncios y archivos.</small>
+        </button>
+      </div>
+    <div class="card" id="urlPanel" role="region" aria-labelledby="urlMode">
+      <h3>Consultar, revisar y guardar</h3>
+      <p>Pega la web oficial y revisa las incidencias. Confirma la importación al final para guardar la edición y las fichas en Studio.</p>
       <form id="catalogForm">
         <div class="form-group">
           <label for="catalogUrl">Fuente oficial del festival (HTTPS)</label>
-          <input type="url" id="catalogUrl" placeholder="Web, red social, cartel o PDF" required maxlength="2048">
+          <input type="url" id="catalogUrl" placeholder="https://…" required maxlength="2048">
         </div>
         <button class="btn" type="submit">Consultar festival</button>
       </form>
@@ -463,37 +473,22 @@
           <ul id="catalogIntakeFields"></ul>
         </details>
       </div>
+      <section id="localFinish" class="studio-section" hidden>
+        <h3 id="finishTitle">Revisión</h3>
+        <p id="finishSummary" role="status" aria-live="polite"></p>
+        <button type="button" class="btn" id="confirmLocal">Confirmar importación</button>
+        <button type="button" class="studio-action" id="openLocal" hidden>Ver edición guardada</button>
+        <button type="button" class="studio-action" id="anotherLocal" hidden>Importar otro festival</button>
+      </section>
       <button class="btn" type="button" id="catalogFollow" hidden>Publicar y seguir esta fuente</button>
       <p><a id="catalogRun" target="_blank" rel="noopener noreferrer" hidden>Ver comprobación en GitHub</a></p>
     </div>
-    <div class="card">
-      <h2>Servidor de Seguridad & Estado (Incremento 1)</h2>
-      <p>Este panel demuestra que el servidor local está funcionando en <code>127.0.0.1</code> de manera segura.</p>
-      
-      <div class="grid">
-        <div>
-          <h3>Entorno</h3>
-          <ul class="info-list">
-            <li><span>Estado de Conexión</span> <span class="status-badge status-online">Conectado</span></li>
-            <li><span>Servidor API</span> <span>127.0.0.1</span></li>
-            <li><span>Versión Sistema</span> <span>v1.0.0</span></li>
-            <li><span>Modelo IA Configurado</span> <span id="modelName">-</span></li>
-            <li><span>Spotify</span> <span id="spotifyConfigStatus" class="status-badge">-</span></li>
-            <li><span>YouTube Data API</span> <span id="youtubeConfigStatus" class="status-badge">-</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Estado del Repositorio</h3>
-          <ul class="info-list">
-            <li><span>Repositorio Limpio</span> <span id="gitStatusBadge" class="status-badge">-</span></li>
-            <li><span>Publicación V3</span> <span id="gitPublishBadge" class="status-badge">-</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Asistente de Alta Semiautomática</h2>
+    <div class="card" id="assistedPanel" role="region" aria-labelledby="assistedMode" hidden>
+      <h3>Asistente de alta progresiva</h3>
+      <p id="transferNotice" role="status" hidden></p>
+      <label for="advanceList">Edición en Studio</label>
+      <select id="advanceList"><option value="">Nueva edición</option></select>
+      <p id="advanceHint" role="status">Puedes guardar el primer anuncio con nombre, año y fuente. Los avances se conservan en este equipo hasta completar los horarios.</p>
       <p>Usa la web, el perfil o una publicación oficial del festival, un cartel o un PDF público. Si la red exige iniciar sesión, aporta el anuncio o el cartel.</p>
       <div class="form-group">
         <label for="importUrl" style="display:block; margin-bottom: 5px; color: #9ca3af;">Enlace a la fuente oficial</label>
@@ -531,7 +526,8 @@
       <p class="field-help">Opcionales. JPEG, PNG o WebP; máximo 8 MB por archivo. Puedes adjuntar hasta 6 imágenes de horarios (12 MB en conjunto). No se guardará ningún recurso definitivamente hasta confirmar la importación.</p>
       </details>
       <div class="form-group" style="margin-top: 15px;">
-        <button class="btn" onclick="startImport()">Iniciar Alta de Festival</button>
+        <button class="btn" onclick="startImport()">Analizar fuente con Gemini</button>
+        <button class="btn btn-secondary" type="button" onclick="startImport(true)">Abrir sin extracción</button>
       </div>
 
       <div id="importProgress" style="display: none; margin-top: 20px;">
@@ -543,7 +539,15 @@
       </div>
 
       <div id="importReview" style="display: none; margin-top: 25px;">
-        <h3>Revisión de Datos del Cartel</h3>
+        <h3>Alta progresiva</h3>
+        <div id="advanceFields"></div>
+        <div id="advanceProposal"></div>
+        <p id="advanceStatus" role="status"></p>
+        <button class="btn btn-secondary" type="button" id="advanceAdd">Añadir actuación</button>
+        <button class="btn" type="button" id="advanceSave">Guardar avance en Studio</button>
+        <button class="btn btn-secondary" type="button" id="prepareAnnouncement" disabled>Preparar ficha para AgendaFest</button>
+        <p>La ficha se incorpora al catálogo de desarrollo tras tu revisión. Se hará pública en el próximo despliegue autorizado. Los adjuntos y horarios permanecen en Studio.</p>
+        <p>Deja en blanco los datos pendientes. Usa AAAA-MM-DD para el día de la jornada. Guardar aquí no modifica Excel ni publica la edición.</p>
         <div id="editionSummary" style="margin: 12px 0; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px;"></div>
         <div id="resourceSummary" style="margin: 12px 0; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; color:#d1d5db;"></div>
         <p style="color:#9ca3af; font-size:13px;">Haz doble clic en los campos para editarlos. Inicio y Fin se muestran en formato HH:MM. País, género y biografía se proponen en español; la bio debe tener entre 60 y 100 palabras. Los campos pendientes aparecen escritos directamente en cada fila.</p>
@@ -591,6 +595,68 @@
           <button class="btn btn-secondary" onclick="resetImport()">Cancelar</button>
         </div>
         <div id="saveFeedback" style="margin-top: 15px; font-weight: bold; color: var(--success-color); display: none;"></div>
+      </div>
+    </div>
+
+    </section>
+    <details class="card" id="artistDirectory">
+      <summary>Fichas de bandas · Buscar y editar</summary>
+      <p>Una ficha por banda, compartida entre festivales. Revisa los enlaces y marca los campos que el seguimiento automático no debe tocar.</p>
+      <form id="artistSearchForm">
+        <div class="form-group">
+          <label for="artistSearch">Buscar una banda</label>
+          <input type="search" id="artistSearch" maxlength="150" required>
+        </div>
+        <button class="btn" type="submit">Buscar banda</button>
+        <button class="btn btn-secondary" type="button" id="artistNew">Nueva ficha</button>
+      </form>
+      <p id="artistStatus" role="status" aria-live="polite"></p>
+      <ul id="artistMatches"></ul>
+      <form id="artistEditor" hidden>
+        <h3 id="artistEditorTitle"></h3>
+        <section id="artistQuality" aria-label="Control de calidad de la ficha" hidden></section>
+        <p>Marca «Verificado y bloqueado» solo tras comprobar el dato. Dejar vacío un campo existente lo oculta.</p>
+        <div class="grid" id="artistEditorFields"></div>
+        <fieldset>
+          <legend>Vincular a otro cartel</legend>
+          <p>Usa el nombre exacto de la banda tal como aparece en el cartel. Comprueba que se trata del mismo artista.</p>
+          <ul id="artistSources"></ul>
+          <div class="form-group"><label for="artistSourceName">Nombre en el cartel</label><input id="artistSourceName" maxlength="150"></div>
+          <div class="form-group"><label for="artistSourceUrl">URL oficial de la banda o del anuncio</label><input id="artistSourceUrl" type="url" placeholder="https://…" maxlength="500"></div>
+          <div id="artistHomonymReview" hidden>
+            <p>Solo si has comprobado que es otro artista con el mismo nombre.</p>
+            <div class="form-group"><label for="artistHomonymUrl">Fuente que acredita el homónimo</label><input id="artistHomonymUrl" type="url" maxlength="500"></div>
+            <div class="form-group"><label for="artistHomonymReason">Justificación de identidad distinta</label><textarea id="artistHomonymReason" maxlength="1000"></textarea></div>
+          </div>
+        </fieldset>
+        <p>Guardar modifica el directorio local. Los cambios se verán en la web al publicar la versión.</p>
+        <button class="btn" id="artistSave" type="submit">Guardar ficha</button>
+        <p id="artistSaveStatus" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    <details class="card">
+      <summary>Configuración técnica y publicación</summary>
+      <div>
+      <h2>Estado del servidor local</h2>
+      <div class="grid">
+        <div>
+          <h3>Entorno</h3>
+          <ul class="info-list">
+            <li><span>Estado de Conexión</span> <span class="status-badge status-online">Conectado</span></li>
+            <li><span>Servidor API</span> <span>127.0.0.1</span></li>
+            <li><span>Versión Sistema</span> <span>v1.0.0</span></li>
+            <li><span>Modelo IA Configurado</span> <span id="modelName">-</span></li>
+            <li><span>Spotify</span> <span id="spotifyConfigStatus" class="status-badge">-</span></li>
+            <li><span>YouTube Data API</span> <span id="youtubeConfigStatus" class="status-badge">-</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Estado del Repositorio</h3>
+          <ul class="info-list">
+            <li><span>Repositorio Limpio</span> <span id="gitStatusBadge" class="status-badge">-</span></li>
+            <li><span>Publicación V3</span> <span id="gitPublishBadge" class="status-badge">-</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -679,19 +745,7 @@
       </div>
     </div>
 
-    <div class="card">
-      <h2>Prueba de Petición Segura (SSRF / DNS Rebinding Safe)</h2>
-      <p>Envía una petición de scraping a través del servidor local. Las IPs locales o privadas serán bloqueadas de forma inmediata por el motor de seguridad.</p>
-      
-      <div class="form-group">
-        <input type="text" id="targetUrl" value="https://www.google.com" placeholder="Introduce la URL del festival o recurso">
-      </div>
-      <div class="form-group">
-        <button class="btn" onclick="testUrl()">Testear URL con Scraper</button>
-      </div>
-
-      <div class="console" id="consoleOutput">Listo para realizar pruebas...</div>
-    </div>
+    </details>
   </main>
 
   <script src="/app.js"></script>

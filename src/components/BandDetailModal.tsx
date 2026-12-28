@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Calendar, MapPin, PenTool } from 'lucide-react';
+import { Clock, Calendar, MapPin, PenTool, CalendarCheck, CalendarPlus } from 'lucide-react';
 import { BandDetailFrame } from './BandDetailFrame';
 import { BandProfile } from './BandProfile';
 import { ArtistArtwork } from './ArtistArtwork';
@@ -298,16 +298,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             onMouseDown={(e) => { e.currentTarget.style.transform = 'scale(0.96)'; }}
             onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
           >
-            <img 
-              src="./images/favicon.png" 
-              alt="" 
-              style={{ 
-                width: '18px', 
-                height: '18px', 
-                objectFit: 'contain',
-                filter: isFavorite ? 'none' : 'grayscale(100%) opacity(0.5) brightness(2)' 
-              }} 
-            />
+            {isFavorite ? <CalendarCheck aria-hidden="true" size={20} /> : <CalendarPlus aria-hidden="true" size={20} />}
             {agendaCopy[language][isFavorite ? 1 : 0]}
           </button>
 

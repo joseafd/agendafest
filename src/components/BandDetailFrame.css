@@ -105,19 +105,40 @@
   display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 0;
   border-radius: 50%; color: inherit; background: transparent; cursor: pointer;
 }
-.af-band-quick-card > .af-band-quick-follow {
-  position: absolute; z-index: 1; inset: 5px 5px auto auto; background: #10191dd9; color: white;
-  box-shadow: inset 0 0 0 1px #ffffff42;
-}
-.lineup-card.af-band-quick-card > .af-band-quick-follow { z-index: 4; }
 .af-band-quick-row .af-band-quick-follow[aria-pressed='true'] { color: var(--af-accent, #09746b); }
-.af-band-quick-card > .af-band-quick-follow[aria-pressed='true'] { color: var(--af-follow-active-on-image, #84eed5); }
-@media (width < 680px) {
-  .af-band-quick-card > .af-band-quick-follow { background: transparent; box-shadow: none; }
-  .af-band-quick-card > .af-band-quick-follow svg {
-    width: 18px; height: 18px;
-    filter: drop-shadow(0 0 1px #10191d) drop-shadow(0 1px 2px #10191d);
-  }
+.af-band-quick-row .af-band-quick-follow[aria-pressed='true'] svg {
+  filter: drop-shadow(0 0 5px rgba(255, 0, 60, .65));
+}
+/* Shared by every artist tile and detail photo, including the home carousel. */
+.af-band-quick-card > button:is(.af-band-quick-follow, .af-agenda-compact, .af-agenda-remove, .lineup-favorite) {
+  position: absolute;
+  inset: 5px auto auto 5px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(5, 7, 11, .78);
+  color: #fff;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  box-shadow: none;
+  backdrop-filter: blur(5px);
+}
+.af-band-quick-card > button.af-band-quick-follow { inset: 5px 5px auto auto; }
+.af-band-quick-card > button:is(.af-band-quick-follow, .af-agenda-compact, .af-agenda-remove, .lineup-favorite)[aria-pressed='true'] {
+  color: var(--af-follow-active-on-image, #84eed5);
+  border-color: rgba(255, 0, 60, .9);
+  box-shadow: 0 0 16px rgba(255, 0, 60, .65);
+}
+.af-band-quick-card > button:is(.af-band-quick-follow, .af-agenda-compact, .af-agenda-remove, .lineup-favorite) svg {
+  width: 20px;
+  height: 20px;
+}
+/* Protect only the actual temporary image, never its approved replacements. */
+.af-band-quick-card img[data-review-photo='true'] {
+  object-fit: contain;
+  padding-top: 50px;
+  background: #10191d;
 }
 .af-band-video-preview {
   position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; aspect-ratio: 16 / 9;

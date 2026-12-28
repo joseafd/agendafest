@@ -64,7 +64,7 @@ describe('Catálogo automático', () => {
     const { unmount } = render(<ResurrectionPreview language="es" watch={watch} onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     expect(screen.getByRole('link', { name: 'Incorporación: Prueba Ámbar' }).getAttribute('href')).toBe(source);
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     expect(screen.getByRole('heading', { name: '73 bandas anunciadas' })).toBeTruthy();
     const list = within(screen.getByRole('region', { name: '73 bandas anunciadas' }));
     fireEvent.change(list.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'prueba ambar' } });
@@ -118,7 +118,7 @@ describe('Catálogo automático', () => {
     expect(news.getByText('No hay novedades registradas.')).toBeTruthy();
     expect(news.queryByRole('button', { name: addition.name })).toBeNull();
     expect(news.queryByRole('button', { name: parkway.name })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     const bands = within(screen.getByRole('region', { name: '2 bandas anunciadas' }));
     await act(async () => { fireEvent.click(bands.getByRole('button', { name: addition.name })); });
     const dialog = within(screen.getByRole('dialog', { name: addition.name }));
@@ -150,7 +150,7 @@ describe('Catálogo automático', () => {
 
     render(<CatalogFestivalPreview entry={verified} config={catalogEdition(verified).config} language="es" onBack={vi.fn()} />);
     expect(screen.queryByRole('region', { name: 'Novedades' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     const lineup = within(screen.getByRole('region', { name: '2 bandas anunciadas' }));
     fireEvent.click(lineup.getByRole('button', { name: 'Wackinger Village · 1' }));
     expect(lineup.queryByRole('button', { name: 'Limp Bizkit' })).toBeNull();
@@ -165,7 +165,7 @@ describe('Catálogo automático', () => {
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     expect(screen.queryByText('Horarios no disponibles')).toBeNull();
     expect(screen.getByRole('button', { name: 'Ampliar cartel' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     expect(screen.queryByRole('link', { name: 'Consultar cartel en la web del festival' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Recinto' }));
     expect(screen.queryByText('Fuentes de la ficha')).toBeNull();
@@ -202,7 +202,7 @@ describe('Catálogo automático', () => {
     render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
     expect(within(screen.getByRole('region', { name: 'Novedades' })).getByText('No hay novedades registradas.')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     const lineup = within(screen.getByRole('region', { name: '41 bandas anunciadas' }));
     expect(lineup.getAllByRole('listitem')).toHaveLength(40);
     fireEvent.click(lineup.getByRole('button', { name: 'Ver más bandas' }));
@@ -250,7 +250,7 @@ describe('Catálogo automático', () => {
       { name: 'Calva Louise', url: 'https://www.graspop.be/en/bands/calva-louise' },
     ], updates: [] } };
     const { container } = render(<CatalogFestivalPreview entry={entry} config={catalogEdition(entry).config} language="es" onBack={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     const thumbnail = () => container.querySelector('img[src*="artist-thumbnails"]');
     const reportVisibility = (ratio: number, index = 0) => act(async () => {
       callbacks[index]([{ isIntersecting: ratio > 0, intersectionRatio: ratio } as IntersectionObserverEntry], {} as IntersectionObserver);
@@ -299,7 +299,7 @@ describe('Catálogo automático', () => {
     const updates = within(screen.getByRole('region', { name: 'Novedades' }));
     expect(updates.getByText('No hay novedades registradas.')).toBeTruthy();
     expect(updates.queryByRole('button', { name: 'Órbita' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar banda' }), { target: { value: 'orbita' } });
     fireEvent.click(screen.getByRole('button', { name: 'Órbita' }));
     const detail = within(screen.getByRole('dialog', { name: 'Órbita' }));
@@ -327,7 +327,7 @@ describe('Catálogo automático', () => {
     expect(news.getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([...items.map(item => item.url), archive]);
     expect(news.queryByText(/incorporaciones|Detectadas el/)).toBeNull();
     expect(news.getByRole('link', { name: 'Ver todas las noticias oficiales' }).nextElementSibling).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
     expect(screen.getByRole('heading', { name: '5 bandas anunciadas' })).toBeTruthy();
   });
 

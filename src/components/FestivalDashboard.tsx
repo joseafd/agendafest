@@ -1,10 +1,10 @@
+import { ScheduleViews, type ScheduleMode } from './ScheduleViews';
 import { getActStartTime, getActEndTime, venueTime } from '../services/favoriteReminders';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Header } from './Header';
 import { SearchBar } from './SearchBar';
 import { HoursView } from './HoursView';
 import { StagesView } from './StagesView';
-import { FilterDrawer } from './FilterDrawer';
 import { BandDetailModal } from './BandDetailModal';
 import { NewsView } from './NewsView';
 import { LineupView } from './LineupView';
@@ -28,6 +28,9 @@ import {
 } from '../services/scheduleConflicts';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
 
+// Fetch the drawer with the timetable so filters remain available after going offline.
+const FilterDrawer = React.lazy(() => import('./FilterDrawer').then(module => ({ default: module.FilterDrawer })));
+
 interface FestivalDashboardProps {
   editionId: string;
   edition: FestivalEdition;
@@ -43,7 +46,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   edition,
   onBackToSelector,
   language,
-  onChangeLanguage,
   editions,
   onOpenEdition,
 }) => {
@@ -84,18 +86,16 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [days, edicionConfig]);
 
   // 1. App Navigation State
-  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup' | 'agenda-grid'>('home');
-  const [returnToAgendaGrid, setReturnToAgendaGrid] = useState(false);
+  const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup'>('home');
   const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
   const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
-  const [viewMode, setViewMode] = useLocalStorage<'hours' | 'stages'>(`af_${editionId}_view_mode`, 'hours');
+  const [viewMode, setViewMode] = useState<ScheduleMode>('stages');
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
-  const [onlyFavorites, setOnlyFavorites] = useLocalStorage<boolean>(`af_${editionId}_only_favorites`, false);
   const [selectedCountries, setSelectedCountries] = useLocalStorage<string[]>(`af_${editionId}_selected_countries`, []);
   const [selectedGenres, setSelectedGenres] = useLocalStorage<string[]>(`af_${editionId}_selected_genres`, []);
   const [favoriteRemindersEnabled, setFavoriteRemindersEnabled] = useLocalStorage<boolean>('af_favorite_reminders_enabled', false);
@@ -165,8 +165,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const openAgendaFavs = storage.getString(`af_${editionId}_open_agenda_favs`);
     if (openAgendaFavs === 'true') {
       storage.remove(`af_${editionId}_open_agenda_favs`);
-      setActiveTab('agenda-grid');
-      setOnlyFavorites(true);
+      setActiveTab('agenda');
     }
     const openMap = storage.getString(`af_${editionId}_open_map`);
     if (openMap === 'true') {
@@ -182,7 +181,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       storage.remove(`af_${editionId}_open_lineup`);
       setActiveTab('lineup');
     }
-  }, [editionId, setOnlyFavorites]);
+  }, [editionId]);
 
   // 5b. Visitor Counter fetcher (CounterAPI.dev) & Title Updater
   useEffect(() => {
@@ -487,13 +486,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   };
 
   const handleSaveFilters = (
-    newOnlyFavorites: boolean,
     newVisibleStages: string[],
     newStagesOrder: string[],
     newSelectedCountries: string[],
     newSelectedGenres: string[]
   ) => {
-    setOnlyFavorites(newOnlyFavorites);
     setVisibleStages(newVisibleStages);
     setStagesOrder(newStagesOrder);
     setSelectedCountries(newSelectedCountries);
@@ -504,8 +501,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const isStagesModified = 
       visibleStages.length !== defaultStages.length ||
       stagesOrder.some((s, idx) => s !== defaultStages[idx]);
-    return onlyFavorites || isStagesModified || selectedCountries.length > 0 || selectedGenres.length > 0;
-  }, [onlyFavorites, visibleStages, stagesOrder, selectedCountries, selectedGenres, defaultStages]);
+    return isStagesModified || selectedCountries.length > 0 || selectedGenres.length > 0;
+  }, [visibleStages, stagesOrder, selectedCountries, selectedGenres, defaultStages]);
 
   const allCountries = useMemo(() => {
     const countries = new Set<string>();
@@ -550,7 +547,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         (act.bio?.genre?.toLowerCase().includes(query));
       
       const matchStage = visibleStages.includes(act.stage);
-      const matchFavorite = !onlyFavorites || favorites.includes(act.id);
       
       const matchCountry = selectedCountries.length === 0 || 
         (act.bio?.country && selectedCountries.includes(act.bio.country.trim()));
@@ -558,9 +554,9 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       const matchGenre = selectedGenres.length === 0 || 
         (act.bio?.genre && selectedGenres.includes(act.bio.genre.trim()));
 
-      return matchSearch && matchStage && matchFavorite && matchCountry && matchGenre;
+      return matchSearch && matchStage && matchCountry && matchGenre;
     });
-  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, onlyFavorites, favorites, selectedCountries, selectedGenres]);
+  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, selectedCountries, selectedGenres]);
 
   const renderView = () => {
     if (viewMode === 'hours') {
@@ -573,6 +569,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           showGlobalDayBadge={searchGlobal && searchQuery.trim() !== ''}
           currentTimeMinutes={currentFestivalMinutes}
           shouldShowLive={shouldShowLive}
+          language={language}
+          conflicts={favoriteConflicts}
           conflictActIds={conflictActIds}
           dayStartHour={edicionConfig.dayStartHour}
           editionStages={edition.stages}
@@ -581,9 +579,10 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         />
       );
     } else {
-      const orderedVisibleStages = stagesOrder.filter((stage) => visibleStages.includes(stage));
+      const orderedVisibleStages = stagesOrder.filter(stage => visibleStages.includes(stage));
       return (
         <StagesView
+          editionId={edicionConfig.edicionId}
           acts={filteredActs}
           stages={orderedVisibleStages}
           favorites={favorites}
@@ -591,6 +590,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           onSelectAct={handleSelectAct}
           currentTimeMinutes={currentFestivalMinutes}
           shouldShowLive={shouldShowLive}
+          language={language}
+          conflicts={favoriteConflicts}
           conflictActIds={conflictActIds}
           dayStartHour={edicionConfig.dayStartHour}
           dayEndHour={edicionConfig.dayEndHour}
@@ -601,7 +602,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   };
 
   return (
-    <div style={{ width: '100%', height: '100dvh', display: 'flex', flexDirection: 'column', overflow: activeTab === 'home' ? 'auto' : 'hidden', position: 'relative' }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', overflow: activeTab === 'home' ? 'auto' : 'hidden', position: 'relative' }}>
       
       {activeTab === 'home' && (
         <FestivalPreviewLayout key={overviewSection} config={edicionConfig} language={language} onBack={onBackToSelector}
@@ -610,8 +611,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           country={edicionConfig.timezone === 'Europe/Madrid' ? new Intl.DisplayNames(language, { type: 'region' }).of('ES') : undefined}
           onOpenSection={section => {
             if (!days.length) return false;
-            if (section === 'agenda') setOnlyFavorites(false);
-            setActiveTab(section === 'bandas' ? 'lineup' : 'agenda-grid');
+            if (section === 'bandas') setActiveTab('lineup');
+            else {
+              setViewMode('stages');
+              setActiveTab('agenda');
+            }
             return true;
           }}
           savedNews={<NewsView embedded noticias={localNewsSorted}
@@ -630,7 +634,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       )}
 
       {/* VIEW 7: FESTIVAL LINE-UP */}
-      {(activeTab === 'lineup' || activeTab === 'agenda-grid') && (
+      {activeTab === 'lineup' && (
         <LineupView
           days={days}
           stages={edition.stages}
@@ -643,113 +647,66 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           festivalName={edicionConfig.visibleName}
           editionId={edicionConfig.edicionId}
           language={language}
-          agendaMode={activeTab === 'agenda-grid'}
-          personal={onlyFavorites}
-          onChangePersonal={setOnlyFavorites}
-          onOpenTimetable={() => { setReturnToAgendaGrid(true); setActiveTab('agenda'); }}
         />
       )}
 
       {/* VIEW 4: AGENDA (SCHEDULER) */}
       {activeTab === 'agenda' && (
-        <div className="app-container">
+        <div className="app-container af-festival-agenda af-programme">
           <Header
             days={days}
             selectedDayId={selectedDayId}
             onSelectDay={setSelectedDayId}
-            viewMode={viewMode}
-            onToggleViewMode={() => setViewMode(viewMode === 'hours' ? 'stages' : 'hours')}
             onOpenFilters={() => setIsFilterOpen(true)}
             hasActiveFilters={hasActiveFilters}
             onGoHome={() => setActiveTab('home')}
-            onShare={handleShareFavorites}
-            onOpenPwaGuide={() => setIsPwaModalOpen(true)}
             festivalName={edicionConfig.visibleName}
-            location={edicionConfig.location}
-            year={edicionConfig.year}
             language={language}
-            onChangeLanguage={onChangeLanguage}
-          />
-
-          <SearchBar
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            searchGlobal={searchGlobal}
-            onSearchGlobalToggle={setSearchGlobal}
-            language={language}
-          />
-          {returnToAgendaGrid && <div className="af-festival-agenda af-agenda-programme-toolbar">
-            <button type="button" className="af-agenda-view-change" onClick={() => setActiveTab('agenda-grid')}>
-              {{ es: 'Vista de tarjetas', en: 'Card view', fr: 'Vue des cartes' }[language]}
-            </button>
-          </div>}
+          >
+            <SearchBar
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              searchGlobal={searchGlobal}
+              onSearchGlobalToggle={setSearchGlobal}
+              onNow={handleScrollToCurrentTime}
+              language={language}
+            >
+              <ScheduleViews language={language} mode={viewMode} onChange={setViewMode} />
+            </SearchBar>
+          </Header>
 
           <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
             {renderView()}
           </main>
 
-          {/* Floating Action Button: Go to Current Time */}
-          <button
-            onClick={handleScrollToCurrentTime}
-            style={{
-              position: 'fixed',
-              bottom: '24px',
-              right: '24px',
-              zIndex: 90,
-              background: 'rgba(15, 17, 24, 0.9)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
-              border: '1px solid rgba(255, 42, 133, 0.6)',
-              color: '#ffffff',
-              borderRadius: '24px',
-              padding: '10px 16px',
-              fontSize: '0.80rem',
-              fontWeight: '800',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              boxShadow: '0 4px 16px rgba(255, 42, 133, 0.25)',
-              transition: 'transform 0.1s, background-color 0.2s',
-            }}
-            className="btn-interactive"
-          >
-            <span
-              style={{
-                display: 'inline-block',
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                background: '#ff2a85',
-                boxShadow: '0 0 8px #ff2a85',
-                animation: 'pulseYellow 1.5s infinite ease-in-out',
-              }}
-            />
-            {language === 'en' ? 'NOW' : language === 'fr' ? 'MAINTENANT' : 'AHORA'}
-          </button>
         </div>
       )}
 
       {/* GLOBAL MODALS AND OVERLAYS */}
-      <FilterDrawer
-        isOpen={isFilterOpen}
-        onClose={() => setIsFilterOpen(false)}
-        onlyFavorites={onlyFavorites}
-        visibleStages={visibleStages}
-        stagesOrder={stagesOrder}
-        selectedCountries={selectedCountries}
-        selectedGenres={selectedGenres}
-        allCountries={allCountries}
-        allGenres={allGenres}
-        stagesConfig={edition.stages}
-        onSave={handleSaveFilters}
-        defaultStages={defaultStages}
-        onClearFavorites={handleClearFavorites}
-        favoriteRemindersEnabled={favoriteRemindersEnabled}
-        notificationPermission={notificationPermission}
-        onToggleFavoriteReminders={handleToggleFavoriteReminders}
-        language={language}
-      />
+      {activeTab === 'agenda' && (
+        <React.Suspense fallback={null}>
+          <FilterDrawer
+            isOpen={isFilterOpen}
+            onClose={() => setIsFilterOpen(false)}
+            visibleStages={visibleStages}
+            stagesOrder={stagesOrder}
+            selectedCountries={selectedCountries}
+            selectedGenres={selectedGenres}
+            allCountries={allCountries}
+            allGenres={allGenres}
+            stagesConfig={edition.stages}
+            onSave={handleSaveFilters}
+            defaultStages={defaultStages}
+            onShare={handleShareFavorites}
+            onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
+            onClearFavorites={handleClearFavorites}
+            favoriteRemindersEnabled={favoriteRemindersEnabled}
+            notificationPermission={notificationPermission}
+            onToggleFavoriteReminders={handleToggleFavoriteReminders}
+            language={language}
+          />
+        </React.Suspense>
+      )}
 
       <BandDetailModal
         act={selectedAct}

@@ -7,6 +7,7 @@ import { AgendaReconciler } from './components/AgendaReconciler';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
+import { includeAnnouncements } from './services/studioAnnouncements';
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
 import { getInitialResurrectionWatch } from './services/resurrectionLineup';
@@ -63,9 +64,10 @@ export default function App() {
   const reviewPosters = useMemo(() => testPilots
     ? new Map([...posters, ...Object.values(testPilots.media).map(({ poster }) => [poster.editionId, poster] as const)])
     : posters, [posters, testPilots]);
+  const publishedCatalog = useMemo(() => includeAnnouncements(catalog, agendaFestData), [catalog, agendaFestData]);
   const reviewCatalog = useMemo(() => testPilots
-    ? [...catalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
-    : catalog, [catalog, testPilots]);
+    ? [...publishedCatalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
+    : publishedCatalog, [publishedCatalog, testPilots]);
   const [festivalNews, setFestivalNews] = useState(() => getInitialFestivalNews(catalog));
   const catalogEditions = useMemo(() => Object.fromEntries(reviewCatalog.map(entry => [entry.id, catalogEdition(entry)])), [reviewCatalog]);
   // Excel editions and the two earlier pilots retain priority over catalog-only previews.

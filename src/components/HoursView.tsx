@@ -1,32 +1,12 @@
 import React from 'react';
-import { Clock, MapPin } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { Act, StageConfig, FestivalDay } from '../data/festivalData';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 
-const getStageGlassStyle = (color: string, isPlayingNow: boolean, isFavorite: boolean) => {
-  let hex = color.replace('#', '');
-  if (hex.length === 3) {
-    hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
-  }
-  const r = parseInt(hex.substring(0, 2), 16) || 255;
-  const g = parseInt(hex.substring(2, 4), 16) || 255;
-  const b = parseInt(hex.substring(4, 6), 16) || 255;
-  const rgb = `${r}, ${g}, ${b}`;
-
-  let borderAlpha = isPlayingNow ? "0.8" : (isFavorite ? "0.55" : "0.3");
-  let bgAlpha = isPlayingNow ? "0.2" : "0.1";
-  
-  return {
-    background: `rgba(${rgb}, ${bgAlpha})`,
-    backdropFilter: 'blur(16px)',
-    WebkitBackdropFilter: 'blur(16px)',
-    border: `1px solid rgba(${rgb}, ${borderAlpha})`,
-    boxShadow: isPlayingNow 
-      ? `0 0 16px rgba(${rgb}, 0.35)` 
-      : (isFavorite ? `0 0 10px rgba(${rgb}, 0.2)` : `0 4px 12px rgba(0, 0, 0, 0.4)`),
-  };
-};
+import { ScheduleAct } from './ScheduleAct';
+import type { Language } from '../utils/translations';
+import type { ScheduleConflict } from '../services/scheduleConflicts';
 
 interface HoursViewProps {
   acts: Act[];
@@ -37,6 +17,8 @@ interface HoursViewProps {
   currentTimeMinutes: number;
   shouldShowLive: boolean;
   conflictActIds: Set<string>;
+  language?: Language;
+  conflicts?: ScheduleConflict[];
   dayStartHour: number;
   editionStages: StageConfig[];
   days: FestivalDay[];
@@ -52,6 +34,8 @@ export const HoursView: React.FC<HoursViewProps> = ({
   currentTimeMinutes,
   shouldShowLive,
   conflictActIds,
+  language = "es",
+  conflicts,
   dayStartHour,
   editionStages,
   days,
@@ -91,10 +75,11 @@ export const HoursView: React.FC<HoursViewProps> = ({
   }
 
   // Group acts by start hour (same day acts are grouped)
+  const pending = { es: 'Sin horario confirmado', en: 'Time to be confirmed', fr: 'Horaire à confirmer' }[language];
   const hourBlocks: Record<string, Act[]> = {};
   acts.forEach((act) => {
     const startHour = act.start.split(':')[0];
-    const groupKey = `${startHour}:00`;
+    const groupKey = act.duration > 0 ? `${startHour}:00` : pending;
     if (!hourBlocks[groupKey]) {
       hourBlocks[groupKey] = [];
     }
@@ -103,6 +88,7 @@ export const HoursView: React.FC<HoursViewProps> = ({
 
   // Sort hour keys chronologically
   const sortedHourKeys = Object.keys(hourBlocks).sort((a, b) => {
+    if (a === pending || b === pending) return a === pending ? 1 : -1;
     const aHour = parseInt(a.split(':')[0]);
     const bHour = parseInt(b.split(':')[0]);
     const adjA = aHour < dayStartHour ? aHour + 24 : aHour;
@@ -111,209 +97,24 @@ export const HoursView: React.FC<HoursViewProps> = ({
   });
 
   return (
-    <div
-      style={{
-        flex: 1,
-        overflowY: 'auto',
-        width: '100%',
-      }}
-      className="animate-fade-in"
-    >
-      <div className="responsive-content" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '20px', width: '100%' }}>
-        {sortedHourKeys.map((hourKey) => {
-          const hourActs = hourBlocks[hourKey].sort((a, b) => a.startMinutes - b.startMinutes);
-
-          return (
-            <div key={hourKey} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {/* Hour Block Header */}
-              <div
-                style={{
-                  fontSize: '1.1rem',
-                  fontWeight: '900',
-                  color: 'var(--accent-red)',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-                  paddingBottom: '4px',
-                  marginTop: '4px',
-                  letterSpacing: '1px',
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                {hourKey}
-              </div>
-
-              {/* Acts inside this hour block */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {hourActs.map((act) => {
-                  const isFavorite = favorites.includes(act.id);
-                  const hasConflict = isFavorite && conflictActIds.has(act.id);
-                  const isPlayingNow = shouldShowLive && currentTimeMinutes >= act.startMinutes && currentTimeMinutes < act.endMinutes;
-                  const minToStart = act.startMinutes - currentTimeMinutes;
-                  const showCountdown = isFavorite && shouldShowLive && minToStart > 0 && minToStart <= 120;
-
-                  const stageObj = editionStages.find(s => s.name === act.stage);
-                  const stageColor = stageObj ? stageObj.color : '#ffffff';
-                  const glassStyle = getStageGlassStyle(stageColor, isPlayingNow, isFavorite);
-
-                  return (
-                    <div
-                      key={act.id}
-                      id={isPlayingNow ? "act-playing-now" : undefined}
-                      onClick={() => onSelectAct(act)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '14px 16px',
-                        borderRadius: '16px',
-                        cursor: 'pointer',
-                        color: '#ffffff',
-                        transition: 'transform 0.15s, filter 0.15s, box-shadow 0.15s',
-                        ...glassStyle,
-                      }}
-                      className="btn-interactive"
-                      onMouseEnter={(e) => { e.currentTarget.style.filter = 'brightness(1.15)'; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.filter = 'none'; }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', flex: 1, marginRight: '12px', overflow: 'hidden' }}>
-                        <div
-                          style={{
-                            width: '46px',
-                            height: '46px',
-                            borderRadius: '8px',
-                            overflow: 'hidden',
-                            background: 'rgba(0, 0, 0, 0.25)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            marginRight: '12px',
-                            flexShrink: 0,
-                            position: 'relative',
-                            border: '1px solid rgba(255, 255, 255, 0.15)',
-                          }}
-                        >
-                          <ScheduledArtistArtwork compact act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
-                        </div>
-
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1, overflow: 'hidden' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                            <span className="af-artist-name-text" style={{ fontSize: '1.15rem', fontWeight: '800', color: '#ffffff', textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
-                              {act.band}
-                            </span>
-                            
-                            {/* Live Mode Badge */}
-                            {isPlayingNow && (
-                              <span className="pulse-badge">
-                                ● DIRECTO
-                              </span>
-                            )}
-
-                            {/* Conflict Alert Warning Badge */}
-                            {hasConflict && (
-                              <span
-                                className="conflict-warning"
-                                style={{
-                                  padding: '2px 6px',
-                                  fontSize: '0.7rem',
-                                  color: '#0d0f14',
-                                  borderRadius: '4px',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '3px',
-                                  textTransform: 'uppercase'
-                                }}
-                                title="Coincide en horario con otra banda favorita"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                ⚠️ Solape
-                              </span>
-                            )}
-
-                            {/* Day badge for global search results */}
-                            {showGlobalDayBadge && (
-                              <span
-                                style={{
-                                  fontSize: '0.72rem',
-                                  background: 'rgba(0, 0, 0, 0.3)',
-                                  color: '#ffffff',
-                                  padding: '2px 8px',
-                                  borderRadius: '4px',
-                                  fontWeight: '700',
-                                }}
-                              >
-                                {getDayLabelForActId(act.id)}
-                              </span>
-                            )}
-                          </div>
-                          
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.9)', textShadow: '0 1px 2px rgba(0,0,0,0.3)', flexWrap: 'wrap' }}>
-                            <span style={{ fontWeight: '700' }}>
-                              {act.start} - {act.end}
-                            </span>
-
-                            {/* Countdown Badge */}
-                            {showCountdown && (
-                              <span
-                                style={{
-                                  color: '#ffd600',
-                                  fontWeight: '800',
-                                  background: 'rgba(0, 0, 0, 0.35)',
-                                  padding: '1px 6px',
-                                  borderRadius: '4px',
-                                  fontSize: '0.75rem',
-                                }}
-                              >
-                                En {minToStart} min
-                              </span>
-                            )}
-
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '3px', color: 'rgba(255, 255, 255, 0.75)' }}>
-                              <MapPin size={12} />
-                              {act.stage}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleFavorite(act.id, e);
-                        }}
-                        aria-label={isFavorite ? "Quitar de favoritos" : "Añadir a favoritos"}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          color: isFavorite ? '#ffd600' : 'rgba(255, 255, 255, 0.7)',
-                          cursor: 'pointer',
-                          padding: '6px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'transform 0.1s, color 0.2s',
-                        }}
-                        onMouseDown={(e) => { e.stopPropagation(); e.currentTarget.style.transform = 'scale(0.85)'; }}
-                        onMouseUp={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
-                      >
-                        <img
-                          src="./images/favicon.png"
-                          alt=""
-                          style={{
-                            width: '20px',
-                            height: '20px',
-                            objectFit: 'contain',
-                            filter: isFavorite 
-                              ? 'drop-shadow(0 0 5px rgba(255, 42, 133, 0.7))' 
-                              : 'grayscale(100%) opacity(0.3) brightness(1.5)',
-                          }}
-                        />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+    <div className="af-hours">
+      <div className="responsive-content">
+        {sortedHourKeys.map(hour => (
+          <section key={hour}>
+            {hour === pending && <h2>{hour}</h2>}
+            {hourBlocks[hour].sort((a,b) => a.startMinutes - b.startMinutes).map(act => (
+              <ScheduleAct key={act.id} act={act} language={language} favorite={favorites.includes(act.id)}
+                conflict={conflictActIds.has(act.id)} conflicts={conflicts} now={currentTimeMinutes}
+                live={shouldShowLive} onToggleFavorite={onToggleFavorite} onSelectAct={onSelectAct}
+                stageColor={editionStages.find(s => s.name === act.stage)?.color || '#075e64'}
+                day={showGlobalDayBadge ? getDayLabelForActId(act.id) : undefined}>
+                <span className="af-show-photo">
+                  <ScheduledArtistArtwork compact act={act} record={directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id)} />
+                </span>
+              </ScheduleAct>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

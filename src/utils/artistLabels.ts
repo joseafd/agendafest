@@ -53,7 +53,7 @@ export const artistCountries = (value?: string) => splitLabels(value).filter(lab
 });
 
 export const artistCountryLabel = (label: string, code: string | undefined, language: Language) =>
-  displayArtistLabel((code && translatedRegions[language].of(code)) || label, language);
+  (code && translatedRegions[language].of(code)) || displayArtistLabel(label, language);
 
 export const artistOriginLabel = (value: string | undefined, language: Language) => [...new Set(artistCountries(value)
   .map(({ label, code }) => artistCountryLabel(label, code, language)))].join(' · ');

@@ -22,7 +22,7 @@ it('muestra exclusivamente las tres noticias oficiales aunque haya anuncios ante
   render(<FestivalNewsContext.Provider value={new Map([[feed.edition, { editionId: feed.edition, archive, items, checkedAt: feed.checkedAt }]])}>
     <RoadburnPreview language="es" onBack={() => {}} />
   </FestivalNewsContext.Provider>);
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(await screen.findByRole('button', { name: 'New Artist' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   const news = within(screen.getByRole('region', { name: 'Novedades' }));
@@ -41,7 +41,7 @@ it('muestra la novedad oficial y conserva la última consulta si falla la red', 
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   const link = await screen.findByRole('link', { name: feed.announcements[0].title });
   expect(link.getAttribute('href')).toBe(feed.announcements[0].url);
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   fireEvent.click(screen.getByRole('button', { name: 'New Artist' }));
   const detail = within(screen.getByRole('dialog', { name: 'New Artist' }));
   expect(detail.getByText('Roadburn Festival · 2027')).toBeTruthy();
@@ -52,7 +52,7 @@ it('muestra la novedad oficial y conserva la última consulta si falla la red', 
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   expect(await screen.findByText('Mostrando la última copia disponible.')).toBeTruthy();
   expect(screen.getByRole('link', { name: feed.announcements[0].title })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(screen.getByRole('button', { name: 'New Artist' })).toBeTruthy();
 });
 
@@ -64,7 +64,7 @@ it('conserva los anuncios si la lista opcional de bandas no contiene perfiles of
   render(<RoadburnPreview language="es" onBack={() => {}} />);
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   expect(await screen.findByRole('link', { name: feed.announcements[0].title })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(screen.queryByRole('button', { name: 'No es un perfil' })).toBeNull();
 });
 
@@ -73,13 +73,13 @@ it('no pierde un cartel validado al recibir una consulta posterior sin bandas', 
     ...feed, checkedAt: '2026-12-08T20:41:35.000Z', artists: [],
   })));
   const firstView = render(<RoadburnPreview language="es" onBack={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(await screen.findByRole('button', { name: 'New Artist' })).toBeTruthy();
   firstView.unmount();
   render(<RoadburnPreview language="es" onBack={() => {}} />);
   fireEvent.click(screen.getByRole('button', { name: 'Novedades' }));
   expect(await screen.findByText(/8 dic 2026/)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Bandas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(screen.getByRole('button', { name: 'New Artist' })).toBeTruthy();
   expect(JSON.parse(localStorage.getItem('af_roadburn_2027_feed')!).artists).toEqual(feed.artists);
 });

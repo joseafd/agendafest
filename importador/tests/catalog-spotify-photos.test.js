@@ -358,6 +358,18 @@ test('Studio starts with only URL and keeps manual resources optional and visibl
     const doc = dom.window.document, details = doc.getElementById('importManualResources');
     assert.equal(details.open, false);
     assert.equal(doc.getElementById('importUrl').value, '');
+    const mode = id => doc.getElementById(id);
+    assert.equal(mode('urlPanel').hidden,false);
+    assert.equal(mode('assistedPanel').hidden,true);
+    assert.equal(mode('urlMode').getAttribute('aria-pressed'),'true');
+    mode('catalogUrl').value = 'https://example.org/';
+    mode('assistedMode').click();
+    assert.equal(mode('urlPanel').hidden,true);
+    assert.equal(mode('assistedPanel').hidden,false);
+    assert.equal(mode('assistedMode').getAttribute('aria-pressed'),'true');
+    mode('urlMode').click();
+    assert.equal(mode('catalogUrl').value,'https://example.org/');
+    assert.equal(mode('assistedPanel').hidden,true);
     const social = 'https://instagram.com/p/ABC/';
     dom.window.fetch = async () => ({ ok: true, json: async () => ({ assistedSource: social, publishEnabled: false }) });
     doc.getElementById('catalogUrl').value = social;
@@ -365,6 +377,9 @@ test('Studio starts with only URL and keeps manual resources optional and visibl
     await new Promise(resolve => setImmediate(resolve));
     doc.querySelector('#catalogStatus button').click();
     assert.equal(doc.getElementById('importUrl').value, social);
+    assert.equal(mode('assistedPanel').hidden,false);
+    assert.equal(mode('urlPanel').hidden,true);
+    assert.equal(doc.activeElement,mode('importUrl'));
     assert.equal(doc.getElementById('catalogFollow').hidden, true);
     const announcement = doc.getElementById('importAnnouncement');
     announcement.value = 'Anuncio';
@@ -614,4 +629,33 @@ test('manual Spotify profile lookup accepts localized artist URLs only and check
  const result=await resolveSpotifyPhoto('https://open.spotify.com/intl-es/artist/'+a+'?si=test',{lookup});assert.equal(result.spotifyUrl,spotify(a));assert.equal(result.imageUrl,photo(640));assert.equal(calls,1);
  await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com/album/'+a,{lookup}),/artista/);await assert.rejects(resolveSpotifyPhoto('https://open.spotify.com.evil.example/artist/'+a,{lookup}),/artista/);assert.equal(calls,1);
  await assert.rejects(resolveSpotifyPhoto(spotify(a),{lookup:async()=>({...response(b),name:'Wrong'})}),/perfil solicitado/);
+});
+
+test('Studio permite completar un anuncio y revisar una nueva fuente sin fusionar por nombre', async () => {
+  const { JSDOM } = require('jsdom');
+  const fs = require('node:fs'), path = require('node:path');
+  const dom = new JSDOM(fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8'),{runScripts:'outside-only',url:'http://localhost/'});
+  const w = dom.window, d = w.document;
+  try {
+    w.fetch = async endpoint => ({ ok:endpoint === '/api/import/advances', json:async()=>[] });
+    w.eval(fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8'));
+    await new Promise(resolve => setImmediate(resolve));
+    const edition = {name:'Festival',year:2027};
+    w.showAdvance({edition,lineup:[],pending:['bandas']},[]);
+    d.getElementById('advanceAdd').click();
+    assert.equal(w.collectApprovedLineup().length,1);
+    assert.equal(d.getElementById('btnApproveImport').disabled,true);
+    const lineup = [{artistName:'Banda',bio:'Texto conservado',day:'2027-07-12'}];
+    const proposal = {edition,lineup:[{artistName:'Banda',stage:'Norte',startTime:'23:00',endTime:'01:00'}]};
+    w.showAdvance({edition,lineup,proposal},[]);
+    assert.equal(w.collectApprovedLineup()[0].stage,'');
+    d.querySelector('#advanceProposal select').value = '0';
+    d.querySelector('#advanceProposal button').click();
+    const [row] = w.collectApprovedLineup();
+    assert.equal(row.day,'2027-07-12');
+    assert.equal(row.stage,'Norte');
+    assert.equal(row.bio,'Texto conservado');
+    assert.equal(row.endTime,'01:00');
+    assert.equal(d.getElementById('btnApproveImport').disabled,true);
+  } finally { w.close(); }
 });

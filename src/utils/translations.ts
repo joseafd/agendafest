@@ -585,6 +585,7 @@ export const formatDatesByLang = (
   start: string,
   end: string
 ): string => {
+  if (!start || !end) return { es: 'Fechas por confirmar', en: 'Dates to be confirmed', fr: 'Dates à confirmer' }[lang];
   const [sY, sM, sD] = start.split('-').map(Number);
   const [, eM, eD] = end.split('-').map(Number);
   const monthsES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];

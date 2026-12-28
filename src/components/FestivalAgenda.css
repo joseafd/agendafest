@@ -1,5 +1,4 @@
-/* Presentation of the official festival programme only. The personal agenda
-   and the Bands tab keep their independent styles. */
+/* Shared palette for festival Line Up and Horarios. */
 .af-festival-agenda {
   --agenda-canvas: #fbfcfc;
   --agenda-surface: #eef6f5;
@@ -45,56 +44,74 @@
 .af-festival-agenda .lineup-day-tabs button[aria-pressed='true'] span { color: white; }
 .af-festival-agenda button:focus-visible { outline: 2px solid var(--agenda-accent); outline-offset: -2px; }
 .af-festival-agenda .lineup-header button:focus-visible { outline-color: var(--agenda-mint); }
-.af-festival-agenda .lineup-grid { width: min(100%, 1280px); }
-.af-festival-agenda .lineup-card-open {
+/* Only cards inside a festival. The global library and agenda have separate layouts. */
+.lineup-view.af-festival-agenda { background: var(--agenda-canvas); }
+.lineup-view.af-festival-agenda .lineup-card-open {
   color: var(--agenda-ink);
-  padding-top: 54px;
-  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
+  background: var(--agenda-surface);
   overflow: hidden;
 }
-.af-festival-agenda .lineup-card-open .af-artist-card-media { border-radius: 0; }
-.af-festival-agenda .lineup-card-copy .lineup-card-stage { color: var(--agenda-ink); }
-.af-festival-agenda .lineup-card-copy strong,
-.af-festival-agenda .af-catalog-artist-title { font-weight: 800; font-size: clamp(.9rem, 2.3vw, 1.12rem); }
-.af-festival-agenda .lineup-favorite.active { border-color: var(--agenda-mint); box-shadow: 0 0 0 2px var(--agenda-mint); }
-.af-festival-agenda .lineup-favorite { color: white; }
-.af-festival-agenda .lineup-favorite.active { color: var(--agenda-mint); }
+.lineup-view.af-festival-agenda .lineup-card-stage { color: var(--agenda-petrol); }
+.lineup-view.af-festival-agenda .lineup-stage-tabs button:not([aria-pressed='true']) { background: transparent; }
+.af-partial-programme .af-band-quick-row:has(.af-agenda-compact[aria-pressed='true']) {
+  background: #e0f4ee;
+  box-shadow: inset 3px 0 var(--agenda-accent);
+}
 .af-festival-agenda .lineup-empty { color: #465563; }
-.af-festival-agenda .af-agenda-view-change {
-  flex: none;
-  align-self: center;
-  min-height: 44px;
-  margin: 6px 10px;
-  padding: 8px 13px;
-  border: 1px solid #a7ccc5;
-  border-radius: 12px;
-  background: var(--agenda-surface);
-  color: var(--agenda-accent);
-  font: 700 .84rem/1.2 var(--font-sans);
+.af-schedule-tools {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 3px max(6px, (100% - 800px) / 2);
+  background: #eef6f5;
+  border-bottom: 1px solid #c8dfdc;
+}
+.af-search-toggle {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #075e64;
   cursor: pointer;
 }
-.af-festival-agenda .af-agenda-programme-toolbar {
+.af-schedule-tools .af-schedule-now { justify-self: end; padding: 8px; }
+.af-schedule-search { padding: 6px 12px; }
+.af-schedule-views {
   display: flex;
-  justify-content: flex-end;
-  border-bottom: 1px solid #d3e2e0;
-  background: var(--agenda-canvas);
+  justify-content: center;
+  gap: 4px;
+  background: #eef6f5;
 }
+.af-schedule-views button {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 14vw, 64px);
+  height: 44px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #075e64;
+}
+.af-schedule-views button:hover { border-color: #075e64; }
+.af-schedule-views button[aria-pressed='true'] { background: #075e64; color: white; }
+.af-schedule-views button:focus-visible { outline: 2px solid #009b85; outline-offset: 1px; }
 .af-festival-agenda .af-agenda-programme-note {
   color: #465563;
   padding: 8px 10px 0;
   font-size: .82rem;
 }
-.af-festival-agenda.af-partial-programme .af-catalog-lineup {
-  padding: 6px 10px 12px;
+.af-edition-preview .af-edition-panel :is(.af-partial-programme, .af-partial-programme .af-catalog-lineup) {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
 }
 .af-festival-agenda.af-partial-programme .af-catalog-lineup h2 { font-size: .92rem; color: #465563; }
 .af-festival-agenda.af-partial-programme .af-catalog-controls { margin-top: 6px; }
-.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li {
-  background: var(--agenda-surface);
-}
-.af-festival-agenda.af-partial-programme .af-catalog-artists[data-layout='grid'] li[data-card-actions='true'] {
-  background: linear-gradient(var(--agenda-petrol) 0 54px, var(--agenda-surface) 54px);
-}
 .af-festival-agenda .af-catalog-artist-area { font-size: .82rem; }
 .af-edition-preview .af-agenda-edition-heading {
   padding: 15px 12px;
@@ -107,4 +124,124 @@
 }
 @media (min-width: 680px) {
   .af-festival-agenda .lineup-day-tabs { justify-content: safe center; }
+}
+
+/* Official timetable and list */
+.app-container.af-programme {
+  --text-primary: #16323a;
+  --text-secondary: #34535a;
+  --text-muted: #52696f;
+  --border-color: #b6d4d0;
+  background: var(--agenda-canvas);
+  color: var(--agenda-ink);
+}
+.af-festival-agenda .lineup-heading span { white-space: normal; letter-spacing: 1px; padding: 0 4px; }
+.af-programme .lineup-back { flex: none; border-color: #ffffff60; }
+.af-programme .lineup-back[data-active=true] { background: var(--agenda-mint); color: var(--agenda-ink); }
+.af-programme input::placeholder { color: #52696f; }
+.af-programme-option { background: none; color: inherit; border: 0; cursor: pointer; padding: 10px 0; display: block; text-decoration: underline; }
+.af-schedule-now {
+  background: #075e64; color: white; font: 800 .78rem var(--font-sans); padding: 7px 14px;
+  border: 0; border-radius: 16px; cursor: pointer;
+}
+.af-hours, .af-timeline { flex: 1; overflow: auto; padding-bottom: 12px; }
+.af-hours .responsive-content { padding: 10px 12px; }
+.af-programme .af-hours .af-show {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  margin-bottom: 0;
+}
+.af-programme .af-hours .af-show[data-saved=false] { --show-bg: transparent; }
+.af-programme .af-hours .af-show[data-clash=true] { border-left: 4px solid #c45808; }
+.af-stage-pending { position: sticky; left: 0; width: min(100%, 800px); padding: 0 12px; }
+.af-stage-pending h2, .af-hours h2 { color: #075e64; font: 800 1rem var(--font-sans); margin: 18px 0 8px; }
+.af-show {
+  --show-bg: #eef6f5; --show-color: #16323a;
+  background: var(--show-bg); color: var(--show-color); border: 1px solid #c8dfdc;
+  border-radius: 13px; position: relative; overflow: clip; margin-bottom: 8px;
+}
+.af-show[data-saved=true] { --show-bg: #075e64; --show-color: #fff; border-color: #075e64; }
+.af-show[data-clash=true] { border: 2px solid #c45808; }
+.af-show[data-live=true] { box-shadow: inset 0 0 0 3px #23cfab; }
+.af-show button { cursor: pointer; color: inherit; border: none; background: none; font: inherit; }
+.af-show-info { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 48px 10px 10px; text-align: left; }
+.af-show-copy { display: grid; gap: 3px; font-size: .82rem; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.af-show-copy strong { font: 800 1rem/1.2 var(--font-sans); }
+.af-show-time { font-variant-numeric: tabular-nums; }
+.af-show-stage, .af-show-state, .af-clash-label { display: flex; gap: 5px; align-items: center; }
+.af-show-stage i, .af-stage-name i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.af-show-state { font-size: .74rem; flex-wrap: wrap; }
+.af-show-state:empty { display: none; }
+.af-clash-label { color: #532b06; background: #ffda95; padding: 3px 6px; border-radius: 6px; font-weight: 800; }
+.af-clash-detail { font-size: .78rem; }
+.af-show-photo { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; flex: none; }
+.af-show .af-show-save {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  color: #075e64; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+}
+.af-show-save[aria-pressed=true] { color: #073f40; background: #55e8c9; }
+.af-show button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* The time axis and stage names remain visible while scrolling. */
+.af-timeline { --stage: 88px; --minute: 3.8px; }
+.af-time-canvas { position: relative; padding-right: 28px; box-sizing: content-box; }
+.af-time-scale { position: sticky; top: 0; z-index: 5; height: 38px; background: white; }
+.af-time-scale > span { position: absolute; top: 10px; color: #075e64; font-size: .82rem; font-weight: 800; transform: translateX(-50%); }
+.af-time-scale > span:first-of-type { transform: translateX(4px); }
+.af-time-scale > span[data-half=true] { font-weight: 600; color: #52696f; }
+.af-stage-row { display: flex; height: 172px; border-top: 1px solid #c8dfdc; }
+.af-stage-name {
+  position: sticky; left: 0; z-index: 3; width: var(--stage); height: 100%; flex: none;
+  background: #fff; border-right: 1px solid #bfd9d6; padding: 8px; display: flex; align-items: center;
+  gap: 6px; overflow-wrap: anywhere; color: #075e64; font-size: .72rem; font-weight: 800;
+}
+.af-stage-track {
+  flex: 1; position: relative;
+  background-size: calc(60 * var(--minute)) 100%;
+  background-image: linear-gradient(to right,#c1d9d6 1px,transparent 1px,transparent 50%,#dfebe9 50%,#dfebe9 calc(50% + 1px),transparent calc(50% + 1px));
+}
+#timeline-now-marker { position: absolute; top: 38px; bottom: 0; width: 2px; background: #ce3045; z-index: 2; pointer-events: none; }
+.af-stage-track .af-show { position: absolute; top: 6px; height: calc(100% - 12px); container-type: inline-size; }
+.af-stage-track .af-show-info { height: 100%; flex-direction: column; align-items: flex-start; gap: 5px; padding: 5px 5px 9px; }
+.af-stage-track .af-show-photo {
+  position: sticky;
+  left: calc(var(--stage) + 5px);
+  width: min(128px, 100% - 36px);
+  height: 68px;
+  border-radius: 8px;
+}
+.af-stage-track .af-show-photo img[data-artwork-kind='photo'] { object-position: center 35%; }
+.af-stage-track .af-show-copy { flex: 1; min-height: 0; display: flex; flex-direction: column; width: min(100%, clamp(124px, 40vw, 220px)); position: sticky; left: calc(var(--stage) + 6px); }
+.af-stage-track strong { font-size: .85rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.af-stage-track .af-show-save { top: 3px; right: 3px; transform: none; width: 34px; height: 34px; }
+.af-stage-track .af-show-time { margin-top: auto; font-size: .76rem; }
+@container (max-width: 155px) {
+  .af-stage-track .af-show-copy strong { font-size: .75rem; }
+  .af-stage-track .af-clash-label { font-size: .67rem; padding: 2px; gap: 2px; }
+  .af-stage-track .af-show-time { font-size: .68rem; }
+}
+
+.af-overlap-segment {
+  position: absolute; bottom: 0; height: 6px; background: #ffba52; pointer-events: none;
+}
+@container (max-width: 115px) {
+  .af-stage-track .af-show-photo { width: calc(100% - 29px); }
+  .af-stage-track .af-show-save { width: 28px; height: 28px; }
+  .af-stage-track .af-show-time { font-size: .62rem; }
+  .af-stage-track .af-clash-label svg { display: none; }
+}
+
+@media (max-width: 600px) {
+  .af-timeline { --stage: 74px; --minute: 3.2px; }
+  .af-stage-name { padding: 5px; gap: 4px; font-size: .7rem; }
+  .af-stage-name i { width: 6px; height: 6px; }
+  .af-stage-row { height: 150px; }
+  .af-stage-track .af-show { top: 4px; height: calc(100% - 8px); }
+  .af-stage-track .af-show-photo { height: 55px; max-width: 104px; }
+  .af-stage-track .af-show-info { padding: 5px 4px 8px; }
+  .af-stage-track .af-show-copy { gap: 2px; }
+  .af-stage-track .af-show-copy strong { font-size: .75rem; }
+  .af-programme .lineup-day-tabs { padding: 3px 6px; }
+  .af-festival-agenda .lineup-header { padding: calc(6px + var(--safe-top)) 10px 6px; min-height: 60px; }
+  .af-schedule-tools .af-schedule-now { font-size: .73rem; padding: 8px 5px; }
 }

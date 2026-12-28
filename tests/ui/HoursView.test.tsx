@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { HoursView } from '../../src/components/HoursView';
 import type { Act } from '../../src/data/festivalData';
-import { days, stages } from './fixtures';
+import { acts, days, stages } from './fixtures';
 
 const nightActs: Act[] = [
   {
@@ -95,5 +95,18 @@ describe('Agenda por horas', () => {
     );
 
     expect(screen.queryByText('● DIRECTO')).toBeNull();
+  });
+  it('distingue selección y solape y muestra los minutos coincidentes', () => {
+    const second = { ...acts.beta, start: '18:55', startMinutes: 295 };
+    const { container } = render(
+      <HoursView acts={[acts.alpha, second]} favorites={[acts.alpha.id, second.id]}
+        onToggleFavorite={vi.fn()} onSelectAct={vi.fn()} currentTimeMinutes={0} shouldShowLive={false}
+        conflictActIds={new Set([acts.alpha.id, second.id])}
+        conflicts={[{ first: acts.alpha, second, overlapMinutes: 5 }]}
+        dayStartHour={14} editionStages={stages} days={days} />
+    );
+    expect(screen.getAllByText('Solape · 5 min')).toHaveLength(2);
+    expect(container.querySelectorAll('[data-saved=true][data-clash=true]')).toHaveLength(2);
+    expect(container.querySelector('.af-clash-detail')?.textContent).toBe('Beta');
   });
 });

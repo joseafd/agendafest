@@ -27,6 +27,7 @@ function ArtworkImage({ candidates, alt = '', mode = 'tile', width, height, uncr
   return <img
     key={src}
     className="af-artist-artwork"
+    data-review-photo={src === uncroppedPhoto || undefined}
     data-artwork-kind={kind}
     data-artwork-mode={mode}
     style={src === uncroppedPhoto ? { objectFit: 'contain' } : undefined}

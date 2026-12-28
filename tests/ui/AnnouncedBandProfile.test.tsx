@@ -98,7 +98,7 @@ it('abre los datos del seguimiento en una banda que no tiene ficha revisada', as
   expect(heart.textContent).toBe('');
   expect(panel.queryByText('Información de la banda')).toBeNull();
   expect(panel.queryByText(/Post-hardcore · Rock/)).toBeNull();
-  expect(panel.getByText('Francia · Estados unidos')).toBeTruthy();
+  expect(panel.getByText('Francia · Estados Unidos')).toBeTruthy();
   expect(panel.getByRole('link', { name: 'Instagram' }).getAttribute('href')).toBe('https://instagram.com/bandanueva');
   expect(panel.getByRole('link', { name: 'Perfil oficial en el festival' }).getAttribute('href')).toBe(url);
 });
