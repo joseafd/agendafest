@@ -6,6 +6,11 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Publicación en producción · 28 de diciembre de 2026
+
+- [PR 25](https://github.com/joseafd/agendafest/pull/25) fusionada en main con autorización de publicación. Los 18 commits de develop hasta 12dec024 están incluidos en cec8a54b. [Verificar AgendaFest](https://github.com/joseafd/agendafest/actions/runs/52278265637), [auditoría y despliegue](https://github.com/joseafd/agendafest/actions/runs/52278546447) y [Pages](https://github.com/joseafd/agendafest/actions/runs/52278786156) correctos. Quedan publicados los avances de los bloques anteriores, incluidos Karmøygeddon, Line Up, Horarios y los controles de favoritos. Studio sigue siendo local.
+- Comprobado en https://agendafest.app/ tras recargar la portada inicialmente almacenada en caché. Los archivos index-DQl-YwKt.js e index-Ds_1m0Wt.css coinciden con gh-pages (391f25f6). Nueve festivales, 41 actuaciones de Karmøygeddon en Line Up (14, 14 y 13), Cronología inicial y cambio a Lista. Mi agenda y Mis bandas cargan sin alterar selecciones. Los halos y las tarjetas guardadas se probaron en desarrollo. No se repitieron importaciones ni se lanzaron monitores manuales. Siguiente paso sugerido, validar en un móvil con la PWA instalada.
+
 ### Coherencia visual de favoritos y Mi agenda · 28 de diciembre de 2026
 
 - Se eliminan la banda de color del día y la reserva de 54 px de la ficha de artista anunciado. La protección especial para imágenes temporales se limita a la candidata mostrada. Un único estilo de controles sobre fotos incluye Bandas, fichas, Line Up y Mi agenda. Se amplía el halo a los favoritos de festivales y a las filas, y se unifican las pestañas de Bandas con los demás apartados.
