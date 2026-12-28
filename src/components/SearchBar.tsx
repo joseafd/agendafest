@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, X, Calendar } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 
@@ -9,7 +9,9 @@ interface SearchBarProps {
   searchGlobal: boolean;
   onNow: () => void;
   children: React.ReactNode;
-  onSearchGlobalToggle: (global: boolean) => void;
+  open: boolean;
+  onToggle: () => void;
+  resultCount: number;
   language: Language;
 }
 
@@ -19,10 +21,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   searchGlobal,
   onNow,
   children,
-  onSearchGlobalToggle,
+  open, onToggle, resultCount,
   language,
 }) => {
-  const [open, setOpen] = React.useState(Boolean(searchQuery));
   const label = open
     ? { es: 'Cerrar búsqueda', en: 'Close search', fr: 'Fermer la recherche' }[language]
     : t(language, 'searchBarPlaceholder');
@@ -30,10 +31,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     <>
       <div className="af-schedule-tools">
         <button type="button" className="af-search-toggle" aria-label={label} title={label}
-          aria-expanded={open} onClick={() => {
-            if (open) onSearchChange('');
-            setOpen(!open);
-          }}>
+          aria-expanded={open} onClick={onToggle}>
           {open ? <X size={21} /> : <Search size={21} />}
         </button>
         {children}
@@ -68,7 +66,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 borderRadius: '10px',
                 padding: '10px 36px 10px 36px',
                 color: 'var(--text-primary)',
-                fontSize: '0.98rem',
+                fontSize: '1rem',
                 outline: 'none',
                 transition: 'border-color 0.2s',
               }}
@@ -96,34 +94,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             )}
         </div>
 
-        {/* Global vs Local search toggle button */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-
-          <button
-            aria-pressed={searchGlobal}
-            onClick={() => onSearchGlobalToggle(!searchGlobal)}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: searchGlobal ? 'var(--agenda-accent)' : 'var(--text-secondary)',
-              fontSize: '0.85rem',
-              fontWeight: '600',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '2px 6px',
-              borderRadius: '6px',
-              transition: 'color 0.2s',
-            }}
-          >
-            <Calendar size={12} color={searchGlobal ? 'var(--agenda-accent)' : 'var(--text-muted)'} />
-            {searchGlobal
-              ? (language === 'en' ? "Searching in all days" : language === 'fr' ? "Recherche sur tous les jours" : "Buscando en todos los días")
-              : t(language, 'searchGlobalLabel')
-            }
-          </button>
-        </div>
+        {(searchGlobal || searchQuery.trim()) && (
+          <span role="status" style={{ fontSize: '.84rem', fontWeight: 600, color: 'var(--agenda-petrol)' }}>
+            {{ es: 'Resultados', en: 'Results', fr: 'Résultats' }[language]} · {resultCount}
+            {searchGlobal && { es: ' · Todos los días', en: ' · All days', fr: ' · Tous les jours' }[language]}
+          </span>
+        )}
         </div>
       </div>}
     </>

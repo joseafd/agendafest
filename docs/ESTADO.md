@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Búsqueda en Horarios · 28 de diciembre de 2026
+
+En desarrollo, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Pendiente comprobar en móvil tras publicar.
+
 ### Horarios en móvil · 28 de diciembre de 2026
 
 [PR 29](https://github.com/joseafd/agendafest/pull/29) fusionada y desplegada en producción (`ca921c9`). Verificación y publicación de Pages superadas. Comprobado en agendafest.app con Karmøygeddon 2027 en navegador simulado. En 440 × 956 las filas miden 150 px y queda espacio libre bajo los dos escenarios. En 956 × 440 miden 142 px y se ven ambos completos con la búsqueda cerrada. La cabecera ocupa una línea y abrevia el nombre del festival. Búsqueda y filtros accesibles. Web Push sigue desactivado. Pendiente comprobar en Safari del iPhone físico.

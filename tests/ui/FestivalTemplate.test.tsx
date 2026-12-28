@@ -267,3 +267,29 @@ it('en Safari del iPhone explica la instalación en vez de atribuir un bloqueo',
     expect(screen.queryByRole('dialog')).toBeNull();
   } finally { agent.mockRestore(); }
 });
+
+it('distingue la jornada de todos los días sin superponer fechas en Cronología', () => {
+  const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
+  const { container } = render(<FestivalDashboard editionId={view.config.edicionId} edition={view}
+    language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
+  const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+  click('Horarios');
+  click(/^Buscar banda/);
+  click(/^Vie/i);
+  const input = screen.getByRole('textbox');
+  fireEvent.change(input, { target: { value: 'sylosis' } });
+  expect(screen.getByRole('status').textContent).toContain('Resultados · 0');
+  click('Todos');
+  expect(screen.getByRole('status').textContent).toContain('Resultados · 1');
+  expect(screen.getByRole('heading', { name: view.days[0].dayLabel })).toBeTruthy();
+  expect(container.querySelector('.af-timeline')).toBeNull();
+  expect(container.querySelector('.af-hours')?.textContent).toContain('SYLOSIS');
+  fireEvent.change(input, { target: { value: '' } });
+  expect(container.querySelectorAll('.af-hours section')).toHaveLength(view.days.length);
+  click(/^Jue/i);
+  expect(container.querySelector('.af-timeline')).toBeTruthy();
+  click('Todos');
+  click('Cerrar búsqueda');
+  expect(container.querySelector('.af-timeline')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Todos' })).toBeNull();
+});

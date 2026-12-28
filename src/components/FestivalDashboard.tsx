@@ -102,6 +102,12 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
   // 3. UI & Notification State
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchGlobal(false);
+    setSearchQuery('');
+  };
   const [searchGlobal, setSearchGlobal] = useState<boolean>(false);
   const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
   const [selectedAct, setSelectedAct] = useState<Act | null>(null);
@@ -355,7 +361,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
   // Live indicators only make sense while the festival is taking place and
   // on the jornada that corresponds to the current time.
-  const shouldShowLive = useMemo(() => {
+  const isFestivalPeriod = useMemo(() => {
     const now = new Date();
     if (!days || days.length === 0) return false;
     
@@ -366,12 +372,9 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     const lastDay = days[days.length - 1];
     const endOfFestival = venueTime(lastDay.id, String(edicionConfig.dayEndHour).padStart(2, '0') + ':00', edicionConfig.timezone, true);
     
-    const isFestivalPeriod = now >= startOfFestival && now <= endOfFestival;
-    if (isFestivalPeriod) {
-      return selectedDayId === getInitialDayId();
-    }
-    return false;
-  }, [selectedDayId, getInitialDayId, days, edicionConfig, currentTime]);
+    return now >= startOfFestival && now <= endOfFestival;
+  }, [days, edicionConfig, currentTime]);
+  const shouldShowLive = isFestivalPeriod && selectedDayId === getInitialDayId();
 
   // Determine if the festival is completely over (passed Sunday morning of the last day's jornada)
   const isFestivalOver = useMemo(() => {
@@ -459,7 +462,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       }
     };
 
-    if (selectedDayId !== activeDayId) {
+    if (searchOpen) closeSearch();
+    if (searchOpen || selectedDayId !== activeDayId) {
       setSelectedDayId(activeDayId);
       setTimeout(performScroll, 120);
     } else {
@@ -538,17 +542,9 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [days]);
 
   const filteredActs = useMemo(() => {
-    let actsPool: Act[] = [];
-    if (searchGlobal && searchQuery.trim() !== '') {
-      days.forEach((d) => {
-        actsPool = [...actsPool, ...d.acts];
-      });
-    } else {
-      actsPool = currentDay?.acts ?? [];
-    }
-
+    const actsPool = searchGlobal ? days.flatMap(day => day.acts) : currentDay?.acts ?? [];
+    const query = searchQuery.toLowerCase().trim();
     return actsPool.filter((act) => {
-      const query = searchQuery.toLowerCase().trim();
       const matchSearch = 
         act.band.toLowerCase().includes(query) ||
         (act.bio?.description?.toLowerCase().includes(query)) ||
@@ -568,16 +564,17 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   }, [currentDay, days, searchQuery, searchGlobal, visibleStages, selectedCountries, selectedGenres]);
 
   const renderView = () => {
-    if (viewMode === 'hours') {
+    if (searchGlobal || viewMode === 'hours' || (searchQuery.trim() && !filteredActs.length)) {
       return (
         <HoursView
           acts={filteredActs}
           favorites={favorites}
           onToggleFavorite={handleToggleFavorite}
           onSelectAct={handleSelectAct}
-          showGlobalDayBadge={searchGlobal && searchQuery.trim() !== ''}
+          groupByDay={searchGlobal}
+          liveDayId={searchGlobal ? getInitialDayId() : undefined}
           currentTimeMinutes={currentFestivalMinutes}
-          shouldShowLive={shouldShowLive}
+          shouldShowLive={searchGlobal ? isFestivalPeriod : shouldShowLive}
           language={language}
           conflicts={favoriteConflicts}
           conflictActIds={conflictActIds}
@@ -664,11 +661,12 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
         <div className="app-container af-festival-agenda af-programme">
           <Header
             days={days}
-            selectedDayId={selectedDayId}
-            onSelectDay={setSelectedDayId}
+            selectedDayId={searchGlobal ? '' : selectedDayId}
+            onAllDays={searchOpen ? () => setSearchGlobal(true) : undefined}
+            onSelectDay={id => { setSearchGlobal(false); setSelectedDayId(id); }}
             onOpenFilters={() => setIsFilterOpen(true)}
             hasActiveFilters={hasActiveFilters}
-            onGoHome={() => setActiveTab('home')}
+            onGoHome={() => { closeSearch(); setActiveTab('home'); }}
             festivalName={edicionConfig.visibleName}
             language={language}
           >
@@ -676,11 +674,16 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
               searchGlobal={searchGlobal}
-              onSearchGlobalToggle={setSearchGlobal}
+              open={searchOpen}
+              resultCount={filteredActs.length}
+              onToggle={() => searchOpen ? closeSearch() : setSearchOpen(true)}
               onNow={handleScrollToCurrentTime}
               language={language}
             >
-              <ScheduleViews language={language} mode={viewMode} onChange={setViewMode} />
+              <ScheduleViews language={language} mode={searchGlobal ? 'hours' : viewMode} onChange={mode => {
+                if (mode === 'stages') setSearchGlobal(false);
+                setViewMode(mode);
+              }} />
             </SearchBar>
           </Header>
 
