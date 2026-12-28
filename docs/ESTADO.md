@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Bandas · segunda revisión de identidades · 28 de diciembre de 2026
+
+[Auditoría y comprobantes](AUDITORIA_BANDAS_20261228.md). Resueltos otros 44 grupos mediante 55 referencias. Quedan nueve grupos abiertos y 158 referencias sin vincular que no equivalen a duplicados. Hay 767 identidades y 925 fichas visibles. Sin cambios en las 1.176 apariciones. Se verificaron 91 favoritos simulados y se actualizó el Instagram de FEUERSCHWANZ. Pendiente prioritario para el catálogo de Copenhell: confirmar la retirada de Marilyn Manson en la próxima actualización. El organizador trasladó su concierto fuera del festival. No se han ejecutado monitores ni publicado cambios.
+
 ### Bandas · revisión de las 65 coincidencias · 28 de diciembre de 2026
 
 [Auditoría individual](AUDITORIA_BANDAS_20261228.md). Se han añadido 12 referencias de Wacken mediante el guardado de Studio, sin cambiar otros datos. Explorar bandas pasa de 984 a 972 fichas y de 65 a 53 grupos pendientes. Las 12 referencias previas resuelven el favorito al mismo ID que la ficha de destino. Studio puede contrastar la cuenta exclusiva de una ficha oficial previa de Graspop o Hellfest dentro del límite de consultas existente. No se ha publicado. Siguiente revisión propuesta para Copenhell y las cinco coincidencias de Spotify sin acreditar. La prueba móvil sigue pendiente.
