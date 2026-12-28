@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Avisos de última hora · 28 de diciembre de 2026
+
+Registrada la necesidad de recoger avisos oficiales en redes y cambios encadenados de programa en la decisión 66. La [hoja de ruta](HOJA_DE_RUTA.md) incluye una prueba ficticia del Resu y criterios de revisión, sincronización y aviso personal. Solo documentación. Siguen pendientes la validación del flujo, el desarrollo y la prueba en dispositivos reales. No se han activado servicios ni modificado el seguimiento.
+
 ### Copenhell 2027 · diagnóstico de baja confirmada · 28 de diciembre de 2026
 
 El [aviso oficial](https://copenhell.dk/en/schedule-change-marilyn-manson-moves-to-k-b-hallen-copenhagen/) figura en las noticias del [estado del 27 de diciembre](https://github.com/joseafd/agendafest/blob/d362c8b6f9e4ff89f63f00b84a696a98d668e64c/festival-catalog.json) con fecha 16 de diciembre. El [programa](https://copenhell.dk/program/) contiene 60 nombres frente a 61 en el catálogo. Solo falta Marilyn Manson, trasladado fuera del festival al K.B. Hallen el 8 de junio de 2027.
