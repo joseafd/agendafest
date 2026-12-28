@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Publicación móvil y avisos · 28 de diciembre de 2026
+
+[PR 27](https://github.com/joseafd/agendafest/pull/27) publicada en main (e8faef8). Tras la propagación se verificaron en agendafest.app el filtro y la ausencia del plano erróneo de Karmøygeddon, y en Graspop el aviso de horarios pendientes y los filtros de Line Up. Pendiente la comprobación en el teléfono del usuario.
+
+Primero Calendario y después avisos automáticos. Preparada la exportación local .ics desde Horarios → Filtros para las actuaciones seleccionadas con hora válida y más de 15 minutos de antelación. Los eventos incorporan aviso de 15 minutos. La importación es una copia y no recibe actualizaciones. Verificar importación, alarma, permisos y entrega con el iPhone bloqueado tras publicar. Se ha probado la generación para las 41 actuaciones de Karmøygeddon y el paso por medianoche.
+
+En la base nativa se programan los cambios de preferencias sin esperar al intervalo y se serializan las operaciones de notificación. Se ha probado con el adaptador simulado, sin construir ni distribuir una app nativa. La web actual sigue necesitando un servidor para Web Push con la app cerrada. Sin altas, credenciales ni servicios externos activados.
+
 ### Primera revisión en iPhone · 28 de diciembre de 2026
 
 Tras la prueba del usuario en iPhone 17 Pro Max, se ha adaptado el filtro de Horarios a la paleta clara y a las áreas seguras. En vertical la cronología reparte el espacio libre entre escenarios. En ediciones sin horas, Horarios muestra solo la indisponibilidad. Line Up conserva los días, escenarios, selección y filtros. Se ha eliminado el plano por defecto al sincronizar Excel y se ha regenerado el dato de Karmøygeddon. Las pruebas dirigidas, compilación y control de tamaño han pasado.

@@ -35,6 +35,9 @@ const getNativeNotificationId = (value: string): number => {
   return (hash >>> 0) & 0x7fffffff;
 };
 
+// Complete the last OS operation before replacing the schedule on a new render.
+let nativeQueue = Promise.resolve();
+
 export const FavoriteReminderManager = ({
   editions,
   language,
@@ -47,6 +50,7 @@ export const FavoriteReminderManager = ({
       const enabled = storage.getJson<boolean>('af_favorite_reminders_enabled', false) === true;
       const permission = await platform.checkNotificationPermission();
 
+      if (cancelled) return;
       if (!enabled || permission !== 'granted') {
         if (lastNativeSchedule !== 'disabled') {
           const synced = await platform.syncScheduledNotifications([]);
@@ -82,6 +86,7 @@ export const FavoriteReminderManager = ({
             .filter((notification) => notification.at.getTime() > now.getTime())
         );
       });
+      notifications.sort((a,b) => a.at.getTime() - b.at.getTime() || a.id - b.id);
       const scheduleSignature = JSON.stringify(
         notifications.map(({ id, title, body, at }) => [id, title, body, at.toISOString()])
       );
@@ -147,7 +152,10 @@ export const FavoriteReminderManager = ({
     };
 
     const checkReminders = platform.isNativeApp()
-      ? syncNativeReminders
+      ? () => {
+        nativeQueue = nativeQueue.catch(() => {}).then(() => cancelled ? undefined : syncNativeReminders());
+        return nativeQueue;
+      }
       : checkWebReminders;
 
     let busy = false;
@@ -158,13 +166,19 @@ export const FavoriteReminderManager = ({
       try { await checkReminders(); } catch { /* Retry on the next change or interval. */ }
       finally { busy = false; if (pending && !cancelled) { pending = false; void check(); } }
     };
-    const unsubscribe = subscribeAgenda(() => { void check(); });
+    const refresh = () => { void check(); };
+    const resume = () => { if (!document.hidden) refresh(); };
+    const unsubscribe = subscribeAgenda(refresh);
+    window.addEventListener('af:reminder-preference', refresh);
+    document.addEventListener('visibilitychange', resume);
     void check();
     const timer = window.setInterval(check, 30_000);
 
     return () => {
       cancelled = true;
       unsubscribe();
+      window.removeEventListener('af:reminder-preference', refresh);
+      document.removeEventListener('visibilitychange', resume);
       window.clearInterval(timer);
     };
   }, [editions, language]);

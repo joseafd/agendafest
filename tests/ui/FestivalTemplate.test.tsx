@@ -259,6 +259,8 @@ it('en Safari del iPhone explica la instalación en vez de atribuir un bloqueo',
     fireEvent.click(screen.getByRole('button', {name:/filtros/i}));
     const panel = within(await screen.findByRole('dialog'));
     expect(panel.getByText(/Añadir a pantalla de inicio/)).toBeTruthy();
+    expect(panel.getByText('Avisos con el móvil bloqueado')).toBeTruthy();
+    expect(panel.getByRole('button', {name:'Ocultar escenario Ovenpaa'})).toBeTruthy();
     expect(panel.queryByText(/Permiso bloqueado/)).toBeNull();
     expect(panel.getByRole('checkbox', {name:'Avisarme 15 min antes'}).hasAttribute('disabled')).toBe(true);
     fireEvent.click(panel.getByRole('button', {name:'Guardar'}));
