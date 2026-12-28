@@ -114,7 +114,7 @@ async function reviewFestivalNews(edition, home, today, getPage) {
   } catch { return { status: 'unavailable', items: [] }; }
 }
 
-async function refreshFestivalNews(editions, previous, today, getPage, { homes = new Map(), now = () => new Date().toISOString() } = {}) {
+async function refreshFestivalNews(editions, previous, today, getPage, { homes = new Map(), now = () => new Date().toISOString(), shouldCheck = () => true } = {}) {
   const { newsPilotEditions, readOfficialNews, newsArchiveUrl } = await identity;
   const sources = new Map([...newsPilotEditions, ...editions].map(edition => [edition.id, edition]));
   const latest = new Map(), snapshots = new Map(), failures = [];
@@ -129,6 +129,7 @@ async function refreshFestivalNews(editions, previous, today, getPage, { homes =
     if (valid && (!snapshots.has(edition.id) || Date.parse(snapshots.get(edition.id).checkedAt) < Date.parse(valid.checkedAt))) snapshots.set(edition.id, valid);
   }
   for (const edition of latest.values()) {
+    if (!shouldCheck(edition)) continue;
     const previous = snapshots.get(edition.id);
     const archive = await findNewsArchive(homes.get(edition.id), edition) || (previous && newsArchiveUrl(previous.archive, edition));
     if (!archive) continue;

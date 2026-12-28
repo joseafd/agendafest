@@ -84,7 +84,9 @@ Reconstrucción local de Explorar bandas con `buildBandLibrary`, sin preferencia
 
 Al agrupar por `artistSearchKey` aparecen 65 grupos candidatos (133 fichas). En 57 interviene Wacken o Copenhell y en 55 existe ya una identidad del directorio. Revisar, por ejemplo, Kanonenfieber en Karmøygeddon, Wacken y Copenhell, y Split Dogs en Resurrection y Copenhell. Revisar por separado los identificadores de Spotify compartidos por DEBLER y DEBLER SIDDHARTA, y por DOWN TO SUFFER y JORDI WILD DJ SET. Ni el nombre ni un identificador externo en conflicto bastan para fusionar fichas.
 
-### Cambios de última hora · propuesta funcional para Studio y la app
+### Cambios de última hora · primera fase y alcance pendiente
+
+La decisión 67 prioriza la web oficial. La primera fase contempla ventanas de consulta, bajas contrastadas y cambios de horario en Karmøygeddon 2027. Medir en el piloto el retraso web, la descarga por la app y los conflictos de agenda. La lectura automática de redes y el envío de notificaciones quedan fuera de esta fase.
 
 Caso de referencia de la decisión 66. Durante el festival, la consulta diaria del catálogo puede llegar después del concierto. Separar la detección del aviso, la confirmación del cambio y su entrega al asistente. Medir por separado la demora de cada paso.
 

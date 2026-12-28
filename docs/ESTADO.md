@@ -6,7 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
-### Avisos de última hora · 28 de diciembre de 2026
+### Seguimiento web y alta progresiva · 28 de diciembre de 2026
+
+Preparado para revisión en develop. La consulta web se refuerza durante los 30 días previos y pasa a frecuencia horaria los cinco últimos y durante la edición. Roadburn tiene su propio calendario de 2027. La app actualiza el catálogo al recuperar actividad y periódicamente. Copenhell conserva el histórico de Marilyn Manson y excluye la baja de las actuaciones activas. Karmøygeddon admite cambios de día, hora y escenario sobre 41 identificadores revisados. Un cartel incompleto o incompatible conserva la parrilla anterior. No hay lectura automática de redes ni avisos push.
+
+Studio puede completar una edición guardada de la misma URL y año con una nueva consulta. Conserva ausencias y valores previos, comprueba la revisión y deriva discrepancias a Alta semiautomática. Validados con datos locales la ampliación progresiva, los límites del calendario, la baja, el cambio horario, la compilación y el presupuesto de tamaño. Pendientes el control integral en GitHub, la aprobación de la promoción, comprobar las primeras consultas programadas y probar en iPhone real. No se han ejecutado monitores manualmente.
+
+### Antecedente de avisos de última hora · 28 de diciembre de 2026
 
 Registrada la necesidad de recoger avisos oficiales en redes y cambios encadenados de programa en la decisión 66. La [hoja de ruta](HOJA_DE_RUTA.md) incluye una prueba ficticia del Resu y criterios de revisión, sincronización y aviso personal. Solo documentación. Siguen pendientes la validación del flujo, el desarrollo y la prueba en dispositivos reales. No se han activado servicios ni modificado el seguimiento.
 

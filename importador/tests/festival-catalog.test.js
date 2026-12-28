@@ -820,3 +820,45 @@ test('El anuncio y el cartel se leen sin visitar la red y sin crear horarios de 
     await assert.rejects(readOfficialSource({ source: officialSource('https://example.org/cartel.pdf'), resourceUploads: [] }, async () => ({ statusCode: 200, contentType: 'application/pdf', body: png })), /anuncio/);
   } finally { await fs.unlink(tempPath); await fs.rmdir(folder); }
 });
+
+test('Ventanas locales D-30, D-5 y fin, incluida la medianoche de Oslo',()=>{
+  const {due}=require('../watch-window');
+  const e={id:'karm-ygeddon-metal-festival-2027'};
+  const check=(date,mode='hourly')=>due(e,mode,new Date(date+'Z'));
+  assert.equal(check('2027-03-29T21:59','half'),false);
+  assert.equal(check('2027-03-29T22:00','half'),true);
+  assert.equal(check('2027-04-23T21:59'),false);
+  assert.equal(check('2027-04-23T22:00'),true);
+  assert.equal(check('2027-05-01T21:59'),true);
+  assert.equal(check('2027-05-01T22:00'),false);
+});
+
+test('Copenhell conserva el histórico y distingue bajas y ausencias',()=>{
+  const {reconcileLineup}=require('../lineup-changes');
+  const [event]=require('../../src/data/reviewedLineupChanges.json');
+  const artists=[event,...Array.from({length:60},(_,i)=>({name:'Band '+i,url:'https://copenhell.dk/artist/'+i}))];
+  const entry={id:event.editionId,name:'Copenhell',startDate:'2027-06-16',lineupWatch:{artists}};
+  const warnings=[];
+  reconcileLineup(entry,artists.slice(1),null,warnings);
+  assert.deepEqual(entry.lineupWatch.changes,[event]);
+  assert.equal(warnings.length,0);
+  reconcileLineup(entry,artists.slice(2),null,warnings);
+  assert.equal(warnings.length,1);
+  assert.equal(entry.lineupWatch.artists.length,61);
+  assert.deepEqual(entry.lineupWatch.changes,[event]);
+});
+
+test('Parrilla completa, cambio horario y lectura parcial',()=>{
+  const {readProgramme}=require('../karmoy-programme');
+  const {load}=require('../html-reader');
+  const names=Object.keys(require('../karmoy-acts.json'));
+  const lines=['29TH OF APRIL TO 1ST OF MAY 2027','THURSDAY 29 APRIL','Ovenpaa – Small Stage',
+    ...names.map((name,i)=>'12.'+String(i).padStart(2,'0')+' - 12.'+String(i+1).padStart(2,'0')+' - '+name)];
+  const read=()=>readProgramme(load('<body><p>'+lines.join('</p><p>')+'</p></body>'));
+  const before=read();
+  assert.equal(before.length,41);
+  lines[43]='13.00 - 13.45 - '+names[40];
+  assert.deepEqual(read().map(r=>r.id),before.map(r=>r.id));
+  lines.pop();
+  assert.throws(read,/incompleta/);
+});

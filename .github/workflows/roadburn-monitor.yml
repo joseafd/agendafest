@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '37 8 * * *'
       timezone: Europe/Madrid
+    # Roadburn 2027, 15–18 April. Extra checks from D-30 and D-5.
+    - cron: '37 20 16-31 3 *'
+      timezone: Europe/Amsterdam
+    - cron: '37 20 1-9 4 *'
+      timezone: Europe/Amsterdam
+    - cron: '37 0-7,9-23 10-18 4 *'
+      timezone: Europe/Amsterdam
   workflow_dispatch:
 
 permissions:

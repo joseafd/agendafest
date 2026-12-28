@@ -20,8 +20,13 @@ async function importLocal(preview, choices, file, root) {
   const lineup=[], created=new Set(), linked=new Set(), incomplete=new Set(), missingSpotify=new Set();
   const year=Number(e.startDate.slice(0,4));
   const store=createStore(root);
-  if(store.list().some(d=>d.year===year && d.url===e.source))
+  const matchesDraft=store.list().filter(d=>d.year===year && d.url===e.source);
+  const draft=preview.localDraft;
+  if(matchesDraft.length!==Number(!!draft) || (draft && matchesDraft[0]?.id!==draft.id))
     throw Error('Ya existe un avance de esta fuente y año. Ábrelo en Alta semiautomática.');
+  const previous=draft && store.current(draft);
+  if(previous && ['startDate','endDate'].some(k=>previous.edition[k] && previous.edition[k]!==e[k]))
+    throw Error('Las fechas han cambiado. Revisa la edición en Alta semiautomática.');
   fs.writeFileSync(stage,original.text,{flag:'wx'});
   try {
     for(const [i,row] of roster.entries()){
@@ -70,16 +75,45 @@ async function importLocal(preview, choices, file, root) {
         startTime:p.startTime,endTime:p.endTime,sourceUrl:source.url});
     }
     const edition={name:e.name,year,startDate:e.startDate,endDate:e.endDate,location:e.locality,timezone:e.timezone};
+    const combined=previous ? [...previous.lineup] : [];
+    const used=new Set();
+    let added=0, updated=0;
+    for(const row of lineup){
+      const possible=combined.filter(a=>a.artistId===row.artistId || a.artistName===row.artistName);
+      if(!possible.length){ combined.push(row); added++; continue; }
+      const [old]=possible;
+      if(possible.length!==1 || !old.appearanceKey || used.has(old.appearanceKey) ||
+         old.artistId!==row.artistId || old.artistName!==row.artistName || old.sourceUrl!==row.sourceUrl)
+        throw Error(row.artistName+' · Revisa la actuación o la fuente en Alta semiautomática.');
+      used.add(old.appearanceKey);
+      const next={...old};
+      for(const field of ['day','stage','startTime','endTime']){
+        if(!row[field] || row[field]===old[field]) continue;
+        if(old[field]) throw Error(row.artistName+' · Ha cambiado '+field+'. Confirma el cambio en Alta semiautomática.');
+        next[field]=row[field];
+      }
+      for(const [k,v] of Object.entries(row)) if(v && !next[k]) next[k]=v;
+      if(JSON.stringify(old)!==JSON.stringify(next)) updated++;
+      combined[combined.indexOf(old)]=next;
+    }
+    const retained=(previous?.lineup.length || 0)-used.size;
     const staged=readSnapshot(stage);
     let saved;
     if(readSnapshot(file).revision!==original.revision) throw Error('El directorio ha cambiado. Repite la consulta.');
     replaceDirectory(file,original.revision,staged.text);
-    try { saved=store.save({url:e.source,resourceUploads:[],catalog:true},edition,lineup); }
+    try {
+      const current=draft && store.current(draft);
+      const merged={...current?.edition};
+      for(const [k,v] of Object.entries(edition)) if(!merged[k] && v) merged[k]=v;
+      saved=current && !added && !updated && JSON.stringify(merged)===JSON.stringify(current.edition)
+        ? current : store.save({url:e.source,draft,resourceUploads:current?.resources || [],
+          aftermovieUrl:current?.aftermovieUrl,catalog:true},merged,combined);
+    }
     catch(error){
       if(staged.revision!==original.revision) replaceDirectory(file,staged.revision,original.text);
       throw error;
     }
-    return {id:saved.id,name:e.name,year,count:lineup.length,created:created.size,linked:linked.size,incomplete:[...incomplete],missingSpotify:[...missingSpotify],pending:saved.pending};
+    return {id:saved.id,name:e.name,year,count:saved.lineup.length,added,updated,retained,revision:saved.revision,created:created.size,linked:linked.size,incomplete:[...incomplete],missingSpotify:[...missingSpotify],pending:saved.pending};
   } finally { fs.unlinkSync(stage); }
 }
 module.exports={importLocal};

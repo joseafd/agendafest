@@ -1,4 +1,6 @@
 import { createContext, useEffect, useMemo, useState } from 'react';
+import { lineupChanges } from '../services/festivalCatalog';
+import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ReactNode } from 'react';
 import type { FestivalEdition } from '../data/festivalData';
 import { normalizeArtistName } from '../data/artistIdentity.mjs';
@@ -14,8 +16,13 @@ import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 // A choice is tied to one saved source, not a band name. Updates are local.
 export const AgendaReviewContext = createContext<ReadonlyMap<string, AgendaCandidate[]>>(new Map());
 
-export function cancellationChanges(items: readonly AgendaSelection[], watch?: ResurrectionLineupWatch) {
+export function cancellationChanges(items: readonly AgendaSelection[], watch?: ResurrectionLineupWatch, catalog: CatalogEntry[] = []) {
   const events = new Map<string, string | undefined>();
+  const keys = new Set(items.map(agendaSelectionKey));
+  for (const entry of catalog) for (const event of lineupChanges(entry).values()) {
+    const key = agendaSelectionKey(event);
+    if (keys.has(key)) events.set(key, event.cancelled ? event.source : undefined);
+  }
   const relevant = items.filter(item => item.editionId === 'resurrection-fest-2027');
   if (!watch || !relevant.length) return events;
   // Reconstruct the verified appearance just before each cancellation. The
@@ -43,7 +50,7 @@ export function cancellationChanges(items: readonly AgendaSelection[], watch?: R
   return events;
 }
 
-export function AgendaReconciler({ editions, watch, children }: { editions: FestivalEdition[]; watch?: ResurrectionLineupWatch; children: ReactNode }) {
+export function AgendaReconciler({ editions, watch, catalog, children }: { catalog?: CatalogEntry[]; editions: FestivalEdition[]; watch?: ResurrectionLineupWatch; children: ReactNode }) {
   const items = useAnnouncedAgenda();
   const [directory, setDirectory] = useState<ArtistDirectory>();
   const relevant = items.some(item => !item.cancelled && editions.some(edition => edition.config.edicionId === item.editionId && edition.days.some(day => day.acts.length)));
@@ -53,7 +60,7 @@ export function AgendaReconciler({ editions, watch, children }: { editions: Fest
     void loadArtistDirectory().then(result => { if (active) setDirectory(result); }).catch(() => { /* Preserve pending selections. */ });
     return () => { active = false; };
   }, [relevant, directory]);
-  const cancellations = useMemo(() => cancellationChanges(items, watch), [items, watch]);
+  const cancellations = useMemo(() => cancellationChanges(items, watch, catalog), [items, watch, catalog]);
   useEffect(() => {
     for (const item of items) {
       const key = agendaSelectionKey(item);

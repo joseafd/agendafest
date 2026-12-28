@@ -265,6 +265,12 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
   } catch {
     // Keep an already verified roster even if its optional enrichment fails.
   }
+  if (roster?.length) {
+    const changes = require('../src/data/reviewedLineupChanges.json');
+    roster = roster.filter(a => !changes.some(c => c.cancelled && c.editionId === edition.id &&
+      c.url === a.url && c.name === a.name));
+    if (edition.lineupWatch) edition.lineupWatch.artists = roster;
+  }
   if (checkCompleteness && roster?.length) {
     const { reviewBiographies } = require('./intake-biography');
     const { composeIntakeBiographyFallback } = require('./gemini');
@@ -393,19 +399,24 @@ async function refreshWackenEdition(previous, next, home, today, download) {
   edition.lineupWatch = { ...registry, artists: registry.artists.map(artist =>
     !artist.area && village.has(artist.url) ? { ...artist, area: 'wackinger-village' } : artist) };
   edition.dataEventId = observed.dataEventId;
-  return { edition, stats: { edition: edition.id, artists: registry.artists.length, additions,
+  return { edition, observed: observed.artists, stats: { edition: edition.id, artists: registry.artists.length, additions,
     wackinger: edition.lineupWatch.artists.filter(artist => artist.area === 'wackinger-village').length,
     pending: observed.pending, announcementsNeedingReview: observed.announcementsNeedingReview } };
 }
 
-async function refreshCatalog({ file, inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false, watchNews = false } = {}) {
+const { due, localDay } = require('./watch-window');
+async function refreshCatalog({ file, mode = 'daily', now = new Date(), inputs = [], download = secureDownload, today = new Date().toISOString().slice(0, 10), profileBudget = 0, watchPosters = false, watchResurrection = false, watchNews = false } = {}) {
   let state = await readCatalog(file);
   const initial = JSON.stringify(state);
-  const urls = [...new Set([...state.editions.map(entry => entry.source), ...(state.wacken2027 ? [state.wacken2027.source] : []), ...inputs])];
+  const shouldCheck = e => due(e, mode, now);
+  const known = [...state.editions, ...(state.wacken2027 ? [state.wacken2027] : [])];
+  const urls = [...new Set([...known.filter(shouldCheck).map(entry => entry.source), ...inputs])];
   const failures = [];
   const lineups = [];
   const refreshed = new Set();
   const homes = new Map();
+  const observations = new Map();
+  const previousChanges = new Map(known.map(e => [e.id,e.lineupWatch?.changes]));
   // Consult sources independently without unlimited parallel requests to public sites.
   for (const url of urls) {
     let discovered, home, observed;
@@ -421,6 +432,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
         const saved = next.editions.find(item => item.id === discovered.id);
         if (discovered.lineupWatch) {
           const { registry, additions } = mergeLineup(previous?.lineupWatch, discovered.lineupWatch.artists, today);
+          observations.set(discovered.id, discovered.lineupWatch.artists);
           saved.lineupWatch = registry;
           lineups.push({ edition: saved.id, artists: registry.artists.length, additions,
             programme: { observed: discovered.lineupWatch.artists.length, retained: registry.artists.filter(a => a.programme).length } });
@@ -437,9 +449,10 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       if (discovered.festivalId === 'wacken-open-air') {
         // Keep this roster out of the v1 list: older clients would reject
         // the entire feed if it included official artist URLs with fragments.
-        const { edition, stats } = await refreshWackenEdition(state.wacken2027, discovered, home, today, download);
+        const { edition, stats, observed: fresh } = await refreshWackenEdition(state.wacken2027, discovered, home, today, download);
         if (edition) state.wacken2027 = edition;
         if (stats) lineups.push(stats);
+        if (fresh) observations.set(discovered.id, fresh);
         refreshed.add(discovered.id);
         continue;
       }
@@ -462,6 +475,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       const { registry: lineup, additions } = mergeLineup(edition.lineupWatch, observed, today);
       const { registry } = mergeObservedArtistProfiles(lineup, observed);
       edition.lineupWatch = registry;
+      observations.set(edition.id, observed);
       const stats = { edition: edition.id, artists: registry.artists.length, additions };
       const assigned = registry.artists.filter(artist => artist.programme).length;
       if (assigned) stats.programme = { observed: observed.filter(artist => artist.programme).length, retained: assigned };
@@ -476,6 +490,17 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
       failures.push({ source: discovered.lineup, message: error.message, needsReview: false });
     }
   }
+  if (process.env.CATALOG_SCHEDULED === '1' && today <= '2027-05-01') {
+    const {readProgramme,source,editionId} = require('./karmoy-programme');
+    if (shouldCheck({id:editionId})) {
+      try {
+        const rows = readProgramme(await getPage(source, download, 6 * 1024 * 1024));
+        if (JSON.stringify(state.timetable?.rows) !== JSON.stringify(rows)) {
+          state.timetable = {editionId,source,rows,updatedAt:now.toISOString()};
+        }
+      } catch (error) { failures.push({source,message:error.message,needsReview:true}); }
+    }
+  }
   if (watchPosters) {
     const { posters, failures: posterFailures } = await refreshPosters(state.editions, state.posters, today,
       (url, maxSize) => getPage(url, download, maxSize),
@@ -483,16 +508,26 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     if (posters.length) state.posters = posters;
     failures.push(...posterFailures);
   }
-  if (watchResurrection) {
+  if (watchResurrection && shouldCheck({ id: 'resurrection-fest-2027' })) {
     const watch = await refreshResurrection(state.resurrectionLineup, today, url => getPage(url, download));
     state.resurrectionLineup = watch.state;
     failures.push(...watch.failures);
   }
   if (watchNews) {
     const news = await refreshFestivalNews([...state.editions, ...(state.wacken2027 ? [state.wacken2027] : [])], state.news, today,
-      url => getPage(url, download), { homes });
+      url => getPage(url, download), { homes, shouldCheck });
     if (news.news.length) state.news = news.news;
     failures.push(...news.failures);
+  }
+  for (const entry of [...state.editions, ...(state.wacken2027 ? [state.wacken2027] : [])]) {
+    if (entry.lineupWatch && previousChanges.get(entry.id)?.length)
+      entry.lineupWatch.changes = previousChanges.get(entry.id);
+    const observed = observations.get(entry.id);
+    if (!observed) continue;
+    const watch = entry.lineupWatch;
+    const previous = known.find(e => e.id === entry.id)?.lineupWatch;
+    if (previous?.changes) watch.changes = previous.changes;
+    require('./lineup-changes').reconcileLineup(entry, observed, state.news?.find(n => n.editionId === entry.id), failures);
   }
   const changed = initial !== JSON.stringify(state);
   if (changed) {
@@ -502,7 +537,7 @@ async function refreshCatalog({ file, inputs = [], download = secureDownload, to
     await fs.rename(next, file);
   }
   return { changed, failures, count: state.editions.length + Number(!!state.wacken2027), lineups,
-    ...(watchResurrection && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }),
+    ...(watchResurrection && state.resurrectionLineup && { resurrection: { changes: state.resurrectionLineup.changes.length, pending: state.resurrectionLineup.pending } }),
     ...(watchNews && { news: (state.news ?? []).map(snapshot => ({ edition: snapshot.editionId, checkedAt: snapshot.checkedAt, count: snapshot.items.length })) }) };
 }
 
@@ -559,11 +594,13 @@ function formatConsultationSummary(result) {
 
 if (require.main === module) {
   const [file = baselinePath, ...args] = process.argv.slice(2);
-  const inputs = [...args, ...(process.env.CATALOG_SCHEDULED === '1' ? spanish.inputs : []), ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
-  refreshCatalog({ file, inputs, watchPosters: process.env.CATALOG_POSTERS === '1',
+  const mode = process.env.CATALOG_WINDOW || 'daily';
+  const inputs = [...args, ...(mode === 'daily' && process.env.CATALOG_SCHEDULED === '1' ? spanish.inputs : []), ...(process.env.CATALOG_SOURCE_URL ? [process.env.CATALOG_SOURCE_URL] : [])];
+  refreshCatalog({ file, inputs, mode, today: localDay(new Date(), 'Europe/Madrid'),
+    watchPosters: mode === 'daily' && process.env.CATALOG_POSTERS === '1',
     watchResurrection: process.env.CATALOG_RESURRECTION === '1',
     watchNews: process.env.CATALOG_NEWS === '1',
-    profileBudget: process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(async result => {
+    profileBudget: mode === 'daily' && process.env.CATALOG_ARTIST_PROFILES === '1' ? 20 : 0 }).then(async result => {
     console.log(JSON.stringify(result, null, 2));
     if (process.env.GITHUB_STEP_SUMMARY) {
       await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, formatConsultationSummary(result), 'utf8');
