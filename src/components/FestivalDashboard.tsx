@@ -266,6 +266,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     return `${shortWeekday}, ${act.start}`;
   }, [days]);
 
+  // useLocalStorage has persisted the preference before this effect runs.
+  useEffect(() => {
+    window.dispatchEvent(new Event('af:reminder-preference'));
+  }, [favoriteRemindersEnabled]);
+
   const handleToggleFavoriteReminders = useCallback(async () => {
     if (favoriteRemindersEnabled) {
       setFavoriteRemindersEnabled(false);
@@ -690,6 +695,8 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
       {activeTab === 'agenda' && (
         <React.Suspense fallback={null}>
           <FilterDrawer
+            edition={edition}
+            selectedActs={favorites}
             isOpen={isFilterOpen}
             onClose={() => setIsFilterOpen(false)}
             visibleStages={visibleStages}

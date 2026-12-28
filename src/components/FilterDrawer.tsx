@@ -1,12 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { X, ArrowUp, ArrowDown, RefreshCw, Eye, EyeOff, ChevronDown, ChevronUp, Globe, Music, Bell } from 'lucide-react';
-import type { StageConfig } from '../data/festivalData';
+import { CalendarReminders } from './CalendarReminders';
+import type { FestivalEdition, StageConfig } from '../data/festivalData';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { createPortal } from 'react-dom';
 import { platform, type PlatformNotificationPermission } from '../services/platform';
 
 interface FilterDrawerProps {
+  edition: FestivalEdition;
+  selectedActs: readonly string[];
   isOpen: boolean;
   onClose: () => void;
   // Current values
@@ -37,6 +40,8 @@ interface FilterDrawerProps {
 
 export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   isOpen,
+  edition,
+  selectedActs,
   onClose,
   visibleStages: propVisibleStages,
   stagesOrder: propStagesOrder,
@@ -65,8 +70,8 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   const [isCountriesExpanded, setIsCountriesExpanded] = useState(false);
   const [isGenresExpanded, setIsGenresExpanded] = useState(false);
 
-  // Synchronize local state with props when drawer opens
-  useEffect(() => {
+  // Set selections before the first paint, including when the lazy drawer mounts.
+  useLayoutEffect(() => {
     if (isOpen) {
       setLocalVisibleStages([...propVisibleStages]);
       setLocalStagesOrder([...propStagesOrder]);
@@ -238,6 +243,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               {language === 'en' ? "PREFERENCES" : language === 'fr' ? "PRÉFÉRENCES" : "PREFERENCIAS"}
             </h3>
             
+            {!native && <CalendarReminders edition={edition} selected={selectedActs} language={language} ios={ios} />}
             <div className="switch-container">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Bell size={16} color={favoriteRemindersEnabled ? 'var(--agenda-accent)' : 'var(--text-muted)'} />
