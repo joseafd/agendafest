@@ -6,6 +6,18 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Copenhell 2027 · diagnóstico de baja confirmada · 28 de diciembre de 2026
+
+El [aviso oficial](https://copenhell.dk/en/schedule-change-marilyn-manson-moves-to-k-b-hallen-copenhagen/) figura en las noticias del [estado del 27 de diciembre](https://github.com/joseafd/agendafest/blob/d362c8b6f9e4ff89f63f00b84a696a98d668e64c/festival-catalog.json) con fecha 16 de diciembre. El [programa](https://copenhell.dk/program/) contiene 60 nombres frente a 61 en el catálogo. Solo falta Marilyn Manson, trasladado fuera del festival al K.B. Hallen el 8 de junio de 2027.
+
+Reproducción aislada con los servicios de producción de main cec8a54, los nombres oficiales y las URL de la copia guardada. No se ejecutó el monitor ni se modificaron datos de usuarios.
+
+- En tres actualizaciones simuladas, mergeLineup conserva 61 aunque recibe 60. Preserva ausencias por seguridad y no distingue una baja acreditada. La noticia no genera un evento de baja.
+- Con una lista corregida de 60, mergeCatalogs conserva 61 si había 61 en caché. Sin la copia anterior muestra 60. En este último caso la elección de agenda queda no disponible, sin indicación de cancelación. El favorito se conserva. cancellationChanges solo procesa Resurrection Fest 2027.
+- En la validación inicial de Studio, matchArtists acepta los 40 nombres iniciales y rechaza el segundo anuncio de 21 porque exige que Manson siga activo. La consulta puede quedarse sin cartel.
+
+Pendiente de aprobación funcional. Probar una baja por edición y referencia exacta con fuente oficial persistente, independiente de las noticias rotatorias. Debe prevalecer sobre la caché y los anuncios antiguos, conservar favoritos, identificar la cancelación en la agenda y admitir una reincorporación posterior confirmada. Una ausencia aislada no debe retirar artistas. No se ha corregido ni publicado el comportamiento.
+
 ### Bandas · segunda revisión de identidades · 28 de diciembre de 2026
 
 [Auditoría y comprobantes](AUDITORIA_BANDAS_20261228.md). Resueltos otros 44 grupos mediante 55 referencias. Quedan nueve grupos abiertos y 158 referencias sin vincular que no equivalen a duplicados. Hay 767 identidades y 925 fichas visibles. Sin cambios en las 1.176 apariciones. Se verificaron 91 favoritos simulados y se actualizó el Instagram de FEUERSCHWANZ. Pendiente prioritario para el catálogo de Copenhell: confirmar la retirada de Marilyn Manson en la próxima actualización. El organizador trasladó su concierto fuera del festival. No se han ejecutado monitores ni publicado cambios.
