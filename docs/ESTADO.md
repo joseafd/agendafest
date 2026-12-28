@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Diagnóstico y propuesta de consolidación · 28 de diciembre de 2026
+
+Se ha actualizado la [hoja de ruta](HOJA_DE_RUTA.md) con la prueba móvil propuesta, la revisión de identidades, el cierre progresivo de Studio y los criterios visuales para la beta. La reconstrucción local de Explorar bandas arroja 65 grupos candidatos a revisión, 57 con referencias de Copenhell o Wacken. No se han modificado datos ni código. Pendiente comprobar la versión publicada en dispositivos físicos, empezando por el recorrido de Karmøygeddon en iPhone. No se ha iniciado otro bloque de implementación.
+
 ### Publicación en producción · 28 de diciembre de 2026
 
 - [PR 25](https://github.com/joseafd/agendafest/pull/25) fusionada en main con autorización de publicación. Los 18 commits de develop hasta 12dec024 están incluidos en cec8a54b. [Verificar AgendaFest](https://github.com/joseafd/agendafest/actions/runs/52278265637), [auditoría y despliegue](https://github.com/joseafd/agendafest/actions/runs/52278546447) y [Pages](https://github.com/joseafd/agendafest/actions/runs/52278786156) correctos. Quedan publicados los avances de los bloques anteriores, incluidos Karmøygeddon, Line Up, Horarios y los controles de favoritos. Studio sigue siendo local.
