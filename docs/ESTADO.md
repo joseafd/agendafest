@@ -6,6 +6,24 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (28 de diciembre de 2026)
 
+### Horarios en móvil · 28 de diciembre de 2026
+
+En desarrollo, Cronología deja de estirar las filas según el número de escenarios. Cada fila ocupa 150 px en vertical en móvil y 142 px en horizontal desde 640 px de ancho y hasta 540 px de alto. En ese formato se agrupan título, controles y días en una línea. Se conservan las fotos y la escala de minutos. Pasaron las tres pruebas de StagesView. El navegador no pudo abrir el servidor local. Pendiente comprobar visualmente en iPhone con Karmøygeddon, incluyendo nombres largos, solapes y búsqueda al girar. Sin publicar.
+
+### Prueba de Horarios y Calendario · 28 de diciembre de 2026
+
+Producción `c722d4f`, Karmøygeddon 2027, navegador de escritorio con ventana simulada de 440 × 956 y 956 × 440. En Line Up, seguir a Sylosis dejó la actuación sin marcar. Al añadir Sylosis y Fury, cancelar, sustituir y mantener ambas dieron el resultado previsto. Cronología, Lista y Mi agenda indicaron 5 minutos de solape. Tras recargar persistieron ambas actuaciones y el favorito. Se revirtieron las selecciones de prueba. El .ics descargado desde Filtros contiene los dos conciertos del 29 de abril a las 22:05 y 23:05 de Oslo con sendos avisos de 15 minutos.
+
+- Prioridad alta de diseño. En horizontal la escala y las barras superiores ocupan unos 282 de 440 px. Solo se ve parte del primer escenario. En vertical la cronología deja mucho espacio vacío en las tarjetas. Filtros y la descarga son accesibles en ambas orientaciones.
+- Prioridad media. El diálogo de solapes conserva el fondo oscuro y el botón rojo de sustitución. La descarga de Calendario queda dentro de Filtros.
+- Pendiente en iPhone 17 Pro Max físico con versión de iOS por registrar. Confirmar importación y aviso con pantalla bloqueada, comprobar giro en Safari, reapertura sin conexión y actualización. El generador local exportó correctamente Blood Fire Death del 29 a las 23:40 al 30 a las 00:55 de Oslo. Falta comprobar su importación en iOS. Web Push sigue sin activar.
+
+### Calendario publicado y Web Push en preparación · 28 de diciembre de 2026
+
+[PR 28](https://github.com/joseafd/agendafest/pull/28) fusionada y desplegada. Comprobada la descarga .ics en producción con Sublime Eyes en Karmøygeddon, retirando después la selección temporal. Pendiente comprobar la importación, la alarma y la entrega en el iPhone real.
+
+[Web Push](../push/README.md) preparado como prototipo desactivado. Cliente, recepción en segundo plano, programa validado, cola y simulación de 5.000 avisos. Hay pruebas de consentimiento, reprogramación, revocación y caducidad. Pendientes decidir alojamiento, auditar e instalar el transporte, conectar la actualización del programa y probar con dispositivos reales. No se han creado servicios, claves ni suscripciones reales.
+
 ### Publicación móvil y avisos · 28 de diciembre de 2026
 
 [PR 27](https://github.com/joseafd/agendafest/pull/27) publicada en main (e8faef8). Tras la propagación se verificaron en agendafest.app el filtro y la ausencia del plano erróneo de Karmøygeddon, y en Graspop el aviso de horarios pendientes y los filtros de Line Up. Pendiente la comprobación en el teléfono del usuario.
