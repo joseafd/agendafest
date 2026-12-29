@@ -396,17 +396,13 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Airos es una banda de metal emergente en España que busca establecer su lugar en el panorama musical a través de una propuesta que integra energía y elementos técnicos del metal moderno. Con una base instrumental sólida, el grupo se enfoca en la creación de temas que permitan la expresión creativa y una conexión directa con su audiencia. Aunque se encuentran en etapas de crecimiento y consolidación, la banda trabaja en la búsqueda de una identidad sonora clara, participando en la escena local y preparándose para expandir su alcance con composiciones enfocadas en el futuro del metal español.",
+        "description": "AiroS es una banda de heavy metal clásico de Los Boliches, en Fuengirola. Abrió la primera jornada de Sun & Thunder en agosto de 2026.",
         "country": "España",
-        "genre": "Metal",
+        "genre": "Heavy metal",
         "imageUrl": "https://i.scdn.co/image/ab67616d0000b273577423cdfda786f123916edd",
-        "officialWebsite": "https://www.aerosmith.com/",
         "spotifyUrl": "https://open.spotify.com/artist/4JmrIBVyBA1LRI6gzB3AiF",
         "youtubeUrl": "https://www.youtube.com/watch?v=coYbOnURI9Y",
-        "instagramUrl": "https://www.instagram.com/aerosmith/",
-        "facebookUrl": "https://www.facebook.com/airosband",
-        "tiktokUrl": "https://www.tiktok.com/@aerosmith",
-        "xUrl": "https://x.com/Aerosmith"
+        "facebookUrl": "https://www.facebook.com/airosband"
       },
       "locked": []
     },
@@ -987,17 +983,16 @@
       "id": "af-06c69040c84b69fd1de7",
       "name": "ARSON TIDES",
       "scheduled": [
-        "[\"legacy\",\"138GsDz0pX5leXnKi7ay7G\",\"arson tides\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-02-DesertStage-arsontides-0\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Grupo de metalcore progresivo de Vigo. Su primer EP, Child of the Tide, combina pasajes melódicos con la contundencia del metal moderno.",
         "country": "España",
         "genre": "Metalcore",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517408e3b7d4e3bb04423a5ed2cd",
-        "spotifyUrl": "https://open.spotify.com/artist/138GsDz0pX5leXnKi7ay7G",
+        "spotifyUrl": "https://open.spotify.com/artist/2GAcEBx935DtTsJc2q7z0S",
         "youtubeUrl": "https://www.youtube.com/watch?v=x8Ku8xs3LJA&list=RDEMx9F7gSD6CPp5z3JPCDu3FA&start_radio=1",
-        "instagramUrl": "https://www.instagram.com/tides._/"
+        "instagramUrl": "https://www.instagram.com/arsontides/"
       },
       "locked": []
     },
@@ -2773,7 +2768,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Conservative Military Image es una banda que ha generado gran interés en la escena hardcore y Oi! por su enfoque particular y su estética distintiva. Con un sonido que rinde homenaje a las raíces del Oi! clásico pero con una actitud moderna y una ejecución precisa, el grupo ha logrado destacar rápidamente. Sus letras son directas, provocativas y con una carga identitaria fuerte que ha conectado con diversos públicos underground. A pesar de las controversias que rodean su estética, su propuesta musical es sólida y se ha convertido en un nombre recurrente en eventos de hardcore y escenas vinculadas al…",
+        "description": "Conservative Military Image es una banda estadounidense de hardcore y Oi! vinculada a Chicago y Boston. Entre sus grabaciones figuran No Squares in Our Circle y «Americans in Dark Glasses».",
         "country": "Estados Unidos",
         "genre": "Oi!, Hardcore",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebde65184ceebb87fc8dad2b88",
@@ -2789,7 +2784,7 @@
       "id": "af-a111865d164d5c3e4046",
       "name": "CONVERGE",
       "scheduled": [
-        "[\"legacy\",\"7kHzfxMLtVHHb523s43rY1\",\"converge\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-04-ChaosStage-converge-19\"]"
       ],
       "sources": [
         {
@@ -3055,18 +3050,17 @@
       "id": "af-04cc25c4136ee295580d",
       "name": "CROWDED",
       "scheduled": [
-        "[\"legacy\",\"7ohlPA8dRBtCf92zaZCaaB\",\"crowded\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-01-ChaosStage-crowded-1\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Crowded es una banda española de metal alternativo y grunge. Formada por músicos con una amplia experiencia, su sonido se caracteriza por guitarras potentes con mucha distorsión, ritmos densos y voces melódicas y expresivas influenciadas por el rock de los 90.",
+        "description": "Crowded es una banda de metal de A Coruña. Entre sus trabajos figuran los EP Underdogs y Kindred Spirits.",
         "country": "España",
         "genre": "Metal alternativo",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517444cb4815148bd49c0a600b89",
-        "spotifyUrl": "https://open.spotify.com/artist/7ohlPA8dRBtCf92zaZCaaB",
+        "spotifyUrl": "https://open.spotify.com/artist/29SpS8ITZeNeV1DgOk4gYe",
         "youtubeUrl": "https://www.youtube.com/watch?v=5LrDrFgDyl4",
-        "instagramUrl": "https://www.instagram.com/crowdedhousehq/",
-        "facebookUrl": "https://www.facebook.com/crowdedhouse"
+        "instagramUrl": "https://www.instagram.com/crowded_coruna/",
+        "officialWebsite": "https://www.crowdedoficial.com/"
       },
       "locked": []
     },
@@ -3208,15 +3202,15 @@
       "id": "af-642c9c17741bdcf971af",
       "name": "Dakidarria",
       "scheduled": [
-        "[\"legacy\",\"1kV3YKCDm2VjMKABjQQDQn\",\"dakidarria\"]"
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-24-Vendaval-dakidarria-2\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Dakidarria es un grupo gallego de folk-rock fundado en 1993 en Lugo. Fusionan el rock con la música tradicional gallega, incorporando gaita y zanfona, creando un sonido único que les ha llevado a ser una de las bandas más reconocidas de la escena gallega.",
+        "description": "Dakidarría es una banda gallega que mezcla ska, punk rock y reggae. Entre sus discos figuran Fragasaurus Rex y El futuro nunca existió.",
         "country": "España",
-        "genre": "Folk rock",
+        "genre": "Ska punk",
         "officialWebsite": "https://dakidarria.gal/",
-        "spotifyUrl": "https://open.spotify.com/artist/1kV3YKCDm2VjMKABjQQDQn",
+        "spotifyUrl": "https://open.spotify.com/artist/2t4UlDofSDxweW751EVw9d",
         "youtubeUrl": "https://www.youtube.com/watch?v=rCqFqCZwKnQ",
         "instagramUrl": "https://www.instagram.com/dakidarria/",
         "facebookUrl": "https://www.facebook.com/Dakidarria",
@@ -3557,16 +3551,16 @@
       "id": "af-71deaa33052c6481d315",
       "name": "DEBLER",
       "scheduled": [
-        "[\"legacy\",\"0q62AwUaXIWWFrQEP7LzLF\",\"debler\"]"
+        "[\"act\",\"sun-thunder-fest-2026\",\"2026-08-27-SunStage-debler-1\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Debler es una banda española de metal sinfónico formada en Madrid, reconocida por su estética teatral y composiciones épicas. Influenciados por el power metal y la narrativa conceptual, han lanzado varios álbumes que exploran historias fantásticas y existenciales. Su estilo se caracteriza por una potente base instrumental combinada con arreglos orquestales complejos, lo que les ha permitido destacar en el panorama del metal nacional. Con una base de seguidores fiel, la banda continúa evolucionando su sonido, manteniendo la intensidad y la grandilocuencia que los define en cada una de sus producciones discográficas y actuaciones.",
+        "description": "Débler es el nombre con el que se anunció en Sun & Thunder 2026 a Débler Eternia. La formación madrileña de metal sinfónico adoptó este último nombre a finales de 2021, con Rubén Kelsen y Nelson Valenzuela al frente.",
         "country": "España",
         "genre": "Metal sinfónico",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb421d0efec82d028f448345f9",
-        "spotifyUrl": "https://open.spotify.com/artist/0q62AwUaXIWWFrQEP7LzLF",
-        "youtubeUrl": "https://www.youtube.com/watch?v=fxVXFpppDiA"
+        "spotifyUrl": "https://open.spotify.com/artist/0jZBqCceX0I9JTo0ZQJfL3",
+        "youtubeUrl": "https://www.youtube.com/watch?v=fxVXFpppDiA",
+        "officialWebsite": "https://www.debleroficial.com/"
       },
       "locked": []
     },
@@ -3574,21 +3568,10 @@
       "id": "af-537c1ef03c36092cd721",
       "name": "DEBLER SIDDHARTA",
       "scheduled": [
-        "[\"legacy\",\"0q62AwUaXIWWFrQEP7LzLF\",\"debler siddharta\"]"
+        "[\"act\",\"sun-thunder-fest-2026\",\"2026-08-27-SunStage-deblersiddharta-15\"]"
       ],
       "sources": [],
-      "fields": {
-        "description": "Debler Siddharta es una banda española de metal sinfónico que destaca por su capacidad para crear atmósferas épicas y melódicas. Con una trayectoria marcada por la constante evolución, el grupo ha logrado fusionar la grandiosidad de los arreglos orquestales con una base de metal moderno, logrando un sonido distintivo en la escena nacional. Sus letras y composiciones suelen estar influenciadas por conceptos fantásticos y emocionales, lo que los convierte en una propuesta atractiva para los seguidores del metal melódico. Con cada nuevo lanzamiento, la banda reafirma su compromiso con la calidad sonora y una puesta en escena cuidada.",
-        "country": "España",
-        "genre": "Metal sinfónico",
-        "logoUrl": "https://deblermusic.com/wp-content/uploads/2021/01/debler-logo.png",
-        "officialWebsite": "https://deblermusic.com/",
-        "spotifyUrl": "https://open.spotify.com/artist/0q62AwUaXIWWFrQEP7LzLF",
-        "youtubeUrl": "https://www.youtube.com/channel/UC1Y2U1c1ZzG1Q6k2Y1o_5kA",
-        "instagramUrl": "https://www.instagram.com/deblerofficial/",
-        "facebookUrl": "https://www.facebook.com/DeblerOfficial",
-        "xUrl": "https://x.com/DeblerOfficial"
-      },
+      "fields": {},
       "locked": []
     },
     {
@@ -3994,16 +3977,14 @@
       "id": "af-806c893e6f8809d42150",
       "name": "DJ Tralla",
       "scheduled": [
-        "[\"legacy\",\"5rChNZRJnV2MciNb9U6HyH\",\"dj tralla\"]"
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-24-Vendaval-djtralla-5\"]",
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-25-Vendaval-djtralla-6\"]"
       ],
       "sources": [],
       "fields": {
         "description": "DJ Tralla es un artista versátil que se mueve en el ámbito de la música festiva y los ritmos urbanos. Con una trayectoria enfocada en dinamizar festivales y eventos, sus sesiones se caracterizan por una selección musical que mezcla diversos estilos para lograr el máximo impacto en el público. Su capacidad para conectar con la audiencia mediante una energía constante lo ha llevado a formar parte de numerosos carteles de festivales de rock y música alternativa en España, donde su presencia asegura un ambiente de celebración continua durante toda la actuación.",
         "country": "España",
-        "genre": "Electrónica",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb8406c890d80515a1f8ee7702",
-        "spotifyUrl": "https://open.spotify.com/artist/5rChNZRJnV2MciNb9U6HyH",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Fi2YI5aeMv8"
+        "genre": "Electrónica"
       },
       "locked": []
     },
@@ -4131,15 +4112,14 @@
       "id": "af-f8fbcde249772b15769e",
       "name": "DOWN TO SUFFER",
       "scheduled": [
-        "[\"legacy\",\"0LyfQWJT6nXafLPZqxe9Of\",\"down to suffer\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-04-DesertStage-downtosuffer-1\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Banda cántabra de metalcore y deathcore surgida en 2023. En 2026 presentó el EP Eclipse.",
         "country": "España",
         "genre": "Metalcore",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a",
-        "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
+        "spotifyUrl": "https://open.spotify.com/artist/6B6vcNzJuQKR1BeyYtNrY8",
         "youtubeUrl": "https://www.youtube.com/watch?v=7Uk_uG26VT4"
       },
       "locked": []
@@ -4410,16 +4390,15 @@
       "id": "af-ed282c79b4d234c56174",
       "name": "ELDER",
       "scheduled": [
-        "[\"legacy\",\"0w8jfjckFjwtKLRkX9NT2K\",\"elder\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-28-AdrianRuginaStage-elder-1\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Elder es una banda estadounidense que ha evolucionado desde sus raíces en el stoner rock hacia un sonido altamente complejo y melódico de rock progresivo. Sus composiciones largas, llenas de capas atmosféricas y cambios dinámicos, han sido aclamadas por la crítica por su originalidad y profundidad emocional. Cada álbum representa un nuevo viaje sonoro, donde la banda explora fronteras entre la pesadez y la introspección. Con un talento técnico notable, se han ganado un lugar destacado en el circuito de festivales de rock y metal, siendo admirados por quienes buscan composiciones arriesgadas y memorables.",
         "country": "Estados Unidos",
         "genre": "Progresivo stoner rock",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eba6d6495208b7981f1f6a2e96",
         "officialWebsite": "https://beholdtheelder.com/",
-        "spotifyUrl": "https://open.spotify.com/artist/0w8jfjckFjwtKLRkX9NT2K",
+        "spotifyUrl": "https://open.spotify.com/artist/1687IqXRdWmbRshgn194tT",
         "youtubeUrl": "https://www.youtube.com/watch?v=5V_mS62f9_s",
         "instagramUrl": "https://www.instagram.com/elderband/",
         "facebookUrl": "https://www.facebook.com/elderofficial",
@@ -4848,16 +4827,14 @@
       "id": "af-cd82dd4e84978e12f099",
       "name": "EVARISTO",
       "scheduled": [
-        "[\"legacy\",\"3vHlZN6pTa2zOl2eVxiEdJ\",\"evaristo\"]"
+        "[\"act\",\"aupa-lumbreiras-the-return-2026\",\"2026-08-14-EscenarioPrincipalRober-evaristo-9\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Evaristo Páramos es un referente ineludible del punk rock en castellano. Como vocalista de La Polla Records, formó parte de la banda más influyente del punk estatal, definiendo la actitud y el mensaje de toda una generación con sus letras satíricas, provocadoras y siempre críticas con el poder. A lo largo de su carrera ha militado en otros proyectos como Gatillazo, manteniendo intacta su capacidad de análisis social a través del humor ácido y una energía inagotable sobre el escenario. Es una figura histórica cuya trayectoria ha dejado una marca indeleble en la cultura musical de España.",
         "country": "España",
         "genre": "Punk rock",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb57349372c44b7991f382f237",
-        "officialWebsite": "http://www.lapollarecords.net/",
-        "spotifyUrl": "https://open.spotify.com/artist/3vHlZN6pTa2zOl2eVxiEdJ",
+        "officialWebsite": "https://www.evaristoparamos.com/",
         "youtubeUrl": "https://www.youtube.com/watch?v=wl5Y6Kt68vo",
         "facebookUrl": "https://www.facebook.com/EvaristoParamosOficial/"
       },
@@ -4911,15 +4888,13 @@
       "id": "af-a2e7ef7a5922ab2f606e",
       "name": "EVO",
       "scheduled": [
-        "[\"legacy\",\"3n3jrBZETHY0ONCdKzbYeY\",\"evo\"]"
+        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-06-NewRock-evo-9\"]"
       ],
       "sources": [],
       "fields": {
         "description": "EVO es una banda de heavy metal originaria de España.",
         "country": "España",
         "genre": "Heavy metal",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d5d8417f6ba6e61e4444304b",
-        "spotifyUrl": "https://open.spotify.com/artist/3n3jrBZETHY0ONCdKzbYeY",
         "youtubeUrl": "https://www.youtube.com/watch?v=IMqsA0G2uoI",
         "instagramUrl": "https://www.instagram.com/evoband/"
       },
@@ -5679,7 +5654,7 @@
       "id": "af-c2a083e806d10733305d",
       "name": "GRAVE",
       "scheduled": [
-        "[\"legacy\",\"4tLl5v2G90scM0pW6hvPU5\",\"grave\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-28-AndreiCalmucStage-grave-16\"]"
       ],
       "sources": [],
       "fields": {
@@ -5688,7 +5663,7 @@
         "genre": "Death metal",
         "logoUrl": "https://www.grave.se/wp-content/uploads/2020/02/Grave_Logo_White.png",
         "officialWebsite": "https://www.grave.se/",
-        "spotifyUrl": "https://open.spotify.com/artist/4tLl5v2G90scM0pW6hvPU5",
+        "spotifyUrl": "https://open.spotify.com/artist/28imYdYhi5ieRXvgYwiIdi",
         "youtubeUrl": "https://www.youtube.com/watch?v=_nzVxcC07lk",
         "instagramUrl": "https://www.instagram.com/graveofficial/",
         "facebookUrl": "https://www.facebook.com/GraveOfficial"
@@ -5942,11 +5917,10 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Hackneyed es una banda alemana de death metal que llamó la atención desde muy joven por su asombrosa técnica y madurez musical. Fundados en 2007, sus miembros sorprendieron a la escena extrema por su habilidad para ejecutar composiciones complejas de death metal puro a una edad temprana. Con un sonido cargado de riffs pesados y una energía desbordante, han logrado mantenerse vigentes mediante lanzamientos que exploran la brutalidad y la precisión técnica. Su capacidad para ejecutar death metal de alta calidad los ha llevado a compartir escenario con las bandas más grandes del estilo en todo el continente.",
+        "description": "Hackneyed es una banda alemana de death metal formada en 2006 en Abtsgmünd. Tras su separación en 2016, los músicos volvieron a los escenarios en 2026 para celebrar los veinte años del grupo.",
         "country": "Alemania",
         "genre": "Death metal",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf40ab32b42ab6c3af2eae423",
-        "officialWebsite": "http://www.hackneyed.de/",
         "spotifyUrl": "https://open.spotify.com/artist/6Vp7LKfnmi4ONEUww3IjCj",
         "youtubeUrl": "https://www.youtube.com/watch?v=vVnK2_3H5QY",
         "instagramUrl": "https://www.instagram.com/hackneyed_official/",
@@ -6040,7 +6014,7 @@
         "country": "España",
         "genre": "Metal alternativo",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb7e1b69bc4f40b05b6a7052cd",
-        "officialWebsite": "http://www.hamlet1.com/",
+        "officialWebsite": "https://www.hamlet1.com/",
         "spotifyUrl": "https://open.spotify.com/artist/5bTh3KLGlKlcloVl318t1h",
         "youtubeUrl": "https://www.youtube.com/@hamletband",
         "instagramUrl": "https://www.instagram.com/hamletbanda/",
@@ -7186,15 +7160,13 @@
       "id": "af-f082267187372fe9ad6a",
       "name": "JORDI WILD DJ SET",
       "scheduled": [
-        "[\"legacy\",\"0LyfQWJT6nXafLPZqxe9Of\",\"jordi wild dj set\"]"
+        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-07-NewRock-jordiwilddjset-13\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Jordi Wild DJ Set es el proyecto de música de baile y rock presentado por el conocido creador de contenido digital, podcaster y youtuber español Jordi Wild. Sus sesiones combinan el rock, metal y punk clásicos con mezclas de música electrónica de alta energía.",
         "country": "España",
         "genre": "Dj set",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a",
-        "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
         "youtubeUrl": "https://www.youtube.com/watch?v=bV0FxNR0yhQ"
       },
       "locked": []
@@ -7278,7 +7250,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Kamikazes es una banda de rock madrileña que ha irrumpido con fuerza en la escena nacional gracias a un estilo auténtico y directo. Su música se caracteriza por letras que reflejan vivencias urbanas, sentimientos y realidades cotidianas con una narrativa honesta. Con una instrumentación clásica de rock pero con una energía renovada, han logrado captar la atención de una audiencia joven y veterana por igual. Tras sus primeros trabajos y una constante presencia en directos, se han posicionado como una de las bandas emergentes más sólidas del rock español, destacando por su actitud sincera y su capacidad para crear himnos…",
+        "description": "Kamikazes es una banda de punk rock de Carabanchel, Madrid. En 2026 presentó Nuestro hogar, el disco que da nombre a su gira de 2026 y 2027.",
         "country": "España",
         "genre": "Rock",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb67d4191576612b57207c624e",
@@ -8301,19 +8273,18 @@
       "id": "af-bae75ed7e322be9dfb3d",
       "name": "MACHUKHA",
       "scheduled": [
-        "[\"legacy\",\"4rjc9hgUiWB2XppHcUoirz\",\"machukha\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-30-AndreiCalmucStage-machukha-1\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Machukha es una banda de hardcore ucraniano que utiliza su música como un vehículo para la expresión política y social. Su sonido se caracteriza por ser directo, feroz y honesto, representando la cruda realidad de su entorno. A través de sus canciones, transmiten mensajes de resistencia y resiliencia, consolidándose como una parte importante de la escena hardcore europea. Con un enfoque minimalista pero increíblemente intenso, logran una conexión visceral con su público, especialmente en sus actuaciones en directo, donde la pasión y la rabia contenida se transforman en una experiencia liberadora para todos sus seguidores del género.",
-        "country": "Ucrania",
+        "description": "Machukha es una banda afincada en Berlín. Su vocalista, Natalya, canta en ucraniano. Entre sus temas se encuentran «Severing» y «Trymatys’».",
+        "country": "Alemania",
         "genre": "Hardcore",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebd32c37833480e991bc5adf77",
-        "spotifyUrl": "https://open.spotify.com/artist/4rjc9hgUiWB2XppHcUoirz",
+        "spotifyUrl": "https://open.spotify.com/artist/14kfYYo03xytOW74JC9jgO",
         "youtubeUrl": "https://www.youtube.com/channel/UC-K-7Lp7E78-q7L-LzWqVjg",
         "instagramUrl": "https://www.instagram.com/machukha_hc/",
         "facebookUrl": "https://www.facebook.com/machukha",
-        "tiktokUrl": "https://www.tiktok.com/@machakaunique"
+        "officialWebsite": "https://www.machukha.com/"
       },
       "locked": []
     },
@@ -8486,7 +8457,7 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Mamá Ladilla es una banda de punk rock española formada en 1994, reconocida por su uso intensivo del humor absurdo, la ironía y juegos de palabras en sus letras. Su líder, Juan Abarca, es una figura central que ha dotado al grupo de un sello personal inconfundible. Musicalmente, se mueven en un punk rock rápido y bien ejecutado, a menudo con estructuras complejas que contrastan con la aparente simplicidad de su temática. A través de numerosas publicaciones, han forjado una carrera de culto, convirtiéndose en un referente necesario para entender la vertiente más gamberra y satírica del punk rock en…",
+        "description": "Mamá Ladilla nació en 1994 cuando Juan Abarca reunió a Llors Merino y Ferro para dar forma a sus canciones. El trío de punk rock grabó en directo su primera maqueta, Directamente a la basura, ese mismo año.",
         "country": "España",
         "genre": "Punk rock",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebec09861e4f4e267a708a7d8c",
@@ -9016,7 +8987,7 @@
         }
       ],
       "fields": {
-        "description": "Monolord es un trío sueco que ha redefinido el sonido del stoner doom con composiciones que se caracterizan por una pesadez asfixiante y un uso maestro del fuzz. Sus álbumes como Empress Rising son pilares del género contemporáneo. Con un sonido que se siente como un muro de sonido constante, logran crear atmósferas hipnóticas que atrapan al oyente. Su éxito radica en la simplicidad de sus estructuras, elevadas a una potencia épica. Se han convertido en favoritos de la escena internacional gracias a una propuesta que es a la vez catártica, masiva y profundamente inmersiva para los amantes del metal…",
+        "description": "Monolord es un grupo sueco de doom metal de Gotemburgo. El sonido de la banda combina los riffs lentos y graves del doom con la distorsión del stoner, el sludge y el rock psicodélico.",
         "country": "Suecia",
         "genre": "Stoner doom",
         "imageUrl": "https://monolord.com/images/promo.jpg",
@@ -9361,9 +9332,9 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Nefarious es una formación española dedicada al death metal, caracterizada por un sonido técnico, oscuro y agresivo. Su propuesta se centra en la precisión instrumental y en la creación de una atmósfera opresiva que define las convenciones del metal extremo. La banda trabaja constantemente en el desarrollo de estructuras musicales complejas, buscando ofrecer una experiencia auditiva intensa que satisfaga a los seguidores más exigentes del género. Como parte del panorama underground español, mantienen una dedicación constante a la producción discográfica y a la búsqueda de espacios para presentar su música en vivo con toda la fuerza característica del death metal.",
-        "country": "España",
-        "genre": "Death metal",
+        "description": "Nefarious es una banda estadounidense de thrash metal con músicos que han pasado por Exodus, Heathen y Death Angel. Abrió la última jornada de Sun & Thunder en 2026.",
+        "country": "Estados Unidos",
+        "genre": "Thrash metal",
         "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734e25e47ca30055c4772ae0e2",
         "spotifyUrl": "https://open.spotify.com/artist/3otScukor0reR9n4l6ZYwO",
         "youtubeUrl": "https://www.youtube.com/watch?v=txwrLGAL7Sg",
@@ -9431,11 +9402,11 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Nevermore fue una banda estadounidense de metal progresivo técnico, liderada por la poderosa y distintiva voz de Warrel Dane. Su música destacaba por la fusión de riffs intrincados y agresivos con melodías melancólicas y letras profundas. A lo largo de su carrera, se convirtieron en un referente absoluto del género, creando discos que desafiaban las estructuras convencionales y mostraban una maestría instrumental técnica excepcional. Aunque el grupo se disolvió, su legado perdura como una de las propuestas más originales y emocionalmente intensas que ha dado el metal, influyendo profundamente en el desarrollo del metal progresivo contemporáneo.",
+        "description": "Nevermore es una banda estadounidense de metal progresivo. Tras la etapa con Warrel Dane al frente, el grupo regresó a los escenarios en 2026 y anunció una gira para 2027.",
         "country": "Estados Unidos",
         "genre": "Metal progresivo",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb49a84a14847a6ddb4c3e8494",
-        "officialWebsite": "http://www.nevermore.tv",
+        "officialWebsite": "https://nevermoreofficial.com/",
         "spotifyUrl": "https://open.spotify.com/artist/1wUArE0NhHB8M1bU2WSplY",
         "youtubeUrl": "https://www.youtube.com/watch?v=hZsgcolHOcc",
         "facebookUrl": "https://www.facebook.com/nevermorefans",
@@ -10069,18 +10040,15 @@
       "id": "af-a4392946557e72faa2e1",
       "name": "PEDRÁ",
       "scheduled": [
-        "[\"legacy\",\"3bgsNtcf5d5h9jbQbohfBK\",\"pedrá\"]"
+        "[\"act\",\"aupa-lumbreiras-the-return-2026\",\"2026-08-13-EscenarioPrincipalBoni-pedr-17\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Pedrá es una banda reconocida por realizar uno de los tributos más fieles y respetados a la trayectoria de Extremoduro. Con una puesta en escena cuidada y una calidad técnica notable, logran recrear la atmósfera y la intensidad de los directos de la legendaria banda de Robe Iniesta. Su labor ha sido muy bien valorada por los seguidores del rock estatal, convirtiéndose en una opción habitual en los carteles de festivales para celebrar la música que marcó a varias generaciones. Su compromiso es ofrecer un homenaje honesto y potente a una de las bandas más importantes del rock español.",
         "country": "España",
         "genre": "Rock",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb12434039f9760438626cf90b",
-        "officialWebsite": "http://www.extremoduro.com",
-        "spotifyUrl": "https://open.spotify.com/artist/3bgsNtcf5d5h9jbQbohfBK",
-        "facebookUrl": "https://www.facebook.com/pedratributo/",
-        "xUrl": "https://x.com/_extremoduro"
+        "officialWebsite": "https://www.pedratributoextremoduro.com/",
+        "facebookUrl": "https://www.facebook.com/pedratributo/"
       },
       "locked": []
     },
@@ -10797,7 +10765,7 @@
         "country": "España",
         "genre": "Rock",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebadd73c05c888e31901606816",
-        "officialWebsite": "http://www.ruxeruxe.com/",
+        "officialWebsite": "https://www.ruxeruxe.com/",
         "spotifyUrl": "https://open.spotify.com/artist/1YFrhov5H4KBd13rWQvzpe",
         "youtubeUrl": "https://www.youtube.com/watch?v=Q5epRujyhr0",
         "instagramUrl": "https://www.instagram.com/ruxeruxe/",
@@ -11198,7 +11166,7 @@
         "country": "Portugal",
         "genre": "Grindcore",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb59548e81e9d46997cb6ae18a",
-        "officialWebsite": "http://www.serrabulho.com/",
+        "officialWebsite": "https://linktr.ee/serrabulho",
         "spotifyUrl": "https://open.spotify.com/artist/2XwCbmJZsAqFKYbP71vs5J",
         "youtubeUrl": "https://www.youtube.com/watch?v=B_worevquyM",
         "instagramUrl": "https://www.instagram.com/serrabulho/",
@@ -11212,15 +11180,12 @@
       "id": "af-fd8158eaae689aa9798c",
       "name": "SESIÓN DJ",
       "scheduled": [
-        "[\"legacy\",\"3bxfcfxKQ7rbS93s7jZhiw\",\"sesión dj\"]"
+        "[\"act\",\"sun-thunder-fest-2026\",\"2026-08-29-SunStage-sesindj-5\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Una Sesión DJ es una actuación en vivo donde un disc jockey selecciona y mezcla diversas pistas musicales para crear un flujo continuo de sonido diseñado para el entretenimiento y el baile. En el contexto de un festival de metal, estas sesiones suelen enfocarse en temas clásicos del rock y el heavy metal, o en géneros relacionados como la electrónica industrial, buscando mantener la energía del público entre las actuaciones de las bandas principales. Es un elemento dinámico que complementa la experiencia del festival, aportando versatilidad sonora y permitiendo disfrutar de una amplia variedad de éxitos musicales.",
-        "genre": "Electrónica",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebe4d3560f0a302a31fc5cdaf2",
-        "spotifyUrl": "https://open.spotify.com/artist/3bxfcfxKQ7rbS93s7jZhiw",
-        "youtubeUrl": "https://www.youtube.com/watch?v=4QpeXNLhFKk"
+        "genre": "Electrónica"
       },
       "locked": []
     },
@@ -11335,19 +11300,17 @@
       "id": "af-e364201489e1605da875",
       "name": "SIDDHARTA",
       "scheduled": [
-        "[\"legacy\",\"2aqFBHOpM9uIgBpUsdq09x\",\"siddharta\"]"
+        "[\"act\",\"sun-thunder-fest-2026\",\"2026-08-27-SunStage-siddharta-0\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Siddharta es una banda española de rock alternativo que ha logrado consolidarse en la escena musical independiente gracias a su sonido distintivo y composiciones melódicas profundas. A lo largo de su trayectoria, el grupo ha explorado diversas texturas sonoras, manteniendo siempre una esencia emocional que conecta con su audiencia. Con una propuesta honesta y una puesta en escena cuidada, la formación se ha ganado un lugar respetable en festivales y salas de conciertos, destacando por su capacidad para combinar fuerza instrumental con letras que exploran temas universales de la experiencia humana.",
+        "description": "Siddharta es una banda de rock melódico de Málaga formada en 2006. En 2026 regresó al recinto de Marenostrum Fuengirola para actuar en Sun & Thunder.",
         "country": "España",
         "genre": "Rock",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb3e02142de6da5cf8c30637be",
-        "spotifyUrl": "https://open.spotify.com/artist/2aqFBHOpM9uIgBpUsdq09x",
-        "instagramUrl": "https://www.instagram.com/iamsiddhartha/",
-        "facebookUrl": "https://www.facebook.com/siddharthamusica",
-        "tiktokUrl": "https://www.tiktok.com/@siddhartha_oficial",
-        "xUrl": "https://x.com/iamsiddhartha"
+        "spotifyUrl": "https://open.spotify.com/artist/3cKwcxoMODQSeM1rvqYEmB",
+        "instagramUrl": "https://www.instagram.com/siddhartaoficial/",
+        "facebookUrl": "https://www.facebook.com/people/Siddharta-Rock-Espa%C3%B1ol/61563100168662/",
+        "officialWebsite": "https://siddhartaoficial.com/"
       },
       "locked": []
     },
@@ -11772,11 +11735,11 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Sovengar es una banda española de folk metal, formada en Murcia, que se inspira profundamente en la mitología nórdica y las leyendas vikingas. Su propuesta musical combina el heavy metal con elementos del folclore y melodías épicas, transportando a su audiencia a campos de batalla épicos. Destacan por su estética, que incluye vestimentas tradicionales y una puesta en escena temática que refuerza su narrativa histórica. Son conocidos por su compromiso con el género, ofreciendo actuaciones en vivo llenas de fuerza que los han consolidado como un grupo referente en el folk metal nacional, manteniendo vivo el espíritu de la épica.",
+        "description": "Sovengar es una banda española de viking metal fundada en 2013. En 2023 publicó Drinks and Dragons, álbum al que pertenecen «Return to Battle» y «Drakkar’s Party».",
         "country": "España",
-        "genre": "Folk metal",
+        "genre": "Viking metal",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb16f5d59fcaa49df82ffcd2cd",
-        "officialWebsite": "http://sovengar.com/",
+        "officialWebsite": "https://www.sovengar.es/",
         "spotifyUrl": "https://open.spotify.com/artist/4oNNjwTRGvOmrGCkS9N94L",
         "youtubeUrl": "https://www.youtube.com/channel/UC9kL-x4T1m7D6a8v8y9x4zQ",
         "instagramUrl": "https://www.instagram.com/sovengar_official/",
@@ -12127,20 +12090,13 @@
       "id": "af-7e12ac03b016f5bf2166",
       "name": "SVENTEVITH",
       "scheduled": [
-        "[\"legacy\",\"5TQaBSTOSypp7S4jfSnN3F\",\"sventevith\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-31-AndreiCalmucStage-sventevith-17\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Sventevith es una banda rumana de black metal que se sumerge en las profundidades de la oscuridad y la mitología oscura. Su estilo se mantiene fiel a la esencia cruda y atmosférica del black metal tradicional, incorporando elementos folclóricos que evocan el misticismo del pasado. La agrupación se enfoca en crear una experiencia ritualística, donde tanto la instrumentación como la voz juegan un papel vital para construir una atmósfera opresiva y envolvente. Aunque operan desde la escena underground, su compromiso con el género los ha convertido en un nombre respetado por quienes buscan los sonidos más auténticos y sombríos de…",
-        "country": "Rumanía",
-        "genre": "Black metal",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb96c808dccf385766304f0400",
-        "officialWebsite": "http://www.cocoon.net/svenvath",
-        "spotifyUrl": "https://open.spotify.com/artist/5TQaBSTOSypp7S4jfSnN3F",
-        "youtubeUrl": "https://www.youtube.com/watch?v=s9f9g7e8u8i",
-        "instagramUrl": "https://www.instagram.com/sventevith_band/",
-        "facebookUrl": "https://www.facebook.com/Sventevith-100650942547167/",
-        "xUrl": "https://x.com/svenvaeth"
+        "description": "Sventevith es el nombre de la colaboración de Nergal, vocalista de la banda polaca Behemoth, con los islandeses Misþyrming. En Rockstadt Extreme Fest 2026 interpretaron el álbum de debut de Behemoth, Sventevith (Storming Near the Baltic), publicado en 1995.",
+        "country": "Polonia / Islandia",
+        "genre": "Black metal"
       },
       "locked": []
     },
@@ -12310,9 +12266,9 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Tempest Saint es una banda española que se integra en la escena del metal con un enfoque técnico y una producción sonora actual. La banda se caracteriza por la búsqueda de un sonido equilibrado donde se fusionan pasajes melódicos con secciones rítmicas de gran peso. A través de su trabajo discográfico, exploran diversas texturas dentro del metal contemporáneo, manteniendo una estética cuidada y profesional. Aunque es un proyecto que sigue expandiendo su presencia, han logrado atraer el interés de los seguidores del metal nacional gracias a la calidad de sus composiciones y su determinación por consolidar una identidad musical propia…",
-        "country": "España",
-        "genre": "Metal",
+        "description": "Tempest Saint es una banda de heavy metal afincada en Londres. Se formó en 2023 y publicó su primer disco, Hyperbolized, en mayo de 2025. En agosto de 2026 actuó en Sun & Thunder, en Fuengirola.",
+        "country": "Reino Unido",
+        "genre": "Heavy metal",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb36abb7720a095d52fa12f7cd",
         "spotifyUrl": "https://open.spotify.com/artist/4vUj1PovpeszkhUUOY05MQ",
         "youtubeUrl": "https://www.youtube.com/watch?v=sngfX7cgjYU",
@@ -12854,7 +12810,7 @@
         "country": "Canadá",
         "genre": "Punk celta",
         "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebde9500892362fec349dc392d",
-        "officialWebsite": "http://therealmckenzies.com/",
+        "officialWebsite": "https://realmckenzies.com/",
         "spotifyUrl": "https://open.spotify.com/artist/1YczG6BNjM9XAnw64RqnXi",
         "youtubeUrl": "https://www.youtube.com/watch?v=C7l8EuFNuTM",
         "instagramUrl": "https://www.instagram.com/therealmckenzies/",
@@ -13254,7 +13210,7 @@
       "id": "af-0cd7030ebdef7c00cc11",
       "name": "TROOPER",
       "scheduled": [
-        "[\"legacy\",\"7mPU5YS06Msig34yoAHBHL\",\"trooper\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-30-AdrianRuginaStage-trooper-9\"]"
       ],
       "sources": [],
       "fields": {
@@ -13263,11 +13219,10 @@
         "genre": "Heavy metal",
         "imageUrl": "https://trooper.ro/images/band-photo.jpg",
         "officialWebsite": "https://trooper.ro/",
-        "spotifyUrl": "https://open.spotify.com/artist/7mPU5YS06Msig34yoAHBHL",
+        "spotifyUrl": "https://open.spotify.com/artist/3nQoVVNwutGfczOpMK7HTd",
         "youtubeUrl": "https://www.youtube.com/watch?v=Zt6aDMsT1r0",
         "instagramUrl": "https://www.instagram.com/trooper.romania/",
-        "facebookUrl": "https://www.facebook.com/TrooperRomania",
-        "xUrl": "https://x.com/Trooper_Salute"
+        "facebookUrl": "https://www.facebook.com/TrooperRomania"
       },
       "locked": []
     },

@@ -6,13 +6,62 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Auditoría de horarios y Spotify · 29 de diciembre de 2026
+
+Sustituye los recuentos anteriores. Se comprobaron fechas, duración, solapes de escenario e identificadores en las ocho ediciones programadas, contrastando incidencias con horarios publicados. No se verificó minuto a minuto cada concierto con su promotor. Las nuevas cargas a Excel rechazan intervalos vacíos o iguales y fechas inválidas o fuera del rango declarado. Comprobados los 70 bloqueos. Pruebas dirigidas (94 de la app y 10 del Excel) y compilación correctas. Pendiente de publicación.
+
+- [Sun & Thunder](https://metaldirecto.com/festivales/sun-and-thunder-2026-horarios-accesos-merchandising-y-toda-la-informacion/) queda en 18 actuaciones. Cuatro intervalos recuperados, once duplicados descartados con equivalencias para las selecciones anteriores. AMH figuraba en el cartel preliminar, sin hora en el programa final. Su fila queda descartada en la parrilla sin adjudicar su selección a otra banda. No se deducen finales de sesiones de DJ de las que solo se publica el inicio.
+- [Zurbarán](https://www.lamiradanegra.com/zurbaran-rock-burgos-publica-sus-horarios/) incorpora la bienvenida del 9 y sitúa los conciertos del 10 y 11 de julio en sus fechas reales, incluidas las [dos apariciones de Heavens Gate](https://metaljournal.net/heavens-gate-actuara-por-partida-doble-en-zurbaran-rock-burgos-2026/). Se recuperan diez actuaciones que quedaban fuera de rango. Total de las ocho ediciones, 387 actuaciones. El campo ID publicado conserva la referencia previa aunque la fecha que figura en la clave histórica sea distinta. Usar siempre el día de la actuación.
+- Revisadas 767 fichas, 409 sin enlace y 358 con Spotify. Se cotejó el nombre público por ID. 332 coincidencias normalizadas, 22 diferencias y cuatro respuestas iniciales sin título. La coincidencia textual solo sirve de cribado. Se revisaron además homónimos y 16 enlaces adicionales del Excel. Las fichas de A.A. Williams, Dogma y Converge prevalecen en el Excel conforme a los datos editoriales bloqueados. Se conservan las 767 identidades, 355 con Spotify tras la revisión.
+
+| Ficha | Perfil anterior | Resultado |
+| --- | --- | --- |
+| ARSON TIDES | [tides.](https://open.spotify.com/artist/138GsDz0pX5leXnKi7ay7G) | [Corregido](https://open.spotify.com/artist/2GAcEBx935DtTsJc2q7z0S) |
+| AVANCARGA | [Sin respuesta](https://open.spotify.com/artist/1EkBFM7NRuZLtbqOJfcU3o) | Sin reconfirmar, conservado |
+| Body Count Feat. Ice-T | [Body Count](https://open.spotify.com/artist/5KCph1z3jaSwhtwPzoYp6i) | Conservado |
+| CONVERGE | [Converge Band](https://open.spotify.com/artist/4Cz4HidFRpnL44uyFYomoe) | Conservado |
+| CROWDED | [Crowded House](https://open.spotify.com/artist/7ohlPA8dRBtCf92zaZCaaB) | [Corregido](https://open.spotify.com/artist/29SpS8ITZeNeV1DgOk4gYe) |
+| Dakidarria | [Sin respuesta](https://open.spotify.com/artist/1kV3YKCDm2VjMKABjQQDQn) | [Corregido](https://open.spotify.com/artist/2t4UlDofSDxweW751EVw9d) |
+| DEATH AND LEGACY | [Death & Legacy](https://open.spotify.com/artist/3HsJjtbbQkhb2pcdRXmZbk) | Conservado |
+| DEBLER | [Debler Eternia](https://open.spotify.com/artist/0jZBqCceX0I9JTo0ZQJfL3) | Conservado |
+| DECEPTION | [Deception (NOR)](https://open.spotify.com/artist/3oXBKKoJa7sXNBJJTVXWGL) | Conservado |
+| DHG | [Dødheimsgard](https://open.spotify.com/artist/4EzPNgGmh8l2xPoTEgivT8) | Conservado |
+| DJ Tralla | [DJ Tralalero Tralala](https://open.spotify.com/artist/5rChNZRJnV2MciNb9U6HyH) | Retirado sin sustituto acreditado |
+| EIVOR | [Eivør](https://open.spotify.com/artist/2dB4ya2W1Gvng8gjWSPu2H) | Conservado |
+| ELDER | [Elder Dayán Díaz](https://open.spotify.com/artist/0w8jfjckFjwtKLRkX9NT2K) | [Corregido](https://open.spotify.com/artist/1687IqXRdWmbRshgn194tT) |
+| Erik Grönwall | [GRÖNWALL](https://open.spotify.com/artist/5dg3YtsiR8ux6amJv9m9AG) | Conservado |
+| EUKZ | [El Último Ke Zierre](https://open.spotify.com/artist/0sT70rawlW3M0BbnKdxdJC) | Conservado |
+| GRAVE | [Gravel & Grace](https://open.spotify.com/artist/4tLl5v2G90scM0pW6hvPU5) | [Corregido](https://open.spotify.com/artist/28imYdYhi5ieRXvgYwiIdi) |
+| JOSETXU PIPERRAK | [Josetxu Piperrak & The Riber Rock Band](https://open.spotify.com/artist/3CMa7KMGEivE5STGjWSlxG) | Conservado |
+| MACHUKHA | [Machaka](https://open.spotify.com/artist/4rjc9hgUiWB2XppHcUoirz) | [Corregido](https://open.spotify.com/artist/14kfYYo03xytOW74JC9jgO) |
+| Masters of Ceremony | [Sascha Paeth's Masters Of Ceremony](https://open.spotify.com/artist/3z2BhxE5Fn5OaLLPMnXzK8) | Conservado |
+| Órbita Kadáver | [Sin respuesta](https://open.spotify.com/artist/6JGo4i8m9MBDkSChwssEHJ) | Sin reconfirmar, conservado con bloqueo |
+| SAKIS | [Sakis Tolis](https://open.spotify.com/artist/2Mbwnv9a97OLrSoClsRd9D) | Conservado |
+| SESIÓN DJ | [DJ Nano](https://open.spotify.com/artist/3bxfcfxKQ7rbS93s7jZhiw) | Retirado sin sustituto acreditado |
+| SONS OF AGUIRRE & SCILA | [Sons of Aguirre](https://open.spotify.com/artist/6SstbhcYpycF4jsWrUwen5) | Conservado |
+| THE RASMUS | [Sin respuesta](https://open.spotify.com/artist/76ptJV8617638xrpeoUtzl) | Comprobado en la ruta internacional |
+| TROOPER | [Trooper Salute](https://open.spotify.com/artist/7mPU5YS06Msig34yoAHBHL) | [Corregido](https://open.spotify.com/artist/3nQoVVNwutGfczOpMK7HTd) |
+| VENDETTA FM | [Vendetta Fucking Metal](https://open.spotify.com/artist/30Cphv7WfRl9cJV1YuEzzd) | Conservado |
+| EVO | [Evo (Rusia)](https://open.spotify.com/artist/3n3jrBZETHY0ONCdKzbYeY) | Retirado sin sustituto acreditado |
+
+Contraste adicional con [Arson Tides](https://recentmusic.com/artist/2GAcEBx935DtTsJc2q7z0S/), [Crowded](https://www.crowdedoficial.com/), [Dakidarría](https://www.malditodigital.com/artista/dakidarr%C3%ADa), [Elder](https://beholdtheelder.com/), [Machukha](https://machukha.bandcamp.com/), [Trooper](https://musiciandictionary.com/artist/trooper-c1436968/), [Evo](https://spotifytracked.com/artist/3n3jrBZETHY0ONCdKzbYeY) y [Nefarious](https://metalfamily.es/cronica-sun-and-thunder-2026-sabado/). Pendiente verificar Avancarga y Órbita Kadáver por una segunda vía. No certificar homónimos solo por el nombre.
+
+### Contraste de las 22 incidencias · 29 de diciembre de 2026
+
+Revisadas las 19 fichas señaladas y la de Siddharta, afectada por el cruce de identidades. El control de calidad del directorio ya no devuelve errores ni avisos de revisión del lote. Los campos pendientes de información siguen abiertos. Excel conserva 390 filas de actuaciones, una descartada. Las 389 restantes mantienen ID, día, horario, escenario e identidad. Permanecen los 70 bloqueos. Pruebas dirigidas y compilación correctas. Pendiente de publicación.
+
+- [Sun & Thunder](https://sunandthunderfest.com/) acredita dos actuaciones separadas. [Crónica de la jornada](https://metalhammer.es/sun-thunder-2026-jueves/), [gira de Débler Eternia](https://www.debleroficial.com/tour/) y [web de Siddharta](https://siddhartaoficial.com/). Se corrigieron los dos perfiles. Se conserva la fila ACT-1787171519500-18 de DEBLER SIDDHARTA con estado Descartada, sin atribuir sus favoritos a ninguna de las dos bandas. El generador conserva el índice original antes de excluirla. Queda por contrastar el resto de horarios a 00:00 en esa edición.
+- El ID [Various Artists](https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of) y su imagen se retiraron de Down to Suffer y Jordi Wild DJ Set. Se rechaza en nuevas cargas. [Perfil de Down to Suffer](https://open.spotify.com/artist/6B6vcNzJuQKR1BeyYtNrY8) contrastado con [formación y procedencia](https://www.musicmetricsvault.com/artists/down-to-suffer/6B6vcNzJuQKR1BeyYtNrY8). Se conserva la bio acreditada del 25/12 también en el Excel. Sin atribuir Spotify al DJ set.
+- Biografías revisadas con [Conservative Military Image](https://conservativemilitaryimage.bandcamp.com/), [Kamikazes](https://kamikazes.es/), [Mamá Ladilla](https://mamaladilla.com/la-banda), [Monolord](https://hellfest.fr/en/artist/monolord), [Tempest Saint](https://metalhammer.es/sun-thunder-2026-jueves/) y [Sventevith](https://bilete.rockstadtextremefest.ro/bilete-rockstadt-extreme-fest-2026-118254/). Tempest Saint procede del Reino Unido. Sventevith reúne a Nergal y Misþyrming, sin vínculo con Sven Väth.
+- Webs actualizadas con [Evaristo](https://www.evaristoparamos.com/), [Hamlet](https://www.hamlet1.com/), [Nevermore](https://nevermoreofficial.com/), [Pedrá](https://www.pedratributoextremoduro.com/), [Ruxe Ruxe](https://www.ruxeruxe.com/), [Serrabulho](https://linktr.ee/serrabulho), [Sovengar](https://www.sovengar.es/) y [The Real McKenzies](https://realmckenzies.com/). Se retiraron los perfiles de La Polla Records y Extremoduro de Evaristo y Pedrá. [Hackneyed](https://www.wacken.com/de/2026/line-up/bands/band/hackneyed/) y Sventevith quedan sin web propia acreditada. El antiguo MySpace de Cryptopsy, fuera de las 19 fichas, sigue excluido al regenerar. El directorio tiene su Linktree.
+
 ### Prevención y saneamiento histórico · 29 de diciembre de 2026
 
 Este bloque sustituye el límite anterior de trabajar solo en copia. Se validan textos, enlaces por plataforma, fuentes e identidad de Spotify en los flujos de artistas, además de países y géneros. Una incidencia opcional en el enriquecimiento automático permite conservar el resto de la ficha. En la aprobación se rechaza el dato inválido. Se han regenerado los datos de Excel y comprobado las 390 actuaciones sin cambios de programación ni de asociación con artistas.
 
-Revisadas 767 fichas del directorio y 375 filas de Artistas. Cambiaron 226 fichas y 305 filas. Se mantuvieron los 70 bloqueos, incluidas tres ausencias expresas. Se eliminaron 189 marcadores «124» del directorio y 389 de Artistas sin alterar la trazabilidad. Países normalizados en 91 fichas y 53 filas. Excel separa los dos géneros. El directorio conserva la representación textual compatible que se desglosa para filtrar. Compilación y pruebas dirigidas correctas. Comprobar CI y despliegue de la PR #31 antes de darla por publicada.
+Revisadas 767 fichas del directorio y 375 filas de Artistas. Cambiaron 226 fichas y 305 filas. Se mantuvieron los 70 bloqueos, incluidas tres ausencias expresas. Se eliminaron 189 marcadores «124» del directorio y 389 de Artistas sin alterar la trazabilidad. Países normalizados en 91 fichas y 53 filas. Excel separa los dos géneros. El directorio conserva la representación textual compatible que se desglosa para filtrar. Compilación y pruebas dirigidas correctas. PR #31 verificada en develop y en la PR, fusionada y desplegada (e2f36a4). En agendafest.app, tras recargar, Karmøygeddon 2027 muestra Francia y géneros separados, sin la guía en filtros. Comprobados el filtro Black metal, el aviso de cinco minutos entre Sylosis y Fury y la descarga de la edición en .ics. Selecciones de prueba retiradas. Pendiente comprobar la importación y la alerta en iPhone físico.
 
-Pendientes 22 avisos en 19 fichas. Contrastar las fuentes antes de modificar estas identidades o enlaces.
+Antes del contraste anterior quedaban 22 avisos en 19 fichas. Contrastar las fuentes antes de modificar estas identidades o enlaces.
 
 - Spotify compartido en dos parejas, DEBLER y DEBLER SIDDHARTA, y DOWN TO SUFFER y JORDI WILD DJ SET. La segunda pareja comparte también imagen.
 - Posible biografía incompleta en CONSERVATIVE MILITARY IMAGE, KAMIKAZES, MAMÁ LADILLA, MONOLORD, SVENTEVITH y TEMPEST SAINT.

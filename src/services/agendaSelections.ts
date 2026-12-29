@@ -1,3 +1,4 @@
+import { currentActId } from '../data/scheduledActAliases';
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import { announcedArtistKey, canonicalArtistSource } from '../data/artistIdentity.mjs';
 import type { FestivalEdition } from '../data/festivalData';
@@ -133,7 +134,7 @@ function readLegacy(editionId: string): string[] | null {
   if (raw === null) return [];
   try {
     const ids: unknown = JSON.parse(raw);
-    return Array.isArray(ids) && ids.every(id => typeof id === 'string') ? [...new Set(ids)] : null;
+    return Array.isArray(ids) && ids.every(id => typeof id === 'string') ? [...new Set(ids.map(id => currentActId(editionId, id)))] : null;
   } catch { return null; }
 }
 

@@ -128,6 +128,18 @@ const ARTIST_PREVIEW_FIELDS = [
  * Builds a read-only, field-level comparison with the current workbook.
  * Empty proposed values always mean "keep": the preview never proposes data loss.
  */
+function scheduledRows({ lineup, edition = {} }) {
+  return lineup.map(row => {
+    const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+    if (!time.test(row.startTime) || !time.test(row.endTime) || row.startTime === row.endTime)
+      throw Object.assign(new Error('Revisa el horario de ' + row.artistName), { status: 400 });
+    isoDateToExcelSerial(row.day);
+    if ((edition.startDate && row.day < edition.startDate) || (edition.endDate && row.day > edition.endDate))
+      throw Object.assign(new Error('Fecha fuera de la edición para ' + row.artistName), { status: 400 });
+    return approvedRow(row);
+  });
+}
+
 async function buildImportPreview(approvedData) {
   if (!approvedData || !Array.isArray(approvedData.lineup)) {
     throw new Error('No hay datos válidos para comparar con AgendaFest.xlsx.');
@@ -146,7 +158,7 @@ async function buildImportPreview(approvedData) {
     if (id) rowsByArtistId.set(id, row);
   });
 
-  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
+  approvedData = { ...approvedData, lineup: scheduledRows(approvedData) };
   const uniqueArtists = new Map();
   approvedData.lineup.forEach(item => {
     const artistName = String(item.artistName || '').trim();
@@ -209,7 +221,7 @@ function isoDateToExcelSerial(value) {
     throw new Error(`Fecha inválida: "${value}". Debe usar YYYY-MM-DD.`);
   }
   const milliseconds = Date.parse(`${value}T00:00:00Z`);
-  if (!Number.isFinite(milliseconds)) throw new Error(`Fecha inválida: "${value}".`);
+  if (!Number.isFinite(milliseconds) || new Date(milliseconds).toISOString().slice(0, 10) !== value) throw new Error(`Fecha inválida: "${value}".`);
   return milliseconds / 86400000 + 25569;
 }
 
@@ -246,7 +258,7 @@ async function saveImportToExcel(approvedData, user, importId) {
     throw new Error('El archivo AgendaFest.xlsx está bloqueado por otra aplicación (cierre Microsoft Excel y reintente).');
   }
 
-  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
+  approvedData = { ...approvedData, lineup: scheduledRows(approvedData) };
   // Phase 1: Backup current excel file
   if (!fs.existsSync(backupsDir)) {
     fs.mkdirSync(backupsDir, { recursive: true });

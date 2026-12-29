@@ -46,6 +46,9 @@ function cleanText(value, field, name) {
   return clean;
 }
 
+// Spotify's compilation credit is not an artist identity.
+const variousArtists = '0LyfQWJT6nXafLPZqxe9Of';
+
 function linkValue(field, value, name) {
   if (/\s|\\/u.test(value)) review(name, 'Enlace no válido en ' + field);
   let url;
@@ -54,6 +57,7 @@ function linkValue(field, value, name) {
     review(name, 'Se requiere una dirección HTTPS válida en ' + field);
   if (field === 'spotifyUrl' && url.hostname === 'open.spotify.com') {
     const match = /^\/(?:intl-[a-z]{2}\/)?artist\/([a-zA-Z0-9]{22})\/?$/u.exec(url.pathname);
+    if (match?.[1] === variousArtists) review(name, 'Various Artists no identifica a una banda en Spotify.');
     if (match) return 'https://open.spotify.com/artist/' + match[1];
   }
   if (!validLink(value, field, spotifyArtistId)) review(name, 'Revisa la plataforma de ' + field);
@@ -72,6 +76,15 @@ function normalizeField(field, raw, name, manual = false) {
 // A failed optional field must not discard the rest of the source or block a batch.
 function incomingProfile(source, name, onIssue = () => {}) {
   const profile = { ...source };
+  if (String(profile.spotifyId ?? '').trim() === variousArtists ||
+      String(profile.spotifyUrl ?? '').split(/[/?#]/).includes(variousArtists)) {
+    onIssue([name, 'Various Artists no identifica a una banda en Spotify.'].filter(Boolean).join(' · '));
+    delete profile.spotifyId;
+    delete profile.spotifyUrl;
+    for (const field of ['imageUrl', 'thumbnailUrl']) {
+      if (/^https:\/\/(?:[\w-]+\.)*(?:scdn\.co|spotifycdn\.com)\//i.test(profile[field])) delete profile[field];
+    }
+  }
   for (const field of [...Object.keys(artistFields), 'bio', 'thumbnailUrl']) {
     if (!profile[field]) continue;
     try {
@@ -92,7 +105,7 @@ function approvedRow(row) {
   const item = incomingProfile(row, row.artistName, message => review('', message));
   if (item.spotifyId) {
     item.spotifyId = String(item.spotifyId).trim();
-    if (!/^[a-zA-Z0-9]{22}$/.test(item.spotifyId) ||
+    if (item.spotifyId === variousArtists || !/^[a-zA-Z0-9]{22}$/.test(item.spotifyId) ||
         (item.spotifyUrl && spotifyArtistId(item.spotifyUrl) !== item.spotifyId))
       review(row.artistName, 'Revisa el ID y el enlace de Spotify.');
   }

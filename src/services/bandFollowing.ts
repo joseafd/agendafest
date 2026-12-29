@@ -1,3 +1,4 @@
+import { currentActId } from '../data/scheduledActAliases';
 import { useMemo, useSyncExternalStore } from 'react';
 import { announcedArtistKey } from '../data/artistIdentity.mjs';
 import type { ArtistDirectory } from './artistDirectory';
@@ -12,7 +13,7 @@ const changeEvent = 'af-followed-bands-change';
 
 export function bandReferenceKey(ref: BandReference) {
   if (ref.kind === 'directory') return ref.artistId ? JSON.stringify(['artist', ref.artistId]) : '';
-  if (ref.kind === 'scheduled') return ref.editionId && ref.actId ? JSON.stringify(['act', ref.editionId, ref.actId]) : '';
+  if (ref.kind === 'scheduled') return ref.editionId && ref.actId ? JSON.stringify(['act', ref.editionId, currentActId(ref.editionId, ref.actId)]) : '';
   const link = announcedArtistKey(ref.name, ref.url);
   return ref.editionId && link ? JSON.stringify(['source', ref.editionId, link]) : '';
 }
@@ -42,7 +43,7 @@ export function readFollowedBands() {
 export function savedArtistId(saved: FollowedBand, directory: ArtistDirectory) {
   const ref = saved.reference;
   const explicit = ref.kind === 'announced' ? directory.findAnnounced(ref.name, ref.url) :
-    ref.kind === 'scheduled' ? directory.findScheduled(ref.name, undefined, ref.editionId, ref.actId) : directory.findById(ref.artistId);
+    ref.kind === 'scheduled' ? directory.findScheduled(ref.name, undefined, ref.editionId, currentActId(ref.editionId, ref.actId)) : directory.findById(ref.artistId);
   return explicit?.id ?? (saved.artistId ? directory.findById(saved.artistId)?.id : undefined);
 }
 
