@@ -9,7 +9,7 @@ Aprobado como especificación funcional el **20 de diciembre de 2026** (Decisió
 | Momento | Qué resuelve **Mis amigos** | Qué NO hace |
 |---|---|---|
 | **Antes** | Conectar sin fricción, saber quién asiste (`Voy` / `Me interesa`), descubrir coincidencias de bandas y festivales, coordinar primeros planes | Scraping de agenda de contactos, perfiles públicos por defecto, ranking de popularidad |
-| **Durante** | Comparar agendas respetando el nivel real de datos del festival, proponer **puntos de encuentro** (texto/mapa) y, en una fase posterior, compartir **ubicación temporal voluntaria** | Prometer GPS en vivo sin cobertura, seguimiento permanente en segundo plano, sustituir a WhatsApp con un chat masivo |
+| **Durante** | Comparar agendas respetando el nivel real de datos del festival, proponer **puntos de reunión** (texto/mapa) y, en una fase posterior, compartir **ubicación temporal voluntaria** | Prometer GPS en vivo sin cobertura, seguimiento permanente en segundo plano, sustituir a WhatsApp con un chat masivo |
 | **Después** | Conservar el grupo y los festivales compartidos, facilitar el salto a la siguiente edición (`2026 → 2027`) | Inventar asistencias reales no confirmadas ni exponer históricos a desconocidos |
 
 Principios no negociables:
@@ -25,7 +25,7 @@ Principios no negociables:
 1. **Grupos / cuadrillas:** arrancar con relaciones **1 a 1 en la fase A2** e incorporar **grupos/cuadrillas por edición en la fase A3**.
 2. **Visibilidad inicial al aceptar amistad:** al aceptar una amistad se comparten por defecto **asistencia (`Voy` / `Me interesa`) y bandas en común**; la **agenda detallada** (`Mi agenda`) permanece oculta por defecto y se activa mediante un interruptor claro (global o por edición).
 3. **Acceso de cuenta (beta):** empezar exclusivamente con **correo electrónico mediante enlace mágico**, sin exigir todavía login social ni **Sign in with Apple** en el arranque.
-4. **Comunicación en encuentros (fase A3):** respuestas rápidas (`Voy`, `Llego tarde`, `No puedo`), nota fija breve del organizador y botón para compartir el encuentro en apps externas (WhatsApp/Telegram). Sin micro-comentarios ni chat interno en la beta.
+4. **Comunicación en quedadas (fase A3):** respuestas rápidas (`Voy`, `Llego tarde`, `No puedo`), nota fija breve del organizador y botón para compartir la quedada en apps externas (WhatsApp/Telegram). Sin micro-comentarios ni chat interno en la beta.
 5. **Alta de amigos (beta):** únicamente mediante **enlace de invitación o código QR** (un solo uso o caducidad corta, revocable). La búsqueda exacta por `@alias` queda para una fase posterior.
 
 ---
@@ -42,7 +42,7 @@ flowchart LR
     AS["Asistencia por edición (Voy / Me interesa)"]
     AM["Mis amigos (relaciones 1 a 1 mutuas)"]
     GR["Grupos / cuadrillas (Fase A3)"]
-    EN["Encuentros y puntos de reunión (Fase A3)"]
+    EN["Quedadas y puntos de reunión (Fase A3)"]
     UB["Ubicación temporal (opt-in, Fase B)"]
 
     U --> MF
@@ -67,8 +67,8 @@ flowchart LR
 | **Invitación** | Enlace o código QR para añadir a alguien sin buscarlo | Un solo uso o caducidad corta (p. ej. 48 h), revocable al instante |
 | **Asistencia a edición** | Estado personal por edición (`Voy`, `Me interesa`, `Sin indicar`) | **Distinto de seguir el festival** en `Mis festivales` (seguir = noticias; `Voy` = presencia) |
 | **Preferencia de visibilidad** | Qué comparte un usuario por defecto y por edición/amistad | Asistencia y bandas en común al aceptar amistad; agenda detallada opt-in |
-| **Grupo / cuadrilla** *(A3)* | Conjunto pequeño de amigos (permanente o ligado a una edición concreta) | Permite comparar agendas y lanzar encuentros sin elegir persona a persona |
-| **Encuentro** *(A3)* | Propuesta de reunión en una edición: título, lugar textual (o pin si hay mapa Nivel 5), día/hora opcional, nota fija y respuestas (`Voy`, `Llego tarde`, `No puedo`) | Independiente del GPS; funciona offline una vez sincronizado |
+| **Grupo / cuadrilla** *(A3)* | Conjunto pequeño de amigos (permanente o ligado a una edición concreta) | Permite comparar agendas y lanzar quedadas sin elegir persona a persona |
+| **Quedada** *(A3)* | Propuesta de reunión en una edición: título, lugar textual (o pin si hay mapa Nivel 5), día/hora opcional, nota fija y respuestas (`Voy`, `Llego tarde`, `No puedo`) | Independiente del GPS; funciona offline una vez sincronizado |
 | **Sesión de ubicación temporal** *(Fase B)* | Coordenada puntual/periódica con destinatarios explícitos, duración máxima y hora de caducidad | No almacena historial largo; se borra al caducar o revocar |
 
 ---
@@ -81,13 +81,13 @@ flowchart LR
 2. **Dentro de la plantilla común de cada edición** (sin alterar el orden ni el sentido de las seis pestañas existentes):
    - En la cabecera o resumen de edición: control discreto de asistencia (`Voy` / `Me interesa`), separado del corazón de **seguir festival**.
    - En **Line Up**: indicador opcional de «X amigos la siguen» (solo amigos con visibilidad habilitada).
-   - En **Horarios** de la edición y la vista propia **Mi agenda**: selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Encuentros** de esa edición.
-   - En **Recinto** *(Nivel 5)*: puntos de encuentro fijados para esa edición.
+   - En **Horarios** de la edición y la vista propia **Mi agenda**: selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Quedadas** de esa edición.
+   - En **Recinto** *(Nivel 5)*: puntos de reunión fijados para esa edición.
 3. **Dentro de la ficha de banda:**
    - Bloque ligero «Amigos que siguen a [Banda]» (respetando la **identidad verificada** de `artistProfiles.json`; si la aparición no está vinculada, solo cuenta amigos en esa misma aparición exacta, nunca por nombre).
 4. **Vista propia `Mis amigos`** con dos pestañas superiores. Al volver, recuperar la última utilizada (decisión 70).
    - **Amigos:** lista A–Z con filtro, solicitudes pendientes y botón **Invitar (enlace / QR)**. Al abrir cada ficha se muestran los festivales que esa persona comparte.
-   - **Festivales:** ediciones con acceso al detalle de quién va y a quién le interesa. Al pulsar una persona se abre su ficha. Los encuentros y la comparación de agendas corresponden a su edición.
+   - **Festivales:** ediciones con acceso al detalle de quién va y a quién le interesa. Al pulsar una persona se abre su ficha. Las quedadas y la comparación de agendas corresponden a su edición.
    - **Grupos** *(desde A3)*: cuadrillas para preparar cada festival.
    - **Ajustes de privacidad:** visibilidad global y por edición, interruptor de agenda compartida, lista de bloqueados y borrado de cuenta.
 
@@ -124,16 +124,16 @@ flowchart TD
 | **Nivel 2** (cartel sin días, p. ej. Resu/Roadburn/Copenhell/Wacken) | Amigos que asisten + **bandas seguidas en común** en ese cartel | Días, escenarios ni solapamientos |
 | **Nivel 3** (día y escenario opcional, p. ej. Graspop/Hellfest/Z! Live/Leyendas) | Todo lo anterior + **coincidencias por día y escenario** | Horas concretas ni solapamientos de reloj |
 | **Nivel 4** (horarios reales, p. ej. ediciones con Excel) | Todo lo anterior + **agenda comparada hora a hora** (solo si el amigo activó compartir agenda), conciertos en común, conflictos y huecos libres compartidos | Asistencia física real si el usuario no la marca |
-| **Nivel 5** (mapa y servicios) | Todo lo anterior + **pin de punto de encuentro** en el plano oficial del recinto | GPS continuo salvo opt-in expreso en Fase B |
+| **Nivel 5** (mapa y servicios) | Todo lo anterior + **pin de punto de reunión** en el plano oficial del recinto | GPS continuo salvo opt-in expreso en Fase B |
 
-Cuando una edición sube de nivel (p. ej. de Nivel 2 a Nivel 3 o 4), las coincidencias y agendas compartidas se enriquecen automáticamente sin perder asistencias, grupos ni encuentros ya creados.
+Cuando una edición sube de nivel (p. ej. de Nivel 2 a Nivel 3 o 4), las coincidencias y agendas compartidas se enriquecen automáticamente sin perder asistencias, grupos ni quedadas ya creadas.
 
-### 5.4 Encuentros y puntos de reunión (Fase A3, sin GPS)
+### 5.4 Quedadas y puntos de reunión (Fase A3, sin GPS)
 
 - **Campos mínimos:** edición (obligatoria), título corto, lugar textual (obligatorio si no hay pin en mapa), día/hora opcional (o anclado a «antes/después de [actuación]» en Nivel 4), destinatarios (amigo o grupo), nota fija breve (máx. ~200 caracteres).
 - **Respuestas rápidas:** `Voy`, `Llego tarde`, `No puedo`.
 - **Salida externa:** botón **Compartir en WhatsApp/Telegram** (texto limpio con el punto y hora, más enlace oficial cuando proceda).
-- **Diferencia visible frente a GPS:** el punto de encuentro es un acuerdo estático que se descarga para consulta **sin cobertura**.
+- **Diferencia visible frente a GPS:** el punto de reunión es un acuerdo estático que se descarga para consulta **sin cobertura**.
 
 ### 5.5 Ubicación temporal voluntaria *(Fase B — especificación previa)*
 
@@ -154,24 +154,24 @@ Cuando una edición sube de nivel (p. ej. de Nivel 2 a Nivel 3 o 4), las coincid
 | Festivales con `Voy` / `Me interesa` | Sí (para amigos) | Global o por edición (`Solo yo` / `Amigos` / `Grupo`) | No |
 | Bandas seguidas en común | Sí (para amigos) | Global (`Ocultar` / `Amigos`) | No |
 | **Mi agenda** (actuaciones/días elegidos) | **No (oculta hasta activar)** | Global o por edición y por amigo/grupo | No |
-| Encuentros creados | Solo destinatarios | Por encuentro | No |
+| Quedadas creadas | Solo destinatarios | Por quedada | No |
 | Ubicación temporal *(Fase B)* | **Nunca por defecto** | Sesión temporal, opt-in manual | No |
 | Correo / datos de acceso | **Nunca** | No compartible | No |
 
 Controles obligatorios para App Store y Google Play:
-- **Bloqueo unilateral inmediato:** corta en ambos sentidos la visibilidad de asistencia, bandas, agenda, encuentros futuros y ubicación activa. Si coinciden en un grupo, no rompe el grupo para los demás.
-- **Denuncia / reporte:** disponible en perfil, solicitud, nota de encuentro o grupo, con motivo estructurado y bloqueo opcional en el mismo paso.
+- **Bloqueo unilateral inmediato:** corta en ambos sentidos la visibilidad de asistencia, bandas, agenda, quedadas futuras y ubicación activa. Si coinciden en un grupo, no rompe el grupo para los demás.
+- **Denuncia / reporte:** disponible en perfil, solicitud, nota de quedada o grupo, con motivo estructurado y bloqueo opcional en el mismo paso.
 - **Prevención de abuso:** límites de generación de invitaciones y solicitudes por día.
-- **Borrado real de cuenta (obligatorio en iOS):** opción en Ajustes para eliminar la cuenta, relaciones, invitaciones, encuentros propios y datos sincronizados, conservando la opción de seguir usando AgendaFest en local sin cuenta.
+- **Borrado real de cuenta (obligatorio en iOS):** opción en Ajustes para eliminar la cuenta, relaciones, invitaciones, quedadas propias y datos sincronizados, conservando la opción de seguir usando AgendaFest en local sin cuenta.
 - **Autorización estricta en backend (diseño técnico futuro):** toda lectura/escritura validada en servidor según relación aceptada, ausencia de bloqueo y preferencias vigentes.
 
 ---
 
 ## 7. Comportamiento sin cobertura (offline-first)
 
-- **Disponible sin conexión (en caché local):** lista de amigos, último estado conocido de `Voy`/`Me interesa` por edición, agenda compartida ya consultada y encuentros aceptados con su lugar/hora.
-- **Acciones permitidas offline (en cola):** marcar asistencia propia, cambiar agenda propia, responder a un encuentro ya recibido (`Voy` / `Llego tarde` / `No puedo`) — marcadas como *«Pendiente de enviar»*.
-- **Acciones que requieren red:** crear/aceptar invitaciones, crear encuentros para otros (aviso claro si no hay señal) y compartir/leer ubicación en vivo.
+- **Disponible sin conexión (en caché local):** lista de amigos, último estado conocido de `Voy`/`Me interesa` por edición, agenda compartida ya consultada y quedadas aceptadas con su lugar/hora.
+- **Acciones permitidas offline (en cola):** marcar asistencia propia, cambiar agenda propia, responder a una quedada ya recibida (`Voy` / `Llego tarde` / `No puedo`) — marcadas como *«Pendiente de enviar»*.
+- **Acciones que requieren red:** crear/aceptar invitaciones, crear quedadas para otros (aviso claro si no hay señal) y compartir/leer ubicación en vivo.
 - **Indicador honesto:** cada vista compartida muestra «Actualizado hace X min» cuando no está en línea.
 
 ---
@@ -182,7 +182,7 @@ Controles obligatorios para App Store y Google Play:
 |---|---|---|
 | **A1 — Cuenta y sincronización** | Inicio de sesión opcional por correo (enlace mágico), perfil mínimo, migración aditiva desde local, sincronización de `Mis festivales`, `Mis bandas` y `Mi agenda`, borrado de cuenta | Un usuario con datos locales crea cuenta sin perder favoritos y recupera sus datos en un segundo dispositivo/navegador |
 | **A2 — Amistad 1 a 1, asistencia e intereses** | Solicitudes, enlace/QR revocable, `Voy`/`Me interesa` por edición, privacidad por defecto (agenda oculta), bloqueo/denuncia, «Quién va» y bandas en común (identidad verificada) | Dos usuarios se agregan por QR, ven coincidencias en una edición Nivel 2 y Nivel 3 sin fusionar homónimos, y el bloqueo corta toda visibilidad |
-| **A3 — Grupos, agenda compartida y encuentros** | Grupos pequeños por edición, comparativa de agendas opt-in adaptada a Niveles 2/3/4, encuentros con respuestas rápidas/nota fija/compartir externo y caché offline | Dos/tres usuarios comparan una edición con horarios reales (y una solo con días), acuerdan un punto de encuentro y lo consultan en modo avión |
+| **A3 — Grupos, agenda compartida y quedadas** | Grupos pequeños por edición, comparativa de agendas opt-in adaptada a Niveles 2/3/4, quedadas con respuestas rápidas/nota fija/compartir externo y caché offline | Dos/tres usuarios comparan una edición con horarios reales (y una solo con días), acuerdan un punto de reunión y lo consultan en modo avión |
 | **B — Experiencia en vivo y post-festival** | Ubicación temporal voluntaria con caducidad/revocación, resumen post-festival y enlace a la siguiente edición | Prueba real en móvil con permisos explícitos, caducidad verificada, revocación inmediata y borrado de coordenadas; lectura honesta sin señal |
 | **C — Evolutivo (no comprometido)** | Búsqueda exacta por `@alias`, descubrimiento opt-in de gente afín, grupos abiertos moderados | Especificación de seguridad, moderación y coste validada antes de implementar |
 
@@ -191,8 +191,8 @@ Controles obligatorios para App Store y Google Play:
 ## 9. Casos límite para cubrir en el diseño técnico
 
 1. **Identidad de banda no vinculada:** dos amigos siguen homónimos en festivales distintos sin vínculo en `artistProfiles.json`; solo se marca coincidencia si comparten `artistId` verificado o exactamente la misma aparición (`editionId + source`).
-2. **Cambio de nivel de edición:** al llegar días u horarios oficiales, un encuentro ya creado no se pierde ni se duplica.
-3. **Cambio de estado de asistencia:** si el creador de un encuentro pasa a `No voy`, el encuentro sigue visible para el resto con aviso claro.
+2. **Cambio de nivel de edición:** al llegar días u horarios oficiales, una quedada ya creada no se pierde ni se duplica.
+3. **Cambio de estado de asistencia:** si el creador de una quedada pasa a `No voy`, la quedada sigue visible para el resto con aviso claro.
 4. **Bloqueo dentro de un grupo:** si A bloquea a B y ambos están en un grupo con C, A y B dejan de ver sus datos individuales entre sí, mientras C conserva su grupo normal.
 5. **Conflictos offline:** un cambio offline en el móvil A y otro distinto en el móvil B sobre `Mi agenda` deben resolverse por fusión aditiva / última modificación por entidad (sin sobrescribir toda la agenda entera).
 6. **Enlaces oficiales de entradas al compartir:** al compartir una invitación o festival con un amigo, se conserva la ruta oficial de entradas (compatible con futura afiliación según Decisión 31, sin trackers invasivos ni venta de datos sociales).
@@ -201,13 +201,13 @@ Controles obligatorios para App Store y Google Play:
 
 ## 10. Recorrido de prueba de Mis amigos
 
-Propuesta funcional del 29 de diciembre para revisar antes del diseño técnico. Los nombres, las invitaciones y el lugar de encuentro son ficticios. El horario pertenece al programa de Karmøygeddon 2027. La prueba recorre A2 y A3 por separado. La cuenta y la sincronización de A1 son una dependencia.
+Propuesta funcional del 29 de diciembre para revisar antes del diseño técnico. Los nombres, las invitaciones y el lugar de la quedada son ficticios. El horario pertenece al programa de Karmøygeddon 2027. La prueba recorre A2 y A3 por separado. La cuenta y la sincronización de A1 son una dependencia.
 
 ### A2 · Invitar y saber quién va
 
 | Pantalla | Qué ve la persona | Qué puede hacer |
 |---|---|---|
-| Amigos, sin cuenta | «Descubre quién va a tus festivales y organiza un encuentro». «Tu agenda seguirá siendo privada». | Activar Mis amigos con el correo o volver a la app sin iniciar sesión. |
+| Amigos, sin cuenta | «Descubre quién va a tus festivales y organiza una quedada». «Tu agenda seguirá siendo privada». | Activar Mis amigos con el correo o volver a la app sin iniciar sesión. |
 | Mis amigos, lista vacía | «Todavía no has añadido a nadie». | Invitar mediante enlace o mostrar un QR. Cancelar una invitación pendiente. |
 | Invitación de Ana | Nombre, avatar y aviso «Al aceptar, Ana podrá ver la asistencia que compartas y las bandas que seguís en común. Tu agenda seguirá siendo privada». | Revisar visibilidad, aceptar o rechazar. Una invitación ya usada, revocada o caducada no permite acceder al perfil. |
 | Karmøygeddon 2027 | Corazón para seguir el festival. Aparte, «¿Vas a esta edición?» con «Voy», «Me interesa» y «Sin indicar». Debajo, el público elegido. | Cambiar asistencia o visibilidad sin añadir conciertos, seguir el festival ni cambiar otras ediciones. |
@@ -227,13 +227,13 @@ La entrada **Con amigos** se sitúa en Mi agenda, dentro de la edición. Desde H
 
 **Lectura de la comparación.** Hay cinco minutos en los que cada persona ha elegido un concierto distinto. Ninguna tiene un conflicto en su propia agenda. Si una sola persona guarda ambos conciertos, le corresponde el aviso personal de cinco minutos. La comparación nunca elimina una selección.
 
-**Proponer encuentro**
+**Proponer quedada**
 
 1. Elegir a Ana y la edición de 2027. Mostrar los destinatarios antes de enviar.
 2. Escribir «Después de Fury» y «Junto a la entrada principal». Elegir «Al terminar Fury». Mostrar jueves 29, 23:50, hora local del recinto. El lugar es texto aportado por la persona que organiza.
-3. Ana recibe la propuesta y responde «Voy», «Llego tarde» o «No puedo». Su respuesta afecta únicamente al encuentro. No cambia su asistencia al festival ni guarda Fury.
+3. Ana recibe la propuesta y responde «Voy», «Llego tarde» o «No puedo». Su respuesta afecta únicamente a la quedada. No cambia su asistencia al festival ni guarda Fury.
 4. Si cambia el horario, mostrar la referencia anterior y la nueva al organizador para que confirme el ajuste. Si se cancela la actuación, conservar el lugar y pedir otra hora. No enviar cambios sin confirmar.
-5. Con el encuentro abierto previamente, mostrar lugar, hora, nota y última actualización sin cobertura. Una respuesta pendiente de envío solo la ve quien la ha redactado. Cuando vuelva la red, comprobar que el encuentro y el permiso siguen vigentes antes de enviarla.
+5. Con la quedada abierta previamente, mostrar lugar, hora, nota y última actualización sin cobertura. Una respuesta pendiente de envío solo la ve quien la ha redactado. Cuando vuelva la red, comprobar que la quedada y el permiso siguen vigentes antes de enviarla.
 
 Si el festival solo ha anunciado el cartel, aún se puede acordar un lugar y una hora propios. La hora se identifica como propuesta por el grupo. La opción de anclar a un concierto solo aparece cuando existe el dato oficial correspondiente.
 
@@ -243,12 +243,12 @@ Si el festival solo ha anunciado el cartel, aún se puede acordar un lugar y una
 |---|---|
 | Abrir dos veces la misma invitación de un solo uso | Una sola amistad. El segundo intento no revela datos adicionales. |
 | Compartir solo Karmøygeddon 2027 con Ana | Leo y otras ediciones quedan fuera. Desactivar el permiso retira el acceso en la siguiente consulta. |
-| Ocultar la agenda después de aceptar un encuentro | El encuentro conserva sus datos propios. No permite consultar el resto del plan. |
+| Ocultar la agenda después de aceptar una quedada | La quedada conserva sus datos propios. No permite consultar el resto del plan. |
 | Bloquear a Ana en una cuadrilla con Leo | Se interrumpe el acceso mutuo y desaparecen las coincidencias entre ambas personas. Leo conserva las relaciones permitidas. |
 | Recuperar conexión después de un bloqueo | Antes de presentar datos actualizados o reenviar respuestas, retirar las copias sin permiso y descartar los envíos que ya no procedan. Un equipo desconectado no puede conocer una revocación remota hasta sincronizar. |
-| Cambiar de año o abrir otra edición de la misma banda | No arrastrar asistencia, encuentros ni permisos específicos de la edición anterior. |
+| Cambiar de año o abrir otra edición de la misma banda | No arrastrar asistencia, quedadas ni permisos específicos de la edición anterior. |
 | Compartir por una aplicación externa | Previsualizar destinatarios y texto. Excluir lista de amigos, notas privadas, agenda detallada y credenciales de invitación. |
 
-**Dos cuestiones pendientes.** El caso 9.3 menciona «No voy», aunque los estados aprobados son «Voy», «Me interesa» y «Sin indicar». Se propone separar la cancelación explícita de una cita de la simple retirada de «Voy». Ocultar la asistencia no debería avisar al grupo ni dar por cancelado el encuentro.
+**Dos cuestiones pendientes.** El caso 9.3 menciona «No voy», aunque los estados aprobados son «Voy», «Me interesa» y «Sin indicar». Se propone separar la cancelación explícita de una cita de la simple retirada de «Voy». Ocultar la asistencia no debería avisar al grupo ni dar por cancelada la quedada.
 
  Para evitar que un cambio de hora desplace una cita sin avisar, se propone exigir confirmación del organizador cuando la cita dependa de una actuación modificada. La especificación aprobada permite vincular la cita a la actuación y todavía no fija esta regla.

@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Mis amigos · Quedadas · 29 de diciembre de 2026
+
+Decisión 71. Prototipo independiente actualizado con la terminología de Quedadas y colores explícitos en los diálogos. En Edge de escritorio a 360, 375, 390 y 412 píxeles se probó proponer, consultar, responder y dejar una respuesta pendiente. Contraste mínimo medido de 6,56 a 1 en los textos comprobados. Sin cambios en la aplicación publicada. Pendiente la revisión en móvil físico.
+
 ### Mis amigos · Primera pantalla · 29 de diciembre de 2026
 
 Decisión 70. El prototipo independiente de Mis amigos incorpora las pestañas superiores Amigos y Festivales, recuerda la última seleccionada y permite navegar de una persona a una edición y viceversa. Pendiente revisar la siguiente pantalla antes de integrar la propuesta. La aplicación y los servicios de cuentas siguen sin cambios en este paso.

@@ -217,6 +217,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 70. **Acceso a Mis amigos por persona o festival** — *29 de diciembre de 2026.* Dos pestañas superiores, Amigos y Festivales. Recordar la última utilizada. Desde una amistad se consultan sus ediciones visibles. Desde una edición se distingue entre quienes van y quienes muestran interés. Respetar los permisos y mantener la asistencia separada por edición.
 
+71. **Quedadas** — *29 de diciembre de 2026.* En la interfaz española de Mis amigos utilizar «Quedadas» para el apartado, «Proponer quedada» para la acción y «quedar» en las explicaciones. Mantener el contraste de las fichas de propuesta y respuesta en modos claro y oscuro.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
