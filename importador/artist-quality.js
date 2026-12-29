@@ -134,6 +134,7 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
       ...sourceIssues.filter(i => i.severity === 'pending' && !record?.fields[i.field] && !record?.locked?.includes(i.field) && record?.fields[i.field] !== null)
         .map(i => ({ ...i, origin: 'fuente/directorio' })),
     ];
+    issues.push(...require('./artist-field-review').contrast(record,url,source));
     const status = ['error', 'review', 'pending'].find(level => issues.some(i => i.severity === level)) ?? 'clear';
     // Product priorities are distinct from the exhaustive quality checklist.
     // Never use a nominal photo or the fields of an unlinked candidate.

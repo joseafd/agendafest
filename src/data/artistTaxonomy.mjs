@@ -22,6 +22,15 @@ const translatedGenres = new Map(Object.entries({
 }));
 
 const genres = new Map([
+  ['metal symphonique', 'metal sinfónico'], ['metal progressif', 'metal progresivo'],
+  ['deathcore symphonique', 'deathcore sinfónico'], ['symphonic deathcore', 'deathcore sinfónico'],
+  ['black metal symphonique', 'black metal sinfónico'], ['symphonic black metal', 'black metal sinfónico'],
+  ['thrash metal industriel', 'thrash metal industrial'], ['industrial thrash metal', 'thrash metal industrial'],
+  ['hardcore melodique', 'hardcore melódico'], ['hardcore melodico', 'hardcore melódico'],
+  ['metal industriel', 'metal industrial'], ['nu metal indus', 'nu metal industrial'],
+  ['death metal technique', 'death metal técnico'], ['folk oscuro', 'dark folk'],
+  ['power-pop', 'power pop'], ['mathrock', 'math rock'], ['doom', 'doom metal'],
+  ['sludge', 'sludge metal'],
   ['electronic', 'electrónica'], ['musica electronica', 'electrónica'],
   ['modern metal', 'metal moderno'], ['avant-garde metal', 'metal de vanguardia'],
   ['rock melodico', 'rock melódico'],

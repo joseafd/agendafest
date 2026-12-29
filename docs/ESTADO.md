@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Biografías de bandas compartidas y discrepancias de origen · 29 de diciembre de 2026
+
+Se añadieron 97 biografías breves propias a las identidades presentes en varias ediciones, sin cambiar vínculos, horarios ni bloqueos. En el directorio hay 470 fichas con biografía de 767. Restan 293 de una sola edición activa, dos sin edición enlazada y dos protegidas. De las 293, 222 admiten texto inicial y 71 necesitan más datos. No se asignaron los textos iniciales como biografías. Las fichas de este lote no tienen actuaciones enlazadas al Excel.
+
+Las 28 discrepancias incluían género y una también país. Se eligió una etiqueta principal por banda siguiendo su trayectoria musical, con los matices en la biografía. Nailbomb se originó en Phoenix, Estados Unidos. Los datos originales y las referencias se conservan en [artist-review-20261229.json](../importador/artist-review-20261229.json). Estilos y país se comparan como conjuntos de etiquetas normalizadas. Una decisión anterior solo se reutiliza para la misma identidad, URL, campo, valor recibido y valor conservado. Las diferencias nuevas vuelven a revisión. Al regenerar desde el libro, el estilo de Faetooth pasó de Doom a Doom metal por la normalización compartida. No se editó el libro.
+
+Repetición local con las fuentes del corte anterior, incluidas las 97 fichas simuladas sin biografía, sin conflictos pendientes. Pruebas dirigidas de Studio (62), app (25), compilación y auditoría de biografías y redes correctas. Preparar la promoción conjunta desde develop y esperar autorización antes de fusionar. Después, revisar las 71 fichas activas con menos información.
+
 ### Reimportación de Karmøygeddon, YouTube y cola de biografías · 29 de diciembre de 2026
 
 En desarrollo, sin publicar. Reprocesado el texto del [horario oficial](https://www.karmoygeddon.no/schedule) con el lector de la edición y la importación local sobre una copia aislada de la revisión 5. Las 41 actuaciones coinciden en banda, día, escenario y horas. Cero altas, cambios, duplicados y errores. Se mantienen los 39 perfiles guardados. Blood Fire Death y Sublime Eyes siguen sin Spotify acreditado (dos avisos por cada banda). DNS local sin acceso directo, sin consultas en vivo a Spotify. Borrador original intacto.

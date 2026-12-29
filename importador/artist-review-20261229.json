@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "af-adaef574bfdf1cb0602b",
+    "name": "Blue Medusa",
+    "sources": [
+      "https://blabbermouth.net/news/former-arch-enemy-singer-alissa-white-gluz-launches-new-band-blue-medusa",
+      "https://www.patreon.com/AlissaWhiteGluz/posts/blue-medusa-152521029"
+    ]
+  },
+  {
+    "id": "af-8ca0efceb4eeaaab9190",
+    "name": "Parkway Drive",
+    "sources": [
+      "https://www.parkwaydriverock.com/pages/band"
+    ]
+  },
+  {
+    "id": "af-481405e95281299f16ef",
+    "name": "The Dark.FM",
+    "sources": [
+      "https://www.arising-empire.com/artists/the-dark"
+    ]
+  },
+  {
+    "id": "af-2897c46244ce59debdbd",
+    "name": "Cenobia",
+    "sources": [
+      "https://fearlessrecords.com/artists/cenobia/",
+      "https://www.serialmusic.com.au/announcements/cenobia"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Australia",
+        "genre": "Alternative",
+        "url": "https://www.graspop.be/en/bands/cenobia"
+      },
+      {
+        "festival": "hellfest",
+        "country": "AUSTRALIE",
+        "genre": "METAL ALTERNATIF",
+        "url": "https://hellfest.fr/artiste/cenobia"
+      }
+    ],
+    "genre": "Metal alternativo"
+  },
+  {
+    "id": "af-356c1fa613eddbc7ef95",
+    "name": "I Prevail",
+    "sources": [
+      "https://fearlessrecords.com/artists/i-prevail/"
+    ]
+  },
+  {
+    "id": "af-ad77a17db16a07bbd2bb",
+    "name": "Killswitch Engage",
+    "sources": [
+      "https://www.killswitchengage.com/main.aspx"
+    ]
+  },
+  {
+    "id": "af-5002137ebcc566bc8e59",
+    "name": "LORNA SHORE",
+    "sources": [
+      "https://lornashoreband.com/pages/about"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Metalcore",
+        "url": "https://www.graspop.be/en/bands/lorna-shore"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "DEATHCORE SYMPHONIQUE",
+        "url": "https://hellfest.fr/artiste/lorna-shore"
+      }
+    ],
+    "genre": "Deathcore sinfónico"
+  },
+  {
+    "id": "af-a04fcc2f3fcac9b82b1a",
+    "name": "Mötley Crüe",
+    "sources": [
+      "https://www.motley.com/about-motley-crue",
+      "https://www.motley.com/discography",
+      "https://musicbrainz.org/release-group/1d53b31a-6fed-3dcd-860f-d49be19a0228"
+    ]
+  },
+  {
+    "id": "af-c260535bbeb984af6eac",
+    "name": "Static-X",
+    "sources": [
+      "https://www.allmusic.com/artist/static-x-mn0000009441",
+      "https://en.wikipedia.org/wiki/Wisconsin_Death_Trip_%28album%29"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Industrial Metal",
+        "url": "https://www.graspop.be/en/bands/static-x"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "NU METAL INDUS",
+        "url": "https://hellfest.fr/artiste/static-x"
+      }
+    ],
+    "genre": "Metal industrial"
+  },
+  {
+    "id": "af-3c16a7379b8a100e3e30",
+    "name": "Therion",
+    "sources": [
+      "https://www.metal-archives.com/band/view/id/94",
+      "https://www.allmusic.com/artist/therion-mn0000925598",
+      "https://www.nuclearblast.com/pages/therion"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Sweden",
+        "genre": "Symphonic",
+        "url": "https://www.graspop.be/en/bands/therion"
+      },
+      {
+        "festival": "hellfest",
+        "country": "SUEDE",
+        "genre": "METAL SYMPHONIQUE",
+        "url": "https://hellfest.fr/artiste/therion"
+      }
+    ],
+    "genre": "Metal sinfónico"
+  },
+  {
+    "id": "af-8bbc0464d12de82c9756",
+    "name": "Amon Amarth",
+    "sources": [
+      "https://www.sonymusic.co.uk/artist/amon-amarth/"
+    ]
+  },
+  {
+    "id": "af-ad4b980b69b4f5f85fb0",
+    "name": "Brutus",
+    "sources": [
+      "https://hasslerecords.com/pages/brutus",
+      "https://narrativegroup.co/talents/brutus/",
+      "https://en.wikipedia.org/wiki/Brutus_%28Belgian_band%29"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Belgium",
+        "genre": "Mathrock",
+        "url": "https://www.graspop.be/en/bands/brutus"
+      },
+      {
+        "festival": "hellfest",
+        "country": "BELGIQUE",
+        "genre": "POST HARDCORE",
+        "url": "https://hellfest.fr/artiste/brutus"
+      }
+    ],
+    "genre": "Post-hardcore"
+  },
+  {
+    "id": "af-a357ad8a91d4f2274ecc",
+    "name": "Clutch",
+    "sources": [
+      "https://ramentertainment.com/clutch"
+    ]
+  },
+  {
+    "id": "af-3992313f34007e33c6ba",
+    "name": "Daughtry",
+    "sources": [
+      "https://www.allmusic.com/artist/mn0000567153",
+      "https://music.apple.com/us/album/daughtry/214412700"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Hard Rock",
+        "url": "https://www.graspop.be/en/bands/daughtry"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "POST GRUNGE",
+        "url": "https://hellfest.fr/artiste/daughtry"
+      }
+    ],
+    "genre": "Hard rock"
+  },
+  {
+    "id": "af-8da94eeb71ca61980479",
+    "name": "Faith No More",
+    "sources": [
+      "https://www.fnm.com/bio.shtml"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative",
+        "url": "https://www.graspop.be/en/bands/faith-no-more"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "FUSION",
+        "url": "https://hellfest.fr/artiste/faith-no-more"
+      }
+    ],
+    "genre": "Metal alternativo"
+  },
+  {
+    "id": "af-e3e54b812c2050e23ee2",
+    "name": "Finntroll",
+    "sources": [
+      "https://nem.fi/artists/finntroll/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Finland",
+        "genre": "Folk / Pagan / Viking",
+        "url": "https://www.graspop.be/en/bands/finntroll"
+      },
+      {
+        "festival": "hellfest",
+        "country": "FINLANDE",
+        "genre": "FOLK BLACK METAL",
+        "url": "https://hellfest.fr/artiste/finntroll"
+      }
+    ],
+    "genre": "Folk metal"
+  },
+  {
+    "id": "af-49656e0d82f38a86761b",
+    "name": "KREATOR",
+    "sources": [
+      "https://www.nuclearblast.com/pages/kreator"
+    ]
+  },
+  {
+    "id": "af-0640477976d2c8ad557f",
+    "name": "PRIMORDIAL",
+    "sources": [
+      "https://www.primordialofficial.com/band"
+    ]
+  },
+  {
+    "id": "af-3fbe2c23fb0908fad349",
+    "name": "Sevendust",
+    "sources": [
+      "https://www.allmusic.com/artist/p203307",
+      "https://sevendust.com/",
+      "https://label.napalmrecords.com/images/bands/sevendust/Bio%20-%20Sevendust%202026%20FINAL.pdf#page=3"
+    ]
+  },
+  {
+    "id": "af-cc49350c34cabb86081e",
+    "name": "Static Dress",
+    "sources": [
+      "https://www1.wdr.de/fernsehen/rockpalast/bands/ueber-static-dress-100.amp",
+      "https://www.allmusic.com/artist/static-dress-mn0004209836",
+      "https://www.kerrang.com/album-review-static-dress-rouge-carpet-disaster-olli-appleyard-leeds-post-hardcore/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United Kingdom",
+        "genre": "Metalcore",
+        "url": "https://www.graspop.be/en/bands/static-dress"
+      },
+      {
+        "festival": "hellfest",
+        "country": "ROYAUME-UNI",
+        "genre": "POST HARDCORE",
+        "url": "https://hellfest.fr/artiste/static-dress"
+      }
+    ],
+    "genre": "Post-hardcore"
+  },
+  {
+    "id": "af-2cd394eef855e046e581",
+    "name": "THE BARBARIANS OF CALIFORNIA",
+    "sources": [
+      "https://music.wmeagency.com/Music/thebarbariansofcalifornia"
+    ]
+  },
+  {
+    "id": "af-86b0467bb6b54ef573a0",
+    "name": "Novelists",
+    "sources": [
+      "https://www.rockenseine.com/en/artist/novelists/",
+      "https://www.grimmgent.com/novelists-announce-new-album-coda-and-release-single-all-for-nothing/",
+      "https://en.wikipedia.org/wiki/Novelists_%28band%29"
+    ]
+  },
+  {
+    "id": "af-3ff4bce6422b82a4ba71",
+    "name": "Watain",
+    "sources": [
+      "https://www.nuclearblast.com/pages/watain"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Sweden",
+        "genre": "Black Metal, Metal",
+        "url": "https://www.graspop.be/en/bands/watain"
+      },
+      {
+        "festival": "hellfest",
+        "country": "SUEDE",
+        "genre": "BLACK METAL",
+        "url": "https://hellfest.fr/artiste/watain"
+      }
+    ],
+    "genre": "Black metal"
+  },
+  {
+    "id": "af-3048dcb7218635ac5a77",
+    "name": "BIG ASS TRUCK I.E.",
+    "sources": [
+      "https://www.nuclearblast.com/blogs/news/big-ass-truck-i-e-hitches-their-hardcore-rig-to-nuclear-blast-records"
+    ]
+  },
+  {
+    "id": "af-0c84333762fa9a302cb9",
+    "name": "CELESTIAL SANCTUARY",
+    "sources": [
+      "https://www.celestial-sanctuary.com/bio"
+    ]
+  },
+  {
+    "id": "af-d07d58081d73033fcc2d",
+    "name": "ANNA VON HAUSSWOLFF",
+    "sources": [
+      "https://www.opera.se/en/dance/choreographers-and-guest-artists/anna-von-hausswolff/"
+    ]
+  },
+  {
+    "id": "af-cc8ef88eff9f1cab07a8",
+    "name": "NEUROSIS",
+    "sources": [
+      "https://www.neurosis.com/about",
+      "https://www.neurosis.com/news/2026/3/19/neurosis-returns-with-first-new-album-in-a-decade-an-undying-love-for-a-burning-world-aaron-turner-joins-lineup-physical-preorders-available-band-to-play-fire-in-the-mountains",
+      "https://www.decibelmagazine.com/2016/08/26/neurosis-through-silver-in-blood/"
+    ]
+  },
+  {
+    "id": "af-c7e87287c8ed404b7955",
+    "name": "Armored Saint",
+    "sources": [
+      "https://metalhalloffame.org/inductees/armored-saint/"
+    ]
+  },
+  {
+    "id": "af-b3d0dc22d7460cbcff89",
+    "name": "Bad Religion",
+    "sources": [
+      "https://www.epitaph.com/collections/bad-religion"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Punk",
+        "url": "https://www.graspop.be/en/bands/bad-religion"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "PUNK ROCK",
+        "url": "https://hellfest.fr/artiste/bad-religion"
+      }
+    ],
+    "genre": "Punk rock"
+  },
+  {
+    "id": "af-a0691d03afec1d4bd7fb",
+    "name": "blink-182",
+    "sources": [
+      "https://www.allmusic.com/artist/mn0000757342"
+    ]
+  },
+  {
+    "id": "af-7e2340fae4dc4fd29b2a1a071fe3aea2",
+    "name": "Bloodhunter",
+    "sources": [
+      "https://www.bloodhunter.net/bio",
+      "https://www.bloodhunter.net/discography"
+    ]
+  },
+  {
+    "id": "af-059867a1e1e49badd649",
+    "name": "Body Count Feat. Ice-T",
+    "sources": [
+      "https://www.universalmusic.fr/artistes/40111904248"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Thrash Metal",
+        "url": "https://www.graspop.be/en/bands/body-count-feat-ice-t"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "HARDCORE",
+        "url": "https://hellfest.fr/artiste/body-count-feat-ice-t"
+      }
+    ],
+    "genre": "Thrash metal"
+  },
+  {
+    "id": "af-3b4f2ef4b6d0c8a1fb1a",
+    "name": "Cage Fight",
+    "sources": [
+      "https://www.spinefarmrecords.com/579/artists/cage-fight",
+      "https://www.candlelightrecords.co.uk/uk-thrash-hardcore-outfit-cage-fight-sign-worldwide-deal-with-candlelight-self-titled-album-out-may-13th/",
+      "https://www.allmusic.com/artist/mn0004190836"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United Kingdom",
+        "genre": "Metalcore",
+        "url": "https://www.graspop.be/en/bands/cage-fight"
+      },
+      {
+        "festival": "hellfest",
+        "country": "ROYAUME-UNI",
+        "genre": "HARDCORE",
+        "url": "https://hellfest.fr/artiste/cage-fight"
+      }
+    ],
+    "genre": "Hardcore"
+  },
+  {
+    "id": "af-637f80ceba8a7951f45c",
+    "name": "CRADLE OF FILTH",
+    "sources": [
+      "https://www.cradleoffilth.com/band"
+    ]
+  },
+  {
+    "id": "af-9edb5bdd3a327761fe8a",
+    "name": "Currents",
+    "sources": [
+      "https://www.allmusic.com/artist/currents-mn0003601827/biography",
+      "https://www.allmusic.com/artist/mn0003601827"
+    ]
+  },
+  {
+    "id": "af-b55dd602f52da34d57cf",
+    "name": "Dimmu Borgir",
+    "sources": [
+      "https://www.dimmu-borgir.com/band"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Norway",
+        "genre": "Black Metal",
+        "url": "https://www.graspop.be/en/bands/dimmu-borgir"
+      },
+      {
+        "festival": "hellfest",
+        "country": "NORVEGE",
+        "genre": "BLACK METAL SYMPHONIQUE",
+        "url": "https://hellfest.fr/artiste/dimmu-borgir"
+      }
+    ],
+    "genre": "Black metal sinfónico"
+  },
+  {
+    "id": "af-e73cf8adf25ac0c606c4",
+    "name": "Dropkick Murphys",
+    "sources": [
+      "https://www.epitaph.com/collections/dropkick-murphys"
+    ]
+  },
+  {
+    "id": "af-269b73b8b30d0cd0da1d",
+    "name": "Enter Shikari",
+    "sources": [
+      "https://www.officialcharts.com/artist/2153/enter-shikari/"
+    ]
+  },
+  {
+    "id": "af-c50fe95a8d660f60e36a",
+    "name": "Fit For A King",
+    "sources": [
+      "https://fitforakingband.com/pages/about"
+    ]
+  },
+  {
+    "id": "af-1e738f8b625228d8aaa7",
+    "name": "From Ashes To New",
+    "sources": [
+      "https://sropr.com/portfolio/from-ashes-to-new/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative, Nu-metal",
+        "url": "https://www.graspop.be/en/bands/from-ashes-to-new"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "NU-METALCORE",
+        "url": "https://hellfest.fr/artiste/from-ashes-to-new"
+      }
+    ],
+    "genre": "Nu metal"
+  },
+  {
+    "id": "af-0f3029196bb3a05e681e",
+    "name": "GRAVE DIGGER",
+    "sources": [
+      "https://www.grave-digger.de/",
+      "https://smv.de/catalogue/writer/grave-digger"
+    ]
+  },
+  {
+    "id": "af-4a3b462548f9c5737ca5",
+    "name": "Korpiklaani",
+    "sources": [
+      "https://korpiklaani.com/?page_id=15"
+    ]
+  },
+  {
+    "id": "af-ac8c5f8c985f7cb66a9d",
+    "name": "MILLENCOLIN",
+    "sources": [
+      "https://eu.epitaph.com/collections/millencolin",
+      "https://millencolin.com/project/pennybridge-pioneers/"
+    ]
+  },
+  {
+    "id": "af-36505dc876b279a56c29",
+    "name": "Nailbomb",
+    "sources": [
+      "https://www.allmusic.com/artist/nailbomb-mn0000856763/biography",
+      "https://www.metal-archives.com/bands/Nailbomb/1398"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Thrash Metal",
+        "url": "https://www.graspop.be/en/bands/nailbomb"
+      },
+      {
+        "festival": "hellfest",
+        "country": "BRESIL",
+        "genre": "THRASH METAL INDUSTRIEL",
+        "url": "https://hellfest.fr/artiste/nailbomb"
+      }
+    ],
+    "genre": "Thrash metal industrial",
+    "country": "Estados Unidos"
+  },
+  {
+    "id": "af-ea04a128d65a404217e9",
+    "name": "SHOWING TEETH",
+    "sources": [
+      "https://woub.org/2025/11/20/showing-teeth-on-finding-her-voice-recording-in-her-car-and-launching-labyrinth/",
+      "https://www.spinefarmrecords.com/647/artists/showing-teeth"
+    ]
+  },
+  {
+    "id": "af-1b8a62e1d4f487459832",
+    "name": "Simple Plan",
+    "sources": [
+      "https://www.coalitionmusic.com/artist-roster/simple-plan",
+      "https://www.allmusic.com/artist/simple-plan-mn0000049062/biography",
+      "https://officialsimpleplan.com/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Canada",
+        "genre": "Punkrock",
+        "url": "https://www.graspop.be/en/bands/simple-plan"
+      },
+      {
+        "festival": "hellfest",
+        "country": "CANADA",
+        "genre": "POP PUNK",
+        "url": "https://hellfest.fr/artiste/simple-plan"
+      }
+    ],
+    "genre": "Pop punk"
+  },
+  {
+    "id": "af-57c2bb0882087c851962",
+    "name": "SPEED",
+    "sources": [
+      "https://www.allmusic.com/artist/speed-mn0004232667",
+      "https://www.deathwishdirect.com/new-releases/category/Flatspot",
+      "https://www.sbs.com.au/news/article/australian-hardcore-band-speed-on-making-community-from-chaos/ejqim6r47"
+    ]
+  },
+  {
+    "id": "af-ad4ad637091b3724e754",
+    "name": "Staind",
+    "sources": [
+      "https://www.allmusic.com/artist/staind-mn0000178799",
+      "https://media.rhino.com/press-release/break-cycle",
+      "https://www.allmusic.com/artist/mn0000178799"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative",
+        "url": "https://www.graspop.be/en/bands/staind"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "METAL ALTERNATIF",
+        "url": "https://hellfest.fr/artiste/staind"
+      }
+    ],
+    "genre": "Metal alternativo"
+  },
+  {
+    "id": "af-f0dd7c5d8757699ee77a",
+    "name": "SYMPHONY X",
+    "sources": [
+      "https://www.symphonyx.com/site/band/",
+      "https://www.nuclearblast.com/pages/symphony-x"
+    ]
+  },
+  {
+    "id": "af-85d301920e58ffbd52b0",
+    "name": "Towards The Sinister",
+    "sources": [
+      "https://blabbermouth.net/news/founding-my-dying-bride-members-join-forces-in-towards-the-sinister"
+    ]
+  },
+  {
+    "id": "af-9d16c9e9425889e48a2e",
+    "name": "Triptykon",
+    "sources": [
+      "https://www.triptykon.net/",
+      "https://www.triptykon.net/biography/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Switzerland",
+        "genre": "Doom Metal, Gothic",
+        "url": "https://www.graspop.be/en/bands/triptykon"
+      },
+      {
+        "festival": "hellfest",
+        "country": "SUISSE",
+        "genre": "DOOM",
+        "url": "https://hellfest.fr/artiste/triptykon"
+      }
+    ],
+    "genre": "Doom metal"
+  },
+  {
+    "id": "af-4a66a1a64e5aeab142cf",
+    "name": "VINDICTA",
+    "sources": [
+      "https://vindicta-official.com/",
+      "https://metalitalia.com/articolo/vindicta-la-nuova-band-delle-ex-dogma/"
+    ]
+  },
+  {
+    "id": "af-fbc1e4292945f68e4898",
+    "name": "Boris",
+    "sources": [
+      "https://www.allmusic.com/artist/p476294",
+      "https://inoxia-rec.com/collections/boris"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Japan",
+        "genre": "Post metal",
+        "url": "https://www.graspop.be/en/bands/boris"
+      },
+      {
+        "festival": "hellfest",
+        "country": "JAPON",
+        "genre": "DOOM",
+        "url": "https://hellfest.fr/artiste/boris"
+      }
+    ],
+    "genre": "Doom metal"
+  },
+  {
+    "id": "af-2f3653fb701ad705afcb",
+    "name": "Dayseeker",
+    "sources": [
+      "https://www.spinefarmrecords.com/19/artists/dayseeker"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative, Electronic Rock",
+        "url": "https://www.graspop.be/en/bands/dayseeker"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "METALCORE",
+        "url": "https://hellfest.fr/artiste/dayseeker"
+      }
+    ],
+    "genre": "Post-hardcore"
+  },
+  {
+    "id": "af-297d9b2028b2f4e1bd35",
+    "name": "DOWN",
+    "sources": [
+      "https://down-nola.com/pages/about-us"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Sludge",
+        "url": "https://www.graspop.be/en/bands/down"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "SOUTHERN METAL",
+        "url": "https://hellfest.fr/artiste/down"
+      }
+    ],
+    "genre": "Sludge metal"
+  },
+  {
+    "id": "af-d50faadbe051a9b83564",
+    "name": "Forbidden",
+    "sources": [
+      "https://officialforbidden.com/pages/about"
+    ]
+  },
+  {
+    "id": "af-9e00d23cf5cd5dd434c7",
+    "name": "Ghostemane",
+    "sources": [
+      "https://narrativegroup.co/talents/ghostemane/",
+      "https://pitchfork.com/reviews/albums/ghostemane-anti-icon/"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative",
+        "url": "https://www.graspop.be/en/bands/ghostemane"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "TRAP METAL",
+        "url": "https://hellfest.fr/artiste/ghostemane"
+      }
+    ],
+    "genre": "Trap metal"
+  },
+  {
+    "id": "af-a5ccda323e7450ef3e5a",
+    "name": "Graveyard",
+    "sources": [
+      "https://www.nuclearblast.com/es/pages/album/6"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Sweden",
+        "genre": "Hard Rock",
+        "url": "https://www.graspop.be/en/bands/graveyard"
+      },
+      {
+        "festival": "hellfest",
+        "country": "SUEDE",
+        "genre": "STONER",
+        "url": "https://hellfest.fr/artiste/graveyard"
+      }
+    ],
+    "genre": "Hard rock"
+  },
+  {
+    "id": "af-b6bea280eb8a4df11278",
+    "name": "JOHN GARCIA",
+    "sources": [
+      "https://www.allmusic.com/artist/garcia-mn0000228074",
+      "https://blabbermouth.net/news/former-kyuss-singers-john-garcia-and-the-band-of-gold-to-release-self-titled-album-in-january"
+    ]
+  },
+  {
+    "id": "af-4c110f839f17fba84f4a",
+    "name": "KYLESA",
+    "sources": [
+      "https://kylesa.webflow.io/",
+      "https://pitchfork.com/reviews/albums/12807-static-tensions/"
+    ]
+  },
+  {
+    "id": "af-138654db60e4c58a2b68",
+    "name": "Ladrones",
+    "sources": [
+      "https://www.ladrones.mx/en/bio/"
+    ]
+  },
+  {
+    "id": "af-874940df98674d4c9a5f",
+    "name": "ME AND THAT MAN",
+    "sources": [
+      "https://www.allmusic.com/artist/me-and-that-man-mn0003582213",
+      "https://alcatraz.be/en/bands/me-and-that-man"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Poland",
+        "genre": "Rock",
+        "url": "https://www.graspop.be/en/bands/me-and-that-man"
+      },
+      {
+        "festival": "hellfest",
+        "country": "POLOGNE",
+        "genre": "DARK FOLK",
+        "url": "https://hellfest.fr/artiste/me-and-that-man"
+      }
+    ],
+    "genre": "Dark folk"
+  },
+  {
+    "id": "af-39df35924eb04698015b",
+    "name": "NAPALM DEATH",
+    "sources": [
+      "https://www.napalmdeath.org/"
+    ]
+  },
+  {
+    "id": "af-f20b1955342e28124c56",
+    "name": "PARTY CANNON",
+    "sources": [
+      "https://party-cannon.com/",
+      "https://en.wikipedia.org/wiki/Party_Cannon",
+      "https://www.metal-archives.com/bands/Party_Cannon"
+    ]
+  },
+  {
+    "id": "af-9b8133d2ef3aa92f091f",
+    "name": "Tom Morello",
+    "sources": [
+      "https://metalhalloffame.org/inductees/tom-morello/",
+      "https://www.tommorello.com/discography"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United States",
+        "genre": "Alternative",
+        "url": "https://www.graspop.be/en/bands/tom-morello"
+      },
+      {
+        "festival": "hellfest",
+        "country": "USA",
+        "genre": "METAL ALTERNATIF",
+        "url": "https://hellfest.fr/artiste/tom-morello"
+      }
+    ],
+    "genre": "Rock alternativo"
+  },
+  {
+    "id": "af-8c88ffa57499aa1adc50",
+    "name": "Vio-lence",
+    "sources": [
+      "https://www.fmmusicmanagement.com/portfolio-item/vio-lence/"
+    ]
+  },
+  {
+    "id": "af-b53a6ab06efe6e511ceb",
+    "name": "Beartooth",
+    "sources": [
+      "https://beartooth.bandcamp.com/album/pure-ecstasy"
+    ]
+  },
+  {
+    "id": "af-fce7386f72312d349112",
+    "name": "Comeback Kid",
+    "sources": [
+      "https://victoryrecords.com/artist/comeback-kid/",
+      "https://www.nuclearblast.com/pages/comeback-kid"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "Canada",
+        "genre": "Hardcore",
+        "url": "https://www.graspop.be/en/bands/comeback-kid"
+      },
+      {
+        "festival": "hellfest",
+        "country": "CANADA",
+        "genre": "HARDCORE MELODIQUE",
+        "url": "https://hellfest.fr/artiste/comeback-kid"
+      }
+    ],
+    "genre": "Hardcore melódico"
+  },
+  {
+    "id": "af-026f5a001ace044fbdc6",
+    "name": "GIDEON",
+    "sources": [
+      "https://equalvision.com/blogs/news/gideon-release-new-record-more-power-more-pain",
+      "https://www.gigantic.com/gideon-tickets"
+    ]
+  },
+  {
+    "id": "af-a11200b35389f49888d1",
+    "name": "Hot Milk",
+    "sources": [
+      "https://www.sonymusic.co.uk/artist/hot-milk/",
+      "https://www.allmusic.com/artist/hot-milk-mn0004089288/biography"
+    ],
+    "received": [
+      {
+        "festival": "graspop",
+        "country": "United Kingdom",
+        "genre": "Pop Metal, Emo",
+        "url": "https://www.graspop.be/en/bands/hot-milk"
+      },
+      {
+        "festival": "hellfest",
+        "country": "ROYAUME-UNI",
+        "genre": "POWER-POP",
+        "url": "https://hellfest.fr/artiste/hot-milk"
+      }
+    ],
+    "genre": "Power pop"
+  },
+  {
+    "id": "af-532e8e134084476453a6",
+    "name": "Jinjer",
+    "sources": [
+      "https://www.jinjer-metal.com/bio"
+    ]
+  },
+  {
+    "id": "af-1275723a6fdcfe9dec2f",
+    "name": "JUDAS PRIEST",
+    "sources": [
+      "https://www.sonymusic.co.uk/artist/judas-priest/",
+      "https://judaspriest.com/disc/"
+    ]
+  },
+  {
+    "id": "af-ced560d4a44f3866a026",
+    "name": "KING BUFFALO",
+    "sources": [
+      "https://kingbuffalo.com/band"
+    ]
+  },
+  {
+    "id": "af-4bb63f5208ef24454d18",
+    "name": "LOCKED SHUT",
+    "sources": [
+      "https://www.skiddle.com/artists/locked-shut-123620670/",
+      "https://lockedshut.bandcamp.com/"
+    ]
+  },
+  {
+    "id": "af-f537c0d6c1e8b860dc63",
+    "name": "Pierce The Veil",
+    "sources": [
+      "https://fearlessrecords.com/artists/pierce-the-veil/"
+    ]
+  },
+  {
+    "id": "af-83627a9ee923a61ac9d7",
+    "name": "PRIMUS",
+    "sources": [
+      "https://www.allmusic.com/artist/primus-mn0000359326/biography"
+    ]
+  },
+  {
+    "id": "af-648d9208c6334d26989a",
+    "name": "SLOMOSA",
+    "sources": [
+      "https://www.slomosamusic.com/",
+      "https://www.mnrk.com/press-room/2024/07/slomosa-sign-to-mnrk-heavy-band-to-release-new-lp-tundra-rock-september-13/"
+    ]
+  },
+  {
+    "id": "af-ec20742eb663437b1f3d",
+    "name": "U.D.O",
+    "sources": [
+      "https://www.allmusic.com/artist/udo-mn0000218895/biography",
+      "https://www.metal-archives.com/band/view/id/342"
+    ]
+  },
+  {
+    "id": "af-2cf9ff708c9819cb2ba8",
+    "name": "XCOMM",
+    "sources": [
+      "https://xcommpunx.com/about/"
+    ]
+  },
+  {
+    "id": "af-d819cfda843b97b4ff25",
+    "name": "BABE HAVEN",
+    "sources": [
+      "https://hasslerecords.com/pages/babe-haven",
+      "https://www.crashrecords.co.uk/collections/punk/products/babe-haven-nuisance-pre-order"
+    ]
+  },
+  {
+    "id": "af-2688492b73112487b11e",
+    "name": "BELPHEGOR",
+    "sources": [
+      "https://www.belphegor.at/biography.htm"
+    ]
+  },
+  {
+    "id": "af-1b16b980037f31271a74",
+    "name": "Blood For Blood",
+    "sources": [
+      "https://victoryrecords.com/artist/blood-for-blood/"
+    ]
+  },
+  {
+    "id": "af-71fe952032eb565ee3ef",
+    "name": "CARNIVORE A.D.",
+    "sources": [
+      "https://blabbermouth.net/news/carnivore-a-d-signs-with-apostasy-records"
+    ]
+  },
+  {
+    "id": "af-d4efae70b5c88e940b02",
+    "name": "CROWQUILL",
+    "sources": [
+      "https://www.kerrang.com/crowquill-announce-debut-album-slept-with-cannula",
+      "https://2000trees.co.uk/line-up/crowquill"
+    ]
+  },
+  {
+    "id": "af-19f51be57261f3881003",
+    "name": "Humanity’s Last Breath",
+    "sources": [
+      "https://www.goteborgbrinner.se/artists/humanitys-last-breath"
+    ]
+  },
+  {
+    "id": "af-5ebaa8b496c69f2ccb66",
+    "name": "Kansas",
+    "sources": [
+      "https://kansasband.com/history/"
+    ]
+  },
+  {
+    "id": "af-ad0ee6464a20115b4447",
+    "name": "NILE",
+    "sources": [
+      "https://nile-official.com/",
+      "https://www.allmusic.com/artist/mn0000870938"
+    ]
+  },
+  {
+    "id": "af-a88b65c616e8e1a9e953",
+    "name": "Windwaker",
+    "sources": [
+      "https://concord.com/artist/windwaker/",
+      "https://concord.com/concord-albums/hyperviolence/"
+    ]
+  },
+  {
+    "id": "af-d03d685a51afee69011a",
+    "name": "WITCH FEVER",
+    "sources": [
+      "https://www.sonymusic.co.uk/artist/witch-fever"
+    ]
+  },
+  {
+    "id": "af-ab926e051fb744c5996db63fb6848a80",
+    "name": "WIND ROSE",
+    "sources": [
+      "https://universalmusic.fr/artistes/32232992676"
+    ]
+  },
+  {
+    "id": "af-90ea5ebcffccd2dfc575",
+    "name": "WYATT E.",
+    "sources": [
+      "https://shop.season-of-mist.com/products/wyatt-e-mount-sinai-aswan-mini-lp",
+      "https://gigmit-production.s3.amazonaws.com/uploads/media_item/436083/Wyatt_E._-_Dossier_de_presse.pdf#page=4"
+    ]
+  },
+  {
+    "id": "af-a2ae8c9c42304391b2f7e3d2c556ffaa",
+    "name": "Beast in Black",
+    "sources": [
+      "https://www.nuclearblast.com/pages/beast-in-black"
+    ]
+  },
+  {
+    "id": "af-030fb043657046318126bcd5d64ec6fb",
+    "name": "Halestorm",
+    "sources": [
+      "https://www.allmusic.com/artist/halestorm-mn0000662952",
+      "https://www.grammy.com/artists/halestorm/17658/"
+    ]
+  },
+  {
+    "id": "af-f2cfbe3572104595bc0c32ad432d7403",
+    "name": "Knocked Loose",
+    "sources": [
+      "https://knockedloose.com/pages/about-us",
+      "https://crackmagazine.net/article/profiles/knocked-loose-cover-story-interview/"
+    ]
+  },
+  {
+    "id": "af-21503e24549044408ab67cbb7267b0a0",
+    "name": "Left to Suffer",
+    "sources": [
+      "https://sheltermusic.com/artist/left-to-suffer/"
+    ]
+  },
+  {
+    "id": "af-adfe7f89f93d4173b95077bd83a64b0a",
+    "name": "Make Them Suffer",
+    "sources": [
+      "https://opendoormgmt.com.au/make-them-suffer"
+    ]
+  },
+  {
+    "id": "af-00e4a537691b46fb805d553ca80019e7",
+    "name": "Shadow of Intent",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shadow_of_Intent",
+      "https://www.metal1.info/interviews/shadow-of-intent/?lang=english"
+    ]
+  }
+]

@@ -569,7 +569,8 @@
         "officialWebsite": "https://www.amonamarth.com/",
         "instagramUrl": "https://instagram.com/amonamarth",
         "facebookUrl": "https://facebook.com/amonamarth",
-        "tiktokUrl": "https://tiktok.com/@amonamarthband"
+        "tiktokUrl": "https://tiktok.com/@amonamarthband",
+        "description": "Amon Amarth nació en Tumba, Suecia, en 1992. La voz grave de Johan Hegg narra historias de la mitología nórdica sobre guitarras de death metal melódico, como en «Twilight of the Thunder God»."
       }
     },
     {
@@ -760,7 +761,8 @@
         "genre": "Darkwave neo classique",
         "youtubeUrl": "https://www.youtube.com/watch?v=Nre0hcDz5TI",
         "instagramUrl": "https://instagram.com/annavonhausswolff",
-        "facebookUrl": "https://facebook.com/annavonhausswolff"
+        "facebookUrl": "https://facebook.com/annavonhausswolff",
+        "description": "La compositora, cantante y organista Anna von Hausswolff nació en Gotemburgo. El órgano de tubos ocupa un lugar central en su música, desde las piezas cantadas de «Dead Magic» hasta el álbum instrumental «All Thoughts Fly»."
       }
     },
     {
@@ -955,7 +957,8 @@
         "facebookUrl": "https://facebook.com/thearmoredsaint",
         "xUrl": "https://x.com/thearmoredsaint",
         "youtubeUrl": "https://www.youtube.com/watch?v=tc2Sh94w78E",
-        "displayName": "Armored Saint"
+        "displayName": "Armored Saint",
+        "description": "Armored Saint se formó en Los Ángeles en 1982. La voz de John Bush y el bajo de Joey Vera son dos de las señas de identidad de su heavy metal, presente en «March of the Saint» y «Symbol of Salvation»."
       }
     },
     {
@@ -1185,7 +1188,8 @@
         "country": "Estados Unidos",
         "genre": "Queer punk",
         "youtubeUrl": "https://www.youtube.com/watch?v=TE9esVuSvEs",
-        "instagramUrl": "https://instagram.com/babehavenband"
+        "instagramUrl": "https://instagram.com/babehavenband",
+        "description": "Babe Haven combina punk, influencias del movimiento riot grrrl y riffs de nu metal. En su disco «Nuisance» el grupo estadounidense alterna voces gritadas, estribillos melódicos y cambios bruscos de ritmo."
       }
     },
     {
@@ -1231,7 +1235,8 @@
         "facebookUrl": "https://facebook.com/badreligion",
         "xUrl": "https://x.com/badreligion",
         "youtubeUrl": "https://www.youtube.com/watch?v=v-D-fn-Z04w",
-        "displayName": "Bad Religion"
+        "displayName": "Bad Religion",
+        "description": "Bad Religion nació en Los Ángeles en 1980. Las armonías vocales, el ritmo acelerado de las guitarras y las letras de crítica social definen el punk melódico de discos como «Suffer» y «No Control»."
       }
     },
     {
@@ -1319,7 +1324,8 @@
         "instagramUrl": "https://instagram.com/beartoothband",
         "facebookUrl": "https://facebook.com/BEARTOOTHband",
         "tiktokUrl": "https://tiktok.com/@beartoothband",
-        "xUrl": "https://x.com/beartoothband"
+        "xUrl": "https://x.com/beartoothband",
+        "description": "Caleb Shomo puso en marcha Beartooth en Ohio tras su etapa en Attack Attack! En el estudio asumió la voz y la grabación de los instrumentos, dando forma al cruce de hardcore y melodía de «Disgusting»."
       }
     },
     {
@@ -1336,7 +1342,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "El guitarrista Anton Kabanen fundó Beast in Black en Helsinki en 2015. La voz de Yannis Papadopoulos sobresale en una combinación de power metal, sintetizadores y ritmos de baile que ya aparece en «Berserker»."
+      },
       "locked": []
     },
     {
@@ -1367,7 +1375,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "El cantante y guitarrista Helmuth fundó Belphegor en Austria. El grupo combina la velocidad y la precisión del death metal con las atmósferas de black metal en discos como «Lucifer Incestus» y «The Devils»."
+      }
     },
     {
       "id": "af-8fce59c22627ac7e99b4",
@@ -1453,7 +1463,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Big Ass Truck I.E. procede del Inland Empire, al este de Los Ángeles. El grupo lleva el imaginario de los camiones y el humor a un hardcore de guitarras graves y parones rítmicos."
+      }
     },
     {
       "id": "af-6c91a863639cda1c3551",
@@ -1607,7 +1619,8 @@
         "facebookUrl": "https://facebook.com/blink182",
         "tiktokUrl": "https://tiktok.com/@blink182",
         "xUrl": "https://x.com/blink182",
-        "displayName": "blink-182"
+        "displayName": "blink-182",
+        "description": "Blink-182 surgió en el sur de California. Mark Hoppus, Tom DeLonge y Travis Barker llevaron el pop punk a una audiencia masiva con «Enema of the State», que incluye «All the Small Things»."
       }
     },
     {
@@ -1694,7 +1707,8 @@
         "spotifyUrl": "https://open.spotify.com/artist/1x61OF80wiXb3qawWTGUDA",
         "officialWebsite": "https://www.bloodforblood.com/",
         "instagramUrl": "https://instagram.com/bloodforbloodofficial",
-        "facebookUrl": "https://facebook.com/officialbloodforblood"
+        "facebookUrl": "https://facebook.com/officialbloodforblood",
+        "description": "Blood for Blood surgió en la escena hardcore de Boston en los años noventa. En «Revenge on Society» y «Outlaw Anthems» el grupo une la crudeza del hardcore con los coros colectivos del punk callejero."
       }
     },
     {
@@ -1730,7 +1744,9 @@
           "url": "https://zliverock.com/artistas/bloodhunter"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "El guitarrista Dani Arcos fundó Bloodhunter en Galicia en 2008. Con Diva Satánica a la voz, el grupo ha desarrollado su death metal melódico en trabajos como «The End of Faith» y «Knowledge Was the Price»."
+      },
       "locked": []
     },
     {
@@ -1782,7 +1798,8 @@
         "instagramUrl": "https://instagram.com/bluemedusamusic",
         "facebookUrl": "https://facebook.com/bluemedusamusic",
         "tiktokUrl": "https://tiktok.com/@bluemedusamusic",
-        "xUrl": "https://x.com/bluemedusamusic"
+        "xUrl": "https://x.com/bluemedusamusic",
+        "description": "Blue Medusa es el proyecto de la cantante canadiense Alissa White-Gluz tras su etapa en Arch Enemy. Las guitarristas Alyssa Day y Dani Sophia completan el núcleo con el que presentó la banda."
       }
     },
     {
@@ -1841,7 +1858,8 @@
         "facebookUrl": "https://facebook.com/bodycountofficial",
         "tiktokUrl": "https://tiktok.com/@bodycountband",
         "xUrl": "https://x.com/BodyCountBand",
-        "displayName": "Body Count Feat. Ice-T"
+        "displayName": "Body Count Feat. Ice-T",
+        "description": "Ice-T y el guitarrista Ernie C pusieron en marcha Body Count en Los Ángeles. Desde su debut homónimo de 1992, la banda combina la crítica social de sus letras con riffs de thrash metal y la contundencia del hardcore."
       }
     },
     {
@@ -1936,12 +1954,13 @@
       "locked": [],
       "fields": {
         "country": "Japón",
-        "genre": "Post-metal",
+        "genre": "Doom metal",
         "spotifyUrl": "https://open.spotify.com/artist/3EgMK920cIH5aLxFnJ6zSi",
         "officialWebsite": "https://borisheavyrocks.com/",
         "instagramUrl": "https://instagram.com/borisdronevil",
         "facebookUrl": "https://facebook.com/borisheavyrocks",
-        "xUrl": "https://x.com/Borisheavyrocks"
+        "xUrl": "https://x.com/Borisheavyrocks",
+        "description": "Boris es un trío japonés formado por Atsuo, Takeshi y Wata. Su discografía abarca desde los largos desarrollos de drone de «Flood» hasta el rock acelerado y ruidoso de «Pink»."
       }
     },
     {
@@ -2094,11 +2113,12 @@
       "fields": {
         "displayName": "Brutus",
         "country": "Bélgica",
-        "genre": "Mathrock",
+        "genre": "Post-hardcore",
         "spotifyUrl": "https://open.spotify.com/artist/7m63GptZSke3jGqCxR4rom",
         "officialWebsite": "https://www.wearebrutus.be/",
         "instagramUrl": "https://instagram.com/wearebrutus",
-        "facebookUrl": "https://facebook.com/wearebrutus"
+        "facebookUrl": "https://facebook.com/wearebrutus",
+        "description": "Brutus es un trío belga formado en 2014. Stefanie Mannaerts canta mientras toca la batería, un doble papel que da a discos como «Nest» y «Unison Life» sus cambios de intensidad entre el post-rock y el hardcore."
       }
     },
     {
@@ -2231,11 +2251,12 @@
       "locked": [],
       "fields": {
         "country": "Reino Unido",
-        "genre": "Metalcore",
+        "genre": "Hardcore",
         "spotifyUrl": "https://open.spotify.com/artist/35GpJabAKuETXnWsWQbTjr",
         "instagramUrl": "https://instagram.com/cagefightldn",
         "facebookUrl": "https://facebook.com/cagefightldn",
-        "displayName": "Cage Fight"
+        "displayName": "Cage Fight",
+        "description": "Cage Fight comenzó como un proyecto del guitarrista James Monteith, de TesseracT, y el bajista Jon Reid. La voz de Rachel Aspe se suma al cruce de hardcore y thrash metal de su debut homónimo."
       }
     },
     {
@@ -2367,7 +2388,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Carnivore A.D. retoma el repertorio y el cruce de thrash y hardcore de la banda neoyorquina Carnivore. El bajista y cantante Baron Misuraca comparte formación con el guitarrista Chuck Lenihan y el batería Joe Cangelosi."
+      }
     },
     {
       "id": "af-b9bf00d8e7e2323a3685",
@@ -2470,7 +2493,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Celestial Sanctuary forma parte de la escena británica de death metal. Tras «Soul Diminished», la banda profundizó en los riffs pesados y los cambios de ritmo en «Insatiable Thirst for Torment»."
+      }
     },
     {
       "id": "af-83d9c233494c4f838d8844c0bcc3c88e",
@@ -2528,13 +2553,14 @@
       "locked": [],
       "fields": {
         "country": "Australia",
-        "genre": "Alternative",
+        "genre": "Metal alternativo",
         "spotifyUrl": "https://open.spotify.com/artist/6RncuM8SQrNoFWTzKeloDG",
         "officialWebsite": "https://cenobia.hushandrock.com/",
         "instagramUrl": "https://instagram.com/cenobiaofficial",
         "facebookUrl": "https://facebook.com/cenobiaofficial",
         "tiktokUrl": "https://tiktok.com/@cenobiaofficial",
-        "xUrl": "https://x.com/cenobiaofficial"
+        "xUrl": "https://x.com/cenobiaofficial",
+        "description": "Cenobia es el proyecto en solitario de una artista de Sídney. En el EP «Lethal Devotion», publicado por Fearless Records, explora el metal alternativo con temas como «Hypoxia»."
       }
     },
     {
@@ -2676,7 +2702,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Clutch se formó en Germantown, Maryland, en 1991. Neil Fallon pone voz a las historias del grupo sobre los riffs de Tim Sult y la base rítmica de Dan Maines y Jean-Paul Gaster."
+      }
     },
     {
       "id": "af-38c67eb650bcdd881238",
@@ -2732,7 +2760,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Comeback Kid surgió en Winnipeg, Canadá, a comienzos de los años dos mil. «Turn It Around» y «Wake the Dead» asentaron su estilo de hardcore melódico, con estribillos pensados para cantar en grupo.",
+        "genre": "Hardcore melódico"
+      }
     },
     {
       "id": "af-4e757e80727e070a0608",
@@ -2903,7 +2934,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Cradle of Filth se formó en Suffolk, Inglaterra, en 1991. Dani Filth lleva al metal extremo historias de terror gótico y personajes históricos, como la condesa Báthory en «Cruelty and the Beast»."
+      }
     },
     {
       "id": "af-0b2babe844bc879614d3",
@@ -3079,7 +3112,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Crowquill procede de Leeds, Inglaterra. La banda cruza el metalcore de primera época con los ritmos quebrados del mathcore, una combinación que se escucha en «Cannula», adelanto de su debut «Slept with Cannula»."
+      }
     },
     {
       "id": "af-e8f53f155d56fac6eeba",
@@ -3151,7 +3186,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Currents es una banda de metalcore de Connecticut. En «The Death We Seek», la voz de Brian Wille alterna melodías y registros guturales sobre guitarras de afinación grave y ritmos entrecortados."
+      }
     },
     {
       "id": "af-baafd5367563a0a2cda2",
@@ -3368,7 +3405,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Chris Daughtry dio su apellido al grupo que formó tras pasar por «American Idol». Su debut de 2006 llevó al gran público su mezcla de hard rock y post-grunge con canciones como «It's Not Over» y «Home».",
+        "genre": "Hard rock"
+      }
     },
     {
       "id": "af-2f3653fb701ad705afcb",
@@ -3385,7 +3425,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Dayseeker nació en el condado de Orange, California, en 2012. La voz de Rory Rodriguez enlaza el post-hardcore de sus primeros trabajos con las texturas electrónicas y melódicas de «Dark Sun».",
+        "genre": "Post-hardcore"
+      }
     },
     {
       "id": "af-7c32c2db4ceeecbcf049",
@@ -3857,7 +3900,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/dimmuborgir",
         "instagramUrl": "https://instagram.com/dimmuborgir",
-        "displayName": "Dimmu Borgir"
+        "displayName": "Dimmu Borgir",
+        "description": "Dimmu Borgir nació en Noruega en 1993. La formación de Shagrath y Silenoz incorporó teclados, coros y orquestas a su black metal, con discos como «Enthrone Darkness Triumphant» y «Death Cult Armageddon».",
+        "genre": "Black metal sinfónico"
       }
     },
     {
@@ -4105,7 +4150,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/down",
         "instagramUrl": "https://instagram.com/down_nola",
-        "displayName": "DOWN"
+        "displayName": "DOWN",
+        "description": "Down surgió en Nueva Orleans con miembros de Pantera, Corrosion of Conformity, Crowbar y Eyehategod. «NOLA», su debut de 1995, combina el peso del sludge con el fraseo del rock sureño.",
+        "genre": "Sludge metal"
       }
     },
     {
@@ -4152,7 +4199,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Dropkick Murphys surgió en el área de Boston en los años noventa. La banda mezcla punk rock con gaitas y melodías de tradición irlandesa, como en «I'm Shipping Up to Boston», que parte de un texto de Woody Guthrie."
+      }
     },
     {
       "id": "af-2e6f3365ddfbdab66dd8",
@@ -4653,7 +4702,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Enter Shikari se formó en St Albans, Inglaterra, en 2003. En su debut «Take to the Skies» ya convivían la energía del post-hardcore y los sintetizadores de la música de baile británica."
+      }
     },
     {
       "id": "af-5bf3a7a3e8459bd2b1fa",
@@ -5012,7 +5063,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Faith No More nació en San Francisco y publicó «We Care a Lot» en 1985. Con la llegada de Mike Patton, discos como «The Real Thing» y «Angel Dust» ampliaron su mezcla de metal, funk y rock experimental.",
+        "genre": "Metal alternativo"
+      }
     },
     {
       "id": "af-095382c84dd50a34e8d4",
@@ -5131,7 +5185,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/officialfinntroll",
         "instagramUrl": "https://instagram.com/finntroll_official",
-        "displayName": "Finntroll"
+        "displayName": "Finntroll",
+        "description": "Finntroll surgió en Helsinki en 1997 de la mano del guitarrista Somnium y el vocalista Katla. El grupo combina black metal con el ritmo de la humppa finlandesa y canta principalmente en sueco.",
+        "genre": "Folk metal"
       }
     },
     {
@@ -5162,7 +5218,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Fit For A King procede de Texas. La banda de metalcore encabezada por Ryan Kirby aborda la pérdida y los conflictos familiares en «The Hell We Create», su séptimo álbum de estudio."
+      }
     },
     {
       "id": "af-f9316c3ccb4fd849d783",
@@ -5229,7 +5287,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/forbiddenofficial",
         "instagramUrl": "https://instagram.com/official_forbidden",
-        "displayName": "Forbidden"
+        "displayName": "Forbidden",
+        "description": "Forbidden comenzó en 1985 con el nombre de Forbidden Evil en la bahía de San Francisco. Esa primera denominación acabó dando título al debut de la banda, una de las referencias del thrash metal de la zona."
       }
     },
     {
@@ -5273,7 +5332,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "From Ashes to New nació en Lancaster, Pensilvania. El rap y la programación de Matt Brandyberry contrastan con las voces melódicas y las guitarras de nu metal en discos como «The Future» y «Blackout».",
+        "genre": "Nu metal"
+      }
     },
     {
       "id": "af-d843c9bdf1d1c42af84e",
@@ -5550,7 +5612,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/ghostemaneofficial",
         "instagramUrl": "https://instagram.com/ghostemane",
-        "displayName": "Ghostemane"
+        "displayName": "Ghostemane",
+        "description": "Ghostemane es el nombre artístico del rapero y productor estadounidense Eric Whitney. En «Anti-Icon» combina rap, electrónica industrial y la influencia del metal extremo de sus primeros años como músico.",
+        "genre": "Trap metal"
       }
     },
     {
@@ -5568,7 +5632,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Gideon se formó en Tuscaloosa, Alabama, en 2008. La banda combina hardcore y metalcore con riffs sincopados y ritmos de nu metal en discos como «More Power. More Pain»."
+      }
     },
     {
       "id": "af-02a1ed5af73537d70b6c",
@@ -5692,7 +5758,8 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=Mt1F-BS_Xng",
         "facebookUrl": "https://facebook.com/gravediggerofficial",
         "instagramUrl": "https://instagram.com/gravediggerband",
-        "officialWebsite": "https://www.grave-digger.de/"
+        "officialWebsite": "https://www.grave-digger.de/",
+        "description": "Grave Digger nació en Gladbeck, Alemania, en 1980. La voz áspera de Chris Boltendahl distingue su heavy metal en discos como «Tunes of War», dedicado a la historia de Escocia."
       }
     },
     {
@@ -5710,7 +5777,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Graveyard nació en Gotemburgo, Suecia, en 2006. La voz de Joakim Nilsson y las guitarras de inspiración setentera dan forma al cruce de blues, psicodelia y hard rock de «Hisingen Blues».",
+        "genre": "Hard rock"
+      }
     },
     {
       "id": "af-15a6432f98474ca2911b757ab5b014d7",
@@ -5958,7 +6028,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Los hermanos Lzzy y Arejay Hale fundaron Halestorm en Pensilvania. Con Lzzy a la voz y la guitarra y Arejay a la batería, el grupo ganó un Grammy por «Love Bites (So Do I)»."
+      },
       "locked": []
     },
     {
@@ -6543,7 +6615,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/youlikehotmilk",
         "instagramUrl": "https://instagram.com/hotmilkhotmilk",
-        "displayName": "Hot Milk"
+        "displayName": "Hot Milk",
+        "description": "Hot Milk nació en Manchester alrededor de las voces de Han Mee y Jim Shaw. El dúo combina la melodía del power pop con la intensidad del emo en «A Call to the Void», su primer álbum.",
+        "genre": "Power pop"
       }
     },
     {
@@ -6598,7 +6672,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Humanity’s Last Breath nació en Helsingborg, Suecia, en 2009. El guitarrista y productor Buster Odeholm trabaja con afinaciones muy graves, silencios y cambios de tempo en discos como «Ashen»."
+      }
     },
     {
       "id": "af-fda14476b6ac82084f66",
@@ -6658,7 +6734,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "I Prevail surgió en 2013 en el área de Detroit. La alternancia entre voces melódicas y desgarradas marca su metalcore en discos como «Trauma» y «True Power»."
+      }
     },
     {
       "id": "af-5563307dd358092d4481",
@@ -7132,7 +7210,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/jinjerofficial",
         "instagramUrl": "https://instagram.com/jinjer_official",
-        "displayName": "Jinjer"
+        "displayName": "Jinjer",
+        "description": "Jinjer surgió en la ciudad ucraniana de Górlivka. Los cambios de registro de Tatiana Shmayluk, del canto limpio al gutural, dialogan con una base rítmica de metal progresivo en canciones como «Pisces»."
       }
     },
     {
@@ -7153,7 +7232,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/johngarciaofficial",
         "instagramUrl": "https://instagram.com/johngarciasolo",
-        "displayName": "JOHN GARCIA"
+        "displayName": "JOHN GARCIA",
+        "description": "John Garcia se dio a conocer como cantante de Kyuss, una de las bandas que definieron el rock del desierto californiano. Después pasó por Slo Burn, Unida y Hermano antes de publicar discos con su propio nombre."
       }
     },
     {
@@ -7227,7 +7307,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Judas Priest nació en Birmingham, Inglaterra, y contribuyó a definir el heavy metal británico. El juego de dos guitarras y la voz de Rob Halford son centrales en discos como «British Steel» y «Painkiller»."
+      }
     },
     {
       "id": "af-489582e55aa07e673e4c",
@@ -7318,7 +7400,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Kansas nació en Topeka, en el estado estadounidense que le da nombre. La combinación de violín, teclados y guitarras distingue su rock progresivo en «Leftoverture» y «Point of Know Return»."
+      }
     },
     {
       "id": "af-9818d176b265225b54af",
@@ -7399,7 +7483,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Killswitch Engage se formó en Massachusetts a finales de los noventa. En «Alive or Just Breathing» y «The End of Heartache» se escucha su mezcla de hardcore, guitarras de death metal melódico y estribillos cantados."
+      }
     },
     {
       "id": "af-316ae31aca3cc1dd3671",
@@ -7441,7 +7527,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "King Buffalo es un trío de Rochester, Nueva York, formado en 2013. Sean McVay, Dan Reynolds y Scott Donaldson construyen piezas de rock psicodélico a partir de ritmos repetitivos y guitarras que ganan peso poco a poco."
+      }
     },
     {
       "id": "af-f5f052f01805ec96c105",
@@ -7483,7 +7571,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Knocked Loose se formó en Oldham County, Kentucky. La voz aguda de Bryan Garris y los cambios de ritmo del hardcore y el metalcore dan forma al relato de duelo de su EP «A Tear in the Fabric of Life»."
+      },
       "locked": []
     },
     {
@@ -7514,7 +7604,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Korpiklaani se formó en Lahti, Finlandia, en 2003. Alrededor de la voz de Jonne Järvelä, el violín y el acordeón se reparten las melodías con las guitarras eléctricas en su particular lectura del folk metal."
+      }
     },
     {
       "id": "af-170875fc4255999c6d76",
@@ -7551,7 +7643,8 @@
         "logoUrl"
       ],
       "fields": {
-        "logoUrl": "https://images.squarespace-cdn.com/content/v1/61b1dc33e789b041e8bcf970/a820b99e-1305-45f2-bf62-f93d13461893/LOGO+copy.png?format=500w"
+        "logoUrl": "https://images.squarespace-cdn.com/content/v1/61b1dc33e789b041e8bcf970/a820b99e-1305-45f2-bf62-f93d13461893/LOGO+copy.png?format=500w",
+        "description": "Kreator es uno de los nombres fundamentales del thrash metal alemán. La banda de Essen liderada por Mille Petrozza pasó de la crudeza de «Pleasure to Kill» a las guitarras más melódicas de «Gods of Violence»."
       }
     },
     {
@@ -7633,7 +7726,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Kylesa se formó en Savannah, Georgia, en 2001 con antiguos integrantes de Damad y la guitarrista Laura Pleasants. La banda incorporó dos baterías y elementos psicodélicos al sludge de discos como «Static Tensions»."
+      }
     },
     {
       "id": "af-2eb8e68564c7f9d6ab18",
@@ -7698,7 +7793,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Ladrones nació en Guadalajara, México. La banda llama «flow pesado» a su mezcla de guitarras de metal, fraseo de hip hop y elementos de la música regional mexicana."
+      }
     },
     {
       "id": "af-0611a979dc76d4e42963",
@@ -7889,7 +7986,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Left to Suffer es una banda de Atlanta encabezada por el cantante Taylor Barber. En «Feral» combina la contundencia del deathcore con riffs y ritmos de nu metal."
+      },
       "locked": []
     },
     {
@@ -8084,7 +8183,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Locked Shut se formó en Columbia, Misuri, en 2023. Al frente de esta banda de hardcore del Medio Oeste está Alex Kelly, que también publica música como Oliver Francis."
+      }
     },
     {
       "id": "af-f2e8a268eb9d057a7156",
@@ -8207,7 +8308,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Lorna Shore es una banda de deathcore de Nueva Jersey. En «Pain Remains», la voz de Will Ramos y las guitarras de Adam De Micco se entrelazan con arreglos sinfónicos que cobran especial protagonismo en la trilogía final.",
+        "genre": "Deathcore sinfónico"
+      }
     },
     {
       "id": "af-ebd65239c385825c2ee8",
@@ -8368,7 +8472,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Make Them Suffer nació en Perth, Australia, en 2008. Desde «Neverbloom», la banda ha combinado el deathcore y el metalcore con arreglos de teclado, voces melódicas y pasajes sinfónicos."
+      },
       "locked": []
     },
     {
@@ -8763,7 +8869,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/meandthatman",
         "instagramUrl": "https://instagram.com/meandthatman",
-        "displayName": "ME AND THAT MAN"
+        "displayName": "ME AND THAT MAN",
+        "description": "Me and That Man es el proyecto que Adam «Nergal» Darski, de Behemoth, inició junto al músico británico John Porter. En «Songs of Love and Death» cambiaron la velocidad del metal extremo por blues, folk oscuro y country.",
+        "genre": "Dark folk"
       }
     },
     {
@@ -8900,7 +9008,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/millencolin",
         "instagramUrl": "https://instagram.com/millencolin",
-        "displayName": "MILLENCOLIN"
+        "displayName": "MILLENCOLIN",
+        "description": "Millencolin surgió en Örebro, Suecia, en 1992. El grupo grabó «Pennybridge Pioneers» con Brett Gurewitz, guitarrista de Bad Religion, y abrió el disco con uno de sus temas más conocidos, «No Cigar»."
       }
     },
     {
@@ -9069,7 +9178,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Mötley Crüe surgió en Los Ángeles en 1981. Nikki Sixx, Tommy Lee, Mick Mars y Vince Neil grabaron «Shout at the Devil» y «Dr. Feelgood», dos discos clave del hard rock estadounidense de los ochenta."
+      }
     },
     {
       "id": "af-cdc9951c6085277b051a",
@@ -9221,7 +9332,11 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Max Cavalera y Alex Newport pusieron en marcha Nailbomb en Phoenix, Arizona. En «Point Blank», publicado en 1994, combinaron thrash metal con programación, muestras de sonido y ritmos industriales.",
+        "genre": "Thrash metal industrial",
+        "country": "Estados Unidos"
+      }
     },
     {
       "id": "af-39df35924eb04698015b",
@@ -9241,7 +9356,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/officialnapalmdeath",
         "instagramUrl": "https://instagram.com/theofficialnapalmdeath",
-        "displayName": "NAPALM DEATH"
+        "displayName": "NAPALM DEATH",
+        "description": "Napalm Death se formó en Birmingham, Inglaterra, y fue pionera del grindcore. «Scum», su debut de 1987, reúne dos formaciones distintas, una por cada cara del disco, con Mick Harris a la batería en ambas."
       }
     },
     {
@@ -9391,7 +9507,8 @@
         "displayName": "Neurosis",
         "facebookUrl": "https://facebook.com/officialneurosis",
         "instagramUrl": "https://instagram.com/neurosisoakland",
-        "spotifyUrl": "https://open.spotify.com/artist/1KHydwFySZY3YcWyo2q2dF"
+        "spotifyUrl": "https://open.spotify.com/artist/1KHydwFySZY3YcWyo2q2dF",
+        "description": "Neurosis surgió del hardcore de Oakland y abrió camino al post-metal con discos como «Through Silver in Blood». En «An Undying Love for a Burning World» se incorporó Aaron Turner, conocido por su trabajo en Isis y Sumac."
       }
     },
     {
@@ -9458,7 +9575,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "El guitarrista Karl Sanders fundó Nile en Carolina del Sur. La banda incorpora a su death metal técnico instrumentos y referencias a la mitología y la historia del antiguo Egipto, como en «Annihilation of the Wicked»."
+      }
     },
     {
       "id": "af-b2f2cd0a708d291cca7e",
@@ -9580,7 +9699,8 @@
         "facebookUrl": "https://facebook.com/novelistfr",
         "instagramUrl": "https://instagram.com/novelists",
         "tiktokUrl": "https://www.tiktok.com/@novelistsmusic",
-        "spotifyUrl": "https://open.spotify.com/artist/6o8sDniHcZPM1SixvjKiYS"
+        "spotifyUrl": "https://open.spotify.com/artist/6o8sDniHcZPM1SixvjKiYS",
+        "description": "Los hermanos Amael y Florestan Durand fundaron Novelists en París en 2013. El grupo combina metalcore y guitarras progresivas, y en «Coda» incorpora a Camille Contreras a la voz."
       }
     },
     {
@@ -9977,7 +10097,8 @@
       "locked": [],
       "fields": {
         "displayName": "Parkway Drive",
-        "officialWebsite": "https://www.parkwaydriverock.com/"
+        "officialWebsite": "https://www.parkwaydriverock.com/",
+        "description": "Parkway Drive nació en Byron Bay, Australia, en 2003. Entre el metalcore de «Killing with a Smile» y los coros de «Reverence» se aprecia cómo la banda de Winston McCall fue ampliando su sonido."
       }
     },
     {
@@ -10033,7 +10154,8 @@
         "country": "Reino Unido",
         "youtubeUrl": "https://www.youtube.com/watch?v=beS0lSW9S5A",
         "facebookUrl": "https://facebook.com/PartyCannonUK",
-        "instagramUrl": "https://instagram.com/party_cannon_official"
+        "instagramUrl": "https://instagram.com/party_cannon_official",
+        "description": "Party Cannon nació en Dunfermline, Escocia, en 2010. El grupo contrapone la pesadez del slam death metal con una imagen de fiesta que se reconoce desde su logotipo multicolor."
       }
     },
     {
@@ -10159,7 +10281,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Los hermanos Vic y Mike Fuentes fundaron Pierce the Veil en San Diego en 2006. La banda mezcla post-hardcore y melodías emo en «Collide with the Sky», el álbum que incluye «King for a Day»."
+      }
     },
     {
       "id": "af-c055ca51b9401c01da72",
@@ -10343,7 +10467,8 @@
         "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_primordial_8c79b20fbe.png",
         "genre": "Black metal",
         "country": "Irlanda",
-        "youtubeUrl": "https://www.youtube.com/watch?v=n1g2P5B7k8w"
+        "youtubeUrl": "https://www.youtube.com/watch?v=n1g2P5B7k8w",
+        "description": "Primordial se formó en Irlanda en 1991. El canto de Alan Averill y las melodías de raíz celta distinguen su aproximación al black metal en álbumes como «To the Nameless Dead» y «How It Ends»."
       }
     },
     {
@@ -10361,7 +10486,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Primus nació en California en los años ochenta. El bajo de Les Claypool, a la vez rítmico y melódico, conduce el cruce de funk, rock experimental y metal de discos como «Sailing the Seas of Cheese»."
+      }
     },
     {
       "id": "af-07f3e029f3ee1d8c43b9",
@@ -11234,7 +11361,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Sevendust surgió en Atlanta en los años noventa. La voz melódica de Lajon Witherspoon contrasta con las guitarras sincopadas y la batería de Morgan Rose en discos como «Home» y «Animosity»."
+      }
     },
     {
       "id": "af-00e4a537691b46fb805d553ca80019e7",
@@ -11250,7 +11379,9 @@
           "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Ben Duerr y Chris Wiseman fundaron Shadow of Intent en Connecticut. Sus primeros discos se inspiran en el universo del videojuego Halo y combinan deathcore, death metal melódico y arreglos orquestales."
+      },
       "locked": []
     },
     {
@@ -11268,7 +11399,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Showing Teeth es el proyecto de Addison, artista nacida en Kentucky y afincada en Nashville. Su voz pasa de los registros extremos del deathcore a melodías íntimas, un contraste que también explora en «A Fate Worse Than Loneliness»."
+      }
     },
     {
       "id": "af-4036f08d46c0af6ceb69",
@@ -11411,7 +11544,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/simpleplan",
         "instagramUrl": "https://instagram.com/simpleplan",
-        "displayName": "Simple Plan"
+        "displayName": "Simple Plan",
+        "description": "Simple Plan se formó en Montreal en 1999. El grupo canadiense debutó con «No Pads, No Helmets… Just Balls», un disco de pop punk que incluye «I'm Just a Kid» y «Perfect».",
+        "genre": "Pop punk"
       }
     },
     {
@@ -11577,7 +11712,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/slomosaband",
         "instagramUrl": "https://instagram.com/slomosa",
-        "displayName": "SLOMOSA"
+        "displayName": "SLOMOSA",
+        "description": "Slomosa procede de Bergen, Noruega. La banda bautizó su mezcla de riffs de stoner rock y melodías abiertas como «tundra rock», expresión que también da título a su segundo álbum."
       }
     },
     {
@@ -11783,7 +11919,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Speed procede de la escena hardcore de Sídney. En su primer álbum, «Only One Mode», la banda de Jem Siow combina riffs contundentes con detalles poco habituales en el género, como la flauta de «The First Test»."
+      }
     },
     {
       "id": "af-f976601e3208ac0ceca3",
@@ -11826,7 +11964,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Staind nació en Springfield, Massachusetts, en los años noventa. La voz de Aaron Lewis pasa de la intensidad del metal alternativo a baladas como «It's Been Awhile», incluida en «Break the Cycle».",
+        "genre": "Metal alternativo"
+      }
     },
     {
       "id": "af-cc49350c34cabb86081e",
@@ -11847,7 +11988,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Static Dress es una banda de Leeds que combina post-hardcore, melodías emo y pasajes de screamo. Su primer álbum, «Rouge Carpet Disaster», desarrolla un relato que el grupo también explora en sus vídeos.",
+        "genre": "Post-hardcore"
+      }
     },
     {
       "id": "af-c260535bbeb984af6eac",
@@ -11868,7 +12012,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Static-X bautizó como «evil disco» su cruce de metal industrial y ritmos de baile. El grupo que lideró Wayne Static debutó en 1999 con «Wisconsin Death Trip», el disco de «Push It».",
+        "genre": "Metal industrial"
+      }
     },
     {
       "id": "af-88e7ab6cb0f8027d49ab",
@@ -12184,7 +12331,8 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=7QtLbXeQkV8",
         "facebookUrl": "https://facebook.com/symphonyx",
         "instagramUrl": "https://instagram.com/symphonyxofficial",
-        "officialWebsite": "https://www.symphonyx.com/site/"
+        "officialWebsite": "https://www.symphonyx.com/site/",
+        "description": "El guitarrista Michael Romeo fundó Symphony X en Nueva Jersey en 1994. El grupo combina metal progresivo y recursos de la música clásica en composiciones extensas como «The Divine Wings of Tragedy» y «The Odyssey»."
       }
     },
     {
@@ -12379,7 +12527,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "The Barbarians of California reúne al vocalista Aaron Bruno, de AWOLNATION, y al guitarrista y productor Eric Stenman. Los dos recuperan sus raíces en el hardcore californiano en «And Now I’m Just Gnashing My Teeth»."
+      }
     },
     {
       "id": "af-8168065429b0728e4528",
@@ -12470,7 +12620,8 @@
       "locked": [],
       "fields": {
         "displayName": "THE DARK.FM",
-        "officialWebsite": "https://thedark.fm/"
+        "officialWebsite": "https://thedark.fm/",
+        "description": "El cantante Craig Johns Jr. y el guitarrista Alan Ashby, de Of Mice & Men, fundaron The Dark.FM en Los Ángeles. Combinan metalcore y nu metal con electrónica industrial y una estética inspirada en el cine distópico."
       }
     },
     {
@@ -12929,7 +13080,7 @@
       ],
       "locked": [],
       "fields": {
-        "genre": "Symphonic",
+        "genre": "Metal sinfónico",
         "country": "Suecia",
         "officialWebsite": "https://www.therion.se/",
         "spotifyUrl": "https://open.spotify.com/artist/5c8Cw62ZYj9XO6iDLRDEsi",
@@ -12938,7 +13089,8 @@
         "xUrl": "https://x.com/_Therion",
         "imageUrl": "https://assets.fragolabs.com/lp2bcZZb_BhobkKilF8UQvGF4vW4a0_KqqdSSggiL9Q/rs:fit:1000:0:0/plain/upload/7c624e70-1fa2-4bf7-84dd-612036a73a10.jpg@jpg",
         "logoUrl": "https://hellfest-bucket.fra1.digitaloceanspaces.com/small_therion_1630515986.png",
-        "youtubeUrl": "https://www.youtube.com/watch?v=BlX1m7kwsE8"
+        "youtubeUrl": "https://www.youtube.com/watch?v=BlX1m7kwsE8",
+        "description": "El guitarrista Christofer Johnsson fundó Therion en Suecia. El grupo partió del death metal y dio un giro decisivo en «Theli», donde los coros y las voces operísticas pasaron al primer plano."
       },
       "verifiedSpotify": "5c8Cw62ZYj9XO6iDLRDEsi"
     },
@@ -13061,7 +13213,9 @@
       "fields": {
         "facebookUrl": "https://facebook.com/tommorello",
         "instagramUrl": "https://instagram.com/tommorello",
-        "displayName": "Tom Morello"
+        "displayName": "Tom Morello",
+        "description": "Tom Morello es el guitarrista de Rage Against the Machine y Audioslave. Con pedales, el selector de pastillas y técnicas poco convencionales consigue sonidos cercanos a los de un tocadiscos, y como The Nightwatchman explora la canción de protesta.",
+        "genre": "Rock alternativo"
       }
     },
     {
@@ -13079,7 +13233,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Towards the Sinister reúne a Aaron Stainthorpe, Calvin Robertshaw, Ade Jackson y Rick Miah, antiguos miembros de My Dying Bride. El proyecto recupera en directo el doom metal de los cuatro primeros álbumes de su antigua banda."
+      }
     },
     {
       "id": "af-a77c8acd530fe28cb718",
@@ -13185,7 +13341,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Tom G. Warrior creó Triptykon en Suiza en 2008 tras su salida de Celtic Frost. «Eparistera Daimones», su primer álbum, prolonga la vertiente más lenta y oscura de su trabajo anterior.",
+        "genre": "Doom metal"
+      }
     },
     {
       "id": "af-c3a815aeae16a95d7a81",
@@ -13317,7 +13476,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Udo Dirkschneider fundó U.D.O. tras su salida de Accept en los años ochenta. «Animal House», publicado en 1987, abrió esta etapa del cantante alemán y de su característica voz rasgada."
+      }
     },
     {
       "id": "af-9851ec113482a9cf9328",
@@ -13551,7 +13712,8 @@
         "youtubeUrl": "https://www.youtube.com/watch?v=J4xnP2K4Bjw",
         "facebookUrl": "https://facebook.com/officialvindictaband",
         "instagramUrl": "https://instagram.com/officialvindicta",
-        "officialWebsite": "https://vindicta-official.com/"
+        "officialWebsite": "https://vindicta-official.com/",
+        "description": "Vindicta reúne a músicas que pasaron por Dogma, entre ellas Grace Jane Pasturini, Amber Maldonado y Patri Grief. La banda combina heavy metal y teatro, con personajes, maquillaje y vestuario propios para el escenario."
       }
     },
     {
@@ -13569,7 +13731,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Vio-lence se formó en la bahía de San Francisco en 1985. La voz de Sean Killian y las guitarras de Phil Demmel y Robb Flynn marcaron «Eternal Nightmare», su debut de thrash metal."
+      }
     },
     {
       "id": "af-abb1a454332f6d6bc88a",
@@ -13727,7 +13891,10 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Watain nació en Upsala, Suecia, en 1998. El trío encabezado por Erik Danielsson traslada el carácter ritual de su black metal a una puesta en escena que utiliza fuego y símbolos propios.",
+        "genre": "Black metal"
+      }
     },
     {
       "id": "af-9bce24cb289bf6682b66",
@@ -13769,7 +13936,9 @@
           "url": "https://www.leyendasdelrockfestival.com/line-up"
         }
       ],
-      "fields": {},
+      "fields": {
+        "description": "Wind Rose procede de Pisa, Italia. El grupo combina power metal y folk con historias sobre los enanos de la literatura fantástica, un universo que también lleva a escena mediante sus armaduras."
+      },
       "locked": []
     },
     {
@@ -13787,7 +13956,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Windwaker surgió en Wagga Wagga, Australia. El grupo combina metalcore, electrónica y voces melódicas en sus álbumes «Love Language» y «Hyperviolence»."
+      }
     },
     {
       "id": "af-8df47aa9861cfd75074a",
@@ -13826,7 +13997,8 @@
       "fields": {
         "facebookUrl": "https://facebook.com/witchfever",
         "instagramUrl": "https://instagram.com/witchfever",
-        "displayName": "WITCH FEVER"
+        "displayName": "WITCH FEVER",
+        "description": "Witch Fever es un cuarteto de Manchester que combina la pesadez del doom con la urgencia del punk. En su primer álbum, «Congregation», la cantante Amy Walpole explora su experiencia en una comunidad religiosa."
       }
     },
     {
@@ -13927,7 +14099,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "Wyatt E. es un grupo belga que utiliza el drone y el doom instrumental para evocar la antigua Mesopotamia. Al EP «Mount Sinai/Aswan» le siguió en 2017 su primer álbum, «Exile to Beyn Neharot»."
+      }
     },
     {
       "id": "af-2cf9ff708c9819cb2ba8",
@@ -13944,7 +14118,9 @@
         }
       ],
       "locked": [],
-      "fields": {}
+      "fields": {
+        "description": "XCOMM se formó en Los Ángeles en 2023. El quinteto incorpora un DJ a su formación de hardcore punk y grabó su primer disco, «Time to Burn», con el productor Ross Robinson."
+      }
     },
     {
       "id": "af-3b012026199503f209d0",

@@ -44,10 +44,17 @@ async function priorities(artists,catalog,roadburn,today) {
     const fields={}, conflicts=[];
     for (const field of ['country','genre']) {
       if (a.fields[field]===null || a.locked.includes(field) && !a.fields[field]) continue;
-      const values=new Set([a.fields,...matches.map(m=>m.profile)].filter(Boolean)
-        .map(p=>incomingProfile({[field]:p[field]},a.name)[field]).filter(Boolean));
-      if (values.size>1) conflicts.push(field);
-      else if (values.size===1) fields[field]=[...values][0];
+      const {labelSet,reviewedValue}=require('./artist-field-review');
+      const options=new Map();
+      for (const {profile,url} of [{profile:a.fields},...matches]) {
+        if (!profile?.[field]) continue;
+        const value=incomingProfile({[field]:profile[field]},a.name)[field];
+        if (!value) continue;
+        const normalized=labelSet(field,reviewedValue(a,url,field,value));
+        if (!options.has(normalized.key)) options.set(normalized.key,normalized.value);
+      }
+      if (options.size>1) conflicts.push(field);
+      else if (options.size===1) fields[field]=[...options.values()][0];
     }
     row.sources=[...new Set(matches.map(m=>m.url))];
     if (conflicts.length) { row.conflicts=conflicts; continue; }

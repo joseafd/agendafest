@@ -540,7 +540,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Banda de Los Ángeles que combina doom metal, sludge y texturas de shoegaze. Define su propia propuesta como fairy doom.",
               "country": "Estados Unidos",
-              "genre": "Doom",
+              "genre": "Doom metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=nytv1O2yvG8",
               "spotifyUrl": "https://open.spotify.com/artist/6bAM7jeIX4pI5lZ0QoSZjt",
               "instagramUrl": "https://www.instagram.com/faetooth/",

@@ -163,3 +163,31 @@ test('Biografías prioriza fuentes exactas, aparta bloqueos y conflictos y no al
   assert.deepEqual(disputed.conflicts,['country']);
   assert.equal(disputed.initial,undefined);
 });
+
+test('La revisión conserva las 97 identidades y solo reconoce el valor ya contrastado en su fuente', async () => {
+  await import('../../src/data/artistIdentity.mjs');
+  const {contrast,labelSet}=require('../artist-field-review');
+  const audit=require('../artist-review-20261229.json');
+  const {artists}=require('../../src/data/artistProfiles.json');
+  assert.equal(new Set(audit.map(r=>r.id)).size,97);
+  assert.equal(audit.filter(r=>r.received).length,28);
+  assert.equal(labelSet('genre','BLACK METAL SYMPHONIQUE').value,'Black metal sinfónico');
+  assert.equal(labelSet('genre','Black Metal, Metal').key,labelSet('genre','Black metal').key);
+  assert.equal(labelSet('genre','Doom, Black Metal').key,labelSet('genre','Black metal, Doom metal').key);
+  for (const row of audit) {
+    const artist=artists.find(a=>a.id===row.id);
+    assert.equal(artist.name,row.name);
+    assert.ok(artist.fields.description && row.sources.length);
+    for (const s of row.received || []) {
+      assert.ok(artist.sources.some(a=>a.url===s.url));
+      assert.deepEqual(contrast(artist,s.url,s),[],row.name);
+    }
+  }
+  const row=audit.find(r=>r.name==='Nailbomb');
+  const band=artists.find(a=>a.id===row.id);
+  const witness=row.received.find(r=>r.country==='BRESIL');
+  assert.equal(band.fields.country,'Estados Unidos');
+  assert.equal(contrast(band,witness.url,{country:'Francia'}).length,1);
+  assert.equal(contrast(band,'https://different.example/',{country:'Brasil'}).length,1);
+  assert.equal(contrast({...band,fields:{country:'España'}},witness.url,{country:'Brasil'}).length,1);
+});
