@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Solapes y Calendario en Mi agenda · 29 de diciembre de 2026
+
+En desarrollo. El diálogo de solapes compara la nueva actuación con cada selección afectada, con imagen, hora, escenario y minutos de coincidencia. Mantener todas es la acción destacada y Cancelar recibe el foco inicial. En web y PWA, el detalle de una edición en Mi agenda permite descargar el .ics de toda la selección con horario válido, incluso al filtrar por día. Se conserva el aviso de 15 minutos, la exclusión de avisos vencidos y el acceso desde Filtros. Sin descarga en Histórico ni en la app nativa. Pasaron 42 pruebas dirigidas y la compilación. Pendiente publicar con autorización y comprobar en iPhone el diálogo en ambas orientaciones y la importación en Calendario.
+
 ### Búsqueda en Horarios · 29 de diciembre de 2026
 
 [PR 30](https://github.com/joseafd/agendafest/pull/30) fusionada y desplegada en producción (`e18ee40`). Verificación y despliegue correctos. En agendafest.app con ventana de 440 × 956, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Comprobado en producción el cambio de día conservando el texto y la vuelta a Cronología al cerrar. Pendiente validar en Safari del iPhone físico.

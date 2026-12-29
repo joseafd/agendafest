@@ -745,6 +745,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
       {pendingFavoriteConflict && (
         <FavoriteConflictDialog
+          editionId={edicionConfig.edicionId}
           candidate={pendingFavoriteConflict.candidate}
           conflicts={pendingFavoriteConflict.conflicts}
           language={language}

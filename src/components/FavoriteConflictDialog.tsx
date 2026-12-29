@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { Clock, Plus, CalendarCheck } from 'lucide-react';
+import { ScheduledArtworkForAct } from './ScheduledArtistArtwork';
+import './FavoriteConflictDialog.css';
 import type { Act } from '../data/festivalData';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
 import type { Language } from '../utils/translations';
 
 interface FavoriteConflictDialogProps {
+  editionId: string;
   candidate: Act;
   conflicts: ScheduleConflict[];
   language: Language;
@@ -16,24 +19,24 @@ interface FavoriteConflictDialogProps {
 const labels = {
   es: {
     title: 'Solape de horarios',
-    intro: 'Este concierto coincide con bandas que ya tienes en tu agenda:',
-    overlap: 'minutos de solape',
+    intro: 'En tu agenda', add: 'Quieres añadir',
+    overlap: 'minutos de solape', single: 'minuto de solape',
     replace: 'Sustituir las bandas en conflicto',
     keep: 'Mantener todas',
     cancel: 'Cancelar',
   },
   en: {
     title: 'Schedule clash',
-    intro: 'This concert overlaps with bands already in your schedule:',
-    overlap: 'minutes overlapping',
+    intro: 'In your schedule', add: 'Adding',
+    overlap: 'minutes overlapping', single: 'minute overlapping',
     replace: 'Replace conflicting bands',
     keep: 'Keep all',
     cancel: 'Cancel',
   },
   fr: {
     title: 'Conflit d’horaires',
-    intro: 'Ce concert chevauche des groupes déjà présents dans votre agenda :',
-    overlap: 'minutes de chevauchement',
+    intro: 'Dans votre agenda', add: 'À ajouter',
+    overlap: 'minutes de chevauchement', single: 'minute de chevauchement',
     replace: 'Remplacer les groupes en conflit',
     keep: 'Tout conserver',
     cancel: 'Annuler',
@@ -41,6 +44,7 @@ const labels = {
 } satisfies Record<Language, Record<string, string>>;
 
 export const FavoriteConflictDialog = ({
+  editionId,
   candidate,
   conflicts,
   language,
@@ -49,131 +53,45 @@ export const FavoriteConflictDialog = ({
   onCancel,
 }: FavoriteConflictDialogProps) => {
   const copy = labels[language];
+  const modal = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
   useEffect(() => {
+    const node = modal.current!;
+    if (node.showModal) node.showModal();
+    else node.open = true;
     cancel.current?.focus({ preventScroll: true });
+    return () => node.close?.();
   }, []);
 
-  return (
-    <div
-      role="presentation"
-      onClick={onCancel}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 1250,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-        background: 'rgba(5, 6, 10, 0.82)',
-        backdropFilter: 'blur(8px)',
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="favorite-conflict-title"
-        onClick={(event) => event.stopPropagation()}
-        className="glass animate-fade-in"
-        style={{
-          width: 'min(100%, 440px)',
-          maxHeight: 'calc(100vh - 40px)',
-          overflowY: 'auto',
-          border: '1px solid rgba(255, 183, 0, 0.65)',
-          borderRadius: '20px',
-          padding: '22px',
-          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65)',
-        }}
-      >
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <AlertTriangle size={28} color="#ffb700" aria-hidden="true" />
-          <div>
-            <h2
-              id="favorite-conflict-title"
-              style={{ margin: 0, fontSize: '1.2rem', color: '#ffffff' }}
-            >
-              {copy.title}
-            </h2>
-            <strong style={{ color: 'var(--accent-red)' }}>
-              {candidate.band} · {candidate.start}–{candidate.end}
-            </strong>
-          </div>
-        </div>
-
-        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-          {copy.intro}
-        </p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {conflicts.map(({ second, overlapMinutes }) => (
-            <div
-              key={second.id}
-              style={{
-                padding: '12px',
-                borderRadius: '12px',
-                background: 'rgba(255, 183, 0, 0.08)',
-                border: '1px solid rgba(255, 183, 0, 0.22)',
-              }}
-            >
-              <strong style={{ display: 'block', color: '#ffffff' }}>{second.band}</strong>
-              <span style={{ color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
-                {second.start}–{second.end} · {second.stage} · {overlapMinutes} {copy.overlap}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', marginTop: '20px' }}>
-          <button
-            type="button"
-            onClick={onReplace}
-            className="btn-interactive"
-            style={{
-              border: 0,
-              borderRadius: '11px',
-              padding: '12px',
-              background: 'var(--accent-red)',
-              color: '#ffffff',
-              fontWeight: 800,
-              cursor: 'pointer',
-            }}
-          >
-            {copy.replace}
-          </button>
-          <button
-            type="button"
-            onClick={onKeepAll}
-            className="btn-interactive"
-            style={{
-              border: '1px solid rgba(255, 183, 0, 0.45)',
-              borderRadius: '11px',
-              padding: '11px',
-              background: 'rgba(255, 183, 0, 0.08)',
-              color: '#ffffff',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            {copy.keep}
-          </button>
-          <button
-            ref={cancel}
-            type="button"
-            onClick={onCancel}
-            style={{
-              border: 0,
-              padding: '9px',
-              background: 'transparent',
-              color: 'var(--text-secondary)',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            {copy.cancel}
-          </button>
-        </div>
+  const show = (act: Act, minutes?: number) => (
+    <div className="af-clash-show" key={act.id}>
+      <ScheduledArtworkForAct act={act} editionId={editionId} />
+      <div>
+        <strong>{act.band}</strong>
+        <div><b>{act.start}–{act.end}</b> · {act.stage}</div>
+        {minutes !== undefined && <span>{minutes} {minutes === 1 ? copy.single : copy.overlap}</span>}
       </div>
     </div>
+  );
+
+  return (
+    <dialog ref={modal} className="af-clash" aria-labelledby="favorite-conflict-title"
+      onCancel={event => { event.preventDefault(); onCancel(); }}
+      onClick={event => { if (event.target === event.currentTarget) onCancel(); }}>
+      <div className="af-clash-body">
+        <h2 id="favorite-conflict-title"><Clock size={22} aria-hidden="true" />{copy.title}</h2>
+        <div className="af-clash-list">
+          <h3><Plus size={16} aria-hidden="true" />{copy.add}</h3>
+          {show(candidate)}
+          <h3><CalendarCheck size={16} aria-hidden="true" />{copy.intro}</h3>
+          {conflicts.map(({ second, overlapMinutes }) => show(second, overlapMinutes))}
+        </div>
+        <div className="af-clash-actions">
+          <button type="button" onClick={onKeepAll}>{copy.keep}</button>
+          <button type="button" onClick={onReplace}>{copy.replace}</button>
+          <button type="button" ref={cancel} onClick={onCancel}>{copy.cancel}</button>
+        </div>
+      </div>
+    </dialog>
   );
 };
