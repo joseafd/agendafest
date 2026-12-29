@@ -1,0 +1,71 @@
+# Cuentas opcionales y sincronización de AgendaFest
+
+Propuesta del 29 de diciembre de 2026 para A1–A3. Complementa [Arquitectura de los pilares](ARQUITECTURA_PILARES.md) y [Mis amigos](MIS_AMIGOS.md). No se ha abierto ningún proyecto externo. Los costes son escenarios de planificación en dólares estadounidenses antes de impuestos.
+
+## Recomendación
+
+Mantener el catálogo público y Studio separados de las cuentas. Probar PostgreSQL gestionado en una región de la UE, con Supabase Auth por enlace de correo, y un servicio de correo transaccional propio del proyecto. La agenda privada debe funcionar aunque falle el proveedor. Antes de contratar, probar el volumen del festival, las políticas entre usuarios y la restauración de una copia. Alternativa evaluada, Firebase Auth con Firestore.
+
+| Criterio | Supabase | Firebase |
+|---|---|---|
+| Piloto | Free incluye 50.000 usuarios activos mensuales, 500 MB de base y 5 GB de transferencia saliente. Pausa tras una semana de inactividad. | Firestore incluye una base con 1 GiB, 50.000 lecturas y 20.000 escrituras diarias y 10 GiB de salida al mes. |
+| Acceso por correo | El servidor incluido solo admite direcciones autorizadas y actualmente dos mensajes por hora. Usar SMTP externo y revisar también el límite de Auth, inicialmente 30 por hora si se configura desde el panel. | Spark envía cinco correos diarios de inicio por enlace. Blaze admite 25.000 al día. Generar enlaces y enviarlos son operaciones con límites diferentes. |
+| Relaciones y permisos | Restricciones únicas y transacciones en PostgreSQL. Políticas por fila y vistas de datos mínimos. | Documentos con reglas por usuario. Presupuestar lecturas de comprobación, consultas, índices y actualizaciones de vistas compartidas. |
+| Sin conexión | Adaptador con cola explícita y cursores sobre el almacenamiento local. | Persistencia web opcional. Resolver escrituras concurrentes del mismo documento exige precaución, ya que prevalece la última escritura. |
+| Crecimiento | Pro desde 25 USD al mes con el primer proyecto, 100.000 usuarios activos al mes, 8 GB de disco y 250 GB de salida. | Blaze factura según región, operaciones, almacenamiento y tráfico. Medir la distribución real de lecturas antes de estimar el gasto. |
+
+La ventaja de PostgreSQL para esta beta es concentrar invitaciones, amistades, bloqueos y permisos por edición en una transacción. Firebase sigue siendo viable si se prioriza el soporte de sincronización del cliente. El límite de correos de Spark afecta al método de acceso elegido.
+
+## Presupuesto reproducible
+
+Hipótesis por persona activa al mes, no mediciones de producción. Dos correos, 20 sesiones, 20 lecturas y 4 escrituras por sesión, 2 MB de salida y 100 KB de datos persistentes por cuenta. Un mes de 30 días y unidades decimales. Se excluyen vídeos y fotos del catálogo. La estimación de disco supone tantas cuentas totales como activas y debe sustituirse por el total histórico real, índices, copias, eventos de borrado y margen.
+
+| Escenario | Activos | Correos/mes | Lecturas y escrituras diarias medias | Disco / salida mensual | Base estimada Supabase + Resend |
+|---|---:|---:|---:|---:|---:|
+| Piloto cerrado | 100 | 200 | 1.333 / 267 | 10 MB / 0,2 GB | 0 USD si se respetan los límites y se acepta la pausa |
+| Beta | 1.000 | 2.000 | 13.333 / 2.667 | 100 MB / 2 GB | 25 USD con correo gratuito o 45 USD con correo Pro |
+| Crecimiento | 10.000 | 20.000 | 133.333 / 26.667 | 1 GB / 20 GB | Desde 45 USD, antes de ampliar cómputo |
+
+Resend gratuito incluye 3.000 envíos al mes con 100 al día. Pro parte de 20 USD por 50.000 al mes y cobra 0,90 USD por millar adicional. En Supabase Pro, los excesos publicados son 0,00325 USD por usuario mensual, 0,125 USD por GB de disco y 0,09 USD por GB de salida sin caché. Los importes de la tabla son bases, sin dominio, impuestos, funciones adicionales, soporte, monitorización ni entornos extra.
+
+**Prueba de pico.** Si 300 asistentes piden acceso en 15 minutos, se necesitan 20 envíos por minuto de media. La cuota diaria gratuita de correo se agota y el límite inicial por hora de Auth también. Antes de una beta pública, probar los dos límites, entregabilidad y reenvíos con cuentas de ensayo. No exigir un nuevo acceso para consultar el plan precargado en el recinto. Medir mensajes por minuto, errores, latencia, cola pendiente y coste por mil asistentes. Alertar al 70 % y 90 % del presupuesto. Evitar consultar todas las agendas del festival para mostrar una coincidencia.
+
+## Contrato de datos propuesto
+
+| Entidad | Clave y regla |
+|---|---|
+| Perfil | ID interno de cuenta. Alias, nombre y avatar opcional. El correo se queda en autenticación. |
+| Seguimientos y agenda | Usuario y festival o artista acreditado para seguimientos. Usuario, edición y actuación para horarios. Para carteles incompletos conservar la referencia de aparición hasta disponer de una correspondencia única. Nunca unir por nombre. |
+| Asistencia | Usuario y edición, con Voy, Me interesa o Sin indicar. Independiente de los seguimientos y de la agenda. |
+| Amistad e invitación | Una pareja ordenada por IDs. Invitación revocable, uso único y caducidad propuesta de 48 horas. Consumir y aceptar en una transacción. |
+| Privacidad y bloqueo | Propietario, destinatario, edición y permiso. Denegación y bloqueo prevalecen. Por defecto, amistad aceptada comparte asistencia visible y bandas en común. La agenda permanece privada. |
+| Encuentros | ID estable, edición, organizador, destinatarios, lugar y hora local con zona o referencia a actuación. Una respuesta por destinatario. Revisar cambios de hora con el organizador. |
+| Operaciones | Usuario, dispositivo, identificador único de operación, entidad, revisión base, cambio y revisión del servidor. Los reintentos devuelven la confirmación previa. |
+
+### Recorrido de sincronización
+
+1. **Sin cuenta.** Conservar el acceso local. No subir favoritos, horarios, contactos ni ubicación. El usuario activa voluntariamente la cuenta. Mostrar un resumen antes de la primera sincronización.
+2. **Primera entrada.** Guardar una copia local recuperable, leer las revisiones remotas y unir por identificador estable. Si dos selecciones coinciden, conservar una. Si se solapan, conservar ambas y mostrar el conflicto. Verificar la lectura posterior antes de marcar la migración completada.
+3. **Edición local.** Registrar cambio y operación pendiente juntos en una transacción de IndexedDB mediante el adaptador de almacenamiento. Aislar cuentas. El servidor comprueba permisos, revisión e idempotencia. Confirmar por operación y descargar diferencias por cursor. Reintentar con espera progresiva.
+4. **Conflicto.** Fusionar entidades independientes. Ante dos cambios incompatibles sobre el mismo registro, devolver la versión actual y pedir elección. Un borrado confirmado no se deshace por un dispositivo antiguo. Propuesta de 30 días para marcas de borrado. Con cursor caducado, releer una instantánea y reconciliar aparte la cola pendiente.
+5. **Sin cobertura.** Mostrar la última actualización y diferenciar una respuesta pendiente de otra recibida. Invitaciones y alta de encuentros requieren red. Al reconectar, comprobar bloqueos, expiraciones y permisos antes de mostrar o enviar datos compartidos. Retirar las copias revocadas. Ningún dispositivo desconectado conoce una revocación remota al instante.
+6. **Salida y borrado.** Al cerrar sesión preguntar si se conservan los planes propios en ese dispositivo. Limpiar datos de terceros, tokens y colas de la cuenta. Al borrar la cuenta revocar sesiones, permisos, relaciones e invitaciones y eliminar datos propios sincronizados. Documentar la caducidad de copias antes de abrir la beta.
+
+### Seguridad y salida del proveedor
+
+Proponer Frankfurt para el proyecto principal. Revisar antes del alta los contratos de tratamiento, subencargados, ubicaciones de copias y correo y plazos de retención. La región de la base por sí sola no acredita el tratamiento completo. Separar datos privados de recursos públicos. Las rutas privadas de API, autenticación e invitación deben excluirse de la caché general del trabajador de servicio, incluso si se sirven desde el mismo origen. Evitar registrar enlaces de acceso, códigos o datos de agenda en analítica.
+
+Aplicar autorización en servidor a cada consulta, con políticas por fila y sin claves privilegiadas en clientes. Los enlaces de acceso solo vuelven a destinos autorizados. Separar enlaces de amistad y autenticación. Devolver únicamente coincidencias permitidas, sin listas completas, recuentos ocultos ni inferencias de tiempo libre. Limitar solicitudes y habilitar bloqueo y denuncia. No incluir GPS en esta fase.
+
+Mantener migraciones SQL versionadas, exportación de datos propios y copias restaurables en un PostgreSQL de ensayo. Separar el ID interno del identificador del proveedor de autenticación. Probar restauración y reasociación de cuentas antes de aceptar dependencia del proveedor.
+
+### Criterios de paso
+
+- **A1**. Dos dispositivos y una cuenta, sin duplicados al reintentar, sin pérdida tras interrupción y sin resucitar borrados. Probar cierre de sesión en dispositivo compartido, exportación y borrado.
+- **A2**. Tres cuentas de prueba. A y B son amigos, C no tiene permiso. C no obtiene agenda, recuentos ni respuestas. Dos usos simultáneos de una invitación solo crean una amistad. Bloquear retira el acceso incluso por enlace directo.
+- **A3**. Comparación de agendas limitada a la edición autorizada, homónimos separados y respuesta sin señal enviada una sola vez. Un bloqueo sobrevenido impide reenviar la respuesta. Cambio de hora sin duplicar la cita.
+- **Antes de contratar**. Validar picos, reglas de retención y coste máximo con tráfico sintético autorizado. No se ha iniciado ninguna de estas pruebas con servicios externos.
+
+## Fuentes oficiales consultadas
+
+[Supabase, precios](https://supabase.com/pricing) · [SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Regiones](https://supabase.com/docs/guides/platform/regions) · [Políticas de acceso](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Firebase Auth, límites](https://firebase.google.com/docs/auth/limits) · [Firestore, facturación](https://firebase.google.com/docs/firestore/pricing) · [Firestore sin conexión](https://firebase.google.com/docs/firestore/manage-data/enable-offline) · [Resend, precios](https://resend.com/pricing).

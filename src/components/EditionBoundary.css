@@ -1,0 +1,25 @@
+.af-edition-error {
+  margin: clamp(24px, 12vh, 128px) auto;
+  padding: 24px;
+  max-width: 430px;
+  text-align: center;
+  color: #123f40;
+  background: #f3faf8;
+  border-radius: 18px;
+}
+.af-edition-error h1 { font-size: 1.4rem; margin: 0 0 12px; }
+.af-edition-error p { line-height: 1.5; margin: 0 0 18px; }
+.af-edition-error button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  border: 1px solid #075e60;
+  border-radius: 12px;
+  background: #075e60;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.af-edition-error button + button { color: #075e60; background: transparent; }

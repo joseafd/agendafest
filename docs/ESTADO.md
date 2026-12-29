@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Recuperación de fichas y propuesta A1–A3 · 29 de diciembre de 2026
+
+[Repetición sin servidor](PRUEBA_AGENDA_SIN_RED_20261229.md). Se aisló la carga de la ficha para conservar la navegación. Edge de escritorio a 390 píxeles recuperó Sylosis sin conexión y abrió Roadburn al reintentar tras reconectar. Pruebas dirigidas y compilación correctas. Pendiente validar en iPhone y Android físicos. Sin despliegue.
+
+[Arquitectura de cuentas](CUENTAS_Y_SINCRONIZACION.md). Propuesta de sincronización opcional, permisos, pruebas y costes por escenarios. No se ha aprobado proveedor, activado cuentas ni contratado servicios. Mis amigos sigue en fase de diseño. Se mantiene la revisión de la propuesta antes de implementar A1.
+
 ### Prueba sin conexión y diseño de Mis amigos · 29 de diciembre de 2026
 
 [Prueba local de navegación](PRUEBA_AGENDA_SIN_RED_20261229.md). Edge de escritorio a cinco anchos móviles. Se recuperaron la agenda de Karmøygeddon, el solape Sylosis/Fury y el concierto de madrugada. Incidencia prioritaria pendiente de corregir. Abrir Roadburn por primera vez sin servidor vacía la pantalla y volver atrás no recupera la navegación. Recargar permite acceder de nuevo a la selección. Falta validar en iPhone y Android físicos, en navegador y desde pantalla de inicio, así como actualizar desde una versión anterior.

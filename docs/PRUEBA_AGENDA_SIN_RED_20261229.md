@@ -1,6 +1,6 @@
 # Mi agenda · Prueba de navegación sin servidor
 
-29 de diciembre de 2026 · Resultado parcial · Incidencia de prioridad alta
+29 de diciembre de 2026 · Resultado parcial · Recuperación verificada en desarrollo
 
 Se probó una compilación local de desarrollo con los cambios de `87fc613`. Edge 159.0.4402.78 de escritorio, Windows, perfiles temporales independientes, vista de 880 píxeles de alto. Se sirvió la aplicación compilada en un origen local, con recursos externos desactivados. Tras cargar las vistas se interrumpieron las respuestas del servidor de la aplicación y se recargó la página. El trabajador de servicio controlaba la vista con la caché `agendafest-cache-v18`.
 
@@ -34,3 +34,9 @@ El corte simula una pérdida de conexión con el servidor. No prueba el indicado
 | Android | Chrome pendiente | PWA instalada pendiente | Pendiente | Pendiente |
 
 Usar [AgendaFest](https://agendafest.app/) y repetir las tres decisiones del solape en cada modo. Anotar modelo, versión del sistema y navegador. Abrir primero una ficha conocida y reservar otra sin visitar. Activar modo avión, cerrar y abrir, revisar los horarios y comprobar el retorno desde la ficha nueva. Reconectar y verificar las selecciones. Conservar los datos del dispositivo al comprobar la actualización.
+
+## Repetición tras la corrección
+
+En la nueva compilación de desarrollo, Edge a 390 píxeles, se guardó Sylosis en Karmøygeddon, se interrumpió el acceso al servidor local y se recargó. Al abrir Roadburn por primera vez, el aviso de carga fallida mantuvo la navegación. «Volver a Mi agenda» permitió consultar Sylosis, Gassco Stage, 22:05–23:10. Se volvió a abrir Roadburn sin conexión, se restableció el servidor y «Reintentar» recuperó la edición de 2027. Mi agenda conservó la actuación. La recuperación de la ficha no precarga el catálogo completo.
+
+La incidencia anterior describe el comportamiento previo. Falta repetir el recorrido en dispositivos físicos y en la versión publicada cuando se autorice su despliegue.
