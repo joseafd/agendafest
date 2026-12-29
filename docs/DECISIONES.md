@@ -227,6 +227,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 75. **Jornadas y Ahora en el festival** — *29 de diciembre de 2026.* Abrir Agendas con Solo coincidencias activado y permitir cambiar de jornada. Mostrar el concierto actual y el siguiente de la agenda personal con los amigos que también los han guardado. Las selecciones expresan intención y no acreditan presencia.
 
+76. **Mis amigos por festival** — *30 de diciembre de 2026.* Priorizar la información de la edición y adaptar el orden antes, durante y después. Integrar Ahora en el festival en portada. Mantener Comparar agendas en segundo nivel con En común por defecto. Proponer directamente un hueco al quedar y reservar los ajustes para Más opciones. Separar la simulación de la navegación habitual.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

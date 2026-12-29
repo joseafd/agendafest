@@ -301,3 +301,11 @@ Agendas arranca con Solo coincidencias activado. El selector permite recorrer la
 Ahora en el festival toma la hora de Kopervik (Europe/Oslo) durante el festival. Fuera de fecha se indica la hora simulada y se puede modificar. Muestra los conciertos de la agenda personal en curso y el siguiente, aunque no haya coincidencias. Solo figuran los amigos seleccionados que comparten horario y han guardado esa actuación.
 
 Para comprobarlo, elegir el viernes a las 19:10 y revisar Dynazty y Ensiferum. Cambiar a las 00:30 y comprobar Children of Bodom en la madrugada del sábado. En la jornada del sábado, proponer una quedada después de Epica y comprobar el domingo 2 de mayo en el detalle.
+
+## 14. Portada por festival y revisión de usabilidad
+
+La versión 7 del prototipo sustituye la navegación anterior por una portada de edición. Antes muestra quién va, coincidencias y quedadas. Durante incorpora el concierto actual, el siguiente y la próxima franja común disponible. Después resume selecciones compartidas de las tres jornadas y muestra otros festivales con asistencia o interés de amigos. El resumen no acredita asistencia. El menú Demo permite recorrer los tres escenarios de Karmøygeddon. Las demás ediciones de ejemplo solo muestran asistencia e interés.
+
+La comparación conserva columnas y lista, Tú fijo y el filtro En común. Al proponer una quedada aparece primero un hueco calculado con todas las actuaciones de las agendas elegidas. Los ajustes se despliegan en Más opciones. Se puede elegir otra hora o quedar en torno a un concierto. Una agenda desconocida impide afirmar que hay hueco para todos.
+
+Revisión automatizada en Edge a 320, 390 y 430 px de ancho por 880 de alto. Se localizaron acciones por su texto visible y se comprobaron también controles por identificador. Se recorrieron cambios de día, comparación, solape, privacidad, respuesta, propuesta, madrugada, bloqueo y cierre del festival. Se corrigieron la vuelta tras guardar una propuesta y la fecha de madrugada. Falta observar a personas sin instrucciones en un móvil real. Tareas para la prueba: averiguar quién va, identificar una coincidencia, proponer una quedada y encontrarla después. Registrar dudas, errores, ayuda solicitada y finalización.

@@ -4,7 +4,11 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (29 de diciembre de 2026)
+## Resumen vigente para reanudar (30 de diciembre de 2026)
+
+### Mis amigos · Portada por festival · 30 de diciembre de 2026
+
+[Decisión 76 y revisión](MIS_AMIGOS.md#14-portada-por-festival-y-revisión-de-usabilidad). Prototipo independiente actualizado con Antes, Durante y Después, comparación en segundo nivel y propuestas simplificadas. Recorrido automatizado correcto en tres anchos de Edge. Pendiente probar con personas en móvil antes de integrar. Sin despliegue.
 
 ### Mis amigos · Jornadas y Ahora en el festival · 29 de diciembre de 2026
 
