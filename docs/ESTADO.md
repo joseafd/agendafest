@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Filtros de Horarios · 29 de diciembre de 2026
+
+En desarrollo, en la PR 31. Se retira la guía de instalación de Filtrar y ordenar y se conserva en Inicio. Países independientes, traducidos y ordenados según el idioma, con selección por código. Hasta dos estilos por actuación, independientes y normalizados como en las fichas. Se interpretan también los filtros antiguos combinados. Sin editar los datos generados. Auditoría de las ocho ediciones con horarios (390 actuaciones): 56 valores de origen que normalizar, dos ausentes y 24 actuaciones con dos estilos. Pasaron 37 pruebas dirigidas y la compilación. Pendiente comprobar la PR actualizada y publicar solo con autorización.
+
 ### Solapes y Calendario en Mi agenda · 29 de diciembre de 2026
 
 En desarrollo. El diálogo de solapes compara la nueva actuación con cada selección afectada, con imagen, hora, escenario y minutos de coincidencia. Mantener todas es la acción destacada y Cancelar recibe el foco inicial. En web y PWA, el detalle de una edición en Mi agenda permite descargar el .ics de toda la selección con horario válido, incluso al filtrar por día. Se conserva el aviso de 15 minutos, la exclusión de avisos vencidos y el acceso desde Filtros. Sin descarga en Histórico ni en la app nativa. Pasaron 42 pruebas dirigidas y la compilación. Pendiente publicar con autorización y comprobar en iPhone el diálogo en ambas orientaciones y la importación en Calendario.

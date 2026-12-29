@@ -3,6 +3,7 @@ import { X, ArrowUp, ArrowDown, RefreshCw, Eye, EyeOff, ChevronDown, ChevronUp, 
 import { PushPreference } from './PushPreference';
 import { pushConfigured, pushEnabled } from '../services/webPush';
 import { CalendarReminders } from './CalendarReminders';
+import { artistOriginLabel, displayArtistLabel } from '../utils/artistLabels';
 import type { FestivalEdition, StageConfig } from '../data/festivalData';
 import { t } from '../utils/translations';
 import type { Language } from '../utils/translations';
@@ -32,7 +33,6 @@ interface FilterDrawerProps {
   ) => void;
   defaultStages: string[];
   onShare?: () => void;
-  onOpenPwaGuide?: () => void;
   onClearFavorites?: () => void;
   favoriteRemindersEnabled: boolean;
   notificationPermission: PlatformNotificationPermission;
@@ -55,7 +55,6 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   onSave,
   defaultStages,
   onShare,
-  onOpenPwaGuide,
   onClearFavorites,
   favoriteRemindersEnabled,
   notificationPermission,
@@ -272,7 +271,6 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             </div>}
 
             {onShare && <button className="af-programme-option" onClick={onShare}>{t(language, 'shareFavs')}</button>}
-            {onOpenPwaGuide && <button className="af-programme-option" onClick={onOpenPwaGuide}>{t(language, 'helpTitle')}</button>}
             {onClearFavorites && (
               <button
                 onClick={() => {
@@ -375,6 +373,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                   return (
                     <button
                       key={country}
+                      aria-pressed={isActive}
                       onClick={() => {
                         setLocalSelectedCountries((prev) =>
                           prev.includes(country)
@@ -394,7 +393,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         transition: 'all 0.15s ease',
                       }}
                     >
-                      {country}
+                      {artistOriginLabel(country, language)}
                     </button>
                   );
                 })}
@@ -466,6 +465,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                   return (
                     <button
                       key={genre}
+                      aria-pressed={isActive}
                       onClick={() => {
                         setLocalSelectedGenres((prev) =>
                           prev.includes(genre)
@@ -485,7 +485,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         transition: 'all 0.15s ease',
                       }}
                     >
-                      {genre}
+                      {displayArtistLabel(genre, language)}
                     </button>
                   );
                 })}

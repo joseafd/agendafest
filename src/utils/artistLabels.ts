@@ -3,12 +3,15 @@ import { artistSearchKey } from '../data/artistIdentity.mjs';
 export { artistSearchKey } from '../data/artistIdentity.mjs';
 
 export const bandFilterKey = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
-const splitLabels = (value?: string) => value?.split(/[,;|]|\s+\/\s+/).map(item => item.trim()).filter(Boolean) ?? [];
+const splitLabels = (value?: string) => value?.split(/[,;|/]/).map(item => item.trim()).filter(Boolean) ?? [];
 export const artistInitial = (name: string) => /^[a-z]/.exec(artistSearchKey(name))?.[0].toUpperCase() ?? '#';
 export const displayArtistLabel = (label: string, language: Language) =>
   label.toLocaleLowerCase(language).replace(/\p{L}/u, initial => initial.toLocaleUpperCase(language));
 
 const genres = new Map([
+  ['electronic', 'electrónica'], ['musica electronica', 'electrónica'],
+  ['modern metal', 'metal moderno'], ['avant-garde metal', 'metal de vanguardia'],
+  ['rock melodico', 'rock melódico'],
   ['post rock', 'post-rock'], ['post-rock', 'post-rock'], ['postrock', 'post-rock'],
   ['post metal', 'post-metal'], ['post-metal', 'post-metal'], ['postmetal', 'post-metal'],
   ['pop punk', 'pop punk'], ['pop-punk', 'pop punk'],
@@ -34,7 +37,7 @@ export const genreLabels = (value?: string) => [...new Set(splitLabels(value).ma
 // Limit the public profile and its filters, not normalization of source metadata.
 export const profileGenreLabels = (value?: string) => genreLabels(value).slice(0, 2);
 
-const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TR UA US ZA'.split(' ');
+const countryCodes = 'AR AT AU BA BE BG BR CA CH CL CN CO CZ DE DK ES FI FO FR GB GR HR HU ID IE IL IN IS IT JP KR LT LU LV MX NL NO NZ PE PL PT RO RS RU SE SI SK TN TR UA US ZA'.split(' ');
 const translatedRegions = Object.fromEntries((['es', 'en', 'fr'] as const).map(language =>
   [language, new Intl.DisplayNames(language, { type: 'region' })])) as Record<Language, Intl.DisplayNames>;
 const countryAliases = new Map<string, string>([
@@ -46,7 +49,9 @@ for (const display of Object.values(translatedRegions)) for (const code of count
   countryAliases.set(code.toLowerCase(), code);
 }
 
-export const artistCountries = (value?: string) => splitLabels(value).filter(label => !label.includes('�')).map(label => {
+export const artistCountries = (value?: string) => splitLabels(value)
+  .map(label => label === 'Espa��a' ? 'España' : label)
+  .filter(label => !label.includes('�')).map(label => {
   const normalized = bandFilterKey(label);
   const code = countryAliases.get(normalized);
   return { label, code, key: code ? `country:${code}` : normalized };
