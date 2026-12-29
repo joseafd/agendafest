@@ -120,7 +120,7 @@ async function runExcelTests() {
     const approvedData = {
       edition: { festivalId: 'resurrection-fest', id: 'resurrection-fest-2026', name: 'Resurrection Fest', year: 2026, startDate: '2026-07-01', endDate: '2026-07-04', location: 'Viveiro', timezone: 'Europe/Madrid', url: 'https://www.resurrectionfest.es/' },
       lineup: [
-        { artistName: '=DangerousFormula', day: '2026-07-01', stage: 'Main Stage', startTime: '19:00', endTime: '20:00', spotifyId: '7lAi1Cv19DsukgGjbZQxFg', spotifyUrl: 'https://spotify/annis' }
+        { artistName: '=DangerousFormula', day: '2026-07-01', stage: 'Main Stage', startTime: '19:00', endTime: '20:00', spotifyId: '7lAi1Cv19DsukgGjbZQxFg', spotifyUrl: 'https://open.spotify.com/artist/7lAi1Cv19DsukgGjbZQxFg' }
       ]
     };
 
@@ -152,8 +152,8 @@ async function runExcelTests() {
       edition: { festivalId: 'resurrection-fest', id: 'resurrection-fest-2026', name: 'Resurrection Fest', year: 2026, startDate: '2026-07-01', endDate: '2026-07-04', location: 'Viveiro', timezone: 'Europe/Madrid', url: 'https://www.resurrectionfest.es/' },
       lineup: [
         // Update annisokay time, and add rise-against with a late-night show (01:00)
-        { artistName: 'Annisokay', day: '2026-07-01', stage: 'Main Stage', startTime: '15:00', endTime: '16:00', spotifyId: '7lAi1Cv19DsukgGjbZQxFg', spotifyUrl: 'https://spotify/annis' },
-        { artistName: 'Rise Against', day: '2026-07-02', stage: 'Main Stage', startTime: '01:00', endTime: '02:00', spotifyId: '6ue0W5wPr4pmKVbgui45bp', spotifyUrl: 'https://spotify/rise' }
+        { artistName: 'Annisokay', day: '2026-07-01', stage: 'Main Stage', startTime: '15:00', endTime: '16:00', spotifyId: '7lAi1Cv19DsukgGjbZQxFg', spotifyUrl: 'https://open.spotify.com/artist/7lAi1Cv19DsukgGjbZQxFg' },
+        { artistName: 'Rise Against', day: '2026-07-02', stage: 'Main Stage', startTime: '01:00', endTime: '02:00', spotifyId: '6ue0W5wPr4pmKVbgui45bp', spotifyUrl: 'https://open.spotify.com/artist/6ue0W5wPr4pmKVbgui45bp' }
       ]
     };
 

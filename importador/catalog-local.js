@@ -55,6 +55,8 @@ async function importLocal(preview, choices, file, root) {
       const patch={};
       if(!proposed.imageUrl && photo?.fallbackPhoto) proposed.imageUrl=photo.fallbackPhoto;
       const normalized = incomingProfile(proposed, row.name);
+      if (selected && proposed.imageUrl && !normalized.imageUrl)
+        throw Error(row.name + ' · Revisa el enlace de la foto seleccionada.');
       for(const field of ['country','genre','description','imageUrl','spotifyUrl','officialWebsite','facebookUrl','instagramUrl','youtubeUrl','bandcampUrl','tiktokUrl','xUrl']){
         if (normalized[field] && !locked.includes(field) && !Object.hasOwn(fields,field)) patch[field]=normalized[field];
       }

@@ -1,4 +1,4 @@
-const { artistMetadata } = require('./artist-metadata');
+const { artistMetadata, approvedRow } = require('./artist-metadata');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -146,6 +146,7 @@ async function buildImportPreview(approvedData) {
     if (id) rowsByArtistId.set(id, row);
   });
 
+  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
   const uniqueArtists = new Map();
   approvedData.lineup.forEach(item => {
     const artistName = String(item.artistName || '').trim();
@@ -245,6 +246,7 @@ async function saveImportToExcel(approvedData, user, importId) {
     throw new Error('El archivo AgendaFest.xlsx está bloqueado por otra aplicación (cierre Microsoft Excel y reintente).');
   }
 
+  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
   // Phase 1: Backup current excel file
   if (!fs.existsSync(backupsDir)) {
     fs.mkdirSync(backupsDir, { recursive: true });

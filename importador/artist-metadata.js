@@ -1,4 +1,6 @@
 const { artistCountries, artistCountryLabel, genreLabels, displayArtistLabel } = require('../src/data/artistTaxonomy.mjs');
+const { artistFields, spotifyArtistId } = require('../src/data/artistIdentity.mjs');
+const { validLink } = require('./artist-quality');
 
 function review(name, reason) {
   throw Object.assign(new Error([name, reason].filter(Boolean).join(' · ')), { status: 400 });
@@ -35,13 +37,46 @@ function artistMetadata(item) {
   };
 }
 
+function cleanText(value, field, name) {
+  if (typeof value !== 'string' || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/u.test(value))
+    review(name, 'Texto no válido en ' + field);
+  const clean = value.normalize('NFC').trim().replace(/\r\n?/g, '\n').replace(/[ \t\u00a0]+/gu, ' ');
+  if (/^(?:124|n\/a|undefined|null|sin datos?|pendiente|desconocido|unknown)$/iu.test(clean))
+    review(name, 'Valor provisional en ' + field);
+  return clean;
+}
+
+function linkValue(field, value, name) {
+  if (/\s|\\/u.test(value)) review(name, 'Enlace no válido en ' + field);
+  let url;
+  try { url = new URL(value); } catch { review(name, 'Revisa el enlace de ' + field); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port)
+    review(name, 'Se requiere una dirección HTTPS válida en ' + field);
+  if (field === 'spotifyUrl' && url.hostname === 'open.spotify.com') {
+    const match = /^\/(?:intl-[a-z]{2}\/)?artist\/([a-zA-Z0-9]{22})\/?$/u.exec(url.pathname);
+    if (match) return 'https://open.spotify.com/artist/' + match[1];
+  }
+  if (!validLink(value, field, spotifyArtistId)) review(name, 'Revisa la plataforma de ' + field);
+  return value;
+}
+
+function normalizeField(field, raw, name, manual = false) {
+  if (field === 'country') return origin(raw, name);
+  if (field === 'genre') return styles(raw, name, manual).join(', ');
+  const value = cleanText(raw, field, name);
+  if (!value) return '';
+  if (field.endsWith('Url') || field === 'officialWebsite') return linkValue(field, value, name);
+  return value;
+}
+
 // A failed optional field must not discard the rest of the source or block a batch.
 function incomingProfile(source, name, onIssue = () => {}) {
   const profile = { ...source };
-  for (const field of ['country', 'genre']) {
+  for (const field of [...Object.keys(artistFields), 'bio', 'thumbnailUrl']) {
     if (!profile[field]) continue;
     try {
-      const value = field === 'country' ? origin(profile.country, name) : styles(profile.genre, name).join(', ');
+      const value = normalizeField(field, profile[field], name);
+      if (value.length > (artistFields[field]?.[1] ?? 8000)) review(name, 'Campo demasiado largo: ' + field);
       if (value) profile[field] = value;
       else delete profile[field];
     } catch (error) {
@@ -53,4 +88,20 @@ function incomingProfile(source, name, onIssue = () => {}) {
   return profile;
 }
 
-module.exports = { origin, styles, artistMetadata, incomingProfile };
+function approvedRow(row) {
+  const item = incomingProfile(row, row.artistName, message => review('', message));
+  if (item.spotifyId) {
+    item.spotifyId = String(item.spotifyId).trim();
+    if (!/^[a-zA-Z0-9]{22}$/.test(item.spotifyId) ||
+        (item.spotifyUrl && spotifyArtistId(item.spotifyUrl) !== item.spotifyId))
+      review(row.artistName, 'Revisa el ID y el enlace de Spotify.');
+  }
+  if (item.sourceUrls != null) {
+    if (!Array.isArray(item.sourceUrls)) review(row.artistName, 'Revisa las fuentes.');
+    item.sourceUrls = [...new Set(item.sourceUrls.map(url => normalizeField('sourceUrl', url, row.artistName)).filter(Boolean))];
+  }
+  if (item.sourceUrl) item.sourceUrl = normalizeField('sourceUrl', item.sourceUrl, row.artistName);
+  return item;
+}
+
+module.exports = { origin, styles, artistMetadata, incomingProfile, normalizeField, approvedRow, cleanText };

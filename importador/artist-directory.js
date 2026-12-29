@@ -1,4 +1,4 @@
-const { origin, styles, incomingProfile: normalizeProfile } = require('./artist-metadata');
+const { normalizeField, incomingProfile: normalizeProfile } = require('./artist-metadata');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
@@ -146,20 +146,6 @@ function plain(value, maxLength) {
   return [...value].every(char => (char >= ' ' && char !== '\u007f') || ['\n', '\r', '\t'].includes(char));
 }
 
-function httpsLink(value, field, spotifyArtistId) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
-    const host = url.hostname.replace(/^(www\.|m\.)/, '').toLowerCase();
-    const expected = { instagramUrl: ['instagram.com'], facebookUrl: ['facebook.com', 'fb.com'], tiktokUrl: ['tiktok.com'],
-      xUrl: ['x.com', 'twitter.com'], youtubeUrl: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] };
-    if (Object.hasOwn(expected, field)) return expected[field].includes(host);
-    if (field === 'bandcampUrl') return /^[a-z0-9-]+\.bandcamp\.com$/.test(host);
-    if (field === 'spotifyUrl') return !!spotifyArtistId(value);
-    return true;
-  } catch { return false; }
-}
-
 async function saveArtist(id, input, file = directoryFile) {
   const { artistFields, canonicalArtistSource, announcedArtistKey, spotifyArtistId, artistSearchKey } = await identity;
   if (id !== 'new' && !idPattern.test(id)) throw issue(404, 'No se encontró la ficha.');
@@ -193,10 +179,8 @@ async function saveArtist(id, input, file = directoryFile) {
     const [label, limit] = artistFields[field];
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
     let value = raw === null ? null : raw.trim() || null;
-    if (value && field === 'country') value = origin(value, artist.name);
-    if (value && field === 'genre') value = styles(value, artist.name, true).join(', ');
+    if (value) value = normalizeField(field, value, artist.name, true);
     if (value && value.length > limit) throw issue(400, label + ': el valor normalizado es demasiado largo.');
-    if (value && (field.endsWith('Url') || field === 'officialWebsite') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
     artist.fields[field] = value;
   }
   artist.locked = [...new Set(input.locked)];

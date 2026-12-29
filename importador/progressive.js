@@ -1,4 +1,4 @@
-const { origin, styles } = require('./artist-metadata');
+const { approvedRow, cleanText, styles } = require('./artist-metadata');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -24,6 +24,7 @@ function progress(edition, lineup, limit = 500) {
     try { new Intl.DateTimeFormat('es', { timeZone: e.timezone }); }
     catch { throw Error('Zona horaria no válida. Usa, por ejemplo, Europe/Madrid.'); }
   }
+  for (const key of ['name', 'location']) e[key] = cleanText(e[key], key, e.name);
   const rows = lineup.map((row, i) => {
     const item = { ...row };
     for (const k of ['artistName','day','stage','startTime','endTime']) item[k] = clean(item[k]);
@@ -31,10 +32,11 @@ function progress(edition, lineup, limit = 500) {
     if (!item.artistName || (day && (!checkDate(day) || (startDate && day < startDate) || (endDate && day > endDate))) ||
         [startTime, endTime].some(t => t && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)) || (startTime && startTime === endTime))
       throw Error('Revisa el nombre, fecha u horas de la fila ' + (i + 1) + '. Deja vacío lo que aún no se conozca.');
-    if (item.country) item.country = origin(item.country, item.artistName);
+    item.artistName = cleanText(item.artistName, 'artista', 'Fila ' + (i + 1));
+    item.stage = cleanText(item.stage, 'escenario', item.artistName);
     if (item.genre) item.genre = styles(item.genre, item.artistName, true).join(', ');
     delete item.validationIssues;
-    return item;
+    return approvedRow(item);
   });
   const pending = [];
   if (!startDate || !endDate) pending.push('fechas');

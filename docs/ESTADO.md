@@ -6,6 +6,18 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Prevención y saneamiento histórico · 29 de diciembre de 2026
+
+Este bloque sustituye el límite anterior de trabajar solo en copia. Se validan textos, enlaces por plataforma, fuentes e identidad de Spotify en los flujos de artistas, además de países y géneros. Una incidencia opcional en el enriquecimiento automático permite conservar el resto de la ficha. En la aprobación se rechaza el dato inválido. Se han regenerado los datos de Excel y comprobado las 390 actuaciones sin cambios de programación ni de asociación con artistas.
+
+Revisadas 767 fichas del directorio y 375 filas de Artistas. Cambiaron 226 fichas y 305 filas. Se mantuvieron los 70 bloqueos, incluidas tres ausencias expresas. Se eliminaron 189 marcadores «124» del directorio y 389 de Artistas sin alterar la trazabilidad. Países normalizados en 91 fichas y 53 filas. Excel separa los dos géneros. El directorio conserva la representación textual compatible que se desglosa para filtrar. Compilación y pruebas dirigidas correctas. Comprobar CI y despliegue de la PR #31 antes de darla por publicada.
+
+Pendientes 22 avisos en 19 fichas. Contrastar las fuentes antes de modificar estas identidades o enlaces.
+
+- Spotify compartido en dos parejas, DEBLER y DEBLER SIDDHARTA, y DOWN TO SUFFER y JORDI WILD DJ SET. La segunda pareja comparte también imagen.
+- Posible biografía incompleta en CONSERVATIVE MILITARY IMAGE, KAMIKAZES, MAMÁ LADILLA, MONOLORD, SVENTEVITH y TEMPEST SAINT.
+- Web HTTP en EVARISTO, HACKNEYED, HAMLET, NEVERMORE, PEDRÁ, Ruxe Ruxe, SERRABULHO, SOVENGAR, SVENTEVITH y The Real McKenzies. En Excel quedan 11 webs HTTP (también CRYPTOPSY) y una fuente HTTP. No convertirlas a HTTPS sin comprobar el destino.
+
 ### Normalización durante la carga · 29 de diciembre de 2026
 
 La carga y los filtros comparten las reglas de país y estilo. Normalizar antes de guardar en altas por URL, enriquecimiento de catálogo, editor de Studio, avances y Excel. Conservar la evidencia original y los bloqueos. Países reconocidos en español, traducción en pantalla y revisión de orígenes sin identificar. Hasta dos estilos distintos en orden de fuente después de eliminar equivalencias. Rechazar un tercer estilo manual. Excel separa Género principal y Género secundario y los avances guardan una lista. Por compatibilidad el directorio, el editor y la ficha generada aún intercambian texto normalizado. Sin migración masiva ni escrituras sobre el Excel de trabajo. Probado el recorrido en copia temporal con 390 actuaciones, las pruebas dirigidas y la compilación. Pendiente verificar la PR 31 ampliada y publicar solo con autorización.

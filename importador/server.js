@@ -790,7 +790,8 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       lineupResult.lineup = await enrichArtistsWithOpenMetadata(lineupResult.lineup, {
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
-      lineupResult.lineup = lineupResult.lineup.map(normalizeSpanishArtistMetadata);
+      lineupResult.lineup = lineupResult.lineup.map(row =>
+        incomingProfile(normalizeSpanishArtistMetadata(row), row.artistName, message => transaction.logs.push(message)));
       if (previous || partial.pending.length) {
         if (previous) advances.restore(transaction,previous);
         reviewAdvance(transaction, previous || lineupResult);
