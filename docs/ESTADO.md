@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Biografías de una sola edición y anuncios provisionales · 29 de diciembre de 2026
+
+Se completaron 70 de los 71 casos con menos información y los otros 222 con datos parciales. Las [fuentes por identidad](AUDITORIA_BIOS_20261229_B.json) permiten revisar los 292 textos. Se mantuvieron los identificadores, enlaces, campos protegidos y el libro. La cola de biografías comparte la detección de anuncios provisionales con la revisión de identidades.
+
+El directorio tiene 762 biografías de 767. A.A. Williams y DOGMA están protegidas, DEBLER SIDDHARTA y NI POR FAVOR NI OSTIAS no tienen edición enlazada en el corte, y VERY SPECIAL GUEST queda a la espera de un nombre. La auditoría no detectó incidencias ni duplicados. Pasaron 59 pruebas dirigidas de Studio y 21 de la app. Compilación correcta con aviso por tamaño de los perfiles (528 kB minificados). La promoción conjunta corresponde a la PR #33, con autorización para fusionar tras la verificación. Comprobar el despliegue y las fichas en producción. Conservar los cambios locales previos al sincronizar.
+
 ### Biografías de bandas compartidas y discrepancias de origen · 29 de diciembre de 2026
 
 Se añadieron 97 biografías breves propias a las identidades presentes en varias ediciones, sin cambiar vínculos, horarios ni bloqueos. En el directorio hay 470 fichas con biografía de 767. Restan 293 de una sola edición activa, dos sin edición enlazada y dos protegidas. De las 293, 222 admiten texto inicial y 71 necesitan más datos. No se asignaron los textos iniciales como biografías. Las fichas de este lote no tienen actuaciones enlazadas al Excel.

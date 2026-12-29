@@ -151,6 +151,14 @@ test('Biografías prioriza fuentes exactas, aparta bloqueos y conflictos y no al
     id:'festival-'+i,startDate:'2027-04-15',endDate:'2027-04-17',lineup:s.url,lineupWatch:{artists:[{...s}]}
   }))};
   const rank=()=>priorities(artists,catalog,{version:1,edition:'roadburn-2027',artists:[]},'2026-12-29');
+  for (const name of ['VERY SPECIAL GUEST','TBA']) {
+    const guest={name,url:'https://one.example/guest'};
+    catalog.editions[0].lineupWatch.artists.push(guest);
+    artists.push({...item,id:'guest',name,sources:[guest]});
+    assert.ok(!(await rank()).some(r=>r.id==='guest'));
+    artists.pop();
+    catalog.editions[0].lineupWatch.artists.pop();
+  }
   const rows=await rank();
   assert.deepEqual(rows.map(r=>r.priority),['varias ediciones','sin edición enlazada','protegida']);
   assert.match(rows[0].initial,/España/);

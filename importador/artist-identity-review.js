@@ -302,4 +302,4 @@ if (require.main === module) run(process.argv.slice(2)).catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { collectAppearances, reviewArtistIdentities, canonicalSocial, readLiveFeeds, buildContrastReview };
+module.exports = { placeholder, collectAppearances, reviewArtistIdentities, canonicalSocial, readLiveFeeds, buildContrastReview };

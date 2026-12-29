@@ -1,5 +1,5 @@
 // Read-only. Rank already linked artists, never infer an identity from a name.
-const {collectAppearances,readLiveFeeds}=require('./artist-identity-review');
+const {placeholder,collectAppearances,readLiveFeeds}=require('./artist-identity-review');
 const {readFile}=require('node:fs/promises');
 
 async function priorities(artists,catalog,roadburn,today) {
@@ -33,7 +33,7 @@ async function priorities(artists,catalog,roadburn,today) {
   }
   const rows=[];
   for (const a of artists) {
-    if (a.fields.description) continue;
+    if (a.fields.description || placeholder.test(a.name.trim())) continue;
     const matches=sources.get(a.id) || [];
     const editions=[...new Set(matches.map(m=>m.edition))];
     const locked=a.locked.includes('description') || a.fields.description===null;
