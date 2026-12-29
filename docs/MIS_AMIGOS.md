@@ -350,3 +350,11 @@ En los datos ficticios del jueves de Karmøygeddon, Ana sigue a Sylosis y Dani h
 | Abrir una actuación sin hora, una cancelada y una pasada | Sin horas inventadas ni sugerencias para un pase cancelado o terminado. |
 
 Para una futura implementación, revisar conjuntamente AgendaSelectionList, ScheduleAct en HoursView y StagesView, LineupView, AnnouncedBandDetail y BandDetailModal. Cubrir también la programación parcial. Reutilizar la ficha y las acciones existentes, con una única consulta de datos visibles para las cuatro vistas.
+
+## 16. Prototipo navegable de integración social
+
+AgendaFest_Social.html es una maqueta independiente que conserva la versión previa de Mis amigos en otro archivo. La navegación inferior de prueba ofrece acceso directo a Mi agenda, Horarios, Line Up y Mis amigos. La ficha de banda se abre desde cada actuación. Esta navegación sirve para evaluar el recorrido y no sustituye los cuatro pilares de la aplicación.
+
+El prototipo utiliza las 41 actuaciones y fichas de Karmøygeddon 2027, ilustraciones integradas, selecciones ficticias y datos temporales que se reinician al recargar. Con amigos comienza desactivado. Se comparte la preferencia entre Mi agenda y Horarios sin modificar la privacidad. El seguimiento común se presenta por separado en Line Up.
+
+Prueba en Edge a 320, 390 y 430 px de ancho. Se abrieron las 41 fichas, se distinguió a Ana de Dani en Sylosis y se comprobó el destinatario sugerido. Al proponer una quedada desde Line Up se mantuvieron escenario y desplazamiento. Al proponer otra desde Horarios sin coincidencias se verificaron la selección inicial vacía y la posición del concierto tras insertar la quedada. También se revisaron solapes, cambio de día, lista cronológica, respuesta, bloqueo e histórico. Falta validar en móvil real. No hay cuentas, envíos ni cambios en la aplicación.
