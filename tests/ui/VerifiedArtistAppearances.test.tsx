@@ -147,6 +147,7 @@ it('vincula Roadburn a Anna von Hausswolff sin perder la ficha, las dos aparicio
   const unrelated = { kind: 'announced', editionId: 'otro-2027', name, url: 'https://example.test/anna' } as const;
   const record = directory.findById(id)!;
   expect(record.fields).toEqual({ displayName: name, country: 'Suecia', genre: 'Darkwave neo classique',
+    description: expect.stringContaining('Anna von Hausswolff nació en Gotemburgo'),
     youtubeUrl: 'https://www.youtube.com/watch?v=Nre0hcDz5TI', instagramUrl: 'https://instagram.com/annavonhausswolff',
     facebookUrl: 'https://facebook.com/annavonhausswolff' });
   expect(record.locked).toEqual([]);
