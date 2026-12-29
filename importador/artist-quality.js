@@ -19,11 +19,36 @@ const unrelated = [
   /^los discos ilustrados\b.{0,100}\b(?:discos|fonográficos)\b/i,
 ];
 
+// A festival or label may repeat its own accounts across artist pages.
+function sharedAccounts(roster) {
+  const { account, socials } = require('./import-report');
+  const owners = new Map();
+  for (const row of roster) for (const field of socials) {
+    const id = account(field, row.profile?.[field]);
+    if (!id) continue;
+    const key = field + ':' + id;
+    if (!owners.has(key)) owners.set(key, new Set());
+    owners.get(key).add(clean(row.name));
+  }
+  return row => socials.filter(field => owners.get(field + ':' + account(field, row.profile?.[field]))?.size > 1);
+}
+
+function spotifyCover(value) {
+  try {
+    const url = new URL(value);
+    return /(^|\.)(scdn\.co|spotifycdn\.com|spotify\.com)$/i.test(url.hostname) &&
+      /\/ab67616d/i.test(decodeURIComponent(url.pathname));
+  } catch { return false; }
+}
+
 function validLink(value, field, spotifyArtistId) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
     if (field === 'spotifyUrl') return !!spotifyArtistId(value);
+    if (['imageUrl','thumbnailUrl','logoUrl'].includes(field) && spotifyCover(value)) return false;
+    if (['instagramUrl','facebookUrl','xUrl','tiktokUrl'].includes(field) &&
+        /^\/(?:$|(?:tr|login|sharer(?:\.php)?|share|intent|dialog|plugins|p|reels?|stories|events|groups|explore|watch|hashtag)(?:\/|$))/i.test(decodeURIComponent(url.pathname))) return false;
     const host = url.hostname.replace(/^(www\.|m\.)/, '').toLowerCase();
     const expected = { instagramUrl: ['instagram.com'], facebookUrl: ['facebook.com', 'fb.com'], tiktokUrl: ['tiktok.com'],
       xUrl: ['x.com', 'twitter.com'], youtubeUrl: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] };
@@ -62,7 +87,9 @@ async function createQualityChecker(directory) {
       const value = fields[key];
       if (value === '124') add(key, 'error', 'placeholder', 'Valor heredado 124: no es un dato válido.');
       else if (value != null && typeof value !== 'string') add(key, 'error', 'invalid-value', 'El dato no es texto válido.');
-      else if (clean(value) && links.includes(key) && !validLink(value, key, spotifyArtistId)) {
+      else if (['imageUrl','logoUrl'].includes(key) && spotifyCover(value)) {
+        add(key, 'error', 'spotify-cover', 'Spotify identifica una portada de disco. Se necesita una fotografía del artista.');
+      } else if (clean(value) && links.includes(key) && !validLink(value, key, spotifyArtistId)) {
         // Localised Spotify links are URLs, but the current identity parser cannot use them.
         add(key, 'error', 'invalid-link', 'Enlace no reconocido por AgendaFest; revisa su formato y destino.');
       } else if (!clean(value) && essential.includes(key)) {
@@ -117,6 +144,7 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
   const { announcedArtistKey, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
   const records = new Map(directory.map(row => [row.id, row]));
+  const shared = sharedAccounts(roster);
   const matches = new Map((identities?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
   const photoRows = new Map((photos?.results ?? []).map(row => [announcedArtistKey(row.name, row.url), row]));
   const results = roster.map(appearance => {
@@ -127,6 +155,8 @@ async function reviewIntakeQuality(edition, directory, identities, photos) {
     const record = ['linked', 'verified-spotify','verified-social'].includes(match?.status) ? records.get(match.artistId) : undefined;
     const source = appearance.profile ?? {};
     const sourceIssues = checker({ name: appearance.name, fields: source, artistId: record?.id, matchByName: true });
+    for (const field of shared(appearance)) sourceIssues.push({ field, severity: 'review', code: 'shared-social-in-lineup',
+      message: 'Varias bandas del cartel enlazan la misma cuenta. Revisa a quién pertenece antes de incorporarla.' });
     const ownIssues = record ? checker({ name: appearance.name, fields: record.fields, artistId: record.id, locked: record.locked }) : [];
     const issues = [
       ...sourceIssues.filter(i => i.severity !== 'pending').map(i => ({ ...i, origin: 'fuente oficial' })),
@@ -165,6 +195,7 @@ async function reviewLegacyQuality(lineup, directory) {
   const { normalizeArtistName, spotifyArtistId } = await identity;
   const checker = await createQualityChecker(directory);
   const ids = new Map(), texts = new Map();
+  const shared = sharedAccounts(lineup.map(row => ({ name: row.artistName, profile: row })));
   for (const row of lineup) {
     const name = normalizeArtistName(row.artistName);
     for (const id of new Set([row.spotifyId, spotifyArtistId(row.spotifyUrl)].filter(Boolean))) {
@@ -181,6 +212,8 @@ async function reviewLegacyQuality(lineup, directory) {
     const fields = { ...row, description: row.bio, spotifyUrl: row.spotifyUrl || (row.spotifyId ? 'https://open.spotify.com/artist/' + row.spotifyId : '') };
     const issues = checker({name: row.artistName, fields, matchByName: true});
     const add = (field, severity, code, message) => issues.push({field, severity, code, message});
+    for (const field of shared({ profile: row })) add(field, 'review', 'shared-social-in-lineup',
+      'Varias bandas del cartel enlazan la misma cuenta. Revisa a quién pertenece antes de incorporarla.');
     if (row.spotifyId && !/^[A-Za-z0-9]{22}$/.test(row.spotifyId)) add('spotifyId', 'error', 'invalid-id', 'ID Spotify no válido.');
     if (row.spotifyId && row.spotifyUrl && spotifyArtistId(row.spotifyUrl) !== row.spotifyId) add('spotifyId', 'error', 'discordant-id', 'El ID y la URL de Spotify no corresponden.');
     if ([row.spotifyId, spotifyArtistId(row.spotifyUrl)].some(id => id && ids.get(id)?.size > 1)) add('spotifyId', 'error', 'shared-id-in-lineup', 'El ID de Spotify se repite en artistas con nombres distintos de este cartel.');
@@ -189,4 +222,4 @@ async function reviewLegacyQuality(lineup, directory) {
   });
 }
 
-module.exports = { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality, validLink };
+module.exports = { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality, validLink, spotifyCover, sharedAccounts };

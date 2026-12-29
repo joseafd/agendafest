@@ -19,6 +19,8 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
   const { isArtistPlaceholder } = await identity;
   const roster = (edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? []).filter(a => !isArtistPlaceholder(a.name));
   const proofFor = await createIntakeEvidence(edition, directory);
+  const shared = require('./artist-quality').sharedAccounts(roster);
+  const { account, socials } = require('./import-report');
   const names = new Map(), sources = new Map(), spotify = new Map(), storedSpotify = new Map(), explicit = new Map();
   const add = (map, key, artist) => { if (key) { const set = map.get(key) ?? new Set(); set.add(artist); map.set(key, set); } };
   for (const artist of directory) {
@@ -113,6 +115,12 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
     const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : (prior?.socialOnly || (proof?.social && !officialId)) ? 'verified-social' : 'verified-spotify') : 'new';
     const websiteEvidence = !conflicts && appearance.verifiedWebsiteAccount && sourceId ? { website: appearance.verifiedWebsiteAccount, spotifyUrl: appearance.profile.spotifyUrl } : undefined;
     const incomingProfile = Object.fromEntries(Object.entries(normalizeProfile(appearance.profile, appearance.name)).filter(([field, value]) => Object.hasOwn(artistFields, field) && typeof value === 'string' && value.trim()));
+    for (const field of shared(appearance)) delete incomingProfile[field];
+    for (const field of socials) {
+      const id = account(field, incomingProfile[field]);
+      if (id && directory.some(other => other !== record && account(field, other.fields?.[field]) === id))
+        delete incomingProfile[field];
+    }
     return { name: appearance.name, url, status, incomingProfile, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior?.socialOnly && status === 'verified-social' && { evidence: {
       prior: prior.url, witness: prior.social, extra: url, reason: 'Una cuenta artística exclusiva coincide con la ficha oficial de otro festival.',
     } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };

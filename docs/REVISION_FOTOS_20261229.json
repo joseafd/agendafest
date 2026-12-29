@@ -1,0 +1,3070 @@
+{
+  "date": "2026-12-29",
+  "notes": [
+    "Solo se modifica imageUrl por ID. Los enlaces de Spotify junto a una fuente de Wacken proceden de la consulta guardada del 23 de diciembre, contrastada con el nombre público del perfil.",
+    "contrast recoge el estado anterior. profile es el título público, no una acreditación de identidad. cachedImage compara el identificador de imagen para la misma cuenta con la consulta guardada. null indica ausencia de evidencia.",
+    "La foto promocional de Masters of Ceremony es de 2019. Las URL externas no garantizan disponibilidad futura ni derechos de reproducción."
+  ],
+  "changes": [
+    {
+      "id": "af-af4cbef199aa912061af",
+      "name": "† The Lord †",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/12/03-28-2022-greg-the-lord-copyright-and-credit-al-overdriveT1057-copy-scaled-e1796728218283.jpg",
+      "source": "https://roadburn.com/band/%e2%80%a0-the-lord-%e2%80%a0"
+    },
+    {
+      "id": "af-afd130241e31016c8333",
+      "name": "† The Lord † & Lisa Bella Donna",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/12/Screenshot-2026-12-07-at-7.31.12-AM.png",
+      "source": "https://roadburn.com/band/%e2%80%a0-the-lord-%e2%80%a0-lisa-bella-donna"
+    },
+    {
+      "id": "af-33d012f1ff65e9c0ca0c",
+      "name": "7 WEEKS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c92b972d-51db-4780-a01b-9a89a6f8d135-img-2a226fbe-d411-44ff-a961-7251289094fb.jpg",
+      "source": "https://hellfest.fr/artiste/7-weeks"
+    },
+    {
+      "id": "af-8b09e3de017448f1ccf8",
+      "name": "ABYSSIC",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c1429a2a-250d-40c9-87b1-ca938c8ba80e-img-bd55624b-8fa7-4c41-bac7-21a45666cf3f.jpg",
+      "source": "https://hellfest.fr/artiste/abyssic"
+    },
+    {
+      "id": "af-59686d56fc14bc59c9bb",
+      "name": "AESTHETIC PERFECTION",
+      "imageUrl": "https://f4.bcbits.com/img/0039321188_2.jpg",
+      "source": "https://aestheticperfection.bandcamp.com/community"
+    },
+    {
+      "id": "af-a924116a6de063576e24",
+      "name": "ÆTHERIA CONSCIENTIA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-2b57c166-636e-4e16-8222-b8e39ba02031-img-e362bf79-2172-4b81-83f1-0787af1a7654.jpg",
+      "source": "https://hellfest.fr/artiste/aetheria-conscientia"
+    },
+    {
+      "id": "af-4960c6ea3e6aa6873c90",
+      "name": "AIROS",
+      "imageUrl": "https://directorio.costadelrock.es/wp-content/uploads/2026/03/PHOTO-2025-12-10-20-13-59.jpg",
+      "source": "https://directorio.costadelrock.es/banda/airos/",
+      "previous": "https://i.scdn.co/image/ab67616d0000b273577423cdfda786f123916edd"
+    },
+    {
+      "id": "af-5b6e733cdea5da667122",
+      "name": "ALIAS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-7609eca2-74e6-40df-8dd1-4253c9466f26-img-651890b6-5064-41c8-91a1-90cb1d967276.jpg",
+      "source": "https://hellfest.fr/artiste/alias"
+    },
+    {
+      "id": "af-6d38b62d5ed03131c4b9",
+      "name": "ANGEL DU$T",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1317a5e7-362d-48f4-ab95-45309b14f849-img-16f4937f-9196-4494-95bd-677fb78baf96.jpg",
+      "source": "https://hellfest.fr/artiste/angel-du-t"
+    },
+    {
+      "id": "af-8f965256676182bfa97a",
+      "name": "ANTHARES",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-0d8e0378-6688-4189-9ee6-4def70fe468e-img-b7eaaf5d-9f45-4a67-998b-14fdfaa1dbbf.jpg",
+      "source": "https://hellfest.fr/artiste/anthares"
+    },
+    {
+      "id": "af-b4861845f6da9f6a625f",
+      "name": "ANTICHRIST SIEGE MACHINE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-2827ff88-9156-4abb-8c2c-bcc6bbbdf9ce-img-b95e6034-2105-4538-93eb-c84e55d66b3b.jpg",
+      "source": "https://hellfest.fr/artiste/antichrist-siege-machine"
+    },
+    {
+      "id": "af-eaea6cfb8ebe27bad166",
+      "name": "Antropoceno",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/09/antro.png",
+      "source": "https://roadburn.com/band/antropoceno"
+    },
+    {
+      "id": "af-2ba6ba56cca9afaebde3",
+      "name": "ASAVA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-460d7d54-8f4b-4dc4-ba5f-c6c1adf3ced1-img-33a9fc1d-cb49-47da-bdcd-9d424ac98656.jpg",
+      "source": "https://hellfest.fr/artiste/asava"
+    },
+    {
+      "id": "af-9dc895c35fe012afe772",
+      "name": "AUSTERE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-17e5ca66-06f0-4dd7-a5f2-e7b1b8960f85-img-d175df13-34ca-4484-902c-5130619738a4.jpg",
+      "source": "https://hellfest.fr/artiste/austere"
+    },
+    {
+      "id": "af-d819cfda843b97b4ff25",
+      "name": "BABE HAVEN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-69a46087-1848-4805-8915-1ee121d06f1f-img-f268a87e-2b4b-49ea-9f09-26fafb536d34.jpg",
+      "source": "https://hellfest.fr/artiste/babe-haven"
+    },
+    {
+      "id": "af-05dc53cddb7b5a0fd3f1",
+      "name": "BAPHY",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-5ba3faba-dff3-434e-8786-f1b88be62cac-img-2c87fbe6-8d13-44e8-9adb-849171f863b5.jpg",
+      "source": "https://hellfest.fr/artiste/baphy"
+    },
+    {
+      "id": "af-ab1fe0ab74c0ddbb370d",
+      "name": "BASEMENT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-02d96304-a2b6-4ebf-9f96-dab7ebdcec40-img-6f2cc1da-e4e5-4f30-98f3-b3442d81c14c.jpg",
+      "source": "https://hellfest.fr/artiste/basement"
+    },
+    {
+      "id": "af-a2ae8c9c42304391b2f7e3d2c556ffaa",
+      "name": "Beast in Black",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb9b40e638973be405c90787a8",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/beast-in-black#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/0rEuaTPLMhlViNCJrg3NEH"
+    },
+    {
+      "id": "af-2cc4be30ba9a76e14ffd",
+      "name": "Believe In Nothing",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2029/11/binHeight-scaled-e1794222114933.jpg",
+      "source": "https://roadburn.com/band/believe-in-nothing"
+    },
+    {
+      "id": "af-3048dcb7218635ac5a77",
+      "name": "BIG ASS TRUCK I.E.",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-2c26a6ee-3785-48e6-8626-c23d251481d1-img-188b5b92-6cd2-4933-a2eb-f964b4b7d8f1.jpg",
+      "source": "https://hellfest.fr/artiste/big-ass-truck-i-e"
+    },
+    {
+      "id": "af-eb0f29de8673355531ea",
+      "name": "BILLY TALENT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a7d2edbe-2759-452d-b997-7c9176d77745-img-362d8ede-7c2a-49e8-b16c-53e3058c26ab.jpg",
+      "source": "https://hellfest.fr/artiste/billy-talent"
+    },
+    {
+      "id": "af-4476df094252bdd3f2e9",
+      "name": "BLACK BREATH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-25e8d434-bc27-4df0-b0fa-a20347639c8d-img-01ca33fd-9413-4904-95b6-caad1d805937.jpg",
+      "source": "https://hellfest.fr/en/artist/black-breath"
+    },
+    {
+      "id": "af-6eba5d605d5734d26bfa",
+      "name": "BLACKWATER HOLYLIGHT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-cadbba41-cc62-4131-9c86-9db398d7b7c4-img-6accf056-cba4-4cff-a3cb-29bf785b0a43.jpg",
+      "source": "https://hellfest.fr/artiste/blackwater-holylight"
+    },
+    {
+      "id": "af-427c972226b80048a852",
+      "name": "BONGZILLA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ec707a86-3f3f-4fcc-b93c-5a52808eda42-img-697373a9-5680-447c-a3c2-2f9ea28ef6d6.jpg",
+      "source": "https://hellfest.fr/en/artist/bongzilla"
+    },
+    {
+      "id": "af-213490283907a78ecec2",
+      "name": "BRUTAL SPHINCTER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-803d037d-0998-42d3-83eb-adc44e4cbe12-img-d655fcde-91b8-486e-8d70-46bae624fc63.jpg",
+      "source": "https://hellfest.fr/en/artist/brutal-sphincter"
+    },
+    {
+      "id": "af-8b9795237661ea975646",
+      "name": "BURNING HEADS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-01b8a138-6465-407f-8aaf-fc839c998e24-img-64a66be4-08c4-43ea-b597-bf958577ee53.jpg",
+      "source": "https://hellfest.fr/artiste/burning-heads"
+    },
+    {
+      "id": "af-71fe952032eb565ee3ef",
+      "name": "CARNIVORE A.D.",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb938b86152d75630c5f9a0f57",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnivore-ad#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/7Clan2VtR25BwXJiZJ0R1i"
+    },
+    {
+      "id": "af-b9bf00d8e7e2323a3685",
+      "name": "CARPATHIAN FOREST",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-921a0a8e-40c4-4081-a776-e134421bb963-img-666e1c8f-2fc7-43ce-ab12-74046e5c04f1.jpg",
+      "source": "https://hellfest.fr/artiste/carpathian-forest"
+    },
+    {
+      "id": "af-ba367102736d16f1790e",
+      "name": "CASPIAN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e21c597c-b267-43a2-9b39-1f39a10c4bc0-img-85c51c77-f79f-4fa0-b4a9-2a8f2dd83a3a.jpg",
+      "source": "https://hellfest.fr/artiste/caspian"
+    },
+    {
+      "id": "af-0c84333762fa9a302cb9",
+      "name": "CELESTIAL SANCTUARY",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebf689686f07f08ddb6b8db621",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/celestial-sanctuary#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/3XoDjY6V07YGHB3bw8ux1k"
+    },
+    {
+      "id": "af-46f4aa566783a1143f66",
+      "name": "CIV",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-dd7ea94e-6777-4463-b7b3-4c73ea952cf1-img-ba72dc9b-4ad3-40d3-9eed-1d2eb9c7c995.jpg",
+      "source": "https://hellfest.fr/artiste/civ"
+    },
+    {
+      "id": "af-e2cae0a945fcb5aafae8",
+      "name": "CLEGANE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-fddcaa60-a151-4369-acc1-a4b2fb65d216-img-126a2fa4-50ad-4f80-adcb-119b713a6b91.jpg",
+      "source": "https://hellfest.fr/artiste/clegane"
+    },
+    {
+      "id": "af-38c67eb650bcdd881238",
+      "name": "COBRA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-502566d1-7068-40e9-b177-79ba146f13cd-img-14d71fbe-ea6d-4d3b-a114-12e5b1ece2ba.jpg",
+      "source": "https://hellfest.fr/artiste/cobra"
+    },
+    {
+      "id": "af-13ea9968c517ba018363",
+      "name": "COMBICHRIST",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a0b53a51-6fd2-4602-b021-3d3b552f3259-img-3b455cf4-802a-4284-b604-a8775c29283a.jpg",
+      "source": "https://hellfest.fr/artiste/combichrist"
+    },
+    {
+      "id": "af-4e757e80727e070a0608",
+      "name": "CONDKOI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-88c43ff1-6c18-402d-bab5-d8dbdd14ce22-img-9b142949-16d6-44dd-8e88-b90d11fbb5ff.jpg",
+      "source": "https://hellfest.fr/artiste/condkoi"
+    },
+    {
+      "id": "af-0e0ebaa78bbc474ec4d2",
+      "name": "CORPUS DELICTI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-71af9510-3ae1-48ed-92a4-e8d6eedff872-img-398e0a5c-dd57-41ae-a27e-e707e37b1230.jpg",
+      "source": "https://hellfest.fr/en/artist/corpus-delicti"
+    },
+    {
+      "id": "af-1b47e10acb039a6f5b21",
+      "name": "COWBOY HUNTERS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-971fbc78-93f0-48c4-a8cd-4171aea2489f-img-cf520240-24af-46fc-8c78-6f6db66eb328.jpg",
+      "source": "https://hellfest.fr/en/artist/cowboy-hunters"
+    },
+    {
+      "id": "af-2f705037e0bb7f037e33",
+      "name": "CROVERCOPS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-dd721325-2893-4c90-9b2d-3c597ce2e567-img-c77bbbdd-62cd-44fb-80aa-0323306978e3.jpg",
+      "source": "https://hellfest.fr/en/artist/crovercops"
+    },
+    {
+      "id": "af-d4efae70b5c88e940b02",
+      "name": "CROWQUILL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c533aaa2-74ad-47d3-835e-ffc839a94b08-img-06ca3d9e-b6ed-4a1e-9208-c6e593d2ec10.jpg",
+      "source": "https://hellfest.fr/en/artist/crowquill"
+    },
+    {
+      "id": "af-e8f53f155d56fac6eeba",
+      "name": "CRUCIFIED BARBARA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-681f1b31-92d0-48f0-8be4-763bb8176f73-img-608907d2-4d08-47a4-b352-95d94ae68d29.jpg",
+      "source": "https://hellfest.fr/artiste/crucified-barbara"
+    },
+    {
+      "id": "af-16fabab8cff9025c1ca7",
+      "name": "DÄLEK",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-7b727f45-22ca-4bf3-86ed-f11c1a1d6dbe-img-7c3bbec0-3f5e-4106-a0dc-afe6eacf1361.jpg",
+      "source": "https://hellfest.fr/artiste/dalek"
+    },
+    {
+      "id": "af-b462138cfcda47566032",
+      "name": "DAMANTRA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b5cab62c-b61b-444c-baec-c62d54458950-img-0eb9f941-a51d-4c70-b7c5-7778bdc24d41.jpg",
+      "source": "https://hellfest.fr/artiste/damantra"
+    },
+    {
+      "id": "af-ecf3ec3680aebcdb762f",
+      "name": "DEADLY DUST",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a6b745a8-723c-478c-8520-061e754ce944-img-5f449fb6-a76e-42fe-96ad-6f602b549b50.jpg",
+      "source": "https://hellfest.fr/artiste/deadly-dust"
+    },
+    {
+      "id": "af-16b827484a08443f3f37",
+      "name": "Death Goals & Tunic",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2029/11/Tunic-and-Death-Goals-Photo.png",
+      "source": "https://roadburn.com/band/death-goals-tunic"
+    },
+    {
+      "id": "af-febe1d512c7de9c7dea8",
+      "name": "DEATHBYROMY",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b0e7a8fc-bb68-4ac0-b969-8fa925aa43f7-img-71c7f948-118f-42fe-b8ee-72ca922e1279.jpg",
+      "source": "https://hellfest.fr/en/artist/deathbyromy"
+    },
+    {
+      "id": "af-d68eb74efcf97fc9d897",
+      "name": "DECESSUS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-85c1d8d7-23f8-43a3-8651-0dec230d0dd1-img-ce87fd71-bcb3-4f71-86ce-e4b8699f7bf1.jpg",
+      "source": "https://hellfest.fr/en/artist/decessus"
+    },
+    {
+      "id": "af-1ec37359f012a282f1f4",
+      "name": "DECLINE OF THE I",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-8f91a24a-063d-48af-822a-24cb74a0a42f-img-476fe30a-06be-4677-bd86-a76df8f0a3b0.jpg",
+      "source": "https://hellfest.fr/artiste/decline-of-the-i"
+    },
+    {
+      "id": "af-d24c19dea4e26afa480a",
+      "name": "DÉPÉRIR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3b0d711f-371d-470d-b114-ec53314cf1be-img-58494890-f049-4edb-8ce8-a08ac6c8356d.jpg",
+      "source": "https://hellfest.fr/en/artist/deperir"
+    },
+    {
+      "id": "af-b9cf383423165d84fead",
+      "name": "DER WEG EINER FREIHEIT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-acc1316d-a7dd-4663-b5bc-d35c38f83b89-img-0a4104b7-c665-4e68-8a89-2c4b2d4891d3.jpg",
+      "source": "https://hellfest.fr/en/artist/der-weg-einer-freiheit"
+    },
+    {
+      "id": "af-2b7b3103e8ca31b30e49",
+      "name": "DESTRUCTION",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-578e02a5-3504-499c-b933-a1b100a191a7-img-b05df231-1f33-48c2-bee5-ef4d96c91c72.jpg",
+      "source": "https://hellfest.fr/en/artist/destruction"
+    },
+    {
+      "id": "af-33df1fa4eae070e5d39d",
+      "name": "DINOSAUR JR.",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-814b46fd-00df-47cc-8450-90b39b49956d-img-4dc2c3ca-b50d-4a79-a5ee-fa6b3081a003.jpg",
+      "source": "https://hellfest.fr/artiste/dinosaur-jr"
+    },
+    {
+      "id": "af-53b72f0fbadb8cadd9b9",
+      "name": "DIRTY FONZY",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d952ff3f-293e-4a51-9282-8d2e5ba7439f-img-34985469-04bb-40b9-81ff-d2a4a0bc8d62.jpg",
+      "source": "https://hellfest.fr/en/artist/dirty-fonzy"
+    },
+    {
+      "id": "af-3622c47179a9a4bf9de6",
+      "name": "DISCHARGE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-77fcc6f9-a669-4c8f-b277-972544b1cce0-img-69412021-33e3-4c06-8ca3-6f0fee3aec2e.jpg",
+      "source": "https://hellfest.fr/en/artist/discharge"
+    },
+    {
+      "id": "af-76eb9173d9294d7802a0",
+      "name": "DIVINE SHADE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b82cf588-3194-4e17-bb5e-37de3aea6b81-img-7720adf4-3441-479c-b682-f7953a0eef58.jpg",
+      "source": "https://hellfest.fr/en/artist/divine-shade"
+    },
+    {
+      "id": "af-eeea8a9d7ef0fa143d72",
+      "name": "DOODSESKADER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d80df33a-10fd-4048-829b-43c0747e26f2-img-c66f9f3b-3caf-46b8-98c7-88b2d58e0aee.jpg",
+      "source": "https://hellfest.fr/en/artist/doodseskader"
+    },
+    {
+      "id": "af-df4760a049cd40f51c24",
+      "name": "DOOL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-efd452f5-75a2-42cb-a416-32ea076f573c-img-38cb4b93-17be-4d7a-b3a0-5560f7692cda.jpg",
+      "source": "https://hellfest.fr/artiste/dool"
+    },
+    {
+      "id": "af-f9b05a245707c51cbc19",
+      "name": "DOOM! NOO YELBEK",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-47dd9b5f-01c7-48df-a724-e8f41e45e91f-img-83d37260-37ee-4288-b5f9-c35ea6b4c0ad.jpg",
+      "source": "https://hellfest.fr/en/artist/doom-noo-yelbek"
+    },
+    {
+      "id": "af-f13c2da7fe32b7404606",
+      "name": "EARTH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ccddd7d3-df73-4c20-a9f6-e43e8aca9ce9-img-5fc1a5fc-2f15-49ec-880f-4e26903e3e80.jpg",
+      "source": "https://hellfest.fr/artiste/earth"
+    },
+    {
+      "id": "af-9ab547ae4529dd677b6f",
+      "name": "EARTH TONGUE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d69756a5-50cc-4e24-ac99-629a4b5e86af-img-dcf42949-5407-49eb-b9ed-7ad6edfacaab.jpg",
+      "source": "https://hellfest.fr/artiste/earth-tongue"
+    },
+    {
+      "id": "af-ed282c79b4d234c56174",
+      "name": "ELDER",
+      "imageUrl": "https://f4.bcbits.com/img/0040327736_2.jpg",
+      "source": "https://beholdtheelder.bandcamp.com/community"
+    },
+    {
+      "id": "af-e22abc8dbae4821188de",
+      "name": "ELLENDE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-88925201-98ea-452d-8465-3ba657fa1d84-img-aa4cad89-b5d1-4c4d-b68a-f015afde519a.jpg",
+      "source": "https://hellfest.fr/en/artist/ellende"
+    },
+    {
+      "id": "af-0dae04e42c3c294bfdde",
+      "name": "Emma Ruth Rundle",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2029/08/ER.png",
+      "source": "https://roadburn.com/band/emmaruthrundle"
+    },
+    {
+      "id": "af-22a00d458cb6f9b6d2fb",
+      "name": "ENISUM",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-7ede18f5-80d5-478e-bae5-be6ebf76e09d-img-ca9a26de-3cb2-4db2-8d03-2164a771328f.jpg",
+      "source": "https://hellfest.fr/artiste/enisum"
+    },
+    {
+      "id": "af-cef2fb24a6299e24fa6c",
+      "name": "ESCUELA GRIND",
+      "imageUrl": "https://f4.bcbits.com/img/0046603713_2.jpg",
+      "source": "https://escuelagrind.bandcamp.com/community"
+    },
+    {
+      "id": "af-1ede200816af9a2efcdc",
+      "name": "EXCREMENTORY GRINDFUCKERS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1e3be5d8-1b00-4e78-a97d-ba45275a113d-img-3d451e6b-4f99-421c-92d4-6d2ae2c3d0d7.jpg",
+      "source": "https://hellfest.fr/artiste/excrementory-grindfuckers"
+    },
+    {
+      "id": "af-31e22d4fd776bd290a76",
+      "name": "EXHUMED",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ef5463e3-decd-4632-bb6c-9888e364b895-img-e7a3c065-7a4f-4634-9f46-60bce918d263.jpg",
+      "source": "https://hellfest.fr/en/artist/exhumed"
+    },
+    {
+      "id": "af-0bc25f3774012cfd6b4d",
+      "name": "EXTERMINATION DISMEMBERMENT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ab34cebc-55a3-4976-a40b-a024e092751f-img-d6200969-e7ec-4f56-b9ea-f99cf68ff418.jpg",
+      "source": "https://hellfest.fr/artiste/extermination-dismemberment"
+    },
+    {
+      "id": "af-7f1f50efc6ba7cddf823",
+      "name": "FAILURE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-dc719bfd-5ea8-4500-9514-7502d85882c1-img-949cb305-34d7-4b6c-a3a2-79525929f2c5.jpg",
+      "source": "https://hellfest.fr/artiste/failure"
+    },
+    {
+      "id": "af-fcc164017aa3193cf39d",
+      "name": "FOMIES",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e3dccf5e-9eec-435f-80ed-031138ce92a8-img-9cdd069a-f5ad-4a1b-897d-7356175cf9d2.jpg",
+      "source": "https://hellfest.fr/artiste/fomies"
+    },
+    {
+      "id": "af-c19e87987d609031fec6",
+      "name": "FRANKIE AND THE WITCH FINGERS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-2413c839-1fb3-4748-b13b-3b55e0873248-img-42a66a42-ba17-4afc-9ce1-2d4a7e9ec45b.jpg",
+      "source": "https://hellfest.fr/artiste/frankie-and-the-witch-fingers"
+    },
+    {
+      "id": "af-3c7c7107bc317beda2ee",
+      "name": "FRENZEE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-529c1a6e-8bad-40da-94e1-d7b3bb19c8a1-img-18321424-79f0-4eeb-86d2-0250a035dbe2.jpg",
+      "source": "https://hellfest.fr/artiste/frenzee"
+    },
+    {
+      "id": "af-d843c9bdf1d1c42af84e",
+      "name": "FROM THE VASTLAND",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a3942462-26ff-4be0-8afa-792e9980d04d-img-18770ba2-6fd2-444c-87c3-8010ab0841d5.jpg",
+      "source": "https://hellfest.fr/artiste/from-the-vastland"
+    },
+    {
+      "id": "af-70af55877d760b4ca6f8",
+      "name": "FUMING MOUTH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-403c5617-cdfa-4df0-b91b-6e1bc6892de7-img-7f2acf87-bd89-4021-a483-e0b06a64479a.jpg",
+      "source": "https://hellfest.fr/artiste/fuming-mouth"
+    },
+    {
+      "id": "af-85d408e84d6267326aa0",
+      "name": "GALIBOT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-37804783-6a23-4976-8524-86f46a33f0b5-img-108c3b0f-e347-4cb3-91ad-974359e369af.jpg",
+      "source": "https://hellfest.fr/artiste/galibot"
+    },
+    {
+      "id": "af-93857b6b1ebde38f3eb4",
+      "name": "GANS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-24bc17f5-b339-4763-b73f-700b431ca363-img-03e6607e-ead3-4e3a-aaec-3070ed8b5966.jpg",
+      "source": "https://hellfest.fr/artiste/gans"
+    },
+    {
+      "id": "af-0a9ccb2a829c68159d15",
+      "name": "GATTA MORTA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-93c93c70-71d6-4a6a-a0f2-08240116e049-img-d6623f19-29d8-4a14-b9c0-95181fd67879.jpg",
+      "source": "https://hellfest.fr/artiste/gatta-morta"
+    },
+    {
+      "id": "af-46de17710aaf0d5526e7",
+      "name": "GBH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-dbf8b29d-8add-4bd7-8b92-3df6d5a4f2c9-img-ab8296c3-fd51-4806-a585-3b8582233ea4.jpg",
+      "source": "https://hellfest.fr/artiste/gbh"
+    },
+    {
+      "id": "af-026f5a001ace044fbdc6",
+      "name": "GIDEON",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6e0cbf84-dc26-40a7-abca-69712125c026-img-43dff9d1-f676-418e-a6b2-545453edc3a8.jpg",
+      "source": "https://hellfest.fr/artiste/gideon"
+    },
+    {
+      "id": "af-211de76b00c4fe73617f",
+      "name": "GYASI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-2f2d552f-3435-463b-b39d-cfc1e4b6f227-img-a5369789-766c-4d8f-9dc7-c9714629c116.jpg",
+      "source": "https://hellfest.fr/artiste/gyasi"
+    },
+    {
+      "id": "af-ba7128e18870d44ee998",
+      "name": "H2O",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1a6f96ad-2c5e-47d3-84ac-7521dcc8cd4d-img-400f82e3-5658-49b8-a586-b331037e4ca9.jpg",
+      "source": "https://hellfest.fr/en/artist/h2o"
+    },
+    {
+      "id": "af-030fb043657046318126bcd5d64ec6fb",
+      "name": "Halestorm",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebae3a9674a21b3bcf6d8a06d1",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/halestorm#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/6om12Ev5ppgoMy3OYSoech"
+    },
+    {
+      "id": "af-aa11f9e29c547e0d4bc4",
+      "name": "HEADBUSSA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1634cf58-c094-4613-9c22-5c2f0bba5107-img-acb49e77-953a-415a-9a30-4fd18690e8aa.jpg",
+      "source": "https://hellfest.fr/artiste/headbussa"
+    },
+    {
+      "id": "af-d98743d4ad9639fbed47",
+      "name": "HEART ATTACK",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-fd4138b6-e10a-4ba0-8868-2671ad7b4a2c-img-0b293838-464d-4dae-a01c-b99cd4c2f1ec.jpg",
+      "source": "https://hellfest.fr/artiste/heart-attack"
+    },
+    {
+      "id": "af-aeddb6501ec4c894038d",
+      "name": "HELLRIPPER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-840ba880-9b0b-4100-ba02-09aa99dc6024-img-4139a741-d188-4075-9ed9-a5378f1172c2.jpg",
+      "source": "https://hellfest.fr/en/artist/hellripper"
+    },
+    {
+      "id": "af-cd58ee9bde357bca091c",
+      "name": "HIGH POWER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a99b236f-87fa-4ad1-ba6d-3d04cbdc89e0-img-edb8e801-e808-48fe-9bfb-b788137dd08f.jpg",
+      "source": "https://hellfest.fr/artiste/high-power"
+    },
+    {
+      "id": "af-107ccdbc879ab4400344",
+      "name": "HIGHLY SUSPECT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-9c09f7a7-1ec3-4c2c-97cf-d8ad9567d511-img-1b348f0b-c6e4-4688-ae7a-759008f7f61a.jpg",
+      "source": "https://hellfest.fr/artiste/highly-suspect"
+    },
+    {
+      "id": "af-ede495814bfacd94156c",
+      "name": "HIPPIE DEATH CULT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-26b1b658-63b3-432d-9bcd-d37df3a88e7c-img-8a8540d0-9a32-43da-a042-96e87112f376.jpg",
+      "source": "https://hellfest.fr/en/artist/hippie-death-cult"
+    },
+    {
+      "id": "af-92002b202e9a6bf1dd2f",
+      "name": "HO99O9",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-be405f51-5b77-48cd-9865-ba29a861ad75-img-68a63aa7-0fa5-443e-a56b-0d522f6c6ccb.jpg",
+      "source": "https://hellfest.fr/artiste/ho99o9"
+    },
+    {
+      "id": "af-46c38d307b2d83f72c2f",
+      "name": "HORSKH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-537e5434-96c8-4a1f-b2c8-1d22e00418ce-img-424b33b4-ee41-4480-8f83-5ef791ab8048.jpg",
+      "source": "https://hellfest.fr/en/artist/horskh"
+    },
+    {
+      "id": "af-5563307dd358092d4481",
+      "name": "IAN",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/IAN-ATG-68-scaled.jpg",
+      "source": "https://roadburn.com/band/ian"
+    },
+    {
+      "id": "af-b1bcf30d8afb15bba8da",
+      "name": "IMPARFAIT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-02af4814-be34-48fa-9f27-79fefe25dd60-img-379ecc5d-57cb-49b1-aadf-b82ef8dc8288.jpg",
+      "source": "https://hellfest.fr/artiste/imparfait"
+    },
+    {
+      "id": "af-54c25264b34e52de18da",
+      "name": "IMPLANT PENTRU REFUZ",
+      "imageUrl": "https://www.celebrare-timisoara.ro/images/N9g9LDJQlE1RdzfMCTwbCn15q2o%3D/1419/width-1200%7Cformat-webp/122a95a7-db0c-4984-bc88-41d5798219b5",
+      "source": "https://www.celebrare-timisoara.ro/ro/editii/ziua-timisoarei-2026/program/implant-pentru-refuz/",
+      "previous": "https://i.scdn.co/image/ab67616d0000b273a0cf99d77f4df0f4952d4136"
+    },
+    {
+      "id": "af-3a939bc66bf25ec3e797",
+      "name": "IN THE WOODS…",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-5c00b647-093e-4325-a6c7-848948acf44d-img-486de214-4690-4686-ab9e-7750c84f295e.jpg",
+      "source": "https://hellfest.fr/en/artist/in-the-woods"
+    },
+    {
+      "id": "af-efee3fde387b76e3ff47",
+      "name": "INCANTATION",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-97726772-0957-4461-83a6-5078b2f4457f-img-d44735ec-6e58-4f0a-be64-d0c9e6ab4201.jpg",
+      "source": "https://hellfest.fr/en/artist/incantation"
+    },
+    {
+      "id": "af-7718217d62bce8c4fce8",
+      "name": "INHUMAN NATURE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-0ed92912-1c1f-44b9-acf0-04eed2110f9b-img-963c9fc3-2291-4df1-914d-9139891f80ac.jpg",
+      "source": "https://hellfest.fr/en/artist/inhuman-nature"
+    },
+    {
+      "id": "af-49468d0cb7e48656165c",
+      "name": "INSIDIAS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1054822e-fe66-4c1a-9402-a5042ddab72a-img-25e2f430-53a3-4d5c-a8c9-ec7b45fc9ba1.jpg",
+      "source": "https://hellfest.fr/artiste/insidias"
+    },
+    {
+      "id": "af-d00b60fd8913707a42d1",
+      "name": "JACK AND THE BEARDED FISHERMEN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-1355637a-c48c-41a5-a479-8446ef652ab8-img-2b1fa5cb-3ab7-40cc-a2ec-d23ae628cc04.jpg",
+      "source": "https://hellfest.fr/artiste/jack-and-the-bearded-fishermen"
+    },
+    {
+      "id": "af-cf881a303d382b62e2dd",
+      "name": "JEHNNY BETH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-badcba20-eca4-4337-a905-7de3ce604538-img-23016308-01f3-4a02-bfb3-103e2266c651.jpg",
+      "source": "https://hellfest.fr/artiste/jehnny-beth"
+    },
+    {
+      "id": "af-489582e55aa07e673e4c",
+      "name": "JUNGLE ROT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-03111343-43b3-4a72-9839-85b8f5393777-img-b36d56e7-7288-4ae3-9218-121682dd2690.jpg",
+      "source": "https://hellfest.fr/en/artist/jungle-rot"
+    },
+    {
+      "id": "af-85785e6d5607548bcbe2",
+      "name": "KANINE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-40bb2603-ddec-4e2a-b709-491d008a656b-img-a7edeb56-07cf-4aed-bcfd-701f4df86a81.jpg",
+      "source": "https://hellfest.fr/artiste/GENRE"
+    },
+    {
+      "id": "af-ced560d4a44f3866a026",
+      "name": "KING BUFFALO",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d0f60437-5cdc-4cdf-b685-49f76e2797bf-img-e107263f-eee4-4f57-a1a9-31df8a30334e.jpg",
+      "source": "https://hellfest.fr/artiste/king-buffalo"
+    },
+    {
+      "id": "af-924124b8b72243bc5ba9",
+      "name": "KNIVES",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c92bb0c6-7368-4159-a4e2-7321be897248-img-8811a906-b7f3-4dde-8f16-4e5f2c6d0489.jpg",
+      "source": "https://hellfest.fr/artiste/knives"
+    },
+    {
+      "id": "af-f2cfbe3572104595bc0c32ad432d7403",
+      "name": "Knocked Loose",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb06045f5645ec22dfcd2db218",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/knocked-loose#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/4qrHkx5cgWIslciLXUMrYw"
+    },
+    {
+      "id": "af-4954ec350f734616492d",
+      "name": "KOMODOR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e95ee186-761f-4068-ad00-813b9993c477-img-953c23cf-ee1f-47f7-b0ef-ed2cb3514924.jpg",
+      "source": "https://hellfest.fr/artiste/komodor"
+    },
+    {
+      "id": "af-170875fc4255999c6d76",
+      "name": "KRAV BOCA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3c958b43-5ce4-4e09-bb06-b0ef6bb6263b-img-9a14d663-9489-484d-874a-54493b99e83e.jpg",
+      "source": "https://hellfest.fr/artiste/krav-boca"
+    },
+    {
+      "id": "af-48fa0c7a0bf168643520",
+      "name": "KRIMEWATCH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-18f81263-9c84-42b7-a63c-eba1d4e7571e-img-595d80c5-7337-4cf8-8aa5-f8ec2a832ccb.jpg",
+      "source": "https://hellfest.fr/artiste/krimewatch"
+    },
+    {
+      "id": "af-c68898e8bf55c5ce676c",
+      "name": "Kulk",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/Kulk-ArcTanGent-2026-Magda-Campagne-2-e1791373412737.jpg",
+      "source": "https://roadburn.com/band/kulk"
+    },
+    {
+      "id": "af-2eb8e68564c7f9d6ab18",
+      "name": "L.O.T.I.O.N. Multinational Corporation",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2029/11/LOTION_BW_HI.png",
+      "source": "https://roadburn.com/band/l-o-t-i-o-n-multinational-corporation"
+    },
+    {
+      "id": "af-6d4e0ae8ef891c752018",
+      "name": "LA RUDA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-efe803b6-ffc8-4459-aef5-d0f98c953980-img-d065d80f-d6b3-4011-ba3e-8b6a094bb5e9.jpg",
+      "source": "https://hellfest.fr/artiste/la-ruda"
+    },
+    {
+      "id": "af-560e7f067650912ba2d7",
+      "name": "LEBANON HANOVER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-89397a49-c539-4a4f-b6a4-8215a022dad2-img-e13951db-cb2d-48df-b456-253e08a84352.jpg",
+      "source": "https://hellfest.fr/artiste/lebanon-hanover"
+    },
+    {
+      "id": "af-21503e24549044408ab67cbb7267b0a0",
+      "name": "Left to Suffer",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb684bdb919b697e34f1036b4a",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/left-to-suffer#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/36d1uVy1ZuZWqfnsPxCUOk"
+    },
+    {
+      "id": "af-ee8427d0b230c073bfed",
+      "name": "LES BÂTARDS DU ROI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-10205ee6-2aad-4dc1-b56a-60cdefe055a6-img-8ee6ec16-8c96-48c0-a265-f3762bbc7a41.jpg",
+      "source": "https://hellfest.fr/artiste/les-batards-du-roi"
+    },
+    {
+      "id": "af-592fcf4e44b3976f0fd7",
+      "name": "LES SHERIFF",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6942a570-853b-4dda-b64a-405eafa31126-img-0233e9a4-b4a5-4422-8a11-03ed837e96a1.jpg",
+      "source": "https://hellfest.fr/artiste/les-sheriff"
+    },
+    {
+      "id": "af-a7fdd03b5b9ee5f95a43",
+      "name": "LIV SIN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-0656bfae-e7ab-440d-b043-3de31566bfe3-img-de3a3877-908f-47c6-a61a-2f3d851b5f0e.jpg",
+      "source": "https://hellfest.fr/en/artist/liv-sin"
+    },
+    {
+      "id": "af-4bb63f5208ef24454d18",
+      "name": "LOCKED SHUT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6996795f-702c-455c-987d-7582d46f2a91-img-47e24aa9-2531-48a2-a2db-cd1d44ff6a2c.jpg",
+      "source": "https://hellfest.fr/artiste/locked-shut"
+    },
+    {
+      "id": "af-f2e8a268eb9d057a7156",
+      "name": "LOMOR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b7ebcd41-4a7f-44b7-b50b-3a4c11f3f1e5-img-ab19f63c-83db-44ef-b1f9-56ab91aa6316.jpg",
+      "source": "https://hellfest.fr/en/artist/lomor"
+    },
+    {
+      "id": "af-b570659a0e5ca12a2851",
+      "name": "LOST IN KYIV",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-936126bc-cc88-4642-9c68-d5aa3db0d8e8-img-ba1c3f7b-c2cd-4eae-841f-778712747564.jpg",
+      "source": "https://hellfest.fr/artiste/lost-in-kyiv"
+    },
+    {
+      "id": "af-e940ebbaa8522b5cc73a",
+      "name": "LOUDBLAST",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3aa0a35d-b42a-4cdf-b35e-840cdb544522-img-1580b486-b180-4b15-8de9-ce154b6a9941.jpg",
+      "source": "https://hellfest.fr/artiste/loudblast"
+    },
+    {
+      "id": "af-fb3072afe2a49e9e39dc",
+      "name": "MADBALL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-7dfd26ab-12b3-43ce-9c27-8270d081753f-img-15382005-4e83-48bd-9d85-4e53c5033448.jpg",
+      "source": "https://hellfest.fr/artiste/madball"
+    },
+    {
+      "id": "af-adfe7f89f93d4173b95077bd83a64b0a",
+      "name": "Make Them Suffer",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebd806e8c00928be833c80f667",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/make-them-suffer#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/0FZcPgWI3BsFQl4rOAGSHT"
+    },
+    {
+      "id": "af-f07d76350a51ab242fa5",
+      "name": "MALPHAS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e1afc7cc-f984-4816-989f-fd3ef2308d32-img-333d3361-4b9c-4674-a70a-6f9546782cb9.jpg",
+      "source": "https://hellfest.fr/artiste/malphas"
+    },
+    {
+      "id": "af-6fbcd4125d94f9b37ae2",
+      "name": "MANNEQUIN DEATH SQUAD",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-5d7806fb-e0fd-4857-8146-2d0b49523016-img-937ae90b-3508-4797-a797-21e3d3e6293e.jpg",
+      "source": "https://hellfest.fr/en/artist/mannequin-death-squad"
+    },
+    {
+      "id": "af-94eb032fce9d3f1d258e",
+      "name": "MASTER'S HAMMER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-661fb795-6843-47f2-98db-d13c6c52cb8d-img-abc1d232-fa4d-4e1d-9797-768792320d1f.jpg",
+      "source": "https://hellfest.fr/artiste/master-s-hammer"
+    },
+    {
+      "id": "af-eac8da25cdc290303ec9",
+      "name": "Masters of Ceremony",
+      "imageUrl": "https://www.metalforcesmagazine.com/site/wp-content/uploads/2019/06/saschapaethsmastersofceremony2019promophoto1news.jpg",
+      "source": "https://www.metalforcesmagazine.com/site/news-sascha-paeths-masters-of-ceremony-release-debut-studio-album-signs-of-wings/",
+      "previous": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa45ec1a8328e81af490b4a4"
+    },
+    {
+      "id": "af-340c300956c631e4c312",
+      "name": "MELECHESH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-f77c7ba2-6f12-42ae-96c4-12ee93b2e0fc-img-f08b0613-1983-47d9-a359-e2f5afcd605a.jpg",
+      "source": "https://hellfest.fr/en/artist/melechesh"
+    },
+    {
+      "id": "af-3fefaf0568cc1b6cdb84",
+      "name": "MERVILLE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a7762c3f-0c4e-4432-b140-faf79d0e8750-img-79847013-5085-491e-8b74-0b8a5248d9c0.jpg",
+      "source": "https://hellfest.fr/artiste/merville"
+    },
+    {
+      "id": "af-d864f27e5c380363af2d",
+      "name": "MESSA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-8c00c91c-5e8e-403a-8b78-59ff650919c5-img-a2b005df-c744-424a-b093-982df70b37d6.jpg",
+      "source": "https://hellfest.fr/artiste/messa"
+    },
+    {
+      "id": "af-01bdbd8060b41223773d",
+      "name": "MIDSUMMER BLAZE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b71eaf01-f23a-40c2-95af-85c15c5bd767-img-b1d2aee3-4c0c-463b-b7b0-8f97c68c926e.jpg",
+      "source": "https://hellfest.fr/artiste/midsummer-blaze"
+    },
+    {
+      "id": "af-2656cb2987e5c37888f4",
+      "name": "MIRACLE OF SOUND",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-203d8675-136a-425b-a511-5d612dbde0e2-img-59fdaec6-8fda-431c-97f4-d4e903508f16.jpg",
+      "source": "https://hellfest.fr/en/artist/miracle-of-sound"
+    },
+    {
+      "id": "af-73f61c1752f750e73b53",
+      "name": "MISANTHROPE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e24ebf69-cfb1-4028-ab17-5b8d24d25bab-img-512c6e1c-be7e-4cc6-9b0c-d46d968b2386.jpg",
+      "source": "https://hellfest.fr/en/artist/misanthrope"
+    },
+    {
+      "id": "af-ad1d54703acc82018f45",
+      "name": "MONKEYS ON MARS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-16fb1f0a-567f-4f39-a7b0-a02b9b5b8282-img-c74e4d34-485f-4ef6-a445-1439d7ef760e.jpg",
+      "source": "https://hellfest.fr/artiste/monkeys-on-mars"
+    },
+    {
+      "id": "af-7eeafac96f28a2b521fd",
+      "name": "MOONSPELL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-39a86bfe-569d-4140-9c0f-8c80bba8d144-img-b9a0ee90-818f-43b5-bff0-a2e8a48609d9.jpg",
+      "source": "https://hellfest.fr/artiste/moonspell"
+    },
+    {
+      "id": "af-cdc9951c6085277b051a",
+      "name": "MOUNDRAG",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6031de6e-07e6-4f2a-bd5a-3305c0fd55bb-img-3cdd52d5-cd5f-47ac-b65b-234c2c724c2f.jpg",
+      "source": "https://hellfest.fr/en/artist/moundrag"
+    },
+    {
+      "id": "af-e647492142b9b5f4e8eb",
+      "name": "MÚR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-7a7854d4-491c-40f6-bd09-043fe51bc6b4-img-a9891fae-c4db-4c3b-b555-cb2059c55c5a.jpg",
+      "source": "https://hellfest.fr/en/artist/mur"
+    },
+    {
+      "id": "af-1678962a0ae89cf5dae9",
+      "name": "MURPHY'S LAW",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-68253620-8b2c-4f8a-8c83-6fbd8ad7b0ec-img-e063c142-e89f-4694-9c76-ed64bd06f1e4.jpg",
+      "source": "https://hellfest.fr/en/artist/murphy-s-law"
+    },
+    {
+      "id": "af-8fbfa98d9302bd936cde",
+      "name": "NARAKA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a97ded30-ff4f-490f-8718-48a93d656acf-img-88599656-0b86-4a64-af9b-1792eb700bbf.jpg",
+      "source": "https://hellfest.fr/artiste/naraka"
+    },
+    {
+      "id": "af-9f0c67c87d02aa0de589",
+      "name": "NATURE MORTE",
+      "imageUrl": "https://f4.bcbits.com/img/0048757688_2.jpg",
+      "source": "https://ntrmrt.bandcamp.com/community"
+    },
+    {
+      "id": "af-dd3f33d3c5b70dda5f4e",
+      "name": "NEBULA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-723c983e-2f95-4e39-9656-6418796f4f98-img-36b95661-59ab-4007-aa0b-fc38d612b7e5.jpg",
+      "source": "https://hellfest.fr/artiste/nebula"
+    },
+    {
+      "id": "af-10aae15903d9c59e04b8",
+      "name": "NEFARIOUS",
+      "imageUrl": "https://assets.blabbermouth.net/media/nefariouspressapril2025_638.jpg",
+      "source": "https://blabbermouth.net/news/nefarious-feat-former-and-current-members-of-exodus-death-angel-hirax-and-heathen-second-single-master-plan-released",
+      "previous": "https://i.scdn.co/image/ab67616d0000b2734e25e47ca30055c4772ae0e2"
+    },
+    {
+      "id": "af-0b45ecef321565562535",
+      "name": "NEKROGOBLIKON",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e3154270-f226-4ed6-84a1-65df0604757d-img-51bce58a-d668-4bb1-8728-2b41efb79af9.jpg",
+      "source": "https://hellfest.fr/artiste/nekrogoblikon"
+    },
+    {
+      "id": "af-b5f2ca6e99b78171e54e",
+      "name": "NEMUER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-95eaa25c-137a-43ce-b9ed-479286871711-img-e3e0b91a-6f03-448f-b24c-9462f24ccb51.jpg",
+      "source": "https://hellfest.fr/artiste/nemuer"
+    },
+    {
+      "id": "af-e1ee32c13c19bd7206ac",
+      "name": "NUNSLAUGHTER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-acd5e501-34d1-42b9-b9ab-72f8ec44b4e6-img-da5abd70-caee-4fe6-9b1f-fbde283dd417.jpg",
+      "source": "https://hellfest.fr/artiste/nunslaughter"
+    },
+    {
+      "id": "af-0a3398af95a72e8644cb",
+      "name": "NYKTOPHOBIA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d8e49596-9e65-4f98-8f21-017a167abe1c-img-ac046762-8070-41d8-8538-31394712d1f7.jpg",
+      "source": "https://hellfest.fr/artiste/nyktophobia"
+    },
+    {
+      "id": "af-c0bde661678b05c3273a",
+      "name": "OATHBREAKER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-9d835d79-5159-4bc7-9788-5235120bea7d-img-34983943-f503-42c9-83e5-8e47437625c6.jpg",
+      "source": "https://hellfest.fr/artiste/oathbreaker"
+    },
+    {
+      "id": "af-e20b5657e6ce9e2c5005",
+      "name": "Parts & Labor",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/press-tod-seelie-01-landscape-full-scaled-e1792650333953.jpg",
+      "source": "https://roadburn.com/band/parts-labor"
+    },
+    {
+      "id": "af-2e87d477cfcc8cc78138",
+      "name": "Pharaoh Overlord ft. Aaron Turner & Arto Järvelä",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/PharaohOverlord_2026_2_photo_by_Mika_Taanila-scaled.jpg",
+      "source": "https://roadburn.com/band/pharaoh-overlord-ft-aaron-turner-arto-jarvela"
+    },
+    {
+      "id": "af-c055ca51b9401c01da72",
+      "name": "PIG DESTROYER",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-da2a4e5a-7971-4917-a08a-bc068c201801-img-c97ebc2e-f31c-4b73-8dca-9ca2929c3193.jpg",
+      "source": "https://hellfest.fr/artiste/pig-destroyer"
+    },
+    {
+      "id": "af-8b58bfdff6508d9f3fd8",
+      "name": "Plebeian Grandstand",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/Pic1_lebeian-Grandstand-%C2%A9-Chymer-scaled.jpg",
+      "source": "https://roadburn.com/band/plebeian-grandstand"
+    },
+    {
+      "id": "af-b320c53b5507f91c089e",
+      "name": "PLINI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c7eebd6a-e1bf-4eb1-850c-a2643ff64496-img-afad4968-7199-4b94-9012-ba8132fe7afa.jpg",
+      "source": "https://hellfest.fr/artiste/plini"
+    },
+    {
+      "id": "af-c902fde2a83ffdc71b31",
+      "name": "Poor Creature",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/6eed8b2f_PC-7-2025-Credit-David-Cleary-lightened-Resize-e1793192976199.jpg",
+      "source": "https://roadburn.com/band/poorcreature"
+    },
+    {
+      "id": "af-ff3389eb08df1ea2311a",
+      "name": "PRIMAL FEAR",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebd8360d0ed8fe9dd3fd04fb45",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/primal-fear#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/1yfiDL3YUEJlQCgb5Pun6g"
+    },
+    {
+      "id": "af-83627a9ee923a61ac9d7",
+      "name": "PRIMUS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-cc063e40-b6e7-4c50-ae6f-28ec0849de12-img-9fee89e0-45be-4199-ae17-aef35d2d2c90.jpg",
+      "source": "https://hellfest.fr/artiste/primus"
+    },
+    {
+      "id": "af-07f3e029f3ee1d8c43b9",
+      "name": "PRISONNIER DU TEMPS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b38eb0c2-e2e4-492a-823e-a5c8b08a1deb-img-bdbb081f-e0be-4c8e-8acc-805761e49658.jpg",
+      "source": "https://hellfest.fr/artiste/prisonnier-du-temps"
+    },
+    {
+      "id": "af-f3915c73d0db884cb95d",
+      "name": "QUEEN(ARES)",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3d5233e3-1f36-4922-a68a-3366b97919f2-img-7be631c3-f90e-4948-8fa9-ba4bb4f7ef28.jpg",
+      "source": "https://hellfest.fr/artiste/queen-ares"
+    },
+    {
+      "id": "af-effc22779eae9edb043f",
+      "name": "Radwan Ghazi Moumneh & Frédéric D. Oberland",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2029/11/RGM-FDO-Artist-Photo-by-Robin-P.-Gould__2240-scaled.jpg",
+      "source": "https://roadburn.com/band/radwan-ghazi-moumneh-frederic-d-oberland"
+    },
+    {
+      "id": "af-08b8f4556e3e3798e2fe",
+      "name": "RAVN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ee47ecae-aa46-49a7-b3f8-979668ed9719-img-1c0d9cc5-15e2-4bb9-bd79-4b796b952627.jpg",
+      "source": "https://hellfest.fr/artiste/ravn"
+    },
+    {
+      "id": "af-0612cca74a1670415262",
+      "name": "Rhododendron",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/rhodo-flense-2-15-scaled-e1792568046964.jpg",
+      "source": "https://roadburn.com/band/rhododendron"
+    },
+    {
+      "id": "af-4581f20aa0bcc437c566",
+      "name": "Rich(ard) Dawson & Circle",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/CIRCLE_WITH-RICHARD-DAWSON_2019-SIDEWAYS-PC-Antti-Uusimaki-crop300dpi-1-scaled.jpg",
+      "source": "https://roadburn.com/band/richard-dawson-circle"
+    },
+    {
+      "id": "af-45ededdc167232b9fb34",
+      "name": "RISE OF THE NORTHSTAR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-57e2239c-8bb4-4be9-8498-d979debe83dc-img-cc4960d4-cc10-4e04-9537-db1b7fb115cb.jpg",
+      "source": "https://hellfest.fr/artiste/rise-of-the-northstar"
+    },
+    {
+      "id": "af-4d1fec668988e003b488",
+      "name": "Rorcal",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/Rorcal_PIX26_BRS_VE_low-e1794305126242.jpg",
+      "source": "https://roadburn.com/band/rorcal"
+    },
+    {
+      "id": "af-e91ed6d3b21a4a042f42",
+      "name": "ROTHEADS",
+      "imageUrl": "https://f4.bcbits.com/img/0039581262_2.jpg",
+      "source": "https://rotheads.bandcamp.com/community",
+      "previous": "https://i.scdn.co/image/ab67616d0000b2731f148cd9df9d54bfe4d3ec29"
+    },
+    {
+      "id": "af-d2affae5204ce7bdced6",
+      "name": "RUÏM",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-29f8c52e-f0b6-4ad3-ba1c-f5d7289d0dae-img-548746ab-4b46-44d9-9b7a-eb830cc53cd2.jpg",
+      "source": "https://hellfest.fr/artiste/ruim"
+    },
+    {
+      "id": "af-7a957272ab6d1cdcaeca",
+      "name": "Sadness",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/08/SD-1.png",
+      "source": "https://roadburn.com/band/sadness"
+    },
+    {
+      "id": "af-6a589301e304def4649b",
+      "name": "SANCTUARY",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a54c476e-a60e-40f9-9870-ca78f269a2be-img-cd5d98e6-bba7-4187-b36d-b1957bee9ce4.jpg",
+      "source": "https://hellfest.fr/artiste/sanctuary"
+    },
+    {
+      "id": "af-0460851cb61bac8d3b3c",
+      "name": "SARĀB",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a8d036e1-f5a3-45f5-a184-1da2940869e8-img-12b85625-78e0-4818-b4bd-cba518fac4f7.jpg",
+      "source": "https://hellfest.fr/artiste/sarab"
+    },
+    {
+      "id": "af-79aa2780092e2cf431c9",
+      "name": "SASQUATCH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-89ca145b-dc57-4e07-867d-5c6d171ce10b-img-7974a668-8b87-4078-8991-5460911da92a.jpg",
+      "source": "https://hellfest.fr/artiste/sasquatch"
+    },
+    {
+      "id": "af-3117b66c2941ad3ee7fc",
+      "name": "Secret Chiefs 3",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/1000028700-scaled.jpg",
+      "source": "https://roadburn.com/band/secret-chiefs-3"
+    },
+    {
+      "id": "af-900c083341b0b2afd357",
+      "name": "Secret Chiefs 3 – Holy Vehm",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/11/VEHM-color-A-scaled.jpg",
+      "source": "https://roadburn.com/band/secret-chiefs-3-holy-vehm"
+    },
+    {
+      "id": "af-00e4a537691b46fb805d553ca80019e7",
+      "name": "Shadow of Intent",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb9b4d4e9ceec5f58b5469ea9a",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/shadow-of-intent#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/76xrrejizyQpKukBIhnf3D"
+    },
+    {
+      "id": "af-ea04a128d65a404217e9",
+      "name": "SHOWING TEETH",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-bc99c40a-0626-4069-8e5e-f0591135efa2-img-ba79bbd2-a3ab-47a2-ab0b-dc70cf484c03.jpg",
+      "source": "https://hellfest.fr/artiste/showing-teeth"
+    },
+    {
+      "id": "af-4036f08d46c0af6ceb69",
+      "name": "SHUTDOWN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-a95d4424-644a-46cb-8a15-11fba6b0b562-img-19418d4b-bd13-4f1d-bb46-71bb0f9740ee.jpg",
+      "source": "https://hellfest.fr/artiste/shutdown"
+    },
+    {
+      "id": "af-5a5cece4f5d931d2bfdd",
+      "name": "SILVER DUST",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ed94e837-60f7-4fb6-b971-7791950b1685-img-507c602c-93c3-42f2-81b0-16bd68b670c5.jpg",
+      "source": "https://hellfest.fr/artiste/silver-dust"
+    },
+    {
+      "id": "af-16188278573519e69c73",
+      "name": "SINISTER 90",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-46938361-1753-4792-a403-0c05a96b3a4a-img-74f30331-5acb-4f5f-862a-bb314bf86c19.jpg",
+      "source": "https://hellfest.fr/artiste/sinister-90"
+    },
+    {
+      "id": "af-7c918f88afc907d924a6",
+      "name": "SKINHEAD",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-cf6ecd5e-9ca4-4a82-b59d-b594da52a0d3-img-ab400e72-e4a1-4327-b08e-74ac7db17270.jpg",
+      "source": "https://hellfest.fr/en/artist/skinhead"
+    },
+    {
+      "id": "af-f976601e3208ac0ceca3",
+      "name": "SPLEEN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-5effa4b2-8f0e-4cce-95b4-adff39c665da-img-82047439-422b-4f03-bf72-163c645f45af.jpg",
+      "source": "https://hellfest.fr/en/artist/spleen"
+    },
+    {
+      "id": "af-1ab55ba0a88c122e803d",
+      "name": "Steröid",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/10/Steroid-Promo-scaled-e1792567858789.jpg",
+      "source": "https://roadburn.com/band/steroid"
+    },
+    {
+      "id": "af-dc0ccc45499aa5fafe86",
+      "name": "SUNAMI",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-96d913bd-910b-4f15-870b-b462230e59f4-img-0dd4312d-973e-4432-844b-22fb73c6e697.jpg",
+      "source": "https://hellfest.fr/artiste/sunami"
+    },
+    {
+      "id": "af-76a072c76380ce1f6038",
+      "name": "SUPERSOBRE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ec519697-1aca-4edf-bbba-5b308de550e9-img-5684aa99-3155-41e6-a37d-2c5f515b247a.jpg",
+      "source": "https://hellfest.fr/artiste/supersobre"
+    },
+    {
+      "id": "af-d6585467d90731716b21",
+      "name": "SWALLOW THE SUN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d5c57b49-afe5-474f-be59-670ea07a79bf-img-2f56ad97-56a9-41c8-a579-d3a956e06070.jpg",
+      "source": "https://hellfest.fr/en/artist/swallow-the-sun"
+    },
+    {
+      "id": "af-68ab4d0ffbcee9a75822",
+      "name": "TANORK",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3ff5e14a-8b23-4c46-86ea-83749071b6fa-img-6cc75326-aa05-4d08-8320-35039bf66e5c.jpg",
+      "source": "https://hellfest.fr/en/artist/tanork"
+    },
+    {
+      "id": "af-66e1a27ba19a88e3e6e0",
+      "name": "TERROR",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-9f1fe7d0-f8a3-4f84-a815-ffc0362a1433-img-309c2d70-740d-4434-a450-424e1f490332.jpg",
+      "source": "https://hellfest.fr/artiste/terror"
+    },
+    {
+      "id": "af-2cd394eef855e046e581",
+      "name": "THE BARBARIANS OF CALIFORNIA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-3375ea51-5930-4c90-af7c-bc0e7e948126-img-a132b551-15b2-43c1-88a8-5052bcb4c4cb.jpg",
+      "source": "https://hellfest.fr/en/artist/the-barbarians-of-california"
+    },
+    {
+      "id": "af-02a967bf9b8cd7b41aaf",
+      "name": "THE INTERRUPTERS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-c4d5245b-8547-41b8-ac76-b88dc4686c63-img-3774dd27-82a5-41a1-a9bb-1a122affa154.jpg",
+      "source": "https://hellfest.fr/artiste/the-interrupters"
+    },
+    {
+      "id": "af-140e4d17a9de1f0df5a2",
+      "name": "THE NIGHT ETERNAL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-e4650c89-2d60-47e5-880f-2cc6b419a89a-img-cb397d65-6839-49bf-a7bb-d03089c51bc4.jpg",
+      "source": "https://hellfest.fr/artiste/the-night-eternal"
+    },
+    {
+      "id": "af-b45c5825aced32b68d70",
+      "name": "THE PARADOX",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-58adf7eb-2a13-4340-9dfe-b9d818d0fcc0-img-5c8ce5cb-2f80-4b2c-9a78-bd8011270e1f.jpg",
+      "source": "https://hellfest.fr/en/artist/the-paradox"
+    },
+    {
+      "id": "af-72cbf1c4548f3e5a7e51",
+      "name": "THE VIRGOS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-f8781854-6d84-488a-aff4-890cd396a4c3-img-981acb1f-8cd0-4eb7-b13b-9b215fa326d0.jpg",
+      "source": "https://hellfest.fr/en/artist/the-virgos"
+    },
+    {
+      "id": "af-28f309b96a2458aea549",
+      "name": "Trhä",
+      "imageUrl": "https://roadburn.com/wp-content/uploads/2026/08/TR-1.png",
+      "source": "https://roadburn.com/band/trha"
+    },
+    {
+      "id": "af-f5b6da23f9d9bac27777",
+      "name": "TRUCK VIOLENCE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-17f36541-4e84-4c21-b186-990c9c3c0a66-img-5f80937f-426b-480e-8077-2693758454cb.jpg",
+      "source": "https://hellfest.fr/artiste/truck-violence"
+    },
+    {
+      "id": "af-efca467bfc0ed1b9222b",
+      "name": "VED BUENS ENDE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-10e52719-5f0c-4d93-a711-99587d29c6f1-img-8c01e742-d95d-43c9-9b1c-887dfa5d1fc9.jpg",
+      "source": "https://hellfest.fr/artiste/ved-buens-ende"
+    },
+    {
+      "id": "af-3ced1a407b7785242eb3",
+      "name": "VERDUN",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-b8e97cc7-31e7-45d1-8ac8-98581b9c4666-img-65ce1c2e-3d4f-424e-8bce-b62bb95a810d.jpg",
+      "source": "https://hellfest.fr/en/artist/verdun"
+    },
+    {
+      "id": "af-abb1a454332f6d6bc88a",
+      "name": "VIOLENT VIRA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-aa4164c0-85ed-4b48-be7a-ca6b03383f3e-img-c1c6806a-26a0-4b8c-b1a5-9adbbf9609b2.jpg",
+      "source": "https://hellfest.fr/en/artist/violent-vira"
+    },
+    {
+      "id": "af-2dae592195afca642440",
+      "name": "VITRIOL",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-fefe3654-79d0-4912-96a1-a3ca44bdcf98-img-7eed6dd7-4fc3-4e57-b012-0ed923ab66b1.jpg",
+      "source": "https://hellfest.fr/en/artist/vitriol"
+    },
+    {
+      "id": "af-14788db6cd42d8444a36",
+      "name": "VOID",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6846a9a9-ca97-4ca1-90ce-1398d6e1a56b-img-fc823dc5-0472-487e-ba45-7a3f30129574.jpg",
+      "source": "https://hellfest.fr/artiste/void"
+    },
+    {
+      "id": "af-01236daa62b255682e86",
+      "name": "WAGE WAR",
+      "imageUrl": "https://f4.bcbits.com/img/0025909208_2.jpg",
+      "source": "https://wagewar.bandcamp.com/community"
+    },
+    {
+      "id": "af-8c0521aad4baa5fec8dd",
+      "name": "WALLS OF JERICHO",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-367433a5-f931-4d55-ab67-8afc39c6c09c-img-a24ed3cf-f6fe-4f7b-967d-76c601cc6cf1.jpg",
+      "source": "https://hellfest.fr/artiste/walls-of-jericho"
+    },
+    {
+      "id": "af-2d22a519476f26b9c0fe",
+      "name": "WARZONE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-51f1aeb1-241c-447f-ad0f-c1cdc45afbe9-img-b8a70290-364e-403e-b945-459e8857fc67.jpg",
+      "source": "https://hellfest.fr/artiste/warzone"
+    },
+    {
+      "id": "af-9bce24cb289bf6682b66",
+      "name": "WE LOST THE SEA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-790dffe4-3c16-450e-b601-d1b557e7c4bb-img-d36d3b30-96ff-41e2-99e6-29df5f374db0.jpg",
+      "source": "https://hellfest.fr/artiste/we-lost-the-sea"
+    },
+    {
+      "id": "af-d03d685a51afee69011a",
+      "name": "WITCH FEVER",
+      "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb32f508f7ba0ee154b268b0e8",
+      "source": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-fever#artistdetail",
+      "spotifyUrl": "https://open.spotify.com/artist/1Zdd7fqk5jtuMUwE7agpS1"
+    },
+    {
+      "id": "af-67d15373c363c6a9a33e",
+      "name": "WITCHES",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-57e64554-359d-4f5d-b2c2-90a18b53c8e1-img-4a4e26b7-2518-4259-b371-081d5a658027.jpg",
+      "source": "https://hellfest.fr/artiste/witches"
+    },
+    {
+      "id": "af-4032d56eb4c24342a926",
+      "name": "WITCHORIOUS",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-af32bc9e-bdac-4e65-b6d8-744daf6837ac-img-713502d4-dcb0-4688-ba16-bd8b3cab353b.jpg",
+      "source": "https://hellfest.fr/en/artist/witchorious"
+    },
+    {
+      "id": "af-f591b2286c7366a29a04",
+      "name": "WITCHTHROAT SERPENT",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6c1b4fd8-06d5-4484-9a26-fd08199f127d-img-abb1fbe9-d96d-4774-bab1-547afcbca2cb.jpg",
+      "source": "https://hellfest.fr/en/artist/witchthroat-serpent"
+    },
+    {
+      "id": "af-2cf9ff708c9819cb2ba8",
+      "name": "XCOMM",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-6cee7afe-15f1-4861-9b31-5989283f2e68-img-8956dd5e-b845-4706-9bad-9b0232ce5b64.jpg",
+      "source": "https://hellfest.fr/en/artist/xcomm"
+    },
+    {
+      "id": "af-d32b72805685d4efa8b8",
+      "name": "YOB",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-ec5420de-a250-4b1e-a1ec-3af4f4bd00b9-img-07d73285-c364-49c1-9021-d136ab5661d1.jpg",
+      "source": "https://hellfest.fr/artiste/yob"
+    },
+    {
+      "id": "af-3a7883f0a804a47ce979",
+      "name": "YOUR INLAND EMPIRE",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-f3d413ad-99f0-4292-868c-4971d61bb8ce-img-a7fc9a78-93a9-4df6-9c3f-a7074dbd963a.jpg",
+      "source": "https://hellfest.fr/artiste/your-inland-empire"
+    },
+    {
+      "id": "af-e8035ec923642c030746",
+      "name": "ZETRA",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-54221cb0-c44c-42d9-a5d9-e6b620860572-img-c4fde35c-8ba0-4e05-a76e-b865caa43726.jpg",
+      "source": "https://hellfest.fr/artiste/zetra"
+    }
+  ],
+  "contrast": [
+    {
+      "id": "af-bdd5f5d23bdddedadf32",
+      "name": "4DZIKI",
+      "spotifyUrl": "https://open.spotify.com/artist/4iUhxLdfVxEwdhHFfw42AK",
+      "profile": "4dziki",
+      "websiteLink": "https://4dziki.pl",
+      "cachedImage": null
+    },
+    {
+      "id": "af-402ca284c3ab2dc97697",
+      "name": "A DAY TO REMEMBER",
+      "spotifyUrl": "https://open.spotify.com/artist/4NiJW4q9ichVqL1aUsgGAN",
+      "profile": "A Day To Remember",
+      "cachedImage": null
+    },
+    {
+      "id": "af-a05609b6cbb1d0b400e9",
+      "name": "ACCEPT",
+      "spotifyUrl": "https://open.spotify.com/artist/3JDIAtVrJdQ7GFOX26LYpv",
+      "profile": "Accept",
+      "cachedImage": true
+    },
+    {
+      "id": "af-c57fb1fd30622c1a1b6f",
+      "name": "AEPHANEMER",
+      "spotifyUrl": "https://open.spotify.com/artist/1M2nK2dOXJjcCuW3SQEzET",
+      "profile": "Aephanemer",
+      "cachedImage": true
+    },
+    {
+      "id": "af-cc7ea5e66e56a1bb9c46",
+      "name": "AGAINST MYSELF",
+      "spotifyUrl": "https://open.spotify.com/artist/2yoaZdFiI362NRtFPF3YTN",
+      "profile": "Against Myself",
+      "cachedImage": null
+    },
+    {
+      "id": "af-62d6ffc7994599847fdd",
+      "name": "AGUA BENDITA",
+      "spotifyUrl": "https://open.spotify.com/artist/2e3P7zO9duFmWItDELoQfq",
+      "profile": "Agua Bendita",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4960c6ea3e6aa6873c90",
+      "name": "AIROS",
+      "spotifyUrl": "https://open.spotify.com/artist/4JmrIBVyBA1LRI6gzB3AiF",
+      "profile": "AiroS",
+      "cachedImage": null,
+      "replacement": true
+    },
+    {
+      "id": "af-931959e2f01701cc5719",
+      "name": "ALEXANDRA CAPITANESCU",
+      "spotifyUrl": "https://open.spotify.com/artist/6C2GlsTc6EVC7uKar8F1G0",
+      "profile": "Alexandra Căpitănescu",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c9e1a476cbbf52ba48a2",
+      "name": "AMH",
+      "spotifyUrl": "https://open.spotify.com/artist/2TSwn8irgXwsoPyWVjPmnl",
+      "profile": "AMH",
+      "cachedImage": null
+    },
+    {
+      "id": "af-5374ae6d12428a0bf515",
+      "name": "ANEUMA",
+      "spotifyUrl": "https://open.spotify.com/artist/7bxj5hQmURF8Y1DB3Zalfl",
+      "profile": "Aneuma",
+      "cachedImage": null
+    },
+    {
+      "id": "af-bf775689c7a826698b91",
+      "name": "ANKHARA",
+      "spotifyUrl": "https://open.spotify.com/artist/4c0CmlfLtocEfBgq5w289e",
+      "profile": "Ankhara",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3cac50b745c0b45c5059",
+      "name": "ANTHRAX",
+      "spotifyUrl": "https://open.spotify.com/artist/3JysSUOyfVs1UQ0UaESheP",
+      "profile": "Anthrax",
+      "cachedImage": null
+    },
+    {
+      "id": "af-6f8835c814ab97011424",
+      "name": "ANY GIVEN DAY",
+      "spotifyUrl": "https://open.spotify.com/artist/4p6RoajGbtqLSfYZpFxHyU",
+      "profile": "Any Given Day",
+      "websiteLink": "https://www.anygivenday.eu/",
+      "cachedImage": true
+    },
+    {
+      "id": "af-1737b0035f9b83238f31",
+      "name": "AUTHORITY ZERO",
+      "spotifyUrl": "https://open.spotify.com/artist/5CHcX5KtuSz5uo1p5fM3sz",
+      "profile": "Authority Zero",
+      "cachedImage": null
+    },
+    {
+      "id": "af-1320937984436050d0db",
+      "name": "AVANCARGA",
+      "spotifyUrl": "https://open.spotify.com/artist/1EkBFM7NRuZLtbqOJfcU3o",
+      "profile": null,
+      "cachedImage": null
+    },
+    {
+      "id": "af-8fce59c22627ac7e99b4",
+      "name": "BELVEDERE",
+      "spotifyUrl": "https://open.spotify.com/artist/6LaK7jiyyNzB8JVhddxZxG",
+      "profile": "Belvedere",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f4afcf0e42aa112425c2",
+      "name": "Benito Kamelas",
+      "spotifyUrl": "https://open.spotify.com/artist/6pds73TcYgdgd1UOBWHRqn",
+      "profile": "Benito Kamelas",
+      "cachedImage": null
+    },
+    {
+      "id": "af-6c91a863639cda1c3551",
+      "name": "BIHOTZA",
+      "spotifyUrl": "https://open.spotify.com/artist/1aIFr0WatL4gF7dpeb168w",
+      "profile": "Bihotza",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c317365ce82207863ba6",
+      "name": "BLACK LABEL SOCIETY",
+      "spotifyUrl": "https://open.spotify.com/artist/0zfT626RwO6zN3RDYeRit5",
+      "profile": "Black Label Society",
+      "websiteLink": "https://blacklabelsociety.com/",
+      "cachedImage": null
+    },
+    {
+      "id": "af-bbe03b1ba3622cb68473",
+      "name": "BLEED FROM WITHIN",
+      "spotifyUrl": "https://open.spotify.com/artist/5ZvwJikDgdP1PFU4PkAPVG",
+      "profile": "Bleed From Within",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c35b5d3fadf7490076a3",
+      "name": "BLOOD COMMAND",
+      "spotifyUrl": "https://open.spotify.com/artist/4WfUbvICLrqPW9rzuNGS1f",
+      "profile": "Blood Command",
+      "cachedImage": null
+    },
+    {
+      "id": "af-bfc9d011b83a170b28d6",
+      "name": "BLOOD INCANTATION",
+      "spotifyUrl": "https://open.spotify.com/artist/6FGv87WQ3mJWn3cmLUww6x",
+      "profile": "Blood Incantation",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7c704fec816abf62e88c",
+      "name": "BLUES PILLS",
+      "spotifyUrl": "https://open.spotify.com/artist/2lmQ4CUnjmLIIfnwZdRmMY",
+      "profile": "Blues Pills",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3f8c92a50f8c8e2947d6",
+      "name": "BOIKOT",
+      "spotifyUrl": "https://open.spotify.com/artist/0wppCmJl3glHZZScLcs4gn",
+      "profile": "Boikot",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d37655faf32e2afa1423",
+      "name": "BOLU2 DEATH",
+      "spotifyUrl": "https://open.spotify.com/artist/7rDC5oTEVCLYkVeaE7168p",
+      "profile": "Bolu2 Death",
+      "cachedImage": null
+    },
+    {
+      "id": "af-cacce3eda52d1b32c144",
+      "name": "BORKNAGAR",
+      "spotifyUrl": "https://open.spotify.com/artist/0vxxsjcDy61x5zvrOqwHIL",
+      "profile": "Borknagar",
+      "cachedImage": null
+    },
+    {
+      "id": "af-5a09c942a6d16b01b3df",
+      "name": "British Lion",
+      "spotifyUrl": "https://open.spotify.com/artist/5z5jrGRiONDfGvQydFriQh",
+      "profile": "British Lion",
+      "cachedImage": true
+    },
+    {
+      "id": "af-7d085142c24340b99e18d3ed56136345",
+      "name": "Broken by the Scream",
+      "spotifyUrl": "https://open.spotify.com/artist/0QJjaDqswcLyjDOgcBBf1Z",
+      "profile": "Broken By The Scream",
+      "cachedImage": true
+    },
+    {
+      "id": "af-8fc3cab165c0532f238d",
+      "name": "Bruce Dickinson",
+      "spotifyUrl": "https://open.spotify.com/artist/7Iffw1nP3NjCWkRIx3Ily9",
+      "profile": "Bruce Dickinson",
+      "cachedImage": true
+    },
+    {
+      "id": "af-3280fa43e594002715c5",
+      "name": "BURNING WITCHES",
+      "spotifyUrl": "https://open.spotify.com/artist/0eNuNAhL4dW2nvKbSe2mS8",
+      "profile": "Burning Witches",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ca7c80fbbb1d11026ff1",
+      "name": "CABAL",
+      "spotifyUrl": "https://open.spotify.com/artist/2bfK6ltXa60B2egnErJvlO",
+      "profile": "CABAL",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d5f6b265ac3273875fda",
+      "name": "CALIBAN",
+      "spotifyUrl": "https://open.spotify.com/artist/1oeo6cC9Fqa2bxxv67qBQL",
+      "profile": "Caliban",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d409b146b4fc26b5aab3",
+      "name": "CARCASS",
+      "spotifyUrl": "https://open.spotify.com/artist/5lhaM01nwvsMZpmPY2HVER",
+      "profile": "Carcass",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3ca79f846fb655072a00",
+      "name": "CASKETS",
+      "spotifyUrl": "https://open.spotify.com/artist/2XIbOWDT5vZPW7jNyzdfcK",
+      "profile": "Caskets",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4761757c1e43b7b48e14",
+      "name": "CAVALERA CONSPIRACY",
+      "spotifyUrl": "https://open.spotify.com/artist/7F1K4WlMshx23V2TTz4KwV",
+      "profile": "Cavalera Conspiracy",
+      "cachedImage": true
+    },
+    {
+      "id": "af-83d9c233494c4f838d8844c0bcc3c88e",
+      "name": "Celtian",
+      "spotifyUrl": "https://open.spotify.com/artist/0VpsiJTEi0fQsp0SEekO2K",
+      "profile": "Celtian",
+      "cachedImage": true
+    },
+    {
+      "id": "af-6520bbf0170d1d15f82f",
+      "name": "CHAINED SAINT",
+      "spotifyUrl": "https://open.spotify.com/artist/6JChzL9HQEspINhiTqSURd",
+      "profile": "Chained Saint",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8b375dd6f4300f9bd007",
+      "name": "CHEZ KANE",
+      "spotifyUrl": "https://open.spotify.com/artist/23QdQy5SrwG2X1mvnMzYeP",
+      "profile": "Chez Kane",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f6c4a15caf1eb1d4b2fb",
+      "name": "CHILDREN OF BODOM",
+      "spotifyUrl": "https://open.spotify.com/artist/1xUhNgw4eJDZfvumIpcz1B",
+      "profile": "Children Of Bodom",
+      "cachedImage": true
+    },
+    {
+      "id": "af-4a255e667586312eb0e7",
+      "name": "CONSERVATIVE MILITARY IMAGE",
+      "spotifyUrl": "https://open.spotify.com/artist/5712Xu1mDKhFA3aycXnBmP",
+      "profile": "Conservative Military Image",
+      "cachedImage": null
+    },
+    {
+      "id": "af-20f777412008438ba42a",
+      "name": "CORONER",
+      "spotifyUrl": "https://open.spotify.com/artist/7lfdXL6PuTM5iWJNvI7PPV",
+      "profile": "Coroner",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0b2babe844bc879614d3",
+      "name": "CREEPER",
+      "spotifyUrl": "https://open.spotify.com/artist/0nV7SiEIVtPLTSJ6NwWDGj",
+      "profile": "Creeper",
+      "cachedImage": true
+    },
+    {
+      "id": "af-ef84974f279f88fda5e5",
+      "name": "CRIM",
+      "spotifyUrl": "https://open.spotify.com/artist/2p7rRgVQsbzdA8zkpb83Q2",
+      "profile": "Crim",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7405cfb1864f46db05e9",
+      "name": "CRIPPLING ALCOHOLISM",
+      "spotifyUrl": "https://open.spotify.com/artist/4MNRq5U6hOzLfyFpbK8fJb",
+      "profile": "Crippling Alcoholism",
+      "cachedImage": null
+    },
+    {
+      "id": "af-29be2a5e51d09532d1cc",
+      "name": "CROWBAR",
+      "spotifyUrl": "https://open.spotify.com/artist/3xtIpqzIOfQUxKce8BU4Ka",
+      "profile": "Crowbar",
+      "cachedImage": null
+    },
+    {
+      "id": "af-baafd5367563a0a2cda2",
+      "name": "CWFEN",
+      "spotifyUrl": "https://open.spotify.com/artist/2osrICe2kgcit3D086z3Lo",
+      "profile": "Cwfen",
+      "cachedImage": null
+    },
+    {
+      "id": "af-46c6006aeb3d1dc77b91",
+      "name": "DARK MOOR",
+      "spotifyUrl": "https://open.spotify.com/artist/0YWKRTzA4kBceGwjywtMkh",
+      "profile": "Dark Moor",
+      "cachedImage": null
+    },
+    {
+      "id": "af-efaf8bfaed65d36add51",
+      "name": "DARK TRANQUILLITY",
+      "spotifyUrl": "https://open.spotify.com/artist/5EHvXKnNz78jkAVgTQLQ5O",
+      "profile": "Dark Tranquillity",
+      "cachedImage": true
+    },
+    {
+      "id": "af-fee47b2949eafe00cfb5",
+      "name": "DARTAGNAN",
+      "spotifyUrl": "https://open.spotify.com/artist/7Lj8CmxeAuJ2c2I6YxA6AJ",
+      "profile": "dArtagnan",
+      "cachedImage": false
+    },
+    {
+      "id": "af-df68a7f27d7db8968941",
+      "name": "DEAF DEVILS",
+      "spotifyUrl": "https://open.spotify.com/artist/1JNQvoshMpgZ7RVLM7MnDx",
+      "profile": "Deaf Devils",
+      "cachedImage": null
+    },
+    {
+      "id": "af-aae10da23a42a70cfd72",
+      "name": "DEAFHEAVEN",
+      "spotifyUrl": "https://open.spotify.com/artist/4XpPveeg7RuYS3CgLo75t9",
+      "profile": "Deafheaven",
+      "cachedImage": null
+    },
+    {
+      "id": "af-17b720ba8b957201d143",
+      "name": "DEATH AND LEGACY",
+      "spotifyUrl": "https://open.spotify.com/artist/3HsJjtbbQkhb2pcdRXmZbk",
+      "profile": "Death & Legacy",
+      "cachedImage": null
+    },
+    {
+      "id": "af-9befac6a18321621b162",
+      "name": "DEATH ANGEL",
+      "spotifyUrl": "https://open.spotify.com/artist/6KVc8Llznru8n9LVCYe9dz",
+      "profile": "Death Angel",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4009952ad0c713f0dfa2",
+      "name": "DECAPITATED",
+      "spotifyUrl": "https://open.spotify.com/artist/17MbhJOaaPHuWnRaWU9xkc",
+      "profile": "Decapitated",
+      "cachedImage": null
+    },
+    {
+      "id": "af-a592b6b65c4d317797dd",
+      "name": "DEF CON DOS",
+      "spotifyUrl": "https://open.spotify.com/artist/1O4hqQz2nV0jrlF9VEFBNK",
+      "profile": "Def Con Dos",
+      "cachedImage": null
+    },
+    {
+      "id": "af-315b94ab5668abca0806",
+      "name": "DEICIDE",
+      "spotifyUrl": "https://open.spotify.com/artist/2K3GorTixXKAiwe2t9lO89",
+      "profile": "Deicide",
+      "cachedImage": null
+    },
+    {
+      "id": "af-093322f8c84271669bc7",
+      "name": "Demenzia Sozial",
+      "spotifyUrl": "https://open.spotify.com/artist/7HRSS0s7sgWTvK4q7MDy2O",
+      "profile": "Demenzia Sozial",
+      "cachedImage": true
+    },
+    {
+      "id": "af-456573be506fd79080ec",
+      "name": "DISTANT",
+      "spotifyUrl": "https://open.spotify.com/artist/7dfpBi0QvO9FmlhBK6XHwJ",
+      "profile": "Distant",
+      "cachedImage": null
+    },
+    {
+      "id": "af-177d44548bc541c981622310c5bd50ae",
+      "name": "DIVIDED MULTITUDE",
+      "spotifyUrl": "https://open.spotify.com/artist/0eGRPjhS64ZOjxQsBTUd9A",
+      "profile": "Divided Multitude",
+      "cachedImage": null
+    },
+    {
+      "id": "af-2e6f3365ddfbdab66dd8",
+      "name": "DUBIOZA KOLEKTIV",
+      "spotifyUrl": "https://open.spotify.com/artist/02IFYoziC7CpQRK8fbehUY",
+      "profile": "Dubioza kolektiv",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3a1fcc66197660cea3bb",
+      "name": "DYING WISH",
+      "spotifyUrl": "https://open.spotify.com/artist/4igS2MSwOIf3F9YeL929IO",
+      "profile": "Dying Wish",
+      "cachedImage": null
+    },
+    {
+      "id": "af-da945bacd2409d99f10a",
+      "name": "Eden",
+      "spotifyUrl": "https://open.spotify.com/artist/4ZCwQot86SbeHASevLgQmr",
+      "profile": "Eden",
+      "cachedImage": null
+    },
+    {
+      "id": "af-cba9e57fc6554e55a2d9c124cb7a2a2a",
+      "name": "Edguy",
+      "spotifyUrl": "https://open.spotify.com/artist/3AGFqPP3gt5rMSvhR87Xxu",
+      "profile": "Edguy",
+      "cachedImage": true
+    },
+    {
+      "id": "af-34bf826b878830c07903",
+      "name": "EIHWAR",
+      "spotifyUrl": "https://open.spotify.com/artist/2VFxoCJQPfQauZujESPjQK",
+      "profile": "Eihwar",
+      "cachedImage": null
+    },
+    {
+      "id": "af-e2b93a0007f2530a0686",
+      "name": "ELWOOD STRAY",
+      "spotifyUrl": "https://open.spotify.com/artist/6n5DUGtIWYMurrtVt7IdZr",
+      "profile": "Elwood Stray",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f56f97f1776501904ff6",
+      "name": "EMPLOYED TO SERVE",
+      "spotifyUrl": "https://open.spotify.com/artist/58d50jBQXhOetEGuSBgu64",
+      "profile": "Employed To Serve",
+      "cachedImage": null
+    },
+    {
+      "id": "af-44f3a04f246a9fb5cf2d",
+      "name": "END IT",
+      "spotifyUrl": "https://open.spotify.com/artist/5YlX74SFjWauq32aKLwAYn",
+      "profile": "End It",
+      "cachedImage": null
+    },
+    {
+      "id": "af-a98b9536118d129fb8fe",
+      "name": "ENSIFERUM",
+      "spotifyUrl": "https://open.spotify.com/artist/0krXCIkthz13P8o0v2tksH",
+      "profile": "Ensiferum",
+      "cachedImage": false
+    },
+    {
+      "id": "af-ae552882a5a1a7219184",
+      "name": "EVANESCENCE",
+      "spotifyUrl": "https://open.spotify.com/artist/5nGIFgo0shDenQYSE0Sn7c",
+      "profile": "Evanescence",
+      "websiteLink": "https://www.evanescence.com/",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0fb54d5c1cb19af26fc7",
+      "name": "EVERGREY",
+      "spotifyUrl": "https://open.spotify.com/artist/4S0foX2r0RlC12KBW8u73D",
+      "profile": "Evergrey",
+      "cachedImage": null
+    },
+    {
+      "id": "af-bea1cc1808786f9275cf",
+      "name": "FAETOOTH",
+      "spotifyUrl": "https://open.spotify.com/artist/6bAM7jeIX4pI5lZ0QoSZjt",
+      "profile": "Faetooth",
+      "cachedImage": false
+    },
+    {
+      "id": "af-a78ed0f5693a4490ac32a9f550510241",
+      "name": "Fear Factory",
+      "spotifyUrl": "https://open.spotify.com/artist/74Hj7BmnUXyx2udrIEIKwX",
+      "profile": "Fear Factory",
+      "cachedImage": true
+    },
+    {
+      "id": "af-e025606bdf73954a08fc",
+      "name": "FEUERSCHWANZ",
+      "spotifyUrl": "https://open.spotify.com/artist/2Ct54gNxKnYLnXk9HhviMI",
+      "profile": "Feuerschwanz",
+      "cachedImage": true
+    },
+    {
+      "id": "af-38a63047d837ab3dc9ff",
+      "name": "FRONTIERER",
+      "spotifyUrl": "https://open.spotify.com/artist/6AMqkTWbhukzRS5je3Q5qt",
+      "profile": "Frontierer",
+      "cachedImage": null
+    },
+    {
+      "id": "af-181b727757bdb4ecf609",
+      "name": "FUTURE PALACE",
+      "spotifyUrl": "https://open.spotify.com/artist/4QnuZOyl4C9d1keyOZXJ21",
+      "profile": "Future Palace",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ec1ba22bbd1288a4c11d",
+      "name": "GET THE SHOT",
+      "spotifyUrl": "https://open.spotify.com/artist/47YTOUaDKlPoDHr00r5Wu2",
+      "profile": "Get The Shot",
+      "cachedImage": false
+    },
+    {
+      "id": "af-02a1ed5af73537d70b6c",
+      "name": "GOD COMPLEX",
+      "spotifyUrl": "https://open.spotify.com/artist/4Ase9pfG4FCMoiuyRduc8k",
+      "profile": "God Complex",
+      "cachedImage": null
+    },
+    {
+      "id": "af-487a5ad617ba7895be1d",
+      "name": "GODSMACK",
+      "spotifyUrl": "https://open.spotify.com/artist/6gZq1Q6bdOxsUPUG1TaFbF",
+      "profile": "Godsmack",
+      "cachedImage": null
+    },
+    {
+      "id": "af-cd7d58b24dcbf2df0634",
+      "name": "GRANDSON",
+      "spotifyUrl": "https://open.spotify.com/artist/4ZgQDCtRqZlhLswVS6MHN4",
+      "profile": "grandson",
+      "cachedImage": true
+    },
+    {
+      "id": "af-2b574c8480c4ff7e30d4",
+      "name": "GRIDIRON",
+      "spotifyUrl": "https://open.spotify.com/artist/2eIUyCr530XyFHd358dxYZ",
+      "profile": "Gridiron",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ef33f1b953b059da7c3e",
+      "name": "GROGGY RUDE",
+      "spotifyUrl": "https://open.spotify.com/artist/4qOAKa6tiDSzvMiGGrPzjC",
+      "profile": "Groggy Rude",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8e08aaf959b4713463e2",
+      "name": "GWAR",
+      "spotifyUrl": "https://open.spotify.com/artist/3dnH7fdVm2X07MK6Fkbhbt",
+      "profile": "Gwar",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0ff41ec07654751122f8",
+      "name": "HACKNEYED",
+      "spotifyUrl": "https://open.spotify.com/artist/6Vp7LKfnmi4ONEUww3IjCj",
+      "profile": "Hackneyed",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f47e1a4404855851e088",
+      "name": "HALF ME",
+      "spotifyUrl": "https://open.spotify.com/artist/4LNvQot1CDYC3kWGW144XC",
+      "profile": "Half Me",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8b7527bbb62fe0e50eef",
+      "name": "HAMLET",
+      "spotifyUrl": "https://open.spotify.com/artist/5bTh3KLGlKlcloVl318t1h",
+      "profile": "Hamlet",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d5b85f62975790ad6059",
+      "name": "HAND OF JUNO",
+      "spotifyUrl": "https://open.spotify.com/artist/2g8hgaQzyK2a6ZD5AOKArj",
+      "profile": "Hand of Juno",
+      "cachedImage": null
+    },
+    {
+      "id": "af-19ed4c7ed147dc364910",
+      "name": "HARAKIRI FOR THE SKY",
+      "spotifyUrl": "https://open.spotify.com/artist/58KBq6qkQnfWYRqCjffQQq",
+      "profile": "Harakiri for the Sky",
+      "cachedImage": true
+    },
+    {
+      "id": "af-6932f9fad18e73f39eaa",
+      "name": "Hardcore Superstar",
+      "spotifyUrl": "https://open.spotify.com/artist/57b3sKD9pGilMb2QlMqArq",
+      "profile": "Hardcore Superstar",
+      "cachedImage": null
+    },
+    {
+      "id": "af-75eae7b03478490bf189",
+      "name": "HATEBREED",
+      "spotifyUrl": "https://open.spotify.com/artist/17Mb968quDHpjCkIyq30QV",
+      "profile": "Hatebreed",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c350d3a1332435d68388",
+      "name": "HEAVEN SHALL BURN",
+      "spotifyUrl": "https://open.spotify.com/artist/4sy5qWfwUwpGYBnCKnwfcW",
+      "profile": "Heaven Shall Burn",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0345e56b89092a8dfa71",
+      "name": "HEAVY//HITTER",
+      "spotifyUrl": "https://open.spotify.com/artist/67VjKj4enx3D6auLtAZKCU",
+      "profile": "Heavy//Hitter",
+      "cachedImage": null
+    },
+    {
+      "id": "af-1bf535ee84aadd81b35b",
+      "name": "HER ANXIETY",
+      "spotifyUrl": "https://open.spotify.com/artist/2IZHv7enTnPW7yuS9w1qq7",
+      "profile": "Her Anxiety",
+      "cachedImage": null
+    },
+    {
+      "id": "af-00e7be02980223125b25",
+      "name": "Hermana Furia",
+      "spotifyUrl": "https://open.spotify.com/artist/4HDtqal17o1XyKuLwA4aWK",
+      "profile": "Hermana Furia",
+      "cachedImage": null
+    },
+    {
+      "id": "af-091785e1c0bb7ad6ad41",
+      "name": "HIGH-VIS",
+      "spotifyUrl": "https://open.spotify.com/artist/4Gmrt82h2vjGjnp67SG5Nw",
+      "profile": "High Vis",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0b388bb52ca346ee901e",
+      "name": "Hitten",
+      "spotifyUrl": "https://open.spotify.com/artist/78LVpk0xhPtf6ptfZjaw5h",
+      "profile": "Hitten",
+      "cachedImage": null
+    },
+    {
+      "id": "af-19fc27fe67e3b1ebb943",
+      "name": "HOUSE OF PROTECTION",
+      "spotifyUrl": "https://open.spotify.com/artist/6fb3I3Q54izgnOMtiZbOBA",
+      "profile": "House of Protection",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f10608257afd5fbd8331",
+      "name": "HULDER",
+      "spotifyUrl": "https://open.spotify.com/artist/65vrcJ67suxLePeEhUtLLo",
+      "profile": "Hulder",
+      "cachedImage": null
+    },
+    {
+      "id": "af-fda14476b6ac82084f66",
+      "name": "HVNDS",
+      "spotifyUrl": "https://open.spotify.com/artist/46N42YdqniE8UPy3fODQRt",
+      "profile": "HVNDS",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c8eb761b67c04c8bbc89e323a99df2c3",
+      "name": "Ignea",
+      "spotifyUrl": "https://open.spotify.com/artist/7E7V95LId9MPJ6anIK1qrM",
+      "profile": "Ignea",
+      "cachedImage": true
+    },
+    {
+      "id": "af-98d50db069c04b36a68c",
+      "name": "IMMOLATION",
+      "spotifyUrl": "https://open.spotify.com/artist/3rt16vhD1OuULlsyxUUWIt",
+      "profile": "Immolation",
+      "cachedImage": null
+    },
+    {
+      "id": "af-259f012bb21eb96db686",
+      "name": "IMMORTAL DISFIGUREMENT",
+      "spotifyUrl": "https://open.spotify.com/artist/7qkUuynmt0X6RkPgvF5ttK",
+      "profile": "Immortal Disfigurement",
+      "cachedImage": null
+    },
+    {
+      "id": "af-54c25264b34e52de18da",
+      "name": "IMPLANT PENTRU REFUZ",
+      "spotifyUrl": "https://open.spotify.com/artist/0DAiTmP622iZnsqnzQsEk7",
+      "profile": "Implant Pentru Refuz",
+      "cachedImage": null,
+      "replacement": true
+    },
+    {
+      "id": "af-e5aaba16f83b01f77b59",
+      "name": "IN FLAMES",
+      "spotifyUrl": "https://open.spotify.com/artist/57ylwQTnFnIhJh4nu4rxCs",
+      "profile": "In Flames",
+      "cachedImage": null
+    },
+    {
+      "id": "af-401bfa6cd573a93ae642",
+      "name": "Induction",
+      "spotifyUrl": "https://open.spotify.com/artist/5mPSuVF1DeqeY3SpIt2f00",
+      "profile": "Induction",
+      "cachedImage": null
+    },
+    {
+      "id": "af-9076a748ef2130311bdb",
+      "name": "INSOMNIUM",
+      "spotifyUrl": "https://open.spotify.com/artist/3uIgLG971oRM5fe6v8lvQS",
+      "profile": "Insomnium",
+      "cachedImage": false
+    },
+    {
+      "id": "af-595d8d66421bde583db9",
+      "name": "IRON MAIDEN",
+      "spotifyUrl": "https://open.spotify.com/artist/6mdiAmATAx73kdxrNrnlao",
+      "profile": "Iron Maiden",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4e4899afbbf3c23f1c44",
+      "name": "ISCREAM NEVER GROUND",
+      "spotifyUrl": "https://open.spotify.com/artist/3VaWHUyDEoBjigERzadi1g",
+      "profile": "ISCREAM NEVER GROUND",
+      "cachedImage": null
+    },
+    {
+      "id": "af-6ac0925fcf8843b4942cfd16db75d3b7",
+      "name": "JORDSJUK",
+      "spotifyUrl": "https://open.spotify.com/artist/1djKz8Y6CxZDmIOBf8oAnE",
+      "profile": "Jordsjuk",
+      "cachedImage": null
+    },
+    {
+      "id": "af-1db59c6731e8e611c4b7",
+      "name": "JOSETXU PIPERRAK",
+      "spotifyUrl": "https://open.spotify.com/artist/3CMa7KMGEivE5STGjWSlxG",
+      "profile": "Josetxu Piperrak & The Riber Rock Band",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7abe8474df998b0580c9",
+      "name": "KAMIKAZES",
+      "spotifyUrl": "https://open.spotify.com/artist/4PkKM2KE5z1OhO6rHvD5Vy",
+      "profile": "Kamikazes",
+      "cachedImage": null
+    },
+    {
+      "id": "af-316ae31aca3cc1dd3671",
+      "name": "KILLUS",
+      "spotifyUrl": "https://open.spotify.com/artist/0c44C54LrAHha0u92agfHM",
+      "profile": "Killus",
+      "cachedImage": true
+    },
+    {
+      "id": "af-615c9088abe2f43f7dd4",
+      "name": "LA PEGATINA",
+      "spotifyUrl": "https://open.spotify.com/artist/4xvB67czbtvemGVXGa81oK",
+      "profile": "La Pegatina",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ac173580b56f178c53d5",
+      "name": "LAMPR3A",
+      "spotifyUrl": "https://open.spotify.com/artist/3jIBGr0NVe9cmBRI09itgn",
+      "profile": "LAMPR3A",
+      "cachedImage": null
+    },
+    {
+      "id": "af-6fe253f8df2cf82b9c4f",
+      "name": "Las Moskas Retrompeteras",
+      "spotifyUrl": "https://open.spotify.com/artist/5RvARyYjzutysfArIiqiNy",
+      "profile": "Las Moskas Retrompeteras",
+      "cachedImage": null
+    },
+    {
+      "id": "af-e4ab5b4a46ecf9e9ac96",
+      "name": "LAST TRAIN",
+      "spotifyUrl": "https://open.spotify.com/artist/4S47feOS2ATuhc7Ao5ilfG",
+      "profile": "Last Train",
+      "cachedImage": null
+    },
+    {
+      "id": "af-865ec11eda1386227fce",
+      "name": "LATZEN",
+      "spotifyUrl": "https://open.spotify.com/artist/6QpMNQzCXdUFCTxE9u4xAc",
+      "profile": "Latzen",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7f3c6883778315c32525",
+      "name": "LAURA DSK",
+      "spotifyUrl": "https://open.spotify.com/artist/1nsSJtfNANGtgfpp5IX0kB",
+      "profile": "Laura Dsk",
+      "cachedImage": null
+    },
+    {
+      "id": "af-b2b3841ce68c20f54ec9",
+      "name": "LEFT TO DIE",
+      "spotifyUrl": "https://open.spotify.com/artist/2cfAUKaPP0oQKpZNXDrS2m",
+      "profile": "Left to Die",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4c844a6075eeee45c84f",
+      "name": "LÈPOKA",
+      "spotifyUrl": "https://open.spotify.com/artist/1UM5OPJuE5dGDgyPSNSAqH",
+      "profile": "Lèpoka",
+      "cachedImage": null
+    },
+    {
+      "id": "af-fae47d0090d243e2a630f08d9b127fb3",
+      "name": "Lex Lüger",
+      "spotifyUrl": "https://open.spotify.com/artist/4MbvQ2nqlyxNXWhtL7mp7A",
+      "profile": "Lex Lüger",
+      "cachedImage": true
+    },
+    {
+      "id": "af-4f9d8331d72b94e04a91",
+      "name": "LIMP BIZKIT",
+      "spotifyUrl": "https://open.spotify.com/artist/165ZgPlLkK7bf5bDoFc6Sb",
+      "profile": "Limp Bizkit",
+      "cachedImage": false
+    },
+    {
+      "id": "af-03d76feb399032595d7c",
+      "name": "LIONHEART",
+      "spotifyUrl": "https://open.spotify.com/artist/6dOCTX1ATvti0d4uaxwlO3",
+      "profile": "Lionheart",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d97d12652663736c50ef",
+      "name": "LONCHA VELASCO",
+      "spotifyUrl": "https://open.spotify.com/artist/2GqOx9nLc3mOGApdvV6LHW",
+      "profile": "Loncha Velasco",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ebd65239c385825c2ee8",
+      "name": "LOS DE MARRAS",
+      "spotifyUrl": "https://open.spotify.com/artist/0E1P5uNgbD11POIDxFROHh",
+      "profile": "Los De Marras",
+      "cachedImage": null
+    },
+    {
+      "id": "af-1a07b0ad3a0cd7a532ef",
+      "name": "MADMESS",
+      "spotifyUrl": "https://open.spotify.com/artist/5heR5lCdbT4TqjgnQNji4U",
+      "profile": "Madmess",
+      "cachedImage": null
+    },
+    {
+      "id": "af-b2d73fac07c224be4c86",
+      "name": "MAJESTICA",
+      "spotifyUrl": "https://open.spotify.com/artist/52lkxAYfC9ypaPJ2EB22ki",
+      "profile": "Majestica",
+      "cachedImage": null
+    },
+    {
+      "id": "af-b92989e3d454d1387108",
+      "name": "MALDITO MATAS",
+      "spotifyUrl": "https://open.spotify.com/artist/2MMpbJh1RmzGkh87DVXTS5",
+      "profile": "Maldito Matas",
+      "cachedImage": null
+    },
+    {
+      "id": "af-9b10e807906be7d2ddcc",
+      "name": "MALOS VICIOS",
+      "spotifyUrl": "https://open.spotify.com/artist/3CC52A7QKNPvnXnjykRo4x",
+      "profile": "Malos Vicios",
+      "cachedImage": null
+    },
+    {
+      "id": "af-507aabcc010f94c4c4b9",
+      "name": "MAMÁ LADILLA",
+      "spotifyUrl": "https://open.spotify.com/artist/5kebWU4S5zMprNG6WfOKwo",
+      "profile": "Mama Ladilla",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7f59686e1b700301bb3f",
+      "name": "MAN WITH A MISSION",
+      "spotifyUrl": "https://open.spotify.com/artist/3NTbOmzlj2cL86XFuDVFvZ",
+      "profile": "MAN WITH A MISSION",
+      "cachedImage": null
+    },
+    {
+      "id": "af-6e545a27c55666a63065",
+      "name": "MARKY RAMONE'S BLITZKRIEG",
+      "spotifyUrl": "https://open.spotify.com/artist/3PUsO4YIJgyAhkaDGxSQdJ",
+      "profile": "Marky Ramones Blitzkrieg",
+      "cachedImage": null
+    },
+    {
+      "id": "af-eac8da25cdc290303ec9",
+      "name": "Masters of Ceremony",
+      "spotifyUrl": "https://open.spotify.com/artist/3z2BhxE5Fn5OaLLPMnXzK8",
+      "profile": "Sascha Paeth's Masters Of Ceremony",
+      "cachedImage": null,
+      "replacement": true
+    },
+    {
+      "id": "af-1b87addebe13f013fde3",
+      "name": "MASTODON",
+      "spotifyUrl": "https://open.spotify.com/artist/1Dvfqq39HxvCJ3GvfeIFuT",
+      "profile": "Mastodon",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c67a1e5f86e7431681878e8e4eaef53f",
+      "name": "Mayhem",
+      "spotifyUrl": "https://open.spotify.com/artist/0dR10i73opHXuRuLbgxltM",
+      "profile": "Mayhem",
+      "cachedImage": true
+    },
+    {
+      "id": "af-e12439e45f015b7d3a12",
+      "name": "ME FRITOS AND THE GIMME CHEETOS",
+      "spotifyUrl": "https://open.spotify.com/artist/29Ur1r8tVRPLl6TcppRLkr",
+      "profile": "Me Fritos and the Gimme Cheetos",
+      "cachedImage": null
+    },
+    {
+      "id": "af-b950a79c500f3c926fac",
+      "name": "Metal Church",
+      "spotifyUrl": "https://open.spotify.com/artist/0exvkfkATkqWOJgugTjJhP",
+      "profile": "Metal Church",
+      "cachedImage": true
+    },
+    {
+      "id": "af-a170343584273134b215",
+      "name": "MIND DRILLER",
+      "spotifyUrl": "https://open.spotify.com/artist/7vDMECFl5RLKV0QywC1pmX",
+      "profile": "Mind Driller",
+      "cachedImage": null
+    },
+    {
+      "id": "af-9c964f3c4ad21855f5d6",
+      "name": "Motionless In White",
+      "spotifyUrl": "https://open.spotify.com/artist/6MwPCCR936cYfM1dLsGVnl",
+      "profile": "Motionless In White",
+      "cachedImage": true
+    },
+    {
+      "id": "af-4ec3097fc58394fb0cc6",
+      "name": "MUSHROOMHEAD",
+      "spotifyUrl": "https://open.spotify.com/artist/18absyD7lQaXUDBXnyzU8M",
+      "profile": "Mushroomhead",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ec3fdfbe3aee4b67af540c9d5a4abf78",
+      "name": "Myrath",
+      "spotifyUrl": "https://open.spotify.com/artist/72500XOYPw5e7OgFWuW2Gl",
+      "profile": "Myrath",
+      "cachedImage": true
+    },
+    {
+      "id": "af-bba1ff1070f1d8212e04",
+      "name": "NECROTTED",
+      "spotifyUrl": "https://open.spotify.com/artist/7khBSLZWST1HqSjWpEFlXl",
+      "profile": "NECROTTED",
+      "cachedImage": true
+    },
+    {
+      "id": "af-10aae15903d9c59e04b8",
+      "name": "NEFARIOUS",
+      "spotifyUrl": "https://open.spotify.com/artist/3otScukor0reR9n4l6ZYwO",
+      "profile": "Nefarious",
+      "cachedImage": null,
+      "replacement": true
+    },
+    {
+      "id": "af-07600b2fa4993abd803d",
+      "name": "NEVERMORE",
+      "spotifyUrl": "https://open.spotify.com/artist/1wUArE0NhHB8M1bU2WSplY",
+      "profile": "Nevermore",
+      "cachedImage": null
+    },
+    {
+      "id": "af-89437b0394a8fe3e9584",
+      "name": "NEVERTEL",
+      "spotifyUrl": "https://open.spotify.com/artist/0uTkKGuqdf7CtKlZLt9N0Y",
+      "profile": "Nevertel",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ae9542318388318ecb23",
+      "name": "NON EST DEUS",
+      "spotifyUrl": "https://open.spotify.com/artist/3CAMaX2bss4c0E7K4O0dTf",
+      "profile": "Non Est Deus",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7518c0c941fa0189ff95",
+      "name": "NUKORE",
+      "spotifyUrl": "https://open.spotify.com/artist/76hPQa6sCQSpbMsSzLVSAw",
+      "profile": "Nukore",
+      "cachedImage": null
+    },
+    {
+      "id": "af-22f542b4ba4608b86e20",
+      "name": "Ochobre",
+      "spotifyUrl": "https://open.spotify.com/artist/2stjCg32t7aeyXT0L5bd0i",
+      "profile": "Ochobre",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3952f39ea4a998fdf025",
+      "name": "OSLO OVNIES",
+      "spotifyUrl": "https://open.spotify.com/artist/3KSBsxMjBEZCxmrj0GEWJI",
+      "profile": "Oslo Ovnies",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ca86b8c5b95f4148f7dc",
+      "name": "P.O.D.",
+      "spotifyUrl": "https://open.spotify.com/artist/6KO6G41BBLTDNYOLefWTMU",
+      "profile": "P.O.D.",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4e74754984d177b178ee",
+      "name": "PANZERFAUST",
+      "spotifyUrl": "https://open.spotify.com/artist/39THyu7mxjdqTKk4zHGjrb",
+      "profile": "Panzerfaust",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0087e9104d6f07a31f46",
+      "name": "Paradise Lost",
+      "spotifyUrl": "https://open.spotify.com/artist/0gIo6kGl4KsCeIbqtZVHYp",
+      "profile": "Paradise Lost",
+      "cachedImage": true
+    },
+    {
+      "id": "af-e62a2f5e40dc533452e3",
+      "name": "PÂRNAIE",
+      "spotifyUrl": "https://open.spotify.com/artist/4Jvd5n8qWqhs4opE3ptGqR",
+      "profile": "Pârnaie",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8a95c174baeacef8114a",
+      "name": "PERIFERIA",
+      "spotifyUrl": "https://open.spotify.com/artist/0XrH6ldTNnTtaIRILHcbkI",
+      "profile": "Periferia",
+      "cachedImage": null
+    },
+    {
+      "id": "af-fac60d3fbe3482181007",
+      "name": "PERIPHERY",
+      "spotifyUrl": "https://open.spotify.com/artist/6d24kC5fxHFOSEAmjQPPhc",
+      "profile": "Periphery",
+      "cachedImage": null
+    },
+    {
+      "id": "af-09cb218af3a356080594",
+      "name": "PROM KINKS",
+      "spotifyUrl": "https://open.spotify.com/artist/3CkwG7cwsw7hY8Hb3bzj6s",
+      "profile": "PROM KINKS",
+      "cachedImage": true
+    },
+    {
+      "id": "af-beb42f75a4815003874d",
+      "name": "RAISED BY OWLS",
+      "spotifyUrl": "https://open.spotify.com/artist/56jcQna86IldGOszi6orLW",
+      "profile": "Raised by Owls",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d94ef6e3e66646dff985",
+      "name": "RETURN TO DUST",
+      "spotifyUrl": "https://open.spotify.com/artist/53Hm23U3dtaHeB5Oy6GbaS",
+      "profile": "Return to Dust",
+      "cachedImage": null
+    },
+    {
+      "id": "af-efc95967aba821c0e2c7",
+      "name": "REVERSE THE MOMENT",
+      "spotifyUrl": "https://open.spotify.com/artist/016EHTDli5ZBCoDM35ihTK",
+      "profile": "Reverse The Moment",
+      "cachedImage": null
+    },
+    {
+      "id": "af-155edb0c61220828f3d3",
+      "name": "ROSALIE CUNNINGHAM",
+      "spotifyUrl": "https://open.spotify.com/artist/2DvBNcZ05NC2AOuQa7oyqH",
+      "profile": "Rosalie Cunningham",
+      "cachedImage": null
+    },
+    {
+      "id": "af-e91ed6d3b21a4a042f42",
+      "name": "ROTHEADS",
+      "spotifyUrl": "https://open.spotify.com/artist/0IaUxf3CmYzeYNLKjvR6n0",
+      "profile": "Rotheads",
+      "cachedImage": null,
+      "replacement": true
+    },
+    {
+      "id": "af-b4929a8611c9ff2b15e5",
+      "name": "Ruxe Ruxe",
+      "spotifyUrl": "https://open.spotify.com/artist/1YFrhov5H4KBd13rWQvzpe",
+      "profile": "Ruxe Ruxe",
+      "cachedImage": null
+    },
+    {
+      "id": "af-66031aa9b0fadc7c1afb",
+      "name": "SABATON",
+      "spotifyUrl": "https://open.spotify.com/artist/3o2dn2O0FCVsWDFSh8qxgG",
+      "profile": "Sabaton",
+      "cachedImage": null
+    },
+    {
+      "id": "af-a93fd7008c1243b89d9a7e1014eb9e60",
+      "name": "SAKIS",
+      "spotifyUrl": "https://open.spotify.com/artist/2Mbwnv9a97OLrSoClsRd9D",
+      "profile": "Sakis Tolis",
+      "cachedImage": null
+    },
+    {
+      "id": "af-81e782b90aaa91b31afe",
+      "name": "SARATOGA",
+      "spotifyUrl": "https://open.spotify.com/artist/0pFExKST1wGbE6DBSNK6ox",
+      "profile": "Saratoga",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3a06223243697cdcbc99",
+      "name": "SAUROM",
+      "spotifyUrl": "https://open.spotify.com/artist/4B2Iosqk1yAbGbx08My1fM",
+      "profile": "Saurom",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c4435d35a5417b8a2b64",
+      "name": "Savaged",
+      "spotifyUrl": "https://open.spotify.com/artist/0l4rDRLl3nXp2qfQROmrme",
+      "profile": "Savaged",
+      "cachedImage": null
+    },
+    {
+      "id": "af-2154bc540f4b8109d83d",
+      "name": "SAVATAGE",
+      "spotifyUrl": "https://open.spotify.com/artist/3N1B1g6JtIgd6ClRkzD4yT",
+      "profile": "Savatage",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c242995bc2b84bb4b380843127bd6cf9",
+      "name": "Scar Symmetry",
+      "spotifyUrl": "https://open.spotify.com/artist/2PQVMx0BpRQhzMWLa7X0T6",
+      "profile": "Scar Symmetry",
+      "cachedImage": true
+    },
+    {
+      "id": "af-b01635a75b01c9fecbc8",
+      "name": "SEGISMUNDO TOXICÓMANO",
+      "spotifyUrl": "https://open.spotify.com/artist/0sKBEhvr6hz7Wpptw0fY8U",
+      "profile": "Segismundo Toxicómano",
+      "cachedImage": null
+    },
+    {
+      "id": "af-2cc878447aa875915349",
+      "name": "SELF DECEPTION",
+      "spotifyUrl": "https://open.spotify.com/artist/0FHW0Lp33r3fvIG0HL4mW0",
+      "profile": "Self Deception",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c565e0acc533f323bd04",
+      "name": "SEPULTURA",
+      "spotifyUrl": "https://open.spotify.com/artist/6JW8wliOEwaDZ231ZY7cf4",
+      "profile": "Sepultura",
+      "cachedImage": null
+    },
+    {
+      "id": "af-9ce5581a7c6ec4754d07",
+      "name": "SERRABULHO",
+      "spotifyUrl": "https://open.spotify.com/artist/2XwCbmJZsAqFKYbP71vs5J",
+      "profile": "Serrabulho",
+      "websiteLink": "https://linktr.ee/serrabulho",
+      "cachedImage": null
+    },
+    {
+      "id": "af-0634cc25528ee51c0139",
+      "name": "SIGNS OF THE SWARM",
+      "spotifyUrl": "https://open.spotify.com/artist/0yxJx8OEyDfd7dzLsFuNrS",
+      "profile": "Signs of the Swarm",
+      "cachedImage": null
+    },
+    {
+      "id": "af-01c66e3609cccb60d104",
+      "name": "SILLY GOOSE",
+      "spotifyUrl": "https://open.spotify.com/artist/0GicbfMtwhn3Ch0PdwkADQ",
+      "profile": "Silly Goose",
+      "cachedImage": null
+    },
+    {
+      "id": "af-2061045e2b528ab36ec4",
+      "name": "SIN PROPINA",
+      "spotifyUrl": "https://open.spotify.com/artist/5K2L2oo45UI1rwYB149FGG",
+      "profile": "Sin Propina",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c70964d3a77734c6b875",
+      "name": "SKAPARAPID",
+      "spotifyUrl": "https://open.spotify.com/artist/0KS8PpA5dt2xO2nGB7wMlS",
+      "profile": "Skaparapid",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3e15f08c452d2248bccf",
+      "name": "SLAUGHTER TO PREVAIL",
+      "spotifyUrl": "https://open.spotify.com/artist/24Oiw7BlvO1BETecDLJt6m",
+      "profile": "Slaughter to Prevail",
+      "cachedImage": null
+    },
+    {
+      "id": "af-17c0ab742be24ffc81af4b1ee87144d2",
+      "name": "Sôber",
+      "spotifyUrl": "https://open.spotify.com/artist/3Y2UMfxP15qisezhYgjTKN",
+      "profile": "Sôber",
+      "cachedImage": true
+    },
+    {
+      "id": "af-0bbc4cd325f26fdcbbcc",
+      "name": "SOULFLY",
+      "spotifyUrl": "https://open.spotify.com/artist/6159IBm5gLPwG4BcJXseXc",
+      "profile": "Soulfly",
+      "cachedImage": null
+    },
+    {
+      "id": "af-1b0bedf7a4e49c4bc143",
+      "name": "SOVENGAR",
+      "spotifyUrl": "https://open.spotify.com/artist/4oNNjwTRGvOmrGCkS9N94L",
+      "profile": "Sovengar",
+      "cachedImage": null
+    },
+    {
+      "id": "af-08f33d6cd158b8f60a77",
+      "name": "STELLVRIS",
+      "spotifyUrl": "https://open.spotify.com/artist/3n9SWHa9CmQldmLrD9zfll",
+      "profile": "STELLVRIS",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4086abace1b548fa8adece6ef46b6230",
+      "name": "Steve 'n' Seagulls",
+      "spotifyUrl": "https://open.spotify.com/artist/77A9XsX4SDJlhB23yyUwQt",
+      "profile": "Steve ´n´ Seagulls",
+      "cachedImage": null
+    },
+    {
+      "id": "af-cdfffcdb200aa8c25f6d",
+      "name": "TAILGUNNER",
+      "spotifyUrl": "https://open.spotify.com/artist/6Wl6VXLasmiON3BDiha6e1",
+      "profile": "TAILGUNNER",
+      "cachedImage": true
+    },
+    {
+      "id": "af-cba8b35d29dbe53d4e40",
+      "name": "TEMPEST SAINT",
+      "spotifyUrl": "https://open.spotify.com/artist/4vUj1PovpeszkhUUOY05MQ",
+      "profile": "Tempest Saint",
+      "cachedImage": null
+    },
+    {
+      "id": "af-cb2dc2052ef4c2cceebc",
+      "name": "TEN56.",
+      "spotifyUrl": "https://open.spotify.com/artist/28dpy0DQotTkBXcTlniQii",
+      "profile": "ten56.",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7f8341514d4cb8de73ab",
+      "name": "TESTAMENT",
+      "spotifyUrl": "https://open.spotify.com/artist/28hJdGN1Awf7u3ifk2lVkg",
+      "profile": "Testament",
+      "cachedImage": null
+    },
+    {
+      "id": "af-ec4872c9f35bcd2705ff",
+      "name": "THE BABOON SHOW",
+      "spotifyUrl": "https://open.spotify.com/artist/7Fh1k3NlvVj1Oj6kpfQf9f",
+      "profile": "The Baboon Show",
+      "cachedImage": null
+    },
+    {
+      "id": "af-473d408d5dbac64fd242",
+      "name": "THE BROWNING",
+      "spotifyUrl": "https://open.spotify.com/artist/4DSNcg40nf6T3eNAObq1Lo",
+      "profile": "The Browning",
+      "cachedImage": true
+    },
+    {
+      "id": "af-a52b34c58aa57beb6d8c",
+      "name": "THE CALLOUS DAOBOYS",
+      "spotifyUrl": "https://open.spotify.com/artist/4ZWRLOs7c4drt9mKGc0Ds0",
+      "profile": "The Callous Daoboys",
+      "cachedImage": null
+    },
+    {
+      "id": "af-421e19194368c9378519",
+      "name": "THE FAMILY MEN",
+      "spotifyUrl": "https://open.spotify.com/artist/1ANDjinr8OtamQ6TCV2HBG",
+      "profile": "The Family Men",
+      "cachedImage": null
+    },
+    {
+      "id": "af-b4e20004a7dfc1a6a1d1",
+      "name": "THE FUNERAL PORTRAIT",
+      "spotifyUrl": "https://open.spotify.com/artist/4iGsihTcyZ80RQFZhC8bf8",
+      "profile": "The Funeral Portrait",
+      "cachedImage": null
+    },
+    {
+      "id": "af-57a223ab574fcadb5af9",
+      "name": "THE GATHERING",
+      "spotifyUrl": "https://open.spotify.com/artist/2kO6zjt4a1OIqxOERhliEX",
+      "profile": "The Gathering",
+      "cachedImage": null
+    },
+    {
+      "id": "af-4f6b77c4112fca6aea4e",
+      "name": "THE GEMS",
+      "spotifyUrl": "https://open.spotify.com/artist/735eXziB2hC9TFcx6wjBsf",
+      "profile": "The Gems",
+      "cachedImage": null
+    },
+    {
+      "id": "af-732d13487fa223496190",
+      "name": "The Lizards",
+      "spotifyUrl": "https://open.spotify.com/artist/01rt3is86SUxjThPSYMUFI",
+      "profile": "The Lizards",
+      "cachedImage": null
+    },
+    {
+      "id": "af-f85012ebb3964ede8a1f68f5552b8b05",
+      "name": "THE MAN EATING TREE",
+      "spotifyUrl": "https://open.spotify.com/artist/6WXlGSfgUApP9UCG8npAM8",
+      "profile": "The Man-Eating Tree",
+      "cachedImage": null
+    },
+    {
+      "id": "af-aa5ec93418f01f25305e",
+      "name": "THE PRETTY WILD",
+      "spotifyUrl": "https://open.spotify.com/artist/4DJ2QHcDJiDC0Kx1xZ9oNm",
+      "profile": "The Pretty Wild",
+      "cachedImage": null
+    },
+    {
+      "id": "af-dddb55c30211a2b2d34d",
+      "name": "THE PRODIGY",
+      "spotifyUrl": "https://open.spotify.com/artist/4k1ELeJKT1ISyDv8JivPpB",
+      "profile": "The Prodigy",
+      "cachedImage": true
+    },
+    {
+      "id": "af-a5bfefa799bfe066f5d5",
+      "name": "THE RASMUS",
+      "spotifyUrl": "https://open.spotify.com/artist/76ptJV8617638xrpeoUtzl",
+      "profile": "The Rasmus",
+      "cachedImage": null
+    },
+    {
+      "id": "af-23e3fbcfd06d9866a3f5",
+      "name": "The Real McKenzies",
+      "spotifyUrl": "https://open.spotify.com/artist/1YczG6BNjM9XAnw64RqnXi",
+      "profile": "The Real McKenzies",
+      "cachedImage": null
+    },
+    {
+      "id": "af-7c79767373b7116a96c8",
+      "name": "THE SCRATCH",
+      "spotifyUrl": "https://open.spotify.com/artist/6BCpGC485tSshwjemmeAmd",
+      "profile": "The Scratch",
+      "cachedImage": null
+    },
+    {
+      "id": "af-fced39db1462e9398c57",
+      "name": "THE VINTAGE CARAVAN",
+      "spotifyUrl": "https://open.spotify.com/artist/61MH29rMIyOfuK7KXQznzX",
+      "profile": "The Vintage Caravan",
+      "cachedImage": null
+    },
+    {
+      "id": "af-0e4cb80b1f5329daeacb",
+      "name": "THROWN",
+      "spotifyUrl": "https://open.spotify.com/artist/5eBCPtU2iPbzuMRre9BePt",
+      "profile": "thrown",
+      "cachedImage": null
+    },
+    {
+      "id": "af-91a300d60806e2c40d7d",
+      "name": "THUNDERMOTHER",
+      "spotifyUrl": "https://open.spotify.com/artist/18jTFcgHRRYHdwdof1MDZw",
+      "profile": "Thundermother",
+      "cachedImage": null
+    },
+    {
+      "id": "af-141d5afde2d0492e95cabe9e8eedb447",
+      "name": "Tierra Santa",
+      "spotifyUrl": "https://open.spotify.com/artist/3854DTPVGm3wxqNeRMnKqn",
+      "profile": "Tierra Santa",
+      "cachedImage": true
+    },
+    {
+      "id": "af-e5b41c4103fbed9f3027",
+      "name": "TRASHTUCADA",
+      "spotifyUrl": "https://open.spotify.com/artist/5XaswkruXoiyiteNBM75Jk",
+      "profile": "Trashtucada",
+      "cachedImage": null
+    },
+    {
+      "id": "af-771efe9b3433850cec7e",
+      "name": "TRASTIENDA RC",
+      "spotifyUrl": "https://open.spotify.com/artist/6kgqNcuTLrKMh08n8gLsnW",
+      "profile": "Trastienda RC",
+      "cachedImage": null
+    },
+    {
+      "id": "af-19a9905514d7ab6c9cc5",
+      "name": "TRIBULATION",
+      "spotifyUrl": "https://open.spotify.com/artist/7xTo7ipdBZezIoyAkmcRge",
+      "profile": "Tribulation",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c3a815aeae16a95d7a81",
+      "name": "TRIVIUM",
+      "spotifyUrl": "https://open.spotify.com/artist/278ZYwGhdK6QTzE3MFePnP",
+      "profile": "Trivium",
+      "cachedImage": null
+    },
+    {
+      "id": "af-fafffc419b94bd5d8a64",
+      "name": "TSS",
+      "spotifyUrl": "https://open.spotify.com/artist/0hTsRy6iJPc0fgkxhEHzmT",
+      "profile": "TSS",
+      "cachedImage": true
+    },
+    {
+      "id": "af-9851ec113482a9cf9328",
+      "name": "Uli Jon Roth",
+      "spotifyUrl": "https://open.spotify.com/artist/2VoP4JXyxNPIoYAFdB5ssQ",
+      "profile": "Uli Jon Roth",
+      "cachedImage": null
+    },
+    {
+      "id": "af-d3e9d813d47cf10513bf",
+      "name": "UNDERWAVES",
+      "spotifyUrl": "https://open.spotify.com/artist/7tTzpZWcoA69KTvSrYzBy1",
+      "profile": "Underwaves",
+      "cachedImage": null
+    },
+    {
+      "id": "af-da02d3a032ad3b44691d",
+      "name": "VENDED",
+      "spotifyUrl": "https://open.spotify.com/artist/17pZeX1Vy9hugVufmKFbCQ",
+      "profile": "Vended",
+      "cachedImage": null
+    },
+    {
+      "id": "af-76493c124b6d9fef4128",
+      "name": "VOIVOD",
+      "spotifyUrl": "https://open.spotify.com/artist/0lFiKrJUofJpnrAJnMsnQ3",
+      "profile": "Voivod",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c310568c9e38f2fbb4f6",
+      "name": "VULVARINE",
+      "spotifyUrl": "https://open.spotify.com/artist/16MG8AG1y22HDmY8IoI5lY",
+      "profile": "Vulvarine",
+      "cachedImage": null
+    },
+    {
+      "id": "af-c6c61e6e08fd2c656696",
+      "name": "WARCRY",
+      "spotifyUrl": "https://open.spotify.com/artist/3hMTlMf2UGZTeP6DSUUl09",
+      "profile": "Warcry",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8df47aa9861cfd75074a",
+      "name": "WINGS OF STEEL",
+      "spotifyUrl": "https://open.spotify.com/artist/0y43lCvntQtyFlhCABGb0T",
+      "profile": "Wings of Steel",
+      "cachedImage": null
+    },
+    {
+      "id": "af-06c76c9f09f12a88311c",
+      "name": "WOLVES IN THE THRONE ROOM",
+      "spotifyUrl": "https://open.spotify.com/artist/5lqyPWmAivV75tII5Vxpet",
+      "profile": "Wolves In The Throne Room",
+      "cachedImage": null
+    },
+    {
+      "id": "af-8ef2af8cecc346f3b2b7822e00951e90",
+      "name": "WORDS OF FAREWELL",
+      "spotifyUrl": "https://open.spotify.com/artist/1tcrgTKBUpGVRGnPz4breO",
+      "profile": "Words Of Farewell",
+      "cachedImage": null
+    },
+    {
+      "id": "af-3b012026199503f209d0",
+      "name": "XERIA",
+      "spotifyUrl": "https://open.spotify.com/artist/0qqry49HR1XCCzn7NFHzMN",
+      "profile": "XERIA",
+      "cachedImage": null
+    }
+  ],
+  "pending": [
+    {
+      "id": "af-dc119f54b0d3f99f1215",
+      "name": "AFTER SALEM"
+    },
+    {
+      "id": "af-59d95b13dc19e7b0c87c",
+      "name": "ALL FOR METAL"
+    },
+    {
+      "id": "af-2ef686ac1c2ba14796f8",
+      "name": "ASHES OF BILLY"
+    },
+    {
+      "id": "af-b267e52279b05f3c3110",
+      "name": "AVANTASIA"
+    },
+    {
+      "id": "af-98484ab70f8084790419",
+      "name": "Azrael"
+    },
+    {
+      "id": "af-7e2340fae4dc4fd29b2a1a071fe3aea2",
+      "name": "Bloodhunter"
+    },
+    {
+      "id": "af-7cd9b22a094289118b63",
+      "name": "COLDRAIN"
+    },
+    {
+      "id": "af-71592ac4a5a6b243ff73",
+      "name": "CONJURER"
+    },
+    {
+      "id": "af-a5e2f125878731ce3d4a",
+      "name": "CRISIX"
+    },
+    {
+      "id": "af-642c9c17741bdcf971af",
+      "name": "Dakidarria"
+    },
+    {
+      "id": "af-86683cf0ed885e6cee75",
+      "name": "DAMNED"
+    },
+    {
+      "id": "af-b94661c8c3ccd36825c7",
+      "name": "DANKO JONES"
+    },
+    {
+      "id": "af-905662def7e00b8583fd",
+      "name": "DARVAZA"
+    },
+    {
+      "id": "af-7c32c2db4ceeecbcf049",
+      "name": "DEAD MEADOW"
+    },
+    {
+      "id": "af-71deaa33052c6481d315",
+      "name": "DEBLER"
+    },
+    {
+      "id": "af-537c1ef03c36092cd721",
+      "name": "DEBLER SIDDHARTA"
+    },
+    {
+      "id": "af-66c26c4eb4d624e37f9e",
+      "name": "DEVASTATOR"
+    },
+    {
+      "id": "af-806c893e6f8809d42150",
+      "name": "DJ Tralla"
+    },
+    {
+      "id": "af-524f6a42f4b8798df20d",
+      "name": "EKYRIAN"
+    },
+    {
+      "id": "af-aefd294320807f3cf8c3",
+      "name": "EMNW"
+    },
+    {
+      "id": "af-c2cdbc9a2775487a32fc",
+      "name": "EMPTY SHELL CASING"
+    },
+    {
+      "id": "af-cd82dd4e84978e12f099",
+      "name": "EVARISTO"
+    },
+    {
+      "id": "af-5d0d5547e11f038878e4",
+      "name": "feeo"
+    },
+    {
+      "id": "af-86bb2789b02546ec74f3",
+      "name": "FEVER 333"
+    },
+    {
+      "id": "af-1ab4fd7b448786fffc72",
+      "name": "FINSTERFORST"
+    },
+    {
+      "id": "af-c2a083e806d10733305d",
+      "name": "GRAVE"
+    },
+    {
+      "id": "af-a8f11e50ea6170f9a3cc",
+      "name": "HOKKA"
+    },
+    {
+      "id": "af-f082267187372fe9ad6a",
+      "name": "JORDI WILD DJ SET"
+    },
+    {
+      "id": "af-fff5ceb941704c112300",
+      "name": "KEEPERS"
+    },
+    {
+      "id": "af-2d14487805aa05355bb4",
+      "name": "LEPROUS"
+    },
+    {
+      "id": "af-1eed5ebc32cba38361c3",
+      "name": "LORDI"
+    },
+    {
+      "id": "af-7e1e406ab26330c96749",
+      "name": "LUST"
+    },
+    {
+      "id": "af-bae75ed7e322be9dfb3d",
+      "name": "MACHUKHA"
+    },
+    {
+      "id": "af-6ab3b0afc61b36241899",
+      "name": "MALEVOLENCE"
+    },
+    {
+      "id": "af-21e45c5b96432799b725",
+      "name": "MARUJA"
+    },
+    {
+      "id": "af-fca6bd0b075762302924",
+      "name": "MASTER BOOT RECORD"
+    },
+    {
+      "id": "af-144f0ea1c5cd9ab95234",
+      "name": "NI POR FAVOR NI OSTIAS"
+    },
+    {
+      "id": "af-75a12a902a122b35589b",
+      "name": "NO QUIERO"
+    },
+    {
+      "id": "af-7981be04b43ff74c7f04",
+      "name": "NOCTURNAL BLOODLUST"
+    },
+    {
+      "id": "af-20ef416fed3febfcb539",
+      "name": "PAIN OF TRUTH"
+    },
+    {
+      "id": "af-dd692082ff2441e13bce",
+      "name": "PALEDUSK"
+    },
+    {
+      "id": "af-a4392946557e72faa2e1",
+      "name": "PEDRÁ"
+    },
+    {
+      "id": "af-5eaee638dccbda7d9415",
+      "name": "PERSEFONE"
+    },
+    {
+      "id": "af-04ad648c724da87ed235",
+      "name": "PLEBEIANS GRANDSTAND"
+    },
+    {
+      "id": "af-dd8e89ea050ca70b8192",
+      "name": "PUNK RAVE – STVW"
+    },
+    {
+      "id": "af-e94b739bd6b8d00caada",
+      "name": "RICHIE KOTZEN"
+    },
+    {
+      "id": "af-35f5583113d70263d3ae",
+      "name": "Rockerizos"
+    },
+    {
+      "id": "af-7e8f2bf124c077b6a51f",
+      "name": "SAMURAI PIZZA CATS"
+    },
+    {
+      "id": "af-d7cee67e975c758fa3fd",
+      "name": "Secret Chiefs 3 – NT Fan"
+    },
+    {
+      "id": "af-240f94277dcf0efdf112",
+      "name": "Secret Sphere"
+    },
+    {
+      "id": "af-fd8158eaae689aa9798c",
+      "name": "SESIÓN DJ"
+    },
+    {
+      "id": "af-17ddda785654154f95eb",
+      "name": "SETH"
+    },
+    {
+      "id": "af-a440b60b36dcb9102feb",
+      "name": "SEVEN BLOOD"
+    },
+    {
+      "id": "af-e364201489e1605da875",
+      "name": "SIDDHARTA"
+    },
+    {
+      "id": "af-dbdc509f001c3c737691",
+      "name": "SIGH"
+    },
+    {
+      "id": "af-109888d5a291fb70a309",
+      "name": "SOZIEDAD ALKOHOLIKA"
+    },
+    {
+      "id": "af-5a5a4db6ba93da5da236",
+      "name": "SPLIT DOGS"
+    },
+    {
+      "id": "af-ad6b06f55f91b3b85d8e",
+      "name": "STEVE HARRIS BRITISH LION"
+    },
+    {
+      "id": "af-66d933bfc257d19fcdc5",
+      "name": "STINKY TOYS"
+    },
+    {
+      "id": "af-4c923e889e680372c879",
+      "name": "SUNBORN"
+    },
+    {
+      "id": "af-152b07dd0164610746ca",
+      "name": "SVARTTJERN"
+    },
+    {
+      "id": "af-7e12ac03b016f5bf2166",
+      "name": "SVENTEVITH"
+    },
+    {
+      "id": "af-f1bb4f93a55eadb3d25e",
+      "name": "THE PHOTONICS"
+    },
+    {
+      "id": "af-20ae8519ee0ad1abf48f",
+      "name": "TWIN TEMPLE"
+    },
+    {
+      "id": "af-01cf073866fcdb3f58d8",
+      "name": "UNPEOPLE"
+    },
+    {
+      "id": "af-ab926e051fb744c5996db63fb6848a80",
+      "name": "WIND ROSE"
+    },
+    {
+      "id": "af-90ea5ebcffccd2dfc575",
+      "name": "WYATT E."
+    }
+  ]
+}

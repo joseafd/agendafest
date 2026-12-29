@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Recuperación de fotos y controles de entrada · 29 de diciembre de 2026
+
+En develop, [revisión por ID con fuentes y pendientes](REVISION_FOTOS_20261229.json). Se añadieron 200 imágenes (163 Hellfest, 22 Roadburn, 10 Spotify con referencia de Wacken y 5 Bandcamp) y se sustituyeron las cinco imágenes gráficas. El inventario pasa de 498 a 698 fichas con referencia, 67 pendientes y una ausencia protegida. Sin URL compartidas ni portadas identificadas por el prefijo de Spotify. Solo cambió imageUrl, sin copiar imágenes, modificar Excel ni acreditar identidades. La foto promocional de Masters of Ceremony es de 2019.
+
+De los 219 casos iniciales, 214 títulos públicos concuerdan tras normalizar, cuatro presentan variantes y Avancarga quedó sin título verificable. La consulta guardada asocia la misma imagen a 40 cuentas y otra imagen a seis. Faltó comparación de imagen para 173. La API en directo no estuvo disponible por DNS. El inventario sigue avisando de 224 referencias sin ID verificado en el directorio (214 anteriores y 10 nuevas con evidencia externa). Revisar primero las seis diferencias. No acreditar por título ni por coincidencia de fotografía.
+
+Studio filtra portadas de Spotify, enlaces de seguimiento y cuentas compartidas en las propuestas. Contrasta nombres y alias de Spotify y conserva la foto independiente del festival ante un conflicto. Verificación local de 63 pruebas de Studio, 52 de interfaz y 5 de compilación. Comprobar la verificación integral de develop antes de promover. Sin publicación.
+
 ### Directorio, imágenes y carga de fichas · 29 de diciembre de 2026
 
 La PR #33 se publicó y verificó en agendafest.app con Gojira y Damned. El siguiente bloque queda en develop. Hay 766 identidades y 762 biografías tras retirar el registro vacío de VERY SPECIAL GUEST. El anuncio permanece en el cartel, fuera de la biblioteca, los recuentos de bandas y la revisión de identidades. Studio rechaza crear o vincular esa ficha y detiene la importación de horarios con un nombre provisional para que se revise antes de escribir en Excel.

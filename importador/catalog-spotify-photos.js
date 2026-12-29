@@ -1,6 +1,7 @@
 // Spotify proposals remain separate from the published catalog; a name alone
 // never establishes identity. An official website account can corroborate it.
 const { getSpotifyArtistById } = require('./spotify');
+const { spotifyCover, sharedAccounts, validLink } = require('./artist-quality');
 const identity = require('../src/data/artistIdentity.mjs');
 
 // Search equivalence only: never use this key to merge directory identities.
@@ -8,6 +9,7 @@ const spotifySearchKey = name => String(name ?? '').normalize('NFKD').toLowerCas
 const alternativeQuery = name => name.normalize('NFKD').replace(/\p{M}/gu, '').replace(/['’‘]/g, '').replace(/\s+/g, ' ').trim();
 
 function safePhoto(value) {
+  if (spotifyCover(value)) return;
   try {
     const url = new URL(value);
     if (url.protocol === 'https:' && !url.username && !url.password && !url.port &&
@@ -16,7 +18,7 @@ function safePhoto(value) {
 }
 
 function existingPhoto(value) {
-  if (typeof value !== 'string' || value.length > 2000) return;
+  if (typeof value !== 'string' || value.length > 2000 || spotifyCover(value)) return;
   try {
     const url = new URL(value);
     if (url.protocol === 'https:' && !url.username && !url.password && !url.port) return url.href;
@@ -57,6 +59,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   const proofFor = await createIntakeEvidence(edition, directory);
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
   const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
+  const shared = sharedAccounts(roster.map(row => ({ name: row.name,
+    profile: { ...row.officialSiteAccounts?.social, ...row.profile } })));
   const sourceIndex = new Map(), verified = new Map(), explicit = new Map(), websiteIds = new Map(), allOwners = new Map();
   const add = (map, key, value) => { if (key) map.set(key, [...(map.get(key) ?? []), value]); };
   for (const artist of directory) {
@@ -102,6 +106,10 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     }
     // Unverified legacy links and name-only matches never create an association.
     const id = verifiedId || officialId;
+    if (id && (allOwners.get(id) ?? []).some(owner => owner !== record &&
+        !aliases(owner).includes(normalizeArtistName(artist.name)))) {
+      finish('identity-conflict'); continue;
+    }
     const directoryPhoto = existingPhoto(fields.imageUrl);
     const sourcePhoto = [artist.profile?.imageUrl, artist.profile?.thumbnailUrl].map(existingPhoto).find(photo => photo && (!safePhoto(photo) || officialId));
     // A manually saved appearance is not a new nominal candidate. Keep its saved
@@ -136,7 +144,12 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     }
     const found = cache.get(id);
     if (found.failed) finish('unavailable', backup);
-    else if (found.conflict || (artist.userSpotify && spotifySearchKey(found.name) !== spotifySearchKey(artist.name))) finish('identity-conflict', backup);
+    else if (found.conflict || ((artist.userSpotify || found.name) &&
+      ![artist.name, ...(artist.spotifyAliases ?? []), record?.name, record?.fields?.displayName,
+        ...(record?.sources ?? []).map(s => s.name)].filter(Boolean)
+        .some(name => spotifySearchKey(found.name) === spotifySearchKey(name)))) {
+      finish('identity-conflict', safePhoto(fallbackPhoto) ? {} : backup);
+    }
     else if (!found.photos) finish('no-photo', { ...backup, profileName:found.name, genres:found.genres, spotifyUrl:'https://open.spotify.com/artist/'+id });
     else finish('spotify', { ...backup, profileName:found.name, preferredPhoto: found.photos.imageUrl, ...found.photos, ...(found.genres?.length && { genres: found.genres }) });
   }
@@ -157,7 +170,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         requests++;
         try {
           let candidates = await search(result.name);
-          const eligible = candidate => /^[A-Za-z0-9]{22}$/.test(candidate?.id) && (aliasNames.some(name=>spotifySearchKey(candidate.name)===spotifySearchKey(name)) || (website?.ids.length===1 && website.ids.includes(candidate.id)));
+          const eligible = candidate => /^[A-Za-z0-9]{22}$/.test(candidate?.id) &&
+            aliasNames.some(name => spotifySearchKey(candidate.name) === spotifySearchKey(name));
           const alternate = alternativeQuery(result.name);
           if (!candidates.some(eligible) && alternate !== result.name) {
             if (requests >= limit || Date.now() >= deadline) { result.searchState = 'deferred'; continue; }
@@ -183,9 +197,18 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
       const { canonicalSocial } = require('./artist-identity-review');
       const officialSocial = { ...website?.social, ...Object.fromEntries(Object.entries(appearance?.profile ?? {}).filter(([field])=>['instagramUrl','facebookUrl','tiktokUrl','xUrl','bandcampUrl'].includes(field))) };
       const socialMatches = new Map();
+      const { account } = require('./import-report');
+      for (const field of shared({ profile: officialSocial })) delete officialSocial[field];
+      for (const [field, value] of Object.entries(officialSocial)) {
+        const id = account(field, value);
+        if (!id || !validLink(value, field, spotifyArtistId) ||
+            directory.some(other => !aliases(other).includes(key) && account(field, other.fields?.[field]) === id))
+          delete officialSocial[field];
+      }
       const conflictingSource = Object.keys(website?.social ?? {}).some(field=>appearance?.profile?.[field] && canonicalSocial(field,appearance.profile[field])!==canonicalSocial(field,website.social[field]));
-      if(Object.keys(officialSocial).length && !conflictingSource) result.socialProfiles=officialSocial;
-      if (proven.length !== 1 && getPage && !conflictingSource && Object.keys(officialSocial).length) {
+      if (conflictingSource) { result.status = 'identity-conflict'; continue; }
+      if (Object.keys(officialSocial).length) result.socialProfiles = officialSocial;
+      if (proven.length !== 1 && getPage && Object.keys(officialSocial).length) {
         let compared=0;
         for (const candidate of candidates) {
           if (socialRequests>=12 || Date.now()>=deadline) break;
@@ -215,7 +238,6 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
         if (candidate.genres?.length) result.genres = candidate.genres;
         result.websiteEvidence = website?.url || result.url;
         if(socialMatches.has(candidate)) result.socialEvidence=socialMatches.get(candidate);
-        if(Object.keys(officialSocial).length && !conflictingSource) result.socialProfiles=officialSocial;
         if (candidate.hasPhoto) Object.assign(result, { preferredPhoto: candidate.imageUrl, imageUrl: candidate.imageUrl, thumbnailUrl: candidate.thumbnailUrl });
         continue;
       }
