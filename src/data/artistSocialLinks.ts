@@ -13,6 +13,11 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/annisokay"
   },
+  "crowded": {
+    "officialWebsite": "https://www.crowdedoficial.com/",
+    "tiktokUrl": "",
+    "xUrl": ""
+  },
   "sabaton": {
     "officialWebsite": "https://www.sabaton.net/",
     "tiktokUrl": "https://www.tiktok.com/@sabaton",
@@ -326,7 +331,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "trooper": {
     "officialWebsite": "https://trooper.ro/",
     "tiktokUrl": "",
-    "xUrl": "https://x.com/Trooper_Salute"
+    "xUrl": ""
   },
   "satyricon": {
     "officialWebsite": "https://www.satyricon.no/",
@@ -354,8 +359,8 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/amorphis"
   },
   "machukha": {
-    "officialWebsite": "",
-    "tiktokUrl": "https://www.tiktok.com/@machakaunique",
+    "officialWebsite": "https://www.machukha.com/",
+    "tiktokUrl": "",
     "xUrl": ""
   },
   "slowcrush": {
@@ -652,11 +657,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://4dziki.pl",
     "tiktokUrl": "",
     "xUrl": ""
-  },
-  "airos": {
-    "officialWebsite": "https://www.aerosmith.com/",
-    "tiktokUrl": "https://www.tiktok.com/@aerosmith",
-    "xUrl": "https://x.com/Aerosmith"
   },
   "siddharta": {
     "officialWebsite": "https://siddhartaoficial.com/",

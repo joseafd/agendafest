@@ -286,12 +286,17 @@ edicionData.forEach(edRow => {
     const artistId = String(act['Artista ID']).toLowerCase().trim();
     const dateStr = excelDateToYYYYMMDD(act['Fecha']);
     
-    if (!actsByDay[dateStr]) return;
+    if (act['Estado'] === 'Descartada') return;
+    if (!actsByDay[dateStr]) throw Error(edicionId + ': fecha fuera de la edición para ' + artistId);
+    if (![act.Inicio, act.Fin].every(t => Number.isFinite(t) && t >= 0 && Math.round(t * 1440) < 1440))
+      throw Error(edicionId + ': horario incompleto para ' + artistId);
     
     const stage = String(act['Escenario']).trim();
     const start = excelTimeToHHMM(act['Inicio']);
     const end = excelTimeToHHMM(act['Fin']);
     
+    if (timeToMinutesLocal(end) <= timeToMinutesLocal(start))
+      throw Error(edicionId + ': intervalo de actuación inválido para ' + artistId);
     const artistInfo = artistsMap[artistId];
     if (!artistInfo) {
       console.warn(`Warning: No bio found for Artista ID "${artistId}"`);
@@ -326,7 +331,7 @@ edicionData.forEach(edRow => {
     };
     
     actsByDay[dateStr].push({
-      ...(act['Estado'] === 'Descartada' ? { discarded: true } : {}),
+      ...(act['ID publicado'] ? { publishedId: String(act['ID publicado']).trim() } : {}),
       band: artistInfo.name,
       stage,
       start,
@@ -343,7 +348,7 @@ edicionData.forEach(edRow => {
     });
 
     let doors = "15:00"; // fallback
-    const first = dayActs.find(act => !act.discarded);
+    const first = dayActs[0];
     if (first) {
       const firstActStart = first.start;
       const [h, m] = firstActStart.split(':').map(Number);
@@ -510,13 +515,12 @@ Object.keys(rawAgendaFestData).forEach((edicionId) => {
     days: edition.days.map((day: any) => {
       return {
         ...day,
-        // Keep the original index in saved IDs when an erroneous row is withdrawn.
-        acts: day.acts.flatMap((act: any, index: number) => {
-          if (act.discarded) return [];
+        // A corrected date or running order must not invalidate an existing selection.
+        acts: day.acts.map((act: any, index: number) => {
           const startMin = timeToMinutes(act.start, startHour);
           const endMin = timeToMinutes(act.end, startHour);
           const duration = endMin - startMin;
-          const id = \`\${day.id}-\${act.stage.replace(/[^a-z0-9]/gi, '')}-\${act.band.toLowerCase().replace(/[^a-z0-9]/g, '')}-\${index}\`;
+          const id = act.publishedId || \`\${day.id}-\${act.stage.replace(/[^a-z0-9]/gi, '')}-\${act.band.toLowerCase().replace(/[^a-z0-9]/g, '')}-\${index}\`;
 
           return {
             id,

@@ -86,6 +86,11 @@ async function runExcelTests() {
         startTime: '15:00', endTime: '16:00'
       }]
     };
+    for (const fields of [{ startTime:'00:00', endTime:'00:00' }, { endTime:'25:00' }, { day:'2026-07-05' }, {day:'2026-02-31'}]) {
+      const bad = { ...proposal, lineup:[{ ...proposal.lineup[0], ...fields }] };
+      await assert.rejects(buildImportPreview(bad), /horario|Fecha/);
+      await assert.rejects(saveImportToExcel(bad, 'test', 'invalid'), /horario|Fecha/);
+    }
     const preview = await buildImportPreview(proposal);
     assert.ok(preview.previewHash, 'La comparación debe quedar vinculada al Excel y la propuesta');
     const artist = preview.artists.find(item => item.artistId === 'annisokay');

@@ -396,17 +396,13 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Airos es una banda de metal emergente en España que busca establecer su lugar en el panorama musical a través de una propuesta que integra energía y elementos técnicos del metal moderno. Con una base instrumental sólida, el grupo se enfoca en la creación de temas que permitan la expresión creativa y una conexión directa con su audiencia. Aunque se encuentran en etapas de crecimiento y consolidación, la banda trabaja en la búsqueda de una identidad sonora clara, participando en la escena local y preparándose para expandir su alcance con composiciones enfocadas en el futuro del metal español.",
+        "description": "AiroS es una banda de heavy metal clásico de Los Boliches, en Fuengirola. Abrió la primera jornada de Sun & Thunder en agosto de 2026.",
         "country": "España",
-        "genre": "Metal",
+        "genre": "Heavy metal",
         "imageUrl": "https://i.scdn.co/image/ab67616d0000b273577423cdfda786f123916edd",
-        "officialWebsite": "https://www.aerosmith.com/",
         "spotifyUrl": "https://open.spotify.com/artist/4JmrIBVyBA1LRI6gzB3AiF",
         "youtubeUrl": "https://www.youtube.com/watch?v=coYbOnURI9Y",
-        "instagramUrl": "https://www.instagram.com/aerosmith/",
-        "facebookUrl": "https://www.facebook.com/airosband",
-        "tiktokUrl": "https://www.tiktok.com/@aerosmith",
-        "xUrl": "https://x.com/Aerosmith"
+        "facebookUrl": "https://www.facebook.com/airosband"
       },
       "locked": []
     },
@@ -987,17 +983,16 @@
       "id": "af-06c69040c84b69fd1de7",
       "name": "ARSON TIDES",
       "scheduled": [
-        "[\"legacy\",\"138GsDz0pX5leXnKi7ay7G\",\"arson tides\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-02-DesertStage-arsontides-0\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Grupo de metalcore progresivo de Vigo. Su primer EP, Child of the Tide, combina pasajes melódicos con la contundencia del metal moderno.",
         "country": "España",
         "genre": "Metalcore",
-        "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517408e3b7d4e3bb04423a5ed2cd",
-        "spotifyUrl": "https://open.spotify.com/artist/138GsDz0pX5leXnKi7ay7G",
+        "spotifyUrl": "https://open.spotify.com/artist/2GAcEBx935DtTsJc2q7z0S",
         "youtubeUrl": "https://www.youtube.com/watch?v=x8Ku8xs3LJA&list=RDEMx9F7gSD6CPp5z3JPCDu3FA&start_radio=1",
-        "instagramUrl": "https://www.instagram.com/tides._/"
+        "instagramUrl": "https://www.instagram.com/arsontides/"
       },
       "locked": []
     },
@@ -2789,7 +2784,7 @@
       "id": "af-a111865d164d5c3e4046",
       "name": "CONVERGE",
       "scheduled": [
-        "[\"legacy\",\"7kHzfxMLtVHHb523s43rY1\",\"converge\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-04-ChaosStage-converge-19\"]"
       ],
       "sources": [
         {
@@ -3055,18 +3050,17 @@
       "id": "af-04cc25c4136ee295580d",
       "name": "CROWDED",
       "scheduled": [
-        "[\"legacy\",\"7ohlPA8dRBtCf92zaZCaaB\",\"crowded\"]"
+        "[\"act\",\"resurrection-fest-2026\",\"2026-07-01-ChaosStage-crowded-1\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Crowded es una banda española de metal alternativo y grunge. Formada por músicos con una amplia experiencia, su sonido se caracteriza por guitarras potentes con mucha distorsión, ritmos densos y voces melódicas y expresivas influenciadas por el rock de los 90.",
+        "description": "Crowded es una banda de metal de A Coruña. Entre sus trabajos figuran los EP Underdogs y Kindred Spirits.",
         "country": "España",
         "genre": "Metal alternativo",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517444cb4815148bd49c0a600b89",
-        "spotifyUrl": "https://open.spotify.com/artist/7ohlPA8dRBtCf92zaZCaaB",
+        "spotifyUrl": "https://open.spotify.com/artist/29SpS8ITZeNeV1DgOk4gYe",
         "youtubeUrl": "https://www.youtube.com/watch?v=5LrDrFgDyl4",
-        "instagramUrl": "https://www.instagram.com/crowdedhousehq/",
-        "facebookUrl": "https://www.facebook.com/crowdedhouse"
+        "instagramUrl": "https://www.instagram.com/crowded_coruna/",
+        "officialWebsite": "https://www.crowdedoficial.com/"
       },
       "locked": []
     },
@@ -3208,15 +3202,15 @@
       "id": "af-642c9c17741bdcf971af",
       "name": "Dakidarria",
       "scheduled": [
-        "[\"legacy\",\"1kV3YKCDm2VjMKABjQQDQn\",\"dakidarria\"]"
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-24-Vendaval-dakidarria-2\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Dakidarria es un grupo gallego de folk-rock fundado en 1993 en Lugo. Fusionan el rock con la música tradicional gallega, incorporando gaita y zanfona, creando un sonido único que les ha llevado a ser una de las bandas más reconocidas de la escena gallega.",
+        "description": "Dakidarría es una banda gallega que mezcla ska, punk rock y reggae. Entre sus discos figuran Fragasaurus Rex y El futuro nunca existió.",
         "country": "España",
-        "genre": "Folk rock",
+        "genre": "Ska punk",
         "officialWebsite": "https://dakidarria.gal/",
-        "spotifyUrl": "https://open.spotify.com/artist/1kV3YKCDm2VjMKABjQQDQn",
+        "spotifyUrl": "https://open.spotify.com/artist/2t4UlDofSDxweW751EVw9d",
         "youtubeUrl": "https://www.youtube.com/watch?v=rCqFqCZwKnQ",
         "instagramUrl": "https://www.instagram.com/dakidarria/",
         "facebookUrl": "https://www.facebook.com/Dakidarria",
@@ -3983,16 +3977,14 @@
       "id": "af-806c893e6f8809d42150",
       "name": "DJ Tralla",
       "scheduled": [
-        "[\"legacy\",\"5rChNZRJnV2MciNb9U6HyH\",\"dj tralla\"]"
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-24-Vendaval-djtralla-5\"]",
+        "[\"act\",\"vendaval-fest-2026\",\"2026-07-25-Vendaval-djtralla-6\"]"
       ],
       "sources": [],
       "fields": {
         "description": "DJ Tralla es un artista versátil que se mueve en el ámbito de la música festiva y los ritmos urbanos. Con una trayectoria enfocada en dinamizar festivales y eventos, sus sesiones se caracterizan por una selección musical que mezcla diversos estilos para lograr el máximo impacto en el público. Su capacidad para conectar con la audiencia mediante una energía constante lo ha llevado a formar parte de numerosos carteles de festivales de rock y música alternativa en España, donde su presencia asegura un ambiente de celebración continua durante toda la actuación.",
         "country": "España",
-        "genre": "Electrónica",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb8406c890d80515a1f8ee7702",
-        "spotifyUrl": "https://open.spotify.com/artist/5rChNZRJnV2MciNb9U6HyH",
-        "youtubeUrl": "https://www.youtube.com/watch?v=Fi2YI5aeMv8"
+        "genre": "Electrónica"
       },
       "locked": []
     },
@@ -4398,16 +4390,15 @@
       "id": "af-ed282c79b4d234c56174",
       "name": "ELDER",
       "scheduled": [
-        "[\"legacy\",\"0w8jfjckFjwtKLRkX9NT2K\",\"elder\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-28-AdrianRuginaStage-elder-1\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Elder es una banda estadounidense que ha evolucionado desde sus raíces en el stoner rock hacia un sonido altamente complejo y melódico de rock progresivo. Sus composiciones largas, llenas de capas atmosféricas y cambios dinámicos, han sido aclamadas por la crítica por su originalidad y profundidad emocional. Cada álbum representa un nuevo viaje sonoro, donde la banda explora fronteras entre la pesadez y la introspección. Con un talento técnico notable, se han ganado un lugar destacado en el circuito de festivales de rock y metal, siendo admirados por quienes buscan composiciones arriesgadas y memorables.",
         "country": "Estados Unidos",
         "genre": "Progresivo stoner rock",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5eba6d6495208b7981f1f6a2e96",
         "officialWebsite": "https://beholdtheelder.com/",
-        "spotifyUrl": "https://open.spotify.com/artist/0w8jfjckFjwtKLRkX9NT2K",
+        "spotifyUrl": "https://open.spotify.com/artist/1687IqXRdWmbRshgn194tT",
         "youtubeUrl": "https://www.youtube.com/watch?v=5V_mS62f9_s",
         "instagramUrl": "https://www.instagram.com/elderband/",
         "facebookUrl": "https://www.facebook.com/elderofficial",
@@ -4897,15 +4888,13 @@
       "id": "af-a2e7ef7a5922ab2f606e",
       "name": "EVO",
       "scheduled": [
-        "[\"legacy\",\"3n3jrBZETHY0ONCdKzbYeY\",\"evo\"]"
+        "[\"act\",\"leyendas-del-rock-2026\",\"2026-08-06-NewRock-evo-9\"]"
       ],
       "sources": [],
       "fields": {
         "description": "EVO es una banda de heavy metal originaria de España.",
         "country": "España",
         "genre": "Heavy metal",
-        "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d5d8417f6ba6e61e4444304b",
-        "spotifyUrl": "https://open.spotify.com/artist/3n3jrBZETHY0ONCdKzbYeY",
         "youtubeUrl": "https://www.youtube.com/watch?v=IMqsA0G2uoI",
         "instagramUrl": "https://www.instagram.com/evoband/"
       },
@@ -5665,7 +5654,7 @@
       "id": "af-c2a083e806d10733305d",
       "name": "GRAVE",
       "scheduled": [
-        "[\"legacy\",\"4tLl5v2G90scM0pW6hvPU5\",\"grave\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-28-AndreiCalmucStage-grave-16\"]"
       ],
       "sources": [],
       "fields": {
@@ -5674,7 +5663,7 @@
         "genre": "Death metal",
         "logoUrl": "https://www.grave.se/wp-content/uploads/2020/02/Grave_Logo_White.png",
         "officialWebsite": "https://www.grave.se/",
-        "spotifyUrl": "https://open.spotify.com/artist/4tLl5v2G90scM0pW6hvPU5",
+        "spotifyUrl": "https://open.spotify.com/artist/28imYdYhi5ieRXvgYwiIdi",
         "youtubeUrl": "https://www.youtube.com/watch?v=_nzVxcC07lk",
         "instagramUrl": "https://www.instagram.com/graveofficial/",
         "facebookUrl": "https://www.facebook.com/GraveOfficial"
@@ -8284,19 +8273,18 @@
       "id": "af-bae75ed7e322be9dfb3d",
       "name": "MACHUKHA",
       "scheduled": [
-        "[\"legacy\",\"4rjc9hgUiWB2XppHcUoirz\",\"machukha\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-30-AndreiCalmucStage-machukha-1\"]"
       ],
       "sources": [],
       "fields": {
-        "description": "Machukha es una banda de hardcore ucraniano que utiliza su música como un vehículo para la expresión política y social. Su sonido se caracteriza por ser directo, feroz y honesto, representando la cruda realidad de su entorno. A través de sus canciones, transmiten mensajes de resistencia y resiliencia, consolidándose como una parte importante de la escena hardcore europea. Con un enfoque minimalista pero increíblemente intenso, logran una conexión visceral con su público, especialmente en sus actuaciones en directo, donde la pasión y la rabia contenida se transforman en una experiencia liberadora para todos sus seguidores del género.",
-        "country": "Ucrania",
+        "description": "Machukha es una banda afincada en Berlín. Su vocalista, Natalya, canta en ucraniano. Entre sus temas se encuentran «Severing» y «Trymatys’».",
+        "country": "Alemania",
         "genre": "Hardcore",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebd32c37833480e991bc5adf77",
-        "spotifyUrl": "https://open.spotify.com/artist/4rjc9hgUiWB2XppHcUoirz",
+        "spotifyUrl": "https://open.spotify.com/artist/14kfYYo03xytOW74JC9jgO",
         "youtubeUrl": "https://www.youtube.com/channel/UC-K-7Lp7E78-q7L-LzWqVjg",
         "instagramUrl": "https://www.instagram.com/machukha_hc/",
         "facebookUrl": "https://www.facebook.com/machukha",
-        "tiktokUrl": "https://www.tiktok.com/@machakaunique"
+        "officialWebsite": "https://www.machukha.com/"
       },
       "locked": []
     },
@@ -9344,9 +9332,9 @@
       ],
       "sources": [],
       "fields": {
-        "description": "Nefarious es una formación española dedicada al death metal, caracterizada por un sonido técnico, oscuro y agresivo. Su propuesta se centra en la precisión instrumental y en la creación de una atmósfera opresiva que define las convenciones del metal extremo. La banda trabaja constantemente en el desarrollo de estructuras musicales complejas, buscando ofrecer una experiencia auditiva intensa que satisfaga a los seguidores más exigentes del género. Como parte del panorama underground español, mantienen una dedicación constante a la producción discográfica y a la búsqueda de espacios para presentar su música en vivo con toda la fuerza característica del death metal.",
-        "country": "España",
-        "genre": "Death metal",
+        "description": "Nefarious es una banda estadounidense de thrash metal con músicos que han pasado por Exodus, Heathen y Death Angel. Abrió la última jornada de Sun & Thunder en 2026.",
+        "country": "Estados Unidos",
+        "genre": "Thrash metal",
         "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734e25e47ca30055c4772ae0e2",
         "spotifyUrl": "https://open.spotify.com/artist/3otScukor0reR9n4l6ZYwO",
         "youtubeUrl": "https://www.youtube.com/watch?v=txwrLGAL7Sg",
@@ -11192,15 +11180,12 @@
       "id": "af-fd8158eaae689aa9798c",
       "name": "SESIÓN DJ",
       "scheduled": [
-        "[\"legacy\",\"3bxfcfxKQ7rbS93s7jZhiw\",\"sesión dj\"]"
+        "[\"act\",\"sun-thunder-fest-2026\",\"2026-08-29-SunStage-sesindj-5\"]"
       ],
       "sources": [],
       "fields": {
         "description": "Una Sesión DJ es una actuación en vivo donde un disc jockey selecciona y mezcla diversas pistas musicales para crear un flujo continuo de sonido diseñado para el entretenimiento y el baile. En el contexto de un festival de metal, estas sesiones suelen enfocarse en temas clásicos del rock y el heavy metal, o en géneros relacionados como la electrónica industrial, buscando mantener la energía del público entre las actuaciones de las bandas principales. Es un elemento dinámico que complementa la experiencia del festival, aportando versatilidad sonora y permitiendo disfrutar de una amplia variedad de éxitos musicales.",
-        "genre": "Electrónica",
-        "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebe4d3560f0a302a31fc5cdaf2",
-        "spotifyUrl": "https://open.spotify.com/artist/3bxfcfxKQ7rbS93s7jZhiw",
-        "youtubeUrl": "https://www.youtube.com/watch?v=4QpeXNLhFKk"
+        "genre": "Electrónica"
       },
       "locked": []
     },
@@ -13225,7 +13210,7 @@
       "id": "af-0cd7030ebdef7c00cc11",
       "name": "TROOPER",
       "scheduled": [
-        "[\"legacy\",\"7mPU5YS06Msig34yoAHBHL\",\"trooper\"]"
+        "[\"act\",\"rockstadt-extreme-fest-2026\",\"2026-07-30-AdrianRuginaStage-trooper-9\"]"
       ],
       "sources": [],
       "fields": {
@@ -13234,11 +13219,10 @@
         "genre": "Heavy metal",
         "imageUrl": "https://trooper.ro/images/band-photo.jpg",
         "officialWebsite": "https://trooper.ro/",
-        "spotifyUrl": "https://open.spotify.com/artist/7mPU5YS06Msig34yoAHBHL",
+        "spotifyUrl": "https://open.spotify.com/artist/3nQoVVNwutGfczOpMK7HTd",
         "youtubeUrl": "https://www.youtube.com/watch?v=Zt6aDMsT1r0",
         "instagramUrl": "https://www.instagram.com/trooper.romania/",
-        "facebookUrl": "https://www.facebook.com/TrooperRomania",
-        "xUrl": "https://x.com/Trooper_Salute"
+        "facebookUrl": "https://www.facebook.com/TrooperRomania"
       },
       "locked": []
     },
