@@ -9,6 +9,13 @@ function showIntakeMode(selected) {
 }
 for (const mode of intakeModes) mode.addEventListener('click', () => showIntakeMode(mode.id));
 
+const spotifyErrors = {
+  auth_error: 'Autenticación rechazada (401)',
+  forbidden: 'Acceso denegado (403)',
+  rate_limited: 'Límite de consultas (429)',
+  dns_error: 'Fallo de DNS',
+  api_error: 'Servicio no disponible'
+};
 const catalogForm = document.getElementById('catalogForm');
 if (catalogForm) {
   const url = document.getElementById('catalogUrl');
@@ -554,11 +561,11 @@ if (catalogForm) {
       if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
       else if (spotifyPhotoReview) {
         const { total, counts, searchCounts = {} } = spotifyPhotoReview;
-        if (spotifyPhotoReview.notConfigured) status.textContent += ' Spotify no está configurado.';
+        if (spotifyPhotoReview.notConfigured) status.textContent += ' Alta sin API de Spotify.';
         const coverage = spotifyPhotoReview.coverage;
         if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} con foto alternativa · ${coverage.accreditedNew} nuevas por ID acreditado · ${coverage.candidateNew} candidatas únicas · ${coverage.counts.ambiguous} ambiguas · ${coverage.counts.missing} sin foto acreditada.`;
         appendText(intakeFields, `Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`);
-        if (spotifyPhotoReview.stopped) status.textContent += ' Spotify ha interrumpido la consulta; los resultados válidos se conservan temporalmente.';
+        if (spotifyPhotoReview.stopped) status.textContent += ' Spotify · ' + (spotifyErrors[spotifyPhotoReview.failure] || spotifyErrors.api_error) + '. Puedes continuar con las demás fuentes.';
         appendText(intakeFields, `Fotos Spotify: ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`);
         appendText(intakeFields, `Búsqueda por nombre y variantes: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin perfil localizado, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes. Las candidatas no acreditan identidad.`);
         intakeReviewPanel.hidden = false;
@@ -765,8 +772,8 @@ async function loadStatus() {
       : `${data.aiProvider} (${data.modelConfig?.model || 'modelo configurado'})`;
     const spotifyBadge = document.getElementById('spotifyConfigStatus');
     const youtubeBadge = document.getElementById('youtubeConfigStatus');
-    spotifyBadge.textContent = data.spotifyConfigured ? 'Configurado' : 'No configurado';
-    spotifyBadge.className = `status-badge ${data.spotifyConfigured ? 'status-online' : 'status-warning'}`;
+    spotifyBadge.textContent = data.spotifyConfigured ? 'Credenciales presentes · acceso sin comprobar' : 'API inactiva · opcional';
+    spotifyBadge.className = 'status-badge';
     youtubeBadge.textContent = data.youtubeConfigured ? 'Configurada' : 'No configurada';
     youtubeBadge.className = `status-badge ${data.youtubeConfigured ? 'status-online' : 'status-warning'}`;
 
@@ -913,6 +920,7 @@ function renderMetadataSources(item, hasSocial) {
   else if (item.youtubeStatus === 'not_configured') sources.push('Vídeo: YouTube API no configurada');
   else if (item.youtubeStatus === 'not_found') sources.push('Vídeo: no encontrado');
   else if (item.youtubeStatus === 'api_error') sources.push('Vídeo: error temporal');
+  else if (item.youtubeStatus === 'pending') sources.push('Vídeo pendiente de acreditar el canal');
   if (hasSocial) sources.push(`RRSS: ${item.socialSource || 'verificada'}`);
   return sources.length
     ? `<span class="metadata-sources">${sources.map(escapeHtml).join(' · ')}</span>`
@@ -1060,10 +1068,6 @@ function renderReviewTable(result, resources = []) {
     const tr = document.createElement('tr');
     tr.style.borderBottom = '1px solid var(--border-color)';
     
-    // Highlight if Spotify ID is missing
-    if (!item.spotifyId) {
-      tr.style.backgroundColor = 'rgba(245, 158, 11, 0.05)';
-    }
 
     tr.dataset.index = String(index);
     const bioWordCount = String(item.bio || '').trim().split(/\s+/).filter(Boolean).length;
@@ -1079,9 +1083,10 @@ function renderReviewTable(result, resources = []) {
     const spotifyStates = {
       found: ['Encontrado', '#10b981'],
       not_found: ['No encontrado', '#eab308'],
-      not_configured: ['No configurado', '#9ca3af'],
-      auth_error: ['Credenciales inválidas', '#ef4444'],
-      api_error: ['Error temporal', '#ef4444']
+      verified: ['Acreditado en el directorio', '#10b981'],
+      not_configured: ['API inactiva · opcional', '#9ca3af'],
+      deferred: ['Consulta omitida', '#9ca3af'],
+      ...Object.fromEntries(Object.entries(spotifyErrors).map(([code, label]) => [code, [label, '#eab308']]))
     };
     const spotifyState = spotifyStates[item.spotifyStatus] || [item.spotifyId ? 'Encontrado' : 'Sin comprobar', '#9ca3af'];
     tr.innerHTML = `
@@ -1290,8 +1295,6 @@ function validateReviewRows() {
     if (issues.length) {
       invalidRows++;
       row.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
-    } else if (!value('spotifyId')) {
-      row.style.backgroundColor = 'rgba(245, 158, 11, 0.05)';
     } else {
       row.style.backgroundColor = '';
     }

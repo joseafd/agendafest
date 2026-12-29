@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Studio sin la API de Spotify · 29 de diciembre de 2026
+
+[Operación, dependencias y alternativas](STUDIO_SIN_SPOTIFY.md). El importador admite desactivar Spotify y continuar ante fallos sin inventar perfiles ni repetir el error para cada banda. En una copia de Karmøygeddon 2027, dos cargas desde el borrador conservaron 41 actuaciones, las imágenes y 39 perfiles. La segunda no propuso cambios. Sin modificaciones del catálogo real ni de las credenciales. La consulta real falló en DNS y el panel requiere sesión. Pendiente comprobar la modalidad de la aplicación y el acceso efectivo. No se han implantado nuevas fuentes.
+
 ### Segunda revisión de imágenes · 29 de diciembre de 2026
 
 La [PR #34](https://github.com/joseafd/agendafest/pull/34) se fusionó en main (1bfdae6) tras superar Verificar AgendaFest. El [despliegue](https://github.com/joseafd/agendafest/actions/runs/52568169205) pasó la auditoría de dependencias y la verificación integral. En agendafest.app, tras recargar, se comprobó el nuevo índice y la carga de las fotos y biografías de Leprous y Keepers en Resurrection Fest EG 2027. Pendiente distinguir el estado de carga de una biografía ausente. En ambas fichas se mostró brevemente «Biografía aún no disponible» antes de recibir el texto.

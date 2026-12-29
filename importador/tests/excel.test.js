@@ -91,6 +91,11 @@ async function runExcelTests() {
       await assert.rejects(buildImportPreview(bad), /horario|Fecha/);
       await assert.rejects(saveImportToExcel(bad, 'test', 'invalid'), /horario|Fecha/);
     }
+    const photos = ['not_configured','forbidden','found'].map(spotifyStatus =>
+      ({artistName:'ANNISOKAY', spotifyStatus, imageUrl:'https://festival.example/new.jpg'}));
+    photos.push({...photos[0], artistName:'New Artist'});
+    await require('../excel').protectExistingPhotos(photos);
+    assert.deepEqual(photos.map(row=>Boolean(row.imageUrl)),[false,false,true,true]);
     const preview = await buildImportPreview(proposal);
     assert.ok(preview.previewHash, 'La comparación debe quedar vinculada al Excel y la propuesta');
     const artist = preview.artists.find(item => item.artistId === 'annisokay');
@@ -117,6 +122,9 @@ async function runExcelTests() {
       if (rn > 1 && row.getCell(verifyHeaders.indexOf('Artista ID')).value === 'annisokay') existing = row;
     });
     assert.strictEqual(existing.getCell(verifyHeaders.indexOf('Spotify Artist ID')).value, '7lAi1Cv19DsukgGjbZQxFg');
+    assert.strictEqual(existing.getCell(verifyHeaders.indexOf('Spotify')).value, 'https://open.spotify.com/artist/7lAi1Cv19DsukgGjbZQxFg');
+    assert.ok(!verify.getWorksheet('Trazabilidad Campos').getSheetValues().some(r =>
+      r?.[2] === 'IMP-preview-preserve' && r[5] === 'Spotify Artist ID'), 'No registrar un borrado ficticio');
     assert.strictEqual(existing.getCell(verifyHeaders.indexOf('Revisado')).value, true, 'No debe degradar la revisión manual');
   });
 

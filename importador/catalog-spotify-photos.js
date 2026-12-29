@@ -1,6 +1,6 @@
 // Spotify proposals remain separate from the published catalog; a name alone
 // never establishes identity. An official website account can corroborate it.
-const { getSpotifyArtistById } = require('./spotify');
+const { getSpotifyArtistById, spotifyFailure } = require('./spotify');
 const { spotifyCover, sharedAccounts, validLink } = require('./artist-quality');
 const identity = require('../src/data/artistIdentity.mjs');
 
@@ -77,6 +77,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   const websites = new Map(), rosterByKey = new Map();
   const results = [], deadline = Date.now() + deadlineMs;
   let requests = 0, reused = 0, stopped = false, socialRequests = 0;
+  let failure;
   for (const artist of roster) {
     const url = artist.url ?? edition.posterLineup?.source;
     const item = { name: artist.name, url, ...(artist.userSpotify && { suppliedAccount: true, instagramUrl: artist.profile?.instagramUrl }) };
@@ -137,7 +138,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
           genres: Array.isArray(response.genres) ? response.genres.filter(g => typeof g === 'string').slice(0, 3) : [] } : { conflict: true });
       } catch (error) {
         // Avoid repeated calls when authentication, network or rate limits fail.
-        if (error.status !== 404) stopped = true;
+        if (error.status !== 404) { stopped = true; failure = spotifyFailure(error); }
         else cache.set(id, { failed: true });
         finish('unavailable', backup); continue;
       }
@@ -189,7 +190,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
                 ...(Array.isArray(candidate.genres) && candidate.genres.length && { genres: candidate.genres.filter(g => typeof g === 'string').slice(0, 3) }),
                 hasPhoto: !!photos, ...(photos && { thumbnailUrl: photos.thumbnailUrl, imageUrl: photos.imageUrl }) }];
             })).values()]);
-        } catch { result.searchState = 'unavailable'; stopped = true; continue; }
+        } catch (error) { result.searchState = 'unavailable'; stopped = true; failure = spotifyFailure(error); continue; }
       }
       const candidates = suggestions.get(key);
       let proven = candidates.filter(candidate => website?.ids.includes(spotifyArtistId(candidate.spotifyUrl)));
@@ -255,7 +256,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
   const searchCounts = {};
   for (const result of results) if (result.searchState) searchCounts[result.searchState] = (searchCounts[result.searchState] ?? 0) + 1;
   const coverage = photoCoverage(results);
-  return { total: roster.length, requests, reused, stopped, counts, searchCounts, results: coverage.rows, coverage: coverage.summary, ...(!enabled && { notConfigured: true }) };
+  return { total: roster.length, requests, reused, stopped, counts, searchCounts, results: coverage.rows, coverage: coverage.summary, ...(failure && { failure }), ...(!enabled && { notConfigured: true }) };
 }
 
 // Studio uses one bounded, in-memory review cache per edition. Unlike the

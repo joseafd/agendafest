@@ -31,7 +31,7 @@ const {report,transformations} = require('./import-report');
 const { findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
 const { incomingProfile } = require('./artist-metadata');
-const { saveImportToExcel, buildImportPreview } = require('./excel');
+const { saveImportToExcel, buildImportPreview, protectExistingPhotos } = require('./excel');
 const publish = require('./publish');
 const {
   MAX_RESOURCE_BYTES,
@@ -767,8 +767,12 @@ app.post('/api/import/process', requireAuth, async (req, res) => {
       transaction.logs.push(`[${new Date().toISOString()}] Metadatos artísticos investigados. Completando identificadores musicales...`);
 
       const rawArtists=structuredClone(lineupResult.lineup);
-      transaction.logs.push('Contrastando nombre, país, género y discografía de los candidatos de Spotify.');
-      transaction.checks=await spotifyIdentity.enrich(lineupResult.lineup,{enabled:isSpotifyConfigured()});
+      const enabled = isSpotifyConfigured();
+      transaction.logs.push(enabled ? 'Contrastando candidatos de Spotify.' : 'Importación sin API de Spotify. Se conservan las referencias acreditadas.');
+      transaction.checks=await spotifyIdentity.enrich(lineupResult.lineup,{enabled,
+        directory:readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists});
+      if (lineupResult.lineup.some(row=>['auth_error','forbidden','rate_limited','dns_error','api_error'].includes(row.spotifyStatus)))
+        transaction.logs.push('Se han detenido las consultas de Spotify para este lote. La importación continúa con las demás fuentes.');
 
       transaction.logs.push(`[${new Date().toISOString()}] Buscando vídeos y RRSS en fuentes abiertas verificables...`);
       lineupResult.lineup = await enrichArtistsWithOpenMetadata(lineupResult.lineup, {
@@ -777,6 +781,8 @@ app.post('/api/import/process', requireAuth, async (req, res) => {
       });
       lineupResult.lineup = lineupResult.lineup.map(row =>
         incomingProfile(normalizeSpanishArtistMetadata(row), row.artistName, message => transaction.logs.push(message)));
+      if (!previous && !partial.pending.length)
+        await protectExistingPhotos(lineupResult.lineup, message => transaction.logs.push(message));
       transaction.transformations.push(...transformations(rawArtists,lineupResult.lineup));
       if (previous || partial.pending.length) {
         if (previous) advances.restore(transaction,previous);

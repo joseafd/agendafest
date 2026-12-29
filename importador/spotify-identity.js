@@ -1,6 +1,6 @@
 const {artistSearchKey:key,spotifyArtistId} = require('../src/data/artistIdentity.mjs');
 const {artistCountries,genreLabels} = require('../src/data/artistTaxonomy.mjs');
-const {artistAlbums,findSpotifyArtistCandidates} = require('./spotify');
+const {artistAlbums,findSpotifyArtistCandidates,spotifyFailure} = require('./spotify');
 const {fetchMusicBrainzMetadata} = require('./open-metadata');
 
 const codes = value => artistCountries(value || '').map(c=>c.code).filter(Boolean);
@@ -27,7 +27,7 @@ function assess(source, candidate, proof=false) {
 }
 
 // Only use a unique MusicBrainz relation to this exact account. A market is not a country of origin.
-function reviewer({limit=12,deadlineMs=20000,lookup=id=>fetchMusicBrainzMetadata(id,undefined,true),albums=artistAlbums}={}) {
+function reviewer({limit=12,deadlineMs=20000,lookup=id=>fetchMusicBrainzMetadata(id,undefined,true),albums=artistAlbums,onFailure=()=>{}}={}) {
   const cache = new Map(), deadline=Date.now()+deadlineMs;
   let stopped=false;
   return async (source,candidate,proof=false) => {
@@ -42,7 +42,9 @@ function reviewer({limit=12,deadlineMs=20000,lookup=id=>fetchMusicBrainzMetadata
         } catch { /* leave unknown */ }
       }
       if (titles(source).length) {
-        try { evidence.albums=await albums(id); } catch (e) { stopped=e.status===429; }
+        try { evidence.albums=await albums(id); } catch (e) {
+          if (e.status !== 404) { stopped=true; onFailure(spotifyFailure(e)); }
+        }
       }
       cache.set(id,evidence);
     }
@@ -52,7 +54,8 @@ function reviewer({limit=12,deadlineMs=20000,lookup=id=>fetchMusicBrainzMetadata
 
 async function checkRoster(edition,photos,enabled) {
   const roster=edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
-  const review=reviewer({limit:enabled ? 12 : 0});
+  const review=reviewer({limit:enabled && !photos?.stopped ? 12 : 0,
+    onFailure:failure=>{photos.stopped=true; photos.failure=failure;}});
   for (const [i,row] of (photos?.results || []).entries()) {
     const source={...roster[i]?.profile,name:row.name};
     if (row.spotifyUrl) row.check=await review(source,{...row,name:row.profileName},true);
@@ -74,15 +77,32 @@ async function checkRoster(edition,photos,enabled) {
   return photos;
 }
 
-async function enrich(lineup,{enabled,search=findSpotifyArtistCandidates,review=reviewer()}={}) {
+async function enrich(lineup,{enabled,search=findSpotifyArtistCandidates,review,directory=[]}={}) {
   const checks=[];
-  let stopped=false;
+  let failure;
+  review ??= reviewer({onFailure:reason=>{failure=reason;}});
   for (const row of lineup) {
+    // Keep an existing verified association only with matching evidence.
+    // A name or an ID suggested by the extractor alone is never sufficient.
+    const id=row.spotifyId || spotifyArtistId(row.spotifyUrl);
+    const owners=id && directory.filter(a=>a.verifiedSpotify===id || spotifyArtistId(a.fields?.spotifyUrl)===id);
+    const owner=owners?.length===1 && owners[0];
+    if (owner && owner.verifiedSpotify===id && owner.fields?.spotifyUrl!==null &&
+        (!owner.fields?.spotifyUrl || spotifyArtistId(owner.fields.spotifyUrl)===id) &&
+        (!row.spotifyUrl || spotifyArtistId(row.spotifyUrl)===id) &&
+        (!row.artistId || row.artistId===owner.id) &&
+        [owner.name,...(owner.sources ?? []).map(s=>s.name)].includes(row.artistName)) {
+      Object.assign(row,{spotifyId:id,spotifyUrl:'https://open.spotify.com/artist/'+id,spotifyStatus:'verified'});
+      continue;
+    }
     delete row.spotifyUrl;
     delete row.spotifyGenres;
+    for (const field of ['imageUrl','thumbnailUrl']) {
+      if (/(^|\.)(scdn\.co|spotifycdn\.com)$/.test(URL.parse(row[field])?.hostname)) delete row[field];
+    }
     row.spotifyId='';
-    row.spotifyStatus=enabled?'pending':'not_configured';
-    if (!enabled || stopped) continue;
+    row.spotifyStatus=enabled?(failure?'deferred':'pending'):'not_configured';
+    if (!enabled || failure) continue;
     try {
       const candidates=(await search(row.artistName)).filter(c=>/^[a-zA-Z0-9]{22}$/.test(c.id) && key(c.name)===key(row.artistName));
       const matches=[];
@@ -90,17 +110,19 @@ async function enrich(lineup,{enabled,search=findSpotifyArtistCandidates,review=
         const spotifyUrl='https://open.spotify.com/artist/'+c.id;
         const check=await review(row,{name:c.name,genres:c.genres,spotifyUrl});
         checks.push(check);
+        if (failure) break;
         if (check.accepted) matches.push({c,check});
       }
-      if (matches.length===1 && candidates.length===1) {
+      if (failure) row.spotifyStatus=failure;
+      else if (matches.length===1 && candidates.length===1) {
         const {c,check}=matches[0];
         Object.assign(row,{spotifyId:c.id,spotifyUrl:check.spotifyUrl,spotifyStatus:'found'});
         const photos = require('./catalog-spotify-photos').selectPhotos(c, c.id);
         if (!row.imageUrl && photos) row.imageUrl = photos.imageUrl;
       } else for (const {check} of matches) Object.assign(check,{accepted:false,status:'Varios perfiles posibles'});
     } catch (e) {
-      row.spotifyStatus='api_error';
-      stopped=[401,403,429].includes(e.status);
+      if (e.status===404) row.spotifyStatus='not_found';
+      else row.spotifyStatus=failure=spotifyFailure(e);
     }
   }
   return checks;
