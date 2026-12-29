@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Fotos promocionales · 29 de diciembre de 2026
+
+Decisión 69 registrada. Para cubrir huecos se priorizará la foto promocional de la banda facilitada al festival y, en segundo lugar, la de la web oficial de la banda. Pendiente aplicar este orden en Studio al retomar el bloque de fotos. Sin cambios de código ni de catálogo en esta aclaración.
+
 ### Studio sin la API de Spotify · 29 de diciembre de 2026
 
 [Operación, dependencias y alternativas](STUDIO_SIN_SPOTIFY.md). El importador admite desactivar Spotify y continuar ante fallos sin inventar perfiles ni repetir el error para cada banda. En una copia de Karmøygeddon 2027, dos cargas desde el borrador conservaron 41 actuaciones, las imágenes y 39 perfiles. La segunda no propuso cambios. Sin modificaciones del catálogo real ni de las credenciales. La consulta real falló en DNS y el panel requiere sesión. Pendiente comprobar la modalidad de la aplicación y el acceso efectivo. No se han implantado nuevas fuentes.

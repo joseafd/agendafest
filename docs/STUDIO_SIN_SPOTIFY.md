@@ -16,6 +16,10 @@ En el entorno de Studio, `SPOTIFY_ENABLED=false` desactiva la integración sin b
 
 Consultar el [panel](https://developer.spotify.com/dashboard) con la cuenta propietaria y comprobar el [nivel de acceso](https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers). Personal requiere Premium del titular. Business requiere aprobación. Un fallo DNS precede a la autorización y no acredita una denegación. Ante un 403 revisar nivel y permisos del recurso. Ante un 429 esperar al plazo indicado por el proveedor. No registrar secretos ni tokens.
 
+## Prioridad acordada para las fotos de bandas
+
+Para cubrir huecos, primero la foto promocional distribuida al festival para el cartel y después el material promocional de la web oficial de la banda. Conservar los créditos y las condiciones de uso cuando se indiquen. La decisión 69 está pendiente de implementación. El flujo de revisión de Spotify aún puede preferir su imagen.
+
 ## Alternativas evaluadas
 
 | Fuente | Uso propuesto | Límites |

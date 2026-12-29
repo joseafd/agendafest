@@ -213,6 +213,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 68. **Invitados pendientes de anuncio** — *29 de diciembre de 2026.* «VERY SPECIAL GUEST» anuncia un invitado cuya identidad aún se desconoce. Conservar el aviso del festival sin crear ni contabilizar una banda ni permitir seguirla. Cuando el festival anuncie el nombre, aplicar las comprobaciones normales de identidad.
 
+69. **Fotografías promocionales de bandas** — *29 de diciembre de 2026.* Para cubrir una foto pendiente, priorizar la imagen promocional que la banda facilita al festival para anunciar su participación, identificada en la ficha oficial de esa banda o en el material de prensa del festival. Si falta o no es utilizable, buscar la foto promocional en la web oficial de la banda, preferentemente en prensa o descargas. Este orden sustituye la prioridad de Spotify para fotos de la decisión 52. Conservar imágenes válidas y bloqueos. Registrar procedencia y respetar los créditos y condiciones de difusión aplicables. Evitar confundir un cartel colectivo, un logo o una foto de otra banda con el retrato promocional.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
