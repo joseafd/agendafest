@@ -1,6 +1,6 @@
 // Studio only. A candidate is tied to an appearance, never to a name search.
+const identity = import('../src/data/artistIdentity.mjs');
 const { artistHeadingMatches } = require('./intake-official-sites');
-const { canonicalArtistSource, normalizeArtistName } = require('../src/data/artistIdentity.mjs');
 const { isPosterResponse } = require('./catalog-posters');
 const { load } = require('./html-reader');
 
@@ -18,7 +18,7 @@ function photoUrl(value, base) {
 
 const press = /^(?:press(?: kit| photos?| area| room)?|media kit|prensa|fotos? de prensa|descargas|downloads|epk)$/i;
 const promo = /\b(?:promo(?:tional)?|press|prensa|band photo|retrato|portrait)\b/i;
-function candidates($, page, name, pressPage = false) {
+function candidates($, page, name, normalizeArtistName, pressPage = false) {
   const found = [];
   $('img[src],img[data-src],a[href]').each((_, node) => {
     const el = $(node), alt = (el.attr('alt') || el.attr('title') || el.text()).trim();
@@ -50,6 +50,7 @@ function photoNetwork(download) {
 }
 
 async function promotionalPhotos(roster, {page,check,deadlineMs=30000,limit=120}) {
+  const { canonicalArtistSource, normalizeArtistName } = await identity;
   const until=Date.now()+deadlineMs, owners=new Map(), sites=new Map(), seen=new Map();
   const add=(map,key,name)=>{if(key) map.set(key,(map.get(key) || new Set()).add(name));};
   const entries=roster.map(a=>{
@@ -84,7 +85,7 @@ async function promotionalPhotos(roster, {page,check,deadlineMs=30000,limit=120}
     if(source && source!==site && sites.get(source)?.size===1) {
       const $=await read(page,source);
       if($ && await artistHeadingMatches($,a.name)) {
-        const photo=await choose(candidates($,source,a.name),'festival',source);
+        const photo=await choose(candidates($,source,a.name,normalizeArtistName),'festival',source);
         if(photo) return photo;
       }
     }
@@ -97,12 +98,12 @@ async function promotionalPhotos(roster, {page,check,deadlineMs=30000,limit=120}
       if(kit.origin===new URL(site).origin && !kit.username && !kit.password && kit.href!==site) {
         const $=await read(page,kit.href);
         if($) {
-          const photo=await choose(candidates($,kit.href,a.name,true),'band',kit.href);
+          const photo=await choose(candidates($,kit.href,a.name,normalizeArtistName,true),'band',kit.href);
           if(photo) return photo;
         }
       }
     }
-    return choose(candidates(home,site,a.name),'band',site);
+    return choose(candidates(home,site,a.name,normalizeArtistName),'band',site);
   }
   await Promise.all(Array.from({length:4},async()=>{
     while(cursor<entries.length && budget>0 && Date.now()<until) {
