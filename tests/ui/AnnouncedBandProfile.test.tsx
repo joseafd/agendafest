@@ -155,5 +155,5 @@ it('completa un campo vacío sin sobrescribir enlaces revisados ni mezclar ident
     spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012', bandcampUrl: 'https://another.bandcamp.com/',
   });
   expect(rejected?.spotifyUrl).toBe('https://open.spotify.com/artist/02nZLQtQ4vL5iHyp6atBrh');
-  expect(rejected?.bandcampUrl).toBeUndefined();
+  expect(rejected?.bandcampUrl).toBe('https://calvalouise.bandcamp.com/');
 });

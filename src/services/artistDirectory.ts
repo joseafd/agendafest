@@ -1,5 +1,5 @@
 import type { BandProfileData } from '../components/BandProfile';
-import { announcedArtistKey, normalizeArtistName, scheduledArtistKey, spotifyArtistId } from '../data/artistIdentity.mjs';
+import { announcedArtistKey, normalizeArtistName, isArtistPlaceholder, scheduledArtistKey, spotifyArtistId } from '../data/artistIdentity.mjs';
 import artistRedirects from '../data/artistRedirects.json';
 
 type ProfileFields = { [K in keyof BandProfileData]?: string | null };
@@ -11,9 +11,11 @@ export interface ArtistRecord {
   fields: ProfileFields;
   locked: (keyof ProfileFields)[];
   verifiedSpotify?: string;
+  biographyId?: string;
 }
 
 export function indexArtistDirectory(artists: ArtistRecord[], batchRedirects: Record<string, string> = {}) {
+  artists = artists.filter(artist => !isArtistPlaceholder(artist.name));
   const byId = new Map(artists.map(artist => [artist.id, artist]));
   const redirects: Record<string, string> = { ...artistRedirects, ...batchRedirects };
   const announced = new Map<string, ArtistRecord>();
@@ -81,6 +83,7 @@ function isSpotifyImage(value: string) {
 
 export function applyArtistProfile(fallback: BandProfileData, artist: ArtistRecord, isAnnounced = false): BandProfileData {
   const profile = { ...fallback };
+  if (artist.biographyId) profile.biographyId = artist.biographyId;
   for (const [field, value] of Object.entries(artist.fields)) {
     const key = field as keyof BandProfileData;
     // Legacy spreadsheet placeholders are not evidence and must not hide official links.

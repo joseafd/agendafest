@@ -27,7 +27,32 @@ function spotifyReviewPreview() {
   };
 }
 
+// Keep the curated JSON intact in Studio. In production, lists need the
+// identities and artwork, but biographies are only read in the detail view.
+function splitArtistProfiles(): import('vite').Plugin {
+  return {
+    name: 'artist-profile-details',
+    apply: 'build',
+    enforce: 'pre',
+    async load(id) {
+      const [file, query] = id.split('?');
+      if (!file.endsWith('/src/data/artistProfiles.json') || (query && query !== 'biographies')) return;
+      this.addWatchFile(file);
+      const directory = JSON.parse(await readFile(file, 'utf8'));
+      const biographies: Record<string, string> = {};
+      for (const artist of directory.artists) {
+        if (!artist.fields.description) continue;
+        biographies[artist.id] = artist.fields.description;
+        artist.biographyId = artist.id;
+        delete artist.fields.description;
+      }
+      if (query) return { code: 'export default ' + JSON.stringify(biographies), moduleType: 'js' };
+      return JSON.stringify(directory);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), spotifyReviewPreview()],
+  plugins: [react(), spotifyReviewPreview(), splitArtistProfiles()],
   base: './',
 })

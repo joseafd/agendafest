@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-29",
+  "notes": [
+    "Segunda revisión tras REVISION_FOTOS_20261229.json. Se modifica solo imageUrl por ID. Los enlaces se abrieron y se revisaron las imágenes y su recorte central 4:3. Las fotos de prensa y de conciertos pueden mostrar formaciones históricas o solo parte del grupo.",
+    "La API de Spotify siguió inaccesible por DNS. El contraste con la consulta guardada del 23 de diciembre no acredita identidades ni actualidad de las fotos. No se han descargado imágenes al repositorio ni comprobado licencias de republicación.",
+    "La biografía de Siddharta sitúa el origen en 2006. Su web documenta Octubre en 2001. Revisar la fecha por separado."
+  ],
+  "changes": [
+    {
+      "id": "af-dc119f54b0d3f99f1215",
+      "name": "AFTER SALEM",
+      "source": "https://aftersalem.com/",
+      "imageUrl": "https://aftersalem.com/assets/images/members/banda.jpg"
+    },
+    {
+      "id": "af-59d95b13dc19e7b0c87c",
+      "name": "ALL FOR METAL",
+      "source": "https://allformetal.com/",
+      "imageUrl": "https://allformetal.com/images/bandpix/ALLFORMETAL2026_V2.jpg"
+    },
+    {
+      "id": "af-2ef686ac1c2ba14796f8",
+      "name": "ASHES OF BILLY",
+      "source": "https://www.mynewsdesk.com/dk/vega/pressreleases/fremtidens-danske-rock-haab-spidder-lille-vega-3408290",
+      "imageUrl": "https://mnd-assets.mynewsdesk.com/image/upload/ar_16%3A9%2Cc_fill%2Cdpr_auto%2Cf_auto%2Cg_xy_center%2Cq_auto%3Agood%2Cw_746%2Cx_1059%2Cy_1238/65aibvqp62h3t6eua1blww"
+    },
+    {
+      "id": "af-b267e52279b05f3c3110",
+      "name": "AVANTASIA",
+      "source": "https://www.rockhard.de/stories/avantasia-ein-a-z-mit-sascha-paeth-und-tobias-sammet",
+      "imageUrl": "https://c02.purpledshub.com/uploads/sites/16/2025/02/149-Tobias-Sammet_by_Kevin-Nixon.jpg"
+    },
+    {
+      "id": "af-98484ab70f8084790419",
+      "name": "Azrael",
+      "source": "https://www.hellpress.com/noticias/azrael-bloodstain-zurbaran-rock-burgos/",
+      "imageUrl": "https://www.hellpress.com/wp-content/uploads/2024/06/azrael-2024-696x440.jpg"
+    },
+    {
+      "id": "af-7e2340fae4dc4fd29b2a1a071fe3aea2",
+      "name": "Bloodhunter",
+      "source": "https://globalmetalapocalypse.weebly.com/metal-news/spanish-melodic-death-metallers-bloodhunter-to-re-release-their-debut-self-titled-album-including-bonus-ep",
+      "imageUrl": "https://globalmetalapocalypse.weebly.com/uploads/7/3/0/7/7307465/517782380.jpg"
+    },
+    {
+      "id": "af-7cd9b22a094289118b63",
+      "name": "COLDRAIN",
+      "source": "https://contrapromotion.com/Artists/Coldrain/",
+      "imageUrl": "https://contraforce.contrapromotion.com/storage/logos/suvRW3lczRTdiJBa0noUlvCcpucGKHcO0wVHCFOT.jpg"
+    },
+    {
+      "id": "af-71592ac4a5a6b243ff73",
+      "name": "CONJURER",
+      "source": "https://www.kerrang.com/conjurer-new-album-unself-interview-brady-deeprose-dani-nightingale-single-hang-them-in-your-head",
+      "imageUrl": "https://images.kerrangcdn.com/images/Conjurer-August-2025-promo-header-credit-Matthieu-Gill.jpg?auto=compress&fit=max&w=3840"
+    },
+    {
+      "id": "af-a5e2f125878731ce3d4a",
+      "name": "CRISIX",
+      "source": "https://loudtv.net/interviews/interview-avec-le-groupe-crisix-pour-full-hd/",
+      "imageUrl": "https://www.loudtv.net/wp-content/uploads/2022/04/Crisix-band1-1024x1024.jpg"
+    },
+    {
+      "id": "af-642c9c17741bdcf971af",
+      "name": "Dakidarria",
+      "source": "https://www.lafactoriadelshow.com/dakidarria",
+      "imageUrl": "https://static.lafactoriadelshow.com/media/images/artistic-profile/gallery/83/bf/e6/k5dXC0P2avM3U7758S0sTdmOtJMwKhFvDv2xNWxE-thumbnail.webp"
+    },
+    {
+      "id": "af-86683cf0ed885e6cee75",
+      "name": "DAMNED",
+      "source": "https://www.electricbloomwebzine.com/2025/02/visual-kei-band-damned-drop-6-minute-metalcore-epic-suikyou-to-majiwaru-kyouhakuteki-kachikan.html",
+      "imageUrl": "https://i0.wp.com/www.electricbloomwebzine.com/wp-content/uploads/2025/02/DAMNED_Artist-Photo_2025-02.jpg?fit=1500%2C1000&ssl=1"
+    },
+    {
+      "id": "af-b94661c8c3ccd36825c7",
+      "name": "DANKO JONES",
+      "source": "https://www.seymourduncan.com/artists/danko-jones",
+      "imageUrl": "https://www.seymourduncan.com/wp-content/uploads/2024/12/20210322-Danko-Jones-by-Dustin-Rabin-2847-768x512.jpg"
+    },
+    {
+      "id": "af-905662def7e00b8583fd",
+      "name": "DARVAZA",
+      "source": "https://www.hellpress.com/noticias/darvaza-concierto-espana-obon-fest-2027-bilbao/",
+      "imageUrl": "https://www.hellpress.com/wp-content/uploads/2026/05/darvaza-barroselas-2026-696x464.jpeg"
+    },
+    {
+      "id": "af-7c32c2db4ceeecbcf049",
+      "name": "DEAD MEADOW",
+      "source": "https://www1.wdr.de/fernsehen/rockpalast/bands/freak-valley-2025-dead-meadow-100.html",
+      "imageUrl": "https://www1.wdr.de/fernsehen/rockpalast/bands/dead-meadow-backstage-freak-valley-2025-100~_v-HintergrundL.jpg"
+    },
+    {
+      "id": "af-71deaa33052c6481d315",
+      "name": "DEBLER",
+      "source": "https://metaltrip.com/debler-eternia-estrena-su-nuevo-single-eternia/",
+      "imageUrl": "https://metaltrip.com/wp-content/uploads/2022/05/debler-eternia.jpg"
+    },
+    {
+      "id": "af-66c26c4eb4d624e37f9e",
+      "name": "DEVASTATOR",
+      "source": "https://www.filthydogsofmetal.com/interviews/interview-with-devastator",
+      "imageUrl": "https://files.cdn-files-a.com/uploads/2189877/2000_5f2d2220ebcf8.jpg"
+    },
+    {
+      "id": "af-524f6a42f4b8798df20d",
+      "name": "EKYRIAN",
+      "source": "https://www.premiosrockvillamadrid.es/grupo/ekyrian-2/",
+      "imageUrl": "https://www.premiosrockvillamadrid.es/wp-content/uploads/2025/03/Ekyrian-2024-Lineup-scaled.jpg"
+    },
+    {
+      "id": "af-aefd294320807f3cf8c3",
+      "name": "EMNW",
+      "source": "https://www.sonymusic.co.jp/artist/EMNW/info/585184",
+      "imageUrl": "https://www.sonymusic.co.jp/adm_image/common/artist_image/77710000/77710853/artist_photo/70820.jpg"
+    },
+    {
+      "id": "af-c2cdbc9a2775487a32fc",
+      "name": "EMPTY SHELL CASING",
+      "source": "https://newnoisemagazine.com/news-empty-shell-casing-release-new-single-no-reason/",
+      "imageUrl": "https://newnoisemagazine.com/wp-content/uploads/2026/09/photo-credit_-DJ-Crystal-Meth.jpg"
+    },
+    {
+      "id": "af-cd82dd4e84978e12f099",
+      "name": "EVARISTO",
+      "source": "https://www.eldiario.es/euskadi/polla-records-suspende-donostia-investigan-incumplimientos-conciertos-vitoria_1_8619641.html",
+      "imageUrl": "https://static.eldiario.es/clip/504c73ad-1bc8-40c5-8438-79fdd16086d0_16-9-discover-aspect-ratio_default_0.jpg"
+    },
+    {
+      "id": "af-5d0d5547e11f038878e4",
+      "name": "feeo",
+      "source": "https://www.ctm-festival.de/festival-2026/programme/artists/f/feeo",
+      "imageUrl": "https://www.ctm-festival.de/fileadmin/_processed_/1/5/csm_feeo_-_Press_Pic_2__credit__Ciara_Reddy__1f6a1c34dd.jpeg"
+    },
+    {
+      "id": "af-86bb2789b02546ec74f3",
+      "name": "FEVER 333",
+      "source": "https://readdork.com/news/fever-333-single-new-west-order",
+      "imageUrl": "https://img.readdork.com/media/wordpress-imports/df6febcd-9381-4efa-a0b3-fbfe098e3f4b/fever-333-jun24.jpg?format=jpeg&quality=80&resize=contain&v=2026-03-12T11%3A50%3A50.364Z&width=1200"
+    },
+    {
+      "id": "af-1ab4fd7b448786fffc72",
+      "name": "FINSTERFORST",
+      "source": "https://www.finsterforst.de/",
+      "imageUrl": "https://www.finsterforst.de/img/band-2026.jpg"
+    },
+    {
+      "id": "af-c2a083e806d10733305d",
+      "name": "GRAVE",
+      "source": "https://www.party-san.de/en/news/newsdetail/another-three-bands-2025",
+      "imageUrl": "https://www.party-san.de/fileadmin/history/_processed_/2/e/csm_grave_photo_1142729ba9.jpg"
+    },
+    {
+      "id": "af-a8f11e50ea6170f9a3cc",
+      "name": "HOKKA",
+      "source": "https://qstock.fi/en/artisti/hokka/",
+      "imageUrl": "https://qstock.fi/wp-content/uploads/2025/11/Hokka.png"
+    },
+    {
+      "id": "af-f082267187372fe9ad6a",
+      "name": "JORDI WILD DJ SET",
+      "source": "https://www.riffvalley.es/cronicas/tercer-dia-leyendas-del-rock-2026",
+      "imageUrl": "https://media.riffvalley.es/2026/08/JORDIWILD-700x525.jpg"
+    },
+    {
+      "id": "af-fff5ceb941704c112300",
+      "name": "KEEPERS",
+      "source": "https://www.lavozdegalicia.es/amp/noticia/ferrol/2023/02/12/keepers-nuevo-grupo-adolescente-metal-rock-triunfa-ferrolterra/0003_202302F12C5991.htm",
+      "imageUrl": "https://www.lavozdegalicia.es/default/2023/02/11/00121676127843264717423/Foto/F08F3030.jpg"
+    },
+    {
+      "id": "af-2d14487805aa05355bb4",
+      "name": "LEPROUS",
+      "source": "https://fkpscorpio.de/artists/detail/leprous/",
+      "imageUrl": "https://fkpscorpio.de/fileadmin/_processed_/0/9/csm_leprous_band-1000x515_277c51b6b6.jpg"
+    },
+    {
+      "id": "af-1eed5ebc32cba38361c3",
+      "name": "LORDI",
+      "source": "https://www.therockpit.net/2024/lordi-announce-new-album-limited-deadition-out-march-21-2025-with-single-syntax-terror/",
+      "imageUrl": "https://www.therockpit.net/wp-content/uploads/2024/12/Lordi_Marek-Sabogal.jpg"
+    },
+    {
+      "id": "af-7e1e406ab26330c96749",
+      "name": "LUST",
+      "source": "https://www.metalfriends.es/metal-band-friends/lust-debuta-con-invictvs",
+      "imageUrl": "https://www.metalfriends.es/uploads/1/0/3/3/103397794/lust-cover_orig.jpg"
+    },
+    {
+      "id": "af-bae75ed7e322be9dfb3d",
+      "name": "MACHUKHA",
+      "source": "https://www.machukha.com/about-us",
+      "imageUrl": "https://www.machukha.com/_next/image?q=75&url=%2Fabout-us%2Fband-1.jpg&w=1080"
+    },
+    {
+      "id": "af-6ab3b0afc61b36241899",
+      "name": "MALEVOLENCE",
+      "source": "https://www.summer-breeze.de/en/bands/malevolence/",
+      "imageUrl": "https://www.summer-breeze.de/wp-content/uploads/2026/12/03/Malevolence_app.jpg"
+    },
+    {
+      "id": "af-21e45c5b96432799b725",
+      "name": "MARUJA",
+      "source": "https://www.outermostagency.com/maruja",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/6725540488221221d5b0b9e6/ded0803a-13df-40cb-8848-7ea1642d3131/image003.png"
+    },
+    {
+      "id": "af-fca6bd0b075762302924",
+      "name": "MASTER BOOT RECORD",
+      "source": "https://mbrserver.com/bio/",
+      "imageUrl": "https://mbrserver.com/bio/mbr_960.webp"
+    },
+    {
+      "id": "af-144f0ea1c5cd9ab95234",
+      "name": "NI POR FAVOR NI OSTIAS",
+      "source": "https://www.manerasdevivir.com/noticias/65693/regreso-ni-por-favor-ni-hostias-punk-burriana",
+      "imageUrl": "https://www.manerasdevivir.com/pics/noticias/niporfavornihostias.jpg"
+    },
+    {
+      "id": "af-75a12a902a122b35589b",
+      "name": "NO QUIERO",
+      "source": "https://www.fnac.es/Entrevistamos-al-grupo-No-quiero-Los-fans-de-la-musica-rock-te-los-ganas-en-el-directo/cp15915/w-4",
+      "imageUrl": "https://static.fnac-static.com/multimedia/Images/ES/Comete/33826/CCP_IMG_ORIGINAL/473534.jpg"
+    },
+    {
+      "id": "af-7981be04b43ff74c7f04",
+      "name": "NOCTURNAL BLOODLUST",
+      "source": "https://crimsonlotus.eu/nocturnal-bloodlust-new-single-kingdom-one-man-tour-and-new-look/",
+      "imageUrl": "https://crimsonlotus.eu/wp-content/uploads/2023/10/Nocturnal-bloodlust--1400x800.jpg"
+    },
+    {
+      "id": "af-20ef416fed3febfcb539",
+      "name": "PAIN OF TRUTH",
+      "source": "https://www.deathmothpress.com/posts/pain-of-truth-announce-not-through-blood-record-release-tour-tickets-on-sale-today-new-album-not-through-blood-out-98",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/6098a2127e27302b1d432159/1693507461356-MMS07JE9ANOLEF9XIOTA/IMG_8505.jpg"
+    },
+    {
+      "id": "af-dd692082ff2441e13bce",
+      "name": "PALEDUSK",
+      "source": "https://satanic.jp/paledusk",
+      "imageUrl": "https://satanic.jp/s3/skiyaki/uploads/artist_photo/image/16363/satanic_1619147129190.jpg"
+    },
+    {
+      "id": "af-a4392946557e72faa2e1",
+      "name": "PEDRÁ",
+      "source": "https://www.granteatrocc.com/espectaculo.php?id=3027",
+      "imageUrl": "https://www.granteatrocc.com/img_espectaculos/2b.jpg"
+    },
+    {
+      "id": "af-5eaee638dccbda7d9415",
+      "name": "PERSEFONE",
+      "source": "https://www.holdtight.co/news/2018/3/23/andorran-prog-metallers-persefone-release-live-video-and-announce-uk-tour-dates",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/571e1011e3214001fb4a91a7/1521803106303-Z81VJEJXOHWVWXH3G2EA/persefone_picture_2016.jpg"
+    },
+    {
+      "id": "af-04ad648c724da87ed235",
+      "name": "PLEBEIANS GRANDSTAND",
+      "source": "https://bengale.afindia.org/events/black-metal-concert-plebeian-grandstand/",
+      "imageUrl": "https://afbengal.cdn.betanet.in/bengale/uploads/2014/10/Pleibeian-Grandstand-6.jpg"
+    },
+    {
+      "id": "af-dd8e89ea050ca70b8192",
+      "name": "PUNK RAVE – STVW",
+      "source": "https://www.20agency.com/artists-brands/stvw",
+      "imageUrl": "https://images.squarespace-cdn.com/content/v1/5e146d389357b75ad93e79f5/5229547e-f8aa-49bd-9c7a-5dab14316faf/STVW%2B%40%2BWCDWE%2B9-squashed35.jpg"
+    },
+    {
+      "id": "af-e94b739bd6b8d00caada",
+      "name": "RICHIE KOTZEN",
+      "source": "https://www.richiekotzen.com/",
+      "imageUrl": "https://www.richiekotzen.com/RK_header.jpg"
+    },
+    {
+      "id": "af-35f5583113d70263d3ae",
+      "name": "Rockerizos",
+      "source": "https://www.nochederock.com/zurbaran-rock-2026-dia-1/",
+      "imageUrl": "https://www.nochederock.com/wp-content/uploads/2026/07/303A6540_2w.jpg"
+    },
+    {
+      "id": "af-7e8f2bf124c077b6a51f",
+      "name": "SAMURAI PIZZA CATS",
+      "source": "https://contrapromotion.com/Artists/Samurai-Pizza-Cats/",
+      "imageUrl": "https://contraforce.contrapromotion.com/storage/logos/PJVQxdbcdUbHJF0QwCmMHHL3uOtNmLD3FZA9meqM.jpg"
+    },
+    {
+      "id": "af-d7cee67e975c758fa3fd",
+      "name": "Secret Chiefs 3 – NT Fan",
+      "source": "https://www.eonmusic.co.uk/trey-spruance-mr-bungle-faith-no-more-eonmusic-interview-january-2021-part-1.html",
+      "imageUrl": "https://www.eonmusic.co.uk/uploads/7/3/5/2/73527277/trey-with-guitar-5-7_orig.jpg"
+    },
+    {
+      "id": "af-240f94277dcf0efdf112",
+      "name": "Secret Sphere",
+      "source": "https://www.loudersound.com/news/secret-sphere-release-video-for-new-single-lifeblood",
+      "imageUrl": "https://cdn.mos.cms.futurecdn.net/4ghVnQAZYv8s6F3t5Tn4Hj-1280-80.jpg"
+    },
+    {
+      "id": "af-17ddda785654154f95eb",
+      "name": "SETH",
+      "source": "https://www.festival666.com/seth.html",
+      "imageUrl": "https://www.festival666.com/images/seth.webp"
+    },
+    {
+      "id": "af-a440b60b36dcb9102feb",
+      "name": "SEVEN BLOOD",
+      "source": "https://www.morecore.de/band/seven-blood",
+      "imageUrl": "https://morecore.media/media/seven-blood-01-2025-credit-Anthony-Molina-official-press-2048x1152.webp"
+    },
+    {
+      "id": "af-e364201489e1605da875",
+      "name": "SIDDHARTA",
+      "source": "https://siddhartaoficial.com/bio/",
+      "imageUrl": "https://i0.wp.com/siddhartaoficial.com/wp-content/uploads/2025/03/Foto-Grupo-Siddharta-sin-nombre-scaled.jpg?fit=2560%2C1707&ssl=1"
+    },
+    {
+      "id": "af-dbdc509f001c3c737691",
+      "name": "SIGH",
+      "source": "https://metalinjection.net/photos/photos-sigh-bring-beautiful-chaos-to-portland-or",
+      "imageUrl": "https://cdn-p.smehost.net/sites/7f9737f2506941499994d771a29ad47a/wp-content/uploads/2026/08/SIGH-STAR-THEATER-JULY2026-ALISON-WEBSTER-MI-17.jpg"
+    },
+    {
+      "id": "af-109888d5a291fb70a309",
+      "name": "SOZIEDAD ALKOHOLIKA",
+      "source": "https://orain.eus/es/cultura/musica/2017/03/09/entrevista-sa-soziedad-alkoholika-sistema-antisocial-/",
+      "imageUrl": "https://gaztea.eus/content/dam/edukiak/irudiak/2017/03/09/20170309151849_soziedad-alkoholika-sa-20_original_imagen.jpg"
+    },
+    {
+      "id": "af-5a5a4db6ba93da5da236",
+      "name": "SPLIT DOGS",
+      "source": "https://www.kerrang.com/album-review-split-dogs-here-to-destroy",
+      "imageUrl": "https://files.kerrang.com/production/images/2025/02/SPLIT-DOGS-HOW-TO-DESTROY-HEADER.jpg?auto=compress&fit=crop&fp-x=0.5&fp-y=0.5&w=1200"
+    },
+    {
+      "id": "af-ad6b06f55f91b3b85d8e",
+      "name": "STEVE HARRIS BRITISH LION",
+      "source": "https://www.therockpit.net/2024/interview-steve-harris-british-lion-and-iron-maiden/",
+      "imageUrl": "https://www.therockpit.net/wp-content/uploads/2024/07/british-lion-1.jpg"
+    },
+    {
+      "id": "af-66d933bfc257d19fcdc5",
+      "name": "STINKY TOYS",
+      "source": "https://mubi.com/cast/stinky-toys",
+      "imageUrl": "https://images.mubicdn.net/images/cast_member/840048/cache-625176-1609304813/image-w856.jpg?size=800x"
+    },
+    {
+      "id": "af-4c923e889e680372c879",
+      "name": "SUNBORN",
+      "source": "https://sunbornmusic.bandcamp.com/",
+      "imageUrl": "https://f4.bcbits.com/img/0042601206_10.jpg"
+    },
+    {
+      "id": "af-f1bb4f93a55eadb3d25e",
+      "name": "THE PHOTONICS",
+      "source": "https://swedenrock.com/en/line-up/the-photonics",
+      "imageUrl": "https://swedenrock-prod.storage.googleapis.com/wp-content/uploads/2026/10/the-photonics-800x640.jpg"
+    },
+    {
+      "id": "af-20ae8519ee0ad1abf48f",
+      "name": "TWIN TEMPLE",
+      "source": "https://creativetalentbooking.com/talent-profiles/twin-temple/",
+      "imageUrl": "https://creativetalentbooking.com/wp-content/uploads/2023/03/Twin-Temple.jpg.webp"
+    },
+    {
+      "id": "af-01cf073866fcdb3f58d8",
+      "name": "UNPEOPLE",
+      "source": "https://www.radarfestival.co.uk/lineup/unpeople/",
+      "imageUrl": "https://www.radarfestival.co.uk/wp-content/uploads/2024/02/Unpeople-No-Overlays-1024x1024.jpg"
+    },
+    {
+      "id": "af-ab926e051fb744c5996db63fb6848a80",
+      "name": "WIND ROSE",
+      "source": "https://www.metal.de/touren/wind-rose-trollslayer-tour-2025-560655/",
+      "imageUrl": "https://www.metal.de/images/2024/11/28/Wind-Rose-Band-2025-1600x1600.jpg"
+    },
+    {
+      "id": "af-90ea5ebcffccd2dfc575",
+      "name": "WYATT E.",
+      "source": "https://incinerationfest.com/lineup/wyatt-e",
+      "imageUrl": "https://incinerationfest.com/assets/wyatt-e/photo.webp"
+    },
+    {
+      "id": "af-fee47b2949eafe00cfb5",
+      "name": "DARTAGNAN",
+      "source": "https://hellfest.fr/en/artist/dartagnan",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-8805e400-f0e1-4466-a4e7-34765f43089d-img-6d963d7e-d7ab-49ae-8f2b-88c34cf68465.jpg",
+      "previous": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051746dc569d5f616c2ccb08fd6e9"
+    },
+    {
+      "id": "af-bea1cc1808786f9275cf",
+      "name": "FAETOOTH",
+      "source": "https://www.highroadtouring.com/artists/faetooth/",
+      "imageUrl": "https://www.highroadtouring.com/wp-content/uploads/2023/01/Faetooth-main6-870x580.jpg",
+      "previous": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174673238b2ab364667667e1008"
+    },
+    {
+      "id": "af-ec1ba22bbd1288a4c11d",
+      "name": "GET THE SHOT",
+      "source": "https://envoletmacadam.com/artistes/get-the-shot/",
+      "imageUrl": "https://envoletmacadam.com/wp-content/uploads/2025/05/GETTHESHOT_PHOTO.jpg",
+      "previous": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517471760ce2698c7a1ef11827ce"
+    },
+    {
+      "id": "af-9076a748ef2130311bdb",
+      "name": "INSOMNIUM",
+      "source": "https://hellfest.fr/artiste/insomnium",
+      "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-d09c7373-e074-4e3f-ba75-bea854982714-img-c4a9a3f5-07ff-4b9b-9a22-3814d8d9dcb2.jpg",
+      "previous": "https://i.scdn.co/image/ab6761610000e5eb3c1d18f0fc7bd0b1fa5b607b"
+    }
+  ],
+  "contrast": [
+    {
+      "id": "af-fee47b2949eafe00cfb5",
+      "name": "DARTAGNAN",
+      "spotifyUrl": "https://open.spotify.com/artist/7Lj8CmxeAuJ2c2I6YxA6AJ",
+      "previous": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051746dc569d5f616c2ccb08fd6e9",
+      "cached": "https://i.scdn.co/image/ab6761610000e5eb80c64112544ec63c74031363",
+      "result": "Foto de Hellfest en lugar del recurso sin comprobar."
+    },
+    {
+      "id": "af-a98b9536118d129fb8fe",
+      "name": "ENSIFERUM",
+      "spotifyUrl": "https://open.spotify.com/artist/0krXCIkthz13P8o0v2tksH",
+      "previous": "https://i.scdn.co/image/499848717fd67aadb4b55ffe37d5d76f6cf65b49",
+      "cached": "https://i.scdn.co/image/ab6761610000e5eb0a5ef9d5834390b5ebdee107",
+      "result": "Se mantiene el retrato de grupo visible. No se pudo cotejar la segunda URL."
+    },
+    {
+      "id": "af-bea1cc1808786f9275cf",
+      "name": "FAETOOTH",
+      "spotifyUrl": "https://open.spotify.com/artist/6bAM7jeIX4pI5lZ0QoSZjt",
+      "previous": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174673238b2ab364667667e1008",
+      "cached": "https://i.scdn.co/image/ab6761610000e5eb127fc2e75d8627dbc7014fc9",
+      "result": "Foto de la agencia High Road Touring en lugar del recurso sin comprobar."
+    },
+    {
+      "id": "af-ec1ba22bbd1288a4c11d",
+      "name": "GET THE SHOT",
+      "spotifyUrl": "https://open.spotify.com/artist/47YTOUaDKlPoDHr00r5Wu2",
+      "previous": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517471760ce2698c7a1ef11827ce",
+      "cached": "https://i.scdn.co/image/ab6761610000e5eb63c335eccc536a7d7b2fc7d3",
+      "result": "Foto del Festival Envol et Macadam en lugar del recurso sin comprobar."
+    },
+    {
+      "id": "af-9076a748ef2130311bdb",
+      "name": "INSOMNIUM",
+      "spotifyUrl": "https://open.spotify.com/artist/3uIgLG971oRM5fe6v8lvQS",
+      "previous": "https://i.scdn.co/image/ab6761610000e5eb3c1d18f0fc7bd0b1fa5b607b",
+      "cached": "https://i.scdn.co/image/ab6761610000e5eb3b95f1ad54c985355c6b4542",
+      "result": "Se sustituye el símbolo por el retrato de Hellfest."
+    },
+    {
+      "id": "af-4f9d8331d72b94e04a91",
+      "name": "LIMP BIZKIT",
+      "spotifyUrl": "https://open.spotify.com/artist/165ZgPlLkK7bf5bDoFc6Sb",
+      "previous": "https://i.scdn.co/image/38532b2db9bc627567271da917855a59be788860",
+      "cached": "https://i.scdn.co/image/4654955890cb62a6abe9daadfd2b3ecdee8036e4",
+      "result": "Las dos URL muestran la misma toma. Se conserva la original."
+    }
+  ],
+  "pending": [
+    {
+      "id": "af-537c1ef03c36092cd721",
+      "name": "DEBLER SIDDHARTA",
+      "reason": "Anuncio compuesto. No atribuir la foto de una sola de las dos bandas sin confirmar la actuación."
+    },
+    {
+      "id": "af-806c893e6f8809d42150",
+      "name": "DJ Tralla",
+      "reason": "Falta un retrato asociado de forma inequívoca al DJ de Vendaval Fest."
+    },
+    {
+      "id": "af-fd8158eaae689aa9798c",
+      "name": "SESIÓN DJ",
+      "reason": "Descripción de una sesión sin nombre de intérprete."
+    },
+    {
+      "id": "af-152b07dd0164610746ca",
+      "name": "SVARTTJERN",
+      "reason": "La toma de HaaN resulta oscura y el recorte oculta el rostro. Las otras fotos no se pudieron abrir directamente."
+    },
+    {
+      "id": "af-7e12ac03b016f5bf2166",
+      "name": "SVENTEVITH",
+      "reason": "Se necesita imagen de la colaboración de Nergal y Misþyrming. Una foto genérica de Behemoth no documenta este concierto."
+    }
+  ]
+}

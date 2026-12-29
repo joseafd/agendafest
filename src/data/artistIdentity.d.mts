@@ -1,4 +1,5 @@
 export function normalizeArtistName(name: unknown): string;
+export function isArtistPlaceholder(name: unknown): boolean;
 export function canonicalArtistSource(value: unknown): string;
 export function announcedArtistKey(name: unknown, source: unknown): string;
 export function spotifyArtistId(value: unknown): string;

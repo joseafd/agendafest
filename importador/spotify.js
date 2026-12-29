@@ -170,18 +170,17 @@ function searchSpotifyArtistDetailed(artistName) {
                 return resolve(null);
               }
 
-              // Return matches list or the best candidate (highest popularity)
-              // Sort items by popularity descending
-              items.sort((a, b) => b.popularity - a.popularity);
-              
-              const bestMatch = items[0];
+              const { spotifySearchKey, selectPhotos } = require('./catalog-spotify-photos');
+              const matches = items.filter(item => spotifySearchKey(item.name) === spotifySearchKey(cleanName));
+              if (matches.length !== 1) return resolve(null);
+              const bestMatch = matches[0];
               resolve({
                 spotifyId: bestMatch.id,
                 name: bestMatch.name,
                 popularity: bestMatch.popularity,
                 genres: bestMatch.genres,
                 url: bestMatch.external_urls.spotify,
-                imageUrl: bestMatch.images?.[0]?.url || ''
+                imageUrl: selectPhotos(bestMatch, bestMatch.id)?.imageUrl || ''
               });
             } catch (e) {
               const err = new Error('Spotify devolvió una respuesta inválida.');

@@ -6,6 +6,28 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Segunda revisión de imágenes · 29 de diciembre de 2026
+
+En develop, [fuentes, decisiones y pendientes por identidad](FOTOS_SEGUNDA_REVISION_20261229.json). Se añadieron 62 referencias y se sustituyeron cuatro de las seis discrepantes. Se verificaron visualmente las imágenes y se simuló su recorte central 4:3. Son 760 fichas con referencia de imagen, una ausencia protegida y cinco pendientes (DEBLER SIDDHARTA, DJ Tralla, SESIÓN DJ, Svarttjern y Sventevith). Sin imágenes compartidas en el inventario. Revisar la naturaleza de los anuncios y evitar atribuirles intérpretes por suposición. Revisar también el año de origen de Siddharta por separado.
+
+Se conserva el retrato de Ensiferum y la misma toma de Limp Bizkit en dos URL. La API de Spotify siguió inaccesible por DNS. Quedan 220 referencias de Spotify sin verificación de identidad en el directorio, con cobertura parcial de la consulta guardada. No se han certificado licencias de reproducción ni la vigencia de las formaciones históricas. Solo se modificó imageUrl. Pasaron 52 pruebas de interfaz, incluidas las alternativas de Leprous y Keepers, la compilación y cinco pruebas de empaquetado. Preparar la promoción conjunta mediante PR y esperar autorización antes de fusionar.
+
+### Recuperación de fotos y controles de entrada · 29 de diciembre de 2026
+
+En develop, [revisión por ID con fuentes y pendientes](REVISION_FOTOS_20261229.json). Se añadieron 200 imágenes (163 Hellfest, 22 Roadburn, 10 Spotify con referencia de Wacken y 5 Bandcamp) y se sustituyeron las cinco imágenes gráficas. El inventario pasa de 498 a 698 fichas con referencia, 67 pendientes y una ausencia protegida. Sin URL compartidas ni portadas identificadas por el prefijo de Spotify. Solo cambió imageUrl, sin copiar imágenes, modificar Excel ni acreditar identidades. La foto promocional de Masters of Ceremony es de 2019.
+
+De los 219 casos iniciales, 214 títulos públicos concuerdan tras normalizar, cuatro presentan variantes y Avancarga quedó sin título verificable. La consulta guardada asocia la misma imagen a 40 cuentas y otra imagen a seis. Faltó comparación de imagen para 173. La API en directo no estuvo disponible por DNS. El inventario sigue avisando de 224 referencias sin ID verificado en el directorio (214 anteriores y 10 nuevas con evidencia externa). Revisar primero las seis diferencias. No acreditar por título ni por coincidencia de fotografía.
+
+Studio filtra portadas de Spotify, enlaces de seguimiento y cuentas compartidas en las propuestas. Contrasta nombres y alias de Spotify y conserva la foto independiente del festival ante un conflicto. Verificación local de 63 pruebas de Studio, 52 de interfaz y 5 de compilación. Comprobar la verificación integral de develop antes de promover. Sin publicación.
+
+### Directorio, imágenes y carga de fichas · 29 de diciembre de 2026
+
+La PR #33 se publicó y verificó en agendafest.app con Gojira y Damned. El siguiente bloque queda en develop. Hay 766 identidades y 762 biografías tras retirar el registro vacío de VERY SPECIAL GUEST. El anuncio permanece en el cartel, fuera de la biblioteca, los recuentos de bandas y la revisión de identidades. Studio rechaza crear o vincular esa ficha y detiene la importación de horarios con un nombre provisional para que se revise antes de escribir en Excel.
+
+El [inventario fotográfico](FOTOS_ARTISTAS_20261229.md) se reproduce con `node tools/audit-artist-photos.mjs`. De 498 fichas con referencia de imagen, 219 tienen una foto de Spotify sin contraste del identificador en el directorio, incluidas cuatro portadas y un montaje gráfico revisados visualmente. Hay 267 sin foto y una protegida. No se sustituyeron imágenes. Se añadieron [358 enlaces en 265 fichas](ENLACES_ARTISTAS_20261229.json) sin cambios en el libro ni en los bloqueos. La auditoría de enlaces no detectó incidencias ni duplicados. Siguen pendientes los enlaces sin evidencia suficiente y el contraste visual del resto.
+
+La compilación separa el índice de artistas (343,81 kB minificados) de las biografías (242,50 kB, bajo demanda al abrir el detalle). Se comprobó la reconstrucción exacta de cada registro por ID. Pasaron 60 pruebas dirigidas de Studio, 52 de interfaz y 5 de compilación. La [verificación integral de develop](https://github.com/joseafd/agendafest/actions/runs/52558830315) pasó en acbf3c2. Priorizar la búsqueda de fotos acreditadas para las cinco imágenes revisadas y conservar los cambios locales preexistentes.
+
 ### Biografías de una sola edición y anuncios provisionales · 29 de diciembre de 2026
 
 Se completaron 70 de los 71 casos con menos información y los otros 222 con datos parciales. Las [fuentes por identidad](AUDITORIA_BIOS_20261229_B.json) permiten revisar los 292 textos. Se mantuvieron los identificadores, enlaces, campos protegidos y el libro. La cola de biografías comparte la detección de anuncios provisionales con la revisión de identidades.

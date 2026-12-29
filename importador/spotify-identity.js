@@ -95,7 +95,8 @@ async function enrich(lineup,{enabled,search=findSpotifyArtistCandidates,review=
       if (matches.length===1 && candidates.length===1) {
         const {c,check}=matches[0];
         Object.assign(row,{spotifyId:c.id,spotifyUrl:check.spotifyUrl,spotifyStatus:'found'});
-        if (!row.imageUrl && c.images?.[0]?.url) row.imageUrl=c.images[0].url;
+        const photos = require('./catalog-spotify-photos').selectPhotos(c, c.id);
+        if (!row.imageUrl && photos) row.imageUrl = photos.imageUrl;
       } else for (const {check} of matches) Object.assign(check,{accepted:false,status:'Varios perfiles posibles'});
     } catch (e) {
       row.spotifyStatus='api_error';

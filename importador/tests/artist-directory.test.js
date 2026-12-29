@@ -7,6 +7,16 @@ const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('
 const { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality } = require('../artist-quality');
 const { reviewSpotifyPhotos } = require('../catalog-spotify-photos');
 
+test('Studio conserva los anuncios provisionales fuera de las identidades', async t => {
+  const file = await fixture(t);
+  const { revision } = await getArtist(original.id, file);
+  const source = { name: 'Very  Special Guest', url: 'https://festival.example/guest' };
+  const report = await reviewIntakeIdentities({ lineupWatch: { artists: [source] } }, [original]);
+  assert.equal(report.total, 0);
+  await assert.rejects(saveArtist('new', { revision, source, patch: {}, locked: [] }, file), { status: 400 });
+  assert.equal((await getArtist(original.id, file)).revision, revision);
+});
+
 test('Studio normaliza las entradas antes de escribir y rechaza orígenes ambiguos sin cambios parciales', async t => {
   const file = await fixture(t);
   const {revision} = await getArtist(original.id, file);

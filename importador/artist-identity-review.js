@@ -9,7 +9,7 @@ const feeds = [
 const socialFields = ['instagramUrl', 'facebookUrl', 'tiktokUrl', 'xUrl', 'bandcampUrl'];
 const identityFields = [...socialFields, 'spotifyUrl'];
 const reserved = /^(accounts|account|login|reels?|share|explore|stories|privacy|events|home|search|intent|music|pages|watch|help|i|p|official|redirect|discover|settings|groups)$/;
-const placeholder = /^(tba|tbc|very special guest|special guest|secret act|to be announced|to be confirmed)s?[!. ]*$/i;
+const placeholder = new RegExp(require('../src/data/artistPlaceholder.json').pattern, 'i');
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const sorted = items => [...items].sort();
 const add = (map, key, value) => {

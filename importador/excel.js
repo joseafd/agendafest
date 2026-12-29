@@ -1,4 +1,5 @@
 const { artistMetadata, approvedRow } = require('./artist-metadata');
+const { placeholder } = require('./artist-identity-review');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -130,6 +131,8 @@ const ARTIST_PREVIEW_FIELDS = [
  */
 function scheduledRows({ lineup, edition = {} }) {
   return lineup.map(row => {
+    if (placeholder.test(String(row.artistName ?? '').trim().replace(/\s+/gu, ' ')))
+      throw Object.assign(new Error('Hay un invitado sin identificar. Revisa el anuncio antes de importar el horario.'), { status: 400 });
     const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
     if (!time.test(row.startTime) || !time.test(row.endTime) || row.startTime === row.endTime)
       throw Object.assign(new Error('Revisa el horario de ' + row.artistName), { status: 400 });
