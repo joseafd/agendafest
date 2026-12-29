@@ -11,16 +11,18 @@ it('vincula actuaciones concretas sin conservar la biografía ni los enlaces del
   const editionId = 'resurrection-fest-2026';
   const acts = agendaFestData[editionId].days.flatMap(day => day.acts);
   const cases = [
-    { oldName: 'AA WILLIAMS', visible: 'A.A. Williams', source: 'a-a-williams', oldId: 'af-437b71e40e6c6df410eb', spotify: '1D0MStnRzJeelcnDjeBo8O' },
-    { oldName: 'DOGMA', visible: 'DOGMA', source: 'dogma', oldId: 'af-552e23fe35c37d7c73be', spotify: '4R6XPuqGShFESRVkCePaxj' },
+    { oldName: 'AA WILLIAMS', visible: 'A.A. Williams', source: 'a-a-williams', rejected: '3dRfiJ2650SZu6GbydcHNb', oldId: 'af-437b71e40e6c6df410eb', spotify: '1D0MStnRzJeelcnDjeBo8O' },
+    { oldName: 'DOGMA', visible: 'DOGMA', source: 'dogma', rejected: '5PxwnAyDeI22zgN023OTFt', oldId: 'af-552e23fe35c37d7c73be', spotify: '4R6XPuqGShFESRVkCePaxj' },
   ];
-  for (const { oldName, visible, source, oldId, spotify } of cases) {
+  for (const { oldName, visible, source, rejected, oldId, spotify } of cases) {
     const act = acts.find(a => a.band === oldName)!;
     const byAct = directory.findScheduled(oldName, act.bio?.spotifyUrl, editionId, act.id)!;
     const url = `https://hellfest.fr/artiste/${source}`;
     expect(directory.findAnnounced(visible, url)?.id).toBe(byAct.id);
     expect(directory.findAnnounced(visible, 'https://example.test/other')).toBeUndefined();
-    expect(directory.findScheduled(oldName, act.bio?.spotifyUrl, 'otro-2026', act.id)).toBeUndefined();
+    expect(act.bio?.spotifyUrl).toBe(`https://open.spotify.com/artist/${spotify}`);
+    expect(directory.findScheduled(oldName, undefined, 'otro-2026', act.id)).toBeUndefined();
+    expect(directory.findScheduled(oldName, `https://open.spotify.com/artist/${rejected}`, 'otro-2026', act.id)).toBeUndefined();
     const profile = applyArtistProfile(act.bio!, byAct);
     expect(profile.description).toBeUndefined();
     expect(profile.spotifyUrl).toBe(`https://open.spotify.com/artist/${spotify}`);
