@@ -4,9 +4,9 @@ El inventario abarca 766 identidades. El anuncio provisional de Hellfest queda f
 
 Para reproducir el inventario con el directorio vigente, ejecutar `node tools/audit-artist-photos.mjs` desde la raíz. Devuelve cada ID, posibles imágenes y avisos. No consulta Spotify ni modifica fichas.
 
-## Cinco posibles portadas
+## Cinco imágenes revisadas visualmente
 
-El patrón de URL de estas imágenes requiere revisión. La de Implant Pentru Refuz muestra la ilustración de Subradar. Estas cinco fichas también están incluidas en la lista de Spotify sin contraste.
+Implant Pentru Refuz muestra la portada de «Subradar», Masters of Ceremony la de «A Way of Life», Nefarious la de «Addicted to Power» y Rotheads la de «Unfazed by Death». Airos muestra un montaje gráfico con el logotipo del grupo. Ninguna de las cinco acredita por sí sola una fotografía de la formación. Se conservaron las referencias originales hasta disponer de una alternativa verificada. Estas cinco fichas también están incluidas en la lista de Spotify sin contraste.
 
 | Artista | Identificador |
 |---|---|
