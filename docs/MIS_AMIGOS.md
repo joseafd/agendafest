@@ -293,3 +293,11 @@ El prototipo abre Agendas en Columnas y mantiene Lista como alternativa. La prim
 Karmøygeddon 2027, jueves 29. Comprobar Evig Natt con Ana y Sylosis con Dani. Al pulsar Fury en la columna de Ana y añadirla a la agenda propia, se muestra el solape personal de cinco minutos con Sylosis. Quitar Fury y usar la franja común de 20:55 a 22:00 para proponer una quedada. Seleccionar una agenda privada debe retirar los huecos de todo el grupo. El prototipo usa horarios del catálogo y selecciones ficticias.
 
 La columna Tú permanece junto a las horas durante el desplazamiento horizontal. Activar **Solo coincidencias** con Ana y Dani muestra Evig Natt y Sylosis en dos filas consecutivas, sin representar el tiempo entre ellas. Cambiar a Lista conserva el filtro. Al retirar a Ana queda Sylosis. Al retirar también a Dani se puede volver a la agenda completa. Buscar hueco mantiene los mismos intervalos con el filtro activado o desactivado.
+
+## 13. Jornadas y Ahora en el festival
+
+Agendas arranca con Solo coincidencias activado. El selector permite recorrer las tres jornadas de Karmøygeddon 2027, con 41 actuaciones del catálogo de desarrollo y selecciones de ejemplo. Cada jornada mantiene sus propias selecciones y quedadas. Las actuaciones de madrugada pertenecen al programa de la jornada anterior.
+
+Ahora en el festival toma la hora de Kopervik (Europe/Oslo) durante el festival. Fuera de fecha se indica la hora simulada y se puede modificar. Muestra los conciertos de la agenda personal en curso y el siguiente, aunque no haya coincidencias. Solo figuran los amigos seleccionados que comparten horario y han guardado esa actuación.
+
+Para comprobarlo, elegir el viernes a las 19:10 y revisar Dynazty y Ensiferum. Cambiar a las 00:30 y comprobar Children of Bodom en la madrugada del sábado. En la jornada del sábado, proponer una quedada después de Epica y comprobar el domingo 2 de mayo en el detalle.

@@ -225,6 +225,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 74. **Columna personal fija y Solo coincidencias** — *29 de diciembre de 2026.* Mantener visibles las horas y la columna Tú al desplazar las agendas. En Columnas y Lista, permitir mostrar solo actuaciones guardadas por el usuario y al menos un amigo seleccionado que comparta horarios. El filtro visual debe preservar el cálculo de huecos con las agendas completas.
 
+75. **Jornadas y Ahora en el festival** — *29 de diciembre de 2026.* Abrir Agendas con Solo coincidencias activado y permitir cambiar de jornada. Mostrar el concierto actual y el siguiente de la agenda personal con los amigos que también los han guardado. Las selecciones expresan intención y no acreditan presencia.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
