@@ -6,6 +6,20 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Biografías, redes y revisión de importaciones · 29 de diciembre de 2026
+
+En desarrollo. Repetir con `node importador/audit-biographies.js` (solo lectura). 767 fichas, 373 con biografía y 394 sin ella. En Excel, 371 biografías en 375 filas. Revisadas 67 celdas de biografía y 24 descripciones del directorio, incluidos espacios invisibles. Se reaplicaron correcciones documentadas en la auditoría del 25/12. Se corrigieron fragmentos o mezclas de idioma de [Bleed From Within](https://www.nuclearblast.com/pages/bleed-from-within), [Immortal Disfigurement](https://www.lambgoat.com/news/36080/ex-lorna-shore-vocalist-cj-mccreery-launches-new-band-immortal-disfigurement/), [The Browning](https://www.thebrowning.net/), [Dark Moor](https://dark-moor.com/), [Man With A Mission](https://www.mwamjapan.info/) y [Sepultura](https://www.sepultura.com.br/). Web de [Cryptopsy](https://linktr.ee/Cryptopsy) alineada en Excel. Regeneración por sync_excel y comprobación de bloqueos.
+
+Enlaces de YouTube retirados preventivamente de ambas fuentes, sin adjudicarlos a otra banda. Pendiente acreditar sustitutos.
+
+- UC-K-7Lp7E78-q7L-LzWqVjg compartido por Conservative Military Image, Crippling Alcoholism, Machukha y Raised By Owls.
+- UC-uW5Xz-p8-k2P-5A incompleto en Slow Crush y Underwaves.
+- d_k8S-L81_A en Evergrey y Grandson. hZsgcolHOcc en Nevermore y Sabaton.
+
+Sin alertas restantes de los controles estructurales de biografías y redes. No se verificó en vivo la titularidad de todas las cuentas. Studio conserva los enlaces oficiales y las decisiones acreditadas. Para propuestas nominales exige candidato único con nombre, país, género y disco coincidentes para selección automática. Hay revisión explícita cuando falta evidencia. Contraste limitado por disponibilidad de las fuentes, relación exacta de MusicBrainz y muestra de hasta diez álbumes de Spotify. Pruebas mediante respuestas simuladas, sin ejecutar cargas reales ni monitores.
+
+Informe desplegable y descargable en JSON en la revisión por URL y semiautomática, con cambios observados, posibles duplicados, errores y pendientes. No se conserva un histórico de informes. Compilación, 11 pruebas de datos, 84 de Studio y 16 de metadatos abiertos correctas. Siguiente paso sugerido, revisar las excepciones con una carga controlada antes de publicar.
+
 ### Auditoría de horarios y Spotify · 29 de diciembre de 2026
 
 Sustituye los recuentos anteriores. Se comprobaron fechas, duración, solapes de escenario e identificadores en las ocho ediciones programadas, contrastando incidencias con horarios publicados. No se verificó minuto a minuto cada concierto con su promotor. Las nuevas cargas a Excel rechazan intervalos vacíos o iguales y fechas inválidas o fuera del rango declarado. Comprobados los 70 bloqueos. Pruebas dirigidas (94 de la app y 10 del Excel) y compilación correctas. PR #32 verificada y desplegada (d951d8a). Tras recargar agendafest.app se comprobaron los seis horarios del jueves de Sun & Thunder, las tres jornadas de Zurbarán con ambas actuaciones de Heavens Gate y el enlace de Crowded a Spotify.

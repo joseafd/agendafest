@@ -224,7 +224,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://twitter.com/TribulationBand"
   },
   "cryptopsy": {
-    "officialWebsite": "",
+    "officialWebsite": "https://linktr.ee/Cryptopsy",
     "tiktokUrl": "",
     "xUrl": "https://twitter.com/Cryptopsy"
   },

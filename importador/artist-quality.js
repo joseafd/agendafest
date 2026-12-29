@@ -1,5 +1,5 @@
 // Studio-only local quality checks. A text heuristic is not identity evidence.
-const identity = import('../src/data/artistIdentity.mjs');
+const identity = require('../src/data/artistIdentity.mjs');
 const { createHash } = require('node:crypto');
 // Fingerprints of rejected texts from the documented 25/12 audit; no old
 // biography is reproduced, and the fingerprint is scoped to the artist alias.
@@ -27,6 +27,7 @@ function validLink(value, field, spotifyArtistId) {
     const host = url.hostname.replace(/^(www\.|m\.)/, '').toLowerCase();
     const expected = { instagramUrl: ['instagram.com'], facebookUrl: ['facebook.com', 'fb.com'], tiktokUrl: ['tiktok.com'],
       xUrl: ['x.com', 'twitter.com'], youtubeUrl: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'] };
+    if (field === 'youtubeUrl' && /^\/channel\//.test(url.pathname) && !/^\/channel\/UC[\w-]{22}\/?$/.test(url.pathname)) return false;
     if (Object.hasOwn(expected, field)) return expected[field].includes(host);
     if (field === 'bandcampUrl') return /^[a-z0-9-]+\.bandcamp\.com$/.test(host);
     return true;
@@ -68,8 +69,21 @@ async function createQualityChecker(directory) {
         add(key, 'pending', 'missing', locked.includes(key) || value === null ? 'Ausencia protegida en Studio.' : 'Dato pendiente; no se debe inventar.');
       }
     }
+    const {account,socials} = require('./import-report');
+    for (const field of socials) {
+      const id = account(field,fields[field]);
+      if (!id) continue;
+      const related = directory.filter(other=>other.id!==artistId && !(matchByName && !artistId && aliases(other).some(alias=>ownNames.has(artistSearchKey(alias)))) && account(field,other.fields?.[field])===id);
+      if (related.length) add(field,'review','shared-social','Enlace compartido con otra ficha. Comprueba la atribución.',related);
+      if (field==='youtubeUrl' && ['d_k8S-L81_A','hZsgcolHOcc','channel/UC-K-7Lp7E78-q7L-LzWqVjg'].includes(id))
+        add(field,'error','quarantined-social','Enlace retirado por atribución dudosa. Aporta otro enlace acreditado.');
+    }
     const bio = clean(fields.description);
     if (bio && bio !== '124') {
+      if (/\b(?:is an? estadounidense|are a scottish .{0,30}band de|band formed in)\b/i.test(bio))
+        add('description','error','mixed-biography','Idioma mezclado en la biografía. Revisa la traducción.');
+      if (/^(?:d\. |muchos de sus sencillos|la agrupación fue de las primeras)/i.test(bio))
+        add('description','review','fragment','Comprueba si falta el principio de la biografía.');
       const fingerprint = createHash('sha256').update(bio).digest('hex');
       if ([...ownNames].some(key => knownErrors[key] === fingerprint)) {
         add('description', 'error', 'known-rejected-biography', 'Esta biografía ya se descartó en la auditoría acreditada del 25/12/2026.');

@@ -3,6 +3,44 @@ const { test } = require('node:test');
 const { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer } = require('../catalog-spotify-photos');
 const { getSpotifyArtistById, findSpotifyArtistCandidates } = require('../spotify');
 
+test('Studio requires independent evidence, handles homonyms and rejects substitutions', async () => {
+  const {reviewer,enrich,assess,validateAssignments}=require('../spotify-identity');
+  const row={artistName:'Alpha',country:'Francia',genre:'Heavy metal',albums:['Disco de prueba']};
+  const candidate={name:'Alpha',genres:['heavy metal'],id:a,images:response(a).images};
+  const review=reviewer({lookup:async()=>({country:'FR',name:'Alpha'}),albums:async()=>['Disco de prueba']});
+  assert.equal(assess(row,candidate).accepted,false);
+  assert.equal(assess(row,{...candidate,country:'ES'},true).conflict,true);
+  const matched={...row};
+  const checks=await enrich([matched],{enabled:true,review,search:async()=>[candidate]});
+  assert.equal(matched.spotifyId,a);
+  assert.equal(checks[0].discography,'coincide');
+  assert.equal(checks[0].genre,'coincide');
+  const ambiguous={...row};
+  await enrich([ambiguous],{enabled:true,review,search:async()=>[candidate,{...candidate,id:b,popularity:99}]});
+  assert.equal(ambiguous.spotifyId,'');
+  assert.equal(ambiguous.imageUrl,undefined);
+  const invalid=validateAssignments([{...row,spotifyId:b}],[{issues:[]}],checks,[]);
+  assert.equal(invalid[0].issues[0].severity,'error');
+  const unknown=reviewer({lookup:async()=>{throw Error('offline')},albums:async()=>[]});
+  assert.equal((await unknown(row,{...candidate,spotifyUrl:spotify(a)})).accepted,false);
+});
+
+test('Import report distinguishes slots, repeated links, changes and missing evidence', async () => {
+  const {catalogReport}=require('../import-report');
+  const show={name:'Alpha',profile:{country:'FRANCE',instagramUrl:'https://instagram.com/alpha'},programme:{date:'2027-01-01'}};
+  const second={...show,programme:{date:'2027-01-02'}};
+  const audit=catalogReport(edition([show,second,second,{...show,name:'Beta'}]),{results:[{name:'Alpha',issues:[{severity:'error',message:'Error de prueba'}]}]});
+  assert.equal(audit.duplicates.length,2);
+  assert.equal(audit.changes[0].before,'FRANCE');
+  assert.equal(audit.changes[0].after,'Francia');
+  assert.equal(audit.errors.length,1);
+  const {createQualityChecker}=require('../artist-quality');
+  const check=await createQualityChecker([]);
+  const issues=check({name:'Alpha',fields:{description:'Alpha is an estadounidense band',youtubeUrl:'https://youtu.be/d_k8S-L81_A'}});
+  assert.ok(issues.some(i=>i.code==='mixed-biography'));
+  assert.ok(issues.some(i=>i.code==='quarantined-social'));
+});
+
 const a = 'A'.repeat(22), b = 'B'.repeat(22), c = 'C'.repeat(22);
 const spotify = id => `https://open.spotify.com/artist/${id}`;
 const source = name => `https://festival.example/artists/${name.toLowerCase()}`;
@@ -407,7 +445,7 @@ test('Studio starts with only URL and keeps manual resources optional and visibl
   } finally { dom.window.close(); }
 });
 
-test('Studio automatically accepts a unique Spotify photo and excludes it from review tasks', async () => {
+test('Studio keeps a unique name-only Spotify photo pending for explicit review', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');
   const path = require('node:path');
@@ -428,11 +466,11 @@ test('Studio automatically accepts a unique Spotify photo and excludes it from r
     const rows = [...doc.querySelectorAll('#catalogSpotifyResults > li')];
     assert.equal(rows.length, 2);
     assert.equal(rows[0].hidden, true);
-    assert.equal(rows[1].hidden, true);
-    assert.equal(rows[1].dataset.photoDecision, 'auto');
+    assert.equal(rows[1].hidden, false);
+    assert.equal(rows[1].dataset.photoDecision, 'none');
     assert.equal(rows[1].querySelector('a').href, spotify(b));
     assert.equal(rows[1].querySelector('img').src, photo(300));
-    assert.match(doc.getElementById('catalogPhotoCoverage').textContent, /2\/2/);
+    assert.match(doc.getElementById('catalogPhotoCoverage').textContent, /1\/2/);
     assert.equal(doc.getElementById('catalogFollow').hidden, true);
     const filter = doc.getElementById('catalogPhotoFilter');
     filter.value = 'all'; filter.dispatchEvent(new dom.window.Event('change'));
@@ -440,7 +478,7 @@ test('Studio automatically accepts a unique Spotify photo and excludes it from r
   } finally { dom.window.close(); }
 });
 
-test('Studio accepts unique Spotify photos, resolves ambiguity and compares an actual directory record without automatic writes', async () => {
+test('Studio accepts corroborated Spotify photos, resolves ambiguity and compares an actual directory record without automatic writes', async () => {
   const { JSDOM } = require('jsdom');
   const fs = require('node:fs');
   const path = require('node:path');
@@ -450,7 +488,7 @@ test('Studio accepts unique Spotify photos, resolves ambiguity and compares an a
   try {
     const names = ['First', 'Second', 'Unloaded', 'Ambiguous', 'Protected', 'Conflict', 'Shared one', 'Shared two', 'Missing'];
     const ids = Array.from({ length: 10 }, (_, i) => String(i).repeat(22));
-    const nominal = (name, id) => ({ name, url: source(name), category: 'candidate', status: 'needs-identity', searchState: 'candidate-photo', candidates: [{ name, spotifyUrl: spotify(id), hasPhoto: true, thumbnailUrl: photo(300) }] });
+    const nominal = (name, id) => ({ name, url: source(name), category: 'candidate', status: 'needs-identity', searchState: 'candidate-photo', candidates: [{ name, spotifyUrl: spotify(id), check:{accepted:true,name:"coincide",country:"coincide",genre:"coincide",discography:"coincide"}, hasPhoto: true, thumbnailUrl: photo(300) }] });
     const rows = [nominal(names[0], ids[0]), nominal(names[1], ids[1]), nominal(names[2], ids[2]),
       { ...nominal(names[3], ids[3]), category: 'ambiguous', searchState: 'ambiguous', candidates: [nominal(names[3], ids[3]).candidates[0], nominal(names[3], ids[4]).candidates[0]] },
       { ...nominal(names[4], ids[5]), category: 'protected', status: 'protected' },

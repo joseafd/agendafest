@@ -42,8 +42,19 @@ async function importLocal(preview, choices, file, root) {
         throw Error(row.name+' · Confirma la identidad en su ficha.');
       const current=data.artists.find(a=>a.id===id);
       const fields=current?.fields || {}, locked=current?.locked || [];
-      const selected=choice.photo;
+      let selected=choice.photo;
+      if (preview.manual && selected?.spotifyUrl) {
+        const candidate=[photo,...(photo?.candidates || []),preview.manual.get(JSON.stringify([row.name,source.url,selected.spotifyUrl]))]
+          .find(c=>c?.spotifyUrl===selected.spotifyUrl && c.imageUrl===selected.imageUrl && c.thumbnailUrl===selected.thumbnailUrl);
+        if (!candidate?.check || candidate.check.conflict || (!candidate.check.accepted && selected.kind!=='chosen'))
+          throw Error(row.name+' · Debes revisar el perfil de Spotify antes de asignarlo.');
+        selected={...candidate,kind:selected.kind};
+      }
       const profile={...match.incomingProfile,...row.profile,...photo?.socialProfiles};
+      if (photo?.status==='identity-conflict') {
+        delete profile.spotifyUrl;
+        if (/scdn\.co/.test(profile.imageUrl)) delete profile.imageUrl;
+      }
       const proposed={...profile,description:profile.description || bios.get(k)?.biography?.text,
         genre:profile.genre || selected?.genres};
       if(selected){

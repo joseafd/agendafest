@@ -146,6 +146,7 @@ const artistResponseSchema = {
           artistName: { type: 'STRING' }, country: { type: 'STRING', description: 'Nombre del país en español' },
           genre: { type: 'STRING', description: 'Género musical principal expresado en español' },
           description: { type: 'STRING' }, bio: { type: 'STRING', description: 'Biografía en español de 60 a 100 palabras' }, youtubeUrl: { type: 'STRING' },
+          albums: { type:'ARRAY', items:{type:'STRING'}, description:'Hasta tres discos citados expresamente por las fuentes. Lista vacía si no constan.' },
           imageUrl: { type: 'STRING' }, officialWebsite: { type: 'STRING' }, instagramUrl: { type: 'STRING' },
           facebookUrl: { type: 'STRING' }, xUrl: { type: 'STRING' }, tiktokUrl: { type: 'STRING' },
           sourceUrls: { type: 'ARRAY', items: { type: 'STRING' } }
@@ -162,7 +163,7 @@ function getArtistBatchSize(allowPaidSearch) {
   return allowPaidSearch ? 8 : 32;
 }
 
-async function enrichArtistsWithAi(lineup, edition) {
+async function enrichArtistsWithAi(lineup, edition, onSource = () => {}) {
   const apiKey = process.env.GEMINI_API_KEY;
   const provider = process.env.AI_PROVIDER || 'mock';
   if (provider === 'mock' || !apiKey) return lineup;
@@ -201,7 +202,10 @@ async function enrichArtistsWithAi(lineup, edition) {
     for (const artist of parsed.artists || []) metadata.set(artist.artistName.toLowerCase(), artist);
   }
 
-  return lineup.map(item => normalizeSpanishArtistMetadata({ ...item, ...(metadata.get(item.artistName.toLowerCase()) || {}) }));
+  const source=lineup.map(item => ({ ...item, ...(metadata.get(item.artistName.toLowerCase()) || {}) }));
+  const normalized=source.map(normalizeSpanishArtistMetadata);
+  onSource(source,normalized);
+  return normalized;
 }
 
 // Studio last resort: only already sourced facts, not model memory, Spotify
