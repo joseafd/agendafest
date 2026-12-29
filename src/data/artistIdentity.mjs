@@ -1,4 +1,8 @@
 import { isWackenArtistUrl } from './wackenIdentity.mjs';
+import placeholder from './artistPlaceholder.json' with { type: 'json' };
+
+const pendingName = new RegExp(placeholder.pattern, 'i');
+export const isArtistPlaceholder = name => pendingName.test(normalizeArtistName(name));
 
 export const normalizeArtistName = name => String(name ?? '').normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
 // Search and review only: punctuation and diacritics cannot establish identity.

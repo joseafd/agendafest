@@ -6,6 +6,24 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('las listas no cargan las biografías y cada texto se recupera por su ID', async () => {
+  const assets = new URL('../dist/assets/', import.meta.url);
+  const files = (await readdir(assets)).filter(name => /^artistProfiles-.*\.js$/.test(name));
+  const parts = await Promise.all(files.map(async name => (await import(new URL(name, assets))).default));
+  const directory = parts.find(part => part.artists);
+  const biographies = parts.find(part => !part.artists);
+  assert.ok(directory && biographies);
+  const source = JSON.parse(await readFile(new URL('../src/data/artistProfiles.json', import.meta.url), 'utf8'));
+  for (const artist of directory.artists) {
+    if (!artist.biographyId) continue;
+    assert.equal(artist.fields.description, undefined);
+    assert.equal(artist.biographyId, artist.id);
+    artist.fields.description = biographies[artist.biographyId];
+    delete artist.biographyId;
+  }
+  assert.deepEqual(directory, source);
+});
+
 test('el paquete JavaScript inicial se mantiene por debajo de 250 KB', async () => {
   const html = await readFile(path.join(root, 'dist/index.html'), 'utf8');
   const entryMatch = html.match(/<script[^>]+src="\.\/assets\/([^"]+\.js)"/);

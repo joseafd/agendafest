@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Play } from 'lucide-react';
 import type { ArtistSocialLinks } from '../data/artistSocialLinks';
@@ -11,6 +11,7 @@ import { artistOriginLabel, displayArtistLabel, profileGenreLabels } from '../ut
 
 export type BandProfileData = Partial<Omit<BandBio, 'name' | 'signingSession'>> & ArtistSocialLinks & {
   displayName?: string;
+  biographyId?: string;
   bandcampUrl?: string;
   logoUrl?: string;
 };
@@ -52,6 +53,17 @@ function getYouTubeVideo(url?: string) {
 
 export function BandProfile({ profile, language, beforeBiography }: { profile?: BandProfileData; language: Language; beforeBiography?: ReactNode }) {
   const labels = copy[language];
+  const id = profile?.biographyId;
+  const [bios, setBios] = useState<Record<string, string>>();
+  useEffect(() => {
+    if (!id || bios) return;
+    let active = true;
+    void import('../data/artistProfiles.json?biographies')
+      .then(module => { if (active) setBios(module.default); })
+      .catch(() => { /* Keep the fallback if the detail file is unavailable offline. */ });
+    return () => { active = false; };
+  }, [id, bios]);
+  const description = (id && bios?.[id]) || profile?.description;
   const videoId = getYouTubeVideo(profile?.youtubeUrl);
   const country = artistOriginLabel(profile?.country, language);
   const genre = profileGenreLabels(profile?.genre).map(label => displayArtistLabel(label, language)).join(' · ');
@@ -76,8 +88,8 @@ export function BandProfile({ profile, language, beforeBiography }: { profile?: 
         </dl>}
         {beforeBiography}
         {profile?.title && <h4>{profile.title}</h4>}
-        {profile?.description && <p className="af-band-detail-note af-band-profile-bio">{profile.description}</p>}
-        {!profile?.description && <p className="af-band-detail-note">{hasDetails ? biographyPending[language] : labels.pending}</p>}
+        {description && <p className="af-band-detail-note af-band-profile-bio">{description}</p>}
+        {!description && <p className="af-band-detail-note">{hasDetails ? biographyPending[language] : labels.pending}</p>}
       </section>
       {hasLinks && <div className="af-band-profile-links" role="group" aria-label={labels.links}>
         {links.map(([icon, label, href]) => external(href) &&

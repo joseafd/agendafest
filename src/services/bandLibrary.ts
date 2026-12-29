@@ -1,4 +1,5 @@
 import { hasEnded } from '../utils/editionDates';
+import { isArtistPlaceholder } from '../data/artistIdentity.mjs';
 import type { Act, FestivalEdition } from '../data/festivalData';
 import type { BandProfileData } from '../components/BandProfile';
 import type { ArtistDirectory, ArtistRecord } from './artistDirectory';
@@ -56,6 +57,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
   const configs = new Map(editions.map(({ config }) => [config.edicionId, config]));
 
   function add(reference: BandReference, artist: ArtistRecord | undefined, makeProfiles: () => [Profile, Profile], appearance?: BandAppearance) {
+    if (isArtistPlaceholder(reference.name)) return;
     const key = bandReferenceKey(reference);
     if (!key || (appearance && byReference.has(key))) return;
     const id = artist ? identityKey(artist.id) : key;
@@ -119,6 +121,7 @@ export function buildBandLibrary({ editions, catalog, resurrectionWatch, roadbur
     }
   }
   for (const entry of saved) {
+    if (isArtistPlaceholder(entry.reference.name)) continue;
     const refKey = bandReferenceKey(entry.reference);
     const artistId = savedArtistId(entry, directory);
     const artist = artistId ? directory.findById(artistId) : undefined;

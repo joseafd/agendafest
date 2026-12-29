@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { agendaFestData } from '../src/data/festivalData.ts';
 import { getArtistSocialLinks } from '../src/data/artistSocialLinks.ts';
-import { announcedArtistKey, artistFields, canonicalArtistSource, normalizeArtistName, scheduledArtistKey, spotifyArtistId } from '../src/data/artistIdentity.mjs';
+import { announcedArtistKey, artistFields, isArtistPlaceholder, canonicalArtistSource, normalizeArtistName, scheduledArtistKey, spotifyArtistId } from '../src/data/artistIdentity.mjs';
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
 const reviewed = read('../src/data/announcedBandLinks.json');
@@ -15,6 +15,7 @@ const pack = profile => Object.fromEntries(Object.keys(artistFields).filter(fiel
   .map(field => [field, profile[field]]));
 
 for (const edition of Object.values(agendaFestData)) for (const day of edition.days) for (const act of day.acts) {
+  if (isArtistPlaceholder(act.band)) continue;
   const key = scheduledArtistKey(act.band, act.bio?.spotifyUrl, edition.config.edicionId, act.id);
   const spotifyId = spotifyArtistId(act.bio?.spotifyUrl);
   const fields = pack({ ...act.bio, ...getArtistSocialLinks(act.band) });
@@ -93,6 +94,7 @@ if (process.argv.includes('--include-announced')) {
     ...resu.artists.map(name => ({ name, url: resu.source })),
   ];
   for (const { name, url: fullUrl, profile } of rows) {
+    if (isArtistPlaceholder(name)) continue;
     const url = canonicalArtistSource(fullUrl);
     if (!url || typeof name !== 'string' || name.trim().length === 0 || name.length > 150 ||
         (fullUrl !== resu.source && !prefixes.some(prefix => url.startsWith(prefix) && /^[^/]+$/.test(url.slice(prefix.length))))) continue;

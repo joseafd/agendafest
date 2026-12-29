@@ -16,7 +16,8 @@ const aliases = artist => [artist.name, artist.fields?.displayName, ...artist.so
 // Name matches only produce a review queue. Never choose an identity by name.
 async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
   const { artistSearchKey, normalizeArtistName, announcedArtistKey, spotifyArtistId, canonicalArtistSource, artistFields } = await identity;
-  const roster = edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? [];
+  const { isArtistPlaceholder } = await identity;
+  const roster = (edition.lineupWatch?.artists ?? edition.posterLineup?.artists ?? []).filter(a => !isArtistPlaceholder(a.name));
   const proofFor = await createIntakeEvidence(edition, directory);
   const names = new Map(), sources = new Map(), spotify = new Map(), storedSpotify = new Map(), explicit = new Map();
   const add = (map, key, artist) => { if (key) { const set = map.get(key) ?? new Set(); set.add(artist); map.set(key, set); } };
@@ -147,7 +148,7 @@ function plain(value, maxLength) {
 }
 
 async function saveArtist(id, input, file = directoryFile) {
-  const { artistFields, canonicalArtistSource, announcedArtistKey, spotifyArtistId, artistSearchKey } = await identity;
+  const { artistFields, isArtistPlaceholder, canonicalArtistSource, announcedArtistKey, spotifyArtistId, artistSearchKey } = await identity;
   if (id !== 'new' && !idPattern.test(id)) throw issue(404, 'No se encontró la ficha.');
   if (!isRecord(input) || !isRecord(input.patch) || !Array.isArray(input.locked) ||
       input.locked.length > Object.keys(artistFields).length || input.locked.some(key => typeof key !== 'string' || !Object.hasOwn(artistFields, key))) {
@@ -163,6 +164,7 @@ async function saveArtist(id, input, file = directoryFile) {
   if (input.source != null) {
     const url = canonicalArtistSource(input.source.url);
     const name = input.source.name;
+    if (isArtistPlaceholder(name)) throw issue(400, 'El invitado pendiente de anuncio no identifica a una banda.');
     if (!url || !plain(name, 150) || !name.trim()) throw issue(400, 'Indica la URL HTTPS y el nombre exacto de la banda en el cartel.');
     const key = announcedArtistKey(name, url);
     if (data.artists.some(row => row.id !== artist.id && row.sources.some(source => announcedArtistKey(source.name, source.url) === key))) {
@@ -180,6 +182,7 @@ async function saveArtist(id, input, file = directoryFile) {
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
     let value = raw === null ? null : raw.trim() || null;
     if (value) value = normalizeField(field, value, artist.name, true);
+    if (field === 'displayName' && isArtistPlaceholder(value)) throw issue(400, 'Indica el nombre de la banda.');
     if (value && value.length > limit) throw issue(400, label + ': el valor normalizado es demasiado largo.');
     artist.fields[field] = value;
   }

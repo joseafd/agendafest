@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { isArtistPlaceholder } from '../data/artistIdentity.mjs';
 import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
 import { announcedProfile } from '../services/announcedBandProfiles';
 import { useArtistDirectory } from '../hooks/useArtistDirectory';
@@ -114,7 +115,8 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
   const review = useSpotifyPhotoReview();
   const saved = useFollowedBands();
   const agenda = useAnnouncedAgenda();
-  const sorted = useMemo(() => [...(artists ?? [])].sort((a, b) => a.name.localeCompare(b.name, language)), [artists, language]);
+  const sorted = useMemo(() => (artists ?? []).filter(a => !isArtistPlaceholder(a.name))
+    .sort((a, b) => a.name.localeCompare(b.name, language)), [artists, language]);
   const villageCount = sorted.filter(artist => artist.area === 'wackinger-village').length;
   const search = artistSearchKey(current.query);
   const filtered = sorted.filter(artist => (!current.villageOnly || !villageCount || artist.area === 'wackinger-village') &&
@@ -129,10 +131,14 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
     return selectSpotifyReviewPhoto(review.index, editionId, artist.name, url, record, announcedProfile(official, record, source, true));
   };
   const photoAudit = import.meta.env.DEV && review.enabled && review.index && directory && editionId && artists
-    ? auditAnnouncedIntake(editionId, artists.map(artist => ({ ...artist, url: artist.source.url })), directory, {}, review.index) : undefined;
+    ? auditAnnouncedIntake(editionId, sorted.map(artist => ({ ...artist, url: artist.source.url })), directory, {}, review.index) : undefined;
   return (
     <section className="af-catalog-lineup" aria-labelledby={titleId}>
-      <h2 id={titleId}>{artists ? labels.count(artists.length) : labels.title}</h2>
+      <h2 id={titleId}>{artists ? labels.count(sorted.length) : labels.title}</h2>
+      {!search && artists?.filter(a => isArtistPlaceholder(a.name)).map(a =>
+        <p className="af-band-detail-note" key={JSON.stringify([a.name, a.source.url])}>
+          {a.name}{a.programme && <> · {formatProgrammeDay(a.programme.date, language)} {a.programme.stage}</>}
+        </p>)}
       {review.enabled && <p className="af-spotify-review-notice" role="status">{review.unavailable ? spotifyReviewCopy[language].unavailable : spotifyReviewCopy[language].active}{photoAudit && <><br />{spotifyReviewCopy[language].coverage(photoAudit.photos, photoAudit.reviewPhotos.length, photoAudit.missingAfterReview.length, photoAudit.roster)}</>}</p>}
       <div className="af-catalog-controls">
         <label className="af-catalog-find">

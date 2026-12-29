@@ -149,7 +149,7 @@ it('vincula Roadburn a Anna von Hausswolff sin perder la ficha, las dos aparicio
   expect(record.fields).toEqual({ displayName: name, country: 'Suecia', genre: 'Darkwave neo classique',
     description: expect.stringContaining('Anna von Hausswolff nació en Gotemburgo'),
     youtubeUrl: 'https://www.youtube.com/watch?v=Nre0hcDz5TI', instagramUrl: 'https://instagram.com/annavonhausswolff',
-    facebookUrl: 'https://facebook.com/annavonhausswolff' });
+    facebookUrl: 'https://facebook.com/annavonhausswolff', officialWebsite: 'https://annavonhausswolff.se/' });
   expect(record.locked).toEqual([]);
   expect(record.scheduled).toEqual([]);
   expect(directory.findAnnounced(hellfestRef.name, hellfestRef.url)).toBe(record);

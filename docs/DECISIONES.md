@@ -211,6 +211,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 67. **Seguimiento de la web oficial** — *28 de diciembre de 2026.* Mantener la consulta diaria ordinaria, añadir otra entre 30 y 6 días antes y consultar cada hora desde cinco días antes hasta el último día local de la edición. Reservar la revisión humana para excepciones. Una ausencia aislada no acredita una cancelación. Aplazar la automatización de redes sociales.
 
+68. **Invitados pendientes de anuncio** — *29 de diciembre de 2026.* «VERY SPECIAL GUEST» anuncia un invitado cuya identidad aún se desconoce. Conservar el aviso del festival sin crear ni contabilizar una banda ni permitir seguirla. Cuando el festival anuncie el nombre, aplicar las comprobaciones normales de identidad.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
