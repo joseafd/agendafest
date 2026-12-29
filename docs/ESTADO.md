@@ -6,6 +6,27 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Reimportación de Karmøygeddon, YouTube y cola de biografías · 29 de diciembre de 2026
+
+En desarrollo, sin publicar. Reprocesado el texto del [horario oficial](https://www.karmoygeddon.no/schedule) con el lector de la edición y la importación local sobre una copia aislada de la revisión 5. Las 41 actuaciones coinciden en banda, día, escenario y horas. Cero altas, cambios, duplicados y errores. Se mantienen los 39 perfiles guardados. Blood Fire Death y Sublime Eyes siguen sin Spotify acreditado (dos avisos por cada banda). DNS local sin acceso directo, sin consultas en vivo a Spotify. Borrador original intacto.
+
+Se repusieron los diez enlaces de YouTube en el directorio y Excel y se regeneraron los datos de la app. 338 fichas con YouTube y 334 filas con enlace. Canales o publicaciones individuales según la evidencia, sin asociar a la banda el canal general de una discográfica.
+
+- [CONSERVATIVE MILITARY IMAGE](https://www.youtube.com/watch?v=RdqPLtt55tg) · distribución de Lionheart Records
+- [CRIPPLING ALCOHOLISM](https://www.youtube.com/watch?v=zjcqahOXIQs) · publicación de The Flenser
+- [MACHUKHA](https://www.youtube.com/channel/UCN9sOLH1wKBFRJX96u_cQNA) · canal
+- [RAISED BY OWLS](https://www.youtube.com/watch?v=lKOYbzrTKvM) · vídeo de la banda
+- [EVERGREY](https://www.youtube.com/channel/UCujgv2Lm1wJqO6PPJHNOSFQ) · canal
+- [GRANDSON](https://www.youtube.com/channel/UC22gMfQuek7x6mdsoJ1qFSQ) · canal
+- [NEVERMORE](https://www.youtube.com/channel/UCnLub0MoYRrOMmaslVVRGwA) · canal
+- [SABATON](https://www.youtube.com/channel/UCjQhd1APsd5NQhiVZV7GYzg) · canal
+- [SLOW CRUSH](https://www.youtube.com/watch?v=ftULT_HxAiI) · vídeo de la banda
+- [UNDERWAVES](https://www.youtube.com/watch?v=O1hGnesB50Y) · vídeo de la banda
+
+**Procedimiento de biografías.** `node importador/biography-priorities.js` lee los estados públicos existentes sin ejecutar monitores. Admite como primer argumento un JSON local con el par [catálogo, Roadburn]. Identidad por referencia de origen y nombre, nunca por nombre solo. Prioriza presencia en varias ediciones y luego la fecha. Con `--propose` intenta ampliar las 20 primeras fichas aptas usando páginas oficiales. Para la tanda siguiente, añadir `--offset=20`. Salida JSON de revisión, sin escribir fichas. Comprobar la fuente y el sujeto antes de aceptar en Studio. El texto inicial de país y estilo no equivale a una biografía validada.
+
+Corte del 29/12 sobre los datos de seguimiento vigentes. 394 pendientes, 97 en varias ediciones, 293 en una, dos históricas sin vinculación actual y dos protegidas. De las 390 activas, 281 admiten texto inicial, 28 presentan discrepancias y 81 necesitan más datos. La primera tanda externa no produjo ampliaciones con el acceso disponible. Compilación, auditoría de enlaces y 20 pruebas dirigidas correctas. Siguiente paso, revisar las discrepancias y contrastar las propuestas con conectividad disponible.
+
 ### Biografías, redes y revisión de importaciones · 29 de diciembre de 2026
 
 En desarrollo. Repetir con `node importador/audit-biographies.js` (solo lectura). 767 fichas, 373 con biografía y 394 sin ella. En Excel, 371 biografías en 375 filas. Revisadas 67 celdas de biografía y 24 descripciones del directorio, incluidos espacios invisibles. Se reaplicaron correcciones documentadas en la auditoría del 25/12. Se corrigieron fragmentos o mezclas de idioma de [Bleed From Within](https://www.nuclearblast.com/pages/bleed-from-within), [Immortal Disfigurement](https://www.lambgoat.com/news/36080/ex-lorna-shore-vocalist-cj-mccreery-launches-new-band-immortal-disfigurement/), [The Browning](https://www.thebrowning.net/), [Dark Moor](https://dark-moor.com/), [Man With A Mission](https://www.mwamjapan.info/) y [Sepultura](https://www.sepultura.com.br/). Web de [Cryptopsy](https://linktr.ee/Cryptopsy) alineada en Excel. Regeneración por sync_excel y comprobación de bloqueos.

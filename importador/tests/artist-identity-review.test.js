@@ -138,3 +138,28 @@ test('only includes active tracked editions and honors explicit changes to the R
   assert.equal(rows.some(row => row.edition === roadburn.edition), true);
   assert.equal((await reviewArtistIdentities(rows, [])).excluded, 1);
 });
+
+test('Biografías prioriza fuentes exactas, aparta bloqueos y conflictos y no altera el directorio', async () => {
+  const {priorities,propose}=require('../biography-priorities');
+  const {load}=require('../html-reader');
+  const source={name:'Alpha',url:'https://one.example/bands/alpha'};
+  const other={name:'Alpha',url:'https://two.example/bands/alpha'};
+  const item={id:'a',name:'Alpha',sources:[source,other],fields:{country:'España',genre:'Heavy metal'},locked:[]};
+  const artists=[item,{...item,id:'b',sources:[],locked:['description']},{...item,id:'c',sources:[]}];
+  const before=structuredClone(artists);
+  const catalog={version:1,editions:[source,other].map((s,i)=>({
+    id:'festival-'+i,startDate:'2027-04-15',endDate:'2027-04-17',lineup:s.url,lineupWatch:{artists:[{...s}]}
+  }))};
+  const rank=()=>priorities(artists,catalog,{version:1,edition:'roadburn-2027',artists:[]},'2026-12-29');
+  const rows=await rank();
+  assert.deepEqual(rows.map(r=>r.priority),['varias ediciones','sin edición enlazada','protegida']);
+  assert.match(rows[0].initial,/España/);
+  await propose(rows,artists,'2026-12-29',async()=>load('<main><h1>Alpha</h1><p>Alpha is a metal band formed in 2005.</p></main>'));
+  assert.match(rows[0].proposal.description,/2005/);
+  assert.equal(rows[0].proposal.source,source.url);
+  assert.deepEqual(artists,before);
+  catalog.editions[0].lineupWatch.artists[0].profile={country:'FRANCE'};
+  const [disputed]=await rank();
+  assert.deepEqual(disputed.conflicts,['country']);
+  assert.equal(disputed.initial,undefined);
+});
