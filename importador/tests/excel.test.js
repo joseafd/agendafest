@@ -81,7 +81,7 @@ async function runExcelTests() {
         url: 'https://www.resurrectionfest.es/'
       },
       lineup: [{
-        artistName: 'Annisokay', spotifyId: '', country: 'Alemania', genre: 'Modern Metalcore',
+        artistName: 'Annisokay', spotifyId: '', country: 'ALLEMAGNE', genre: 'Modern Metalcore / THRASH METAL',
         instagramUrl: '', bio: 'Bio de la banda...', day: '2026-07-01', stage: 'Main Stage',
         startTime: '15:00', endTime: '16:00'
       }]
@@ -97,7 +97,9 @@ async function runExcelTests() {
     assert.strictEqual(spotify.current, '7lAi1Cv19DsukgGjbZQxFg');
     assert.strictEqual(genre.decision, 'actualizar');
     assert.strictEqual(genre.current, 'Metalcore');
-    assert.strictEqual(genre.proposed, 'Modern Metalcore');
+    assert.strictEqual(genre.proposed, 'Modern metalcore');
+    assert.strictEqual(artist.fields.find(f => f.field === 'Género secundario').proposed, 'Thrash metal');
+    assert.strictEqual(artist.fields.find(f => f.field === 'País').decision, 'sin_cambios');
     assert.strictEqual(instagram.decision, 'mantener');
 
     await saveImportToExcel(proposal, 'test-user', 'IMP-preview-preserve');
@@ -357,7 +359,7 @@ async function runExcelTests() {
         },
         {
           artistName: 'Test Rockstadt Band', day: '2026-08-01', stage: 'Andrei Calmuc Stage', startTime: '02:00', endTime: '03:00',
-          country: 'Rumanía', genre: 'Metal', description: 'Banda de prueba.', bio: 'Biografía verificada de prueba.',
+          country: 'ROMANIA', genre: 'METAL/Metal, Heavy-Metal', description: 'Banda de prueba.', bio: 'Biografía verificada de prueba.',
           youtubeUrl: 'https://youtube.com/watch?v=test', imageUrl: 'https://example.com/image.jpg',
           instagramUrl: 'https://instagram.com/test', facebookUrl: 'https://facebook.com/test',
           sourceUrls: ['https://example.com/source']
@@ -400,6 +402,7 @@ async function runExcelTests() {
     assert.ok(rockstadtArtist, 'El artista nuevo debe existir');
     assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('País')).value, 'Rumanía');
     assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('Género principal')).value, 'Metal');
+    assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('Género secundario')).value, 'Heavy metal');
     assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('Bio')).value, 'Biografía verificada de prueba.');
     assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('Revisado')).value, false, 'Una bio demasiado corta no debe marcar la ficha como completa');
     assert.strictEqual(rockstadtArtist.getCell(artistHeaders.indexOf('Imagen Aprobada')).value, false);

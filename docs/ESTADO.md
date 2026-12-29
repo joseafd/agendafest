@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Normalización durante la carga · 29 de diciembre de 2026
+
+La carga y los filtros comparten las reglas de país y estilo. Normalizar antes de guardar en altas por URL, enriquecimiento de catálogo, editor de Studio, avances y Excel. Conservar la evidencia original y los bloqueos. Países reconocidos en español, traducción en pantalla y revisión de orígenes sin identificar. Hasta dos estilos distintos en orden de fuente después de eliminar equivalencias. Rechazar un tercer estilo manual. Excel separa Género principal y Género secundario y los avances guardan una lista. Por compatibilidad el directorio, el editor y la ficha generada aún intercambian texto normalizado. Sin migración masiva ni escrituras sobre el Excel de trabajo. Probado el recorrido en copia temporal con 390 actuaciones, las pruebas dirigidas y la compilación. Pendiente verificar la PR 31 ampliada y publicar solo con autorización.
+
 ### Filtros de Horarios · 29 de diciembre de 2026
 
 En desarrollo, en la PR 31. Se retira la guía de instalación de Filtrar y ordenar y se conserva en Inicio. Países independientes, traducidos y ordenados según el idioma, con selección por código. Hasta dos estilos por actuación, independientes y normalizados como en las fichas. Se interpretan también los filtros antiguos combinados. Sin editar los datos generados. Auditoría de las ocho ediciones con horarios (390 actuaciones): 56 valores de origen que normalizar, dos ausentes y 24 actuaciones con dos estilos. Pasaron 37 pruebas dirigidas y la compilación. Pendiente comprobar la PR actualizada y publicar solo con autorización.

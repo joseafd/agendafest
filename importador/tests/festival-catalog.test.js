@@ -130,7 +130,7 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   const saved = await read();
   const image = 'https://www.wacken.com/fileadmin/_processed_/a/b/alpha.jpg';
   assert.deepEqual(saved.wacken2027.lineupWatch.artists.find(artist => artist.name === 'Alpha').profile, {
-    country: 'Finland', imageUrl: image, thumbnailUrl: image, spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012',
+    country: 'Finlandia', imageUrl: image, thumbnailUrl: image, spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012',
     youtubeUrl: 'https://www.youtube.com/watch?v=abcd1234ABC', instagramUrl: 'https://instagram.com/alpha',
   });
   records[0].thumbnail = 'https://other.example/fileadmin/_processed_/alpha.jpg';
@@ -141,6 +141,18 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   assert.equal((await run('2026-12-11')).lineups[0].additions, 1);
   assert.equal((await run('2026-12-12')).changed, false);
 
+test('normaliza al incorporar un perfil sin modificar la observación ni los datos ya publicados', () => {
+  const { mergeLineup } = require('../catalog-lineup');
+  const { mergeObservedArtistProfiles } = require('../catalog-artist-profiles');
+  const input = { name: 'Alpha', url: 'https://festival.example/alpha',
+    profile: { country: 'FRANCE', genre: 'BLACK-METAL / Black metal, THRASH METAL' } };
+  const {registry} = mergeLineup(undefined, [input], '2026-12-29');
+  assert.deepEqual(registry.artists[0].profile, { country: 'Francia', genre: 'Black metal, Thrash metal' });
+  assert.equal(input.profile.country, 'FRANCE');
+  const prior = { artists: [{ ...input, profile: { country: 'Bélgica' } }] };
+  const merged = mergeObservedArtistProfiles(prior, [input]);
+  assert.deepEqual(merged.registry.artists[0].profile, { country: 'Bélgica', genre: 'Black metal, Thrash metal' });
+});
   const extraVillage = '/en/news-infos/news-details/more-wackinger/';
   pages.set(wackenNewsUrl, load(`<section class="card-body"><a href="${extraVillage}"><h3>2 New Acts: Wackinger Village 2027</h3></a></section>`));
   pages.set(new URL(extraVillage, wackenUrls.tickets).href, wackenNews('2 New Acts: Wackinger Village 2027', '2026-12-13', '<p>2 new acts for the Wackinger Village at W:O:A 2027.</p><p><strong>Iota, Kappa</strong></p>'));
@@ -151,6 +163,7 @@ test('el monitor diario de Wacken protege a los clientes v1 y solo publica altas
   const latest = await read();
   assert.deepEqual(latest.wacken2027.lineupWatch.updates.map(item => item.detectedOn), ['2026-12-13', '2026-12-11']);
   assert.equal((await run('2026-12-14')).changed, false);
+
 
   const baselinePage = pages.get(wackenUrls.baseline);
   pages.set(wackenUrls.baseline, null);

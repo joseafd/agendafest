@@ -1,3 +1,4 @@
+const { origin, styles } = require('./importador/artist-metadata');
 const fs = require('fs');
 const path = require('path');
 const XLSX = require('xlsx');
@@ -109,8 +110,9 @@ function normalizeArtistName(name) {
 artistasData.forEach(art => {
   const id = String(art['Artista ID']).toLowerCase().trim();
   const name = String(art['Nombre']).trim();
-  const country = art['País'] ? String(art['País']).trim() : '';
-  const genre = art['Género principal'] ? String(art['Género principal']).trim() : '';
+  const country = origin(art['País'], name);
+  // Accept both legacy combined cells and the new pair of separate columns.
+  const genre = styles([art['Género principal'], art['Género secundario']].filter(Boolean), name).join(', ');
   const rawDesc = art['Descripción'] ? String(art['Descripción']).trim() : '';
   const rawBio = art['Bio'] ? String(art['Bio']).trim() : '';
   const youtubeUrl = art['YouTube'] ? String(art['YouTube']).trim() : '';

@@ -1,3 +1,4 @@
+const { origin, styles, incomingProfile: normalizeProfile } = require('./artist-metadata');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { hash, readSnapshot: readDirectory, replaceDirectory } = require('./artist-directory-storage');
@@ -110,7 +111,7 @@ async function reviewIntakeIdentities(edition, directory, { getPage } = {}) {
     const candidates = [...new Set([...matches, ...exact, ...owners])].map(a => ({ id: a.id, name: a.fields?.displayName ?? a.name, country: a.fields?.country, sources: a.sources }));
     const status = conflicts ? 'conflict' : matches.some(a => a !== record) ? 'review' : record ? (exact.length ? 'linked' : (prior?.socialOnly || (proof?.social && !officialId)) ? 'verified-social' : 'verified-spotify') : 'new';
     const websiteEvidence = !conflicts && appearance.verifiedWebsiteAccount && sourceId ? { website: appearance.verifiedWebsiteAccount, spotifyUrl: appearance.profile.spotifyUrl } : undefined;
-    const incomingProfile = Object.fromEntries(Object.entries(appearance.profile ?? {}).filter(([field, value]) => Object.hasOwn(artistFields, field) && typeof value === 'string' && value.trim()));
+    const incomingProfile = Object.fromEntries(Object.entries(normalizeProfile(appearance.profile, appearance.name)).filter(([field, value]) => Object.hasOwn(artistFields, field) && typeof value === 'string' && value.trim()));
     return { name: appearance.name, url, status, incomingProfile, ...(record && !conflicts && { artistId: record.id }), ...(websiteEvidence && { websiteEvidence }), ...(proof && ['verified-spotify','verified-social'].includes(status) && { evidence: { prior: proof.prior, witness: proof.witness, extra: proof.extra, reason: proof.reason } }), ...(prior?.socialOnly && status === 'verified-social' && { evidence: {
       prior: prior.url, witness: prior.social, extra: url, reason: 'Una cuenta artística exclusiva coincide con la ficha oficial de otro festival.',
     } }), ...(prior && status === 'verified-spotify' && { evidence: { prior: prior.url, witness: websiteEvidence.website, extra: prior.social || websiteEvidence.spotifyUrl, reason: prior.social ? 'Coincide una cuenta social exacta de la banda entre ambas fuentes.' : 'La ficha oficial anterior enlaza la misma web o cuenta de artista confirmada en esta consulta.' } }), candidates };
@@ -191,8 +192,10 @@ async function saveArtist(id, input, file = directoryFile) {
     if (!Object.hasOwn(artistFields, field)) throw issue(400, 'Hay un campo de ficha no reconocido.');
     const [label, limit] = artistFields[field];
     if (raw !== null && !plain(raw, limit)) throw issue(400, `${label}: el valor no es válido o es demasiado largo.`);
-    const value = raw === null ? null : raw.trim() || null;
-    if (value && field === 'genre' && value.split(/[,;|]|\s+\/\s+/).filter(part => part.trim()).length > 2) throw issue(400, 'Indica como máximo dos géneros separados por coma.');
+    let value = raw === null ? null : raw.trim() || null;
+    if (value && field === 'country') value = origin(value, artist.name);
+    if (value && field === 'genre') value = styles(value, artist.name, true).join(', ');
+    if (value && value.length > limit) throw issue(400, label + ': el valor normalizado es demasiado largo.');
     if (value && (field.endsWith('Url') || field === 'officialWebsite') && !httpsLink(value, field, spotifyArtistId)) throw issue(400, `${label}: introduce un enlace HTTPS válido de esta plataforma.`);
     artist.fields[field] = value;
   }

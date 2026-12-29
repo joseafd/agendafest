@@ -7,12 +7,33 @@ const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('
 const { createQualityChecker, reviewIntakeQuality, reviewLegacyQuality } = require('../artist-quality');
 const { reviewSpotifyPhotos } = require('../catalog-spotify-photos');
 
+test('Studio normaliza las entradas antes de escribir y rechaza orígenes ambiguos sin cambios parciales', async t => {
+  const file = await fixture(t);
+  const {revision} = await getArtist(original.id, file);
+  const save = patch => saveArtist(original.id, { revision, patch, locked: original.locked }, file);
+  await assert.rejects(save({country: 'FRANCE / XYZ'}), {status: 400});
+  await assert.rejects(save({genre: 'Metal/Punk/Rock'}), {status: 400});
+  const result = await save({country: 'NORVEGE / Sweden / NO', genre: 'Metal-core/Metalcore; Melodic death metal'});
+  const data = JSON.parse(await fs.readFile(file, 'utf8'));
+  assert.equal(data.artists[0].fields.country, 'Noruega / Suecia');
+  assert.equal(data.artists[0].fields.genre, 'Metalcore, Death metal melódico');
+  assert.deepEqual(result.artist.locked, original.locked);
+});
+
+test('la carga por Spotify conserva dos estilos distintos y es idempotente', () => {
+  const { normalizeSpanishArtistMetadata } = require('../gemini');
+  const row = normalizeSpanishArtistMetadata({country:'UK', spotifyGenres:['Heavy-Metal', 'heavy metal', 'POSTROCK', 'punk']});
+  assert.equal(row.country, 'Reino Unido');
+  assert.equal(row.genre, 'Heavy metal, Post-rock');
+  assert.deepEqual(normalizeSpanishArtistMetadata(row), row);
+});
 const url = 'https://festival.example/artist/alpha';
 const original = {
   id: 'af-12345678901234567890', name: 'Alpha', scheduled: ['known-act'], sources: [{ name: 'Alpha', url }],
   fields: { instagramUrl: 'https://instagram.com/alpha', spotifyUrl: 'https://open.spotify.com/artist/1234567890123456789012' },
   locked: ['spotifyUrl'], verifiedSpotify: '1234567890123456789012',
 };
+
 
 test('reviewed Rock Imperium evidence reuses only the confirmed directory identities and photos, without writing', async () => {
   const { rockImperium: pilot } = require('../../src/data/testPilots2027.json');
