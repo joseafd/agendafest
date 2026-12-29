@@ -223,6 +223,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 73. **Comparación de agendas por columnas** — *29 de diciembre de 2026.* En Mis amigos, comparar las actuaciones de cada persona en columnas paralelas con una escala horaria común. Conservar la lista como alternativa y respetar los permisos y la disponibilidad de horarios.
 
+74. **Columna personal fija y Solo coincidencias** — *29 de diciembre de 2026.* Mantener visibles las horas y la columna Tú al desplazar las agendas. En Columnas y Lista, permitir mostrar solo actuaciones guardadas por el usuario y al menos un amigo seleccionado que comparta horarios. El filtro visual debe preservar el cálculo de huecos con las agendas completas.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

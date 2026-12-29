@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Mis amigos · Columna fija y Solo coincidencias · 29 de diciembre de 2026
+
+[Decisión 74 y prueba](MIS_AMIGOS.md#12-comparación-gráfica-por-columnas). El prototipo independiente compacta la cuadrícula, fija Tú junto a las horas y filtra Columnas y Lista sin cambiar los huecos calculados. Comprobado en Edge a 320, 360 y 412 px con selecciones ficticias. Pendiente validar en móvil antes de integrar en la aplicación. Sin despliegue.
+
 ### Mis amigos · Comparación por columnas · 29 de diciembre de 2026
 
 [Decisión 73 y recorrido de prueba](MIS_AMIGOS.md#12-comparación-gráfica-por-columnas). El prototipo independiente incorpora columnas por persona y mantiene Lista. Se comprobaron coincidencias, solapes en una columna, huecos, madrugada, permisos y acceso a quedadas. Pendiente revisar la maqueta antes de integrar la vista en la aplicación. Sin despliegue.
