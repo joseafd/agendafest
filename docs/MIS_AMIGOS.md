@@ -278,3 +278,16 @@ El ejemplo calcula subconjuntos de dos agendas de amigos con horarios completos.
 - Bloquear a Ana retira sus coincidencias y propuestas de las vistas. Las respuestas sin conexión se marcan pendientes en la simulación.
 
 Los controles de red y cambio de hora son simulaciones locales. No se envían invitaciones ni se activa sincronización social. La integración con datos reales queda pendiente.
+
+## 12. Comparación gráfica por columnas
+
+El prototipo abre Agendas en Columnas y mantiene Lista como alternativa. La primera columna recoge la selección propia y las siguientes muestran los horarios visibles de los amigos elegidos. Las horas y los nombres se mantienen a la vista al desplazarse. La altura de una tarjeta corresponde a su duración y su posición vertical al inicio en la hora local del recinto. La madrugada se presenta a continuación de la noche, dentro de la jornada del festival.
+
+- **Coincidencia.** Cuando dos personas han guardado la misma actuación y una de ellas es el usuario, sus tarjetas quedan alineadas y marcadas con «En común». Seguir a la banda no basta.
+- **Solape personal.** Dos actuaciones simultáneas de la misma persona se colocan lado a lado dentro de su columna. El aviso indica los minutos de conflicto. Si hace falta más espacio se desplaza la cuadrícula, sin ensanchar el resto de la página.
+- **Huecos comunes.** Las bandas horizontales discontinuas permiten iniciar una propuesta para todo el grupo según la duración, el margen y la franja elegidos en Buscar hueco. No afirman que los asistentes estén disponibles. Si se selecciona una agenda privada o incompleta, mostrar el motivo, sin dibujar una columna vacía ni ofrecer huecos de todo el grupo.
+- **Acciones.** Pulsar una actuación abre la ficha con las opciones de quedar antes o después. Cambiar a Lista conserva la selección. Los atajos horarios permiten saltar a otra parte de la jornada.
+
+### Recorrido de prueba
+
+Karmøygeddon 2027, jueves 29. Comprobar Evig Natt con Ana y Sylosis con Dani. Al pulsar Fury en la columna de Ana y añadirla a la agenda propia, se muestra el solape personal de cinco minutos con Sylosis. Quitar Fury y usar la franja común de 20:55 a 22:00 para proponer una quedada. Seleccionar una agenda privada debe retirar los huecos de todo el grupo. El prototipo usa horarios del catálogo y selecciones ficticias.

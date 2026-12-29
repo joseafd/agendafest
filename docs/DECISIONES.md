@@ -221,6 +221,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 72. **Coincidencias y quedadas en contexto** — *29 de diciembre de 2026.* Priorizar los conciertos en común, buscar huecos entre las agendas compartidas e integrar las quedadas en Agendas y en cada actuación. Retirar la sección independiente de Quedadas. Distinguir seguimiento de banda, selección de concierto y presencia física. Una agenda oculta o incompleta no acredita disponibilidad. Mantener la mensajería fuera de AgendaFest.
 
+73. **Comparación de agendas por columnas** — *29 de diciembre de 2026.* En Mis amigos, comparar las actuaciones de cada persona en columnas paralelas con una escala horaria común. Conservar la lista como alternativa y respetar los permisos y la disponibilidad de horarios.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
