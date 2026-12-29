@@ -80,8 +80,8 @@ flowchart LR
    - Sin cuenta iniciada, la tarjeta explica en dos frases qué desbloquea («Compara carteles y agendas, sabe quién va y queda en el recinto») con acción clara **Activar Mis amigos / Iniciar sesión**, sin bloquear el resto de la app.
 2. **Dentro de la plantilla común de cada edición** (sin alterar el orden ni el sentido de las seis pestañas existentes):
    - En la cabecera o resumen de edición: control discreto de asistencia (`Voy` / `Me interesa`), separado del corazón de **seguir festival**.
-   - En **Bandas**: indicador opcional de «X amigos la siguen» (solo amigos con visibilidad habilitada).
-   - En **Agenda** de la edición y la vista propia **Mi agenda** (integración concreta pendiente del diseño funcional de ese pilar): selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Encuentros** de esa edición.
+   - En **Line Up**: indicador opcional de «X amigos la siguen» (solo amigos con visibilidad habilitada).
+   - En **Horarios** de la edición y la vista propia **Mi agenda**: selector/capa **«Con amigos»** (solo cuando el usuario tenga amigos con asistencia/agenda compartida en esa edición) que superpone coincidencias y muestra **Encuentros** de esa edición.
    - En **Recinto** *(Nivel 5)*: puntos de encuentro fijados para esa edición.
 3. **Dentro de la ficha de banda:**
    - Bloque ligero «Amigos que siguen a [Banda]» (respetando la **identidad verificada** de `artistProfiles.json`; si la aparición no está vinculada, solo cuenta amigos en esa misma aparición exacta, nunca por nombre).
@@ -196,3 +196,59 @@ Controles obligatorios para App Store y Google Play:
 4. **Bloqueo dentro de un grupo:** si A bloquea a B y ambos están en un grupo con C, A y B dejan de ver sus datos individuales entre sí, mientras C conserva su grupo normal.
 5. **Conflictos offline:** un cambio offline en el móvil A y otro distinto en el móvil B sobre `Mi agenda` deben resolverse por fusión aditiva / última modificación por entidad (sin sobrescribir toda la agenda entera).
 6. **Enlaces oficiales de entradas al compartir:** al compartir una invitación o festival con un amigo, se conserva la ruta oficial de entradas (compatible con futura afiliación según Decisión 31, sin trackers invasivos ni venta de datos sociales).
+
+---
+
+## 10. Recorrido de prueba de Mis amigos
+
+Propuesta funcional del 29 de diciembre para revisar antes del diseño técnico. Los nombres, las invitaciones y el lugar de encuentro son ficticios. El horario pertenece al programa de Karmøygeddon 2027. La prueba recorre A2 y A3 por separado. La cuenta y la sincronización de A1 son una dependencia.
+
+### A2 · Invitar y saber quién va
+
+| Pantalla | Qué ve la persona | Qué puede hacer |
+|---|---|---|
+| Amigos, sin cuenta | «Descubre quién va a tus festivales y organiza un encuentro». «Tu agenda seguirá siendo privada». | Activar Mis amigos con el correo o volver a la app sin iniciar sesión. |
+| Mis amigos, lista vacía | «Todavía no has añadido a nadie». | Invitar mediante enlace o mostrar un QR. Cancelar una invitación pendiente. |
+| Invitación de Ana | Nombre, avatar y aviso «Al aceptar, Ana podrá ver la asistencia que compartas y las bandas que seguís en común. Tu agenda seguirá siendo privada». | Revisar visibilidad, aceptar o rechazar. Una invitación ya usada, revocada o caducada no permite acceder al perfil. |
+| Karmøygeddon 2027 | Corazón para seguir el festival. Aparte, «¿Vas a esta edición?» con «Voy», «Me interesa» y «Sin indicar». Debajo, el público elegido. | Cambiar asistencia o visibilidad sin añadir conciertos, seguir el festival ni cambiar otras ediciones. |
+| Quién va | «Van · Ana» y «Les interesa · Leo», si han compartido su estado. | Abrir una ficha para ver coincidencias. Una persona con asistencia oculta no aparece en los recuentos. |
+| Ficha de Ana | «Seguís a Sylosis». La ficha no revela si ha guardado su concierto. | Revisar qué comparto con Ana, retirar amistad, bloquear o denunciar. |
+
+**Prueba de privacidad.** Ana sigue a Sylosis y guarda Fury. Su amigo sigue a Sylosis. Ambos ven la banda en común. El amigo no ve Fury, ni el número de actuaciones guardadas, ni un supuesto hueco libre durante el concierto. Si Ana pasa de «Voy» a «Sin indicar», se retira de «Quién va». El cambio no significa que haya cancelado una entrada.
+
+### A3 · Comparar agendas y quedar en el recinto
+
+La entrada **Con amigos** se sitúa en Mi agenda, dentro de la edición. Desde Horarios se accede a la misma comparación. Solo se ofrecen las agendas que sus titulares hayan compartido. El permiso de Ana para consultar su agenda no concede acceso a la agenda de quien la consulta.
+
+| Jueves 29 de abril · hora de Kopervik | Mi selección | Agenda que Ana ha compartido |
+|---|---|---|
+| 22:05–23:10 | Sylosis · Gassco Stage | Sin selección visible |
+| 23:05–23:50 | Sin selección visible | Fury · Ovenpaa |
+
+**Lectura de la comparación.** Hay cinco minutos en los que cada persona ha elegido un concierto distinto. Ninguna tiene un conflicto en su propia agenda. Si una sola persona guarda ambos conciertos, le corresponde el aviso personal de cinco minutos. La comparación nunca elimina una selección.
+
+**Proponer encuentro**
+
+1. Elegir a Ana y la edición de 2027. Mostrar los destinatarios antes de enviar.
+2. Escribir «Después de Fury» y «Junto a la entrada principal». Elegir «Al terminar Fury». Mostrar jueves 29, 23:50, hora local del recinto. El lugar es texto aportado por la persona que organiza.
+3. Ana recibe la propuesta y responde «Voy», «Llego tarde» o «No puedo». Su respuesta afecta únicamente al encuentro. No cambia su asistencia al festival ni guarda Fury.
+4. Si cambia el horario, mostrar la referencia anterior y la nueva al organizador para que confirme el ajuste. Si se cancela la actuación, conservar el lugar y pedir otra hora. No enviar cambios sin confirmar.
+5. Con el encuentro abierto previamente, mostrar lugar, hora, nota y última actualización sin cobertura. Una respuesta pendiente de envío solo la ve quien la ha redactado. Cuando vuelva la red, comprobar que el encuentro y el permiso siguen vigentes antes de enviarla.
+
+Si el festival solo ha anunciado el cartel, aún se puede acordar un lugar y una hora propios. La hora se identifica como propuesta por el grupo. La opción de anclar a un concierto solo aparece cuando existe el dato oficial correspondiente.
+
+### Pruebas que deben pasar antes de abrir la beta social
+
+| Acción | Resultado esperado |
+|---|---|
+| Abrir dos veces la misma invitación de un solo uso | Una sola amistad. El segundo intento no revela datos adicionales. |
+| Compartir solo Karmøygeddon 2027 con Ana | Leo y otras ediciones quedan fuera. Desactivar el permiso retira el acceso en la siguiente consulta. |
+| Ocultar la agenda después de aceptar un encuentro | El encuentro conserva sus datos propios. No permite consultar el resto del plan. |
+| Bloquear a Ana en una cuadrilla con Leo | Se interrumpe el acceso mutuo y desaparecen las coincidencias entre ambas personas. Leo conserva las relaciones permitidas. |
+| Recuperar conexión después de un bloqueo | Antes de presentar datos actualizados o reenviar respuestas, retirar las copias sin permiso y descartar los envíos que ya no procedan. Un equipo desconectado no puede conocer una revocación remota hasta sincronizar. |
+| Cambiar de año o abrir otra edición de la misma banda | No arrastrar asistencia, encuentros ni permisos específicos de la edición anterior. |
+| Compartir por una aplicación externa | Previsualizar destinatarios y texto. Excluir lista de amigos, notas privadas, agenda detallada y credenciales de invitación. |
+
+**Dos cuestiones pendientes.** El caso 9.3 menciona «No voy», aunque los estados aprobados son «Voy», «Me interesa» y «Sin indicar». Se propone separar la cancelación explícita de una cita de la simple retirada de «Voy». Ocultar la asistencia no debería avisar al grupo ni dar por cancelado el encuentro.
+
+ Para evitar que un cambio de hora desplace una cita sin avisar, se propone exigir confirmación del organizador cuando la cita dependa de una actuación modificada. La especificación aprobada permite vincular la cita a la actuación y todavía no fija esta regla.

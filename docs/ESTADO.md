@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Prueba sin conexión y diseño de Mis amigos · 29 de diciembre de 2026
+
+[Prueba local de navegación](PRUEBA_AGENDA_SIN_RED_20261229.md). Edge de escritorio a cinco anchos móviles. Se recuperaron la agenda de Karmøygeddon, el solape Sylosis/Fury y el concierto de madrugada. Incidencia prioritaria pendiente de corregir. Abrir Roadburn por primera vez sin servidor vacía la pantalla y volver atrás no recupera la navegación. Recargar permite acceder de nuevo a la selección. Falta validar en iPhone y Android físicos, en navegador y desde pantalla de inicio, así como actualizar desde una versión anterior.
+
+[Mis amigos, apartado 10](MIS_AMIGOS.md#10-recorrido-de-prueba-de-mis-amigos). Propuesta de pantallas y casos de prueba para amistad, asistencia, comparación y encuentros. Pendientes las reglas de cancelación y cambio de hora. Sin implementación social ni activación de servicios. Siguiente prioridad propuesta para la beta, recuperar la navegación cuando falta una vista en caché.
+
 ### Fotos sin Spotify y Mi agenda · 29 de diciembre de 2026
 
 Aplicada la decisión 69 en Studio. Para fotos pendientes, primero el festival y después la web de la banda con preferencia por prensa. Se mantienen los bloqueos y la revisión manual. [Operación y medición](STUDIO_SIN_SPOTIFY.md). Inventario local sin usar la API ni modificar el catálogo. De 766 identidades, 760 tienen referencia de imagen. Excluyendo los servidores de Spotify quedan 515 con otra URL y 129 con JPEG local como única alternativa. Hay 116 con URL solo de Spotify, cinco sin imagen y una ausencia protegida. No se ha comprobado en vivo la disponibilidad de las 515 ni evaluado visualmente todo el inventario.
