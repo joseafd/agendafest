@@ -4,11 +4,11 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (28 de diciembre de 2026)
+## Resumen vigente para reanudar (29 de diciembre de 2026)
 
-### Búsqueda en Horarios · 28 de diciembre de 2026
+### Búsqueda en Horarios · 29 de diciembre de 2026
 
-En desarrollo, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Pendiente comprobar en móvil tras publicar.
+[PR 30](https://github.com/joseafd/agendafest/pull/30) fusionada y desplegada en producción (`e18ee40`). Verificación y despliegue correctos. En agendafest.app con ventana de 440 × 956, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Comprobado en producción el cambio de día conservando el texto y la vuelta a Cronología al cerrar. Pendiente validar en Safari del iPhone físico.
 
 ### Horarios en móvil · 28 de diciembre de 2026
 
