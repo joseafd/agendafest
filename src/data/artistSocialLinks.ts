@@ -34,7 +34,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/gaerea_official"
   },
   "hamlet": {
-    "officialWebsite": "http://www.hamlet1.com/",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/Hamlet_Band"
   },
@@ -69,12 +69,12 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": ""
   },
   "therealmckenzies": {
-    "officialWebsite": "http://therealmckenzies.com/",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/RealMcKenzies"
   },
   "ruxeruxe": {
-    "officialWebsite": "http://www.ruxeruxe.com/",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/RuxeRuxe"
   },
@@ -102,11 +102,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://thelizards.bandcamp.com/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/TheLizardsBCN"
-  },
-  "reversethemoment": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "crowbar": {
     "officialWebsite": "https://crowbarmusic.com/",
@@ -136,15 +131,15 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "necrotted": {
     "officialWebsite": "https://necrotted.com/",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "panzerfaust": {
     "officialWebsite": "https://panzerfaust.bandcamp.com",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "hackneyed": {
-    "officialWebsite": "http://www.hackneyed.de/",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://twitter.com/hackneyedband"
   },
@@ -193,11 +188,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://twitter.com/hatebreed"
   },
-  "rotheads": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "gutalax": {
     "officialWebsite": "https://bandzone.cz/gutalax?at=info",
     "tiktokUrl": "",
@@ -209,7 +199,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://twitter.com/orbitculture"
   },
   "nevermore": {
-    "officialWebsite": "http://www.nevermore.tv",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/nevermoreband"
   },
@@ -229,14 +219,14 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://twitter.com/TribulationBand"
   },
   "cryptopsy": {
-    "officialWebsite": "http://www.myspace.com/cryptopsy",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://twitter.com/Cryptopsy"
   },
   "nonestdeus": {
     "officialWebsite": "https://noisebringer.de/index.php/de/projekte/non-est-deus",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "immolation": {
     "officialWebsite": "https://www.everlastingfire.com/",
@@ -251,7 +241,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "grave": {
     "officialWebsite": "https://www.grave.se/",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "allt": {
     "officialWebsite": "https://www.alltband.com/",
@@ -266,7 +256,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "inextremo": {
     "officialWebsite": "https://www.inextremo.de/",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "archenemy": {
     "officialWebsite": "https://www.archenemy.net/",
@@ -277,11 +267,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://www.lamb-of-god.com/",
     "tiktokUrl": "https://www.tiktok.com/@lambofgod",
     "xUrl": "https://x.com/lambofgod"
-  },
-  "underwaves": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "vader": {
     "officialWebsite": "https://vader.pl/",
@@ -301,7 +286,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "slaughtertoprevail": {
     "officialWebsite": "https://slaughtertoprevail.com/",
     "tiktokUrl": "https://www.tiktok.com/@slaughtertoprevail",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "novembersdoom": {
     "officialWebsite": "https://www.novembersdoom.com/",
@@ -349,12 +334,12 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/Satyricon"
   },
   "cripplingalcoholism": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@your.crippling.alcoholism",
     "xUrl": "https://twitter.com/Crippling_Alc"
   },
   "serrabulho": {
-    "officialWebsite": "http://www.serrabulho.com/",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@serrabulhogrind",
     "xUrl": "https://twitter.com/serrabulhogrind"
   },
@@ -369,9 +354,9 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/amorphis"
   },
   "machukha": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@machakaunique",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "slowcrush": {
     "officialWebsite": "https://slowcrush.com/",
@@ -381,7 +366,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "conservativemilitaryimage": {
     "officialWebsite": "https://www.conservativemilitaryimage.com/",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "monolord": {
     "officialWebsite": "https://monolord.com/",
@@ -391,7 +376,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   "bucovina": {
     "officialWebsite": "https://bucovina.band/",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "malevolence": {
     "officialWebsite": "https://mlvst.com/",
@@ -399,9 +384,9 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/malevolenceriff"
   },
   "alexandracapitanescu": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@alexoi.capi",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "coroner": {
     "officialWebsite": "https://coroner-band.com/",
@@ -412,11 +397,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://wittr.com/",
     "tiktokUrl": "",
     "xUrl": "https://twitter.com/wittrofficial"
-  },
-  "parnaie": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "decapitated": {
     "officialWebsite": "https://www.decapitatedband.net/",
@@ -459,7 +439,7 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/TheSoulflyTribe"
   },
   "heavyhitter": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@heavyhitterfl",
     "xUrl": "https://twitter.com/heavyhitterfl"
   },
@@ -473,23 +453,13 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/evergrey"
   },
-  "lefttodie": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "hvnds": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "insomnium": {
     "officialWebsite": "https://insomnium.net/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/insomniumband"
   },
   "sventevith": {
-    "officialWebsite": "http://www.cocoon.net/svenvath",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/svenvaeth"
   },
@@ -539,14 +509,9 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/gritando_rock"
   },
   "pedra": {
-    "officialWebsite": "http://www.extremoduro.com",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/_extremoduro"
-  },
-  "deafdevils": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "ratzinger": {
     "officialWebsite": "https://ratzinger.band/",
@@ -558,18 +523,13 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/ktulu_oficial"
   },
-  "bihotza": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "ebriknight": {
     "officialWebsite": "https://ebriknight.cat/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/ebriknight"
   },
   "trastiendarc": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "https://www.tiktok.com/@trastienda.rc.ofi",
     "xUrl": "https://x.com/TrastiendaRC"
   },
@@ -578,20 +538,10 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/desastreoficial"
   },
-  "lauradsk": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "thebirrasterror": {
     "officialWebsite": "https://thebirrasterror.es/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/birrasterror"
-  },
-  "evaristo": {
-    "officialWebsite": "http://www.lapollarecords.net/",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "narco": {
     "officialWebsite": "https://narco.es/",
@@ -607,11 +557,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://porretas.com/",
     "tiktokUrl": "",
     "xUrl": "https://x.com/porretasoficial"
-  },
-  "josetxupiperrak": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "envidiakotxina": {
     "officialWebsite": "https://envidiakotxina.com/",
@@ -638,11 +583,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/arpaviejas"
   },
-  "periferia": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "distorsion": {
     "officialWebsite": "https://distorsion.es/",
     "tiktokUrl": "",
@@ -653,25 +593,10 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/iratxo_oficial"
   },
-  "lonchavelasco": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "malosvicios": {
     "officialWebsite": "https://malosvicios.com",
     "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "malditomatas": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "groggyrude": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "lapegatina": {
     "officialWebsite": "https://lapegatina.com",
@@ -687,11 +612,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "officialWebsite": "https://boikot.com.es",
     "tiktokUrl": "",
     "xUrl": "https://x.com/boikotoficial"
-  },
-  "segismundotoxicomano": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "defcondos": {
     "officialWebsite": "https://defcondos.com",
@@ -713,30 +633,10 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "tiktokUrl": "",
     "xUrl": "https://x.com/trashtucada"
   },
-  "kamikazes": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "mefritosandthegimmecheetos": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
   "mamaladilla": {
     "officialWebsite": "https://mamaladilla.com",
     "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "aguabendita": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "skaparapid": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "crim": {
     "officialWebsite": "https://crim.cat",
@@ -744,24 +644,14 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
     "xUrl": "https://x.com/crimpunk"
   },
   "kantepinreliko": {
-    "officialWebsite": "124",
+    "officialWebsite": "",
     "tiktokUrl": "",
     "xUrl": "https://x.com/Kante_Pinrelico"
-  },
-  "sinpropina": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
-  },
-  "avancarga": {
-    "officialWebsite": "124",
-    "tiktokUrl": "",
-    "xUrl": "124"
   },
   "4dziki": {
     "officialWebsite": "https://4dziki.pl",
     "tiktokUrl": "",
-    "xUrl": "124"
+    "xUrl": ""
   },
   "airos": {
     "officialWebsite": "https://www.aerosmith.com/",
@@ -780,11 +670,6 @@ const artistSocialLinks: Record<string, ArtistSocialLinks> = {
   },
   "harakiriforthesky": {
     "officialWebsite": "https://www.harakiriforthesky.com/",
-    "tiktokUrl": "",
-    "xUrl": ""
-  },
-  "sovengar": {
-    "officialWebsite": "http://sovengar.com/",
     "tiktokUrl": "",
     "xUrl": ""
   },

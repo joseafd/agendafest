@@ -15,7 +15,7 @@ import { useScheduledAgenda } from '../services/agendaSelections';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Share2 } from 'lucide-react';
 import type { Act, FestivalEdition } from '../data/festivalData';
-import { PwaInstallModal } from './PwaInstallModal';
+import { artistCountries, artistOriginLabel, profileGenreLabels } from '../utils/artistLabels';
 import { t, tFormat } from '../utils/translations';
 import type { Language } from '../utils/translations';
 import { storage } from '../services/storage';
@@ -27,6 +27,8 @@ import {
   getConflictingActIds,
 } from '../services/scheduleConflicts';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
+
+const countryValues = (value?: string) => artistCountries(value).map(item => item.code ?? item.label);
 
 // Fetch the drawer with the timetable so filters remain available after going offline.
 const FilterDrawer = React.lazy(() => import('./FilterDrawer').then(module => ({ default: module.FilterDrawer })));
@@ -88,7 +90,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   // 1. App Navigation State
   const [activeTab, setActiveTab] = useState<'home' | 'agenda' | 'lineup'>('home');
   const [overviewSection, setOverviewSection] = useState<FestivalSection>('cartel');
-  const [isPwaModalOpen, setIsPwaModalOpen] = useState<boolean>(false);
 
   // 2. Persistent State
   const [selectedDayId, setSelectedDayId] = useState<string>(getInitialDayId());
@@ -96,8 +97,11 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   const [favorites, setFavorites] = useScheduledAgenda(editionId);
   const [visibleStages, setVisibleStages] = useLocalStorage<string[]>(`af_${editionId}_visible_stages`, defaultStages);
   const [stagesOrder, setStagesOrder] = useLocalStorage<string[]>(`af_${editionId}_stages_order`, defaultStages);
-  const [selectedCountries, setSelectedCountries] = useLocalStorage<string[]>(`af_${editionId}_selected_countries`, []);
-  const [selectedGenres, setSelectedGenres] = useLocalStorage<string[]>(`af_${editionId}_selected_genres`, []);
+  const [storedCountries, setSelectedCountries] = useLocalStorage<string[]>(`af_${editionId}_selected_countries`, []);
+  const [storedGenres, setSelectedGenres] = useLocalStorage<string[]>(`af_${editionId}_selected_genres`, []);
+  // Older saves can contain translated origins or a pair of styles in one string.
+  const selectedCountries = useMemo(() => [...new Set(storedCountries.flatMap(countryValues))], [storedCountries]);
+  const selectedGenres = useMemo(() => [...new Set(storedGenres.flatMap(profileGenreLabels))], [storedGenres]);
   const [favoriteRemindersEnabled, setFavoriteRemindersEnabled] = useLocalStorage<boolean>('af_favorite_reminders_enabled', false);
 
   // 3. UI & Notification State
@@ -521,51 +525,45 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     return isStagesModified || selectedCountries.length > 0 || selectedGenres.length > 0;
   }, [visibleStages, stagesOrder, selectedCountries, selectedGenres, defaultStages]);
 
-  const allCountries = useMemo(() => {
+  const { allCountries, allGenres, tags } = useMemo(() => {
     const countries = new Set<string>();
-    days.forEach((day) => {
-      day.acts.forEach((act) => {
-        if (act.bio?.country) {
-          countries.add(act.bio.country.trim());
-        }
-      });
-    });
-    return Array.from(countries).sort();
-  }, [days]);
-
-  const allGenres = useMemo(() => {
     const genres = new Set<string>();
-    days.forEach((day) => {
-      day.acts.forEach((act) => {
-        if (act.bio?.genre) {
-          genres.add(act.bio.genre.trim());
-        }
-      });
-    });
-    return Array.from(genres).sort();
-  }, [days]);
+    const tags = new Map<Act, { origins: string[]; styles: string[]; originLabel: string }>();
+    for (const day of days) for (const act of day.acts) {
+      const origins = countryValues(act.bio?.country);
+      const styles = profileGenreLabels(act.bio?.genre);
+      origins.forEach(value => countries.add(value));
+      styles.forEach(value => genres.add(value));
+      tags.set(act, { origins, styles, originLabel: artistOriginLabel(act.bio?.country, language) });
+    }
+    const compare = new Intl.Collator(language, { sensitivity: 'base' }).compare;
+    return {
+      allCountries: [...countries].sort((a, b) => compare(artistOriginLabel(a, language), artistOriginLabel(b, language))),
+      allGenres: [...genres].sort(compare),
+      tags,
+    };
+  }, [days, language]);
 
   const filteredActs = useMemo(() => {
     const actsPool = searchGlobal ? days.flatMap(day => day.acts) : currentDay?.acts ?? [];
     const query = searchQuery.toLowerCase().trim();
     return actsPool.filter((act) => {
-      const matchSearch = 
+      const { origins, styles, originLabel } = tags.get(act)!;
+      const matchSearch =
         act.band.toLowerCase().includes(query) ||
         (act.bio?.description?.toLowerCase().includes(query)) ||
+        originLabel.toLowerCase().includes(query) || styles.some(style => style.includes(query)) ||
         (act.bio?.country?.toLowerCase().includes(query)) ||
         (act.bio?.genre?.toLowerCase().includes(query));
       
       const matchStage = visibleStages.includes(act.stage);
       
-      const matchCountry = selectedCountries.length === 0 || 
-        (act.bio?.country && selectedCountries.includes(act.bio.country.trim()));
-
-      const matchGenre = selectedGenres.length === 0 || 
-        (act.bio?.genre && selectedGenres.includes(act.bio.genre.trim()));
+      const matchCountry = !selectedCountries.length || origins.some(value => selectedCountries.includes(value));
+      const matchGenre = !selectedGenres.length || styles.some(value => selectedGenres.includes(value));
 
       return matchSearch && matchStage && matchCountry && matchGenre;
     });
-  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, selectedCountries, selectedGenres]);
+  }, [currentDay, days, searchQuery, searchGlobal, visibleStages, selectedCountries, selectedGenres, tags]);
 
   const renderView = () => {
     if (searchGlobal || viewMode === 'hours' || (searchQuery.trim() && !filteredActs.length)) {
@@ -713,7 +711,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
             onSave={handleSaveFilters}
             defaultStages={defaultStages}
             onShare={handleShareFavorites}
-            onOpenPwaGuide={() => { setIsFilterOpen(false); setIsPwaModalOpen(true); }}
             onClearFavorites={favorites.length ? handleClearFavorites : undefined}
             favoriteRemindersEnabled={favoriteRemindersEnabled}
             notificationPermission={notificationPermission}
@@ -745,6 +742,7 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
 
       {pendingFavoriteConflict && (
         <FavoriteConflictDialog
+          editionId={edicionConfig.edicionId}
           candidate={pendingFavoriteConflict.candidate}
           conflicts={pendingFavoriteConflict.conflicts}
           language={language}
@@ -901,14 +899,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
           </div>
         </div>
       )}
-
-      {/* PWA / Share / Credits Modal */}
-      <PwaInstallModal
-        isOpen={isPwaModalOpen}
-        onClose={() => setIsPwaModalOpen(false)}
-        festivalName={edicionConfig.visibleName}
-        language={language}
-      />
     </div>
   );
 };

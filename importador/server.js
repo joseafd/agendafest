@@ -28,6 +28,7 @@ const { reviewIntakeQuality, reviewLegacyQuality } = require('./artist-quality')
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
 const { searchSpotifyArtistDetailed, findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
+const { incomingProfile } = require('./artist-metadata');
 const { saveImportToExcel, buildImportPreview } = require('./excel');
 const publish = require('./publish');
 const {
@@ -714,7 +715,8 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       // 2. Structuring with Gemini AI
       transaction.logs.push(`[${new Date().toISOString()}] Analizando contenidos con inteligencia artificial (Gemini)...`);
       const lineupResult = await extractLineupWithAi({...scrapedData, requireEvidence:true});
-      const partial = progress(lineupResult.edition, lineupResult.lineup);
+      const partial = progress(lineupResult.edition, lineupResult.lineup.map(row =>
+        incomingProfile(row, row.artistName, message => transaction.logs.push(message))));
       if (previous && partial.edition.year !== previous.edition.year) throw Error('La fuente corresponde a otro año. El avance se conserva.');
       if (!partial.lineup.length) {
         if (previous) advances.restore(transaction,previous);
@@ -760,7 +762,7 @@ app.post('/api/import/process', requireAuth, (req, res) => {
             artist.spotifyGenres = spotifyData.genres;
             artist.spotifyPopularity = spotifyData.popularity;
             artist.spotifyUrl = spotifyData.url;
-            artist.genre = artist.genre || spotifyData.genres?.[0] || '';
+            // Keep the ranked list until normalization can remove duplicate aliases.
             artist.imageUrl = artist.imageUrl || spotifyData.imageUrl || '';
             artist.spotifyStatus = 'found';
             transaction.logs.push(`[${new Date().toISOString()}] Spotify ID encontrado para ${artist.artistName}: ${spotifyData.spotifyId}`);
@@ -788,7 +790,8 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       lineupResult.lineup = await enrichArtistsWithOpenMetadata(lineupResult.lineup, {
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
-      lineupResult.lineup = lineupResult.lineup.map(normalizeSpanishArtistMetadata);
+      lineupResult.lineup = lineupResult.lineup.map(row =>
+        incomingProfile(normalizeSpanishArtistMetadata(row), row.artistName, message => transaction.logs.push(message)));
       if (previous || partial.pending.length) {
         if (previous) advances.restore(transaction,previous);
         reviewAdvance(transaction, previous || lineupResult);
@@ -835,8 +838,7 @@ app.post('/api/import/preview', requireAuth, async (req, res) => {
   try {
     advances.current(transaction.draft);
     if (transaction.result.proposal || transaction.result.pending?.length) throw Error('Guarda primero el avance con todos los datos.');
-    const candidate = { ...transaction.result, lineup };
-    progress(candidate.edition, lineup);
+    const candidate = { ...transaction.result, lineup: progress(transaction.result.edition, lineup).lineup };
     normalizeAndValidateImport(candidate, transaction.url);
     if (candidate.validationIssues.length > 0) {
       const issue = candidate.validationIssues[0];
@@ -872,9 +874,7 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
     
     advances.current(transaction.draft);
     if (transaction.result.proposal || transaction.result.pending?.length) throw Error('Completa y guarda el avance antes de confirmar.');
-    progress(transaction.result.edition, lineup);
-    // Update the transaction in-memory lineup with approved user edits
-    transaction.result.lineup = lineup;
+    transaction.result.lineup = progress(transaction.result.edition, lineup).lineup;
     normalizeAndValidateImport(transaction.result, transaction.url);
     if (transaction.result.validationIssues.length > 0) {
       const issue = transaction.result.validationIssues[0];

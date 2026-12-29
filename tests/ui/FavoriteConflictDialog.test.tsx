@@ -33,6 +33,7 @@ describe('Resolución de solapes', () => {
 
     render(
       <FavoriteConflictDialog
+        editionId="festival-2026"
         candidate={candidate}
         conflicts={[{ first: candidate, second: existing, overlapMinutes: 30 }]}
         language="es"
@@ -44,12 +45,34 @@ describe('Resolución de solapes', () => {
 
     expect(screen.getByRole('dialog', { name: 'Solape de horarios' })).toBeTruthy();
     expect(screen.getByText('Alpha')).toBeTruthy();
+    expect(screen.getByText('Beta')).toBeTruthy();
+    expect(screen.getByText(/Segundo/)).toBeTruthy();
+    expect(screen.getByText(/Principal/)).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancelar' }));
     expect(screen.getByText(/30 minutos de solape/)).toBeTruthy();
 
     await user.click(screen.getByRole('button', {
       name: 'Sustituir las bandas en conflicto',
     }));
     expect(onReplace).toHaveBeenCalledOnce();
+  });
+
+  it('distingue cada solape y permite salir sin cambiar la agenda', () => {
+    const onCancel = vi.fn();
+    const replace = vi.fn();
+    const keep = vi.fn();
+    const other = { ...existing, id: 'gamma', band: 'Gamma', start: '19:25', end: '20:25' };
+    render(<FavoriteConflictDialog editionId="festival-2026" candidate={candidate} language="es" onCancel={onCancel}
+      onKeepAll={keep} onReplace={replace} conflicts={[
+        { first: candidate, second: existing, overlapMinutes: 30 },
+        { first: candidate, second: other, overlapMinutes: 5 },
+      ]} />);
+    expect(screen.getByText('5 minutos de solape')).toBeTruthy();
+    expect(screen.getByText('30 minutos de solape')).toBeTruthy();
+    screen.getByRole('dialog').dispatchEvent(new Event('cancel', { cancelable: true }));
+    expect(onCancel).toHaveBeenCalledOnce();
+    expect(replace).not.toHaveBeenCalled();
+    expect(keep).not.toHaveBeenCalled();
   });
 
   it('permite mantener ambos conciertos o cancelar la operación', async () => {
@@ -59,6 +82,7 @@ describe('Resolución de solapes', () => {
 
     render(
       <FavoriteConflictDialog
+        editionId="festival-2026"
         candidate={candidate}
         conflicts={[{ first: candidate, second: existing, overlapMinutes: 30 }]}
         language="es"

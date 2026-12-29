@@ -1,3 +1,4 @@
+const { incomingProfile } = require('./artist-metadata');
 // Read only structured facts on the two known official artist page layouts.
 // Do not copy biographies/photos or perform a name search on a third-party service.
 const sites = {
@@ -109,7 +110,8 @@ async function enrichArtistProfiles(edition, registry, observed, today, getPage,
       profile = readArtistProfile(edition, artist, await getPage(artist.url));
       downloadFailures = 0;
     } catch { downloadFailures++; }
-    if (!profile) { result.pending++; continue; }
+    if (profile) profile = incomingProfile(profile, artist.name);
+    if (!profile || !Object.keys(profile).length) { result.pending++; continue; }
     if (artist.profile?.spotifyUrl && profile.spotifyUrl && artist.profile.spotifyUrl !== profile.spotifyUrl) {
       result.conflicts++;
       continue;
@@ -133,7 +135,7 @@ function mergeObservedArtistProfiles(registry, observed) {
     const next = profiles.get(artist.url);
     if (!next || identity(next.name) !== identity(artist.name) ||
         (artist.profile?.spotifyUrl && next.profile.spotifyUrl && artist.profile.spotifyUrl !== next.profile.spotifyUrl)) return artist;
-    const additions = Object.entries(next.profile).filter(([field]) => !artist.profile?.[field]);
+    const additions = Object.entries(incomingProfile(next.profile, artist.name)).filter(([field]) => !artist.profile?.[field]);
     if (!additions.length) return artist;
     enriched++;
     return { ...artist, profile: { ...artist.profile, ...Object.fromEntries(additions) } };

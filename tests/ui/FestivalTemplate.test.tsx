@@ -16,6 +16,7 @@ import { festivalStartInstant } from '../../src/utils/festivalCountdown';
 import type { FestivalEdition } from '../../src/data/festivalData';
 import { AppShell } from '../../src/components/AppShell';
 import type { Language } from '../../src/utils/translations';
+import { artistOriginLabel, profileGenreLabels } from '../../src/utils/artistLabels';
 
 const sections = ['Cartel', 'Line Up', 'Horarios', 'Novedades', 'Recinto', 'Histórico'];
 const earlier: FestivalEdition = { ...resurrection2027, config: {
@@ -266,6 +267,44 @@ it('en Safari del iPhone explica la instalación en vez de atribuir un bloqueo',
     fireEvent.click(panel.getByRole('button', {name:'Guardar'}));
     expect(screen.queryByRole('dialog')).toBeNull();
   } finally { agent.mockRestore(); }
+});
+
+it('separa países y estilos al filtrar y conserva los filtros de versiones anteriores', async () => {
+  const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
+  const id = view.config.edicionId;
+  localStorage.setItem('af_' + id + '_selected_countries', JSON.stringify(['Noruega / Suecia']));
+  localStorage.setItem('af_' + id + '_selected_genres', JSON.stringify(['Black metal, Viking metal']));
+  const {container} = render(<FestivalDashboard editionId={id} edition={view}
+    language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
+  const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+  click('Horarios');
+  click('Lista');
+  click(/filtros/i);
+  const panel = within(await screen.findByRole('dialog'));
+  expect(panel.queryByText(/Guía de instalación/i)).toBeNull();
+  fireEvent.click(panel.getByText(/Países de origen/i));
+  fireEvent.click(panel.getByText(/Estilos \/ Géneros/i));
+  expect(panel.getByText('Francia')).toBeTruthy();
+  expect(panel.getByText('Reino Unido')).toBeTruthy();
+  expect(panel.queryByText(/FRANCE|Noruega \/ Suecia|Black metal,/)).toBeNull();
+  for (const name of ['Noruega', 'Suecia', 'Black metal', 'Viking metal']) {
+    expect(panel.getByRole('button', {name}).getAttribute('aria-pressed')).toBe('true');
+  }
+  click('Noruega');
+  click('Black metal');
+  click('Guardar');
+  expect(container.querySelector('.af-hours')?.textContent).toContain('BLOOD FIRE DEATH');
+  expect(container.querySelector('.af-hours')?.textContent).not.toContain('BLODØRN');
+  expect(JSON.parse(localStorage.getItem('af_' + id + '_selected_countries')!)).toEqual(['SE']);
+  expect(JSON.parse(localStorage.getItem('af_' + id + '_selected_genres')!)).toEqual(['viking metal']);
+});
+
+it('traduce orígenes y limita los estilos después de normalizar y eliminar duplicados', () => {
+  expect(artistOriginLabel('FRANCE / UK', 'es')).toBe('Francia · Reino Unido');
+  expect(artistOriginLabel('Espa��a', 'en')).toBe('Spain');
+  expect(artistOriginLabel('Túnez', 'fr')).toBe('Tunisie');
+  expect(profileGenreLabels('Metalcore/Electronic')).toEqual(['metalcore', 'electrónica']);
+  expect(profileGenreLabels('Metalcore, Metal-core, Thrash metal, Folk')).toEqual(['metalcore', 'thrash metal']);
 });
 
 it('distingue la jornada de todos los días sin superponer fechas en Cronología', () => {

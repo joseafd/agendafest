@@ -1,3 +1,4 @@
+const { incomingProfile } = require('./artist-metadata');
 // The official roster defines the identity of each appearance. A missing
 // link cannot be interpreted as a cancellation.
 const { readCopenhellLineup } = require('./catalog-copenhell');
@@ -72,7 +73,10 @@ async function readLineup(edition, getPage, { home, bootstrap = true } = {}) {
 }
 
 function mergeLineup(previous, observed, today) {
-  const stamp = artist => artist.programme ? { ...artist, programme: mergeProgramme(undefined, artist.programme, today) } : artist;
+  const stamp = artist => {
+    const next = artist.programme ? { ...artist, programme: mergeProgramme(undefined, artist.programme, today) } : artist;
+    return artist.profile ? { ...next, profile: incomingProfile(artist.profile, artist.name) } : next;
+  };
   if (!previous) return { registry: { artists: observed.map(stamp), updates: [] }, additions: 0 };
   const existingUrls = new Set(previous.artists.map(artist => artist.url));
   const existingNames = new Set(previous.artists.map(artist => nameKey(artist.name)));

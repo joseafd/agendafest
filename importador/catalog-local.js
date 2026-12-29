@@ -1,3 +1,4 @@
+const { incomingProfile } = require('./artist-metadata');
 const fs = require('node:fs');
 const {randomUUID} = require('node:crypto');
 const {readSnapshot,replaceDirectory} = require('./artist-directory-storage');
@@ -44,7 +45,7 @@ async function importLocal(preview, choices, file, root) {
       const selected=choice.photo;
       const profile={...match.incomingProfile,...row.profile,...photo?.socialProfiles};
       const proposed={...profile,description:profile.description || bios.get(k)?.biography?.text,
-        genre:profile.genre || selected?.genres?.slice(0,2).join(', ')};
+        genre:profile.genre || selected?.genres};
       if(selected){
         if(fields.spotifyUrl && selected.spotifyUrl && fields.spotifyUrl!==selected.spotifyUrl)
           throw Error(row.name+' · El perfil de Spotify ha cambiado. Revisa la ficha.');
@@ -53,8 +54,11 @@ async function importLocal(preview, choices, file, root) {
       }
       const patch={};
       if(!proposed.imageUrl && photo?.fallbackPhoto) proposed.imageUrl=photo.fallbackPhoto;
+      const normalized = incomingProfile(proposed, row.name);
+      if (selected && proposed.imageUrl && !normalized.imageUrl)
+        throw Error(row.name + ' · Revisa el enlace de la foto seleccionada.');
       for(const field of ['country','genre','description','imageUrl','spotifyUrl','officialWebsite','facebookUrl','instagramUrl','youtubeUrl','bandcampUrl','tiktokUrl','xUrl']){
-        if(proposed[field] && !locked.includes(field) && !Object.hasOwn(fields,field)) patch[field]=proposed[field];
+        if (normalized[field] && !locked.includes(field) && !Object.hasOwn(fields,field)) patch[field]=normalized[field];
       }
       if(selected && selected.kind==='chosen' && proposed.imageUrl!==fields.imageUrl){
         if(locked.includes('imageUrl') || fields.imageUrl===null) throw Error(row.name+' · Revisa la foto protegida en su ficha.');

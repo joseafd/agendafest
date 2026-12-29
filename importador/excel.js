@@ -1,3 +1,4 @@
+const { artistMetadata, approvedRow } = require('./artist-metadata');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -108,7 +109,8 @@ function cellText(value) {
 const ARTIST_PREVIEW_FIELDS = [
   ['Spotify Artist ID', item => item.spotifyId],
   ['País', item => item.country],
-  ['Género principal', item => item.genre || item.spotifyGenres?.[0]],
+  ['Género principal', item => item.genres[0]],
+  ['Género secundario', item => item.genres[1]],
   ['Descripción', item => item.description],
   ['Bio', item => item.bio],
   ['YouTube', item => item.youtubeUrl],
@@ -144,12 +146,13 @@ async function buildImportPreview(approvedData) {
     if (id) rowsByArtistId.set(id, row);
   });
 
+  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
   const uniqueArtists = new Map();
   approvedData.lineup.forEach(item => {
     const artistName = String(item.artistName || '').trim();
     if (!artistName) return;
     const artistId = slugify(artistName);
-    if (!uniqueArtists.has(artistId)) uniqueArtists.set(artistId, item);
+    if (!uniqueArtists.has(artistId)) uniqueArtists.set(artistId, { ...item, ...artistMetadata(item) });
   });
 
   const artists = [];
@@ -243,6 +246,7 @@ async function saveImportToExcel(approvedData, user, importId) {
     throw new Error('El archivo AgendaFest.xlsx está bloqueado por otra aplicación (cierre Microsoft Excel y reintente).');
   }
 
+  approvedData = { ...approvedData, lineup: approvedData.lineup.map(approvedRow) };
   // Phase 1: Backup current excel file
   if (!fs.existsSync(backupsDir)) {
     fs.mkdirSync(backupsDir, { recursive: true });
@@ -307,6 +311,7 @@ async function saveImportToExcel(approvedData, user, importId) {
     const artRow1 = artistasSheet.getRow(1);
     let artHeaders = artRow1.values;
     const newArtCols = [
+      'Género secundario',
       'Nombre normalizado', 'Spotify Artist ID', 'MusicBrainz ID', 'Wikidata ID', 
       'Web Oficial Artista', 'TikTok', 'X URL', 'Imagen Aprobada', 'Fuentes artista'
     ];
@@ -480,10 +485,12 @@ async function saveImportToExcel(approvedData, user, importId) {
       const imgApprovedCol = freshArtHeaders.indexOf('Imagen Aprobada');
       const hasSocial = Boolean(item.instagramUrl || item.facebookUrl || item.xUrl || item.tiktokUrl);
       const bioWordCount = String(item.bio || '').trim().split(/\s+/).filter(Boolean).length;
-      const metadataComplete = Boolean(item.country && item.genre && bioWordCount >= 60 && bioWordCount <= 100 && item.youtubeUrl && item.imageUrl && hasSocial);
+      const { country, genres } = artistMetadata(item);
+      const metadataComplete = Boolean(country && genres.length && bioWordCount >= 60 && bioWordCount <= 100 && item.youtubeUrl && item.imageUrl && hasSocial);
       const artistValues = {
-        'País': item.country || '',
-        'Género principal': item.genre || item.spotifyGenres?.[0] || '',
+        'País': country,
+        'Género principal': genres[0] || '',
+        'Género secundario': genres[1] || '',
         'Descripción': item.description || '',
         'YouTube': item.youtubeUrl || '',
         'Imagen': item.imageUrl || '',

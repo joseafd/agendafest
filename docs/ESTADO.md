@@ -4,11 +4,35 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (28 de diciembre de 2026)
+## Resumen vigente para reanudar (29 de diciembre de 2026)
 
-### Búsqueda en Horarios · 28 de diciembre de 2026
+### Prevención y saneamiento histórico · 29 de diciembre de 2026
 
-En desarrollo, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Pendiente comprobar en móvil tras publicar.
+Este bloque sustituye el límite anterior de trabajar solo en copia. Se validan textos, enlaces por plataforma, fuentes e identidad de Spotify en los flujos de artistas, además de países y géneros. Una incidencia opcional en el enriquecimiento automático permite conservar el resto de la ficha. En la aprobación se rechaza el dato inválido. Se han regenerado los datos de Excel y comprobado las 390 actuaciones sin cambios de programación ni de asociación con artistas.
+
+Revisadas 767 fichas del directorio y 375 filas de Artistas. Cambiaron 226 fichas y 305 filas. Se mantuvieron los 70 bloqueos, incluidas tres ausencias expresas. Se eliminaron 189 marcadores «124» del directorio y 389 de Artistas sin alterar la trazabilidad. Países normalizados en 91 fichas y 53 filas. Excel separa los dos géneros. El directorio conserva la representación textual compatible que se desglosa para filtrar. Compilación y pruebas dirigidas correctas. Comprobar CI y despliegue de la PR #31 antes de darla por publicada.
+
+Pendientes 22 avisos en 19 fichas. Contrastar las fuentes antes de modificar estas identidades o enlaces.
+
+- Spotify compartido en dos parejas, DEBLER y DEBLER SIDDHARTA, y DOWN TO SUFFER y JORDI WILD DJ SET. La segunda pareja comparte también imagen.
+- Posible biografía incompleta en CONSERVATIVE MILITARY IMAGE, KAMIKAZES, MAMÁ LADILLA, MONOLORD, SVENTEVITH y TEMPEST SAINT.
+- Web HTTP en EVARISTO, HACKNEYED, HAMLET, NEVERMORE, PEDRÁ, Ruxe Ruxe, SERRABULHO, SOVENGAR, SVENTEVITH y The Real McKenzies. En Excel quedan 11 webs HTTP (también CRYPTOPSY) y una fuente HTTP. No convertirlas a HTTPS sin comprobar el destino.
+
+### Normalización durante la carga · 29 de diciembre de 2026
+
+La carga y los filtros comparten las reglas de país y estilo. Normalizar antes de guardar en altas por URL, enriquecimiento de catálogo, editor de Studio, avances y Excel. Conservar la evidencia original y los bloqueos. Países reconocidos en español, traducción en pantalla y revisión de orígenes sin identificar. Hasta dos estilos distintos en orden de fuente después de eliminar equivalencias. Rechazar un tercer estilo manual. Excel separa Género principal y Género secundario y los avances guardan una lista. Por compatibilidad el directorio, el editor y la ficha generada aún intercambian texto normalizado. Sin migración masiva ni escrituras sobre el Excel de trabajo. Probado el recorrido en copia temporal con 390 actuaciones, las pruebas dirigidas y la compilación. Pendiente verificar la PR 31 ampliada y publicar solo con autorización.
+
+### Filtros de Horarios · 29 de diciembre de 2026
+
+En desarrollo, en la PR 31. Se retira la guía de instalación de Filtrar y ordenar y se conserva en Inicio. Países independientes, traducidos y ordenados según el idioma, con selección por código. Hasta dos estilos por actuación, independientes y normalizados como en las fichas. Se interpretan también los filtros antiguos combinados. Sin editar los datos generados. Auditoría de las ocho ediciones con horarios (390 actuaciones): 56 valores de origen que normalizar, dos ausentes y 24 actuaciones con dos estilos. Pasaron 37 pruebas dirigidas y la compilación. Pendiente comprobar la PR actualizada y publicar solo con autorización.
+
+### Solapes y Calendario en Mi agenda · 29 de diciembre de 2026
+
+En desarrollo. El diálogo de solapes compara la nueva actuación con cada selección afectada, con imagen, hora, escenario y minutos de coincidencia. Mantener todas es la acción destacada y Cancelar recibe el foco inicial. En web y PWA, el detalle de una edición en Mi agenda permite descargar el .ics de toda la selección con horario válido, incluso al filtrar por día. Se conserva el aviso de 15 minutos, la exclusión de avisos vencidos y el acceso desde Filtros. Sin descarga en Histórico ni en la app nativa. Pasaron 42 pruebas dirigidas y la compilación. Pendiente publicar con autorización y comprobar en iPhone el diálogo en ambas orientaciones y la importación en Calendario.
+
+### Búsqueda en Horarios · 29 de diciembre de 2026
+
+[PR 30](https://github.com/joseafd/agendafest/pull/30) fusionada y desplegada en producción (`e18ee40`). Verificación y despliegue correctos. En agendafest.app con ventana de 440 × 956, la lupa abre el buscador de la jornada. En ediciones de varios días aparece «Todos» junto a los días. Muestra los resultados en Lista agrupados por jornada y evita superponer fechas en Cronología. Al elegir un día se mantiene el texto. Cerrar la búsqueda limpia la consulta y recupera la vista individual. Prueba con Sylosis en Karmøygeddon 2027, sin resultados el viernes y una actuación el jueves al elegir «Todos». Pasaron 23 pruebas dirigidas y la compilación. Comprobado en producción el cambio de día conservando el texto y la vuelta a Cronología al cerrar. Pendiente validar en Safari del iPhone físico.
 
 ### Horarios en móvil · 28 de diciembre de 2026
 

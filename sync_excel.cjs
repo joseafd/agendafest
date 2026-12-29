@@ -1,3 +1,4 @@
+const { origin, styles, incomingProfile } = require('./importador/artist-metadata');
 const fs = require('fs');
 const path = require('path');
 const XLSX = require('xlsx');
@@ -109,26 +110,25 @@ function normalizeArtistName(name) {
 artistasData.forEach(art => {
   const id = String(art['Artista ID']).toLowerCase().trim();
   const name = String(art['Nombre']).trim();
-  const country = art['País'] ? String(art['País']).trim() : '';
-  const genre = art['Género principal'] ? String(art['Género principal']).trim() : '';
+  const country = origin(art['País'], name);
+  // Accept both legacy combined cells and the new pair of separate columns.
+  const genre = styles([art['Género principal'], art['Género secundario']].filter(Boolean), name).join(', ');
   const rawDesc = art['Descripción'] ? String(art['Descripción']).trim() : '';
   const rawBio = art['Bio'] ? String(art['Bio']).trim() : '';
-  const youtubeUrl = art['YouTube'] ? String(art['YouTube']).trim() : '';
-  const imageUrl = art['Imagen'] ? String(art['Imagen']).trim() : '';
-  const spotifyUrl = art['Spotify'] ? String(art['Spotify']).trim() : '';
-  const instagramUrl = art['Instagram'] ? String(art['Instagram']).trim() : '';
-  const facebookUrl = art['Facebook'] ? String(art['Facebook']).trim() : '';
-  const officialWebsite = art['Web Oficial Artista'] ? String(art['Web Oficial Artista']).trim() : '';
-  const rawTikTok = art['TikTok'] ? String(art['TikTok']).trim() : '';
-  const tiktokUrl = rawTikTok === '124' ? '' : rawTikTok;
-  const xUrl = art['X URL'] ? String(art['X URL']).trim() : '';
+  const {
+    youtubeUrl, imageUrl, spotifyUrl, instagramUrl, facebookUrl, officialWebsite, tiktokUrl, xUrl
+  } = incomingProfile({
+    youtubeUrl: art['YouTube'], imageUrl: art['Imagen'], spotifyUrl: art['Spotify'],
+    instagramUrl: art['Instagram'], facebookUrl: art['Facebook'],
+    officialWebsite: art['Web Oficial Artista'], tiktokUrl: art['TikTok'], xUrl: art['X URL'],
+  }, name, message => console.warn(message));
   
   const { title, description } = extractTitleAndDescription(rawDesc);
   const finalDescription = rawBio || description;
 
   const socialKey = normalizeArtistName(name);
   if (socialKey && (officialWebsite || tiktokUrl || xUrl)) {
-    artistSocialLinks[socialKey] = { officialWebsite, tiktokUrl, xUrl };
+    artistSocialLinks[socialKey] = { officialWebsite: officialWebsite || '', tiktokUrl: tiktokUrl || '', xUrl: xUrl || '' };
   }
   
   artistsMap[id] = {

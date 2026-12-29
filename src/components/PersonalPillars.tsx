@@ -1,4 +1,6 @@
 import { BandFollowButton } from './BandFollowButton';
+import { CalendarReminders } from './CalendarReminders';
+import { platform } from '../services/platform';
 import { dateOrder, hasEnded } from '../utils/editionDates';
 import { ArrowLeft, CalendarCheck, CalendarDays, CalendarMinus, ChevronRight, Clock, Info, Users } from 'lucide-react';
 import type { FestivalEdition } from '../data/festivalData';
@@ -98,7 +100,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     const unresolved = ids.filter(id => !linkedIds.has(id) && !shows.some(({ act }) => act.id === id));
     const validIds = shows.map(({ act }) => act.id);
     const conflicts = findFavoriteConflicts(edition.days, validIds);
-    return { edition, count: shows.length + unresolved.length + announcements.length, shows, unresolved, announcements, editionSelections, conflicts };
+    return { edition, count: shows.length + unresolved.length + announcements.length, shows, validIds, unresolved, announcements, editionSelections, conflicts };
   }).filter(({ edition, count }) => count > 0 && (history === hasEnded(edition.config, today)))
     .sort((a, b) => (history ? -1 : 1) * dateOrder(a.edition.config, b.edition.config));
   const activeRows = rows.filter(row => row.shows.length || row.unresolved.length || row.announcements.some(item => !item.cancelled));
@@ -176,6 +178,10 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     </> : <>
       {current && <p className="af-agenda-edition-meta">{[current.edition.config.location, formatDatesByLang(language, current.edition.config.startDate, current.edition.config.endDate)].filter(Boolean).join(' · ')}</p>}
       <p className="af-agenda-count">{countLabel(current?.count ?? unknown.length)}</p>
+      {current && !history && current.shows.length > 0 && !platform.isNativeApp() &&
+        <CalendarReminders compact key={JSON.stringify([language, selectedEdition, current.validIds])}
+          edition={current.edition} selected={current.validIds} language={language}
+          ios={/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)} />}
       {dayKeys.length > 0 && <div className="af-pillar-tabs af-agenda-day-tabs" role="group" aria-label={view.allDays}>
         <button type="button" aria-pressed={dayFilter === null} onClick={() => setSelectedDay(null)}>{view.allDays}</button>
         {dayKeys.map(day => <button key={day} type="button" aria-label={dayLabel(day)} aria-pressed={dayFilter === day} onClick={() => setSelectedDay(day)}>{day ? dateFormatter.format(new Date(day + 'T00:00:00Z')) : labels.day}</button>)}

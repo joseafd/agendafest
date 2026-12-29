@@ -31,8 +31,14 @@ const labels = {
   },
 };
 
-export function CalendarReminders({edition, selected, language, ios}: {
-  edition: FestivalEdition; selected: readonly string[]; language: Language; ios: boolean;
+const shortcut = {
+  es: 'Descargar para Calendario · Toda la edición',
+  en: 'Download for Calendar · All festival days',
+  fr: 'Télécharger pour Calendrier · Toute l’édition',
+};
+
+export function CalendarReminders({edition, selected, language, ios, compact}: {
+  edition: FestivalEdition; selected: readonly string[]; language: Language; ios: boolean; compact?: boolean;
 }) {
   const copy = labels[language];
   const [message,setMessage] = useState('');
@@ -54,6 +60,13 @@ export function CalendarReminders({edition, selected, language, ios}: {
       }
     } catch { setMessage(copy.error); }
   }
+  if (compact) return <div className="af-calendar-shortcut">
+    <button type="button" onClick={download}>
+      <CalendarClock size={20} aria-hidden="true" />
+      {shortcut[language]} (.ics)
+    </button>
+    {message && <p role="status">{message}</p>}
+  </div>;
   return <section style={{background:'var(--agenda-surface)',padding:'14px',borderRadius:12,marginBottom:12}}>
     <strong style={{display:'flex',gap:8,alignItems:'center',fontSize:'.9rem'}}><CalendarClock size={18} aria-hidden="true"/>{copy.title}</strong>
     <p style={{fontSize:'.84rem',lineHeight:1.45,marginTop:6}}>{copy.intro}</p>

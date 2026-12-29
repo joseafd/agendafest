@@ -195,7 +195,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Crowded es una banda española de metal alternativo y grunge. Formada por músicos con una amplia experiencia, su sonido se caracteriza por guitarras potentes con mucha distorsión, ritmos densos y voces melódicas y expresivas influenciadas por el rock de los 90.",
               "country": "España",
-              "genre": "Metal Alternativo",
+              "genre": "Metal alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=5LrDrFgDyl4",
               "spotifyUrl": "https://open.spotify.com/artist/7ohlPA8dRBtCf92zaZCaaB",
               "instagramUrl": "https://www.instagram.com/crowdedhousehq/",
@@ -213,10 +213,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Death Metal",
+              "genre": "Death metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=gLtbBsBGKxc",
               "spotifyUrl": "https://open.spotify.com/artist/7bxj5hQmURF8Y1DB3Zalfl",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/profile.php?id=100085118077210",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517422a922aee0225190714f9c3d"
             }
@@ -231,10 +230,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "​ Muchos de sus sencillos han sido usados como temas para una variedad de animes, películas, y videojuegos.",
               "country": "Japón",
-              "genre": "Rock Alternativo",
+              "genre": "Rock alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=FrXAUcLWYZ4",
               "spotifyUrl": "https://open.spotify.com/artist/3NTbOmzlj2cL86XFuDVFvZ",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/MWAMjapan",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e30959e15d3719dc8d9ffe65",
               "signingSession": "SESIONES DE FIRMAS - MIERCOLES 1 - 19:30 A 19:50"
@@ -249,7 +247,7 @@ const rawAgendaFestData: any = {
               "name": "GOD COMPLEX",
               "title": "",
               "description": "El complejo de Dios (The God Complex) es el undécimo episodio de la sexta temporada moderna de la serie británica de ciencia ficción Doctor Who, emitido originalmente el 17 de septiembre de 2011.",
-              "country": "UK",
+              "country": "Reino Unido",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=uBU8_O8G9IM",
               "spotifyUrl": "https://open.spotify.com/artist/4Ase9pfG4FCMoiuyRduc8k",
@@ -268,7 +266,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "TSS es una banda de metal moderno originaria de Francia.",
               "country": "Francia",
-              "genre": "Metal Moderno",
+              "genre": "Metal moderno",
               "youtubeUrl": "https://www.youtube.com/watch?v=EBAdqbbioZ8",
               "spotifyUrl": "https://open.spotify.com/artist/0hTsRy6iJPc0fgkxhEHzmT",
               "instagramUrl": "https://www.instagram.com/thesundaysadness/",
@@ -286,12 +284,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Acquiring the taste fue el segundo disco de la banda británica de rock progresivo Gentle Giant, publicado el 16 de julio de 1971. Considerado como uno de los mejores álbumes de la banda por sus fanes, este álbum representa una gran mejora en cuanto a arreglos y producción con respecto al álbum de debut de la banda, Gentle Giant.​",
               "country": "España",
-              "genre": "Garaje Rock",
-              "youtubeUrl": "https://www.youtube.com/watch?v=nUX-xW182EI",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Garaje rock",
+              "youtubeUrl": "https://www.youtube.com/watch?v=nUX-xW182EI"
             }
           },
           {
@@ -303,13 +297,9 @@ const rawAgendaFestData: any = {
               "name": "PRESIDENT",
               "title": "",
               "description": "President (estilizado en mayúsculas como PRESIDENT) es una banda británica anónima de hard rock y metal alternativo formada en 2025. ​ Lanzaron su primer EP, King of Terrors, en 2025 que superó los 50 millones de reproducciones en Spotify dentro de los seis meses posteriores a su lanzamiento.",
-              "country": "UK",
-              "genre": "Hard Rock",
-              "youtubeUrl": "https://www.youtube.com/watch?v=aczq-iCfFOk",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "country": "Reino Unido",
+              "genre": "Hard rock",
+              "youtubeUrl": "https://www.youtube.com/watch?v=aczq-iCfFOk"
             }
           },
           {
@@ -321,7 +311,7 @@ const rawAgendaFestData: any = {
               "name": "IMMORTAL DISFIGUREMENT",
               "title": "",
               "description": "Immortal Disfigurement is an estadounidense deathcore band, formada en 2021 by vocalist CJ McCreery and guitarist Josh Freeman. The band is known as part of the symphonic deathcore scene. The group currently consists of CJ McCreery on vocals, Josh Freeman and Jacob Toy on guitars, Shane Slade on bass and Suki on drums.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Deathcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=myEyI0gT6r8",
               "spotifyUrl": "https://open.spotify.com/artist/7qkUuynmt0X6RkPgvF5ttK",
@@ -339,12 +329,11 @@ const rawAgendaFestData: any = {
               "name": "THE PRETTY WILD",
               "title": "",
               "description": "The Pretty Wild es un dúo musical estadounidense formada desde Las Vegas, Nevada en 2022 y está compuesta por las hermanas Jyl y Jules Wylde. La banda tiene contrato con Sumerian Records.​",
-              "country": "EEUU",
-              "genre": "Metal Alternativo",
+              "country": "Estados Unidos",
+              "genre": "Metal alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=3V9isTmCQRo",
               "spotifyUrl": "https://open.spotify.com/artist/4DJ2QHcDJiDC0Kx1xZ9oNm",
               "instagramUrl": "https://www.instagram.com/wearetheprettywild/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746f91713ebd51749f9c63b6ec"
             }
           },
@@ -359,11 +348,7 @@ const rawAgendaFestData: any = {
               "description": "Cardiac Arrest es un bootleg en vivo de la banda británica Queen. Fue publicada originalmente en formato CD a mediados de los 80s por Green Hippo Records.​ El álbum fue relanzado en 2020 por Soul Flux Recordings en Japón, como un lanzamiento de edición limitada.​",
               "country": "España",
               "genre": "Hardcore",
-              "youtubeUrl": "https://www.youtube.com/watch?v=l-Rv5riBvc8&t=3s",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "youtubeUrl": "https://www.youtube.com/watch?v=l-Rv5riBvc8&t=3s"
             }
           },
           {
@@ -376,7 +361,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "The Scratch es una banda irlandesa de rock acústico y folk metal formada en Dublín. Fusionando la velocidad y agresividad del metal clásico con la instrumentación acústica tradicional irlandesa, su sonido único destaca por el uso de guitarras acústicas percusivas y coros enérgicos.",
               "country": "Irlanda",
-              "genre": "Folk Rock",
+              "genre": "Folk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=MfDZlUD_1WU",
               "spotifyUrl": "https://open.spotify.com/artist/6BCpGC485tSshwjemmeAmd",
               "instagramUrl": "https://www.instagram.com/thescratchmusic/",
@@ -394,7 +379,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Thrown es una banda sueca de hardcore punk y metalcore formada en Stockholm, Suecia en 2019 y firmada con Arising Empire. El grupo está compuesto por el vocalista Marcus Lundqvist, los guitarristas Johan Liljeblad y Andreas Malm, y el baterista y productor Buster Odeholm (Humanity's Last Breath y Vildhjärta). La banda lanzó su primer álbum Excessive Guilt (estilizado en mayúsculas) en agosto de 2024 compuesto por 11 canciones con una duración total de poco más de 20 minutos.​",
               "country": "Suecia",
-              "genre": "Hardcore Punk",
+              "genre": "Hardcore punk",
               "youtubeUrl": "https://www.youtube.com/watch?v=DqBzOVCmIdM",
               "spotifyUrl": "https://open.spotify.com/artist/5eBCPtU2iPbzuMRre9BePt",
               "instagramUrl": "https://www.instagram.com/thrownband/",
@@ -412,7 +397,7 @@ const rawAgendaFestData: any = {
               "name": "THE BROWNING",
               "title": "",
               "description": "The Browning is an estadounidense electronicore band formed in Kansas City, Missouri, in 2005. The band's musical style is characterized by an eclectic blending of electronicore, deathcore, and metalcore. The group currently consists of vocalist Jonny McBee, drummer Keenan Bivens, and bassist/guitarist Akeem Bivens. They are currently signed to FiXT. The band has released six studio albums and two EPs.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=_DEdsCEUpaI",
               "spotifyUrl": "https://open.spotify.com/artist/4DSNcg40nf6T3eNAObq1Lo",
@@ -448,7 +433,7 @@ const rawAgendaFestData: any = {
               "name": "A DAY TO REMEMBER",
               "title": "",
               "description": "A Day to Remember (abreviado comúnmente ADTR) es una banda estadounidense de Pop Punk y Metalcore formada en Ocala, Florida, en 2003. Se caracterizan por la fusión del metalcore con el pop punk. El grupo se encuentra actualmente formado por Jeremy McKinnon (voz), Neil Westfall (guitarra rítmica), Alex Shelnutt (batería) y Kevin Skaff (guitarra principal).",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=jGxykN8cx7w",
               "spotifyUrl": "https://open.spotify.com/artist/4NiJW4q9ichVqL1aUsgGAN",
@@ -466,7 +451,7 @@ const rawAgendaFestData: any = {
               "name": "GET THE SHOT",
               "title": "",
               "description": "Get the Shot es una banda de hardcore punk originaria de Quebec, Canadá. Formada en 2009, su música destaca por una violenta mezcla de thrash metal y hardcore de la vieja escuela, con ritmos rápidos, breakdowns pesados y letras de crítica social.",
-              "country": "Canada",
+              "country": "Canadá",
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=UvncAul5sEI",
               "spotifyUrl": "https://open.spotify.com/artist/47YTOUaDKlPoDHr00r5Wu2",
@@ -503,7 +488,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Metal Progresivo",
+              "genre": "Metal progresivo",
               "youtubeUrl": "https://www.youtube.com/watch?v=er6nWXylNHE",
               "spotifyUrl": "https://open.spotify.com/artist/3jIBGr0NVe9cmBRI09itgn",
               "instagramUrl": "https://www.instagram.com/lampr3a/",
@@ -538,8 +523,8 @@ const rawAgendaFestData: any = {
               "name": "HIGH-VIS",
               "title": "",
               "description": "La BRIT School para las Artes Escénicas y la Tecnología es un colegio situado en Croydon, Inglaterra, centrado en proveer educación y entrenamiento vocacional para la actuación, los medios, el arte y el diseño y la tecnología que hace todo eso posible. El colegio es notable por su elevado número de alumnos reconocidos, incluyendo a las cantantes Amy Winehouse, Leona Lewis, Adele, Jessie J y FKA Twigs.",
-              "country": "UK",
-              "genre": "Hardcore Punk",
+              "country": "Reino Unido",
+              "genre": "Hardcore punk",
               "youtubeUrl": "https://www.youtube.com/watch?v=147BrDp-XuA",
               "spotifyUrl": "https://open.spotify.com/artist/4Gmrt82h2vjGjnp67SG5Nw",
               "instagramUrl": "https://www.instagram.com/highvis/",
@@ -556,7 +541,7 @@ const rawAgendaFestData: any = {
               "name": "FAETOOTH",
               "title": "",
               "description": "FAETOOTH es una banda de metal originaria de estadounidense doom. Their sound features elements de sludge metal, shoegaze and post-metal, and many of their lyrics deal with themes of folklore and spirituality; the band describes their musical style as \"fairy-doom metal\".",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Doom",
               "youtubeUrl": "https://www.youtube.com/watch?v=nytv1O2yvG8",
               "spotifyUrl": "https://open.spotify.com/artist/6bAM7jeIX4pI5lZ0QoSZjt",
@@ -574,8 +559,8 @@ const rawAgendaFestData: any = {
               "name": "TESTAMENT",
               "title": "",
               "description": "Testament (estilizado TestAmenT) es una banda estadounidense de thrash metal de Berkeley, California. Hasta la fecha han publicado trece álbumes de estudio, cuatro álbumes en vivo y seis álbumes recopilatorios, tiene tres discos que entraron en el top-50 en las listas inglesas y en 1999 con el disco The Gathering entró en el top-50 alemán.",
-              "country": "EEUU",
-              "genre": "Thrash Metal",
+              "country": "Estados Unidos",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=Gtw3lcQvyPU",
               "spotifyUrl": "https://open.spotify.com/artist/28hJdGN1Awf7u3ifk2lVkg",
               "instagramUrl": "https://www.instagram.com/testamentofficial/",
@@ -612,7 +597,6 @@ const rawAgendaFestData: any = {
               "youtubeUrl": "https://www.youtube.com/watch?v=x8Ku8xs3LJA&list=RDEMx9F7gSD6CPp5z3JPCDu3FA&start_radio=1",
               "spotifyUrl": "https://open.spotify.com/artist/138GsDz0pX5leXnKi7ay7G",
               "instagramUrl": "https://www.instagram.com/tides._/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517408e3b7d4e3bb04423a5ed2cd"
             }
           },
@@ -628,10 +612,8 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=mmP3MmImXi0",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/fallenatdawnofficial/",
-              "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial"
             }
           },
           {
@@ -644,11 +626,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Las fiestas patronales de Menorca son de tradición centenaria que tienen su origen en las Fiestas de San Juan, que se celebran en Ciudadela, isla de Menorca, en España, desde el siglo XIV. El principal protagonista de las fiestas es el caballo. Los jinetes cajeros (o caixers), vestidos de blanco y negro, van sobre sus caballos por las calles del pueblo, hasta que una vez recogidos todos y después de la misa, se celebra el tradicional jaleo (no debe confundirse con el jaleo, cante y baile flamenco).",
               "country": "España",
-              "genre": "Hardcore Melódico",
+              "genre": "Hardcore melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=735VrHSslAA",
               "spotifyUrl": "https://open.spotify.com/artist/7aTaQAh9d7z98h0CMrx1s6",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051740684d08ba2a1fb899214040c"
             }
           },
@@ -666,7 +646,6 @@ const rawAgendaFestData: any = {
               "youtubeUrl": "https://www.youtube.com/watch?v=MQi07wk7xms",
               "spotifyUrl": "https://open.spotify.com/artist/2IZHv7enTnPW7yuS9w1qq7",
               "instagramUrl": "https://www.instagram.com/heranxietyband/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051743ed3cd4237f99b7298a59b06"
             }
           },
@@ -679,12 +658,11 @@ const rawAgendaFestData: any = {
               "name": "SILLY GOOSE",
               "title": "",
               "description": "Silly Goose es una banda estadounidense de rap metal y nu metal formada en Atlanta, Georgia. Conocidos por sus improvisadas actuaciones callejeras sobre remolques de camiones y su energía rebelde, rescatan la esencia del rapcore de finales de los noventa.",
-              "country": "EEUU",
-              "genre": "Nu Metal",
+              "country": "Estados Unidos",
+              "genre": "Nu metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=UuSXoG2ncME",
               "spotifyUrl": "https://open.spotify.com/artist/0GicbfMtwhn3Ch0PdwkADQ",
               "instagramUrl": "https://www.instagram.com/sillygooseatl/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051745ee17d6fdaa227d2b307e297"
             }
           },
@@ -697,8 +675,8 @@ const rawAgendaFestData: any = {
               "name": "CASKETS",
               "title": "",
               "description": "Caskets es una banda británica de post-hardcore de Leeds, formada en 2018. La banda tiene contrato con SharpTone Records y actualmente está formada por el vocalista principal Matthew Flood, el guitarrista principal Benjamin Wilson, el guitarrista rítmico Craig Robinson y el baterista James Lazenby.",
-              "country": "UK",
-              "genre": "Post Hardcore",
+              "country": "Reino Unido",
+              "genre": "Post-hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=kT36IN83gGI",
               "spotifyUrl": "https://open.spotify.com/artist/2XIbOWDT5vZPW7jNyzdfcK",
               "instagramUrl": "https://www.instagram.com/caskets_band/",
@@ -716,7 +694,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Blood Command es una banda de punk rock y deathpop originaria de Bergen, Noruega. Formada en 2008, su música destaca por una explosiva mezcla de ritmos de batería de alta velocidad, riffs gancheros y voces enérgicas llenas de actitud punk.",
               "country": "Noruega",
-              "genre": "Punk Rock",
+              "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=hcDyDii-Low",
               "spotifyUrl": "https://open.spotify.com/artist/4WfUbvICLrqPW9rzuNGS1f",
               "instagramUrl": "https://www.instagram.com/bloodcommand/",
@@ -734,7 +712,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Burning witch fue una banda musical estadounidense proveniente de Seattle, Washington, de Doom metal, formada en el año 1995. Burning Witch fue una banda estadounidense de doom / sludge metal originaria de Seattle , Washington , activa entre 1995 y 1998. Además de EPs y lanzamientos compartidos, la banda publicó un álbum recopilatorio llamado Crippled Lucifer , que incluía canciones de sus primeros EPs.",
               "country": "Suiza",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=RwomV4za97A",
               "spotifyUrl": "https://open.spotify.com/artist/0eNuNAhL4dW2nvKbSe2mS8",
               "instagramUrl": "https://www.instagram.com/burningwitchesofficial/",
@@ -770,7 +748,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "ANGELUS APATRIDA es una banda de thrash metal originaria de España.",
               "country": "España",
-              "genre": "Thrash Metal",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=xb50ooBETEc",
               "spotifyUrl": "https://open.spotify.com/artist/3bnPBquC93vbHmamojAf59",
               "instagramUrl": "https://www.instagram.com/angelusapatrida/",
@@ -787,8 +765,8 @@ const rawAgendaFestData: any = {
               "name": "THE FUNERAL PORTRAIT",
               "title": "",
               "description": "The Funeral Portrait es una banda estadounidense de post-hardcore formada en Atlanta, Georgia. El grupo se formó en 2014 y actualmente está compuesto por Lee Jennings (voz), Cody Weissinger (guitarra principal), Caleb Freihaut (guitarra rítmica/auxiliar), Robert Weston (bajo) y Homer Umbanhower (batería).",
-              "country": "EEUU",
-              "genre": "Post Hardcore",
+              "country": "Estados Unidos",
+              "genre": "Post-hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=a8DP5vhiDTk",
               "spotifyUrl": "https://open.spotify.com/artist/4iGsihTcyZ80RQFZhC8bf8",
               "instagramUrl": "https://www.instagram.com/tfp_insta/",
@@ -805,11 +783,10 @@ const rawAgendaFestData: any = {
               "name": "BELVEDERE",
               "title": "",
               "description": "Belvedere es una banda de punk rock canadiense formada en 1995. Bien conocida por su velocidad y sus voces melódicas. La banda consiguió ganarse un hueco en la escena de culto punk canadiense. La banda llegó a tocar en el Warped Tour y en el Groezrock Festival.",
-              "country": "Canada",
-              "genre": "Punk Rock",
+              "country": "Canadá",
+              "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=9SFlXVpZfsg",
               "spotifyUrl": "https://open.spotify.com/artist/6LaK7jiyyNzB8JVhddxZxG",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/belvedere669",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174a3ba1aba509d351b685dd756"
             }
@@ -825,11 +802,7 @@ const rawAgendaFestData: any = {
               "description": "Ciclonautas es un grupo hispanoargentino de música rock formado en 2013 en Navarra por el argentino Mariano 'Mai' Medina y los españoles Javier 'Txo' Pintor y Alén Ayerdi.",
               "country": "España",
               "genre": "Rock",
-              "youtubeUrl": "https://www.youtube.com/watch?v=nQlua3uDfts",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "youtubeUrl": "https://www.youtube.com/watch?v=nQlua3uDfts"
             }
           },
           {
@@ -841,8 +814,8 @@ const rawAgendaFestData: any = {
               "name": "IRON MAIDEN",
               "title": "",
               "description": "Iron Maiden es una banda británica de heavy metal fundada en Londres en 1975 por el bajista Steve Harris. Considerada una de las agrupaciones más importantes y representativas del género, han vendido más de 180 millones de discos en el mundo,​ a pesar de haber contado con poco apoyo de los medios de comunicación masiva durante la mayor parte de su carrera. ​​ La agrupación ha obtenido reconocimientos como el Premio Ivor Novello en la categoría de «Logro Internacional» en 2002. En 2005 fueron incluidos en el Hollywood's RockWalk en Sunset Boulevard, Los Ángeles.",
-              "country": "UK",
-              "genre": "Heavy Metal",
+              "country": "Reino Unido",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=aAsrFetnHzM",
               "spotifyUrl": "https://open.spotify.com/artist/6mdiAmATAx73kdxrNrnlao",
               "instagramUrl": "https://www.instagram.com/ironmaiden/",
@@ -859,7 +832,7 @@ const rawAgendaFestData: any = {
               "name": "THE CALLOUS DAOBOYS",
               "title": "",
               "description": "The Callous Daoboys es una banda estadounidense de metalcore formada en Atlanta, Georgia en 2016. Su nombre es un \"spoonerism\" del equipo de fútbol americano Dallas Cowboys.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=4l5qLn2NrnE",
               "spotifyUrl": "https://open.spotify.com/artist/4ZWRLOs7c4drt9mKGc0Ds0",
@@ -878,7 +851,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "VULVARINE es una banda de hard rock originaria de Austria.",
               "country": "Austria",
-              "genre": "Hard Rock",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=6joGJzYX_Rc",
               "spotifyUrl": "https://open.spotify.com/artist/16MG8AG1y22HDmY8IoI5lY",
               "instagramUrl": "https://www.instagram.com/vulvarine_band/",
@@ -914,7 +887,7 @@ const rawAgendaFestData: any = {
               "name": "LIONHEART",
               "title": "",
               "description": "LIONHEART es una banda de hardcore originaria de EEUU.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=VeP1OmL5fNQ",
               "spotifyUrl": "https://open.spotify.com/artist/6dOCTX1ATvti0d4uaxwlO3",
@@ -932,8 +905,8 @@ const rawAgendaFestData: any = {
               "name": "ANTHRAX",
               "title": "",
               "description": "Anthrax es una banda estadounidense de thrash metal formada en Nueva York en 1981, por el guitarrista Scott Ian y el bajista Dan Lilker.​ Está considerado como uno de los grupos principales de la escena thrash junto a Metallica, Megadeth y Slayer.​​ Entre 1991 y 2004, vendió cerca de 2,5 millones de copias únicamente en los Estados Unidos y 10 millones en todo el mundo.​​ En 1983, Anthrax firmó un contrato con la discográfica independiente Megaforce Records, a través de la cual publicó su álbum debut con su actual batería, Charlie Benante.​ Lilker pronto abandonó la formación y le reemplazó Frank Bello, sobrino de Benante,​​ además, el vocalista Joey Belladonna también ingresó.​ Con la llegada de estos nuevos integrantes, la banda lanzó al mercado Spreading the Disease (1985) y Among the Living (1987), aunque Belladonna dejó el conjunto en 1992 y le sustituyó John Bush, con el cual grabó Sound of White Noise (1993),​ que alcanzó la séptima posición del Billboard 200.​ Sus tres siguientes trabajos —Stomp 442 (1995), Volume 8: The Threat Is Real (1998) y We've Come for You All (2003)— no tuvieron el éxito comercial de su antecesor y en 2005,​ Belladonna y el guitarrista Dan Spitz regresaron a la banda para una esporádica reunión.​ En 2010, después de varios cambios de vocalista, Belladonna regresó al grupo una vez más para grabar Worship Music (2011) y For All Kings (2016).​",
-              "country": "EEUU",
-              "genre": "Thrash Metal",
+              "country": "Estados Unidos",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=Pj5u8OagODo",
               "spotifyUrl": "https://open.spotify.com/artist/3JysSUOyfVs1UQ0UaESheP",
               "instagramUrl": "https://www.instagram.com/anthrax/",
@@ -968,11 +941,10 @@ const rawAgendaFestData: any = {
               "name": "AUTHORITY ZERO",
               "title": "",
               "description": "Coca-Cola Zero (Coca-Cola Zero Azúcar​ en España) es una bebida producida por The Coca-Cola Company, que es una versión de Coca-Cola sin azúcar. Su eslogan es «Zero calorías»,​ sin embargo, en otros países también se conoce como «Zero azúcar» o «Zero sugar».",
-              "country": "EEUU",
-              "genre": "Punk Rock",
+              "country": "Estados Unidos",
+              "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=XmhN3t4wLFA",
               "spotifyUrl": "https://open.spotify.com/artist/5CHcX5KtuSz5uo1p5fM3sz",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/authorityzero.official",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174cc8769232844e85493288724",
               "signingSession": "SESIONES DE FIRMAS - JUEVES 2 - 18:30 A 19:00"
@@ -1024,8 +996,6 @@ const rawAgendaFestData: any = {
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=EmnfimPvST0",
               "spotifyUrl": "https://open.spotify.com/artist/76hPQa6sCQSpbMsSzLVSAw",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174a1c7ed6c04f937ded19c3a0c"
             }
           },
@@ -1041,10 +1011,7 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=zNDcD3oSt3U",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "https://www.facebook.com/TheFallOfAtlantis",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/TheFallOfAtlantis"
             }
           },
           {
@@ -1056,7 +1023,7 @@ const rawAgendaFestData: any = {
               "name": "NEVERTEL",
               "title": "",
               "description": "Nevertel es una banda estadounidense de nu metal formada en Tampa, Florida en 2014.​ Su música está inspirada en una variedad de géneros que incluyen metalcore, hip-hop y EDM.​​ El grupo está formado por el vocalista Jeremy Michael, el guitarrista y rapero Raul Lopez y el guitarrista Alec Davis.​",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=Jp6-SoqXp_s",
               "spotifyUrl": "https://open.spotify.com/artist/0uTkKGuqdf7CtKlZLt9N0Y",
@@ -1075,12 +1042,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Pants Off es una banda española de punk rock formada en Barcelona. Con un estilo fuertemente influenciado por el punk pop de los años 90 y bandas como Blink-182, sus composiciones destacan por su dinamismo, letras pegadizas y un directo divertido.",
               "country": "España",
-              "genre": "Punk Rock",
+              "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=AO4JQ3_zPXE",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "https://www.facebook.com/pantsoffmusic",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/pantsoffmusic"
             }
           },
           {
@@ -1093,12 +1057,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Not Yet es una banda española de post-hardcore y metal alternativo. Formada por jóvenes músicos, el grupo destaca por su capacidad de mezclar pasajes melódicos emocionales con secciones pesadas de gran contundencia sonora.",
               "country": "España",
-              "genre": "Post Hardcore",
-              "youtubeUrl": "https://www.youtube.com/watch?v=GljyxhhdFqU",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Post-hardcore",
+              "youtubeUrl": "https://www.youtube.com/watch?v=GljyxhhdFqU"
             }
           },
           {
@@ -1111,7 +1071,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "ArcTanGent Festival (also known as ATG) is a three-day británica rock festival held annually at Fernhill Farm in Somerset, England since 2013. It is the most popular británica summer festival for math rock, post rock, progressive metal and experimental music. The festival is named after the Earthtone9 album arc'tan'gent (2000). Previous performers include Heilung, Mogwai, Meshuggah, Devin Townsend, Explosions in the Sky, Coheed & Cambria, Opeth, Glassjaw, Godspeed You!",
               "country": "Portugal",
-              "genre": "Rock Psicodélico",
+              "genre": "Rock psicodélico",
               "youtubeUrl": "https://www.youtube.com/watch?v=sNi_YmGT7Cw",
               "spotifyUrl": "https://open.spotify.com/artist/5heR5lCdbT4TqjgnQNji4U",
               "instagramUrl": "https://www.instagram.com/madmessband/",
@@ -1129,7 +1089,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "The Rasmus es una banda finlandesa de rock gótico formada en Helsinki en 1994. Los miembros originales de la banda son Lauri Ylönen (vocalista y compositor), Pauli Rantasalmi (guitarra) –quien dejó la banda a principios de 2022, siendo reemplazado por Emilia Suhonen–, Eero Heinonen (bajo) y Jarno Lahti (batería), siendo este último reemplazado por Janne Heiskanen en 1995. Heiskanen dejaría la banda poco después, en 1998, tras lo cual Aki Hakala ocupó su lugar. En 2022 representaron a su país en el Festival de la Canción de Eurovisión con el tema Jezebel.",
               "country": "Finlandia",
-              "genre": "Rock Melodico",
+              "genre": "Rock melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=uY4vweIBFcY",
               "spotifyUrl": "https://open.spotify.com/artist/76ptJV8617638xrpeoUtzl",
               "instagramUrl": "https://www.instagram.com/therasmusofficial/",
@@ -1166,12 +1126,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Dimmu Borgir es una banda noruega de black metal sinfónico, fundada en 1993 por Ian Kenneth Åkesson (Tjodalv), Stian Thoresen (Shagrath) y Sven Atle Kopperud (Silenoz) en la ciudad de Oslo. Estos dos últimos han sido los únicos miembros estables desde entonces. [1] Desde su debut en 1994, la banda ha recibido tres premios Spellemann (conocidos como el Grammy noruego): en 2001 por Puritanical Euphoric Misanthropia, en 2003 por Death Cult Armageddon y en 2007 por el videoclip de «The Serpentine Offering»; también han participado en festivales como el Inferno Festival, Ozzfest, Download Festival, Dynamo Open Air y el Wacken Open Air.",
               "country": "Portugal",
-              "genre": "Death Metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=9mJu2r_v7FE",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Death metal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=9mJu2r_v7FE"
             }
           },
           {
@@ -1184,12 +1140,10 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Mourir es un proyecto francés de black metal y sludge metal. Formado por miembros de la escena underground francesa, su propuesta destaca por crear atmósferas asfixiantes, densas y oscuras que combinan la velocidad del black con el peso del sludge.",
               "country": "Francia",
-              "genre": "Black Metal",
+              "genre": "Black metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=yq483_-C5tA",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/movrir/",
-              "facebookUrl": "https://www.facebook.com/movrir",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/movrir"
             }
           },
           {
@@ -1201,7 +1155,7 @@ const rawAgendaFestData: any = {
               "name": "BLEED FROM WITHIN",
               "title": "",
               "description": "Bleed de Within are a Scottish metalcore band de Glasgow, formada en 2005. The band's current lineup consists of lead vocalist Scott Kennedy, drummer Ali Richardson, bassist Davie Provan, lead guitarist Craig Gowans, and rhythm guitarist, clean vocalist Steven Jones. The band has released seven studio albums and three EPs, with their latest Zenith released in 2025 through Nuclear Blast.",
-              "country": "UK",
+              "country": "Reino Unido",
               "genre": "Metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=42-e9zFmgPA",
               "spotifyUrl": "https://open.spotify.com/artist/5ZvwJikDgdP1PFU4PkAPVG",
@@ -1219,13 +1173,10 @@ const rawAgendaFestData: any = {
               "name": "INITIATE",
               "title": "",
               "description": "Initiate es una banda estadounidense de hardcore punk originaria de California. Con una propuesta directa y llena de convicción, destacan por sus letras sociales y políticas, la crudeza de sus guitarras y la intensidad escénica de su vocalista.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=KH0PrtJIkIo",
-              "spotifyUrl": "124",
-              "instagramUrl": "https://www.instagram.com/initiate_hc/",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "instagramUrl": "https://www.instagram.com/initiate_hc/"
             }
           },
           {
@@ -1237,11 +1188,10 @@ const rawAgendaFestData: any = {
               "name": "HULDER",
               "title": "",
               "description": "Hulder es un proyecto unipersonal de black metal tradicional fundado por la artista belga Marz Riesterer en Oregón, Estados Unidos. Su música rinde homenaje al crudo black metal de los años noventa, con atmósferas medievales y voces desgarradoras.",
-              "country": "EEUU",
-              "genre": "Black Metal",
+              "country": "Estados Unidos",
+              "genre": "Black metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=Q2gttZHbJsw",
               "spotifyUrl": "https://open.spotify.com/artist/65vrcJ67suxLePeEhUtLLo",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/HulderUS",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051741f6ff549b2bbbb0819e40440"
             }
@@ -1255,8 +1205,8 @@ const rawAgendaFestData: any = {
               "name": "ROSALIE CUNNINGHAM",
               "title": "",
               "description": "Lucifer es una agrupación de heavy metal formada en Berlín, Alemania en 2014 por la cantante Johanna Sadonis. Tras varios cambios, Sadonis se mantiene como la única integrante original. La agrupación está establecida actualmente en Estocolmo.",
-              "country": "UK",
-              "genre": "Rock Psicodélico",
+              "country": "Reino Unido",
+              "genre": "Rock psicodélico",
               "youtubeUrl": "https://www.youtube.com/watch?v=8YehoejPll8&list=RDEM71BufWZpq5YI695VOCH1Xw&start_radio=1",
               "spotifyUrl": "https://open.spotify.com/artist/2DvBNcZ05NC2AOuQa7oyqH",
               "instagramUrl": "https://www.instagram.com/rosaliecunningham71/",
@@ -1273,7 +1223,7 @@ const rawAgendaFestData: any = {
               "name": "TRIVIUM",
               "title": "",
               "description": "Trivium es una banda de Metalcore procedente de Orlando, Estados Unidos. ​ Tres años después lanzaron un demo que les ayudó a acordar un contrato con Lifeforce, donde lanzaron su álbum debut Ember to Inferno. Más tarde firmaron con Roadrunner Records y lanzaron Ascendancy. Mientras que sus dos primeros álbumes fueron de metalcore, desarrollaron un sonido más cercano al thrash metal en los dos siguientes, The Crusade y Shogun. En su álbum In Waves han adoptado un estilo mucho más personal, mostrando una combinación de los estilos que ha trabajado con anterioridad.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=IIgswpHNZik",
               "spotifyUrl": "https://open.spotify.com/artist/278ZYwGhdK6QTzE3MFePnP",
@@ -1291,7 +1241,7 @@ const rawAgendaFestData: any = {
               "name": "DYING WISH",
               "title": "",
               "description": "Dying Wish es una banda estadounidense de metalcore formada en Sacramento, California en 2016. La banda está formada por la vocalista Emma Boster, los guitarristas Sam Reynolds y Pedro Carrillo, el baterista Jeff Yambra y el bajista Jon Mackey.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=U1g8yXXOmOQ",
               "spotifyUrl": "https://open.spotify.com/artist/4igS2MSwOIf3F9YeL929IO",
@@ -1327,12 +1277,11 @@ const rawAgendaFestData: any = {
               "name": "RETURN TO DUST",
               "title": "",
               "description": "Return to Dust es una banda estadounidense de grunge y rock alternativo formada en Los Ángeles, California. Su sonido captura la crudeza melancólica y los pesados acordes de la escena de Seattle de los noventa, con influencias de Alice in Chains.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=r_TvbkwN4I4",
               "spotifyUrl": "https://open.spotify.com/artist/53Hm23U3dtaHeB5Oy6GbaS",
               "instagramUrl": "https://www.instagram.com/returntodustband/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174362ffca97de946dd048c973c"
             }
           },
@@ -1345,7 +1294,7 @@ const rawAgendaFestData: any = {
               "name": "END IT",
               "title": "",
               "description": "End It es una banda de hardcore punk originaria de Baltimore, Maryland. Formados en 2017, la banda destaca por su propuesta veloz de hardcore clásico de la Costa Este, actitud desenfadada, líricas cargadas de sarcasmo y conciertos sumamente enérgicos.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=xuhVpPAx0bA",
               "spotifyUrl": "https://open.spotify.com/artist/5YlX74SFjWauq32aKLwAYn",
@@ -1363,8 +1312,8 @@ const rawAgendaFestData: any = {
               "name": "LIMP BIZKIT",
               "title": "",
               "description": "Limp Bizkit es una banda estadounidense de nu metal y rap metal formada en la ciudad de Jacksonville, Florida, en 1994. Sus creadores son el líder y vocalista Fred Durst y el bajista Sam Rivers. Posteriormente se unirían el primo de Rivers John Otto como baterista, y el guitarrista Rob Waters, sustituido más tarde por Wes Borland. Un tiempo después se unió el exmiembro de House of Pain DJ Lethal, completando la formación. La banda ha vendido hasta la fecha más de 40 millones de copias en todo el mundo.",
-              "country": "EEUU",
-              "genre": "Nu Metal",
+              "country": "Estados Unidos",
+              "genre": "Nu metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=bSTX2xVpfPw",
               "spotifyUrl": "https://open.spotify.com/artist/165ZgPlLkK7bf5bDoFc6Sb",
               "instagramUrl": "https://www.instagram.com/limpbizkit/",
@@ -1383,11 +1332,7 @@ const rawAgendaFestData: any = {
               "description": "Los Portland Trail Blazers (en español, Pioneros de Portland), también conocidos simplemente como Blazers, son un equipo profesional de baloncesto de los Estados Unidos con sede en Portland, Oregón. ​ Seis jugadores que pertenecen al Basketball Hall of Fame han vestido la camiseta de los Blazers (Lenny Wilkens, Bill Walton, Clyde Drexler, Dražen Petrović, Arvydas Sabonis y Scottie Pippen)​ y cuatro han sido reconocido por la NBA como uno de los 50 mejores jugadores de la historia de la liga (Scottie Pippen, Lenny Wilkens, Bill Walton y Clyde Drexler).",
               "country": "España",
               "genre": "Hardcore",
-              "youtubeUrl": "https://www.youtube.com/watch?v=6l5TIlI4tdg",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "youtubeUrl": "https://www.youtube.com/watch?v=6l5TIlI4tdg"
             }
           },
           {
@@ -1400,7 +1345,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Borknagar es un grupo noruego de black metal progresivo y experimental, formado en 1995 en la ciudad de Bergen. Es considerado un supergrupo, dado que a su obra han contribuido una enorme cantidad de talentos del black metal. Su estilo se caracteriza por la compleja combinación de elementos típicos del black metal noruego con elementos folclóricos y progresivos.",
               "country": "Noruega",
-              "genre": "Black Metal",
+              "genre": "Black metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=7hxKHRqCRdA",
               "spotifyUrl": "https://open.spotify.com/artist/0vxxsjcDy61x5zvrOqwHIL",
               "instagramUrl": "https://www.instagram.com/borknagar/",
@@ -1417,8 +1362,8 @@ const rawAgendaFestData: any = {
               "name": "CAVALERA CONSPIRACY",
               "title": "",
               "description": "Cavalera Conspiracy es una banda estadounidense de groove metal formada en 2007 por los hermanos brasileños Max Cavalera en voz y guitarra rítmica e Igor Cavalera en batería, ambos ex-Sepultura, Marc Rizzo (guitarrista de Soulfly) y Joe Duplantier en el bajo (voz y guitarrista de Gojira). Si bien originalmente se llamaron Inflikted, la banda cambió su nombre a Cavalera Conspiracy por razones legales. Su álbum debut, Inflikted, fue lanzado por Roadrunner Records el 24 de marzo de 2008. Fue grabado en Undercity Studios en Los Ángeles.",
-              "country": "EEUU",
-              "genre": "Groove Metal",
+              "country": "Estados Unidos",
+              "genre": "Groove metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=qCMz704soB4",
               "spotifyUrl": "https://open.spotify.com/artist/7F1K4WlMshx23V2TTz4KwV",
               "instagramUrl": "https://www.instagram.com/cavaleraconspiracy/",
@@ -1435,7 +1380,7 @@ const rawAgendaFestData: any = {
               "name": "HOUSE OF PROTECTION",
               "title": "",
               "description": "House of Protection es un dueto de rock electrónico estadounidense que se formó en Los Ángeles, California en 2024. El duo está conformado por Stephen Harrison y Aric Improta tras dejar Fever 333 en 2022. Actualmente tienen contrato con Red Bull Records.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Punk",
               "youtubeUrl": "https://www.youtube.com/watch?v=5QbMOtl_SRo",
               "spotifyUrl": "https://open.spotify.com/artist/6fb3I3Q54izgnOMtiZbOBA",
@@ -1474,7 +1419,6 @@ const rawAgendaFestData: any = {
               "youtubeUrl": "https://www.youtube.com/watch?v=H_-leVD654w",
               "spotifyUrl": "https://open.spotify.com/artist/3VaWHUyDEoBjigERzadi1g",
               "instagramUrl": "https://www.instagram.com/iscream.never.ground/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174a1e6c83ef9381bc74ccefd08"
             }
           },
@@ -1491,8 +1435,6 @@ const rawAgendaFestData: any = {
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=7Uk_uG26VT4",
               "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a"
             }
           },
@@ -1506,10 +1448,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "STELLVRIS es una banda de modern metal originaria de Chequia.",
               "country": "Chequia",
-              "genre": "Modern Metal",
+              "genre": "Metal moderno",
               "youtubeUrl": "https://www.youtube.com/watch?v=yAnEyq8iOzY",
               "spotifyUrl": "https://open.spotify.com/artist/3n9SWHa9CmQldmLrD9zfll",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/STELLVRIS.band",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174040cf44eff6f405a81dcf59f"
             }
@@ -1526,10 +1467,8 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=DqcHLdIygpk",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/donutsholeoficial/",
-              "facebookUrl": "https://www.facebook.com/donutshole",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/donutshole"
             }
           },
           {
@@ -1562,10 +1501,8 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Stoner",
               "youtubeUrl": "https://www.youtube.com/watch?v=nRJeIUhuNmE",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/_kruddo_/",
-              "facebookUrl": "https://www.facebook.com/KRUDDO",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/KRUDDO"
             }
           },
           {
@@ -1578,12 +1515,10 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "TODOMAL es una banda de doom metal originaria de España.",
               "country": "España",
-              "genre": "Doom Metal",
+              "genre": "Doom metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=v3KnTgn_XJ8",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/todo_mal_band/",
-              "facebookUrl": "https://www.facebook.com/todomalofficial",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/todomalofficial"
             }
           },
           {
@@ -1596,7 +1531,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "The Kelly Family es una banda pop / folk / rock con más de cuarenta años de carrera y más de veinte millones de discos vendidos en Europa, formada por un grupo de nueve hermanos y hermanas nacidos en Estados Unidos, España, Irlanda y Alemania: Bárbara Ann (Mama, 1946-10 de octubre de 1982);​ Kathy (Kathleen Ann, 1963), Johnny (John Michael, 1967), Patricia (María Patricia, 1969), Jimmy (James Víctor, 1971), Joey (Joseph María, 1972), Barby (Barbara Ann, 1975-15 de abril de 2021),​ Paddy (Michael Patrick, 1977), Maite (Maite Star, 1979) y Angelo (Angelo Gabriele, 1981).",
               "country": "Suecia",
-              "genre": "Rock Industrial",
+              "genre": "Rock industrial",
               "youtubeUrl": "https://www.youtube.com/watch?v=Y-v9rBFMsSY",
               "spotifyUrl": "https://open.spotify.com/artist/1ANDjinr8OtamQ6TCV2HBG",
               "instagramUrl": "https://www.instagram.com/thefamilymengbg/",
@@ -1633,7 +1568,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Gems es un disco recopilatorio lanzado en 1988 por Aerosmith, bajo el sello Columbia. Contiene material menos comercial que el disco Greatest Hits. La banda optó por incluir más canciones \"heavy\", que gozaron de poca radiodifusión.",
               "country": "Suecia",
-              "genre": "Hard Rock",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=CZzpb-MYrsg",
               "spotifyUrl": "https://open.spotify.com/artist/735eXziB2hC9TFcx6wjBsf",
               "instagramUrl": "https://www.instagram.com/thegems.music/",
@@ -1651,7 +1586,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Alice Pandini (Lodi, Italia, 27 de febrero de 1989), más conocida como Alice Lane, es una bajista y compositora italiana. Es la actual bajista de las bandas Infected Rain y Hand of Juno. Nació en Lodi, Italia, el 27 de febrero de 1989. ​ Fue una de las fundadoras de Iconist, y en 2017 se unió a la banda Killin’ Baudelaire. ​ En 2023 se unió a Infected Rain, con quienes grabaría el disco TIME al año siguiente.",
               "country": "Italia",
-              "genre": "Metal Industrial",
+              "genre": "Metal industrial",
               "youtubeUrl": "https://www.youtube.com/watch?v=0fSoJaU6rTE",
               "spotifyUrl": "https://open.spotify.com/artist/2g8hgaQzyK2a6ZD5AOKArj",
               "instagramUrl": "https://www.instagram.com/handofjuno_official/",
@@ -1668,8 +1603,8 @@ const rawAgendaFestData: any = {
               "name": "FRONTIERER",
               "title": "",
               "description": "Better Lovers es una banda estadounidense de hardcore punk formada en Búfalo, Nueva York en 2023 tras la disolución de Every Time I Die, el grupo está compuesto por el vocalista Greg Puciato, los guitarristas Jordan Buckley y Will Putney, el bajista Stephen Micciche y el baterista Clayton Holyoak. A menudo catalogado como un supergrupo, la banda cuenta con miembros de Every Time I Die (Buckley, Micciche y Holyoak) y The Dillinger Escape Plan (Puciato), así como un miembro actual de Fit for an Autopsy (Putney).",
-              "country": "UK",
-              "genre": "Noise Hardcore",
+              "country": "Reino Unido",
+              "genre": "Noise hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=wI4mG1MwgpM",
               "spotifyUrl": "https://open.spotify.com/artist/6AMqkTWbhukzRS5je3Q5qt",
               "instagramUrl": "https://www.instagram.com/frontiererband/",
@@ -1686,8 +1621,8 @@ const rawAgendaFestData: any = {
               "name": "P.O.D.",
               "title": "",
               "description": "P.O.D. (siglas de Payable On Death) es una banda estadounidense de rapcore y nu metal originaria de San Diego, California, fundada en 1992. Aunque su música integra elementos de rock, metal, ritmos latinos y reggae, sus miembros también la han identificado con géneros como el punk. Las iniciales P.O.D. significan Pagadero al morir, un término bancario que el grupo adoptó para reflejar sus creencias cristianas.​ La formación actual está compuesta por Sonny Sandoval (voz), Traa Daniels (bajo) y Marcos Curiel (guitarra).",
-              "country": "EEUU",
-              "genre": "Nu Metal",
+              "country": "Estados Unidos",
+              "genre": "Nu metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=_ocD7BsrjrU",
               "spotifyUrl": "https://open.spotify.com/artist/6KO6G41BBLTDNYOLefWTMU",
               "instagramUrl": "https://www.instagram.com/POD/",
@@ -1705,8 +1640,8 @@ const rawAgendaFestData: any = {
               "name": "CWFEN",
               "title": "",
               "description": "Sorrows is the debut studio album by Scottish doom metal band Cwfen. It was released on 30 May 2025, through New Heavy Sounds. Mastered by James Plotkin, it consists of ten tracks with a total runtime of approximately forty-three minutes. Seven tracks range between four and six minutes each, while the remaining three \"Fragment\" tracks are under a minute each. The album was produced by Kevin Hare and the band, composed of lead vocalist Agnes Alder, guitarist Guy DeNuit, drummer Rös Ranquinn, and bassist Mary Thomas Baker.",
-              "country": "UK",
-              "genre": "Doom Metal",
+              "country": "Reino Unido",
+              "genre": "Doom metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=R4ElqI1RZGM",
               "spotifyUrl": "https://open.spotify.com/artist/2osrICe2kgcit3D086z3Lo",
               "instagramUrl": "https://www.instagram.com/cwfenband/",
@@ -1723,7 +1658,7 @@ const rawAgendaFestData: any = {
               "name": "DISTANT",
               "title": "",
               "description": "Distant Project es una banda de Synth pop surgida en el año 2002, Está formada por Fab Soutus (Phoenix – AZ - US) en sintetizadores, bajos, programaciones y voz, Wal Yunker (Paraná - E. Ríos - ARG), sintetizadores, programación y baterías, y Clau Spiritelli (Paraná - E. Ríos - ARG), guitarras. La denominación de la banda proviene precisamente por la particularidad de vivir todos en ciudades diferentes.",
-              "country": "Paises Bajos",
+              "country": "Países Bajos",
               "genre": "Deathcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=PHZFd5mKPks",
               "spotifyUrl": "https://open.spotify.com/artist/7dfpBi0QvO9FmlhBK6XHwJ",
@@ -1741,12 +1676,11 @@ const rawAgendaFestData: any = {
               "name": "GRIDIRON",
               "title": "",
               "description": "Gridiron es una banda estadounidense de hardcore y rap metal formada en Pensilvania. Fusionando el hardcore más pesado y directo con rimas de rap y ritmos machacones, se han posicionado como una fuerza emergente en la escena underground americana.",
-              "country": "EEUU",
-              "genre": "Hardcore Melódico",
+              "country": "Estados Unidos",
+              "genre": "Hardcore melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=t3yEQRc5tPc",
               "spotifyUrl": "https://open.spotify.com/artist/2eIUyCr530XyFHd358dxYZ",
               "instagramUrl": "https://www.instagram.com/gridironhardcore/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517450858f98bce1c94db46ff292"
             }
           },
@@ -1759,8 +1693,8 @@ const rawAgendaFestData: any = {
               "name": "MASTODON",
               "title": "",
               "description": "Mastodon es una banda estadounidense de metal progresivo fundada el 13 de enero de 1999 por los guitarristas Brent Hinds y Bill Kelliher, el batería Brann Dailor y el bajista Troy Sanders en Atlanta. Aunque comenzaron como quinteto, con el vocalista Eric Saner, la banda se caracteriza por ser un cuarteto en el que los miembros comparten las labores vocales en los distintos temas. Con la excepción de su álbum debut, Remission, todos los trabajos de la banda han entrado en el Billboard 200; a destacar los top 10 alcanzados por The Hunter y Once More 'Round the Sun.",
-              "country": "EEUU",
-              "genre": "Metal Progresivo",
+              "country": "Estados Unidos",
+              "genre": "Metal progresivo",
               "youtubeUrl": "https://www.youtube.com/watch?v=WTQR-RvexVk",
               "spotifyUrl": "https://open.spotify.com/artist/1Dvfqq39HxvCJ3GvfeIFuT",
               "instagramUrl": "https://www.instagram.com/mastodonrocks/",
@@ -1777,12 +1711,10 @@ const rawAgendaFestData: any = {
               "name": "AA WILLIAMS",
               "title": "",
               "description": "La Asociación Atlética Banda Norte, también conocida por sus siglas AABN, es una entidad polideportiva argentina con sede en la ciudad de Río Cuarto, Córdoba. Pese a su carácter polideportivo, que le lleva a tener secciones de disciplinas como el fútbol, el tenis o la gimnasia artística, su principal sección es la de básquet masculino, de carácter profesional y que compitió en el Torneo Nacional de Ascenso, la segunda competición en importancia del baloncesto argentino desde la temporada 2010/11 hasta el TNA 2013/14 inclusive.",
-              "country": "UK",
-              "genre": "Dark Folk",
+              "country": "Reino Unido",
+              "genre": "Dark folk",
               "youtubeUrl": "https://www.youtube.com/watch?v=nqD7OauxaTo",
               "spotifyUrl": "https://open.spotify.com/artist/3dRfiJ2650SZu6GbydcHNb",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517486b13e4d2e65ebf694384ef4"
             }
           },
@@ -1795,11 +1727,10 @@ const rawAgendaFestData: any = {
               "name": "DOGMA",
               "title": "",
               "description": "Dogma SS fue una banda de hardcore metal originaria de la ciudad de Lima (Perú), que existió entre los años 1993 y 1996, es decir, durante los años de transición inmediatamente posteriores al fin de la movida del rock subterráneo en septiembre de 1992.",
-              "country": "EEUU",
-              "genre": "Heavy Metal",
+              "country": "Estados Unidos",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=1f6GEWdSz-s",
               "spotifyUrl": "https://open.spotify.com/artist/5PxwnAyDeI22zgN023OTFt",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/DOGMA.am",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e3a9da7263d60cde3e4c4442"
             }
@@ -1813,7 +1744,7 @@ const rawAgendaFestData: any = {
               "name": "CONVERGE",
               "title": "",
               "description": "Converge es una banda de Hardcore proveniente de Boston. Fue formada en 1990 por el vocalista Jacob Bannon, el guitarrista Kurt Ballou, el bajista Jeff Feinburg y el batería Damon Bellorado. En la actualidad continúan Jacob Bannon y Kurt Ballou y toca la batería Ben Koller y el bajo Nate Newton. Es uno de los grupos más prolíficos y que más influencia ha ejercido en la historia reciente del hardcore. Su sonido es un llamativa y original mezcla de elementos del hardcore punk con los de metal extremo.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=qxelfxGa2oo",
               "spotifyUrl": "https://open.spotify.com/artist/7kHzfxMLtVHHb523s43rY1",
@@ -1832,8 +1763,8 @@ const rawAgendaFestData: any = {
               "name": "MARILYN MANSON",
               "title": "",
               "description": "Marilyn Manson es una banda estadounidense de metal industrial/alternativo​ formada en el año 1989 por el cantante homónimo Marilyn Manson y el guitarrista Scott Putesky, inicialmente bajo el nombre de Marilyn Manson & The Spooky Kids. ​ Sin embargo, aunque su supuesta influencia se desmintió, decidieron alejarse de los escenarios hasta el año 2000, cuando regresaron con el disco Holy Wood (In the Shadow of the Valley of Death).",
-              "country": "EEUU",
-              "genre": "Metal Industrial",
+              "country": "Estados Unidos",
+              "genre": "Metal industrial",
               "youtubeUrl": "https://www.youtube.com/watch?v=yjWtkQSF8dA",
               "spotifyUrl": "https://open.spotify.com/artist/2VYQTNDsvvKN9wmU5W7xpj",
               "instagramUrl": "https://www.instagram.com/marilynmanson/",
@@ -1851,7 +1782,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "The Vintage Caravan es una banda de rock de Álftanes, Islandia. La banda fue formada en 2006 por Óskar Logi Ágústsson y Guðjón Reynisson antes de que el bajista Alexander Örn Númason se uniera después del primer álbum de estudio. A partir de 2011, la banda ha lanzado cinco álbumes de estudio y actualmente están firmados con Napalm Records.",
               "country": "Islandia",
-              "genre": "Hard Rock",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=7a5loP5tjp8",
               "spotifyUrl": "https://open.spotify.com/artist/61MH29rMIyOfuK7KXQznzX",
               "instagramUrl": "https://www.instagram.com/thevintagecaravan/",
@@ -1868,8 +1799,8 @@ const rawAgendaFestData: any = {
               "name": "BLOOD INCANTATION",
               "title": "",
               "description": "Incantation es una banda estadounidense de death metal que fue formada por John McEntee y Paul Lendley en 1989. Son uno de los líderes en la escena del death metal neoyorquino junto con Suffocation, Mortician e Immolation aunque actualmente la banda reside en Johnstown, Pensilvania. A la fecha, la banda ha lanzado trece larga duración, dos álbumes en vivo, cuatro EP’s, dos singles, tres splits, un DVD y tres demos. Durante más de 30 años, Incantation se ha mantenido constantemente como una de las bandas underground más influyentes y respetadas del género.",
-              "country": "EEUU",
-              "genre": "Death Metal",
+              "country": "Estados Unidos",
+              "genre": "Death metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=O9WYceFbHw4",
               "spotifyUrl": "https://open.spotify.com/artist/6FGv87WQ3mJWn3cmLUww6x",
               "instagramUrl": "https://www.instagram.com/bloodincantationofficial/",
@@ -1980,7 +1911,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Tailgunner es una banda de heavy metal originaria de Reino Unido. Inspirados por la clásica Nueva Ola del Heavy Metal Británico (NWOBHM), su propuesta musical destaca por guitarras gemelas veloces, agudos falsetes y temáticas bélicas e históricas.",
               "country": "Reino Unido",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=nnsTQq_8mR8",
               "spotifyUrl": "https://open.spotify.com/artist/6Wl6VXLasmiON3BDiha6e1",
               "instagramUrl": "https://www.instagram.com/tailgunnerhq/",
@@ -1998,12 +1929,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Heleven es una banda española de metal alternativo y progresivo fundada en Granada en 2016. Su sonido destaca por su complejidad técnica, riffs afinados en tonos bajos y una mezcla de pasajes melódicos oscuros con momentos de gran agresividad.",
               "country": "España",
-              "genre": "Metal Alternativo",
-              "youtubeUrl": "https://www.youtube.com/watch?v=ycFGTB04mO0",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Metal alternativo",
+              "youtubeUrl": "https://www.youtube.com/watch?v=ycFGTB04mO0"
             }
           },
           {
@@ -2016,7 +1943,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Thundermother es una banda sueca de hard rock clásico fundada en Växjö en 2009 por la guitarrista Filippa Nässil. Con un sonido fuertemente influenciado por AC/DC y Motörhead, el grupo destaca por su rock enérgico y directo, coros potentes y sus giras mundiales.",
               "country": "Suecia",
-              "genre": "Hard Rock",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=gyL8pHR2UPk",
               "spotifyUrl": "https://open.spotify.com/artist/18jTFcgHRRYHdwdof1MDZw",
               "instagramUrl": "https://www.instagram.com/thundermother/",
@@ -2034,7 +1961,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Killus ( /kɪləs/ ) es una banda de metal industrial formada en 1997 en Villarreal, España. Se caracteriza por su sonido agresivo, inspirado por bandas como Nine Inch Nails, Marilyn Manson, White Zombie o Ministry, y por su estética oscura y teatral, que combina el metal con elementos electrónicos y visuales impactantes.​ Después de haber tenido diferentes configuraciones, actualmente está formada por cuatro miembros: Ruk como guitarrista, Premutoxx al bajo, Javi Ssagittar voz principal y Anhell Stixx a la batería.",
               "country": "España",
-              "genre": "Metal Industrial",
+              "genre": "Metal industrial",
               "youtubeUrl": "https://www.youtube.com/playlist?list=OLAK5uy_l9fRGqB0eRiw0WBkqiKQ3nEV5ezIc87qY",
               "spotifyUrl": "https://open.spotify.com/artist/0c44C54LrAHha0u92agfHM",
               "instagramUrl": "https://www.instagram.com/killusband/",
@@ -2052,7 +1979,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Orbit Culture es una banda de death metal melódico sueco de Eksjö, formada en 2013. La banda está conformado por el vocalista y guitarrista rítmico Niklas Karlsson, al guitarrista principal Richard Hansson, al bajista Fredrik Lennartsson y al baterista Christopher Wallerstedt. Entre sus antiguos miembros se encuentran el guitarrista principal Maximilian Zinsmeister, el bajista Christoffer Olsson y el baterista Markus Bladh. La banda ha publicado cinco álbumes de estudio y cuatro EP.",
               "country": "Suecia",
-              "genre": "Death Metal Melódico",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=Y5SpGQMoaUU",
               "spotifyUrl": "https://open.spotify.com/artist/7k29FbDq69ju2fe6zTskxY",
               "instagramUrl": "https://www.instagram.com/orbitculture/",
@@ -2070,12 +1997,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Leyendas del Rock es un festival de música heavy metal y rock duro que se celebra anualmente desde 2006. ​ En los inicios del festival la gran mayoría de bandas que actuaban eran españolas, aunque en la actualidad participan muchas bandas del panorama internacional. El festival no tiene una duración fija, y mientras que el primer año todos los conciertos se celebraron en un solo día, el resto de ediciones han durado dos, tres o cuatro días.",
               "country": "España",
-              "genre": "Folk Metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=A-nN5-V2q-w",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Folk metal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=A-nN5-V2q-w"
             }
           },
           {
@@ -2087,11 +2010,10 @@ const rawAgendaFestData: any = {
               "name": "BLACK LABEL SOCIETY",
               "title": "",
               "description": "Black Label Society es una banda estadounidense de metal proveniente de Los Ángeles, California (USA), formada por el guitarrista Zakk Wylde en 1998 bajo el nombre inicial de Hell's Kitchen. A la fecha la banda ha publicado 12 álbumes de estudio, dos discos en vivo, dos compilados, y tres DVDs.​",
-              "country": "EEUU",
-              "genre": "Heavy Metal",
+              "country": "Estados Unidos",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=l47At7wrhyI",
               "spotifyUrl": "https://open.spotify.com/artist/0zfT626RwO6zN3RDYeRit5",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/blacklabelsociety",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ca9e1ddb61172c1b9672567a"
             }
@@ -2105,7 +2027,7 @@ const rawAgendaFestData: any = {
               "name": "SIGNS OF THE SWARM",
               "title": "",
               "description": "Avatar es una banda sueca de metal, fundada en Gotemburgo en el año 2001. En 2004 publicó su primer demo titulado Personal Observations, seguido de un EP en ese mismo año llamado 4 Reasons to Die.​ En 2006 lanzaron su álbum debut, Thoughts of No Tomorrow. Hasta la fecha han publicado nueve álbumes de estudio, siendo Don't Go In The Forest el más reciente de ellos.",
-              "country": "EEUU",
+              "country": "Estados Unidos",
               "genre": "Deathcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=kYJ_U9L15-8",
               "spotifyUrl": "https://open.spotify.com/artist/0yxJx8OEyDfd7dzLsFuNrS",
@@ -2123,8 +2045,8 @@ const rawAgendaFestData: any = {
               "name": "SAVATAGE",
               "title": "",
               "description": "Savatage es un grupo estadounidense de heavy metal. Fue fundado por los hermanos Jon y Criss Oliva en 1979. La banda es reconocida por grabar algunos álbumes conceptuales. Sus orígenes pueden ser atribuidos al heavy metal más clásico, influenciados por bandas como Judas Priest, Iron Maiden, Dio, Black Sabbath y Rush, lo que se puede apreciar claramente en su álbum debut, Sirens.​​ El guitarrista Criss Oliva falleció en un accidente automovilístico el 17 de octubre de 1993.​",
-              "country": "EEUU",
-              "genre": "Metal Progresivo",
+              "country": "Estados Unidos",
+              "genre": "Metal progresivo",
               "youtubeUrl": "https://www.youtube.com/watch?v=k-a8H8758Dk",
               "spotifyUrl": "https://open.spotify.com/artist/3N1B1g6JtIgd6ClRkzD4yT",
               "instagramUrl": "https://www.instagram.com/thisissavatage/",
@@ -2142,12 +2064,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Avenged Sevenfold (abbreviated as A7X) is an estadounidense heavy metal band de Huntington Beach, California, formada en 1999. The band's current lineup consists of vocalist M. Shadows, guitarists Zacky Vengeance and Synyster Gates, bassist Johnny Christ, and drummer Brooks Wackerman. Avenged Sevenfold are known for their diverse rock sound and dramatic imagery in album covers and merchandise. The band emerged with a metalcore sound on their debut album Sounding the Seventh Trumpet; they largely continued this sound through their second album Waking the Fallen.",
               "country": "España",
-              "genre": "Tributo A7X",
-              "youtubeUrl": "https://www.youtube.com/watch?v=jW93n2e7cCA",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Tributo a7x",
+              "youtubeUrl": "https://www.youtube.com/watch?v=jW93n2e7cCA"
             }
           },
           {
@@ -2177,8 +2095,8 @@ const rawAgendaFestData: any = {
               "name": "CHAINED SAINT",
               "title": "",
               "description": "Chained Saint es una banda estadounidense de thrash metal formada en Florida. Compuesta por jóvenes músicos apasionados por el metal clásico, su música revive la velocidad y agresión del thrash clásico de la Bay Area de los años ochenta.",
-              "country": "EEUU",
-              "genre": "Thrash Metal",
+              "country": "Estados Unidos",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=_UBlWbLTVSE",
               "spotifyUrl": "https://open.spotify.com/artist/6JChzL9HQEspINhiTqSURd",
               "instagramUrl": "https://www.instagram.com/chainedsaintofficial/",
@@ -2196,7 +2114,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "D. ​ La formación actual de Sepultura está integrada por el bajista Paulo Jr.",
               "country": "Brasil",
-              "genre": "Thrash Metal",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=c7Z8Ww1EmMk",
               "spotifyUrl": "https://open.spotify.com/artist/6JW8wliOEwaDZ231ZY7cf4",
               "instagramUrl": "https://www.instagram.com/sepultura/",
@@ -2218,7 +2136,6 @@ const rawAgendaFestData: any = {
               "youtubeUrl": "https://www.youtube.com/watch?v=i2SfKTf02gk",
               "spotifyUrl": "https://open.spotify.com/artist/3CkwG7cwsw7hY8Hb3bzj6s",
               "instagramUrl": "https://www.instagram.com/promkinks/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051745b104bd9ab98eff15f14daf8"
             }
           },
@@ -2232,12 +2149,10 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Salduie (en escritura íbera ) es una banda española de folk metal originaria de la ciudad de Zaragoza y fundada en el año 2010. Sus letras se caracterizan por tratar sobre las culturas prerromanas de la península ibérica, incluyendo los celtíberos, los iberos, los lusitanos y la conquista romana.​",
               "country": "España",
-              "genre": "Folk Metal",
+              "genre": "Folk metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=ZmB5Pqv2gWE",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/salduieofficial/",
-              "facebookUrl": "https://www.facebook.com/SalduieOficial",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/SalduieOficial"
             }
           }
         ]
@@ -2282,12 +2197,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "EKYRIAN es una banda de folk metal originaria de España.",
               "country": "España",
-              "genre": "Folk Metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=NSMn_Z_45CM",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Folk metal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=NSMn_Z_45CM"
             }
           },
           {
@@ -2299,8 +2210,8 @@ const rawAgendaFestData: any = {
               "name": "MUSHROOMHEAD",
               "title": "",
               "description": "Mushroomhead es una banda estadounidense de metal alternativo e industrial formada en Cleveland, Ohio, en 1993. Conocidos por sus llamativas máscaras de temática teatral y sus uniformes oscuros, fusionan géneros que van del nu metal al avant-garde.",
-              "country": "EEUU",
-              "genre": "Metal Alternativo",
+              "country": "Estados Unidos",
+              "genre": "Metal alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=7iJ7oj-dAVY",
               "spotifyUrl": "https://open.spotify.com/artist/18absyD7lQaXUDBXnyzU8M",
               "instagramUrl": "https://www.instagram.com/mushroomheadofficial/",
@@ -2318,10 +2229,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Death Metal",
+              "genre": "Death metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=gLtbBsBGKxc",
               "spotifyUrl": "https://open.spotify.com/artist/7bxj5hQmURF8Y1DB3Zalfl",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/profile.php?id=100085118077210",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517422a922aee0225190714f9c3d"
             }
@@ -2354,12 +2264,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Lándevir es un grupo español de folk metal con influencias de power metal y rock celta fundado en 1998 en Elda (Alicante).",
               "country": "España",
-              "genre": "Folk Metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=cg0BbHDZQ9Y",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Folk metal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=cg0BbHDZQ9Y"
             }
           },
           {
@@ -2372,7 +2278,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Dark Tranquillity es una banda de death metal melódico formada en 1989 en Gotemburgo, Suecia. Poseen una extensa carrera desde 1989 hasta nuestros días, en la que han sido nominados a diversos premios, entre ellos el Grammy por su álbum Projector. Están íntimamente ligados a la historia de In Flames ya que Niklas Sundin, uno de los miembros de Dark Tranquillity, escribió las letras de dos álbumes de In Flames, Whoracle y The Jester Race. Además, desde 1993, el vocalista original de In Flames es el actual de Dark Tranquillity y viceversa.",
               "country": "Suecia",
-              "genre": "Death Metal Melódico",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=pBsVsLRSgfE",
               "spotifyUrl": "https://open.spotify.com/artist/5EHvXKnNz78jkAVgTQLQ5O",
               "instagramUrl": "https://www.instagram.com/darktranquillityofficial/",
@@ -2390,12 +2296,10 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Thrash Metal",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=UzvtL6WFfk4",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/injector_official/",
-              "facebookUrl": "https://www.facebook.com/InjectorThrash",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/InjectorThrash"
             }
           },
           {
@@ -2426,11 +2330,10 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "EVO es una banda de heavy metal originaria de España.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=IMqsA0G2uoI",
               "spotifyUrl": "https://open.spotify.com/artist/3n3jrBZETHY0ONCdKzbYeY",
               "instagramUrl": "https://www.instagram.com/evoband/",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d5d8417f6ba6e61e4444304b"
             }
           },
@@ -2444,7 +2347,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Arch Enemy es una banda sueca de death metal melódico formada en Halmstad en 1995. En sus inicios exploró el death metal original, pero sufrió una transformación musical después del cambio de integrantes que tuvo, comenzando a abarcar un sonido más melódico que continúa vigente a día de hoy. Sus letras hablan de rebelión y suelen criticar a la sociedad y a la religión cristiana​ La banda es procedente de Suecia, formada en 1996 por el guitarrista Michael Amott​ junto al vocalista Johan Liiva. La banda ha publicado diez álbumes de estudio, dos en directo, tres EP y dos DVD.",
               "country": "Suecia",
-              "genre": "Death Metal Melódico",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=cJBmX5aU1DA",
               "spotifyUrl": "https://open.spotify.com/artist/0DCw6lHkzh9t7f8Hb4Z0Sx",
               "instagramUrl": "https://www.instagram.com/archenemyofficial/",
@@ -2462,12 +2365,8 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Jonne Järvelä (n. 3 de junio de 1974) es el vocalista y guitarrista de la banda finlandesa Korpiklaani, y del proyecto anterior Shaman. Es conocido en la escena Folk Metal por su yoiking. Además contribuyó en los álbumes de las bandas Finntroll (Jaktens Tid) y Skiltron (Beheading The Liars).",
               "country": "España",
-              "genre": "Folk Metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=M8_wLm_5s_Y",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "genre": "Folk metal",
+              "youtubeUrl": "https://www.youtube.com/watch?v=M8_wLm_5s_Y"
             }
           },
           {
@@ -2480,7 +2379,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "dArtagnan es una banda alemana de folk rock, proveniente de Núremberg, liderada por el cantante Ben Metzner. Fundada en 2015, la agrupación mezcla géneros de música folclórica europea con un sonido Hard rock e incluso Heavy metal.",
               "country": "Alemania",
-              "genre": "Folk Rock",
+              "genre": "Folk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=KPlYOA8UMrs",
               "spotifyUrl": "https://open.spotify.com/artist/7Lj8CmxeAuJ2c2I6YxA6AJ",
               "instagramUrl": "https://www.instagram.com/dartagnan_official/",
@@ -2498,7 +2397,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Resurrection Fest is a rock music festival that takes place in Viveiro, region of Lugo, Spain. This festival has been held annually since 2006 during July or early August and features mainly heavy metal, hardcore punk and punk rock bands. Since its emergence it has become one of the most important music festivals in Spain due to its genre specialization. 3 million euros in the region. 15-million euros impact.",
               "country": "España",
-              "genre": "Metalcore/Electronic",
+              "genre": "Metalcore, Electrónica",
               "youtubeUrl": "https://www.youtube.com/watch?v=Fz6qnMiu4LQ",
               "spotifyUrl": "https://open.spotify.com/artist/7rDC5oTEVCLYkVeaE7168p",
               "instagramUrl": "https://www.instagram.com/bolu2death_official/",
@@ -2516,7 +2415,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Folk Metal",
+              "genre": "Folk metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=Yk7noXH_9do",
               "spotifyUrl": "https://open.spotify.com/artist/1UM5OPJuE5dGDgyPSNSAqH",
               "instagramUrl": "https://www.instagram.com/lepokafolk/",
@@ -2548,7 +2447,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Chez Kane es una vocalista y compositora británica de hard rock y AOR. Conocida también como la vocalista de la banda familiar Kane'd, ha destacado con sus álbumes en solitario que reviven el espíritu festivo y los coros del rock de los ochenta.",
               "country": "Reino Unido",
-              "genre": "Hard Rock",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=Oc-p6U_uA3E",
               "spotifyUrl": "https://open.spotify.com/artist/23QdQy5SrwG2X1mvnMzYeP",
               "instagramUrl": "https://www.instagram.com/chez_kane/",
@@ -2566,11 +2465,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Metal Sinfónico",
+              "genre": "Metal sinfónico",
               "youtubeUrl": "https://www.youtube.com/watch?v=Ow3K7MopO2k",
               "spotifyUrl": "https://open.spotify.com/artist/0qqry49HR1XCCzn7NFHzMN",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051741804c4301093d03104dee1ab"
             }
           },
@@ -2584,7 +2481,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Future Palace es una banda alemana de post-hardcore y metal alternativo formada en Berlín en 2018. El trío, liderado por la vocalista Maria Lessing, destaca por su sonido emotivo que aborda líricamente temáticas como la salud mental y la superación.",
               "country": "Alemania",
-              "genre": "Post-Hardcore",
+              "genre": "Post-hardcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=mJ47ISNx0lE",
               "spotifyUrl": "https://open.spotify.com/artist/4QnuZOyl4C9d1keyOZXJ21",
               "instagramUrl": "https://www.instagram.com/futurepalaceofficial/",
@@ -2601,8 +2498,8 @@ const rawAgendaFestData: any = {
               "name": "WINGS OF STEEL",
               "title": "",
               "description": "Wings of Steel es una banda estadounidense de hard rock y heavy metal clásico formada en Los Ángeles, California, en 2019. Liderados por el vocalista Leo Valeri, su música destaca por sus agudos falsetes y riffs reminiscentes de la NWOBHM.",
-              "country": "EEUU",
-              "genre": "Hard Rock",
+              "country": "Estados Unidos",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=iwbUG29dDd4",
               "spotifyUrl": "https://open.spotify.com/artist/0y43lCvntQtyFlhCABGb0T",
               "instagramUrl": "https://www.instagram.com/wingsofsteelband/",
@@ -2620,7 +2517,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "The Baboon Show es una banda sueca de punk rock formada en Estocolmo en 2003. Famosos por sus giras incansables y la increíble presencia escénica de su líder Cecilia Boström, su sonido mezcla punk, rock clásico y letras con un gran contenido político.",
               "country": "Suecia",
-              "genre": "Punk Rock",
+              "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=r9lhoupFbKw",
               "spotifyUrl": "https://open.spotify.com/artist/7Fh1k3NlvVj1Oj6kpfQf9f",
               "instagramUrl": "https://www.instagram.com/thebaboonshowofficial/",
@@ -2638,7 +2535,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Against Myself es una banda española de metal sinfónico formada en Ciudad Real en 2009. Su estilo destaca por la instrumentación orquestal de teclado, guitarras pesadas y la virtuosa voz femenina de su cantante, con atmósferas de metal progresivo.",
               "country": "España",
-              "genre": "Metal Sinfónico",
+              "genre": "Metal sinfónico",
               "youtubeUrl": "https://www.youtube.com/watch?v=L8sLjb3nGGM",
               "spotifyUrl": "https://open.spotify.com/artist/2yoaZdFiI362NRtFPF3YTN",
               "instagramUrl": "https://www.instagram.com/againstmyselfofficial/",
@@ -2656,11 +2553,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Saratoga es una banda de heavy metal española originaria de Madrid. Fue formada en 1992 por el bajista Niko del Hierro y el guitarrista Jero Ramiro. La banda ha contado con diversas formaciones. La última la conforman Niko del Hierro (único miembro que ha permanecido en el grupo durante toda su historia), Tete Novoa, Charlie Parra del Riego y Arnau Martí.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=8nRdOSVX2VI",
               "spotifyUrl": "https://open.spotify.com/artist/0pFExKST1wGbE6DBSNK6ox",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051744f5370fae0e1fb6cd2f88d53"
             }
           },
@@ -2692,7 +2587,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Stratovarius es una banda finlandesa de power metal melódico con elementos de música clásica, formada en 1984 en la ciudad de Helsinki por Tuomo Lassila, John Vihervä y Staffan Stråhlman bajo el nombre Black Water. Ha publicado dieciséis álbumes de estudio, seis DVD y seis álbumes en vivo. ​ La influencia de Stratovarius en la década de 1990 tuvo un enorme impacto en la escena europea, con su estilo veloz, melódico y virtuoso, inspiró a bandas como Sonata Arctica, DragonForce,​ Galneryus, Heavenly, Children of Bodom,​ Wintersun,​ Twilight Force,​ Majestica,​ Nightwish, entre otras.",
               "country": "Finlandia",
-              "genre": "Power Metal",
+              "genre": "Power metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=kG4uQ6Tk7fY",
               "spotifyUrl": "https://open.spotify.com/artist/1O8CSXsPwEqxcoBE360PPO",
               "instagramUrl": "https://www.instagram.com/stratovariusofficial/",
@@ -2710,7 +2605,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Art Gates Records es un sello discográfico independiente español fundado en mayo de 2012 en la provincia de Valencia.​ La discográfica está especializada principalmente en la producción, promoción y distribución internacional de música metal y sus diferentes subgéneros.​",
               "country": "España",
-              "genre": "Metal Alternativo",
+              "genre": "Metal alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=OdtC4CsbydA",
               "spotifyUrl": "https://open.spotify.com/artist/1Ohy5ahjQyXh0TTPH5WV3Y",
               "instagramUrl": "https://www.instagram.com/daeriaoficial/",
@@ -2728,7 +2623,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "In Flames es una banda de death metal melódico. Formada en Gotemburgo, Suecia en 1990, es considerada pionera e influyente en el género. Desde la concepción de la banda en 1990, han recibido numerosos premios, publicado doce álbumes de estudio y un DVD en vivo. La banda ha gozado de mayor popularidad en los últimos años, tanto en su nativa Suecia como internacionalmente. La banda ha vendido más de tres millones de discos en todo el mundo.​",
               "country": "Suecia",
-              "genre": "Metal Alternativo",
+              "genre": "Metal alternativo",
               "youtubeUrl": "https://www.youtube.com/watch?v=qnLunQEcMn0",
               "spotifyUrl": "https://open.spotify.com/artist/57ylwQTnFnIhJh4nu4rxCs",
               "instagramUrl": "https://www.instagram.com/inflames/",
@@ -2746,7 +2641,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Mind Driller es una banda española de metal industrial originaria de Alicante, fundada en el año 2011 por el guitarrista Javier Oriente (integrante de los grupos Blood, Hasswut y Stoneheads). Q. a las voces, Javix a la guitarra, Pharaoh al bajo y Reimon a la batería. El estilo musical de \"Mind Driller\" es definido como base de metal industrial variado y potente que a diferencia de otras bandas del mismo género cuenta con tres vocalistas.",
               "country": "España",
-              "genre": "Metal Industrial",
+              "genre": "Metal industrial",
               "youtubeUrl": "https://www.youtube.com/watch?v=j51TIMwxriI",
               "spotifyUrl": "https://open.spotify.com/artist/7vDMECFl5RLKV0QywC1pmX",
               "instagramUrl": "https://www.instagram.com/mind_driller/",
@@ -2764,11 +2659,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Saurom (anteriormente denominado Saurom Lamderth)​ es un grupo español de folk metal. Fue fundado en 1996 por Narci Lara y Antonio Ruíz. Denominan su estilo como «juglar metal», un conglomerado de música metal, folk y celta, aderezado con letras basadas en la literatura, principalmente en leyendas, poemas, romances y cuentos tradicionales, con un trasfondo crítico, cultural y social. Algunas de sus letras tienen una temática relacionada con la novela El Señor de los Anillos, de J. R. R. Tolkien y con la literatura clásica y tradicional andaluza.",
               "country": "España",
-              "genre": "Folk Metal",
+              "genre": "Folk metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=N_8V6XW-n_w",
               "spotifyUrl": "https://open.spotify.com/artist/4B2Iosqk1yAbGbx08My1fM",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051747d38cff2be55d8e1f06896d0"
             }
           },
@@ -2782,11 +2675,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Jordi Wild DJ Set es el proyecto de música de baile y rock presentado por el conocido creador de contenido digital, podcaster y youtuber español Jordi Wild. Sus sesiones combinan el rock, metal y punk clásicos con mezclas de música electrónica de alta energía.",
               "country": "España",
-              "genre": "DJ Set",
+              "genre": "Dj set",
               "youtubeUrl": "https://www.youtube.com/watch?v=bV0FxNR0yhQ",
               "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a"
             }
           },
@@ -2800,10 +2691,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "​ La agrupación fue de las primeras bandas españolas de power metal, y son influenciados por grupos como Stratovarius, Blind Guardian y Helloween. El grupo ha ido evolucionando su sonido, teniendo una fuerte inspiración de música clásica durante sus primeros álbumes, pasando a un sonido de metal sinfónico e incluso folk metal en sus últimos trabajos. Las temáticas de sus canciones suelen hablar de novelas clásicas, personajes históricos, antiguas leyendas y mitos.",
               "country": "España",
-              "genre": "Metal Sinfónico",
+              "genre": "Metal sinfónico",
               "youtubeUrl": "https://www.youtube.com/watch?v=kR2eX4uQ32c",
               "spotifyUrl": "https://open.spotify.com/artist/0YWKRTzA4kBceGwjywtMkh",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/official.darkmoor?sid=6286",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051741c7310cc250682db4e9748aa"
             }
@@ -2833,11 +2723,7 @@ const rawAgendaFestData: any = {
               "description": "Nero es un trío británico de música electrónica procedente de Londres, Inglaterra. Está integrado por los productores Daniel Stephens y Joseph Ray junto a su vocalista, Alana Watson, como miembro estable de la banda. ​ También se los suele nombrar Nero UK para evitar confusiones con bandas del mismo nombre. El 6 de diciembre de 2010, Nero fue anunciado como uno de los nominados de la encuesta Sound of 2011 realizada por la BBC.",
               "country": "Reino Unido",
               "genre": "Hardcore",
-              "youtubeUrl": "https://www.youtube.com/watch?v=O0dlwcJL-aE",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
-              "imageUrl": "124"
+              "youtubeUrl": "https://www.youtube.com/watch?v=O0dlwcJL-aE"
             }
           },
           {
@@ -2850,7 +2736,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Testament (estilizado TestAmenT) es una banda estadounidense de thrash metal de Berkeley, California. Hasta la fecha han publicado trece álbumes de estudio, cuatro álbumes en vivo y seis álbumes recopilatorios, tiene tres discos que entraron en el top-50 en las listas inglesas y en 1999 con el disco The Gathering entró en el top-50 alemán.",
               "country": "España",
-              "genre": "Death Metal Melódico",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=eiEl-mbPpj4",
               "spotifyUrl": "https://open.spotify.com/artist/3HsJjtbbQkhb2pcdRXmZbk",
               "instagramUrl": "https://www.instagram.com/death_and_legacy/",
@@ -2868,7 +2754,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "a Festival) is a music and art festival, held in Sibiu, a town in Romania. The festival, one of the most important projects developed by ARTmania, was first organized in the summer of 2006 and has been held every summer since. The main attraction of the festival is the music: bands perform in the Large Square (Piaţa Mare) during the first two days weekend of the festival. Major bands have performed at the festival including Nightwish, HIM, Opeth, Amorphis, Anathema, Lacrimosa, Tiamat, My Dying Bride and Within Temptation and the festival grows each year.",
               "country": "Francia",
-              "genre": "Pagan Folk",
+              "genre": "Pagan folk",
               "youtubeUrl": "https://www.youtube.com/watch?v=Nf_LAdo_oiE",
               "spotifyUrl": "https://open.spotify.com/artist/2VFxoCJQPfQauZujESPjQK",
               "instagramUrl": "https://www.instagram.com/eihwar.music/",
@@ -2888,10 +2774,8 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=mmP3MmImXi0",
-              "spotifyUrl": "124",
               "instagramUrl": "https://www.instagram.com/fallenatdawnofficial/",
-              "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/FallenAtDawnOfficial"
             }
           },
           {
@@ -2922,11 +2806,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Su Ta Gar es un grupo de heavy metal formado en 1987 en la ciudad de Éibar. En castellano, \"Su ta Gar\" podría traducirse literalmente como \"fuego y llama\", pero en realidad es una locución vasca con más de un significado. El significado más importante es similar a otras locuciones como \"Jo ta Ke\" (una de sus canciones más conocidas) o \"buru-belarri\", que vienen a usarse en euskera como equivalentes a \"Dale duro\", \"Con ahínco\" o \"Sin descanso\". Sugieren una gran intensidad en la acción y una prolongación en el tiempo, a pesar de toda resistencia o dificultad.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=WNmUqMR_hkE",
               "spotifyUrl": "https://open.spotify.com/artist/6QpMNQzCXdUFCTxE9u4xAc",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051741c111d5c2a504c62911fe99b"
             }
           },
@@ -2940,7 +2822,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Heaven Shall Burn es una banda alemana de metal extremo proveniente de Saalfeld, Alemania. Combinan la agresividad del metal con letras antirracistas y contra la injusticia social. Cuatro miembros de la banda son veganos y Straight Edge, siendo Alexander Dietz (guitarra) el único integrante de la banda que no ha adoptado estas ideas. Sin embargo, esto no parece ser motivo de discordia dentro de la misma. Su estilo musical es descrito como una mezcla de death metal melódico y metalcore.",
               "country": "Alemania",
-              "genre": "Melodic Death Metal",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=TTkZt8r2lko",
               "spotifyUrl": "https://open.spotify.com/artist/4sy5qWfwUwpGYBnCKnwfcW",
               "instagramUrl": "https://www.instagram.com/heavenshallburnofficial/",
@@ -2957,13 +2839,10 @@ const rawAgendaFestData: any = {
               "name": "HARDLINE",
               "title": "",
               "description": "Hardline es una banda estadounidense de hard rock formada por los hermanos Gioeli (Johnny Gioeli y Joey Gioeli) a finales de los 80 y principios de los 90.",
-              "country": "EEUU",
-              "genre": "Hard Rock",
+              "country": "Estados Unidos",
+              "genre": "Hard rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=I9n1_vRYYoc",
-              "spotifyUrl": "124",
-              "instagramUrl": "124",
-              "facebookUrl": "https://www.facebook.com/pages/Hardline/113309705346323",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/pages/Hardline/113309705346323"
             }
           },
           {
@@ -3030,7 +2909,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "WarCry es una banda de power metal fundada en 2002 en Oviedo (Asturias, España), cuando el vocalista Víctor García y el baterista Alberto Ardines fueron expulsados de Avalanch. Pablo García y Fernando Mon aparecieron como guitarristas invitados en el álbum debut homónimo, pero se hicieron miembros oficiales en 2002 junto con el bajista Álvaro Jardón y el pianista Manuel Ramil. Jardón abandonó la banda a finales de 2003, siendo reemplazado por Roberto García tres meses después.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=gjt3Qi8V3v8",
               "spotifyUrl": "https://open.spotify.com/artist/3hMTlMf2UGZTeP6DSUUl09",
               "instagramUrl": "https://www.instagram.com/warcryoficial/",
@@ -3066,10 +2945,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Ankhara es un grupo español de heavy metal con influencias de power metal y metal progresivo. Fundado en 1995, se disolvió en 2004 y en 2013 se reúne nuevamente.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=l_9LU_Qrlfs",
               "spotifyUrl": "https://open.spotify.com/artist/4c0CmlfLtocEfBgq5w289e",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/profile.php?id=100063786306898",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051748a34aa0363ad8133950ab334"
             }
@@ -3147,12 +3025,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Banda local burgalesa de hard rock y heavy metal clásico, conocidos por su energía y pasión sobre el escenario.",
               "country": "España",
-              "genre": "Hard Rock",
-              "youtubeUrl": "124",
-              "spotifyUrl": "124",
+              "genre": "Hard rock",
               "instagramUrl": "https://www.instagram.com/rockerizos_",
-              "facebookUrl": "https://www.facebook.com/Rockerazos",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/Rockerazos"
             }
           },
           {
@@ -3165,7 +3040,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Leyenda alemana de la guitarra, exmiembro de Scorpions y pionero del metal neoclásico.",
               "country": "Alemania",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=5UgaW0MVqVw",
               "spotifyUrl": "https://open.spotify.com/artist/2VoP4JXyxNPIoYAFdB5ssQ",
               "instagramUrl": "https://www.instagram.com/ulijonroth/",
@@ -3183,12 +3058,11 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Secret Sphere es un grupo de power metal italiano, procedentes de la región de Alessandria. Comenzaron su actividad en el verano de 1997 gracias al talentoso guitarrista Aldo Lonobile. Después de algunos cambios de formación durante los primeros días, la formación actual del grupo grabaron su álbum debut \"Mistress Of The Shadowlight\" en 1999. En el año 2000 Secret Sphere apareció en prestigioso homenaje a Helloween \"Keepers Of Jericho\" junto a grandes nombres como Sonata Arctica, Rhapsody, Trick or Treat entre otras.",
               "country": "Italia",
-              "genre": "Power Metal",
+              "genre": "Power metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=NOK3sZ5epkU",
-              "spotifyUrl": "https://open.spotify.com/intl-es/artist/6RW3PIbCsvSVIB5dzx9MV8",
+              "spotifyUrl": "https://open.spotify.com/artist/6RW3PIbCsvSVIB5dzx9MV8",
               "instagramUrl": "https://www.instagram.com/secretsphere/",
-              "facebookUrl": "https://www.facebook.com/secretsphere",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/secretsphere"
             }
           }
         ]
@@ -3215,12 +3089,11 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Histórica banda granadina de heavy metal y power metal en castellano con más de tres décadas de trayectoria.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=9BZoM49iEKU",
-              "spotifyUrl": "https://open.spotify.com/intl-es/artist/3MbI60af17wgl3P9EXQJQb",
+              "spotifyUrl": "https://open.spotify.com/artist/3MbI60af17wgl3P9EXQJQb",
               "instagramUrl": "https://www.instagram.com/azraelmetaloficial/",
-              "facebookUrl": "https://www.facebook.com/azraelmetalband",
-              "imageUrl": "124"
+              "facebookUrl": "https://www.facebook.com/azraelmetalband"
             }
           },
           {
@@ -3232,8 +3105,8 @@ const rawAgendaFestData: any = {
               "name": "Fury",
               "title": "",
               "description": "Potente banda británica de heavy metal clásico con riffs dinámicos y gran puesta en escena.",
-              "country": "UK",
-              "genre": "Heavy Metal",
+              "country": "Reino Unido",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=acCkBUtYK68",
               "spotifyUrl": "https://open.spotify.com/artist/0WodW8A13GujZQyAUynr82",
               "instagramUrl": "https://www.instagram.com/furyoffic1al/",
@@ -3251,9 +3124,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Proyecto de power metal comandado por el prestigioso productor Sascha Paeth y el vocalista Tommy Heart.",
               "country": "Alemania",
-              "genre": "Power Metal",
+              "genre": "Power metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=cCMc7vZWuAk",
-              "spotifyUrl": "https://open.spotify.com/intl-es/artist/3z2BhxE5Fn5OaLLPMnXzK8",
+              "spotifyUrl": "https://open.spotify.com/artist/3z2BhxE5Fn5OaLLPMnXzK8",
               "instagramUrl": "https://www.instagram.com/mastersofceremony.official/",
               "facebookUrl": "https://www.facebook.com/saschapaethsmastersofceremony",
               "imageUrl": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa45ec1a8328e81af490b4a4"
@@ -3269,9 +3142,9 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Veterana banda asturiana de heavy metal melódico con canciones llenas de épica y fuerza.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=Msf6zSd0jS8",
-              "spotifyUrl": "https://open.spotify.com/intl-es/artist/4ZCwQot86SbeHASevLgQmr",
+              "spotifyUrl": "https://open.spotify.com/artist/4ZCwQot86SbeHASevLgQmr",
               "instagramUrl": "https://www.instagram.com/edenmetalband/",
               "facebookUrl": "https://www.facebook.com/EDENMETALBAND",
               "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517461f85b0265f8496c97063a38"
@@ -3287,7 +3160,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Referentes indiscutibles del sleaze rock y el hard rock sueco con un directo demoledor.",
               "country": "Suecia",
-              "genre": "Sleaze Rock",
+              "genre": "Sleaze rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=oRJtSNUDL14",
               "spotifyUrl": "https://open.spotify.com/artist/57b3sKD9pGilMb2QlMqArq",
               "instagramUrl": "https://www.instagram.com/hardcoresuperstarofficial/",
@@ -3305,7 +3178,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Joven y salvaje promesa barcelonesa de speed y heavy metal tradicional de corte ochentero.",
               "country": "España",
-              "genre": "Speed Metal",
+              "genre": "Speed metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=TuZsz183Hsw",
               "spotifyUrl": "https://open.spotify.com/artist/0l4rDRLl3nXp2qfQROmrme",
               "instagramUrl": "https://www.instagram.com/savaged_official/",
@@ -3322,8 +3195,8 @@ const rawAgendaFestData: any = {
               "name": "Overkill",
               "title": "",
               "description": "Pioneros indiscutibles del thrash metal estadounidense procedentes de Nueva Jersey.",
-              "country": "EEUU",
-              "genre": "Thrash Metal",
+              "country": "Estados Unidos",
+              "genre": "Thrash metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=NZ8XxTkXc2c",
               "spotifyUrl": "https://open.spotify.com/artist/0NmYchKQ8JIR9QHYJA0FRe",
               "instagramUrl": "https://www.instagram.com/overkillofficial/",
@@ -3341,7 +3214,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Banda murciana de heavy metal tradicional, aclamada internacionalmente por su sonido NWOTHM.",
               "country": "España",
-              "genre": "Heavy Metal",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=HKipMJUzoTA",
               "spotifyUrl": "https://open.spotify.com/artist/78LVpk0xhPtf6ptfZjaw5h",
               "instagramUrl": "https://www.instagram.com/hittenofficial/",
@@ -3359,7 +3232,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Formación de power metal progresivo fundada por Tim Hansen, heredera del sonido clásico del género.",
               "country": "Alemania",
-              "genre": "Power Metal",
+              "genre": "Power metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=3RUweV_Tl3w",
               "spotifyUrl": "https://open.spotify.com/artist/5mPSuVF1DeqeY3SpIt2f00",
               "instagramUrl": "https://www.instagram.com/inductionofficial/",
@@ -3455,7 +3328,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Dakidarria es un grupo gallego de folk-rock fundado en 1993 en Lugo. Fusionan el rock con la música tradicional gallega, incorporando gaita y zanfona, creando un sonido único que les ha llevado a ser una de las bandas más reconocidas de la escena gallega.",
               "country": "España",
-              "genre": "Folk Rock",
+              "genre": "Folk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=rCqFqCZwKnQ",
               "spotifyUrl": "https://open.spotify.com/artist/1kV3YKCDm2VjMKABjQQDQn",
               "instagramUrl": "https://www.instagram.com/dakidarria/",
@@ -3737,8 +3610,6 @@ const rawAgendaFestData: any = {
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=vpp9npFZ5QU",
               "spotifyUrl": "https://open.spotify.com/artist/016EHTDli5ZBCoDM35ihTK",
-              "instagramUrl": "124",
-              "facebookUrl": "124",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebbfb57685abe5979c7fbfc1e2"
             }
           },
@@ -4071,7 +3942,7 @@ const rawAgendaFestData: any = {
               "name": "GUTALAX",
               "title": "",
               "description": "Gutalax es una banda de goregrind de la República Checa, famosa por su enfoque humorístico y festivo de un género normalmente muy serio. Sus conciertos se caracterizan por una atmósfera de carnaval, donde la audiencia suele participar con disfraces y accesorios de baño, contrastando con el sonido extremo y rápido de su música. A pesar de la temática escatológica y cómica de sus letras, su destreza técnica en el grindcore es innegable. Esta combinación única los ha convertido en un fenómeno global en la escena del metal extremo, siendo una de las bandas más entretenidas de presenciar en vivo.",
-              "country": "República Checa",
+              "country": "Chequia",
               "genre": "Goregrind",
               "youtubeUrl": "https://www.youtube.com/watch?v=m1w0c9O0WJc",
               "spotifyUrl": "https://open.spotify.com/artist/5CmgfDQq0YVKMP6zpjYhPR",
@@ -4162,7 +4033,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Igorrr es un proyecto francés liderado por el músico Gautier Serre, conocido por su audaz y caótica fusión de géneros. Su música combina elementos del metal extremo, electrónica, música barroca, ópera y ritmos industriales, creando una experiencia sonora inigualable y difícil de clasificar. Esta mezcla vanguardista resulta en canciones sorprendentes que pasan de la brutalidad absoluta a momentos de extrema delicadeza clásica en cuestión de segundos. Debido a su originalidad absoluta y su puesta en escena visualmente impactante, se han convertido en una presencia fascinante y muy solicitada en los festivales de metal más grandes y eclécticos del mundo.",
               "country": "Francia",
-              "genre": "Avant-garde metal",
+              "genre": "Metal de vanguardia",
               "youtubeUrl": "https://www.youtube.com/watch?v=Cb51H1a93_M",
               "spotifyUrl": "https://open.spotify.com/artist/2p2uE4i92Dn4DkThfoKIB9",
               "instagramUrl": "https://www.instagram.com/igorrr_official/",
@@ -4183,7 +4054,6 @@ const rawAgendaFestData: any = {
               "genre": "Metal progresivo",
               "youtubeUrl": "https://www.youtube.com/watch?v=hZsgcolHOcc",
               "spotifyUrl": "https://open.spotify.com/artist/1wUArE0NhHB8M1bU2WSplY",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/nevermorefans",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb49a84a14847a6ddb4c3e8494"
             }
@@ -4766,7 +4636,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Conservative Military Image es una banda que ha generado gran interés en la escena hardcore y Oi! por su enfoque particular y su estética distintiva. Con un sonido que rinde homenaje a las raíces del Oi! clásico pero con una actitud moderna y una ejecución precisa, el grupo ha logrado destacar rápidamente. Sus letras son directas, provocativas y con una carga identitaria fuerte que ha conectado con diversos públicos underground. A pesar de las controversias que rodean su estética, su propuesta musical es sólida y se ha convertido en un nombre recurrente en eventos de hardcore y escenas vinculadas al…",
               "country": "Estados Unidos",
-              "genre": "Oi! / hardcore",
+              "genre": "Oi!, Hardcore",
               "youtubeUrl": "https://www.youtube.com/channel/UC-K-7Lp7E78-q7L-LzWqVjg",
               "spotifyUrl": "https://open.spotify.com/artist/5712Xu1mDKhFA3aycXnBmP",
               "instagramUrl": "https://www.instagram.com/conservativemilitaryimage/",
@@ -5541,7 +5411,6 @@ const rawAgendaFestData: any = {
               "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=nFkBRBbUyhk",
               "spotifyUrl": "https://open.spotify.com/artist/1aIFr0WatL4gF7dpeb168w",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/bihotzapunk/",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0f81863556608cd8cc09ad6f"
             }
@@ -5701,9 +5570,7 @@ const rawAgendaFestData: any = {
               "description": "Pedrá es una banda reconocida por realizar uno de los tributos más fieles y respetados a la trayectoria de Extremoduro. Con una puesta en escena cuidada y una calidad técnica notable, logran recrear la atmósfera y la intensidad de los directos de la legendaria banda de Robe Iniesta. Su labor ha sido muy bien valorada por los seguidores del rock estatal, convirtiéndose en una opción habitual en los carteles de festivales para celebrar la música que marcó a varias generaciones. Su compromiso es ofrecer un homenaje honesto y potente a una de las bandas más importantes del rock español.",
               "country": "España",
               "genre": "Rock",
-              "youtubeUrl": "124",
               "spotifyUrl": "https://open.spotify.com/artist/3bgsNtcf5d5h9jbQbohfBK",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/pedratributo/",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb12434039f9760438626cf90b"
             }
@@ -5897,7 +5764,6 @@ const rawAgendaFestData: any = {
               "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=wl5Y6Kt68vo",
               "spotifyUrl": "https://open.spotify.com/artist/3vHlZN6pTa2zOl2eVxiEdJ",
-              "instagramUrl": "124",
               "facebookUrl": "https://www.facebook.com/EvaristoParamosOficial/",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb57349372c44b7991f382f237"
             }
@@ -6249,7 +6115,7 @@ const rawAgendaFestData: any = {
               "name": "MAMÁ LADILLA",
               "title": "",
               "description": "Mamá Ladilla es una banda de punk rock española formada en 1994, reconocida por su uso intensivo del humor absurdo, la ironía y juegos de palabras en sus letras. Su líder, Juan Abarca, es una figura central que ha dotado al grupo de un sello personal inconfundible. Musicalmente, se mueven en un punk rock rápido y bien ejecutado, a menudo con estructuras complejas que contrastan con la aparente simplicidad de su temática. A través de numerosas publicaciones, han forjado una carrera de culto, convirtiéndose en un referente necesario para entender la vertiente más gamberra y satírica del punk rock en…",
-              "country": "Espa��a",
+              "country": "España",
               "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/@mamaladillaoficial",
               "spotifyUrl": "https://open.spotify.com/artist/5kebWU4S5zMprNG6WfOKwo",
@@ -6985,7 +6851,7 @@ const rawAgendaFestData: any = {
               "name": "SESIÓN DJ",
               "title": "",
               "description": "Una Sesión DJ es una actuación en vivo donde un disc jockey selecciona y mezcla diversas pistas musicales para crear un flujo continuo de sonido diseñado para el entretenimiento y el baile. En el contexto de un festival de metal, estas sesiones suelen enfocarse en temas clásicos del rock y el heavy metal, o en géneros relacionados como la electrónica industrial, buscando mantener la energía del público entre las actuaciones de las bandas principales. Es un elemento dinámico que complementa la experiencia del festival, aportando versatilidad sonora y permitiendo disfrutar de una amplia variedad de éxitos musicales.",
-              "genre": "Música electrónica",
+              "genre": "Electrónica",
               "youtubeUrl": "https://www.youtube.com/watch?v=4QpeXNLhFKk",
               "spotifyUrl": "https://open.spotify.com/artist/3bxfcfxKQ7rbS93s7jZhiw",
               "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebe4d3560f0a302a31fc5cdaf2"
@@ -7155,7 +7021,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Brymir se formó en Finlandia en 2006. La banda combina guitarras rápidas y voces guturales con arreglos sinfónicos y estribillos corales. Desde su debut con Breathe Fire to the Sun hasta Voices in the Sky, ha ido dando más espacio a los contrastes entre melodía y velocidad.",
               "country": "Finlandia",
-              "genre": "Melodic Death Metal",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=Vt4WxokdZgg",
               "spotifyUrl": "https://open.spotify.com/artist/3YDtlBGmfvE2Xw0avhHeK5",
               "instagramUrl": "https://www.instagram.com/brymirband/?hl=fi",
@@ -7235,8 +7101,8 @@ const rawAgendaFestData: any = {
               "name": "Fury",
               "title": "",
               "description": "Potente banda británica de heavy metal clásico con riffs dinámicos y gran puesta en escena.",
-              "country": "UK",
-              "genre": "Heavy Metal",
+              "country": "Reino Unido",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=acCkBUtYK68",
               "spotifyUrl": "https://open.spotify.com/artist/0WodW8A13GujZQyAUynr82",
               "instagramUrl": "https://www.instagram.com/furyoffic1al/",
@@ -7341,8 +7207,8 @@ const rawAgendaFestData: any = {
               "name": "AEPHANEMER",
               "title": "",
               "description": "Aephanemer nació en Toulouse como proyecto del guitarrista Martin Hamiche. Tras el instrumental Know Thyself, la incorporación de Marion Bascoul a la voz y guitarra contribuyó a definir el sonido de la formación francesa. Las melodías de inspiración clásica y los arreglos orquestales ocupan un lugar central en Prokopton y A Dream of Wilderness.",
-              "country": "FRANCE",
-              "genre": "DEATH METAL MELODIQUE",
+              "country": "Francia",
+              "genre": "Death metal melódico",
               "youtubeUrl": "https://www.youtube.com/watch?v=i93FMILl5JM",
               "spotifyUrl": "https://open.spotify.com/artist/1M2nK2dOXJjcCuW3SQEzET",
               "instagramUrl": "https://instagram.com/aephanemerofficial",
@@ -7451,7 +7317,7 @@ const rawAgendaFestData: any = {
               "title": "",
               "description": "Ensiferum nació en Helsinki en 1995. El grupo finlandés traslada melodías de raíz tradicional a las guitarras eléctricas y combina voces guturales con coros y canto limpio. Su debut homónimo y el posterior Iron asentaron una forma de contar historias de viajes y batallas que se mantiene en su repertorio.",
               "country": "Finlandia",
-              "genre": "Folk Metal",
+              "genre": "Folk metal",
               "spotifyUrl": "https://open.spotify.com/artist/0krXCIkthz13P8o0v2tksH",
               "instagramUrl": "https://www.instagram.com/ensiferummetal",
               "facebookUrl": "https://www.facebook.com/Ensiferum/",

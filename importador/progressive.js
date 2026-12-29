@@ -1,3 +1,4 @@
+const { approvedRow, cleanText, styles } = require('./artist-metadata');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -23,6 +24,7 @@ function progress(edition, lineup, limit = 500) {
     try { new Intl.DateTimeFormat('es', { timeZone: e.timezone }); }
     catch { throw Error('Zona horaria no válida. Usa, por ejemplo, Europe/Madrid.'); }
   }
+  for (const key of ['name', 'location']) e[key] = cleanText(e[key], key, e.name);
   const rows = lineup.map((row, i) => {
     const item = { ...row };
     for (const k of ['artistName','day','stage','startTime','endTime']) item[k] = clean(item[k]);
@@ -30,8 +32,11 @@ function progress(edition, lineup, limit = 500) {
     if (!item.artistName || (day && (!checkDate(day) || (startDate && day < startDate) || (endDate && day > endDate))) ||
         [startTime, endTime].some(t => t && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)) || (startTime && startTime === endTime))
       throw Error('Revisa el nombre, fecha u horas de la fila ' + (i + 1) + '. Deja vacío lo que aún no se conozca.');
+    item.artistName = cleanText(item.artistName, 'artista', 'Fila ' + (i + 1));
+    item.stage = cleanText(item.stage, 'escenario', item.artistName);
+    if (item.genre) item.genre = styles(item.genre, item.artistName, true).join(', ');
     delete item.validationIssues;
-    return item;
+    return approvedRow(item);
   });
   const pending = [];
   if (!startDate || !endDate) pending.push('fechas');
@@ -52,7 +57,14 @@ function createStore(root = path.join(__dirname, 'drafts')) {
     if (!/^[a-f0-9]{32}$/.test(id)) throw Error('Identificador de avance no válido.');
     return path.join(root, id + '.json');
   };
-  function read(id) { return JSON.parse(fs.readFileSync(file(id),'utf8')); }
+  function read(id) {
+    const saved = JSON.parse(fs.readFileSync(file(id),'utf8'));
+    // The existing editor accepts a text field. Old revisions already use that format.
+    for (const row of saved.lineup) {
+      if (Array.isArray(row.genre)) row.genre = row.genre.join(', ');
+    }
+    return saved;
+  }
   function list() {
     if (!fs.existsSync(root)) return [];
     return fs.readdirSync(root).filter(n => /^[a-f0-9]{32}\.json$/.test(n)).map(n => {
@@ -89,7 +101,9 @@ function createStore(root = path.join(__dirname, 'drafts')) {
     const saved = { id, revision, ...data, resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
       sources:[...new Set([...(old?.sources || []),tx.url])] };
     const tmp = file(id) + '.' + crypto.randomUUID();
-    fs.writeFileSync(tmp, JSON.stringify(saved), {flag:'wx',mode:0o600});
+    const stored = saved.lineup.map(row => row.genre
+      ? { ...row, genre: styles(row.genre, row.artistName, true) } : row);
+    fs.writeFileSync(tmp, JSON.stringify({ ...saved, lineup: stored }), {flag:'wx',mode:0o600});
     if (old) fs.copyFileSync(file(id), file(id) + '.' + old.revision);
     fs.renameSync(tmp,file(id));
     tx.draft = { id, revision };
