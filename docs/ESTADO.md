@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Mis amigos · Diseño de integración social · 30 de diciembre de 2026
+
+[Propuesta para las cuatro vistas](MIS_AMIGOS.md#15-integración-social-en-las-vistas-musicales). Se han descrito contenido, acciones, permisos y pruebas para Mi agenda, Horarios, Line Up y ficha de banda. Pendiente validar la propuesta antes de implementar. Sin cambios en la app ni en el prototipo.
+
 ### Mis amigos · Portada por festival · 30 de diciembre de 2026
 
 [Decisión 76 y revisión](MIS_AMIGOS.md#14-portada-por-festival-y-revisión-de-usabilidad). Prototipo independiente actualizado con Antes, Durante y Después, comparación en segundo nivel y propuestas simplificadas. Recorrido automatizado correcto en tres anchos de Edge. Pendiente probar con personas en móvil antes de integrar. Sin despliegue.

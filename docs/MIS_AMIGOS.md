@@ -309,3 +309,44 @@ La versión 7 del prototipo sustituye la navegación anterior por una portada de
 La comparación conserva columnas y lista, Tú fijo y el filtro En común. Al proponer una quedada aparece primero un hueco calculado con todas las actuaciones de las agendas elegidas. Los ajustes se despliegan en Más opciones. Se puede elegir otra hora o quedar en torno a un concierto. Una agenda desconocida impide afirmar que hay hueco para todos.
 
 Revisión automatizada en Edge a 320, 390 y 430 px de ancho por 880 de alto. Se localizaron acciones por su texto visible y se comprobaron también controles por identificador. Se recorrieron cambios de día, comparación, solape, privacidad, respuesta, propuesta, madrugada, bloqueo y cierre del festival. Se corrigieron la vuelta tras guardar una propuesta y la fecha de madrugada. Falta observar a personas sin instrucciones en un móvil real. Tareas para la prueba: averiguar quién va, identificar una coincidencia, proponer una quedada y encontrarla después. Registrar dudas, errores, ayuda solicitada y finalización.
+
+## 15. Integración social en las vistas musicales
+
+**Propuesta de diseño pendiente de validación · 30 de diciembre de 2026.** Alcance funcional para la aplicación. La versión 7 del prototipo sigue siendo independiente. Esta propuesta concreta el apartado 4 y toma como referencia la portada por edición de la decisión 76.
+
+### Un recorrido desde cualquier actuación
+
+Una persona abre un concierto desde su agenda, el horario o el cartel. En la ficha reconoce quién lo ha guardado, elige quedar antes o después y revisa destinatarios, fecha, hora y lugar. Al guardar, vuelve a la pantalla de origen con el día, filtros y desplazamiento conservados. Una confirmación breve ofrece «Ver quedada». La misma propuesta se consulta desde Mi agenda y Mis amigos.
+
+| Vista | Pregunta que resuelve | Presentación y acción |
+| --- | --- | --- |
+| Mi agenda | ¿Con quién coincido y dónde hemos quedado? | Con «Con amigos» activo, bajo la hora y el escenario aparece «Con Dani» o «Con 3 amigos». Al abrir la tarjeta se ve la ficha habitual. Las quedadas se agrupan bajo la fecha de su edición, antes de la cuadrícula de fotos. En una lista cronológica se intercalan por hora. |
+| Horarios | ¿Qué conciertos han elegido mis amigos? | «Con amigos» añade «Dani lo ha guardado» o «3 amigos lo han guardado» a las actuaciones visibles, también a las que yo no he elegido. Conserva el programa completo, los solapes y los filtros. En espacios estrechos se usa el icono de personas y la cifra con etiqueta accesible. Las quedadas están en una franja del día, fuera de los escenarios. |
+| Line Up | ¿Qué bandas seguimos en común? | Una línea bajo el nombre y los datos disponibles indica «También la sigue Ana» o «También la siguen 3 amigos». Solo aparece si yo también sigo a la banda y hay permiso. Se mantienen libres de novedades las esquinas de corazón y calendario. Tocar la tarjeta abre su ficha. |
+| Ficha de banda | ¿A quién le interesa la banda y con quién puedo quedar? | Tras los datos de la actuación, antes de la biografía, separar «Han guardado este concierto» de «También siguen a la banda». Mostrar nombres y permitir desplegar la lista si es larga. Una sola acción «Quedar» abre las opciones de la actuación elegida. |
+
+### Visibilidad y acciones
+
+- En Mi agenda y Horarios, «Con amigos» se ofrece si hay información de agenda compartida en la edición. Es un control de visualización que conserva la preferencia por edición entre ambas vistas. El primer uso se propone desactivado. Activarlo nunca concede permisos. Las quedadas propias o aceptadas y las invitaciones pendientes siguen accesibles aunque se oculte la comparación.
+- Sin datos compartidos, conservar el diseño habitual y omitir contadores vacíos. Si falta espacio, conservar primero banda, hora, escenario, cancelación, solape e indicación de directo. Mantener el acceso a la información social desde la ficha.
+- En la ficha general de una banda, mostrar solo seguimiento común. Para quedar, elegir primero una actuación entre las ediciones disponibles. Si una banda toca dos veces, cada pase mantiene sus propios participantes. La identidad acreditada permite reconocer seguidores entre ediciones. Una coincidencia de nombre nunca basta.
+- Usar únicamente actuaciones de la misma edición y referencia de actuación. Si falta la hora, se puede mostrar quién la guardó. Ocultar «Antes» y «Después» hasta contar con inicio o fin confirmado, respectivamente. Sin horario suficiente, no inferir un hueco. Una quedada manual requiere fecha, hora y lugar explícitos.
+- Proponer inicialmente a quienes han guardado el mismo pase y comparten ese dato. Revisar la selección antes de enviar. Si solo hay seguidores, abrir el selector sin preseleccionar a nadie. Comprobar el intervalo contra las agendas completas disponibles, márgenes y otras quedadas. No considerar libre una agenda privada o incompleta.
+- Una invitación pendiente permite «Responder». Una propuesta propia indica «Sin confirmar». La respuesta afirmativa figura en el plan personal. Rechazarla la retira del plan. La referencia de quedada es única en todas las vistas. Quitar el concierto de Mi agenda no cancela la quedada.
+- Ante cambios de hora o cancelación, avisar sin mover automáticamente la cita. Respetar la jornada del festival y mostrar la fecha civil real después de medianoche. En el histórico se consultan selecciones sin deducir asistencia. Sin cobertura, identificar la última copia y evitar confirmar un envío que no se ha realizado.
+- Aplicar los mismos permisos, bloqueo y revocación a nombres, cifras y sugerencias. No mostrar ubicación. Prever etiquetas accesibles y textos ES, EN y FR.
+
+### Ejemplo y validación
+
+En los datos ficticios del jueves de Karmøygeddon, Ana sigue a Sylosis y Dani ha guardado el concierto de las 22:05. Si el usuario también sigue a la banda, el cartel muestra a Ana. El horario muestra a Dani. La ficha distingue ambos motivos y propone a Dani para quedar. La invitación independiente de Ana a las 21:45 sigue visible y, si está aceptada, ocupa ese intervalo.
+
+| Prueba | Resultado esperado |
+| --- | --- |
+| Abrir Sylosis desde las tres vistas | Misma actuación y participantes. Volver conserva el contexto de cada vista. |
+| Activar y desactivar «Con amigos» | Se mantienen calendario, favoritos, programa, solapes y quedadas. La agenda personal sigue privada. |
+| Consultar otra edición, un segundo pase o una banda homónima | Sin arrastre de participantes. Solo el seguimiento acreditado de la misma identidad puede ser común. |
+| Ocultar la agenda de Dani o bloquearlo | Desaparece su aportación al recuento y a la selección sugerida. El bloqueo afecta además a las propuestas compartidas. |
+| Recibir una invitación, aceptarla y cambiar el horario del concierto | Una sola quedada, estado coherente y aviso de posible conflicto sin alterar la hora acordada. |
+| Abrir una actuación sin hora, una cancelada y una pasada | Sin horas inventadas ni sugerencias para un pase cancelado o terminado. |
+
+Para una futura implementación, revisar conjuntamente AgendaSelectionList, ScheduleAct en HoursView y StagesView, LineupView, AnnouncedBandDetail y BandDetailModal. Cubrir también la programación parcial. Reutilizar la ficha y las acciones existentes, con una única consulta de datos visibles para las cuatro vistas.
