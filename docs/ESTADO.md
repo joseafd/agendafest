@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Mis amigos · Coincidencias y huecos comunes · 29 de diciembre de 2026
+
+[Decisión 72 y recorridos de prueba](MIS_AMIGOS.md#11-coincidencias-musicales-y-búsqueda-de-huecos). El prototipo independiente muestra conciertos en común, calcula franjas para todo el grupo o parte de él y permite quedar desde Agendas y desde una actuación. Se probaron agenda privada, horarios incompletos, madrugada, respuesta sin red, bloqueo y cambio de hora simulado. Falta validar con el usuario antes de trasladarlo a la aplicación. Sin proveedor, cambios en producción ni monitores.
+
 ### Mis amigos · Quedadas · 29 de diciembre de 2026
 
 Decisión 71. Prototipo independiente actualizado con la terminología de Quedadas y colores explícitos en los diálogos. En Edge de escritorio a 360, 375, 390 y 412 píxeles se probó proponer, consultar, responder y dejar una respuesta pendiente. Contraste mínimo medido de 6,56 a 1 en los textos comprobados. Sin cambios en la aplicación publicada. Pendiente la revisión en móvil físico.

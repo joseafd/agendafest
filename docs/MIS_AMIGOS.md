@@ -252,3 +252,29 @@ Si el festival solo ha anunciado el cartel, aún se puede acordar un lugar y una
 **Dos cuestiones pendientes.** El caso 9.3 menciona «No voy», aunque los estados aprobados son «Voy», «Me interesa» y «Sin indicar». Se propone separar la cancelación explícita de una cita de la simple retirada de «Voy». Ocultar la asistencia no debería avisar al grupo ni dar por cancelada la quedada.
 
  Para evitar que un cambio de hora desplace una cita sin avisar, se propone exigir confirmación del organizador cuando la cita dependa de una actuación modificada. La especificación aprobada permite vincular la cita a la actuación y todavía no fija esta regla.
+
+## 11. Coincidencias musicales y búsqueda de huecos
+
+La decisión 72 sitúa las coincidencias en la entrada de Mis amigos. Se mantienen las pestañas superiores Amigos y Festivales. La agenda de la edición reúne las actuaciones comparadas, la búsqueda de huecos y las quedadas de la jornada. Se retira el acceso independiente a Quedadas. El prototipo se limita al jueves 29 de abril de Karmøygeddon 2027, con el programa del catálogo y participantes, elecciones y propuestas ficticios.
+
+### Tres recorridos
+
+1. **Con quién ver un concierto.** Mostrar las actuaciones guardadas por mí que coinciden con al menos una selección visible de otra persona. En la ficha se distinguen quienes siguen a la banda y quienes han elegido esa actuación concreta. Al quitar el concierto desaparece la coincidencia personal. En la aplicación, utilizar el identificador de actuación dentro de su edición. El nombre y el escenario por sí solos son insuficientes.
+2. **Cuándo podemos quedar.** Elegir participantes, intervalo, duración mínima y margen antes y después de cada actuación. Presentar primero las franjas para todos y después alternativas indicando las personas incluidas. Contar siempre a quien organiza. Marcar los permisos ausentes y horarios incompletos como disponibilidad desconocida. Un intervalo sin planes registrados es una sugerencia que los destinatarios deben confirmar.
+3. **Quedar antes o después.** Desde una actuación, ofrecer una propuesta con referencia al concierto y una hora modificable. Desde un hueco, precargar la franja compatible y las personas correspondientes. El organizador indica el lugar. Permitir respuestas rápidas y preparar un texto para compartir fuera de la aplicación sin enviar nombres, notas privadas ni agendas. Ante un cambio de programa, advertir si afecta a la propuesta y mantener la hora original hasta que se decida qué hacer.
+
+### Cálculo del prototipo
+
+Para esta jornada se usan minutos desde el inicio del día local. Las 00:55 del viernes equivalen al minuto 1495 del jueves. Los intervalos incluyen el inicio y excluyen el final. Se amplían los conciertos por el margen elegido, se descuentan las quedadas aceptadas o propuestas y se recorre la unión de intervalos ocupados dentro de la franja solicitada. Se descartan huecos más cortos que la duración solicitada. Se priorizan grupos más grandes y se omiten alternativas contenidas por completo en una opción de mayor cobertura.
+
+El ejemplo calcula subconjuntos de dos agendas de amigos con horarios completos. Antes de usarlo con cuadrillas grandes, sustituir la enumeración de subconjuntos por un barrido de intervalos de inicio válidos por participante. Usar fechas y zona horaria del recinto, permisos vigentes y revisión de programa. No exponer disponibilidad de terceros a otros invitados.
+
+### Casos reproducibles
+
+- Con Ana y Dani, duración de 30 minutos, margen de 5 y franja de 16:00 a 01:00, se obtienen 16:00–16:35, 17:30–18:35 y 20:55–22:00 para los tres. El primer intervalo empieza en el límite de búsqueda.
+- Incluir a Leo, con agenda privada, o a Bea, con datos incompletos, impide anunciar un hueco de todo el grupo. Pueden seguir mostrándose alternativas para quienes tengan datos suficientes.
+- Proponer 20:55–21:25 y simular el adelanto de Sylosis a las 21:20. Comprobar el aviso y que la propuesta conserve su hora. Restaurar el horario al terminar.
+- Desde Blood Fire Death, elegir quedar después. Con cinco minutos de margen, proponer la 01:00 del viernes 30. El concierto pertenece a la jornada del jueves.
+- Bloquear a Ana retira sus coincidencias y propuestas de las vistas. Las respuestas sin conexión se marcan pendientes en la simulación.
+
+Los controles de red y cambio de hora son simulaciones locales. No se envían invitaciones ni se activa sincronización social. La integración con datos reales queda pendiente.
