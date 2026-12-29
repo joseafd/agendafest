@@ -26,7 +26,9 @@ const { readSnapshot } = require('./artist-directory-storage');
 const { findArtists, getArtist, saveArtist, reviewIntakeIdentities } = require('./artist-directory');
 const { reviewIntakeQuality, reviewLegacyQuality } = require('./artist-quality');
 const { extractLineupWithAi, enrichArtistsWithAi, normalizeSpanishArtistMetadata } = require('./gemini');
-const { searchSpotifyArtistDetailed, findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
+const spotifyIdentity = require('./spotify-identity');
+const {report,transformations} = require('./import-report');
+const { findSpotifyArtistCandidates, isSpotifyConfigured } = require('./spotify');
 const { enrichArtistsWithOpenMetadata } = require('./open-metadata');
 const { incomingProfile } = require('./artist-metadata');
 const { saveImportToExcel, buildImportPreview } = require('./excel');
@@ -47,7 +49,10 @@ const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
 const CATALOG_GITHUB_TOKEN = (process.env.CATALOG_GITHUB_TOKEN || '').trim();
 const JSON_BODY_LIMIT = '2mb';
 const MAX_IMPORT_ROWS = 500;
-const reviewProposals = lineup => reviewLegacyQuality(lineup, readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists);
+async function reviewProposals(lineup,tx) {
+  const directory=readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
+  return spotifyIdentity.validateAssignments(lineup,await reviewLegacyQuality(lineup,directory),tx.checks,directory);
+}
 const runFile = promisify(execFile);
 const catalogWorkflow = 'festival-catalog.yml';
 const catalogRepo = 'joseafd/agendafest';
@@ -301,7 +306,17 @@ function artistEndpoint(handler) {
 app.get('/api/artists', requireAuth, artistEndpoint(req => findArtists(req.query.q ?? '')));
 app.get('/api/artists/:id', requireAuth, artistEndpoint(req => getArtist(req.params.id)));
 app.put('/api/artists/:id', requireAuth, artistEndpoint(req => saveArtist(req.params.id, req.body)));
-app.post('/api/catalog/spotify-artist', requireAuth, artistEndpoint(req => resolveSpotifyPhoto(req.body?.url, {enabled:isSpotifyConfigured()})));
+app.post('/api/catalog/spotify-artist', requireAuth, artistEndpoint(async req => {
+  const profile=await resolveSpotifyPhoto(req.body?.url,{enabled:isSpotifyConfigured()});
+  const entry=localReviews.get(req.body.reviewId);
+  if (!entry) return profile;
+  const e=entry.edition;
+  const row=(e.lineupWatch?.artists ?? e.posterLineup?.artists ?? []).find(r=>r.name===req.body.name && (r.url ?? e.posterLineup?.source)===req.body.source);
+  if (!row) throw Object.assign(Error('Revisa la aparición de la banda.'),{status:400});
+  profile.check=await spotifyIdentity.reviewer()({...row.profile,name:row.name},profile);
+  entry.manual.set(JSON.stringify([row.name,req.body.source,profile.spotifyUrl]),profile);
+  return profile;
+}));
 
 // Status API
 app.get('/api/status', requireAuth, (req, res) => {
@@ -326,7 +341,7 @@ app.post('/api/catalog/confirm', requireAuth, async (req,res)=>{
     const directory=test ? path.join(test,'artistProfiles.json') : path.join(__dirname,'../src/data/artistProfiles.json');
     const result=await require('./catalog-local').importLocal(entry,choices,directory,test || path.join(__dirname,'drafts'));
     localReviews.delete(reviewId);
-    res.json(result);
+    res.json({...result,report:entry.report});
   } catch(error){entry.busy=false;res.status(422).json({error:error.message});}
 });
 
@@ -338,11 +353,12 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
     if (input.kind !== 'web') return res.json({ assistedSource: input.url, publishEnabled: false });
     let directory;
     const snapshot = () => directory ??= readSnapshot(path.join(__dirname, '../src/data/artistProfiles.json')).data.artists;
-    const { edition, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview } = await previewFestivalIntake(req.body?.url, {
+    const { edition, spotifyPhotoReview, intakeReview, identities, quality, officialSiteReview, report:audit } = await previewFestivalIntake(req.body?.url, {
       checkCompleteness: true,
       identityReview: (candidate, options) => reviewIntakeIdentities(candidate, snapshot(), options),
       qualityReview: (candidate, identities, photos) => reviewIntakeQuality(candidate, snapshot(), identities, photos),
-      photoReview: (candidate, options) => reviewIntakePhotos(candidate, snapshot(), { ...options, enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),
+      photoReview: async (candidate, options) => spotifyIdentity.checkRoster(candidate,
+        await reviewIntakePhotos(candidate, snapshot(), { ...options, enabled: isSpotifyConfigured(), search: findSpotifyArtistCandidates }),isSpotifyConfigured()),
     });
     if (edition.endDate < new Date().toISOString().slice(0, 10)) {
       return res.status(422).json({ error: 'La fuente apunta a una edición ya finalizada.' });
@@ -351,8 +367,8 @@ app.post('/api/catalog/preview', requireAuth, async (req, res) => {
     const reviewId=crypto.randomUUID();
     if(localReviews.size>=10) localReviews.delete(localReviews.keys().next().value);
     const localDraft=advances.list().find(d=>d.url===edition.source && d.year===Number(edition.startDate.slice(0,4)));
-    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview,localDraft});
-    return res.json({ reviewId, localDraft, edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
+    localReviews.set(reviewId,{edition,identities,quality,spotifyPhotoReview,localDraft,report:audit,manual:new Map()});
+    return res.json({ report:audit,reviewId, localDraft, edition, intakeReview, identities, quality, officialSiteReview, spotifyPhotoReview: spotifyPhotoReview ?? { unavailable: true }, publishEnabled: edition.reviewOnly ? false : await canPublishCatalog() });
   } catch (error) {
     return res.status(422).json({ error: error.message });
   }
@@ -550,7 +566,11 @@ app.get('/api/check-git', requireAuth, (req, res) => {
   });
 });
 
-function reviewAdvance(tx, data) {
+async function importReport(tx,rows,pending=[],quality,extra=[]) {
+  return report(rows,quality || await reviewProposals(rows,tx),[...(tx.transformations || []),...extra],tx.checks,pending);
+}
+
+async function reviewAdvance(tx, data) {
   const edition = { ...data.edition, aftermovieUrl:tx.aftermovieUrl, url:tx.url };
   if (edition.name && edition.year) {
     edition.festivalId = slugify(edition.name.replace(new RegExp('\\s*' + Number(edition.year) + '\\s*$'), ''));
@@ -558,6 +578,7 @@ function reviewAdvance(tx, data) {
     tx.resourceUploads = applyResourceNamesToEdition(edition, tx.resourceUploads);
   }
   tx.result = { edition, lineup:data.lineup, pending:data.pending, sources:data.sources || [tx.url] };
+  tx.result.report=await importReport(tx,data.lineup,data.pending);
   tx.state = 'PENDIENTE_REVISION';
 }
 
@@ -565,12 +586,13 @@ app.get('/api/import/advances', requireAuth, (_req,res) => {
   try { res.set('Cache-Control','no-store').json(advances.list()); }
   catch { res.status(500).json({error:'No se pudieron leer los avances locales.'}); }
 });
-app.post('/api/import/advance', requireAuth, (req,res) => {
+app.post('/api/import/advance', requireAuth, async (req,res) => {
   const tx = activeImports[req.body.importId];
   if (tx?.state !== 'PENDIENTE_REVISION' || tx.saving || savingAdvances.has(tx.draft?.id)) return res.status(409).json({error:'Abre una revisión activa.'});
   try {
     const saved = advances.save(tx, req.body.edition, req.body.lineup);
-    reviewAdvance(tx, saved);
+    tx.transformations=[...(tx.transformations || []),...transformations(req.body.lineup,saved.lineup)];
+    await reviewAdvance(tx, saved);
     res.json({draft:tx.draft, result:tx.result, resources:tx.resourceUploads.map(publicResource)});
   } catch (error) { res.status(400).json({error:error.message}); }
 });
@@ -673,7 +695,7 @@ app.post('/api/import/cancel', requireAuth, (req, res) => {
 });
 
 // POST /api/import/process
-app.post('/api/import/process', requireAuth, (req, res) => {
+app.post('/api/import/process', requireAuth, async (req, res) => {
   const { importId } = req.body;
   const transaction = activeImports[importId];
 
@@ -691,7 +713,7 @@ app.post('/api/import/process', requireAuth, (req, res) => {
     }
     if (req.body.manual === true) {
       if (previous) advances.restore(transaction, previous);
-      reviewAdvance(transaction, previous || {edition:{},lineup:[],pending:['nombre y año']});
+      await reviewAdvance(transaction, previous || {edition:{},lineup:[],pending:['nombre y año']});
       return res.json({success:true,state:transaction.state});
     }
   } catch(error) { return res.status(400).json({error:error.message}); }
@@ -717,10 +739,11 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       const lineupResult = await extractLineupWithAi({...scrapedData, requireEvidence:true});
       const partial = progress(lineupResult.edition, lineupResult.lineup.map(row =>
         incomingProfile(row, row.artistName, message => transaction.logs.push(message))));
+      transaction.transformations=transformations(lineupResult.lineup,partial.lineup);
       if (previous && partial.edition.year !== previous.edition.year) throw Error('La fuente corresponde a otro año. El avance se conserva.');
       if (!partial.lineup.length) {
         if (previous) advances.restore(transaction,previous);
-        reviewAdvance(transaction, previous || partial);
+        await reviewAdvance(transaction, previous || partial);
         if (previous) transaction.result.proposal = partial;
         return;
       }
@@ -739,70 +762,38 @@ app.post('/api/import/process', requireAuth, (req, res) => {
       }
 
       transaction.logs.push(`[${new Date().toISOString()}] Investigando país, género y biografía en español, además de vídeo, imagen y redes sociales...`);
-      lineupResult.lineup = await enrichArtistsWithAi(lineupResult.lineup, lineupResult.edition);
+      lineupResult.lineup = await enrichArtistsWithAi(lineupResult.lineup, lineupResult.edition,
+        (before,after)=>transaction.transformations.push(...transformations(before,after)));
       transaction.logs.push(`[${new Date().toISOString()}] Metadatos artísticos investigados. Completando identificadores musicales...`);
 
-      // 3. Spotify enrichment
-      transaction.logs.push(`[${new Date().toISOString()}] Consultando identificadores de Spotify para artistas...`);
-      const spotifyConfigured = isSpotifyConfigured();
-      if (!spotifyConfigured) {
-        transaction.logs.push(`[${new Date().toISOString()}] Spotify no configurado: los ID quedarán vacíos y no bloquearán la importación.`);
-      }
-      for (const artist of lineupResult.lineup) {
-        if (!spotifyConfigured) {
-          artist.spotifyId = '';
-          artist.spotifyStatus = 'not_configured';
-          continue;
-        }
-        transaction.logs.push(`[${new Date().toISOString()}] Buscando en Spotify: ${artist.artistName}`);
-        try {
-          const spotifyData = await searchSpotifyArtistDetailed(artist.artistName);
-          if (spotifyData) {
-            artist.spotifyId = spotifyData.spotifyId;
-            artist.spotifyGenres = spotifyData.genres;
-            artist.spotifyPopularity = spotifyData.popularity;
-            artist.spotifyUrl = spotifyData.url;
-            // Keep the ranked list until normalization can remove duplicate aliases.
-            artist.imageUrl = artist.imageUrl || spotifyData.imageUrl || '';
-            artist.spotifyStatus = 'found';
-            transaction.logs.push(`[${new Date().toISOString()}] Spotify ID encontrado para ${artist.artistName}: ${spotifyData.spotifyId}`);
-          } else {
-            artist.spotifyId = '';
-            artist.spotifyStatus = 'not_found';
-            transaction.logs.push(`[${new Date().toISOString()}] No se encontró perfil de Spotify para ${artist.artistName}`);
-          }
-        } catch (e) {
-          artist.spotifyId = '';
-          if (e.code === 'SPOTIFY_NOT_CONFIGURED') {
-            artist.spotifyStatus = 'not_configured';
-            transaction.logs.push(`[${new Date().toISOString()}] Spotify no configurado: se conserva vacío para ${artist.artistName}`);
-          } else if (e.code === 'SPOTIFY_AUTH_ERROR') {
-            artist.spotifyStatus = 'auth_error';
-            transaction.logs.push(`[${new Date().toISOString()}] Spotify rechazó las credenciales; no se buscó ${artist.artistName}`);
-          } else {
-            artist.spotifyStatus = 'api_error';
-            transaction.logs.push(`[${new Date().toISOString()}] Error temporal de Spotify al buscar ${artist.artistName}`);
-          }
-        }
-      }
+      const rawArtists=structuredClone(lineupResult.lineup);
+      transaction.logs.push('Contrastando nombre, país, género y discografía de los candidatos de Spotify.');
+      transaction.checks=await spotifyIdentity.enrich(lineupResult.lineup,{enabled:isSpotifyConfigured()});
 
       transaction.logs.push(`[${new Date().toISOString()}] Buscando vídeos y RRSS en fuentes abiertas verificables...`);
       lineupResult.lineup = await enrichArtistsWithOpenMetadata(lineupResult.lineup, {
+        requireIdentity:true,
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
       lineupResult.lineup = lineupResult.lineup.map(row =>
         incomingProfile(normalizeSpanishArtistMetadata(row), row.artistName, message => transaction.logs.push(message)));
+      transaction.transformations.push(...transformations(rawArtists,lineupResult.lineup));
       if (previous || partial.pending.length) {
         if (previous) advances.restore(transaction,previous);
-        reviewAdvance(transaction, previous || lineupResult);
-        if (previous) transaction.result.proposal = {edition:partial.edition, lineup:lineupResult.lineup};
+        await reviewAdvance(transaction, previous || lineupResult);
+        if (previous) {
+          transaction.result.proposal = {edition:partial.edition, lineup:lineupResult.lineup};
+          transaction.result.report=await importReport(transaction,lineupResult.lineup,partial.pending);
+        }
         return;
       }
-      lineupResult.quality = await reviewProposals(lineupResult.lineup);
+      lineupResult.quality = await reviewProposals(lineupResult.lineup,transaction);
 
       transaction.logs.push(`[${new Date().toISOString()}] Comparando la propuesta con los artistas existentes en AgendaFest.xlsx...`);
       lineupResult.excelPreview = await buildImportPreview(lineupResult);
       lineupResult.excelPreview.quality = lineupResult.quality;
+      lineupResult.excelPreview.report=await importReport(transaction,lineupResult.lineup,[],lineupResult.quality);
+      for (const issue of lineupResult.validationIssues) lineupResult.excelPreview.report.errors.push({name:issue.artistName,row:issue.row,message:issue.reasons.join(', ')});
 
       transaction.logs.push(`[${new Date().toISOString()}] Proceso completado. Listo para revisión del administrador.`);
       transaction.result = lineupResult;
@@ -845,7 +836,8 @@ app.post('/api/import/preview', requireAuth, async (req, res) => {
       throw new Error(`No se puede comparar: fila ${issue.row}, ${issue.artistName}: ${issue.reasons.join('; ')}.`);
     }
     const preview = await buildImportPreview(candidate);
-    preview.quality = await reviewProposals(candidate.lineup);
+    preview.quality = await reviewProposals(candidate.lineup,transaction);
+    preview.report=await importReport(transaction,candidate.lineup,[],preview.quality,transformations(lineup,candidate.lineup));
     res.json({ success: true, preview });
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -888,7 +880,7 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
     if (currentPreview.previewHash !== previewHash) {
       throw new Error('La comparación ha caducado porque cambiaron los datos o el Excel. Vuelve a generarla antes de confirmar.');
     }
-    const quality = await reviewProposals(transaction.result.lineup);
+    const quality = await reviewProposals(transaction.result.lineup,transaction);
     const rejected = quality.find(row => row.issues.some(issue => issue.severity === 'error'));
     if (rejected) throw new Error(`No se puede guardar: fila ${rejected.row}, ${rejected.name}: ${rejected.issues.filter(issue => issue.severity === 'error').map(issue => issue.message).join(' ')} Corrige o deja vacío el dato dudoso y actualiza la comparación.`);
 
@@ -909,7 +901,7 @@ app.post('/api/import/save', requireAuth, async (req, res) => {
     transaction.publicationFiles = publicationFiles;
     transaction.resourceUploads = [];
     transaction.logs.push(`[${new Date().toISOString()}] Transacción finalizada y guardada con éxito en AgendaFest.xlsx.`);
-    res.json({ success: true, state: 'REVISADA' });
+    res.json({ success: true, state: 'REVISADA',report:await importReport(transaction,transaction.result.lineup,[],quality,transformations(lineup,transaction.result.lineup)) });
 
   } catch (err) {
     transaction.logs.push(`[${new Date().toISOString()}] ERROR al guardar en Excel: ${err.message}`);

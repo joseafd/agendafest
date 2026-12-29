@@ -1,7 +1,7 @@
 // Spotify proposals remain separate from the published catalog; a name alone
 // never establishes identity. An official website account can corroborate it.
 const { getSpotifyArtistById } = require('./spotify');
-const identity = import('../src/data/artistIdentity.mjs');
+const identity = require('../src/data/artistIdentity.mjs');
 
 // Search equivalence only: never use this key to merge directory identities.
 const spotifySearchKey = name => String(name ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[\s'’‘‐‑–-]+/g, '');
@@ -137,8 +137,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     const found = cache.get(id);
     if (found.failed) finish('unavailable', backup);
     else if (found.conflict || (artist.userSpotify && spotifySearchKey(found.name) !== spotifySearchKey(artist.name))) finish('identity-conflict', backup);
-    else if (!found.photos) finish('no-photo', backup);
-    else finish('spotify', { ...backup, preferredPhoto: found.photos.imageUrl, ...found.photos, ...(found.genres?.length && { genres: found.genres }) });
+    else if (!found.photos) finish('no-photo', { ...backup, profileName:found.name, genres:found.genres, spotifyUrl:'https://open.spotify.com/artist/'+id });
+    else finish('spotify', { ...backup, profileName:found.name, preferredPhoto: found.photos.imageUrl, ...found.photos, ...(found.genres?.length && { genres: found.genres }) });
   }
   // Only after verified lookups, search unresolved names within the same
   // request budget. These are review links, never selected photographs.
@@ -210,6 +210,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
           result.status = 'identity-conflict'; continue;
         }
         result.status = candidate.hasPhoto ? 'spotify' : 'no-photo';
+        result.profileName = candidate.name;
         result.spotifyUrl = candidate.spotifyUrl;
         if (candidate.genres?.length) result.genres = candidate.genres;
         result.websiteEvidence = website?.url || result.url;
@@ -266,6 +267,6 @@ async function resolveSpotifyPhoto(value,{lookup=getSpotifyArtistById,enabled=tr
   if(!id)throw fail(400,'Introduce una URL de artista de Spotify válida (no un álbum o lista).');
   if(!enabled)throw fail(503,'Spotify no está configurado. Puedes aportar una foto directa.');
   let profile;try{profile=await lookup(id);}catch(error){throw fail(error.status===429?429:503,error.status===429?'Spotify ha limitado las consultas. Inténtalo más tarde.':'No se pudo consultar ese artista en Spotify.');}if(profile?.id!==id||typeof profile.name!=='string'||!profile.name.trim())throw fail(422,'Spotify no devolvió el perfil solicitado.');
-  const photos=selectPhotos(profile,id);return {name:profile.name,spotifyUrl:'https://open.spotify.com/artist/'+id,...photos};
+  const photos=selectPhotos(profile,id);return {name:profile.name,...(profile.genres?.length && {genres:profile.genres}),spotifyUrl:'https://open.spotify.com/artist/'+id,...photos};
 }
-module.exports = { reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage, spotifySearchKey, resolveSpotifyPhoto };
+module.exports = { photoCoverage, reviewSpotifyPhotos, selectPhotos, createSpotifyIntakeReviewer, photoCoverage, spotifySearchKey, resolveSpotifyPhoto };

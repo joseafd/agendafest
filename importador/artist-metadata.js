@@ -40,7 +40,7 @@ function artistMetadata(item) {
 function cleanText(value, field, name) {
   if (typeof value !== 'string' || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/u.test(value))
     review(name, 'Texto no válido en ' + field);
-  const clean = value.normalize('NFC').trim().replace(/\r\n?/g, '\n').replace(/[ \t\u00a0]+/gu, ' ');
+  const clean = value.normalize('NFC').replace(/\u200b/g, '').trim().replace(/\r\n?/g, '\n').replace(/[ \t\u00a0]+/gu, ' ');
   if (/^(?:124|n\/a|undefined|null|sin datos?|pendiente|desconocido|unknown)$/iu.test(clean))
     review(name, 'Valor provisional en ' + field);
   return clean;

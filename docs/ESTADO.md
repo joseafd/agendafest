@@ -6,9 +6,58 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Biografías de una sola edición y anuncios provisionales · 29 de diciembre de 2026
+
+Se completaron 70 de los 71 casos con menos información y los otros 222 con datos parciales. Las [fuentes por identidad](AUDITORIA_BIOS_20261229_B.json) permiten revisar los 292 textos. Se mantuvieron los identificadores, enlaces, campos protegidos y el libro. La cola de biografías comparte la detección de anuncios provisionales con la revisión de identidades.
+
+El directorio tiene 762 biografías de 767. A.A. Williams y DOGMA están protegidas, DEBLER SIDDHARTA y NI POR FAVOR NI OSTIAS no tienen edición enlazada en el corte, y VERY SPECIAL GUEST queda a la espera de un nombre. La auditoría no detectó incidencias ni duplicados. Pasaron 59 pruebas dirigidas de Studio y 21 de la app. Compilación correcta con aviso por tamaño de los perfiles (528 kB minificados). La promoción conjunta corresponde a la PR #33, con autorización para fusionar tras la verificación. Comprobar el despliegue y las fichas en producción. Conservar los cambios locales previos al sincronizar.
+
+### Biografías de bandas compartidas y discrepancias de origen · 29 de diciembre de 2026
+
+Se añadieron 97 biografías breves propias a las identidades presentes en varias ediciones, sin cambiar vínculos, horarios ni bloqueos. En el directorio hay 470 fichas con biografía de 767. Restan 293 de una sola edición activa, dos sin edición enlazada y dos protegidas. De las 293, 222 admiten texto inicial y 71 necesitan más datos. No se asignaron los textos iniciales como biografías. Las fichas de este lote no tienen actuaciones enlazadas al Excel.
+
+Las 28 discrepancias incluían género y una también país. Se eligió una etiqueta principal por banda siguiendo su trayectoria musical, con los matices en la biografía. Nailbomb se originó en Phoenix, Estados Unidos. Los datos originales y las referencias se conservan en [artist-review-20261229.json](../importador/artist-review-20261229.json). Estilos y país se comparan como conjuntos de etiquetas normalizadas. Una decisión anterior solo se reutiliza para la misma identidad, URL, campo, valor recibido y valor conservado. Las diferencias nuevas vuelven a revisión. Al regenerar desde el libro, el estilo de Faetooth pasó de Doom a Doom metal por la normalización compartida. No se editó el libro.
+
+Repetición local con las fuentes del corte anterior, incluidas las 97 fichas simuladas sin biografía, sin conflictos pendientes. Pruebas dirigidas de Studio (62), app (25), compilación y auditoría de biografías y redes correctas. Preparar la promoción conjunta desde develop y esperar autorización antes de fusionar. Después, revisar las 71 fichas activas con menos información.
+
+### Reimportación de Karmøygeddon, YouTube y cola de biografías · 29 de diciembre de 2026
+
+En desarrollo, sin publicar. Reprocesado el texto del [horario oficial](https://www.karmoygeddon.no/schedule) con el lector de la edición y la importación local sobre una copia aislada de la revisión 5. Las 41 actuaciones coinciden en banda, día, escenario y horas. Cero altas, cambios, duplicados y errores. Se mantienen los 39 perfiles guardados. Blood Fire Death y Sublime Eyes siguen sin Spotify acreditado (dos avisos por cada banda). DNS local sin acceso directo, sin consultas en vivo a Spotify. Borrador original intacto.
+
+Se repusieron los diez enlaces de YouTube en el directorio y Excel y se regeneraron los datos de la app. 338 fichas con YouTube y 334 filas con enlace. Canales o publicaciones individuales según la evidencia, sin asociar a la banda el canal general de una discográfica.
+
+- [CONSERVATIVE MILITARY IMAGE](https://www.youtube.com/watch?v=RdqPLtt55tg) · distribución de Lionheart Records
+- [CRIPPLING ALCOHOLISM](https://www.youtube.com/watch?v=zjcqahOXIQs) · publicación de The Flenser
+- [MACHUKHA](https://www.youtube.com/channel/UCN9sOLH1wKBFRJX96u_cQNA) · canal
+- [RAISED BY OWLS](https://www.youtube.com/watch?v=lKOYbzrTKvM) · vídeo de la banda
+- [EVERGREY](https://www.youtube.com/channel/UCujgv2Lm1wJqO6PPJHNOSFQ) · canal
+- [GRANDSON](https://www.youtube.com/channel/UC22gMfQuek7x6mdsoJ1qFSQ) · canal
+- [NEVERMORE](https://www.youtube.com/channel/UCnLub0MoYRrOMmaslVVRGwA) · canal
+- [SABATON](https://www.youtube.com/channel/UCjQhd1APsd5NQhiVZV7GYzg) · canal
+- [SLOW CRUSH](https://www.youtube.com/watch?v=ftULT_HxAiI) · vídeo de la banda
+- [UNDERWAVES](https://www.youtube.com/watch?v=O1hGnesB50Y) · vídeo de la banda
+
+**Procedimiento de biografías.** `node importador/biography-priorities.js` lee los estados públicos existentes sin ejecutar monitores. Admite como primer argumento un JSON local con el par [catálogo, Roadburn]. Identidad por referencia de origen y nombre, nunca por nombre solo. Prioriza presencia en varias ediciones y luego la fecha. Con `--propose` intenta ampliar las 20 primeras fichas aptas usando páginas oficiales. Para la tanda siguiente, añadir `--offset=20`. Salida JSON de revisión, sin escribir fichas. Comprobar la fuente y el sujeto antes de aceptar en Studio. El texto inicial de país y estilo no equivale a una biografía validada.
+
+Corte del 29/12 sobre los datos de seguimiento vigentes. 394 pendientes, 97 en varias ediciones, 293 en una, dos históricas sin vinculación actual y dos protegidas. De las 390 activas, 281 admiten texto inicial, 28 presentan discrepancias y 81 necesitan más datos. La primera tanda externa no produjo ampliaciones con el acceso disponible. Compilación, auditoría de enlaces y 20 pruebas dirigidas correctas. Siguiente paso, revisar las discrepancias y contrastar las propuestas con conectividad disponible.
+
+### Biografías, redes y revisión de importaciones · 29 de diciembre de 2026
+
+En desarrollo. Repetir con `node importador/audit-biographies.js` (solo lectura). 767 fichas, 373 con biografía y 394 sin ella. En Excel, 371 biografías en 375 filas. Revisadas 67 celdas de biografía y 24 descripciones del directorio, incluidos espacios invisibles. Se reaplicaron correcciones documentadas en la auditoría del 25/12. Se corrigieron fragmentos o mezclas de idioma de [Bleed From Within](https://www.nuclearblast.com/pages/bleed-from-within), [Immortal Disfigurement](https://www.lambgoat.com/news/36080/ex-lorna-shore-vocalist-cj-mccreery-launches-new-band-immortal-disfigurement/), [The Browning](https://www.thebrowning.net/), [Dark Moor](https://dark-moor.com/), [Man With A Mission](https://www.mwamjapan.info/) y [Sepultura](https://www.sepultura.com.br/). Web de [Cryptopsy](https://linktr.ee/Cryptopsy) alineada en Excel. Regeneración por sync_excel y comprobación de bloqueos.
+
+Enlaces de YouTube retirados preventivamente de ambas fuentes, sin adjudicarlos a otra banda. Pendiente acreditar sustitutos.
+
+- UC-K-7Lp7E78-q7L-LzWqVjg compartido por Conservative Military Image, Crippling Alcoholism, Machukha y Raised By Owls.
+- UC-uW5Xz-p8-k2P-5A incompleto en Slow Crush y Underwaves.
+- d_k8S-L81_A en Evergrey y Grandson. hZsgcolHOcc en Nevermore y Sabaton.
+
+Sin alertas restantes de los controles estructurales de biografías y redes. No se verificó en vivo la titularidad de todas las cuentas. Studio conserva los enlaces oficiales y las decisiones acreditadas. Para propuestas nominales exige candidato único con nombre, país, género y disco coincidentes para selección automática. Hay revisión explícita cuando falta evidencia. Contraste limitado por disponibilidad de las fuentes, relación exacta de MusicBrainz y muestra de hasta diez álbumes de Spotify. Pruebas mediante respuestas simuladas, sin ejecutar cargas reales ni monitores.
+
+Informe desplegable y descargable en JSON en la revisión por URL y semiautomática, con cambios observados, posibles duplicados, errores y pendientes. No se conserva un histórico de informes. Compilación, 11 pruebas de datos, 84 de Studio y 16 de metadatos abiertos correctas. Siguiente paso sugerido, revisar las excepciones con una carga controlada antes de publicar.
+
 ### Auditoría de horarios y Spotify · 29 de diciembre de 2026
 
-Sustituye los recuentos anteriores. Se comprobaron fechas, duración, solapes de escenario e identificadores en las ocho ediciones programadas, contrastando incidencias con horarios publicados. No se verificó minuto a minuto cada concierto con su promotor. Las nuevas cargas a Excel rechazan intervalos vacíos o iguales y fechas inválidas o fuera del rango declarado. Comprobados los 70 bloqueos. Pruebas dirigidas (94 de la app y 10 del Excel) y compilación correctas. Pendiente de publicación.
+Sustituye los recuentos anteriores. Se comprobaron fechas, duración, solapes de escenario e identificadores en las ocho ediciones programadas, contrastando incidencias con horarios publicados. No se verificó minuto a minuto cada concierto con su promotor. Las nuevas cargas a Excel rechazan intervalos vacíos o iguales y fechas inválidas o fuera del rango declarado. Comprobados los 70 bloqueos. Pruebas dirigidas (94 de la app y 10 del Excel) y compilación correctas. PR #32 verificada y desplegada (d951d8a). Tras recargar agendafest.app se comprobaron los seis horarios del jueves de Sun & Thunder, las tres jornadas de Zurbarán con ambas actuaciones de Heavens Gate y el enlace de Crowded a Spotify.
 
 - [Sun & Thunder](https://metaldirecto.com/festivales/sun-and-thunder-2026-horarios-accesos-merchandising-y-toda-la-informacion/) queda en 18 actuaciones. Cuatro intervalos recuperados, once duplicados descartados con equivalencias para las selecciones anteriores. AMH figuraba en el cartel preliminar, sin hora en el programa final. Su fila queda descartada en la parrilla sin adjudicar su selección a otra banda. No se deducen finales de sesiones de DJ de las que solo se publica el inicio.
 - [Zurbarán](https://www.lamiradanegra.com/zurbaran-rock-burgos-publica-sus-horarios/) incorpora la bienvenida del 9 y sitúa los conciertos del 10 y 11 de julio en sus fechas reales, incluidas las [dos apariciones de Heavens Gate](https://metaljournal.net/heavens-gate-actuara-por-partida-doble-en-zurbaran-rock-burgos-2026/). Se recuperan diez actuaciones que quedaban fuera de rango. Total de las ocho ediciones, 387 actuaciones. El campo ID publicado conserva la referencia previa aunque la fecha que figura en la clave histórica sea distinta. Usar siempre el día de la actuación.
@@ -48,7 +97,7 @@ Contraste adicional con [Arson Tides](https://recentmusic.com/artist/2GAcEBx935D
 
 ### Contraste de las 22 incidencias · 29 de diciembre de 2026
 
-Revisadas las 19 fichas señaladas y la de Siddharta, afectada por el cruce de identidades. El control de calidad del directorio ya no devuelve errores ni avisos de revisión del lote. Los campos pendientes de información siguen abiertos. Excel conserva 390 filas de actuaciones, una descartada. Las 389 restantes mantienen ID, día, horario, escenario e identidad. Permanecen los 70 bloqueos. Pruebas dirigidas y compilación correctas. Pendiente de publicación.
+Revisadas las 19 fichas señaladas y la de Siddharta, afectada por el cruce de identidades. El control de calidad del directorio ya no devuelve errores ni avisos de revisión del lote. Los campos pendientes de información siguen abiertos. Excel conserva 390 filas de actuaciones, una descartada. Las 389 restantes mantienen ID, día, horario, escenario e identidad. Permanecen los 70 bloqueos. Pruebas dirigidas y compilación correctas. Publicado junto con la PR #32.
 
 - [Sun & Thunder](https://sunandthunderfest.com/) acredita dos actuaciones separadas. [Crónica de la jornada](https://metalhammer.es/sun-thunder-2026-jueves/), [gira de Débler Eternia](https://www.debleroficial.com/tour/) y [web de Siddharta](https://siddhartaoficial.com/). Se corrigieron los dos perfiles. Se conserva la fila ACT-1787171519500-18 de DEBLER SIDDHARTA con estado Descartada, sin atribuir sus favoritos a ninguna de las dos bandas. El generador conserva el índice original antes de excluirla. Queda por contrastar el resto de horarios a 00:00 en esa edición.
 - El ID [Various Artists](https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of) y su imagen se retiraron de Down to Suffer y Jordi Wild DJ Set. Se rechaza en nuevas cargas. [Perfil de Down to Suffer](https://open.spotify.com/artist/6B6vcNzJuQKR1BeyYtNrY8) contrastado con [formación y procedencia](https://www.musicmetricsvault.com/artists/down-to-suffer/6B6vcNzJuQKR1BeyYtNrY8). Se conserva la bio acreditada del 25/12 también en el Excel. Sin atribuir Spotify al DJ set.

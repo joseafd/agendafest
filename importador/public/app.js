@@ -485,6 +485,7 @@ if (catalogForm) {
       renderDashboard(edition, intakeReview, spotifyPhotoReview, identities, quality, place);
       if (edition.intakeScheduleIssue) status.textContent += ' ' + edition.intakeScheduleIssue;
       renderIntakeReview(intakeReview);
+      renderImportReport(intakeFields,preview.report);
       if (quality?.unavailable) appendText(intakeFields, 'Calidad de fichas: revisión no disponible. No se acredita la información.');
       else if (quality) {
         const c = quality.counts;
@@ -637,7 +638,7 @@ if (catalogForm) {
           const propose=(candidate,requireLoad)=>{preview.replaceChildren();const image=document.createElement('img');image.src=candidate.thumbnailUrl||candidate.imageUrl;image.alt='Foto propuesta de '+result.name;image.referrerPolicy='no-referrer';const label=document.createElement('p');label.textContent=candidate.name||result.name;
             const accept=actionButton('Usar esta foto',()=>{if(!manualAllowed||accept.disabled)return;selection={...candidate,kind:'chosen',manual:true};rejected=false;manualHolder?.remove();manualHolder=document.createElement('div');manualHolder.className='studio-photo';const selected=document.createElement('img');selected.src=candidate.imageUrl;selected.alt='Foto elegida de '+result.name;selected.referrerPolicy='no-referrer';selected.addEventListener('error',()=>{if(selection?.manual&&selection.imageUrl===candidate.imageUrl){selection=undefined;rejected=true;refreshPhoto();filterPhotoRows();}},{once:true});manualHolder.append(selected);photos.append(manualHolder);resolver.hidden=true;refreshPhoto();filterPhotoRows();});
             accept.disabled=requireLoad; image.addEventListener('load',()=>{accept.disabled=false;},{once:true});image.addEventListener('error',()=>{accept.disabled=true;resolverStatus.textContent='La imagen no es accesible. Comprueba el enlace.';},{once:true});preview.append(image,label);if(candidate.spotifyUrl)preview.append(makeLink(candidate.spotifyUrl,'Ver perfil Spotify'));preview.append(accept);};
-          const lookup=actionButton('Consultar perfil Spotify',async()=>{const sequence=++manualSequence;preview.replaceChildren();lookup.disabled=true;resolverStatus.textContent='Consultando perfil…';try{const response=await fetch('/api/catalog/spotify-artist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:spotifyInput.value.trim()})});const data=await response.json();if(sequence!==manualSequence)return;if(!response.ok)throw new Error(data.error||'No se pudo consultar Spotify.');if(protectedArtistId){const prior=await fetch('/api/artists/'+encodeURIComponent(protectedArtistId));const record=await prior.json();if(sequence!==manualSequence)return;const expected=record.artist?.verifiedSpotify?'https://open.spotify.com/artist/'+record.artist.verifiedSpotify:record.artist?.fields?.spotifyUrl;if(!prior.ok||record.artist?.id!==protectedArtistId||!validSpotify(expected)||expected!==data.spotifyUrl)throw new Error('El perfil no coincide con el Spotify acreditado de esta ficha. Puedes aportar una foto directa.');}if(!data.imageUrl){resolverStatus.textContent='Perfil localizado, pero no tiene foto. Puedes aportar una foto directa.';return;}if((photoOwners.get(data.spotifyUrl)??0)>1||((photoOwners.get(data.spotifyUrl)??0)>0&&!links.some(c=>c.spotifyUrl===data.spotifyUrl))||[...photoDecisions].some(([other,c])=>other!==key&&c.spotifyUrl===data.spotifyUrl)){resolverStatus.textContent='Ese perfil ya aparece en otra banda del cartel.';return;}resolverStatus.textContent='Comprueba que se trata de la banda correcta.';propose(data,false);}catch(error){if(sequence===manualSequence)resolverStatus.textContent=error.message;}finally{lookup.disabled=false;}});
+          const lookup=actionButton('Consultar perfil Spotify',async()=>{const sequence=++manualSequence;preview.replaceChildren();lookup.disabled=true;resolverStatus.textContent='Consultando perfil…';try{const response=await fetch('/api/catalog/spotify-artist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:spotifyInput.value.trim(),reviewId:review.reviewId,name:result.name,source:result.url})});const data=await response.json();if(sequence!==manualSequence)return;if(!response.ok)throw new Error(data.error||'No se pudo consultar Spotify.');if(protectedArtistId){const prior=await fetch('/api/artists/'+encodeURIComponent(protectedArtistId));const record=await prior.json();if(sequence!==manualSequence)return;const expected=record.artist?.verifiedSpotify?'https://open.spotify.com/artist/'+record.artist.verifiedSpotify:record.artist?.fields?.spotifyUrl;if(!prior.ok||record.artist?.id!==protectedArtistId||!validSpotify(expected)||expected!==data.spotifyUrl)throw new Error('El perfil no coincide con el Spotify acreditado de esta ficha. Puedes aportar una foto directa.');}if(!data.imageUrl){resolverStatus.textContent='Perfil localizado, pero no tiene foto. Puedes aportar una foto directa.';return;}if((photoOwners.get(data.spotifyUrl)??0)>1||((photoOwners.get(data.spotifyUrl)??0)>0&&!links.some(c=>c.spotifyUrl===data.spotifyUrl))||[...photoDecisions].some(([other,c])=>other!==key&&c.spotifyUrl===data.spotifyUrl)){resolverStatus.textContent='Ese perfil ya aparece en otra banda del cartel.';return;}resolverStatus.textContent=data.check?evidenceLabel(data.check):'Comprueba que se trata de la banda correcta.';if(data.check?.conflict)return;propose(data,false);}catch(error){if(sequence===manualSequence)resolverStatus.textContent=error.message;}finally{lookup.disabled=false;}});
           const manual=actionButton('Previsualizar foto directa',()=>{manualSequence++;preview.replaceChildren();const url=officialLink(imageInput.value.trim());if(!url){resolverStatus.textContent='Introduce una URL HTTPS válida de la foto.';return;}resolverStatus.textContent='Comprueba que la imagen corresponde a la banda.';propose({name:result.name,imageUrl:url,thumbnailUrl:url},true);});
           resolver.append(spotifyInput,lookup,imageInput,manual,resolverStatus,preview);body.append(resolver);
           const resolve=actionButton(protectedArtistId?'Sustituir foto protegida':'Aportar foto o perfil Spotify',()=>{resolver.hidden=false;spotifyInput.focus();});body.append(resolve);
@@ -678,10 +679,12 @@ if (catalogForm) {
             if (!validSpotify(candidate.spotifyUrl)) continue;
             const link = makeLink(candidate.spotifyUrl, ''), caption = document.createElement('span');
             caption.className = 'studio-photo-link'; caption.textContent = result.spotifyUrl ? `Ver en Spotify${result.genres?.length ? ' · ' + result.genres.join(', ') : ''}` : `${candidate.name} · Spotify${candidate.nameVariant ? ' · Variante del nombre' : ''}${candidate.existingVerifiedArtistId ? ' · ID previo' : ''}${candidate.genres?.length ? ' · ' + candidate.genres.join(', ') : ''}`;
+            const check=candidate.check || result.check;
+            if (check) caption.textContent+=' · '+evidenceLabel(check);
             const src = spotifyImage(candidate.thumbnailUrl);
             if (!src && fallback && result.spotifyUrl) { link.append(caption); body.append(link); continue; }
             const holder = document.createElement('div'); holder.className = 'studio-photo-option'; holder.append(link);
-            const eligible = !!src && !blocked && (result.status === 'spotify' || (photoOwners.get(candidate.spotifyUrl) === 1 && candidate.hasPhoto));
+            const eligible = !!src && !candidate.check?.conflict && !blocked && (result.status === 'spotify' || (photoOwners.get(candidate.spotifyUrl) === 1 && candidate.hasPhoto));
             const option = { holder, candidate, eligible }; options.push(option);
             if (src) {
               const image = document.createElement('img'); image.alt = `Foto de ${result.name} en Spotify`;
@@ -705,7 +708,7 @@ if (catalogForm) {
             }
           }
           if (!photos.children.length) photos.append(placeholder('Sin fotografía disponible'));
-          if (options.length === 1 && options[0].eligible && (result.status === 'spotify' || result.searchState === 'candidate-photo')) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
+          if (options.length === 1 && options[0].eligible && (result.status === 'spotify' || (result.searchState === 'candidate-photo' && options[0].candidate.check?.accepted))) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
           refreshPhoto();
           item.append(photos, body);
           photoResults.append(item);
@@ -1173,6 +1176,7 @@ function renderExcelComparison(preview) {
   const checkbox = document.getElementById('comparisonReviewed');
   content.innerHTML = '';
   const quality = preview?.quality ?? [];
+  renderImportReport(content,preview?.report);
   const errors = quality.filter(row => row.issues.some(issue => issue.severity === 'error'));
   currentPreviewHash = errors.length ? '' : preview?.previewHash || '';
   checkbox.checked = false;
@@ -1670,6 +1674,7 @@ function showAdvance(result, resources) {
   advanceStatus.textContent = (result.pending?.length ? 'Pendiente de ' + result.pending.join(', ') :
     'Programa completo. Revisa la comparación antes de confirmar.') + ' ' + (result.sources || []).join(' · ');
   renderReviewTable(result,resources);
+  if (result.report) renderImportReport(document.getElementById('comparisonContent'),result.report);
   drawProposals();
 }
 function drawProposals() {
@@ -1783,3 +1788,36 @@ if (advanceList) {
     finally { button.disabled = false; }
   };
 }
+function evidenceLabel(check) {
+  return [check.status,'Nombre '+check.name,'País '+check.country,'Género '+check.genre,'Discografía '+check.discography].join(' · ');
+}
+
+function renderImportReport(parent, audit) {
+  if (!audit) return;
+  const details=document.createElement('details'), summary=document.createElement('summary');
+  summary.textContent='Informe de importación · '+audit.total+' actuaciones · '+audit.changes.length+' cambios · '+audit.duplicates.length+' posibles duplicados · '+audit.errors.length+' errores · '+audit.exceptions.length+' avisos y pendientes';
+  details.append(summary);
+  const fields={country:'País',genre:'Género',description:'Descripción',bio:'Biografía',artistName:'Banda',imageUrl:'Foto',spotifyUrl:'Spotify'};
+  for (const [title,items] of [['Errores',audit.errors],['Posibles duplicados',audit.duplicates],['Transformaciones',audit.changes],['Contraste de Spotify',audit.checks],['Avisos y pendientes',audit.exceptions]]) {
+    if (!items.length) continue;
+    const group=document.createElement('details'), heading=document.createElement('summary'), list=document.createElement('ul');
+    heading.textContent=title+' ('+items.length+')';
+    for (const item of items) {
+      const li=document.createElement('li');
+      const detail=item.status ? evidenceLabel(item) : item.before!==undefined ? item.before+' → '+(item.after || 'retirado') : item.message;
+      li.textContent=[item.row && 'Fila '+item.row,item.name && !item.status ? item.name : item.artist,fields[item.field] || item.field,item.other && item.other+(item.first?' (fila '+item.first+')':''),item.profile,item.spotifyUrl,detail].filter(Boolean).join(' · ');
+      list.append(li);
+    }
+    group.append(heading,list); details.append(group);
+  }
+  const download=document.createElement('button');
+  download.type='button'; download.textContent='Descargar informe JSON';
+  download.addEventListener('click',()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(audit,null,2)],{type:'application/json'}));
+    link.download='AgendaFest-informe.json'; link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  });
+  details.append(download); parent.append(details);
+}
+

@@ -240,7 +240,18 @@ async function findSpotifyArtistCandidates(name, { request = fetch, token = getS
   return Array.isArray(body.artists?.items) ? body.artists.items : [];
 }
 
+async function artistAlbums(id, { request = fetch, token = getSpotifyAccessToken } = {}) {
+  if (!/^[A-Za-z0-9]{22}$/.test(id)) return [];
+  const response = await request('https://api.spotify.com/v1/artists/' + id + '/albums?include_groups=album&limit=10', {
+    headers: { Authorization: 'Bearer ' + await token() }, redirect: 'error', signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw Object.assign(Error('Spotify'), {status:response.status});
+  const body = await response.json();
+  return (body.items || []).filter(album => album.artists?.some(a => a.id === id)).map(album => album.name);
+}
+
 module.exports = {
+  artistAlbums,
   searchSpotifyArtist,
   searchSpotifyArtistDetailed,
   getSpotifyArtistById,

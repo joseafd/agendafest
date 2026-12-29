@@ -195,7 +195,7 @@ async function waitForMusicBrainz() {
   lastMusicBrainzRequestAt = Date.now();
 }
 
-async function fetchMusicBrainzMetadata(spotifyId, client = requestJson) {
+async function fetchMusicBrainzMetadata(spotifyId, client = requestJson, identityOnly = false) {
   if (!/^[A-Za-z0-9]{22}$/.test(spotifyId)) return {};
   await waitForMusicBrainz();
   const spotifyUrl = `https://open.spotify.com/artist/${spotifyId}`;
@@ -203,6 +203,11 @@ async function fetchMusicBrainzMetadata(spotifyId, client = requestJson) {
     hostname: 'musicbrainz.org',
     requestPath: `/ws/2/url?resource=${encodeURIComponent(spotifyUrl)}&inc=artist-rels&fmt=json`
   });
+  if (identityOnly) {
+    const artists = (urlLookup?.relations || []).map(r => r.artist).filter(a => a?.id);
+    if (new Set(artists.map(a => a.id)).size !== 1) return {};
+    return {country:artists[0].country, name:artists[0].name};
+  }
   const artistId = extractMusicBrainzArtistId(urlLookup);
   if (!artistId) return {};
   await waitForMusicBrainz();
@@ -274,7 +279,7 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   const freshKeys = new Set();
   for (const artist of artists) {
     const cached = cache[cacheKey(artist)];
-    if (isFresh(cached)) {
+    if (isFresh(cached) && (artist.spotifyId || !options.requireIdentity)) {
       freshKeys.add(cacheKey(artist));
       applyMetadata(artist, cached);
     }
@@ -347,7 +352,11 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   logger(`Fuentes abiertas completaron RRSS para ${socialCount}/${artists.length} y vídeo para ${videoCount}/${artists.length}.`);
 
   const byKey = new Map(artists.map(artist => [cacheKey(artist), artist]));
-  return lineup.map(item => ({ ...item, ...(byKey.get(cacheKey(item)) || {}) }));
+  return lineup.map(item => {
+    const other=byKey.get(cacheKey(item));
+    if (other && other!==item && item.spotifyId) applyMetadata(item,other);
+    return item;
+  });
 }
 
 module.exports = {
