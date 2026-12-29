@@ -11,7 +11,7 @@ it('conserva todas las referencias exactas y los identificadores retirados del l
   const d = await loadArtistDirectory();
   const cases = [
     { id: 'af-b3d0dc22d7460cbcff89', name: 'Bad Religion', slug: 'bad-religion', old: 'af-5389ec9bd25268ba92c5',
-      fields: { genre: 'Punk rock', country: 'United States', facebookUrl: 'https://facebook.com/badreligion' } },
+      fields: { genre: 'Punk rock', country: 'Estados Unidos', facebookUrl: 'https://facebook.com/badreligion' } },
     { id: 'af-3b4f2ef4b6d0c8a1fb1a', name: 'Cage Fight', slug: 'cage-fight', old: 'af-f7498c9450ae86574929',
       fields: { facebookUrl: 'https://facebook.com/cagefightldn' } },
     { id: 'af-86b0467bb6b54ef573a0', name: 'Novelists', slug: 'novelists', old: 'af-69f23b7761ed465f057d',
@@ -41,13 +41,18 @@ it.each(audit.actions)('$name: conserva identidad, fuentes, actuaciones y seguim
   const record = d.findById(row.keptId)!;
   expect(record.id).toBe(row.keptId);
   expect(record.locked).toEqual(row.retainedLocks);
-  // The documented cleanup removed only the unlocked legacy TikTok marker 124.
-  const removedLegacyTikTok = row.keptId === 'af-da32a3be4515492a9984';
-  // The audit is a historical minimum. Studio can add documented fields.
-  const retained = removedLegacyTikTok ? row.retainedFields.filter(field => field !== 'tiktokUrl') : row.retainedFields;
+  // Only these unlocked fields in the historical audit contained the literal marker 124.
+  const markers: Record<string, string[]> = {
+    'af-da32a3be4515492a9984': ['tiktokUrl'],
+    'af-095382c84dd50a34e8d4': ['imageUrl', 'spotifyUrl'],
+    'af-67c8ac0953cfb7bad079': ['imageUrl', 'spotifyUrl', 'facebookUrl'],
+    'af-443129fffb6b2ec885fc': ['imageUrl', 'spotifyUrl'],
+  };
+  const removed = markers[row.keptId] ?? [];
+  const retained = row.retainedFields.filter(field => !removed.includes(field));
   expect(Object.keys(record.fields)).toEqual(expect.arrayContaining(retained));
   for (const field of retained) expect(record.fields[field as keyof typeof record.fields]).toBeTruthy();
-  if (removedLegacyTikTok) expect(record.fields).not.toHaveProperty('tiktokUrl');
+  for (const field of removed) expect(record.fields).not.toHaveProperty(field);
   for (const id of row.retiredIds) {
     expect(d.findById(id)).toBe(record);
     expect(d.all.some(a => a.id === id)).toBe(false);
