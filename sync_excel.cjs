@@ -326,6 +326,7 @@ edicionData.forEach(edRow => {
     };
     
     actsByDay[dateStr].push({
+      ...(act['Estado'] === 'Descartada' ? { discarded: true } : {}),
       band: artistInfo.name,
       stage,
       start,
@@ -342,8 +343,9 @@ edicionData.forEach(edRow => {
     });
 
     let doors = "15:00"; // fallback
-    if (dayActs.length > 0) {
-      const firstActStart = dayActs[0].start;
+    const first = dayActs.find(act => !act.discarded);
+    if (first) {
+      const firstActStart = first.start;
       const [h, m] = firstActStart.split(':').map(Number);
       let doorsH = h;
       let doorsM = m - 30;
@@ -508,7 +510,9 @@ Object.keys(rawAgendaFestData).forEach((edicionId) => {
     days: edition.days.map((day: any) => {
       return {
         ...day,
-        acts: day.acts.map((act: any, index: number) => {
+        // Keep the original index in saved IDs when an erroneous row is withdrawn.
+        acts: day.acts.flatMap((act: any, index: number) => {
+          if (act.discarded) return [];
           const startMin = timeToMinutes(act.start, startHour);
           const endMin = timeToMinutes(act.end, startHour);
           const duration = endMin - startMin;

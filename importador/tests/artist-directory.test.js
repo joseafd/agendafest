@@ -27,6 +27,17 @@ test('la carga por Spotify conserva dos estilos distintos y es idempotente', () 
   assert.equal(row.genre, 'Heavy metal, Post-rock');
   assert.deepEqual(normalizeSpanishArtistMetadata(row), row);
 });
+test('Various Artists no aporta identidad ni foto al importar una banda', () => {
+  const { incomingProfile, approvedRow, normalizeField } = require('../artist-metadata');
+  const spotifyId = '0LyfQWJT6nXafLPZqxe9Of';
+  const spotifyUrl = 'https://open.spotify.com/intl-es/artist/' + spotifyId + '?si=test';
+  assert.throws(() => approvedRow({spotifyId}), /Various Artists/);
+  assert.throws(() => normalizeField('spotifyUrl', spotifyUrl), /Various Artists/);
+  const imageUrl = 'https://i.scdn.co/image/test';
+  assert.deepEqual(incomingProfile({spotifyUrl, imageUrl, country:'FRANCE'}), {country:'Francia'});
+  const other = 'https://example.org/photo';
+  assert.deepEqual(incomingProfile({spotifyId, imageUrl:other}), {imageUrl:other});
+});
 test('la carga conserva el nombre artístico, los parámetros de vídeo y la identidad de Spotify', () => {
   const { incomingProfile, approvedRow } = require('../artist-metadata');
   const id = '7lAi1Cv19DsukgGjbZQxFg';

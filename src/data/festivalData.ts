@@ -1430,12 +1430,11 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "DOWN TO SUFFER",
               "title": "",
-              "description": "Poison – Box Set (Collector's Edition) lanzado en el 20 de enero de 2009, es una compilación de la banda de Hard rock, Poison. Contiene 3 discos con las canciones más exitosas de la banda.",
+              "description": "Banda cántabra de metalcore y deathcore surgida en 2023. En 2026 presentó el EP Eclipse.",
               "country": "España",
               "genre": "Metalcore",
               "youtubeUrl": "https://www.youtube.com/watch?v=7Uk_uG26VT4",
-              "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
-              "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a"
+              "spotifyUrl": "https://open.spotify.com/artist/6B6vcNzJuQKR1BeyYtNrY8"
             }
           },
           {
@@ -2676,9 +2675,7 @@ const rawAgendaFestData: any = {
               "description": "Jordi Wild DJ Set es el proyecto de música de baile y rock presentado por el conocido creador de contenido digital, podcaster y youtuber español Jordi Wild. Sus sesiones combinan el rock, metal y punk clásicos con mezclas de música electrónica de alta energía.",
               "country": "España",
               "genre": "Dj set",
-              "youtubeUrl": "https://www.youtube.com/watch?v=bV0FxNR0yhQ",
-              "spotifyUrl": "https://open.spotify.com/artist/0LyfQWJT6nXafLPZqxe9Of",
-              "imageUrl": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051746b134287e3095d2c84b7932a"
+              "youtubeUrl": "https://www.youtube.com/watch?v=bV0FxNR0yhQ"
             }
           },
           {
@@ -3675,7 +3672,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "HACKNEYED",
               "title": "",
-              "description": "Hackneyed es una banda alemana de death metal que llamó la atención desde muy joven por su asombrosa técnica y madurez musical. Fundados en 2007, sus miembros sorprendieron a la escena extrema por su habilidad para ejecutar composiciones complejas de death metal puro a una edad temprana. Con un sonido cargado de riffs pesados y una energía desbordante, han logrado mantenerse vigentes mediante lanzamientos que exploran la brutalidad y la precisión técnica. Su capacidad para ejecutar death metal de alta calidad los ha llevado a compartir escenario con las bandas más grandes del estilo en todo el continente.",
+              "description": "Hackneyed es una banda alemana de death metal formada en 2006 en Abtsgmünd. Tras su separación en 2016, los músicos volvieron a los escenarios en 2026 para celebrar los veinte años del grupo.",
               "country": "Alemania",
               "genre": "Death metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=vVnK2_3H5QY",
@@ -4049,7 +4046,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "NEVERMORE",
               "title": "",
-              "description": "Nevermore fue una banda estadounidense de metal progresivo técnico, liderada por la poderosa y distintiva voz de Warrel Dane. Su música destacaba por la fusión de riffs intrincados y agresivos con melodías melancólicas y letras profundas. A lo largo de su carrera, se convirtieron en un referente absoluto del género, creando discos que desafiaban las estructuras convencionales y mostraban una maestría instrumental técnica excepcional. Aunque el grupo se disolvió, su legado perdura como una de las propuestas más originales y emocionalmente intensas que ha dado el metal, influyendo profundamente en el desarrollo del metal progresivo contemporáneo.",
+              "description": "Nevermore es una banda estadounidense de metal progresivo. Tras la etapa con Warrel Dane al frente, el grupo regresó a los escenarios en 2026 y anunció una gira para 2027.",
               "country": "Estados Unidos",
               "genre": "Metal progresivo",
               "youtubeUrl": "https://www.youtube.com/watch?v=hZsgcolHOcc",
@@ -4634,7 +4631,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "CONSERVATIVE MILITARY IMAGE",
               "title": "",
-              "description": "Conservative Military Image es una banda que ha generado gran interés en la escena hardcore y Oi! por su enfoque particular y su estética distintiva. Con un sonido que rinde homenaje a las raíces del Oi! clásico pero con una actitud moderna y una ejecución precisa, el grupo ha logrado destacar rápidamente. Sus letras son directas, provocativas y con una carga identitaria fuerte que ha conectado con diversos públicos underground. A pesar de las controversias que rodean su estética, su propuesta musical es sólida y se ha convertido en un nombre recurrente en eventos de hardcore y escenas vinculadas al…",
+              "description": "Conservative Military Image es una banda estadounidense de hardcore y Oi! vinculada a Chicago y Boston. Entre sus grabaciones figuran No Squares in Our Circle y «Americans in Dark Glasses».",
               "country": "Estados Unidos",
               "genre": "Oi!, Hardcore",
               "youtubeUrl": "https://www.youtube.com/channel/UC-K-7Lp7E78-q7L-LzWqVjg",
@@ -4670,7 +4667,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "MONOLORD",
               "title": "",
-              "description": "Monolord es un trío sueco que ha redefinido el sonido del stoner doom con composiciones que se caracterizan por una pesadez asfixiante y un uso maestro del fuzz. Sus álbumes como Empress Rising son pilares del género contemporáneo. Con un sonido que se siente como un muro de sonido constante, logran crear atmósferas hipnóticas que atrapan al oyente. Su éxito radica en la simplicidad de sus estructuras, elevadas a una potencia épica. Se han convertido en favoritos de la escena internacional gracias a una propuesta que es a la vez catártica, masiva y profundamente inmersiva para los amantes del metal…",
+              "description": "Monolord es un grupo sueco de doom metal de Gotemburgo. El sonido de la banda combina los riffs lentos y graves del doom con la distorsión del stoner, el sludge y el rock psicodélico.",
               "country": "Suecia",
               "genre": "Stoner doom",
               "youtubeUrl": "https://www.youtube.com/watch?v=N-dfIpmX-xo",
@@ -5188,14 +5185,9 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "SVENTEVITH",
               "title": "",
-              "description": "Sventevith es una banda rumana de black metal que se sumerge en las profundidades de la oscuridad y la mitología oscura. Su estilo se mantiene fiel a la esencia cruda y atmosférica del black metal tradicional, incorporando elementos folclóricos que evocan el misticismo del pasado. La agrupación se enfoca en crear una experiencia ritualística, donde tanto la instrumentación como la voz juegan un papel vital para construir una atmósfera opresiva y envolvente. Aunque operan desde la escena underground, su compromiso con el género los ha convertido en un nombre respetado por quienes buscan los sonidos más auténticos y sombríos de…",
-              "country": "Rumanía",
-              "genre": "Black metal",
-              "youtubeUrl": "https://www.youtube.com/watch?v=s9f9g7e8u8i",
-              "spotifyUrl": "https://open.spotify.com/artist/5TQaBSTOSypp7S4jfSnN3F",
-              "instagramUrl": "https://www.instagram.com/sventevith_band/",
-              "facebookUrl": "https://www.facebook.com/Sventevith-100650942547167/",
-              "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb96c808dccf385766304f0400"
+              "description": "Sventevith es el nombre de la colaboración de Nergal, vocalista de la banda polaca Behemoth, con los islandeses Misþyrming. En Rockstadt Extreme Fest 2026 interpretaron el álbum de debut de Behemoth, Sventevith (Storming Near the Baltic), publicado en 1995.",
+              "country": "Polonia / Islandia",
+              "genre": "Black metal"
             }
           }
         ]
@@ -5570,9 +5562,7 @@ const rawAgendaFestData: any = {
               "description": "Pedrá es una banda reconocida por realizar uno de los tributos más fieles y respetados a la trayectoria de Extremoduro. Con una puesta en escena cuidada y una calidad técnica notable, logran recrear la atmósfera y la intensidad de los directos de la legendaria banda de Robe Iniesta. Su labor ha sido muy bien valorada por los seguidores del rock estatal, convirtiéndose en una opción habitual en los carteles de festivales para celebrar la música que marcó a varias generaciones. Su compromiso es ofrecer un homenaje honesto y potente a una de las bandas más importantes del rock español.",
               "country": "España",
               "genre": "Rock",
-              "spotifyUrl": "https://open.spotify.com/artist/3bgsNtcf5d5h9jbQbohfBK",
-              "facebookUrl": "https://www.facebook.com/pedratributo/",
-              "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb12434039f9760438626cf90b"
+              "facebookUrl": "https://www.facebook.com/pedratributo/"
             }
           }
         ]
@@ -5763,9 +5753,7 @@ const rawAgendaFestData: any = {
               "country": "España",
               "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/watch?v=wl5Y6Kt68vo",
-              "spotifyUrl": "https://open.spotify.com/artist/3vHlZN6pTa2zOl2eVxiEdJ",
-              "facebookUrl": "https://www.facebook.com/EvaristoParamosOficial/",
-              "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb57349372c44b7991f382f237"
+              "facebookUrl": "https://www.facebook.com/EvaristoParamosOficial/"
             }
           },
           {
@@ -5934,7 +5922,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "KAMIKAZES",
               "title": "",
-              "description": "Kamikazes es una banda de rock madrileña que ha irrumpido con fuerza en la escena nacional gracias a un estilo auténtico y directo. Su música se caracteriza por letras que reflejan vivencias urbanas, sentimientos y realidades cotidianas con una narrativa honesta. Con una instrumentación clásica de rock pero con una energía renovada, han logrado captar la atención de una audiencia joven y veterana por igual. Tras sus primeros trabajos y una constante presencia en directos, se han posicionado como una de las bandas emergentes más sólidas del rock español, destacando por su actitud sincera y su capacidad para crear himnos…",
+              "description": "Kamikazes es una banda de punk rock de Carabanchel, Madrid. En 2026 presentó Nuestro hogar, el disco que da nombre a su gira de 2026 y 2027.",
               "country": "España",
               "genre": "Rock",
               "youtubeUrl": "https://www.youtube.com/@kamikazesbanda",
@@ -6114,7 +6102,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "MAMÁ LADILLA",
               "title": "",
-              "description": "Mamá Ladilla es una banda de punk rock española formada en 1994, reconocida por su uso intensivo del humor absurdo, la ironía y juegos de palabras en sus letras. Su líder, Juan Abarca, es una figura central que ha dotado al grupo de un sello personal inconfundible. Musicalmente, se mueven en un punk rock rápido y bien ejecutado, a menudo con estructuras complejas que contrastan con la aparente simplicidad de su temática. A través de numerosas publicaciones, han forjado una carrera de culto, convirtiéndose en un referente necesario para entender la vertiente más gamberra y satírica del punk rock en…",
+              "description": "Mamá Ladilla nació en 1994 cuando Juan Abarca reunió a Llors Merino y Ferro para dar forma a sus canciones. El trío de punk rock grabó en directo su primera maqueta, Directamente a la basura, ese mismo año.",
               "country": "España",
               "genre": "Punk rock",
               "youtubeUrl": "https://www.youtube.com/@mamaladillaoficial",
@@ -6293,13 +6281,12 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "SIDDHARTA",
               "title": "",
-              "description": "Siddharta es una banda española de rock alternativo que ha logrado consolidarse en la escena musical independiente gracias a su sonido distintivo y composiciones melódicas profundas. A lo largo de su trayectoria, el grupo ha explorado diversas texturas sonoras, manteniendo siempre una esencia emocional que conecta con su audiencia. Con una propuesta honesta y una puesta en escena cuidada, la formación se ha ganado un lugar respetable en festivales y salas de conciertos, destacando por su capacidad para combinar fuerza instrumental con letras que exploran temas universales de la experiencia humana.",
+              "description": "Siddharta es una banda de rock melódico de Málaga formada en 2006. En 2026 regresó al recinto de Marenostrum Fuengirola para actuar en Sun & Thunder.",
               "country": "España",
               "genre": "Rock",
-              "spotifyUrl": "https://open.spotify.com/artist/2aqFBHOpM9uIgBpUsdq09x",
-              "instagramUrl": "https://www.instagram.com/iamsiddhartha/",
-              "facebookUrl": "https://www.facebook.com/siddharthamusica",
-              "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb3e02142de6da5cf8c30637be"
+              "spotifyUrl": "https://open.spotify.com/artist/3cKwcxoMODQSeM1rvqYEmB",
+              "instagramUrl": "https://www.instagram.com/siddhartaoficial/",
+              "facebookUrl": "https://www.facebook.com/people/Siddharta-Rock-Espa%C3%B1ol/61563100168662/"
             }
           },
           {
@@ -6310,12 +6297,11 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "DEBLER",
               "title": "",
-              "description": "Debler es una banda española de metal sinfónico formada en Madrid, reconocida por su estética teatral y composiciones épicas. Influenciados por el power metal y la narrativa conceptual, han lanzado varios álbumes que exploran historias fantásticas y existenciales. Su estilo se caracteriza por una potente base instrumental combinada con arreglos orquestales complejos, lo que les ha permitido destacar en el panorama del metal nacional. Con una base de seguidores fiel, la banda continúa evolucionando su sonido, manteniendo la intensidad y la grandilocuencia que los define en cada una de sus producciones discográficas y actuaciones.",
+              "description": "Débler es el nombre con el que se anunció en Sun & Thunder 2026 a Débler Eternia. La formación madrileña de metal sinfónico adoptó este último nombre a finales de 2021, con Rubén Kelsen y Nelson Valenzuela al frente.",
               "country": "España",
               "genre": "Metal sinfónico",
               "youtubeUrl": "https://www.youtube.com/watch?v=fxVXFpppDiA",
-              "spotifyUrl": "https://open.spotify.com/artist/0q62AwUaXIWWFrQEP7LzLF",
-              "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb421d0efec82d028f448345f9"
+              "spotifyUrl": "https://open.spotify.com/artist/0jZBqCceX0I9JTo0ZQJfL3"
             }
           },
           {
@@ -6344,9 +6330,9 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "TEMPEST SAINT",
               "title": "",
-              "description": "Tempest Saint es una banda española que se integra en la escena del metal con un enfoque técnico y una producción sonora actual. La banda se caracteriza por la búsqueda de un sonido equilibrado donde se fusionan pasajes melódicos con secciones rítmicas de gran peso. A través de su trabajo discográfico, exploran diversas texturas dentro del metal contemporáneo, manteniendo una estética cuidada y profesional. Aunque es un proyecto que sigue expandiendo su presencia, han logrado atraer el interés de los seguidores del metal nacional gracias a la calidad de sus composiciones y su determinación por consolidar una identidad musical propia…",
-              "country": "España",
-              "genre": "Metal",
+              "description": "Tempest Saint es una banda de heavy metal afincada en Londres. Se formó en 2023 y publicó su primer disco, Hyperbolized, en mayo de 2025. En agosto de 2026 actuó en Sun & Thunder, en Fuengirola.",
+              "country": "Reino Unido",
+              "genre": "Heavy metal",
               "youtubeUrl": "https://www.youtube.com/watch?v=sngfX7cgjYU",
               "spotifyUrl": "https://open.spotify.com/artist/4vUj1PovpeszkhUUOY05MQ",
               "instagramUrl": "https://www.instagram.com/tempestsaint/",
@@ -6551,6 +6537,7 @@ const rawAgendaFestData: any = {
             }
           },
           {
+            "discarded": true,
             "band": "DEBLER SIDDHARTA",
             "stage": "Sun Stage",
             "start": "00:00",
@@ -6558,14 +6545,7 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "DEBLER SIDDHARTA",
               "title": "",
-              "description": "Debler Siddharta es una banda española de metal sinfónico que destaca por su capacidad para crear atmósferas épicas y melódicas. Con una trayectoria marcada por la constante evolución, el grupo ha logrado fusionar la grandiosidad de los arreglos orquestales con una base de metal moderno, logrando un sonido distintivo en la escena nacional. Sus letras y composiciones suelen estar influenciadas por conceptos fantásticos y emocionales, lo que los convierte en una propuesta atractiva para los seguidores del metal melódico. Con cada nuevo lanzamiento, la banda reafirma su compromiso con la calidad sonora y una puesta en escena cuidada.",
-              "country": "España",
-              "genre": "Metal sinfónico",
-              "youtubeUrl": "https://www.youtube.com/channel/UC1Y2U1c1ZzG1Q6k2Y1o_5kA",
-              "spotifyUrl": "https://open.spotify.com/artist/0q62AwUaXIWWFrQEP7LzLF",
-              "instagramUrl": "https://www.instagram.com/deblerofficial/",
-              "facebookUrl": "https://www.facebook.com/DeblerOfficial",
-              "imageUrl": "https://deblermusic.com/wp-content/uploads/2021/01/debler-logo.png"
+              "description": ""
             }
           },
           {
@@ -6594,9 +6574,9 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "SOVENGAR",
               "title": "",
-              "description": "Sovengar es una banda española de folk metal, formada en Murcia, que se inspira profundamente en la mitología nórdica y las leyendas vikingas. Su propuesta musical combina el heavy metal con elementos del folclore y melodías épicas, transportando a su audiencia a campos de batalla épicos. Destacan por su estética, que incluye vestimentas tradicionales y una puesta en escena temática que refuerza su narrativa histórica. Son conocidos por su compromiso con el género, ofreciendo actuaciones en vivo llenas de fuerza que los han consolidado como un grupo referente en el folk metal nacional, manteniendo vivo el espíritu de la épica.",
+              "description": "Sovengar es una banda española de viking metal fundada en 2013. En 2023 publicó Drinks and Dragons, álbum al que pertenecen «Return to Battle» y «Drakkar’s Party».",
               "country": "España",
-              "genre": "Folk metal",
+              "genre": "Viking metal",
               "youtubeUrl": "https://www.youtube.com/channel/UC9kL-x4T1m7D6a8v8y9x4zQ",
               "spotifyUrl": "https://open.spotify.com/artist/4oNNjwTRGvOmrGCkS9N94L",
               "instagramUrl": "https://www.instagram.com/sovengar_official/",
@@ -6641,9 +6621,9 @@ const rawAgendaFestData: any = {
             "bio": {
               "name": "SOVENGAR",
               "title": "",
-              "description": "Sovengar es una banda española de folk metal, formada en Murcia, que se inspira profundamente en la mitología nórdica y las leyendas vikingas. Su propuesta musical combina el heavy metal con elementos del folclore y melodías épicas, transportando a su audiencia a campos de batalla épicos. Destacan por su estética, que incluye vestimentas tradicionales y una puesta en escena temática que refuerza su narrativa histórica. Son conocidos por su compromiso con el género, ofreciendo actuaciones en vivo llenas de fuerza que los han consolidado como un grupo referente en el folk metal nacional, manteniendo vivo el espíritu de la épica.",
+              "description": "Sovengar es una banda española de viking metal fundada en 2013. En 2023 publicó Drinks and Dragons, álbum al que pertenecen «Return to Battle» y «Drakkar’s Party».",
               "country": "España",
-              "genre": "Folk metal",
+              "genre": "Viking metal",
               "youtubeUrl": "https://www.youtube.com/channel/UC9kL-x4T1m7D6a8v8y9x4zQ",
               "spotifyUrl": "https://open.spotify.com/artist/4oNNjwTRGvOmrGCkS9N94L",
               "instagramUrl": "https://www.instagram.com/sovengar_official/",
@@ -7588,7 +7568,9 @@ Object.keys(rawAgendaFestData).forEach((edicionId) => {
     days: edition.days.map((day: any) => {
       return {
         ...day,
-        acts: day.acts.map((act: any, index: number) => {
+        // Keep the original index in saved IDs when an erroneous row is withdrawn.
+        acts: day.acts.flatMap((act: any, index: number) => {
+          if (act.discarded) return [];
           const startMin = timeToMinutes(act.start, startHour);
           const endMin = timeToMinutes(act.end, startHour);
           const duration = endMin - startMin;
