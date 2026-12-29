@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Segunda revisión de imágenes · 29 de diciembre de 2026
+
+En develop, [fuentes, decisiones y pendientes por identidad](FOTOS_SEGUNDA_REVISION_20261229.json). Se añadieron 62 referencias y se sustituyeron cuatro de las seis discrepantes. Se verificaron visualmente las imágenes y se simuló su recorte central 4:3. Son 760 fichas con referencia de imagen, una ausencia protegida y cinco pendientes (DEBLER SIDDHARTA, DJ Tralla, SESIÓN DJ, Svarttjern y Sventevith). Sin imágenes compartidas en el inventario. Revisar la naturaleza de los anuncios y evitar atribuirles intérpretes por suposición. Revisar también el año de origen de Siddharta por separado.
+
+Se conserva el retrato de Ensiferum y la misma toma de Limp Bizkit en dos URL. La API de Spotify siguió inaccesible por DNS. Quedan 220 referencias de Spotify sin verificación de identidad en el directorio, con cobertura parcial de la consulta guardada. No se han certificado licencias de reproducción ni la vigencia de las formaciones históricas. Solo se modificó imageUrl. Pasaron 52 pruebas de interfaz, incluidas las alternativas de Leprous y Keepers, la compilación y cinco pruebas de empaquetado. Preparar la promoción conjunta mediante PR y esperar autorización antes de fusionar.
+
 ### Recuperación de fotos y controles de entrada · 29 de diciembre de 2026
 
 En develop, [revisión por ID con fuentes y pendientes](REVISION_FOTOS_20261229.json). Se añadieron 200 imágenes (163 Hellfest, 22 Roadburn, 10 Spotify con referencia de Wacken y 5 Bandcamp) y se sustituyeron las cinco imágenes gráficas. El inventario pasa de 498 a 698 fichas con referencia, 67 pendientes y una ausencia protegida. Sin URL compartidas ni portadas identificadas por el prefijo de Spotify. Solo cambió imageUrl, sin copiar imágenes, modificar Excel ni acreditar identidades. La foto promocional de Masters of Ceremony es de 2019.

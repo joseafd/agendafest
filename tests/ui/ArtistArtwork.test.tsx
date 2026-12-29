@@ -24,17 +24,25 @@ it('intenta fotos distintas antes del logotipo oficial y termina en el rayo sin 
   expect(image().getAttribute('src')).toBe('./icon.svg');
 });
 
-it('usa el logo oficial de Leprous sin foto y el rayo en una ficha sin material identificado', async () => {
+it('muestra las fotos del directorio y recupera el logo de Leprous o el rayo de Keepers si fallan', async () => {
   render(<AnnouncedBandList festival="Resurrection Fest 2027" language="es"
     artists={['LEPROUS', 'KEEPERS'].map(name => ({ name, source: { type: 'announcement', url: resu.source } }))} />);
   fireEvent.click(screen.getByRole('button', { name: 'LEPROUS' }));
   const leprous = within(screen.getByRole('dialog', { name: 'LEPROUS' }));
   const figure = await leprous.findByRole('figure');
+  const photo = figure.querySelector('img')!;
+  expect(photo.getAttribute('data-artwork-kind')).toBe('photo');
+  expect(photo.getAttribute('src')).toContain('fkpscorpio.de/');
+  fireEvent.error(photo);
   expect(figure.querySelector('img')?.getAttribute('data-artwork-kind')).toBe('logo');
   expect(figure.querySelector('img')?.getAttribute('src')).toContain('leprous.net');
   fireEvent.click(leprous.getByRole('button', { name: 'Volver al cartel' }));
   fireEvent.click(screen.getByRole('button', { name: 'KEEPERS' }));
   const keepers = within(screen.getByRole('dialog', { name: 'KEEPERS' }));
+  const keepersPhoto = (await keepers.findByRole('figure')).querySelector('img')!;
+  expect(keepersPhoto.getAttribute('data-artwork-kind')).toBe('photo');
+  expect(keepersPhoto.getAttribute('src')).toContain('lavozdegalicia.es/');
+  fireEvent.error(keepersPhoto);
   expect((await keepers.findByRole('figure')).querySelector('img')?.getAttribute('src')).toBe('./icon.svg');
 });
 
