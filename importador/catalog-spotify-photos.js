@@ -1,7 +1,7 @@
 // Spotify proposals remain separate from the published catalog; a name alone
 // never establishes identity. An official website account can corroborate it.
 const { getSpotifyArtistById } = require('./spotify');
-const identity = import('../src/data/artistIdentity.mjs');
+const identity = require('../src/data/artistIdentity.mjs');
 
 // Search equivalence only: never use this key to merge directory identities.
 const spotifySearchKey = name => String(name ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[\s'’‘‐‑–-]+/g, '');
