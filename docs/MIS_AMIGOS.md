@@ -85,9 +85,9 @@ flowchart LR
    - En **Recinto** *(Nivel 5)*: puntos de encuentro fijados para esa edición.
 3. **Dentro de la ficha de banda:**
    - Bloque ligero «Amigos que siguen a [Banda]» (respetando la **identidad verificada** de `artistProfiles.json`; si la aparición no está vinculada, solo cuenta amigos en esa misma aparición exacta, nunca por nombre).
-4. **Vista propia `Mis amigos`:**
-   - **Amigos:** lista A–Z con filtro, solicitudes pendientes y botón **Invitar (enlace / QR)**.
-   - **En común / Próximos planes:** resumen de qué amigos van a tus mismas ediciones y encuentros próximos.
+4. **Vista propia `Mis amigos`** con dos pestañas superiores. Al volver, recuperar la última utilizada (decisión 70).
+   - **Amigos:** lista A–Z con filtro, solicitudes pendientes y botón **Invitar (enlace / QR)**. Al abrir cada ficha se muestran los festivales que esa persona comparte.
+   - **Festivales:** ediciones con acceso al detalle de quién va y a quién le interesa. Al pulsar una persona se abre su ficha. Los encuentros y la comparación de agendas corresponden a su edición.
    - **Grupos** *(desde A3)*: cuadrillas para preparar cada festival.
    - **Ajustes de privacidad:** visibilidad global y por edición, interruptor de agenda compartida, lista de bloqueados y borrado de cuenta.
 

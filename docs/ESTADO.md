@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Mis amigos · Primera pantalla · 29 de diciembre de 2026
+
+Decisión 70. El prototipo independiente de Mis amigos incorpora las pestañas superiores Amigos y Festivales, recuerda la última seleccionada y permite navegar de una persona a una edición y viceversa. Pendiente revisar la siguiente pantalla antes de integrar la propuesta. La aplicación y los servicios de cuentas siguen sin cambios en este paso.
+
 ### Recuperación de fichas y propuesta A1–A3 · 29 de diciembre de 2026
 
 [Repetición sin servidor](PRUEBA_AGENDA_SIN_RED_20261229.md). Se aisló la carga de la ficha para conservar la navegación. Edge de escritorio a 390 píxeles recuperó Sylosis sin conexión y abrió Roadburn al reintentar tras reconectar. Pruebas dirigidas y compilación correctas. Pendiente validar en iPhone y Android físicos. Sin despliegue.

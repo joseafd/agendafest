@@ -215,6 +215,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 69. **Fotografías promocionales de bandas** — *29 de diciembre de 2026.* Para cubrir una foto pendiente, priorizar la imagen promocional que la banda facilita al festival para anunciar su participación, identificada en la ficha oficial de esa banda o en el material de prensa del festival. Si falta o no es utilizable, buscar la foto promocional en la web oficial de la banda, preferentemente en prensa o descargas. Este orden sustituye la prioridad de Spotify para fotos de la decisión 52. Conservar imágenes válidas y bloqueos. Registrar procedencia y respetar los créditos y condiciones de difusión aplicables. Evitar confundir un cartel colectivo, un logo o una foto de otra banda con el retrato promocional.
 
+70. **Acceso a Mis amigos por persona o festival** — *29 de diciembre de 2026.* Dos pestañas superiores, Amigos y Festivales. Recordar la última utilizada. Desde una amistad se consultan sus ediciones visibles. Desde una edición se distingue entre quienes van y quienes muestran interés. Respetar los permisos y mantener la asistencia separada por edición.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
