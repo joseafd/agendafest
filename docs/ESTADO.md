@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (29 de diciembre de 2026)
 
+### Fotos sin Spotify y Mi agenda · 29 de diciembre de 2026
+
+Aplicada la decisión 69 en Studio. Para fotos pendientes, primero el festival y después la web de la banda con preferencia por prensa. Se mantienen los bloqueos y la revisión manual. [Operación y medición](STUDIO_SIN_SPOTIFY.md). Inventario local sin usar la API ni modificar el catálogo. De 766 identidades, 760 tienen referencia de imagen. Excluyendo los servidores de Spotify quedan 515 con otra URL y 129 con JPEG local como única alternativa. Hay 116 con URL solo de Spotify, cinco sin imagen y una ausencia protegida. No se ha comprobado en vivo la disponibilidad de las 515 ni evaluado visualmente todo el inventario.
+
+Retomada la consolidación de Mi agenda. Horarios anuncia la acción de agenda con banda y hora en tres idiomas. Prueba de interfaz con Karmøygeddon 2027, Sylosis y Fury, cinco minutos de solape, cancelar, conservar ambas, sustituir y recuperar tras volver a montar la vista. Compilación y pruebas dirigidas correctas. Pendiente el recorrido publicado en dispositivos físicos iOS y Android, incluido modo avión. Sin publicación ni ejecución de monitores.
+
 ### Fotos promocionales · 29 de diciembre de 2026
 
 Decisión 69 registrada. Para cubrir huecos se priorizará la foto promocional de la banda facilitada al festival y, en segundo lugar, la de la web oficial de la banda. Pendiente aplicar este orden en Studio al retomar el bloque de fotos. Sin cambios de código ni de catálogo en esta aclaración.

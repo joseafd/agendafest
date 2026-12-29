@@ -145,8 +145,7 @@ function scheduledRows({ lineup, edition = {} }) {
 
 // Only during extraction. Subsequent manual edits go through the ordinary preview.
 async function protectExistingPhotos(lineup, log = () => {}) {
-  const unavailable = new Set(['not_configured','deferred','auth_error','forbidden','rate_limited','dns_error','api_error']);
-  const candidates = lineup.filter(row => row.imageUrl && unavailable.has(row.spotifyStatus));
+  const candidates = lineup.filter(row => row.imageUrl);
   if (!candidates.length) return;
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(excelPath);

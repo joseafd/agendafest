@@ -779,6 +779,23 @@ app.post('/api/import/process', requireAuth, async (req, res) => {
         requireIdentity:true,
         logger: message => transaction.logs.push(`[${new Date().toISOString()}] ${message}`)
       });
+      const { promotionalPhotos, photoNetwork } = require('./promotional-photos');
+      const festivalImages = new Set(scrapedData.images.filter(image=>image.data).map(image=>image.url));
+      const candidates = lineupResult.lineup.map(row=>({
+        name:row.artistName,
+        profile:{officialWebsite:row.officialWebsite,
+          imageUrl:festivalImages.has(row.imageUrl) ? row.imageUrl : undefined}
+      }));
+      const photos = await promotionalPhotos(candidates,photoNetwork(require('./scraper').secureDownload));
+      lineupResult.lineup.forEach((row,i)=>{
+        delete row.imageUrl;
+        delete row.thumbnailUrl;
+        if(!photos[i]) return;
+        const {url,source,kind,credit}=photos[i];
+        row.imageUrl=url;
+        row.sourceUrls=[...new Set([...(Array.isArray(row.sourceUrls)?row.sourceUrls:[]),kind==='festival'?transaction.url:source])];
+        transaction.logs.push([row.artistName,kind==='festival'?'Foto del festival':'Foto oficial de la banda',source,credit].filter(Boolean).join(' · '));
+      });
       lineupResult.lineup = lineupResult.lineup.map(row =>
         incomingProfile(normalizeSpanishArtistMetadata(row), row.artistName, message => transaction.logs.push(message)));
       if (!previous && !partial.pending.length)

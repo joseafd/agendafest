@@ -48,5 +48,15 @@ try {
   for (const row of rows) if (shared.some(group => group.includes(row.id))) row.warnings.push('imagen-compartida');
   const counts = {};
   for (const row of rows) counts[row.status] = (counts[row.status] ?? 0) + 1;
-  console.log(JSON.stringify({ total: rows.length, counts, shared, rows }, null, 2));
+  // Distinguish an unavailable API from losing all Spotify-hosted URLs.
+  const withoutSpotify = { web:0, localOnly:0, spotifyOnly:0, missing:0, blocked:0 };
+  for (const row of rows) {
+    const external = row.images.filter(image=>/^https?:\/\//i.test(image));
+    const web = external.some(image=>!/(^|\.)(scdn\.co|spotifycdn\.com|spotify\.com)$/i.test(new URL(image).hostname));
+    const localCopy = row.images.length > external.length;
+    row.withoutSpotify = row.status==='bloqueada' ? 'blocked' : web ? 'web' :
+      localCopy ? 'localOnly' : external.length ? 'spotifyOnly' : 'missing';
+    withoutSpotify[row.withoutSpotify]++;
+  }
+  console.log(JSON.stringify({ total: rows.length, counts, withoutSpotify, shared, rows }, null, 2));
 } finally { await server.close(); }

@@ -44,7 +44,7 @@ function photoCoverage(results) {
   const rows = results.map(row => {
     const existing = !!(row.fallbackPhoto || (row.status === 'protected' && row.preferredPhoto));
     const category = row.status === 'identity-conflict' ? 'conflict' : row.status === 'protected' ? 'protected' : existing ? 'existing' :
-      row.status === 'spotify' ? 'accredited' : row.searchState === 'candidate-photo' ? 'candidate' :
+      row.photoReviewed && row.status === 'spotify' ? 'candidate' : row.status === 'spotify' ? 'accredited' : row.searchState === 'candidate-photo' ? 'candidate' :
       row.searchState === 'ambiguous' ? 'ambiguous' : ['deferred', 'unavailable'].includes(row.status) || ['deferred', 'unavailable'].includes(row.searchState) || (row.status === 'needs-identity' && !row.searchState) ? 'pending' : 'missing';
     return { ...row, existing, category };
   });
@@ -54,7 +54,7 @@ function photoCoverage(results) {
     protectedMissing: rows.filter(row => row.category === 'protected' && !row.existing).length, counts } };
 }
 
-async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, getPage, enabled = true, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
+async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArtistById, search, getPage, photoSources, enabled = true, limit = 25, deadlineMs = 45000, cache = new Map(), suggestions = new Map() } = {}) {
   const { createIntakeEvidence } = require('./intake-identity-evidence');
   const proofFor = await createIntakeEvidence(edition, directory);
   const { announcedArtistKey, normalizeArtistName, spotifyArtistId } = await identity;
@@ -74,7 +74,7 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
     if (id) add(explicit, id, normalizeArtistName(artist.name));
     for (const id of artist.officialSiteAccounts?.ids ?? []) add(websiteIds, id, normalizeArtistName(artist.name));
   }
-  const websites = new Map(), rosterByKey = new Map();
+  const websites = new Map(), rosterByKey = new Map(), savedPhotos = new Map(), bandSites = new Map();
   const results = [], deadline = Date.now() + deadlineMs;
   let requests = 0, reused = 0, stopped = false, socialRequests = 0;
   let failure;
@@ -112,6 +112,8 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
       finish('identity-conflict'); continue;
     }
     const directoryPhoto = existingPhoto(fields.imageUrl);
+    if (fields.officialWebsite) bandSites.set(artist,fields.officialWebsite);
+    if (directoryPhoto && (!safePhoto(directoryPhoto) || verifiedId || exact)) savedPhotos.set(artist,directoryPhoto);
     const sourcePhoto = [artist.profile?.imageUrl, artist.profile?.thumbnailUrl].map(existingPhoto).find(photo => photo && (!safePhoto(photo) || officialId));
     // A manually saved appearance is not a new nominal candidate. Keep its saved
     // artwork on repeat intake, without promoting its Spotify ID to accredited.
@@ -250,6 +252,24 @@ async function reviewSpotifyPhotos(edition, directory, { lookup = getSpotifyArti
       const photoCount = candidates.filter(candidate => candidate.hasPhoto).length;
       result.searchState = candidates.length > 1 ? 'ambiguous' : photoCount === 1 ? 'candidate-photo' : candidates.length ? 'no-photo' : 'no-match';
     }
+  }
+  if (photoSources) {
+    const inputs = roster.map((artist,i) => ({
+      ...artist, profile:{...artist.profile,officialWebsite:bandSites.get(artist) || artist.profile?.officialWebsite},
+      skipPhoto:savedPhotos.has(artist) || ['protected','identity-conflict'].includes(results[i].status)
+    }));
+    const photos = await require('./promotional-photos').promotionalPhotos(inputs,photoSources);
+    results.forEach((row,i)=>{
+      if (['protected','identity-conflict'].includes(row.status)) return;
+      row.photoReviewed=true;
+      const saved=savedPhotos.get(roster[i]);
+      delete row.preferredPhoto;
+      delete row.fallbackPhoto;
+      if(saved || photos[i]) {
+        row.preferredPhoto=row.fallbackPhoto=saved || photos[i].url;
+        row.photoOrigin=saved ? {kind:'saved'} : photos[i];
+      }
+    });
   }
   const counts = {};
   for (const result of results) counts[result.status] = (counts[result.status] ?? 0) + 1;

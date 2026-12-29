@@ -563,7 +563,7 @@ if (catalogForm) {
         const { total, counts, searchCounts = {} } = spotifyPhotoReview;
         if (spotifyPhotoReview.notConfigured) status.textContent += ' Alta sin API de Spotify.';
         const coverage = spotifyPhotoReview.coverage;
-        if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} con foto alternativa · ${coverage.accreditedNew} nuevas por ID acreditado · ${coverage.candidateNew} candidatas únicas · ${coverage.counts.ambiguous} ambiguas · ${coverage.counts.missing} sin foto acreditada.`;
+        if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} con foto guardada o promocional · ${coverage.accreditedNew} nuevas por ID acreditado · ${coverage.candidateNew} candidatas únicas · ${coverage.counts.ambiguous} ambiguas · ${coverage.counts.missing} sin foto acreditada.`;
         appendText(intakeFields, `Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`);
         if (spotifyPhotoReview.stopped) status.textContent += ' Spotify · ' + (spotifyErrors[spotifyPhotoReview.failure] || spotifyErrors.api_error) + '. Puedes continuar con las demás fuentes.';
         appendText(intakeFields, `Fotos Spotify: ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`);
@@ -606,6 +606,7 @@ if (catalogForm) {
           }
           const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl, imageUrl: result.imageUrl}] : result.candidates ?? [];
           const fallback = officialLink(result.fallbackPhoto || (result.status === 'protected' ? result.preferredPhoto : ''));
+          const originLabel = {festival:'Foto del festival',band:'Foto oficial de la banda',saved:'Foto guardada en la ficha'}[result.photoOrigin?.kind];
           const placeholder = text => { const el = document.createElement('div'); el.className = 'studio-photo-placeholder'; el.textContent = text; return el; };
           const qualityConflict = qualityRows.get(key)?.issues.some(i => i.severity === 'error' && ['spotifyUrl', 'imageUrl'].includes(i.field) && (i.protected || i.code==='shared-spotify')); 
           const blocked = ['protected', 'identity-conflict'].includes(result.status) || match?.status === 'conflict' || qualityConflict;
@@ -663,7 +664,7 @@ if (catalogForm) {
             item.dataset.photoAccepted = accepted && !(blocked && result.status !== 'protected') ? 'yes' : 'no';
             item.dataset.photoPending = pending ? 'yes' : 'no'; item.dataset.photoIssue = issue || 'Por comprobar';
             chip.textContent = blocked && !(protectedArtistId && selection?.manual) ? issue : selection?.kind === 'chosen' ? (selection.spotifyUrl?'Foto elegida · Spotify':'Foto elegida') : selection?.kind === 'auto' ? 'Foto de Spotify validada' : selection?.kind === 'accredited' ? 'Foto por ID acreditado' :
-              pending ? issue : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa disponible';
+              pending ? issue : originLabel ? originLabel : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa disponible';
             chip.dataset.state = blocked && result.status !== 'protected' ? 'conflict' : !pending ? 'checked' : 'pending';
             if (fallbackHolder) fallbackHolder.hidden = !!selection;
             for (const option of options) {
@@ -679,7 +680,10 @@ if (catalogForm) {
           if (fallback) {
             const holder = document.createElement('div'); holder.className = 'studio-photo'; fallbackHolder = holder;
             const img = document.createElement('img'); img.src = fallback; img.alt = `Foto alternativa de ${result.name}`; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-            const caption = document.createElement('span'); caption.className = 'studio-photo-link'; caption.textContent = result.status === 'protected' ? 'Foto protegida' : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa';
+            const caption = document.createElement('span'); caption.className = 'studio-photo-link'; caption.textContent = originLabel ? originLabel : result.status === 'protected' ? 'Foto protegida' : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa';
+            const source = officialLink(result.photoOrigin?.source);
+            if(source) caption.append(' · ',makeLink(source,'Fuente'));
+            if(result.photoOrigin?.credit) caption.append(' · ', result.photoOrigin.credit);
             img.addEventListener('error', () => { fallbackAvailable = false; img.replaceWith(placeholder('Foto alternativa no accesible')); refreshPhoto(); filterPhotoRows(); }, { once: true }); holder.append(img, caption); photos.append(holder);
           }
           for (const candidate of links) {
@@ -704,7 +708,7 @@ if (catalogForm) {
               link.append(image);
             } else link.append(placeholder('Sin miniatura'));
             link.append(caption); photos.append(holder);
-            if (eligible && result.status === 'needs-identity') {
+            if (eligible && (result.status === 'needs-identity' || result.photoReviewed)) {
               option.button = actionButton(isAmbiguous ? 'Elegir esta foto' : 'Aceptar foto Spotify', () => {
                 if (!option.eligible || selection) return;
                 selection = { ...candidate, kind: 'chosen' }; rejected = false;
@@ -715,7 +719,7 @@ if (catalogForm) {
             }
           }
           if (!photos.children.length) photos.append(placeholder('Sin fotografía disponible'));
-          if (options.length === 1 && options[0].eligible && (result.status === 'spotify' || (result.searchState === 'candidate-photo' && options[0].candidate.check?.accepted))) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
+          if (!fallback && !result.photoReviewed && options.length === 1 && options[0].eligible && (result.status === 'spotify' || (result.searchState === 'candidate-photo' && options[0].candidate.check?.accepted))) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
           refreshPhoto();
           item.append(photos, body);
           photoResults.append(item);

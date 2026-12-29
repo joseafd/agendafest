@@ -95,7 +95,7 @@ async function runExcelTests() {
       ({artistName:'ANNISOKAY', spotifyStatus, imageUrl:'https://festival.example/new.jpg'}));
     photos.push({...photos[0], artistName:'New Artist'});
     await require('../excel').protectExistingPhotos(photos);
-    assert.deepEqual(photos.map(row=>Boolean(row.imageUrl)),[false,false,true,true]);
+    assert.deepEqual(photos.map(row=>Boolean(row.imageUrl)),[false,false,false,true]);
     const preview = await buildImportPreview(proposal);
     assert.ok(preview.previewHash, 'La comparación debe quedar vinculada al Excel y la propuesta');
     const artist = preview.artists.find(item => item.artistId === 'annisokay');

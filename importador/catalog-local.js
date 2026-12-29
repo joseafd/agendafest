@@ -64,7 +64,8 @@ async function importLocal(preview, choices, file, root) {
         proposed.imageUrl=selected.imageUrl || selected.thumbnailUrl;
       }
       const patch={};
-      if(!proposed.imageUrl && photo?.fallbackPhoto) proposed.imageUrl=photo.fallbackPhoto;
+      if(!selected && photo?.photoReviewed) proposed.imageUrl=photo.fallbackPhoto;
+      else if(!proposed.imageUrl && photo?.fallbackPhoto) proposed.imageUrl=photo.fallbackPhoto;
       const normalized = incomingProfile(proposed, row.name);
       if (selected && proposed.imageUrl && !normalized.imageUrl)
         throw Error(row.name + ' · Revisa el enlace de la foto seleccionada.');
@@ -86,8 +87,11 @@ async function importLocal(preview, choices, file, root) {
       if(!a.country || !a.genre || !a.description || !a.imageUrl || !(a.spotifyUrl || a.youtubeUrl || a.bandcampUrl)) incomplete.add(row.name);
       if(!a.spotifyUrl) missingSpotify.add(row.name);
       const p=row.programme || {};
+      const origin=photo?.photoOrigin;
+      const provenance=origin?.source && origin.url===a.imageUrl
+        ? {sourceUrls:[...new Set([source.url,origin.source])],photoOrigin:origin} : {};
       lineup.push({...a,artistName:row.name,artistId:artist.id,day:p.date || row.day,stage:p.stage || row.stage,
-        startTime:p.startTime,endTime:p.endTime,sourceUrl:source.url});
+        startTime:p.startTime,endTime:p.endTime,sourceUrl:source.url,...provenance});
     }
     const edition={name:e.name,year,startDate:e.startDate,endDate:e.endDate,location:e.locality,timezone:e.timezone};
     const combined=previous ? [...previous.lineup] : [];
@@ -107,7 +111,10 @@ async function importLocal(preview, choices, file, root) {
         if(old[field]) throw Error(row.artistName+' · Ha cambiado '+field+'. Confirma el cambio en Alta semiautomática.');
         next[field]=row[field];
       }
-      for(const [k,v] of Object.entries(row)) if(v && !next[k]) next[k]=v;
+      for(const [k,v] of Object.entries(row)) {
+        if((k==='photoOrigin'||k==='sourceUrls') && old.imageUrl && old.imageUrl!==row.imageUrl) continue;
+        if(v && !next[k]) next[k]=v;
+      }
       if(JSON.stringify(old)!==JSON.stringify(next)) updated++;
       combined[combined.indexOf(old)]=next;
     }

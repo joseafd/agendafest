@@ -9,7 +9,7 @@ En el entorno de Studio, `SPOTIFY_ENABLED=false` desactiva la integración sin b
 - La edición, el cartel, los escenarios y las horas proceden de las fuentes del festival. La ausencia de Spotify no justifica completar esos datos por inferencia.
 - La búsqueda automática de perfiles, fotos y discografía puede quedar pendiente. Un fallo de autenticación, permisos, cuota o red detiene las consultas de Spotify del lote. Un 404 afecta a la consulta concreta.
 - En la importación de horarios, una asociación existente se conserva al coincidir el identificador acreditado, el nombre registrado y los demás datos identificativos aportados. Sin pruebas se deja el campo vacío. En Excel un valor vacío conserva el anterior.
-- En la primera propuesta de un horario completo se evita sustituir automáticamente una imagen existente si la consulta está desactivada o ha fallado. Las modificaciones manuales y los borradores ya guardados siguen necesitando revisar la comparación antes de aprobarlos.
+- En la primera propuesta de un horario completo se evita sustituir automáticamente una imagen existente. Las modificaciones manuales y los borradores ya guardados siguen necesitando revisar la comparación antes de aprobarlos.
 - El enriquecimiento estricto usa identificadores acreditados para Wikidata y MusicBrainz. Actualmente estas búsquedas aún parten del ID de Spotify, aunque no requieren su API. La búsqueda automática de vídeos exige un canal identificado. Los enlaces e imágenes externos pueden dejar de estar disponibles aunque se conserve su URL.
 
 ## Diagnóstico
@@ -18,7 +18,21 @@ Consultar el [panel](https://developer.spotify.com/dashboard) con la cuenta prop
 
 ## Prioridad acordada para las fotos de bandas
 
-Para cubrir huecos, primero la foto promocional distribuida al festival para el cartel y después el material promocional de la web oficial de la banda. Conservar los créditos y las condiciones de uso cuando se indiquen. La decisión 69 está pendiente de implementación. El flujo de revisión de Spotify aún puede preferir su imagen.
+Para cubrir huecos, primero la foto promocional distribuida al festival para el cartel y después el material promocional de la web oficial de la banda. Conservar los créditos y las condiciones de uso cuando se indiquen. Studio conserva la imagen de la ficha y los bloqueos. En las propuestas nuevas, Spotify queda como opción manual. Una foto promocional propuesta muestra el origen y, si está disponible, el crédito recogido en la página. El importador comprueba el tipo y la firma de la imagen, descarta indicadores de logos, portadas y carteles y evita atribuir una imagen compartida a artistas distintos en el lote. Estos controles no sustituyen la identificación visual. La consulta tiene un presupuesto de 120 solicitudes y 30 segundos para iniciar las comprobaciones. Los casos sin resolver quedan pendientes.
+
+### Cobertura sin servidores de Spotify
+
+Ejecutar `node tools/audit-artist-photos.mjs` desde la raíz. El campo `withoutSpotify` cuenta cada identidad una vez. No realiza peticiones de red. Una web distinta de Spotify puede proceder de otra fuente histórica y la existencia del archivo local no certifica su licencia ni su origen.
+
+| Inventario del 29 de diciembre de 2026 | Fichas |
+| --- | ---: |
+| Alguna referencia web ajena a Spotify | 515 |
+| Solo queda un archivo local al descartar Spotify | 129 |
+| Solo URL de Spotify | 116 |
+| Sin referencia | 5 |
+| Ausencia protegida | 1 |
+
+La cobertura potencial sin URL de Spotify es 644/766 (84,1 %). Se comprobó la firma JPEG de los 129 archivos locales. Sin API, pero conservando las URL anteriores de Spotify, hay 760/766 referencias. Ninguna de las dos cifras demuestra que todos los servidores respondan ni que una importación desde cero alcance esa cobertura.
 
 ## Alternativas evaluadas
 

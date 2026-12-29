@@ -307,6 +307,34 @@ it('traduce orígenes y limita los estilos después de normalizar y eliminar dup
   expect(profileGenreLabels('Metalcore, Metal-core, Thrash metal, Folk')).toEqual(['metalcore', 'thrash metal']);
 });
 
+it('Karmøygeddon permite cancelar, mantener o sustituir un solape de cinco minutos y recuperar el plan', () => {
+  const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
+  const open = () => render(<FestivalDashboard editionId={view.config.edicionId} edition={view}
+    language="es" onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
+  const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', {name}));
+  const first = open();
+  click('Horarios');
+  click(/^Guardar en Mi agenda: Sylosis · 22:05/i);
+  const addFury = /^Guardar en Mi agenda: Fury · 23:05/i;
+  const removeFury = /^Quitar de Mi agenda: Fury · 23:05/i;
+  const removeSylosis = /^Quitar de Mi agenda: Sylosis · 22:05/i;
+  click(addFury);
+  expect(within(screen.getByRole('dialog')).getByText('5 minutos de solape')).toBeTruthy();
+  click('Cancelar');
+  expect(screen.getByRole('button',{name:removeSylosis})).toBeTruthy();
+  click(addFury);
+  click('Mantener todas');
+  expect(screen.getByRole('button',{name:removeSylosis})).toBeTruthy();
+  click(removeFury);
+  click(addFury);
+  click('Sustituir las bandas en conflicto');
+  first.unmount();
+  open();
+  click('Horarios');
+  expect(screen.getByRole('button',{name:removeFury})).toBeTruthy();
+  expect(screen.getByRole('button',{name:/^Guardar en Mi agenda: Sylosis · 22:05/i})).toBeTruthy();
+});
+
 it('distingue la jornada de todos los días sin superponer fechas en Cronología', () => {
   const view = agendaFestData['karm-ygeddon-metal-festival-2027'];
   const { container } = render(<FestivalDashboard editionId={view.config.edicionId} edition={view}

@@ -288,12 +288,21 @@ async function previewFestivalIntake(url, { download = secureDownload, photoRevi
       if (roster?.length) {
         const sites = await reviewOfficialSites(roster, page => getPage(page, download, 1024 * 1024));
         if (sites.summary.eligible) officialSiteReview = sites.summary;
-        spotifyPhotoReview = await photoReview(withRoster(sites.artists), { getPage: page => getPage(page, download, 2 * 1024 * 1024) });
+        spotifyPhotoReview = await photoReview(withRoster(sites.artists), {
+          getPage: page => getPage(page, download, 2 * 1024 * 1024),
+          photoSources: require('./promotional-photos').photoNetwork(download)
+        });
         const accepted = new Map((spotifyPhotoReview?.results ?? []).filter(row => row.websiteEvidence && row.spotifyUrl &&
           ['spotify', 'no-photo'].includes(row.status)).map(row => [JSON.stringify([row.name, row.url]), row]));
-        const enriched = sites.artists.map(artist => {
+        const enriched = sites.artists.map((artist,index) => {
           const row = accepted.get(JSON.stringify([artist.name, artist.url ?? edition.posterLineup?.source]));
           const profile = { ...artist.officialSiteAccounts?.social, ...artist.profile };
+          const review = spotifyPhotoReview?.results?.[index];
+          if (review?.photoReviewed) {
+            delete profile.thumbnailUrl;
+            delete profile.imageUrl;
+            if (review.fallbackPhoto) profile.imageUrl = review.fallbackPhoto;
+          }
           return row ? { ...artist, profile: { ...row.socialProfiles, ...profile, spotifyUrl: row.spotifyUrl }, verifiedWebsiteAccount: row.websiteEvidence, ...(row.socialEvidence && { verifiedSocialAccount: row.socialEvidence }) } : { ...artist, profile };
         });
         reviewEdition = withRoster(enriched);
