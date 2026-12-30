@@ -4,7 +4,11 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (30 de diciembre de 2026)
+## Resumen vigente para reanudar (31 de diciembre de 2026)
+
+### Cuentas · Modelo y preparación del piloto · 31 de diciembre de 2026
+
+[Modelo relacional, acceso y preparación del piloto](PILOTO_CUENTAS.md). Se mantiene el inicio por enlace de correo y la recuperación automática de las selecciones de la cuenta. Propuesta de ensayo independiente en Cloudflare Pages con Supabase y SMTP de Resend. Primera restricción prevista en altas concentradas, el correo. Diseño documental sin SQL aplicado, cambios de DNS, servicios activados ni publicación. Pendiente implementar y probar en local el esquema, permisos y recuperación entre dispositivos antes de abrir un piloto.
 
 ### Cuentas · Recuperación automática y sesiones de prueba · 30 de diciembre de 2026
 

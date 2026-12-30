@@ -2,6 +2,8 @@
 
 Análisis del 29 de diciembre revisado el 30 de diciembre de 2026 para el alcance de la decisión 77. Complementa [Arquitectura de los pilares](ARQUITECTURA_PILARES.md) y [Mis amigos](MIS_AMIGOS.md). No se ha abierto ningún proyecto externo. Los costes son escenarios de planificación en dólares estadounidenses antes de impuestos.
 
+El [diseño del piloto](PILOTO_CUENTAS.md) concreta las claves, los permisos, la identificación y los pasos previos a la activación del servicio. Para dimensionar las altas, aplicar también el límite horario de autenticación.
+
 ## Recomendación
 
 Mantener el catálogo público y Studio separados de las cuentas. Probar PostgreSQL gestionado en una región de la UE, con Supabase Auth por enlace de correo, y un servicio de correo transaccional propio del proyecto. La agenda privada debe funcionar aunque falle el proveedor. Antes de contratar, probar el volumen del festival, las políticas entre usuarios y la restauración de una copia. Alternativa evaluada, Firebase Auth con Firestore.
