@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Mis amigos · Revisión y primera versión propuesta · 30 de diciembre de 2026
+
+[Alcance, criterios y revisión](MIS_AMIGOS.md#17-primera-versión-social-operativa). Actualizada la maqueta independiente AgendaFest_Social.html. Pruebas automatizadas correctas en tres anchos de Edge. Pendiente validar con personas en móvil y acordar alcance antes de implementar. Sin cuentas reales, cambios en la aplicación ni despliegue.
+
 ### Mis amigos · Prototipo de integración social · 30 de diciembre de 2026
 
 [Recorrido y pruebas](MIS_AMIGOS.md#16-prototipo-navegable-de-integración-social). AgendaFest_Social.html permite recorrer las cuatro vistas y Mis amigos con datos de ejemplo. Prueba automatizada satisfactoria en tres anchos de Edge. Pendiente evaluar en móvil antes de decidir la integración en la aplicación. Sin publicación.

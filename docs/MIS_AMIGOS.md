@@ -358,3 +358,27 @@ AgendaFest_Social.html es una maqueta independiente que conserva la versión pre
 El prototipo utiliza las 41 actuaciones y fichas de Karmøygeddon 2027, ilustraciones integradas, selecciones ficticias y datos temporales que se reinician al recargar. Con amigos comienza desactivado. Se comparte la preferencia entre Mi agenda y Horarios sin modificar la privacidad. El seguimiento común se presenta por separado en Line Up.
 
 Prueba en Edge a 320, 390 y 430 px de ancho. Se abrieron las 41 fichas, se distinguió a Ana de Dani en Sylosis y se comprobó el destinatario sugerido. Al proponer una quedada desde Line Up se mantuvieron escenario y desplazamiento. Al proponer otra desde Horarios sin coincidencias se verificaron la selección inicial vacía y la posición del concierto tras insertar la quedada. También se revisaron solapes, cambio de día, lista cronológica, respuesta, bloqueo e histórico. Falta validar en móvil real. No hay cuentas, envíos ni cambios en la aplicación.
+
+## 17. Primera versión social operativa
+
+**Propuesta para validar · 30 de diciembre de 2026.** El objetivo es que dos amigos puedan descubrir una coincidencia, acordar una quedada y consultarla sin cobertura. La propuesta aprovecha A1, A2 y una parte de A3 del apartado 8. No autoriza la contratación de servicios, la activación de cuentas ni la implementación en producción.
+
+### Alcance y orden de trabajo
+
+| Bloque | Incluir en la primera versión | Prueba para darlo por bueno |
+| --- | --- | --- |
+| 1. Cuenta opcional | Conservar el uso local sin registro. Perfil mínimo, inicio por enlace de correo, incorporación de favoritos y agenda sin sobrescritura, recuperación y borrado. | Acceder desde un segundo dispositivo y comprobar que la unión de las selecciones no pierde ni duplica datos. Volver a probar sin cuenta. |
+| 2. Amistad y edición | Invitar mediante enlace o QR revocable, aceptar o rechazar, eliminar amistad, bloquear, denunciar y elegir Voy o Me interesa por edición. | Dos cuentas se agregan. Una invitación revocada no permite acceder. Una edición distinta no hereda asistencia ni permisos. |
+| 3. Coincidencias | Agenda privada inicialmente. Permiso explícito por persona y edición. Comparación sencilla por día en lista. Ver quién sigue una banda y quién ha guardado la actuación en las cuatro vistas del apartado 15. | Ocultar y volver a compartir una agenda. Ver coincidencias nunca activa la publicación de la propia. Verificar los dos pases de una banda y dos bandas homónimas. |
+| 4. Quedada | Elegir destinatarios de una propuesta sin crear grupo permanente. Antes, después u hora manual, lugar, respuestas breves, retirada y aviso de solape. Proponer un primer hueco si todas las agendas elegidas tienen horarios suficientes. | Proponer desde una ficha, responder desde la otra cuenta y comprobar un único plan coherente. Cambiar la hora del concierto conserva la cita y genera aviso. Sin horarios, permitir una cita manual. |
+| 5. Uso en el recinto | Ahora y siguiente concierto de la agenda personal, junto con coincidencias visibles. Guardar la última copia de planes autorizados, indicar su antigüedad y distinguir respuesta pendiente de sincronizada. | Activar modo avión después de sincronizar. Abrir la cita sin red, responder y recuperar la conexión sin duplicados. Si se retiró el acceso mientras no había red, invalidar los datos al reconectar antes de aplicar cambios. |
+
+**Aplazar** la comparación avanzada por columnas, la optimización de huecos para subgrupos, los grupos permanentes, la ubicación temporal y el resumen posterior. Mantener las variantes de la maqueta para comparar su utilidad. La mensajería general queda fuera del objetivo.
+
+### Revisión del prototipo
+
+Se compactó cada invitación en una fila con hora, lugar, persona y respuesta. Hasta tres quedan a la vista. A partir de la cuarta se puede desplegar el resto. Se aclaró la diferencia entre consultar coincidencias y compartir la agenda. Se añadieron el regreso a Mi agenda desde la propuesta y Deshacer al quitar una actuación desde la tarjeta. Se alinearon las tarjetas de dos columnas con formato 4:3, se aplicó la paleta del programa, se recuperó la presentación oscura del Line Up y se mantuvo el cierre de la ficha al desplazarse.
+
+Comprobación visual en Edge y recorrido automatizado en 320, 390 y 430 px. Se abrieron las 41 fichas en cada tamaño. Se probaron tres quedadas el mismo día, vuelta al origen, filtros, solapes, privacidad inicial, bloqueo y retirada accidental. Son pruebas de una maqueta con ilustraciones y datos ficticios. El estado se reinicia al recargar. No se han probado cuentas, envío real, sincronización ni una sesión con usuarios externos.
+
+**Validación de uso pendiente.** Entregar el móvil sin explicar la navegación y pedir que averigüen quién ha guardado Sylosis, que propongan una cita a esa persona, que localicen la respuesta y que comprueben si su propia agenda sigue privada. Registrar las dudas, pulsaciones equivocadas y tareas que requieren ayuda. Repetir con otra persona que no conozca la maqueta.
