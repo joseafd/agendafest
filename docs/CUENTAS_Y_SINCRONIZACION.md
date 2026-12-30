@@ -1,6 +1,6 @@
 # Cuentas opcionales y sincronización de AgendaFest
 
-Propuesta del 29 de diciembre de 2026 para A1–A3. Complementa [Arquitectura de los pilares](ARQUITECTURA_PILARES.md) y [Mis amigos](MIS_AMIGOS.md). No se ha abierto ningún proyecto externo. Los costes son escenarios de planificación en dólares estadounidenses antes de impuestos.
+Análisis del 29 de diciembre revisado el 30 de diciembre de 2026 para el alcance de la decisión 77. Complementa [Arquitectura de los pilares](ARQUITECTURA_PILARES.md) y [Mis amigos](MIS_AMIGOS.md). No se ha abierto ningún proyecto externo. Los costes son escenarios de planificación en dólares estadounidenses antes de impuestos.
 
 ## Recomendación
 
@@ -30,6 +30,26 @@ Resend gratuito incluye 3.000 envíos al mes con 100 al día. Pro parte de 20 US
 
 **Prueba de pico.** Si 300 asistentes piden acceso en 15 minutos, se necesitan 20 envíos por minuto de media. La cuota diaria gratuita de correo se agota y el límite inicial por hora de Auth también. Antes de una beta pública, probar los dos límites, entregabilidad y reenvíos con cuentas de ensayo. No exigir un nuevo acceso para consultar el plan precargado en el recinto. Medir mensajes por minuto, errores, latencia, cola pendiente y coste por mil asistentes. Alertar al 70 % y 90 % del presupuesto. Evitar consultar todas las agendas del festival para mostrar una coincidencia.
 
+### Decisión técnica pendiente y sensibilidad del coste
+
+Mantener Supabase con PostgreSQL y Resend como primera opción de ensayo. El argumento es la capacidad de resolver en una transacción la aceptación de una invitación, la relación, los permisos y las revocaciones. No se ha medido una ventaja de precio frente a Firebase. Con los supuestos de 1.000 activos, Supabase Free y Resend Free cabrían por volumen medio. Los 25 USD presuponen elegir Pro para evitar la pausa y disponer de copias diarias. Los 45 USD incluyen también el correo Pro para absorber picos. No reservar capacidad basándose solo en usuarios mensuales.
+
+| Prueba de sensibilidad | Resultado calculado | Implicación |
+| --- | --- | --- |
+| 1.000 activos, dos mensajes al mes, reparto uniforme | 67 mensajes al día de media | Dentro de 100 diarios, pero el promedio oculta ráfagas. |
+| 300 solicitudes en 15 minutos más 20 % de reenvíos | 360 correos, 24 por minuto de media | El plan gratuito de Resend no cubre esa jornada. Ajustar también el límite horario de Auth para cubrir la ventana completa y el resto de solicitudes. |
+| 10.000 activos abren la app en cinco minutos, una consulta agrupada por apertura | 33,3 consultas por segundo de media. Cuatro consultas por apertura darían 133,3 | Ensayar ambas cargas y una reconexión simultánea. Medir antes de aumentar la máquina. |
+| 10.000 activos y 100.000 cuentas históricas a 100 KB | 10 GB estimados antes de índices | Supera los 8 GB incluidos aunque sobren usuarios activos. Verificar disco, índices y política de ampliación. |
+| Firestore con 10.000 activos y consumo uniforme durante 30 días | 4 millones de lecturas y 800.000 escrituras. Tras la cuota diaria quedarían 2,5 millones y 200.000 de pago | Con las tarifas de referencia mostradas de 0,03 y 0,09 USD por 100.000, las operaciones sumarían 0,93 USD. Es un subtotal ilustrativo, no un presupuesto regional ni el coste total de Firebase. |
+
+En Firestore calcular por día la suma de los excesos sobre las cuotas, sin trasladar sobrantes. Con esas mismas operaciones repartidas en solo cuatro días se facturarían 3,8 millones de lecturas y 720.000 escrituras, unos 1,79 USD con las tarifas indicadas. Añadir lecturas de reglas, índices, reconexiones, funciones, autenticación, transferencia, copias y almacenamiento según región y configuración. Recalcular ambas alternativas con una traza equivalente antes de contratar. [Precios por región de Firestore](https://cloud.google.com/firestore/pricing).
+
+### Adaptación al proyecto
+
+El almacenamiento actual de storage.ts puede continuar en memoria cuando localStorage falla. Esa sesión no equivale a una escritura duradera. El adaptador propuesto debe distinguir cambios en memoria, confirmados en el dispositivo y confirmados por el servidor. Si no puede persistir la cola, avisar y conservar el origen sin marcar la migración como completada.
+
+Separar lectura pública del cartel, datos propios y proyecciones sociales permitidas. Calcular coincidencias por edición sobre referencias estables. Traer solo diferencias al abrir la edición, volver a primer plano o recuperar red. Agrupar las consultas de la pantalla y escalonar los reintentos. Reservar la actualización inmediata para cambios que afecten a una quedada abierta. No descargar una agenda oculta para filtrar después en el móvil.
+
 ## Contrato de datos propuesto
 
 | Entidad | Clave y regla |
@@ -39,7 +59,7 @@ Resend gratuito incluye 3.000 envíos al mes con 100 al día. Pro parte de 20 US
 | Asistencia | Usuario y edición, con Voy, Me interesa o Sin indicar. Independiente de los seguimientos y de la agenda. |
 | Amistad e invitación | Una pareja ordenada por IDs. Invitación revocable, uso único y caducidad propuesta de 48 horas. Consumir y aceptar en una transacción. |
 | Privacidad y bloqueo | Propietario, destinatario, edición y permiso. Denegación y bloqueo prevalecen. Por defecto, amistad aceptada comparte asistencia visible y bandas en común. La agenda permanece privada. |
-| Encuentros | ID estable, edición, organizador, destinatarios, lugar y hora local con zona o referencia a actuación. Una respuesta por destinatario. Revisar cambios de hora con el organizador. |
+| Quedadas | ID estable, edición, organizador, destinatarios, lugar y hora local con zona o referencia a actuación. Una respuesta por destinatario. Revisar cambios de hora con el organizador. |
 | Operaciones | Usuario, dispositivo, identificador único de operación, entidad, revisión base, cambio y revisión del servidor. Los reintentos devuelven la confirmación previa. |
 
 ### Recorrido de sincronización
@@ -48,7 +68,7 @@ Resend gratuito incluye 3.000 envíos al mes con 100 al día. Pro parte de 20 US
 2. **Primera entrada.** Guardar una copia local recuperable, leer las revisiones remotas y unir por identificador estable. Si dos selecciones coinciden, conservar una. Si se solapan, conservar ambas y mostrar el conflicto. Verificar la lectura posterior antes de marcar la migración completada.
 3. **Edición local.** Registrar cambio y operación pendiente juntos en una transacción de IndexedDB mediante el adaptador de almacenamiento. Aislar cuentas. El servidor comprueba permisos, revisión e idempotencia. Confirmar por operación y descargar diferencias por cursor. Reintentar con espera progresiva.
 4. **Conflicto.** Fusionar entidades independientes. Ante dos cambios incompatibles sobre el mismo registro, devolver la versión actual y pedir elección. Un borrado confirmado no se deshace por un dispositivo antiguo. Propuesta de 30 días para marcas de borrado. Con cursor caducado, releer una instantánea y reconciliar aparte la cola pendiente.
-5. **Sin cobertura.** Mostrar la última actualización y diferenciar una respuesta pendiente de otra recibida. Invitaciones y alta de encuentros requieren red. Al reconectar, comprobar bloqueos, expiraciones y permisos antes de mostrar o enviar datos compartidos. Retirar las copias revocadas. Ningún dispositivo desconectado conoce una revocación remota al instante.
+5. **Sin cobertura.** Mostrar la última actualización y diferenciar una respuesta pendiente de otra recibida. Invitaciones y alta de quedadas requieren red. Al reconectar, comprobar bloqueos, expiraciones y permisos antes de mostrar o enviar datos compartidos. Retirar las copias revocadas. Ningún dispositivo desconectado conoce una revocación remota al instante.
 6. **Salida y borrado.** Al cerrar sesión preguntar si se conservan los planes propios en ese dispositivo. Limpiar datos de terceros, tokens y colas de la cuenta. Al borrar la cuenta revocar sesiones, permisos, relaciones e invitaciones y eliminar datos propios sincronizados. Documentar la caducidad de copias antes de abrir la beta.
 
 ### Seguridad y salida del proveedor

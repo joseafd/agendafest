@@ -2,6 +2,8 @@
 
 Aprobado como especificación funcional el **20 de diciembre de 2026** (Decisión 33). Alineado con [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md), [DECISIONES.md](DECISIONES.md) y [ESTADO.md](ESTADO.md). Este documento **no** selecciona proveedor backend, **no** autoriza implementación ni contratación de servicios y **no** implica despliegue en producción.
 
+**Cierre de prototipado · 30 de diciembre de 2026.** La [primera versión](#17-primera-versión-social-operativa) y su [plan de integración](#18-plan-de-integración) delimitan la entrega. Los recorridos de maquetas anteriores y las fases más amplias se conservan como referencia. Las pruebas con participantes y dispositivos reales siguen pendientes.
+
 ## 1. Propósito y límites del pilar
 
 **Mis amigos** es un pilar de igual rango junto a **Mis festivales**, **Mis bandas** y **Mi agenda** (decisión 34, 21 de diciembre de 2026), pero **no es una red social genérica**. No tendrá feed algorítmico, contador público de seguidores ni contenido diseñado para retener pantalla. Su único propósito es **mejorar la experiencia real entre personas que van a festivales**:
@@ -85,7 +87,7 @@ flowchart LR
    - En **Recinto** *(Nivel 5)*: puntos de reunión fijados para esa edición.
 3. **Dentro de la ficha de banda:**
    - Bloque ligero «Amigos que siguen a [Banda]» (respetando la **identidad verificada** de `artistProfiles.json`; si la aparición no está vinculada, solo cuenta amigos en esa misma aparición exacta, nunca por nombre).
-4. **Vista propia `Mis amigos`** con dos pestañas superiores. Al volver, recuperar la última utilizada (decisión 70).
+4. **Vista propia `Mis amigos`** con portada por edición, selector de festival, contactos y privacidad (decisiones 76 y 77). Los dos accesos de la decisión 70 se conservan sin exigir una elección inicial.
    - **Amigos:** lista A–Z con filtro, solicitudes pendientes y botón **Invitar (enlace / QR)**. Al abrir cada ficha se muestran los festivales que esa persona comparte.
    - **Festivales:** ediciones con acceso al detalle de quién va y a quién le interesa. Al pulsar una persona se abre su ficha. Las quedadas y la comparación de agendas corresponden a su edición.
    - **Grupos** *(desde A3)*: cuadrillas para preparar cada festival.
@@ -312,7 +314,7 @@ Revisión automatizada en Edge a 320, 390 y 430 px de ancho por 880 de alto. Se 
 
 ## 15. Integración social en las vistas musicales
 
-**Propuesta de diseño pendiente de validación · 30 de diciembre de 2026.** Alcance funcional para la aplicación. La versión 7 del prototipo sigue siendo independiente. Esta propuesta concreta el apartado 4 y toma como referencia la portada por edición de la decisión 76.
+**Diseño de referencia · 30 de diciembre de 2026.** Alcance funcional para la aplicación. La versión 7 del prototipo sigue siendo independiente. Esta propuesta concreta el apartado 4 y toma como referencia la portada por edición de la decisión 76.
 
 ### Un recorrido desde cualquier actuación
 
@@ -361,7 +363,7 @@ Prueba en Edge a 320, 390 y 430 px de ancho. Se abrieron las 41 fichas, se disti
 
 ## 17. Primera versión social operativa
 
-**Propuesta para validar · 30 de diciembre de 2026.** El objetivo es que dos amigos puedan descubrir una coincidencia, acordar una quedada y consultarla sin cobertura. La propuesta aprovecha A1, A2 y una parte de A3 del apartado 8. No autoriza la contratación de servicios, la activación de cuentas ni la implementación en producción.
+**Alcance funcional cerrado · 30 de diciembre de 2026 · Decisión 77.** El objetivo es que dos amigos puedan descubrir una coincidencia, acordar una quedada y consultarla sin cobertura. La entrega comprende A1, A2 y una parte de A3 del apartado 8. No autoriza la contratación de servicios, la activación de cuentas ni la implementación en producción.
 
 ### Alcance y orden de trabajo
 
@@ -382,3 +384,26 @@ Se compactó cada invitación en una fila con hora, lugar, persona y respuesta. 
 Comprobación visual en Edge y recorrido automatizado en 320, 390 y 430 px. Se abrieron las 41 fichas en cada tamaño. Se probaron tres quedadas el mismo día, vuelta al origen, filtros, solapes, privacidad inicial, bloqueo y retirada accidental. Son pruebas de una maqueta con ilustraciones y datos ficticios. El estado se reinicia al recargar. No se han probado cuentas, envío real, sincronización ni una sesión con usuarios externos.
 
 **Validación de uso pendiente.** Entregar el móvil sin explicar la navegación y pedir que averigüen quién ha guardado Sylosis, que propongan una cita a esa persona, que localicen la respuesta y que comprueben si su propia agenda sigue privada. Registrar las dudas, pulsaciones equivocadas y tareas que requieren ayuda. Repetir con otra persona que no conozca la maqueta.
+
+## 18. Plan de integración
+
+La maqueta queda como referencia de interacción. No importar su HTML, sus contactos, su reloj de prueba ni su navegación inferior a la aplicación. Mantener los cuatro pilares y la plantilla existente de todas las ediciones. La validación del apartado 17 forma parte de la aceptación de la entrega.
+
+### Secuencia y dependencias
+
+| Orden | Trabajo previsto | Dependencia y condición para avanzar |
+| --- | --- | --- |
+| 0. Base de comparación | Revisar en iPhone y Android la agenda local, el solape Sylosis y Fury, la madrugada y el reintento de Roadburn tras recuperar cobertura. Comprobar el flujo social de la maqueta sin instrucciones. | Antes de implementar, separar incidencias existentes de regresiones. Trabajar desde un árbol de desarrollo limpio y conservar los cambios ajenos. |
+| 1. Datos locales | Inventariar las selecciones con y sin horario, favoritas y ediciones. Adaptar storage.ts, agendaSelections.ts, agendaReconciliation.ts, bandFollowing.ts y festivalFollowing.ts mediante una interfaz común. Ensayar migración y sincronización con un servidor simulado. | Sin cuentas externas. Probar pérdida de red, cierre a mitad de migración, cuota agotada, reintento y cambio de usuario. Comparar conjuntos de identificadores antes y después. |
+| 2. Cuenta opcional | Tras aprobar proveedor y entorno, implementar entrada por enlace, restauración de sesión, sincronización incremental, exportación, cierre y borrado. Revisar enlaces de retorno en PWA, iOS y Android y exclusiones de caché en public/sw.js. | Superar A1 con dos dispositivos. El modo sin cuenta mantiene todas las funciones personales. |
+| 3. Amistad y permisos | Invitación revocable, amistad, asistencia, intereses visibles, permisos por edición, bloqueo y denuncia. Alta de amistades separada del enlace de acceso. | Superar A2 con A y B como amigos y C sin permiso. Revocar durante una sesión y después de un periodo sin red. |
+| 4. Integración musical | Alimentar Mi agenda, Horarios, Line Up, fichas y portada de Mis amigos desde una consulta compartida por edición. Mostrar lista de coincidencias y Ahora. Usar los componentes del apartado 15 y traducir en ES, EN y FR. | Comprobar una edición actual, una histórica y otra de prueba, con cartel sin días, con días y con horario completo. Comprobar dos pases de una banda, homónimos, solapes y cambio de escenario. |
+| 5. Quedadas | Crear un plan único, responder, retirar y consultar sin conexión. Validar hora local, margen, datos incompletos y cambios de programación. Guardar respuestas pendientes de envío por cuenta. | Superar A3 en su alcance inicial. El mismo plan se ve en todas las vistas. Un reintento no duplica la respuesta. Un bloqueo impide el reenvío. |
+| 6. Beta controlada | Medir el pico de accesos y la recuperación tras cortes de red con datos sintéticos autorizados. Repetir las tareas del apartado 17 en móviles físicos. | Exigir pruebas dirigidas, compilación y verificación integral local o en CI de develop. Resolver fallos antes de ampliar usuarios. La publicación tiene su propio proceso de aprobación. |
+
+### Recuperación y límites
+
+- Usar activación progresiva por bloque. Si falla la parte social, poder desactivarla conservando la agenda, las selecciones locales y la cola propia sin confirmar. Evitar migraciones destructivas. Una desactivación nunca recupera una copia privada revocada.
+- Ante errores de permisos, ocultar los datos afectados y detener la ampliación. Ante pérdida de selecciones, detener la migración y ofrecer restauración comprobada. Si falla el correo, conservar el acceso local y comunicar el estado de la sesión.
+- Criterios de parada de la beta: cualquier acceso indebido, pérdida de datos o duplicación de una quedada. Registrar latencia, tasa de errores y tiempo de vaciado de la cola sin guardar nombres, enlaces ni itinerarios.
+- [Arquitectura, hipótesis económicas y prueba de carga](CUENTAS_Y_SINCRONIZACION.md). El proveedor y los servicios externos quedan pendientes de decisión.

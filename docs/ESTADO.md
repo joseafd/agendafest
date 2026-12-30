@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Mis amigos · Diseño cerrado y plan de integración · 30 de diciembre de 2026
+
+Decisión 77. Termina el prototipado. [Alcance y secuencia de integración](MIS_AMIGOS.md#17-primera-versión-social-operativa) y [análisis de cuentas y costes](CUENTAS_Y_SINCRONIZACION.md). Primera opción de ensayo Supabase y Resend, pendiente de decisión. Siguiente paso propuesto, validar Mi agenda y el recorrido social en móviles físicos y preparar el ensayo local de migración. No se han creado cuentas, realizado pruebas de carga, iniciado desarrollo funcional ni publicado cambios.
+
 ### Mis amigos · Revisión y primera versión propuesta · 30 de diciembre de 2026
 
 [Alcance, criterios y revisión](MIS_AMIGOS.md#17-primera-versión-social-operativa). Actualizada la maqueta independiente AgendaFest_Social.html. Pruebas automatizadas correctas en tres anchos de Edge. Pendiente validar con personas en móvil y acordar alcance antes de implementar. Sin cuentas reales, cambios en la aplicación ni despliegue.

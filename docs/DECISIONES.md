@@ -229,6 +229,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 76. **Mis amigos por festival** — *30 de diciembre de 2026.* Priorizar la información de la edición y adaptar el orden antes, durante y después. Integrar Ahora en el festival en portada. Mantener Comparar agendas en segundo nivel con En común por defecto. Proponer directamente un hueco al quedar y reservar los ajustes para Más opciones. Separar la simulación de la navegación habitual.
 
+77. **Cierre funcional de Mis amigos** — *30 de diciembre de 2026.* Finaliza el prototipado. La primera versión incluye cuenta opcional, amistad, asistencia por edición, permisos explícitos de agenda, coincidencias en lista, concierto actual y siguiente, propuesta de hueco y quedadas con lectura sin cobertura y respuesta pendiente. Se aplazan columnas avanzadas, optimización de subgrupos, grupos permanentes, ubicación y resumen posterior. La comparación por columnas de la decisión 73 permanece en la maqueta. No se incorpora chat. [Alcance y plan](MIS_AMIGOS.md#17-primera-versión-social-operativa). No se elige proveedor ni se inicia implementación.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:
