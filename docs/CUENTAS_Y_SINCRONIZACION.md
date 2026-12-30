@@ -113,9 +113,15 @@ Las apariciones canceladas, suspendidas o provisionales permanecen en la copia d
 - tests/ui/personalSync.test.ts contiene 14 casos, incluido un servidor simulado en memoria con aislamiento entre cuentas, reintentos, desconexión, borrado desde otro equipo y ambas decisiones ante cambios incompatibles. Ejecutar con npm run test:ui -- tests/ui/personalSync.test.ts.
 - En una base temporal de Edge se comprobó reapertura con cola y respaldo, reversión de una transacción interrumpida, escrituras desde dos conexiones, cambio de cuenta y retirada selectiva de una réplica. Son pruebas en un equipo de escritorio.
 
+### Revisión interactiva
+
+Solo en el servidor de desarrollo, abrir **Mis amigos → Revisar datos locales · Pruebas**. La vista usa las selecciones del mismo navegador y origen. Revisar los grupos desplegables y las excepciones. Cancelar no guarda una réplica. Al confirmar la titularidad y guardar, se relee el origen dentro de la operación de escritura. Si cambió o ya hay una copia se pide revisar de nuevo. Se cotejan respaldo, cola, filas y diferencias tras la escritura. La copia permanece en IndexedDB bajo un perfil de prueba de ese navegador. No se repite al volver a entrar, ni se incorporan cambios posteriores de la agenda. Los originales siguen siendo los datos activos.
+
+**Probar con dos dispositivos ficticios** utiliza otro perfil, sin mezclar datos personales. Parte de dos diferencias preparadas de asistencia y eliminación de un concierto. Cada botón aplica la elección indicada y comprueba la revisión vigente. La elección local queda en cola, la otra conserva la versión recibida. Las decisiones sobreviven al cierre. Tras resolver ambas, se puede repetir el ejemplo. No hay intercambio entre dispositivos físicos.
+
 ### Trabajo pendiente
 
-La maqueta de servidor intercambia instantáneas al cambiar el cursor. Faltan transporte asíncrono, autenticación, permisos en servidor, recuperación de cursores caducados y retención de borrados. La copia inicial protege las referencias originales, pero no se ha habilitado la restauración al formato anterior ni la interfaz para revisar diferencias. Antes de activar la migración hay que verificar el contenido tras escribir, ensayar cuotas y cierres en móviles, gestionar salida de sesión y aprobar el cambio de almacenamiento. No se ha conectado este código a los botones de la aplicación.
+La maqueta de servidor intercambia instantáneas al cambiar el cursor. Faltan transporte asíncrono, autenticación, permisos en servidor, recuperación de cursores caducados y retención de borrados. La copia inicial protege las referencias originales. Antes de activar la migración quedan la restauración al formato anterior, la retirada de copias de prueba, las cuotas y cierres en móviles, la salida de sesión y la aprobación del cambio de almacenamiento. La interfaz de ensayo en español queda fuera de producción.
 
 ## Fuentes oficiales consultadas
 

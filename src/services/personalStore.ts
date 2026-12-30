@@ -48,3 +48,16 @@ export function forgetReplica(db: IDBDatabase, user: string, device: string): Pr
     tx.objectStore('replicas').delete([user, device]);
   });
 }
+
+export function readPersonalStore(db: IDBDatabase, user: string, device: string): Promise<Replica> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('replicas', 'readonly');
+    const request = tx.objectStore('replicas').get([user, device]);
+    tx.onabort = () => reject(tx.error ?? Error('Storage aborted'));
+    tx.oncomplete = () => {
+      const state: Replica = request.result ?? replica(user, device);
+      if (state.schema !== 1 || state.user !== user || state.device !== device) reject(Error('Invalid snapshot'));
+      else resolve(state);
+    };
+  });
+}

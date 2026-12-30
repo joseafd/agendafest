@@ -1,0 +1,28 @@
+.pm-review {
+  box-sizing: border-box;
+  width: min(100%, 36rem);
+  margin: 1rem auto;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border-radius: 1rem;
+  background: #f6fbfa;
+  color: #152f32;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.pm-review :is(h2,h3,p,strong,legend,label,summary,li) { color: inherit; margin: .6rem 0; }
+.pm-review strong { color: #075e5a; }
+.pm-review details { border-bottom: 1px solid #bdd6d3; }
+.pm-review summary, .pm-review label { display: list-item; padding: .6rem 0; cursor: pointer; font-weight: 600; }
+.pm-review label { display: block; }
+.pm-review input { accent-color: #075e5a; width: 1.15rem; height: 1.15rem; vertical-align: middle; }
+.pm-review fieldset { min-width: 0; margin: 1rem 0; border: 1px solid #9dbbb9; border-radius: .75rem; }
+.pm-review legend { font-weight: 700; padding-inline: .35rem; }
+.pm-review button {
+  display: block; width: 100%; padding: .8rem; margin-top: .65rem;
+  border: 1px solid #075e5a; border-radius: .75rem;
+  background: #075e5a; color: white; font: inherit; font-weight: 650; cursor: pointer;
+}
+.pm-review .pm-alt { background: white; color: #075e5a; }
+.pm-review button:disabled { background: #dce5e4; color: #475757; cursor: default; }
+.pm-review [role="alert"] { color: #92253a; }

@@ -6,9 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Cuentas · Revisión y conflictos en desarrollo · 30 de diciembre de 2026
+
+En desarrollo, abrir Mis amigos → Revisar datos locales · Pruebas. [Alcance del ensayo](CUENTAS_Y_SINCRONIZACION.md#revisión-interactiva). Confirmación con comprobación de cambios, copia local por perfil y comparación de dos dispositivos ficticios en un perfil separado. Pasan 19 pruebas dirigidas y el recorrido aislado en Edge con IndexedDB. Sin cuentas reales, red ni cambios en producción. Siguiente paso pendiente de aprobación, validar en móviles y gestionar la retirada de la copia de prueba.
+
 ### Cuentas · Primera base local de sincronización · 30 de diciembre de 2026
 
-[Auditoría, componentes y pruebas](CUENTAS_Y_SINCRONIZACION.md#ensayo-local-de-migración-y-sincronización). Incorporados vista previa de solo lectura, réplica por cuenta y dispositivo, cola en IndexedDB y simulación de dos usuarios con tres dispositivos. 14 pruebas dirigidas y cinco comprobaciones de IndexedDB en Edge. Sin activar en la interfaz ni modificar datos reales. Pendiente conectar la confirmación de importación y la resolución de conflictos, validar en móviles y preparar el transporte real cuando se autorice. Consultar el resultado de Verificar AgendaFest para la revisión integrada.
+[Auditoría, componentes y pruebas](CUENTAS_Y_SINCRONIZACION.md#ensayo-local-de-migración-y-sincronización). Incorporados vista previa de solo lectura, réplica por cuenta y dispositivo, cola en IndexedDB y simulación de dos usuarios con tres dispositivos. 14 pruebas dirigidas y cinco comprobaciones de IndexedDB en Edge. Sin activar en la interfaz ni modificar datos reales. En esta primera fase quedaban pendientes la interfaz, las pruebas móviles y el transporte real. Consultar el resultado de Verificar AgendaFest para la revisión integrada.
 
 ### Infraestructura · Ensayo sin coste adicional · 30 de diciembre de 2026
 
