@@ -88,6 +88,35 @@ Mantener migraciones SQL versionadas, exportación de datos propios y copias res
 - **A3**. Comparación de agendas limitada a la edición autorizada, homónimos separados y respuesta sin señal enviada una sola vez. Un bloqueo sobrevenido impide reenviar la respuesta. Cambio de hora sin duplicar la cita.
 - **Antes de contratar**. Validar picos, reglas de retención y coste máximo con tráfico sintético autorizado. No se ha iniciado ninguna de estas pruebas con servicios externos.
 
+## Ensayo local de migración y sincronización
+
+Primera entrega de la fase local, 30 de diciembre de 2026. No existe aún registro en la aplicación. La identificación por usuario y dispositivo de las pruebas separa estados y no sustituye a la autenticación. No hay servidor externo, carga automática al arrancar, cambios de proveedor ni escrituras sobre la agenda original.
+
+### Auditoría de datos personales
+
+| Datos | Origen | Criterio de importación |
+| --- | --- | --- |
+| Festivales seguidos | af_followed_festivals | ID de festival. Si falta la clave, usar la relación conocida entre edición antigua y festival. Una lista vacía explícita prevalece. |
+| Ediciones | af_explicit_followed_editions y af_followed_editions | Conservar la edición aunque no haya correspondencia actual. Marcar los casos heredados sin festival para revisión. |
+| Preferencia | af_preferred_festival | Referencia singular, independiente de la asistencia. |
+| Bandas | af_followed_bands_v1 | Directorio acreditado cuando esté disponible. En otro caso, referencia de artista, aparición con fuente o actuación concreta. No fusionar por nombre. |
+| Cartel sin horario | af_agenda_announced_v1 | Validar la versión, conservar referencia a la fuente y el nombre normalizado. Con enlace confirmado, agrupar por actuación de esa edición. |
+| Conciertos con horario | af_&lt;edición&gt;_favorites | Mantener por edición y actuación, incluidas ediciones ausentes del catálogo activo. Aplicar solo sustituciones ya acreditadas. |
+
+Las apariciones canceladas, suspendidas o provisionales permanecen en la copia de origen para revisión y quedan fuera de las selecciones activas. La vista previa se detiene si falla la lectura, se detecta almacenamiento solo en memoria o un formato inválido. Se excluyen cachés del catálogo, filtros, avisos del dispositivo, idioma, sesión y credenciales. El respaldo local incluye las claves originales seleccionadas. No se envía al simulador de servidor.
+
+### Componentes y pruebas
+
+- personalImport.ts prepara la vista previa a petición expresa. Antes de aplicar en producto se debe mostrar la cuenta de destino, confirmar titularidad, comprobar que el origen no cambió y revisar incidencias.
+- personalSync.ts modela selecciones, revisiones por registro, borrados conservados y operaciones pendientes identificadas individualmente. El primer volcado es aditivo. En caso de divergencia se mantiene visible el dato confirmado y se conserva la alternativa local hasta elegir. Los reintentos usan la misma operación.
+- personalStore.ts escribe el estado y la cola en una transacción por usuario y dispositivo en IndexedDB. El resultado solo se devuelve tras confirmar la transacción. No mantener la transacción abierta durante el acceso a red.
+- tests/ui/personalSync.test.ts contiene 14 casos, incluido un servidor simulado en memoria con aislamiento entre cuentas, reintentos, desconexión, borrado desde otro equipo y ambas decisiones ante cambios incompatibles. Ejecutar con npm run test:ui -- tests/ui/personalSync.test.ts.
+- En una base temporal de Edge se comprobó reapertura con cola y respaldo, reversión de una transacción interrumpida, escrituras desde dos conexiones, cambio de cuenta y retirada selectiva de una réplica. Son pruebas en un equipo de escritorio.
+
+### Trabajo pendiente
+
+La maqueta de servidor intercambia instantáneas al cambiar el cursor. Faltan transporte asíncrono, autenticación, permisos en servidor, recuperación de cursores caducados y retención de borrados. La copia inicial protege las referencias originales, pero no se ha habilitado la restauración al formato anterior ni la interfaz para revisar diferencias. Antes de activar la migración hay que verificar el contenido tras escribir, ensayar cuotas y cierres en móviles, gestionar salida de sesión y aprobar el cambio de almacenamiento. No se ha conectado este código a los botones de la aplicación.
+
 ## Fuentes oficiales consultadas
 
 [Supabase, precios](https://supabase.com/pricing) · [SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Regiones](https://supabase.com/docs/guides/platform/regions) · [Políticas de acceso](https://supabase.com/docs/guides/database/postgres/row-level-security) · [Firebase Auth, límites](https://firebase.google.com/docs/auth/limits) · [Firestore, facturación](https://firebase.google.com/docs/firestore/pricing) · [Firestore sin conexión](https://firebase.google.com/docs/firestore/manage-data/enable-offline) · [Resend, precios](https://resend.com/pricing).
