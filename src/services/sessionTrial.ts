@@ -7,7 +7,7 @@ export type Action = 'open' | 'toggle' | 'differences' | 'clear' |
   { key: string; version: number; local: string; choice: 'local' | 'remote' };
 
 const concert: PersonalItem = { kind: 'act', id: 'Concierto del sábado', edition: 'Festival de ejemplo' };
-const visit: PersonalItem = { kind: 'attendance', id: 'Festival de ejemplo', choice: 'going' };
+const visit = { kind: 'attendance', id: 'Festival de ejemplo', choice: 'going' } as const satisfies PersonalItem;
 
 export function advance(local: Replica, server: Replica, online: boolean, action: Action) {
   if (local.user !== server.user || local.device === server.device) throw Error('Wrong profile');
