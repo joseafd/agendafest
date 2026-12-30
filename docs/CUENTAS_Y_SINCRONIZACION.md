@@ -66,12 +66,12 @@ Separar lectura pública del cartel, datos propios y proyecciones sociales permi
 
 ### Recorrido de sincronización
 
-1. **Sin cuenta.** Conservar el acceso local. No subir favoritos, horarios, contactos ni ubicación. El usuario activa voluntariamente la cuenta. Mostrar un resumen antes de la primera sincronización.
-2. **Primera entrada.** Guardar una copia local recuperable, leer las revisiones remotas y unir por identificador estable. Si dos selecciones coinciden, conservar una. Si se solapan, conservar ambas y mostrar el conflicto. Verificar la lectura posterior antes de marcar la migración completada.
+1. **Sin cuenta.** Conservar el acceso local. No subir favoritos, horarios, contactos ni ubicación. La cuenta es opcional.
+2. **Entrada con cuenta.** Recuperar automáticamente sus datos y reanudar únicamente su cola. Una cuenta nueva empieza vacía. Los datos anónimos de prueba quedan fuera. No pedir migración ni confirmación de titularidad de esos datos.
 3. **Edición local.** Registrar cambio y operación pendiente juntos en una transacción de IndexedDB mediante el adaptador de almacenamiento. Aislar cuentas. El servidor comprueba permisos, revisión e idempotencia. Confirmar por operación y descargar diferencias por cursor. Reintentar con espera progresiva.
 4. **Conflicto.** Fusionar entidades independientes. Ante dos cambios incompatibles sobre el mismo registro, devolver la versión actual y pedir elección. Un borrado confirmado no se deshace por un dispositivo antiguo. Propuesta de 30 días para marcas de borrado. Con cursor caducado, releer una instantánea y reconciliar aparte la cola pendiente.
 5. **Sin cobertura.** Mostrar la última actualización y diferenciar una respuesta pendiente de otra recibida. Invitaciones y alta de quedadas requieren red. Al reconectar, comprobar bloqueos, expiraciones y permisos antes de mostrar o enviar datos compartidos. Retirar las copias revocadas. Ningún dispositivo desconectado conoce una revocación remota al instante.
-6. **Salida y borrado.** Al cerrar sesión preguntar si se conservan los planes propios en ese dispositivo. Limpiar datos de terceros, tokens y colas de la cuenta. Al borrar la cuenta revocar sesiones, permisos, relaciones e invitaciones y eliminar datos propios sincronizados. Documentar la caducidad de copias antes de abrir la beta.
+6. **Salida y borrado.** Al salir retirar de la vista el perfil y limpiar credenciales y datos de terceros. Aislar los cambios pendientes hasta que vuelva su titular. Permitir quitar la copia del dispositivo sin borrar la cuenta. Al borrar la cuenta revocar sesiones, permisos, relaciones e invitaciones y eliminar datos propios sincronizados. Documentar la caducidad de copias antes de abrir la beta.
 
 ### Seguridad y salida del proveedor
 
@@ -107,21 +107,23 @@ Las apariciones canceladas, suspendidas o provisionales permanecen en la copia d
 
 ### Componentes y pruebas
 
-- personalImport.ts prepara la vista previa a petición expresa. Antes de aplicar en producto se debe mostrar la cuenta de destino, confirmar titularidad, comprobar que el origen no cambió y revisar incidencias.
+- personalImport.ts conserva el ensayo técnico previo para auditoría. La decisión 78 retira su interfaz y lo excluye del inicio de sesión.
 - personalSync.ts modela selecciones, revisiones por registro, borrados conservados y operaciones pendientes identificadas individualmente. El primer volcado es aditivo. En caso de divergencia se mantiene visible el dato confirmado y se conserva la alternativa local hasta elegir. Los reintentos usan la misma operación.
 - personalStore.ts escribe el estado y la cola en una transacción por usuario y dispositivo en IndexedDB. El resultado solo se devuelve tras confirmar la transacción. No mantener la transacción abierta durante el acceso a red.
 - tests/ui/personalSync.test.ts contiene 14 casos, incluido un servidor simulado en memoria con aislamiento entre cuentas, reintentos, desconexión, borrado desde otro equipo y ambas decisiones ante cambios incompatibles. Ejecutar con npm run test:ui -- tests/ui/personalSync.test.ts.
 - En una base temporal de Edge se comprobó reapertura con cola y respaldo, reversión de una transacción interrumpida, escrituras desde dos conexiones, cambio de cuenta y retirada selectiva de una réplica. Son pruebas en un equipo de escritorio.
 
-### Revisión interactiva
+### Sesiones y recuperación
 
-Solo en el servidor de desarrollo, abrir **Mis amigos → Revisar datos locales · Pruebas**. La vista usa las selecciones del mismo navegador y origen. Revisar los grupos desplegables y las excepciones. Cancelar no guarda una réplica. Al confirmar la titularidad y guardar, se relee el origen dentro de la operación de escritura. Si cambió o ya hay una copia se pide revisar de nuevo. Se cotejan respaldo, cola, filas y diferencias tras la escritura. La copia permanece en IndexedDB bajo un perfil de prueba de ese navegador. No se repite al volver a entrar, ni se incorporan cambios posteriores de la agenda. Los originales siguen siendo los datos activos.
+Solo en desarrollo, abrir **Mis amigos → Probar sesiones y recuperación**. Entrar como Ana, guardar un concierto, cerrar sesión y entrar como Luis. El concierto pertenece solo a Ana. Borrar la copia del dispositivo cierra la sesión y permite verificar la recuperación automática en la siguiente entrada. El borrado se impide si hay operaciones o diferencias pendientes. Para probar conflictos ficticios elegir **Simular diferencias entre dispositivos**.
 
-**Probar con dos dispositivos ficticios** utiliza otro perfil, sin mezclar datos personales. Parte de dos diferencias preparadas de asistencia y eliminación de un concierto. Cada botón aplica la elección indicada y comprueba la revisión vigente. La elección local queda en cola, la otra conserva la versión recibida. Las decisiones sobreviven al cierre. Tras resolver ambas, se puede repetir el ejemplo. No hay intercambio entre dispositivos físicos.
+Con la cobertura simulada desactivada, guardar o quitar un concierto. La cola se conserva al salir y se procesa al recuperar cobertura o volver a entrar con conexión simulada. La cuenta y la copia del navegador son dos registros de IndexedDB aislados por perfil. sessionTrial.ts los actualiza en una sola transacción durante el ensayo conectado. Al borrar todos los datos del navegador se pierden ambos. La pantalla no lee, asigna ni borra las preferencias anónimas ni los respaldos del ensayo anterior.
+
+Ejecutar npm run test:ui -- tests/ui/personalSync.test.ts tests/ui/personalMigration.test.tsx. Las pruebas de interfaz simulan la persistencia. El recorrido aislado en Edge usa IndexedDB real con inyección de un error de cuota y aborto de transacción.
 
 ### Trabajo pendiente
 
-La maqueta de servidor intercambia instantáneas al cambiar el cursor. Faltan transporte asíncrono, autenticación, permisos en servidor, recuperación de cursores caducados y retención de borrados. La copia inicial protege las referencias originales. Antes de activar la migración quedan la restauración al formato anterior, la retirada de copias de prueba, las cuotas y cierres en móviles, la salida de sesión y la aprobación del cambio de almacenamiento. La interfaz de ensayo en español queda fuera de producción.
+La simulación local no autentica, no garantiza confidencialidad ante acceso físico y no sustituye a una copia remota. Validar en móviles, incluido el cierre del proceso y el agotamiento real de espacio. Antes de activar cuentas faltan autorización, autenticación, permisos en servidor, transporte asíncrono, recuperación de cursores caducados y retención de borrados.
 
 ## Fuentes oficiales consultadas
 

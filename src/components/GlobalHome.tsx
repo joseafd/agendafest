@@ -371,9 +371,9 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
         {(agendaMounted || section === 'agenda') && <div hidden={section !== 'agenda'}><PersonalAgenda active={active && section === 'agenda'} editions={editions} language={language} today={todayStr} catalog={catalog} resurrectionWatch={resurrectionWatch} onOpen={id => openProgramme(id, 'agenda')} onExplore={exploreFestivals} /></div>}
         {section === 'friends' && PersonalMigration && (reviewOpen
           ? <React.Suspense fallback={<p>Abriendo revisión…</p>}>
-              <PersonalMigration editions={editions} close={() => setReviewOpen(false)} />
+              <PersonalMigration close={() => setReviewOpen(false)} />
             </React.Suspense>
-          : <button type="button" onClick={() => setReviewOpen(true)}>Revisar datos locales · Pruebas</button>)}
+          : <button type="button" onClick={() => setReviewOpen(true)}>Probar sesiones y recuperación</button>)}
         {section === 'friends' && !reviewOpen && <PersonalFriends language={language} />}
       </div>
 

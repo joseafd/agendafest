@@ -1,89 +1,111 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import PersonalMigration from '../../src/components/PersonalMigration';
+import SessionTrial from '../../src/components/PersonalMigration';
 import { replica, selection, type Replica } from '../../src/services/personalSync';
 import { storage } from '../../src/services/storage';
-import * as store from '../../src/services/personalStore';
+import * as trial from '../../src/services/sessionTrial';
 
-const editions = [];
 const copies = new Map<string, Replica>();
-const click = async (name: string) => fireEvent.click(await screen.findByText(name));
+const click = async (text: string) => fireEvent.click(await screen.findByText(text));
+const start = () => render(<SessionTrial close={vi.fn()} />);
 
 beforeEach(() => {
   copies.clear();
-  vi.spyOn(store, 'openPersonalStore').mockResolvedValue({ close() {} } as IDBDatabase);
-  vi.spyOn(store, 'readPersonalStore').mockImplementation(async (_, user, device) =>
-    structuredClone(copies.get(user) ?? replica(user, device)));
-  vi.spyOn(store, 'updatePersonalStore').mockImplementation(async (_, user, device, change) => {
-    const next = structuredClone(copies.get(user) ?? replica(user, device));
-    change(next);
-    copies.set(user, structuredClone(next));
-    return next;
+  vi.spyOn(trial, 'runSession').mockImplementation(async (user, online, action) => {
+    const local = structuredClone(copies.get(user) ?? replica(user, 'browser'));
+    const server = structuredClone(copies.get(user + '-server') ?? replica(user, 'account'));
+    trial.advance(local, server, online, action);
+    if (action === 'clear') copies.delete(user);
+    else copies.set(user, local);
+    copies.set(user + '-server', server);
+    return local;
   });
-  storage.setJson('af_followed_festivals', ['Metal Fest']);
 });
 
-it('previews without writing and allows cancellation', async () => {
-  const close = vi.fn();
-  render(<PersonalMigration editions={editions} close={close} />);
-  await click('Festivales (1)');
-  expect(screen.getByText('Metal Fest')).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Guardar copia local' }).hasAttribute('disabled')).toBe(true);
-  await click('Cancelar');
-  expect(close).toHaveBeenCalledOnce();
-  expect(copies.size).toBe(0);
+it('recovers confirmed data after cache removal without importing anonymous data', async () => {
+  storage.setJson('af_followed_festivals', ['Anonymous']);
+  start();
+  await click('Entrar como Ana');
+  await click('Guardar concierto');
+  await click('Borrar copia del dispositivo');
+  await click('Confirmar borrado y salir');
+  await click('Entrar como Luis');
+  await screen.findByText('Sin selecciones guardadas');
+  expect(copies.has('Ana')).toBe(false);
+  await click('Cerrar sesión');
+  await click('Entrar como Ana');
+  await screen.findByText('Concierto del sábado · Guardado');
+  expect(selection(copies.get('Ana')!)).toHaveLength(1);
+  expect(storage.getString('af_followed_festivals')).toBe('["Anonymous"]');
 });
 
-it('requires a new review after a change, verifies storage and never reimports', async () => {
-  const view = <PersonalMigration editions={editions} close={vi.fn()} />;
-  const first = render(view);
-  await click('Estos datos son míos');
-  storage.setJson('af_followed_festivals', ['Rock Fest']);
-  await click('Guardar copia local');
-  expect((await screen.findByRole('alert')).textContent).toContain('han cambiado');
-  expect(copies.size).toBe(0);
-  await click('Volver a revisar');
-  await click('Estos datos son míos');
-  await click('Guardar copia local');
-  await screen.findByText(/Copia local verificada/);
-  expect(selection([...copies.values()][0])).toEqual([{ kind: 'festival', id: 'Rock Fest' }]);
-  first.unmount();
-  render(view);
-  await screen.findByText(/Copia local verificada/);
-  expect(store.updatePersonalStore).toHaveBeenCalledTimes(2);
-  expect(storage.getString('af_followed_festivals')).toEqual('["Rock Fest"]');
+it('persists offline edits through closure, reconnects once and respects deletions', async () => {
+  const view = start();
+  await click('Entrar como Ana');
+  await click('Simular pérdida de cobertura');
+  await click('Guardar concierto');
+  await screen.findByText(/Pendientes de envío: 1/);
+  expect(screen.queryByText('Borrar copia del dispositivo')).toBeNull();
+  expect(selection(copies.get('Ana-server')!)).toEqual([]);
+  view.unmount();
+  start();
+  await click('Entrar como Ana');
+  await screen.findByText('Concierto del sábado · Guardado');
+  expect(copies.get('Ana-server')!.cursor).toBe(1);
+  await click('Simular pérdida de cobertura');
+  await click('Quitar concierto');
+  await click('Recuperar cobertura');
+  await screen.findByText(/Con conexión simulada/);
+  await click('Cerrar sesión');
+  await click('Entrar como Ana');
+  await screen.findByText('Sin selecciones guardadas');
+  expect(copies.get('Ana-server')!.cursor).toBe(2);
 });
 
-it('resolves both directions independently and keeps the example isolated', async () => {
-  render(<PersonalMigration editions={editions} close={vi.fn()} />);
-  await click('Probar con dos dispositivos ficticios');
+it('persists both conflict choices across sessions', async () => {
+  start();
+  await click('Entrar como Ana');
+  await click('Simular diferencias entre dispositivos');
   await click('Este dispositivo · Voy');
   await screen.findByText('Diferencias pendientes · 1');
   await click('Otro dispositivo · Eliminado');
-  await screen.findByText('Todas las diferencias resueltas');
-  expect(selection([...copies.values()][0])).toEqual([{ kind: 'attendance', id: 'Festival de ejemplo', choice: 'going' }]);
-  await click('Volver a mis datos');
-  await screen.findByText('Metal Fest');
-  expect(copies.size).toBe(1);
+  await click('Cerrar sesión');
+  await click('Entrar como Ana');
+  await screen.findByText('Festival de ejemplo · Voy');
+  expect(selection(copies.get('Ana-server')!)).toHaveLength(1);
 });
 
-it('rejects a stale conflict and keeps the newer revision', async () => {
-  render(<PersonalMigration editions={editions} close={vi.fn()} />);
-  await click('Probar con dos dispositivos ficticios');
-  await screen.findByText('Diferencias pendientes · 2');
-  const current = [...copies.values()][0];
-  for (const row of current.rows.values()) row.version++;
-  await click('Otro dispositivo · Me interesa');
-  await screen.findByRole('alert');
-  expect(current.conflicts.size).toBe(2);
+it('rejects stale decisions and clearing a pending queue', () => {
+  const local = replica('Ana', 'browser');
+  const server = replica('Ana', 'account');
+  trial.advance(local, server, true, 'differences');
+  const [key, value] = [...local.conflicts][0];
+  expect(() => trial.advance(local, server, true, {
+    key, local: JSON.stringify(value), version: 0, choice: 'local',
+  })).toThrow('stale');
+  expect(() => trial.advance(local, server, true, 'clear')).toThrow('pending');
+  expect(local.conflicts.size).toBe(2);
+  expect(() => trial.advance(local, replica('Luis', 'account'), true, 'open')).toThrow('Wrong profile');
 });
 
-it('does not confirm a failed transaction', async () => {
-  vi.mocked(store.updatePersonalStore).mockRejectedValueOnce(Error('quota'));
-  render(<PersonalMigration editions={editions} close={vi.fn()} />);
-  await click('Estos datos son míos');
-  await click('Guardar copia local');
+it('does not claim to save or lose the previous selection when quota is exhausted', async () => {
+  start();
+  await click('Entrar como Luis');
+  await click('Guardar concierto');
+  await screen.findByText('Quitar concierto');
+  vi.mocked(trial.runSession).mockRejectedValueOnce(new DOMException('Full', 'QuotaExceededError'));
+  await click('Quitar concierto');
   await screen.findByRole('alert');
-  expect(screen.queryByText(/Copia local verificada/)).toBeNull();
-  expect(copies.size).toBe(0);
+  await click('Actualizar perfil');
+  await screen.findByText('Concierto del sábado · Guardado');
+});
+
+it('ignores a delayed profile read after logout', async () => {
+  vi.mocked(trial.runSession).mockReturnValueOnce(new Promise<Replica>(() => {}));
+  start();
+  await click('Entrar como Ana');
+  await click('Cerrar sesión');
+  await click('Entrar como Luis');
+  await screen.findByText('Sin selecciones guardadas');
+  expect(screen.queryByText('Perfil de Ana')).toBeNull();
 });

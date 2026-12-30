@@ -231,6 +231,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 77. **Cierre funcional de Mis amigos** — *30 de diciembre de 2026.* Finaliza el prototipado. La primera versión incluye cuenta opcional, amistad, asistencia por edición, permisos explícitos de agenda, coincidencias en lista, concierto actual y siguiente, propuesta de hueco y quedadas con lectura sin cobertura y respuesta pendiente. Se aplazan columnas avanzadas, optimización de subgrupos, grupos permanentes, ubicación y resumen posterior. La comparación por columnas de la decisión 73 permanece en la maqueta. No se incorpora chat. [Alcance y plan](MIS_AMIGOS.md#17-primera-versión-social-operativa). No se elige proveedor ni se inicia implementación.
 
+78. **Recuperación automática por cuenta** — *30 de diciembre de 2026.* Al iniciar sesión deben recuperarse los datos de esa cuenta sin pedir una migración manual. Los datos actuales de pruebas son prescindibles y quedan fuera de la incorporación inicial. No asignar datos anónimos al primer usuario del dispositivo. Esta decisión no ordena borrar datos existentes ni activar servicios externos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

@@ -6,9 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Cuentas · Recuperación automática y sesiones de prueba · 30 de diciembre de 2026
+
+Decisión 78. Sin migración manual de datos de prueba. En desarrollo, Mis amigos → Probar sesiones y recuperación. [Ensayo actual](CUENTAS_Y_SINCRONIZACION.md#sesiones-y-recuperación). Dos perfiles ficticios, recuperación automática, cierre, borrado selectivo, cola sin conexión y gestión de diferencias. Pasan 20 pruebas dirigidas. En Edge con IndexedDB se comprobó el recorrido y la reversión ante un error de cuota inyectado y una transacción abortada. Ambas copias residen en el navegador. Faltan validación móvil y, cuando se autorice, autenticación y almacenamiento remoto. Sin cambios en producción.
+
 ### Cuentas · Revisión y conflictos en desarrollo · 30 de diciembre de 2026
 
-En desarrollo, abrir Mis amigos → Revisar datos locales · Pruebas. [Alcance del ensayo](CUENTAS_Y_SINCRONIZACION.md#revisión-interactiva). Confirmación con comprobación de cambios, copia local por perfil y comparación de dos dispositivos ficticios en un perfil separado. Pasan 19 pruebas dirigidas y el recorrido aislado en Edge con IndexedDB. Sin cuentas reales, red ni cambios en producción. Siguiente paso pendiente de aprobación, validar en móviles y gestionar la retirada de la copia de prueba.
+Ensayo anterior retirado por la decisión 78. Confirmación con comprobación de cambios, copia local por perfil y comparación de dos dispositivos ficticios en un perfil separado. Pasan 19 pruebas dirigidas y el recorrido aislado en Edge con IndexedDB. Sin cuentas reales, red ni cambios en producción.
 
 ### Cuentas · Primera base local de sincronización · 30 de diciembre de 2026
 
