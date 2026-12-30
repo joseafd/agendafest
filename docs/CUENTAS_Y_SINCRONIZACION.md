@@ -16,6 +16,8 @@ Mantener el catálogo público y Studio separados de las cuentas. Probar Postgre
 
 La ventaja de PostgreSQL para esta beta es concentrar invitaciones, amistades, bloqueos y permisos por edición en una transacción. Firebase sigue siendo viable si se prioriza el soporte de sincronización del cliente. El límite de correos de Spark afecta al método de acceso elegido.
 
+Para el piloto sin inversión, consultar la [auditoría de infraestructura](INFRAESTRUCTURA_COSTE_CERO.md). Amplía los supuestos de disco y correo y distingue la posibilidad de usar Free de la conveniencia de pagar por continuidad.
+
 ## Presupuesto reproducible
 
 Hipótesis por persona activa al mes, no mediciones de producción. Dos correos, 20 sesiones, 20 lecturas y 4 escrituras por sesión, 2 MB de salida y 100 KB de datos persistentes por cuenta. Un mes de 30 días y unidades decimales. Se excluyen vídeos y fotos del catálogo. La estimación de disco supone tantas cuentas totales como activas y debe sustituirse por el total histórico real, índices, copias, eventos de borrado y margen.

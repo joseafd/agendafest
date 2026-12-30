@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (30 de diciembre de 2026)
 
+### Infraestructura · Ensayo sin coste adicional · 30 de diciembre de 2026
+
+[Auditoría, arquitectura propuesta y umbrales](INFRAESTRUCTURA_COSTE_CERO.md). Simulador independiente AgendaFest_Costes.html comprobado en Edge a 360 y 1.280 px. Objetivo de ensayo de 1.000 activos condicionado al correo, cuotas y carga. Pendiente medir el artefacto limpio y el consumo de servicios, comprobar origen y preservar selecciones antes de cualquier migración. No se han tocado DNS, proveedores, monitores, aplicación ni despliegue.
+
 ### Mis amigos · Diseño cerrado y plan de integración · 30 de diciembre de 2026
 
 Decisión 77. Termina el prototipado. [Alcance y secuencia de integración](MIS_AMIGOS.md#17-primera-versión-social-operativa) y [análisis de cuentas y costes](CUENTAS_Y_SINCRONIZACION.md). Primera opción de ensayo Supabase y Resend, pendiente de decisión. Siguiente paso propuesto, validar Mi agenda y el recorrido social en móviles físicos y preparar el ensayo local de migración. No se han creado cuentas, realizado pruebas de carga, iniciado desarrollo funcional ni publicado cambios.
