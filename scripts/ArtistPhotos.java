@@ -24,7 +24,7 @@ class ArtistPhotos {
         }
         BufferedImage image = ImageIO.read(new ByteArrayInputStream(source));
         if (image == null || image.getColorModel().getNumComponents() != 3) return 0;
-        double scale = Math.min(1, 1280.0 / Math.max(image.getWidth(), image.getHeight()));
+        double scale = Math.min(1, 1024.0 / Math.max(image.getWidth(), image.getHeight()));
         int w = Math.max(1,(int)Math.round(image.getWidth()*scale));
         int h = Math.max(1,(int)Math.round(image.getHeight()*scale));
         BufferedImage resized = new BufferedImage(w,h,BufferedImage.TYPE_INT_RGB);
@@ -39,7 +39,10 @@ class ArtistPhotos {
             writer.setOutput(stream);
             ImageWriteParam options = writer.getDefaultWriteParam();
             options.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            options.setCompressionQuality(0.85f);
+            options.setCompressionQuality(0.84f);
+            if (options instanceof javax.imageio.plugins.jpeg.JPEGImageWriteParam jpeg) {
+                jpeg.setOptimizeHuffmanTables(true);
+            }
             writer.write(null,new IIOImage(resized,null,null),options);
         } finally { writer.dispose(); }
         if (data.size() >= size * .85) return 0;

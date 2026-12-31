@@ -1,5 +1,6 @@
 // The build fills both lists from the final dist directory.
 const CACHE_NAME = 'agendafest-cache-__BUILD__';
+const PHOTO_CACHE = 'agendafest-public-media-__MEDIA_VERSION__';
 const CORE = /* CORE */ [];
 const MEDIA = /* MEDIA */ [];
 const ARTIST_THUMBNAIL_CACHE = 'agendafest-artist-thumbnails-v2';
@@ -30,7 +31,8 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (/^agendafest-cache-/.test(cacheName) && cacheName !== CACHE_NAME) {
+          if ((cacheName.startsWith('agendafest-cache-') && cacheName !== CACHE_NAME) ||
+              (cacheName.startsWith('agendafest-public-media-') && cacheName !== PHOTO_CACHE)) {
             return caches.delete(cacheName);
           }
         })
@@ -47,7 +49,7 @@ async function serveArtistThumbnail(request) {
   let cache;
   try {
     if (MEDIA.length) {
-      const pinned = await (await caches.open(CACHE_NAME)).match(request);
+      const pinned = await (await caches.open(PHOTO_CACHE)).match(request);
       if (pinned) return pinned;
     }
     cache = await caches.open(ARTIST_THUMBNAIL_CACHE);
@@ -97,7 +99,7 @@ async function serveCore(request) {
 }
 
 async function serveMedia(request) {
-  const cache = await caches.open(CACHE_NAME);
+  const cache = await caches.open(PHOTO_CACHE);
   const stored = await cache.match(request);
   if (stored) return stored;
   try {
@@ -115,17 +117,18 @@ self.addEventListener('fetch', event => {
       r.headers?.has('authorization') || r.cache === 'no-store') return;
   const url = new URL(r.url);
   const type = publicResource(url);
-  if (type === 'core') event.respondWith(serveCore(r));
+  if (type === 'core') event.respondWith(serveCore(r).catch(()=>fetch(r)));
   else if (type === 'thumb') event.respondWith(serveArtistThumbnail(r));
-  else if (type === 'media') event.respondWith(serveMedia(r));
+  else if (type === 'media') event.respondWith(serveMedia(r).catch(()=>fetch(r)));
 });
 
 async function editionPack({ edition, images, action }) {
   if (!edition || typeof edition !== 'string' || edition.length > 200 ||
       !Array.isArray(images) || images.length > 600) throw Error('Invalid pack');
   const scope = self.registration.scope;
-  const cache = await caches.open(CACHE_NAME);
-  const marker = new URL('./__packs/' + encodeURIComponent(edition),scope).href;
+  const cache = await caches.open(PHOTO_CACHE);
+  const coreCache = await caches.open(CACHE_NAME);
+  const marker = new URL('./__packs/id-' + encodeURIComponent(edition),scope).href;
   const paths = [...new Set(images.map(path => new URL(path,scope))
     .filter(url => ['media','thumb'].includes(publicResource(url))).map(url => url.href))];
   const saved = await cache.match(marker);
@@ -135,11 +138,11 @@ async function editionPack({ edition, images, action }) {
   const missing = [];
   for (const path of [...PRECACHE_ASSETS,...CORE]) {
     const key = new URL(path,scope).href;
-    if (!await cache.match(key)) missing.push(key);
+    if (!await coreCache.match(key)) missing.push(key);
   }
   if (missing.length) {
     if (action === 'status') return { status:'idle' };
-    await cache.addAll(missing);
+    await coreCache.addAll(missing);
   }
   let skipped = 0;
   for (const path of paths) {

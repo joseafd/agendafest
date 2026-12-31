@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Check } from 'lucide-react';
 import { localImage } from '../utils/artistArtwork';
 import type { EdicionConfig, FestivalEdition } from '../data/festivalData';
@@ -42,15 +42,17 @@ export function OfflineEdition({ config, language, logo, edition }: { edition?: 
     config.mapa && config.mapa !== 'MAPA.jpg' && './images/' + config.mapa + '?v=2',
     ...editionThumbnails(id),...(edition?.days ?? []).flatMap(day=>day.acts.map(act=>localImage(act.band)))].filter(value=>value && (value.startsWith(window.location.origin + '/') || !/^(?:https?:|data:|\/\/)/i.test(value))));
   const [result,setResult] = useState<Result>({status:'idle'});
+  const sequence = useRef(0);
   const [active,setActive] = useState(false);
   useEffect(()=>{
     if (!navigator.serviceWorker?.addEventListener) return;
     let live = true;
     const check = () => {
       if (!navigator.serviceWorker.controller) return;
+      const checkId = ++sequence.current;
       setActive(true);
-      pack(id,paths,'status').then(value=>{if(live) setResult(value);})
-        .catch(()=>{if(live) setResult({status:'idle'});});
+      pack(id,paths,'status').then(value=>{if(live && sequence.current === checkId) setResult(value);})
+        .catch(()=>{if(live && sequence.current === checkId) setResult({status:'idle'});});
     };
     check();
     navigator.serviceWorker.addEventListener('controllerchange',check);
@@ -60,9 +62,12 @@ export function OfflineEdition({ config, language, logo, edition }: { edition?: 
   const [download,busy,ready,partial,error,refresh,description] = copy[language];
   const saved = result.status === 'ready' || result.status === 'partial';
   const save = async () => {
+    const request = ++sequence.current;
     setResult({status:'busy'});
-    try { setResult(await pack(id,paths,'save')); }
-    catch { setResult({status:'error'}); }
+    try {
+      const current = await pack(id,paths,'save');
+      if (sequence.current === request) setResult(current);
+    } catch { if (sequence.current === request) setResult({status:'error'}); }
   };
   return <div className="af-pack">
     <button type="button" disabled={result.status === 'busy'} onClick={save}>
