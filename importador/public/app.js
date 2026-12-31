@@ -9,6 +9,13 @@ function showIntakeMode(selected) {
 }
 for (const mode of intakeModes) mode.addEventListener('click', () => showIntakeMode(mode.id));
 
+const spotifyErrors = {
+  auth_error: 'Autenticación rechazada (401)',
+  forbidden: 'Acceso denegado (403)',
+  rate_limited: 'Límite de consultas (429)',
+  dns_error: 'Fallo de DNS',
+  api_error: 'Servicio no disponible'
+};
 const catalogForm = document.getElementById('catalogForm');
 if (catalogForm) {
   const url = document.getElementById('catalogUrl');
@@ -554,11 +561,11 @@ if (catalogForm) {
       if (spotifyPhotoReview?.unavailable) status.textContent += ' No se pudo comprobar el cartel para Spotify; el alta sigue disponible.';
       else if (spotifyPhotoReview) {
         const { total, counts, searchCounts = {} } = spotifyPhotoReview;
-        if (spotifyPhotoReview.notConfigured) status.textContent += ' Spotify no está configurado.';
+        if (spotifyPhotoReview.notConfigured) status.textContent += ' Alta sin API de Spotify.';
         const coverage = spotifyPhotoReview.coverage;
-        if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} con foto alternativa · ${coverage.accreditedNew} nuevas por ID acreditado · ${coverage.candidateNew} candidatas únicas · ${coverage.counts.ambiguous} ambiguas · ${coverage.counts.missing} sin foto acreditada.`;
+        if (coverage) photoCoverage.textContent = `${coverage.current}/${coverage.total} con foto guardada o promocional · ${coverage.accreditedNew} nuevas por ID acreditado · ${coverage.candidateNew} candidatas únicas · ${coverage.counts.ambiguous} ambiguas · ${coverage.counts.missing} sin foto acreditada.`;
         appendText(intakeFields, `Consultas Spotify: ${spotifyPhotoReview.requests} nuevas, ${spotifyPhotoReview.reused ?? 0} reutilizadas.`);
-        if (spotifyPhotoReview.stopped) status.textContent += ' Spotify ha interrumpido la consulta; los resultados válidos se conservan temporalmente.';
+        if (spotifyPhotoReview.stopped) status.textContent += ' Spotify · ' + (spotifyErrors[spotifyPhotoReview.failure] || spotifyErrors.api_error) + '. Puedes continuar con las demás fuentes.';
         appendText(intakeFields, `Fotos Spotify: ${counts.spotify ?? 0}/${total} propuestas; ${counts.protected ?? 0} protegidas; ${counts['needs-identity'] ?? 0} sin ID acreditado; ${counts.deferred ?? 0} pendientes de otro lote; ${(counts.unavailable ?? 0) + (counts['no-photo'] ?? 0) + (counts['identity-conflict'] ?? 0)} excepciones. No se han publicado.`);
         appendText(intakeFields, `Búsqueda por nombre y variantes: ${searchCounts['candidate-photo'] ?? 0} candidatas únicas con foto, ${searchCounts.ambiguous ?? 0} apariciones ambiguas, ${searchCounts['no-match'] ?? 0} sin perfil localizado, ${searchCounts['no-photo'] ?? 0} sin foto y ${(searchCounts.deferred ?? 0) + (searchCounts.unavailable ?? 0)} pendientes. Las candidatas no acreditan identidad.`);
         intakeReviewPanel.hidden = false;
@@ -599,6 +606,7 @@ if (catalogForm) {
           }
           const links = result.spotifyUrl ? [{name: 'Ver en Spotify', spotifyUrl: result.spotifyUrl, thumbnailUrl: result.thumbnailUrl, imageUrl: result.imageUrl}] : result.candidates ?? [];
           const fallback = officialLink(result.fallbackPhoto || (result.status === 'protected' ? result.preferredPhoto : ''));
+          const originLabel = {festival:'Foto del festival',band:'Foto oficial de la banda',saved:'Foto guardada en la ficha'}[result.photoOrigin?.kind];
           const placeholder = text => { const el = document.createElement('div'); el.className = 'studio-photo-placeholder'; el.textContent = text; return el; };
           const qualityConflict = qualityRows.get(key)?.issues.some(i => i.severity === 'error' && ['spotifyUrl', 'imageUrl'].includes(i.field) && (i.protected || i.code==='shared-spotify')); 
           const blocked = ['protected', 'identity-conflict'].includes(result.status) || match?.status === 'conflict' || qualityConflict;
@@ -656,7 +664,7 @@ if (catalogForm) {
             item.dataset.photoAccepted = accepted && !(blocked && result.status !== 'protected') ? 'yes' : 'no';
             item.dataset.photoPending = pending ? 'yes' : 'no'; item.dataset.photoIssue = issue || 'Por comprobar';
             chip.textContent = blocked && !(protectedArtistId && selection?.manual) ? issue : selection?.kind === 'chosen' ? (selection.spotifyUrl?'Foto elegida · Spotify':'Foto elegida') : selection?.kind === 'auto' ? 'Foto de Spotify validada' : selection?.kind === 'accredited' ? 'Foto por ID acreditado' :
-              pending ? issue : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa disponible';
+              pending ? issue : originLabel ? originLabel : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa disponible';
             chip.dataset.state = blocked && result.status !== 'protected' ? 'conflict' : !pending ? 'checked' : 'pending';
             if (fallbackHolder) fallbackHolder.hidden = !!selection;
             for (const option of options) {
@@ -672,7 +680,10 @@ if (catalogForm) {
           if (fallback) {
             const holder = document.createElement('div'); holder.className = 'studio-photo'; fallbackHolder = holder;
             const img = document.createElement('img'); img.src = fallback; img.alt = `Foto alternativa de ${result.name}`; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-            const caption = document.createElement('span'); caption.className = 'studio-photo-link'; caption.textContent = result.status === 'protected' ? 'Foto protegida' : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa';
+            const caption = document.createElement('span'); caption.className = 'studio-photo-link'; caption.textContent = originLabel ? originLabel : result.status === 'protected' ? 'Foto protegida' : result.status==='saved' ? 'Foto guardada en la ficha' : 'Foto alternativa';
+            const source = officialLink(result.photoOrigin?.source);
+            if(source) caption.append(' · ',makeLink(source,'Fuente'));
+            if(result.photoOrigin?.credit) caption.append(' · ', result.photoOrigin.credit);
             img.addEventListener('error', () => { fallbackAvailable = false; img.replaceWith(placeholder('Foto alternativa no accesible')); refreshPhoto(); filterPhotoRows(); }, { once: true }); holder.append(img, caption); photos.append(holder);
           }
           for (const candidate of links) {
@@ -697,7 +708,7 @@ if (catalogForm) {
               link.append(image);
             } else link.append(placeholder('Sin miniatura'));
             link.append(caption); photos.append(holder);
-            if (eligible && result.status === 'needs-identity') {
+            if (eligible && (result.status === 'needs-identity' || result.photoReviewed)) {
               option.button = actionButton(isAmbiguous ? 'Elegir esta foto' : 'Aceptar foto Spotify', () => {
                 if (!option.eligible || selection) return;
                 selection = { ...candidate, kind: 'chosen' }; rejected = false;
@@ -708,7 +719,7 @@ if (catalogForm) {
             }
           }
           if (!photos.children.length) photos.append(placeholder('Sin fotografía disponible'));
-          if (options.length === 1 && options[0].eligible && (result.status === 'spotify' || (result.searchState === 'candidate-photo' && options[0].candidate.check?.accepted))) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
+          if (!fallback && !result.photoReviewed && options.length === 1 && options[0].eligible && (result.status === 'spotify' || (result.searchState === 'candidate-photo' && options[0].candidate.check?.accepted))) selection = { ...options[0].candidate, kind: result.status === 'spotify' ? 'accredited' : 'auto' };
           refreshPhoto();
           item.append(photos, body);
           photoResults.append(item);
@@ -765,8 +776,8 @@ async function loadStatus() {
       : `${data.aiProvider} (${data.modelConfig?.model || 'modelo configurado'})`;
     const spotifyBadge = document.getElementById('spotifyConfigStatus');
     const youtubeBadge = document.getElementById('youtubeConfigStatus');
-    spotifyBadge.textContent = data.spotifyConfigured ? 'Configurado' : 'No configurado';
-    spotifyBadge.className = `status-badge ${data.spotifyConfigured ? 'status-online' : 'status-warning'}`;
+    spotifyBadge.textContent = data.spotifyConfigured ? 'Credenciales presentes · acceso sin comprobar' : 'API inactiva · opcional';
+    spotifyBadge.className = 'status-badge';
     youtubeBadge.textContent = data.youtubeConfigured ? 'Configurada' : 'No configurada';
     youtubeBadge.className = `status-badge ${data.youtubeConfigured ? 'status-online' : 'status-warning'}`;
 
@@ -868,9 +879,34 @@ function validateSelectedResources(resources) {
   if (scheduleBytes > 12 * 1024 * 1024) throw new Error('Los horarios superan el máximo conjunto de 12 MB.');
 }
 
+// Preserve the original file on disk. Never resample OCR inputs, maps or transparent logos.
+async function optimizePoster(file, type) {
+  if (type !== 'cartel' || file.type !== 'image/jpeg' || file.size < 350000 ||
+      typeof createImageBitmap !== 'function') return file;
+  let image;
+  try {
+    image = await createImageBitmap(file);
+    const scale = Math.min(1, 3200 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    if (blob?.type === file.type && blob.size > 0 && blob.size < file.size * 0.9) {
+      return new File([blob], file.name, {type:file.type});
+    }
+  } catch { /* use the validated source if encoding is unavailable */ }
+  finally { image?.close(); }
+  return file;
+}
+
 async function uploadSelectedResources(importId, resources, logsDiv) {
   validateSelectedResources(resources);
-  for (const { type, file } of resources) {
+  for (const { type, file: original } of resources) {
+    const file = await optimizePoster(original, type);
+    if (file !== original) logsDiv.textContent += 'Cartel optimizado · ' + Math.round(original.size/1000) + ' → ' + Math.round(file.size/1000) + ' KB\n';
     logsDiv.textContent += `Adjuntando ${type}: ${file.name}…\n`;
     const response = await fetch(`/api/import/resources?importId=${encodeURIComponent(importId)}&type=${encodeURIComponent(type)}`, {
       method: 'POST',
@@ -913,6 +949,7 @@ function renderMetadataSources(item, hasSocial) {
   else if (item.youtubeStatus === 'not_configured') sources.push('Vídeo: YouTube API no configurada');
   else if (item.youtubeStatus === 'not_found') sources.push('Vídeo: no encontrado');
   else if (item.youtubeStatus === 'api_error') sources.push('Vídeo: error temporal');
+  else if (item.youtubeStatus === 'pending') sources.push('Vídeo pendiente de acreditar el canal');
   if (hasSocial) sources.push(`RRSS: ${item.socialSource || 'verificada'}`);
   return sources.length
     ? `<span class="metadata-sources">${sources.map(escapeHtml).join(' · ')}</span>`
@@ -1060,10 +1097,6 @@ function renderReviewTable(result, resources = []) {
     const tr = document.createElement('tr');
     tr.style.borderBottom = '1px solid var(--border-color)';
     
-    // Highlight if Spotify ID is missing
-    if (!item.spotifyId) {
-      tr.style.backgroundColor = 'rgba(245, 158, 11, 0.05)';
-    }
 
     tr.dataset.index = String(index);
     const bioWordCount = String(item.bio || '').trim().split(/\s+/).filter(Boolean).length;
@@ -1079,9 +1112,10 @@ function renderReviewTable(result, resources = []) {
     const spotifyStates = {
       found: ['Encontrado', '#10b981'],
       not_found: ['No encontrado', '#eab308'],
-      not_configured: ['No configurado', '#9ca3af'],
-      auth_error: ['Credenciales inválidas', '#ef4444'],
-      api_error: ['Error temporal', '#ef4444']
+      verified: ['Acreditado en el directorio', '#10b981'],
+      not_configured: ['API inactiva · opcional', '#9ca3af'],
+      deferred: ['Consulta omitida', '#9ca3af'],
+      ...Object.fromEntries(Object.entries(spotifyErrors).map(([code, label]) => [code, [label, '#eab308']]))
     };
     const spotifyState = spotifyStates[item.spotifyStatus] || [item.spotifyId ? 'Encontrado' : 'Sin comprobar', '#9ca3af'];
     tr.innerHTML = `
@@ -1290,8 +1324,6 @@ function validateReviewRows() {
     if (issues.length) {
       invalidRows++;
       row.style.backgroundColor = 'rgba(239, 68, 68, 0.12)';
-    } else if (!value('spotifyId')) {
-      row.style.backgroundColor = 'rgba(245, 158, 11, 0.05)';
     } else {
       row.style.backgroundColor = '';
     }

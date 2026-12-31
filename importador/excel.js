@@ -143,6 +143,28 @@ function scheduledRows({ lineup, edition = {} }) {
   });
 }
 
+// Only during extraction. Subsequent manual edits go through the ordinary preview.
+async function protectExistingPhotos(lineup, log = () => {}) {
+  const candidates = lineup.filter(row => row.imageUrl);
+  if (!candidates.length) return;
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(excelPath);
+  const sheet = workbook.getWorksheet('Artistas');
+  const headers = sheet.getRow(1).values;
+  const id = headers.indexOf('Artista ID'), image = headers.indexOf('Imagen');
+  if (id < 1 || image < 1) return;
+  const existing = new Set();
+  sheet.eachRow(row => {
+    if (cellText(row.getCell(image).value)) existing.add(cellText(row.getCell(id).value).toLowerCase());
+  });
+  for (const row of candidates) {
+    if (!existing.has(slugify(row.artistName))) continue;
+    delete row.imageUrl;
+    delete row.thumbnailUrl;
+    log('Se conserva la imagen de ' + row.artistName + ' en Excel. Puedes cambiarla en la revisión.');
+  }
+}
+
 async function buildImportPreview(approvedData) {
   if (!approvedData || !Array.isArray(approvedData.lineup)) {
     throw new Error('No hay datos válidos para comparar con AgendaFest.xlsx.');
@@ -523,7 +545,7 @@ async function saveImportToExcel(approvedData, user, importId) {
         // Log changes if values differ
         const oldSpId = artistRow.getCell(spIdCol).value;
         const newSpId = item.spotifyId || '';
-        if (oldSpId !== newSpId) {
+        if (newSpId && oldSpId !== newSpId) {
           addAuditLog('Artistas', artistId, 'Spotify Artist ID', oldSpId, newSpId, newSpId);
         }
 
@@ -728,6 +750,7 @@ module.exports = {
   isExcelLocked,
   saveImportToExcel,
   buildImportPreview,
+  protectExistingPhotos,
   cleanBackups,
   unlinkWithRetry
 };

@@ -5,6 +5,7 @@ import type { FestivalEdition } from './data/festivalData';
 import { storage } from './services/storage';
 import type { Language } from './utils/translations';
 import { AgendaReconciler } from './components/AgendaReconciler';
+import { EditionBoundary } from './components/EditionBoundary';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
@@ -77,7 +78,10 @@ export default function App() {
   const allEditions = useMemo(() => ({ ...catalogEditions, ...agendaFestData }), [catalogEditions, agendaFestData]);
   // A normal launch or reload always starts on the global Home.
   // Explicit shared links can still select their target edition below.
-  const [route, setRoute] = useState<{ section: Pillar; editionId: string | null }>({ section: 'home', editionId: null });
+  const [route, setRoute] = useState<{ section: Pillar; editionId: string | null }>(() => {
+    const retry = window.history.state?.afRetryEdition;
+    return { section: 'home', editionId: typeof retry === 'string' ? retry : null };
+  });
   const { section, editionId: selectedEditionId } = route;
   const routeRef = useRef(route);
   const sharedLinkHandled = useRef(false);
@@ -99,7 +103,9 @@ export default function App() {
   }
   useEffect(() => {
     if (!historyReady.current) {
-      window.history.replaceState({ ...window.history.state, afRoute: routeRef.current }, '');
+      const state = { ...window.history.state, afRoute: routeRef.current };
+      delete state.afRetryEdition;
+      window.history.replaceState(state, '');
       historyReady.current = true;
     }
     const onPop = (event: PopStateEvent) => {
@@ -244,7 +250,16 @@ export default function App() {
           <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={reviewCatalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
             language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>
         </div>
-        {page && <div className="af-shell-view af-shell-detail"><Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense></div>}
+        {page && <div className="af-shell-view af-shell-detail">
+          <EditionBoundary key={selectedEditionId} language={language} onAgenda={() => updateRoute({section:'agenda', editionId:null}, true)}
+            onRetry={() => {
+              // React.lazy and the browser can both retain rejected imports until reload.
+              window.history.replaceState({ ...window.history.state, afRetryEdition: selectedEditionId }, '');
+              window.location.reload();
+            }}>
+            <Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense>
+          </EditionBoundary>
+        </div>}
       </AppShell>
       </AgendaReconciler>
     </FestivalPosterContext.Provider></FestivalNewsContext.Provider>

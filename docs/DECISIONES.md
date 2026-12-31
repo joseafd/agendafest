@@ -213,6 +213,26 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 68. **Invitados pendientes de anuncio** — *29 de diciembre de 2026.* «VERY SPECIAL GUEST» anuncia un invitado cuya identidad aún se desconoce. Conservar el aviso del festival sin crear ni contabilizar una banda ni permitir seguirla. Cuando el festival anuncie el nombre, aplicar las comprobaciones normales de identidad.
 
+69. **Fotografías promocionales de bandas** — *29 de diciembre de 2026.* Para cubrir una foto pendiente, priorizar la imagen promocional que la banda facilita al festival para anunciar su participación, identificada en la ficha oficial de esa banda o en el material de prensa del festival. Si falta o no es utilizable, buscar la foto promocional en la web oficial de la banda, preferentemente en prensa o descargas. Este orden sustituye la prioridad de Spotify para fotos de la decisión 52. Conservar imágenes válidas y bloqueos. Registrar procedencia y respetar los créditos y condiciones de difusión aplicables. Evitar confundir un cartel colectivo, un logo o una foto de otra banda con el retrato promocional.
+
+70. **Acceso a Mis amigos por persona o festival** — *29 de diciembre de 2026.* Dos pestañas superiores, Amigos y Festivales. Recordar la última utilizada. Desde una amistad se consultan sus ediciones visibles. Desde una edición se distingue entre quienes van y quienes muestran interés. Respetar los permisos y mantener la asistencia separada por edición.
+
+71. **Quedadas** — *29 de diciembre de 2026.* En la interfaz española de Mis amigos utilizar «Quedadas» para el apartado, «Proponer quedada» para la acción y «quedar» en las explicaciones. Mantener el contraste de las fichas de propuesta y respuesta en modos claro y oscuro.
+
+72. **Coincidencias y quedadas en contexto** — *29 de diciembre de 2026.* Priorizar los conciertos en común, buscar huecos entre las agendas compartidas e integrar las quedadas en Agendas y en cada actuación. Retirar la sección independiente de Quedadas. Distinguir seguimiento de banda, selección de concierto y presencia física. Una agenda oculta o incompleta no acredita disponibilidad. Mantener la mensajería fuera de AgendaFest.
+
+73. **Comparación de agendas por columnas** — *29 de diciembre de 2026.* En Mis amigos, comparar las actuaciones de cada persona en columnas paralelas con una escala horaria común. Conservar la lista como alternativa y respetar los permisos y la disponibilidad de horarios.
+
+74. **Columna personal fija y Solo coincidencias** — *29 de diciembre de 2026.* Mantener visibles las horas y la columna Tú al desplazar las agendas. En Columnas y Lista, permitir mostrar solo actuaciones guardadas por el usuario y al menos un amigo seleccionado que comparta horarios. El filtro visual debe preservar el cálculo de huecos con las agendas completas.
+
+75. **Jornadas y Ahora en el festival** — *29 de diciembre de 2026.* Abrir Agendas con Solo coincidencias activado y permitir cambiar de jornada. Mostrar el concierto actual y el siguiente de la agenda personal con los amigos que también los han guardado. Las selecciones expresan intención y no acreditan presencia.
+
+76. **Mis amigos por festival** — *30 de diciembre de 2026.* Priorizar la información de la edición y adaptar el orden antes, durante y después. Integrar Ahora en el festival en portada. Mantener Comparar agendas en segundo nivel con En común por defecto. Proponer directamente un hueco al quedar y reservar los ajustes para Más opciones. Separar la simulación de la navegación habitual.
+
+77. **Cierre funcional de Mis amigos** — *30 de diciembre de 2026.* Finaliza el prototipado. La primera versión incluye cuenta opcional, amistad, asistencia por edición, permisos explícitos de agenda, coincidencias en lista, concierto actual y siguiente, propuesta de hueco y quedadas con lectura sin cobertura y respuesta pendiente. Se aplazan columnas avanzadas, optimización de subgrupos, grupos permanentes, ubicación y resumen posterior. La comparación por columnas de la decisión 73 permanece en la maqueta. No se incorpora chat. [Alcance y plan](MIS_AMIGOS.md#17-primera-versión-social-operativa). No se elige proveedor ni se inicia implementación.
+
+78. **Recuperación automática por cuenta** — *30 de diciembre de 2026.* Al iniciar sesión deben recuperarse los datos de esa cuenta sin pedir una migración manual. Los datos actuales de pruebas son prescindibles y quedan fuera de la incorporación inicial. No asignar datos anónimos al primer usuario del dispositivo. Esta decisión no ordena borrar datos existentes ni activar servicios externos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

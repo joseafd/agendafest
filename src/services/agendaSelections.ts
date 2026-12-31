@@ -213,3 +213,5 @@ export function markAgendaCancellation(ref: AgendaReference, source?: string) {
 export function hasEditionAgenda(edition: FestivalEdition, selected: readonly AgendaSelection[]) {
   return readScheduledAgenda(edition.config.edicionId).length > 0 || selected.some(item => item.editionId === edition.config.edicionId);
 }
+
+export { decode as decodeAnnouncedAgenda };

@@ -26,6 +26,8 @@ import type { CatalogEntry } from '../services/festivalCatalog';
 import type { ResurrectionLineupWatch } from '../services/resurrectionLineup';
 import './FestivalProgramme.css';
 
+const PersonalMigration = import.meta.env.DEV ? React.lazy(() => import('./PersonalMigration')) : null;
+
 interface GlobalHomeProps {
   editions: FestivalEdition[];
   catalog?: CatalogEntry[];
@@ -52,6 +54,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
   language,
   onChangeLanguage, section = 'home', onNavigate, active = true,
 }) => {
+  const [reviewOpen, setReviewOpen] = useState(false);
   const [isPwaOpen, setIsPwaOpen] = useState(false);
   const [isCreditsOpen, setIsCreditsOpen] = useState(false);
   const [isNewsOpen, setIsNewsOpen] = useState(false);
@@ -366,7 +369,12 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
             today={todayStr} view={bandView ?? 'saved'} onView={openBands} onSelectEdition={selectEdition} embedded visible={active && isBands} />
         </div>}
         {(agendaMounted || section === 'agenda') && <div hidden={section !== 'agenda'}><PersonalAgenda active={active && section === 'agenda'} editions={editions} language={language} today={todayStr} catalog={catalog} resurrectionWatch={resurrectionWatch} onOpen={id => openProgramme(id, 'agenda')} onExplore={exploreFestivals} /></div>}
-        {section === 'friends' && <PersonalFriends language={language} />}
+        {section === 'friends' && PersonalMigration && (reviewOpen
+          ? <React.Suspense fallback={<p>Abriendo revisión…</p>}>
+              <PersonalMigration close={() => setReviewOpen(false)} />
+            </React.Suspense>
+          : <button type="button" onClick={() => setReviewOpen(true)}>Probar sesiones y recuperación</button>)}
+        {section === 'friends' && !reviewOpen && <PersonalFriends language={language} />}
       </div>
 
       {/* PWA Install Modal Guide */}

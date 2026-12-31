@@ -8,7 +8,7 @@ const { promisify } = require('node:util');
 const { load } = require('./html-reader');
 const { secureDownload } = require('./scraper');
 const exec = promisify(execFile);
-const maxClip = 750 * 1024;
+const maxClip = 750_000;
 const profiles = {
   'graspop-metal-meeting': {
     home: 'https://www.graspop.be/en/',
@@ -47,6 +47,13 @@ function directAftermovie(html, page, origins, editionYear) {
     }).filter(url => url && /\.mp4$/i.test(new URL(url).pathname)))];
   return urls.length === 1 ? urls[0] : null;
 }
+function validClip(info, bytes) {
+  const stream = info.streams?.[0];
+  return bytes > 0 && bytes < maxClip && Math.abs(Number(info.format?.duration) - 10) <= 0.1 &&
+    info.streams?.length === 1 && stream.codec_type === 'video' && stream.codec_name === 'h264' &&
+    stream.pix_fmt === 'yuv420p' && stream.width > 0 && stream.width <= 640 && stream.height > 0 && stream.height <= 360;
+}
+
 async function clip(body, target) {
   const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'af-hero-'));
   try {
@@ -54,18 +61,17 @@ async function clip(body, target) {
     const output = path.join(tmp, 'output.mp4');
     await fs.writeFile(input, body);
     const probe = async file => JSON.parse((await exec('ffprobe', ['-v', 'error', '-protocol_whitelist', 'file,pipe',
-      '-f', 'mov', '-show_entries', 'format=duration:stream=codec_type,width,height', '-of', 'json', file],
+      '-f', 'mov', '-show_entries', 'format=duration:stream=codec_type,codec_name,width,height,pix_fmt', '-of', 'json', file],
     { timeout: 15000 })).stdout);
     const info = await probe(input);
     if (+info.format?.duration < 10 || !Number.isFinite(+info.format?.duration) ||
       !info.streams?.some(stream => stream.codec_type === 'video' && stream.width >= 480 && stream.height >= 240)) return false;
     await exec('ffmpeg', ['-nostdin', '-v', 'error', '-protocol_whitelist', 'file,pipe', '-f', 'mov', '-i', input,
-      '-t', '10', '-map', '0:v:0', '-an', '-sn', '-dn', '-vf', 'scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=24',
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-b:v', '450k', '-maxrate', '480k', '-bufsize', '480k',
+      '-t', '10', '-map', '0:v:0', '-an', '-sn', '-dn', '-map_metadata', '-1', '-map_chapters', '-1', '-vf', 'scale=640:360:force_original_aspect_ratio=decrease:force_divisible_by=2,fps=24',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-maxrate', '440k', '-bufsize', '440k',
       '-threads', '2', '-movflags', '+faststart', output], { timeout: 45000 });
     const final = await probe(output);
-    if ((await fs.stat(output)).size > maxClip || Math.abs(+final.format?.duration - 10) > .1 ||
-      final.streams?.some(stream => stream.codec_type !== 'video')) return false;
+    if (!validClip(final, (await fs.stat(output)).size)) return false;
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.copyFile(output, target);
     return true;
@@ -119,4 +125,4 @@ async function refreshHeroMedia(file, mediaDir, { download = secureDownload, enc
 if (require.main === module) refreshHeroMedia(process.argv[2], process.argv[3]).catch(error => {
   console.error(error.message); process.exitCode = 1;
 });
-module.exports = { articleLinks, directAftermovie, refreshHeroMedia, clip };
+module.exports = { articleLinks, directAftermovie, refreshHeroMedia, clip, validClip };

@@ -28,3 +28,9 @@ export function getCatalogArtistPhoto(editionId: string, artist: CatalogArtist):
   const photo = photosByArtist.get(getKey(editionId, artist.url));
   if (photo?.name === artist.name) return photo;
 }
+
+export function editionThumbnails(editionId: string) {
+  return reviewedPhotos.filter(photo => photo.editionId === editionId &&
+    photosByArtist.get(getKey(editionId,photo.artistUrl)) === photo)
+    .map(photo => './images/artist-thumbnails/' + photo.file);
+}

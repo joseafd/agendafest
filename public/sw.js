@@ -1,4 +1,8 @@
-const CACHE_NAME = 'agendafest-cache-v18';
+// The build fills both lists from the final dist directory.
+const CACHE_NAME = 'agendafest-cache-__BUILD__';
+const PHOTO_CACHE = 'agendafest-public-media-__MEDIA_VERSION__';
+const CORE = /* CORE */ [];
+const MEDIA = /* MEDIA */ [];
 const ARTIST_THUMBNAIL_CACHE = 'agendafest-artist-thumbnails-v2';
 const MAX_ARTIST_THUMBNAILS = 48;
 
@@ -14,7 +18,7 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS);
+      return cache.addAll([...PRECACHE_ASSETS, ...CORE]);
     }).then(() => {
       return self.skipWaiting();
     })
@@ -27,7 +31,8 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME && cacheName !== ARTIST_THUMBNAIL_CACHE) {
+          if ((cacheName.startsWith('agendafest-cache-') && cacheName !== CACHE_NAME) ||
+              (cacheName.startsWith('agendafest-public-media-') && cacheName !== PHOTO_CACHE)) {
             return caches.delete(cacheName);
           }
         })
@@ -43,6 +48,10 @@ self.addEventListener('activate', (event) => {
 async function serveArtistThumbnail(request) {
   let cache;
   try {
+    if (MEDIA.length) {
+      const pinned = await (await caches.open(PHOTO_CACHE)).match(request);
+      if (pinned) return pinned;
+    }
     cache = await caches.open(ARTIST_THUMBNAIL_CACHE);
     const stored = await cache.match(request);
     if (stored) return stored;
@@ -52,7 +61,7 @@ async function serveArtistThumbnail(request) {
   }
 
   const response = await fetch(request);
-  if (cache && response.ok) {
+  if (cache && canStore(response)) {
     try {
       await cache.put(request, response.clone());
       const entries = await cache.keys();
@@ -65,96 +74,96 @@ async function serveArtistThumbnail(request) {
   return response;
 }
 
-// 3. Fetch Event: Intelligent Caching Strategies
-self.addEventListener('fetch', (event) => {
-  const requestUrl = new URL(event.request.url);
+function canStore(response) {
+  return response.ok && !response.redirected && response.status !== 206 &&
+    !/no-store|private/i.test(response.headers?.get('cache-control') || '');
+}
 
-  // We only cache GET requests from our origin
-  if (event.request.method !== 'GET') return;
+function publicResource(url) {
+  const root = new URL(self.registration.scope);
+  if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return;
+  const path = './' + url.pathname.slice(root.pathname.length);
+  if (!url.search && (PRECACHE_ASSETS.includes(path) || CORE.includes(path))) return 'core';
+  if (url.search && !/^\?v=\d{1,10}$/.test(url.search)) return;
+  if ((!MEDIA.length || MEDIA.includes(path)) && /^\.\/images\/artist-thumbnails\/[a-z0-9-]+-v\d+\.jpg$/.test(path)) return 'thumb';
+  if (MEDIA.includes(path)) return 'media';
+}
 
-  // Let the browser handle video and HTTP Range requests natively. The hero has an image fallback.
-  if (event.request.destination === 'video' || requestUrl.pathname.endsWith('.mp4')) return;
+async function serveCore(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const stored = await cache.match(request);
+  if (stored) return stored;
+  const response = await fetch(request);
+  if (canStore(response)) await cache.put(request,response.clone()).catch(()=>{});
+  return response;
+}
 
-  const thumbnailRoot = new URL('./images/artist-thumbnails/', self.registration.scope);
-  if (requestUrl.origin === thumbnailRoot.origin && requestUrl.pathname.startsWith(thumbnailRoot.pathname) &&
-      /^[a-z0-9-]+-v\d+\.jpg$/.test(requestUrl.pathname.slice(thumbnailRoot.pathname.length))) {
-    event.respondWith(serveArtistThumbnail(event.request));
-    return;
+async function serveMedia(request) {
+  const cache = await caches.open(PHOTO_CACHE);
+  const stored = await cache.match(request);
+  if (stored) return stored;
+  try {
+    const response = await fetch(request);
+    if (canStore(response) && response.headers.get('content-type')?.startsWith('image/')) {
+      await cache.put(request,response.clone()).catch(()=>{});
+    }
+    return response;
+  } catch { return new Response('Offline',{status:503}); }
+}
+
+self.addEventListener('fetch', event => {
+  const r = event.request;
+  if (r.method !== 'GET' || r.destination === 'video' || r.headers?.has('range') ||
+      r.headers?.has('authorization') || r.cache === 'no-store') return;
+  const url = new URL(r.url);
+  const type = publicResource(url);
+  if (type === 'core') event.respondWith(serveCore(r).catch(()=>fetch(r)));
+  else if (type === 'thumb') event.respondWith(serveArtistThumbnail(r));
+  else if (type === 'media') event.respondWith(serveMedia(r).catch(()=>fetch(r)));
+});
+
+async function editionPack({ edition, images, action }) {
+  if (!edition || typeof edition !== 'string' || edition.length > 200 ||
+      !Array.isArray(images) || images.length > 600) throw Error('Invalid pack');
+  const scope = self.registration.scope;
+  const cache = await caches.open(PHOTO_CACHE);
+  const coreCache = await caches.open(CACHE_NAME);
+  const marker = new URL('./__packs/id-' + encodeURIComponent(edition),scope).href;
+  const paths = [...new Set(images.map(path => new URL(path,scope))
+    .filter(url => ['media','thumb'].includes(publicResource(url))).map(url => url.href))];
+  const saved = await cache.match(marker);
+  if (action === 'status' && !saved) return { status:'idle' };
+  const existing = saved && await saved.json();
+  if (action === 'status' && JSON.stringify(existing.paths) !== JSON.stringify(paths)) return { status:'idle' };
+  const missing = [];
+  for (const path of [...PRECACHE_ASSETS,...CORE]) {
+    const key = new URL(path,scope).href;
+    if (!await coreCache.match(key)) missing.push(key);
   }
-
-  // Strategy A: Image Caching -> Cache First (optimizes images and maps)
-  if (
-    requestUrl.pathname.includes('/images/') || 
-    requestUrl.pathname.match(/\.(jpg|jpeg|png|gif|webp|svg|ico)$/)
-  ) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) {
-            // Serve from cache and update in background in case image changed
-            fetch(event.request).then((networkResponse) => {
-              if (networkResponse.status === 200) {
-                cache.put(event.request, networkResponse);
-              }
-            }).catch(() => {/* Ignore network errors if offline */});
-            
-            return cachedResponse;
-          }
-
-          // Fetch from network and cache
-          return fetch(event.request).then((networkResponse) => {
-            if (networkResponse.status === 200) {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          }).catch(() => {
-            // Return fallback for images if offline and not cached
-            return new Response('Offline', { status: 503, statusText: 'Offline' });
-          });
-        });
-      })
-    );
-    return;
+  if (missing.length) {
+    if (action === 'status') return { status:'idle' };
+    await coreCache.addAll(missing);
   }
-
-  // Strategy B: JS / CSS Assets -> Stale While Revalidate
-  if (requestUrl.pathname.includes('/assets/') || requestUrl.pathname.match(/\.(js|css|woff2|woff|ttf)$/)) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) => {
-        return cache.match(event.request).then((cachedResponse) => {
-          const fetchPromise = fetch(event.request).then((networkResponse) => {
-            if (networkResponse.status === 200) {
-              cache.put(event.request, networkResponse.clone());
-            }
-            return networkResponse;
-          }).catch(() => {/* Ignore offline errors */});
-
-          return cachedResponse || fetchPromise;
-        });
-      })
-    );
-    return;
+  let skipped = 0;
+  for (const path of paths) {
+    if (await cache.match(path)) continue;
+    if (action === 'status') { skipped++; continue; }
+    try {
+      const response = await fetch(path,{credentials:'omit',redirect:'error'});
+      if (!canStore(response) || !response.headers.get('content-type')?.startsWith('image/')) throw Error('Image unavailable');
+      await cache.put(path,response);
+    } catch { skipped++; }
   }
+  const time = action === 'status' ? existing.time : Date.now();
+  if (action === 'save') await cache.put(marker,new Response(JSON.stringify({paths,time})));
+  return {status: skipped ? 'partial' : 'ready',time,skipped};
+}
 
-  // Strategy C: HTML Page and core routes -> Network First (so updates are visible immediately)
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        if (networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return networkResponse;
-      })
-      .catch(() => {
-        // Offline: Serve cached page shell
-        return caches.match(event.request).then((cachedResponse) => {
-          return cachedResponse || caches.match('./index.html');
-        });
-      })
-  );
+self.addEventListener('message', event => {
+  const data = event.data;
+  const port = event.ports[0];
+  if (!port || data?.type !== 'af-edition' || !['save','status'].includes(data.action)) return;
+  event.waitUntil(editionPack(data).then(result=>port.postMessage(result),()=>port.postMessage({status:'error'})));
 });
 
 self.addEventListener('push', event => {

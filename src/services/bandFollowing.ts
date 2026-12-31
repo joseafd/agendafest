@@ -76,3 +76,5 @@ export function useFollowedBands() {
   const snapshot = useSyncExternalStore(subscribeToFollowedBands, readFollowedBandsSnapshot, emptyFollowedBandsSnapshot);
   return useMemo(() => parseFollowedBands(snapshot), [snapshot]);
 }
+
+export { parseFollowedBands };

@@ -5,7 +5,16 @@ let cachedAccessToken = null;
 let tokenExpiresAt = 0;
 
 function isSpotifyConfigured() {
-  return Boolean(process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_SECRET);
+  return process.env.SPOTIFY_ENABLED !== 'false' &&
+    Boolean(process.env.SPOTIFY_CLIENT_ID?.trim() && process.env.SPOTIFY_CLIENT_SECRET?.trim());
+}
+
+function spotifyFailure(error) {
+  if (error?.status === 401) return 'auth_error';
+  if (error?.status === 403) return 'forbidden';
+  if (error?.status === 429) return 'rate_limited';
+  if (['ENOTFOUND', 'EAI_AGAIN'].includes(error?.code ?? error?.cause?.code)) return 'dns_error';
+  return 'api_error';
 }
 
 /**
@@ -17,7 +26,7 @@ function getSpotifyAccessToken() {
     const clientId = process.env.SPOTIFY_CLIENT_ID;
     const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 
-    if (!clientId || !clientSecret) {
+    if (!isSpotifyConfigured()) {
       return reject(new Error('Faltan credenciales de Spotify en .env'));
     }
 
@@ -47,21 +56,22 @@ function getSpotifyAccessToken() {
       res.on('data', (chunk) => data += chunk);
       res.on('end', () => {
         if (res.statusCode !== 200) {
-          return reject(new Error(`Fallo de autenticación Spotify (HTTP ${res.statusCode}): ${data}`));
+          return reject(Object.assign(new Error(`Fallo de autenticación Spotify (HTTP ${res.statusCode})`), { status: res.statusCode }));
         }
 
         try {
           const body = JSON.parse(data);
+          if (!body.access_token || typeof body.access_token !== 'string') throw Error();
           cachedAccessToken = body.access_token;
           tokenExpiresAt = Date.now() + (body.expires_in * 1000);
           resolve(cachedAccessToken);
         } catch (e) {
-          reject(new Error('Respuesta de token Spotify inválida: ' + e.message));
+          reject(new Error('Respuesta de token Spotify inválida.'));
         }
       });
     });
 
-    req.on('error', (err) => reject(new Error('Error de conexión cuentas Spotify: ' + err.message)));
+    req.on('error', (err) => reject(Object.assign(new Error('Error de conexión con Spotify.'), { code: err.code })));
     req.on('timeout', () => req.destroy(new Error('Tiempo de conexión Spotify agotado.')));
     req.write(postData);
     req.end();
@@ -69,19 +79,17 @@ function getSpotifyAccessToken() {
 }
 
 /**
- * Searches for an artist on Spotify. Falls back to mock if no keys are configured.
+ * The legacy simulated responses are confined to tests.
  * @param {string} artistName
  * @returns {Promise<object|null>} Artist metadata or null.
  */
 function searchSpotifyArtistDetailed(artistName) {
   return new Promise((resolve, reject) => {
-    const clientId = process.env.SPOTIFY_CLIENT_ID;
-    const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
     const provider = process.env.AI_PROVIDER || 'mock';
 
     const cleanName = artistName.trim();
 
-    if (provider === 'mock') {
+    if (process.env.NODE_ENV === 'test' && provider === 'mock') {
       // Deterministic Mock Database for typical bands
       const lower = cleanName.toLowerCase();
       
@@ -131,7 +139,7 @@ function searchSpotifyArtistDetailed(artistName) {
       });
     }
 
-    if (!clientId || !clientSecret) {
+    if (!isSpotifyConfigured()) {
       const err = new Error('Spotify no está configurado.');
       err.code = 'SPOTIFY_NOT_CONFIGURED';
       return reject(err);
@@ -250,6 +258,7 @@ async function artistAlbums(id, { request = fetch, token = getSpotifyAccessToken
 }
 
 module.exports = {
+  spotifyFailure,
   artistAlbums,
   searchSpotifyArtist,
   searchSpotifyArtistDetailed,

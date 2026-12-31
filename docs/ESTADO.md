@@ -4,13 +4,113 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (29 de diciembre de 2026)
+## Resumen vigente para reanudar (31 de diciembre de 2026)
+
+### PWA · Descarga por edición, privacidad y medios · 31 de diciembre de 2026
+
+[Uso, resultados y límites](VERIFICACION_PILOTO.md#descarga-de-ediciones-privacidad-y-recursos). Verificación integral de dc5f75ab satisfactoria en develop. La PWA compilada precarga los módulos, comprueba los medios locales por edición y excluye solicitudes privadas. Adaptador de correo probado con cliente simulado, sin proveedor activo. Optimización automática de fotos locales y carteles, validación de clips. Probado el componente aislado en Edge sin servidor. Pendientes iOS y Android, enlace de correo real y control de actualización. Sin publicación ni servicios externos nuevos.
+
+### Cuentas · Esquema y auditoría de Pages · 31 de diciembre de 2026
+
+[Resultados, alcance y riesgos](VERIFICACION_PILOTO.md). Verificación integral de bfaba6d0 satisfactoria en develop con PostgreSQL temporal 18.7, 31 tablas con seguridad por fila, tres perfiles y dos dispositivos simulados. Pages Free admite el paquete por tamaño y cantidad. El trabajo posterior de caché y cobertura se recoge en el apartado superior. El esquema aún no se conecta a la app. Sin servicios externos activados ni cambios de DNS o producción.
+
+### Cuentas · Modelo y preparación del piloto · 31 de diciembre de 2026
+
+[Modelo relacional, acceso y preparación del piloto](PILOTO_CUENTAS.md). Se mantiene el inicio por enlace de correo y la recuperación automática de las selecciones de la cuenta. Propuesta de ensayo independiente en Cloudflare Pages con Supabase y SMTP de Resend. Primera restricción prevista en altas concentradas, el correo. Diseño documental sin SQL aplicado, cambios de DNS, servicios activados ni publicación. El ensayo posterior se recoge en el apartado superior.
+
+### Cuentas · Recuperación automática y sesiones de prueba · 30 de diciembre de 2026
+
+Decisión 78. Sin migración manual de datos de prueba. En desarrollo, Mis amigos → Probar sesiones y recuperación. [Ensayo actual](CUENTAS_Y_SINCRONIZACION.md#sesiones-y-recuperación). Dos perfiles ficticios, recuperación automática, cierre, borrado selectivo, cola sin conexión y gestión de diferencias. Pasan 20 pruebas dirigidas. En Edge con IndexedDB se comprobó el recorrido y la reversión ante un error de cuota inyectado y una transacción abortada. Ambas copias residen en el navegador. Faltan validación móvil y, cuando se autorice, autenticación y almacenamiento remoto. Sin cambios en producción.
+
+### Cuentas · Revisión y conflictos en desarrollo · 30 de diciembre de 2026
+
+Ensayo anterior retirado por la decisión 78. Confirmación con comprobación de cambios, copia local por perfil y comparación de dos dispositivos ficticios en un perfil separado. Pasan 19 pruebas dirigidas y el recorrido aislado en Edge con IndexedDB. Sin cuentas reales, red ni cambios en producción.
+
+### Cuentas · Primera base local de sincronización · 30 de diciembre de 2026
+
+[Auditoría, componentes y pruebas](CUENTAS_Y_SINCRONIZACION.md#ensayo-local-de-migración-y-sincronización). Incorporados vista previa de solo lectura, réplica por cuenta y dispositivo, cola en IndexedDB y simulación de dos usuarios con tres dispositivos. 14 pruebas dirigidas y cinco comprobaciones de IndexedDB en Edge. Sin activar en la interfaz ni modificar datos reales. En esta primera fase quedaban pendientes la interfaz, las pruebas móviles y el transporte real. Consultar el resultado de Verificar AgendaFest para la revisión integrada.
+
+### Infraestructura · Ensayo sin coste adicional · 30 de diciembre de 2026
+
+[Auditoría, arquitectura propuesta y umbrales](INFRAESTRUCTURA_COSTE_CERO.md). Simulador independiente AgendaFest_Costes.html comprobado en Edge a 360 y 1.280 px. Objetivo de ensayo de 1.000 activos condicionado al correo, cuotas y carga. Pendiente medir el artefacto limpio y el consumo de servicios, comprobar origen y preservar selecciones antes de cualquier migración. No se han tocado DNS, proveedores, monitores, aplicación ni despliegue.
+
+### Mis amigos · Diseño cerrado y plan de integración · 30 de diciembre de 2026
+
+Decisión 77. Termina el prototipado. [Alcance y secuencia de integración](MIS_AMIGOS.md#17-primera-versión-social-operativa) y [análisis de cuentas y costes](CUENTAS_Y_SINCRONIZACION.md). Primera opción de ensayo Supabase y Resend, pendiente de decisión. Siguiente paso propuesto, validar Mi agenda y el recorrido social en móviles físicos y preparar el ensayo local de migración. No se han creado cuentas, realizado pruebas de carga, iniciado desarrollo funcional ni publicado cambios.
+
+### Mis amigos · Revisión y primera versión propuesta · 30 de diciembre de 2026
+
+[Alcance, criterios y revisión](MIS_AMIGOS.md#17-primera-versión-social-operativa). Actualizada la maqueta independiente AgendaFest_Social.html. Pruebas automatizadas correctas en tres anchos de Edge. Pendiente validar con personas en móvil y acordar alcance antes de implementar. Sin cuentas reales, cambios en la aplicación ni despliegue.
+
+### Mis amigos · Prototipo de integración social · 30 de diciembre de 2026
+
+[Recorrido y pruebas](MIS_AMIGOS.md#16-prototipo-navegable-de-integración-social). AgendaFest_Social.html permite recorrer las cuatro vistas y Mis amigos con datos de ejemplo. Prueba automatizada satisfactoria en tres anchos de Edge. Pendiente evaluar en móvil antes de decidir la integración en la aplicación. Sin publicación.
+
+### Mis amigos · Diseño de integración social · 30 de diciembre de 2026
+
+[Propuesta para las cuatro vistas](MIS_AMIGOS.md#15-integración-social-en-las-vistas-musicales). Se han descrito contenido, acciones, permisos y pruebas para Mi agenda, Horarios, Line Up y ficha de banda. Pendiente validar la propuesta antes de implementar. Sin cambios en la app ni en el prototipo.
+
+### Mis amigos · Portada por festival · 30 de diciembre de 2026
+
+[Decisión 76 y revisión](MIS_AMIGOS.md#14-portada-por-festival-y-revisión-de-usabilidad). Prototipo independiente actualizado con Antes, Durante y Después, comparación en segundo nivel y propuestas simplificadas. Recorrido automatizado correcto en tres anchos de Edge. Pendiente probar con personas en móvil antes de integrar. Sin despliegue.
+
+### Mis amigos · Jornadas y Ahora en el festival · 29 de diciembre de 2026
+
+[Decisión 75 y recorrido](MIS_AMIGOS.md#13-jornadas-y-ahora-en-el-festival). El prototipo independiente abre Agendas con Solo coincidencias, permite elegir entre las tres jornadas y muestra el concierto actual y el siguiente con coincidencias de agenda. Pruebas en Edge a 320, 360 y 412 px con selecciones ficticias. Pendiente validar en móvil antes de integrar. Sin despliegue.
+
+### Mis amigos · Columna fija y Solo coincidencias · 29 de diciembre de 2026
+
+[Decisión 74 y prueba](MIS_AMIGOS.md#12-comparación-gráfica-por-columnas). El prototipo independiente compacta la cuadrícula, fija Tú junto a las horas y filtra Columnas y Lista sin cambiar los huecos calculados. Comprobado en Edge a 320, 360 y 412 px con selecciones ficticias. Pendiente validar en móvil antes de integrar en la aplicación. Sin despliegue.
+
+### Mis amigos · Comparación por columnas · 29 de diciembre de 2026
+
+[Decisión 73 y recorrido de prueba](MIS_AMIGOS.md#12-comparación-gráfica-por-columnas). El prototipo independiente incorpora columnas por persona y mantiene Lista. Se comprobaron coincidencias, solapes en una columna, huecos, madrugada, permisos y acceso a quedadas. Pendiente revisar la maqueta antes de integrar la vista en la aplicación. Sin despliegue.
+
+### Mis amigos · Coincidencias y huecos comunes · 29 de diciembre de 2026
+
+[Decisión 72 y recorridos de prueba](MIS_AMIGOS.md#11-coincidencias-musicales-y-búsqueda-de-huecos). El prototipo independiente muestra conciertos en común, calcula franjas para todo el grupo o parte de él y permite quedar desde Agendas y desde una actuación. Se probaron agenda privada, horarios incompletos, madrugada, respuesta sin red, bloqueo y cambio de hora simulado. Falta validar con el usuario antes de trasladarlo a la aplicación. Sin proveedor, cambios en producción ni monitores.
+
+### Mis amigos · Quedadas · 29 de diciembre de 2026
+
+Decisión 71. Prototipo independiente actualizado con la terminología de Quedadas y colores explícitos en los diálogos. En Edge de escritorio a 360, 375, 390 y 412 píxeles se probó proponer, consultar, responder y dejar una respuesta pendiente. Contraste mínimo medido de 6,56 a 1 en los textos comprobados. Sin cambios en la aplicación publicada. Pendiente la revisión en móvil físico.
+
+### Mis amigos · Primera pantalla · 29 de diciembre de 2026
+
+Decisión 70. El prototipo independiente de Mis amigos incorpora las pestañas superiores Amigos y Festivales, recuerda la última seleccionada y permite navegar de una persona a una edición y viceversa. Pendiente revisar la siguiente pantalla antes de integrar la propuesta. La aplicación y los servicios de cuentas siguen sin cambios en este paso.
+
+### Recuperación de fichas y propuesta A1–A3 · 29 de diciembre de 2026
+
+[Repetición sin servidor](PRUEBA_AGENDA_SIN_RED_20261229.md). Se aisló la carga de la ficha para conservar la navegación. Edge de escritorio a 390 píxeles recuperó Sylosis sin conexión y abrió Roadburn al reintentar tras reconectar. Pruebas dirigidas y compilación correctas. Pendiente validar en iPhone y Android físicos. Sin despliegue.
+
+[Arquitectura de cuentas](CUENTAS_Y_SINCRONIZACION.md). Propuesta de sincronización opcional, permisos, pruebas y costes por escenarios. No se ha aprobado proveedor, activado cuentas ni contratado servicios. Mis amigos sigue en fase de diseño. Se mantiene la revisión de la propuesta antes de implementar A1.
+
+### Prueba sin conexión y diseño de Mis amigos · 29 de diciembre de 2026
+
+[Prueba local de navegación](PRUEBA_AGENDA_SIN_RED_20261229.md). Edge de escritorio a cinco anchos móviles. Se recuperaron la agenda de Karmøygeddon, el solape Sylosis/Fury y el concierto de madrugada. Incidencia prioritaria pendiente de corregir. Abrir Roadburn por primera vez sin servidor vacía la pantalla y volver atrás no recupera la navegación. Recargar permite acceder de nuevo a la selección. Falta validar en iPhone y Android físicos, en navegador y desde pantalla de inicio, así como actualizar desde una versión anterior.
+
+[Mis amigos, apartado 10](MIS_AMIGOS.md#10-recorrido-de-prueba-de-mis-amigos). Propuesta de pantallas y casos de prueba para amistad, asistencia, comparación y encuentros. Pendientes las reglas de cancelación y cambio de hora. Sin implementación social ni activación de servicios. Siguiente prioridad propuesta para la beta, recuperar la navegación cuando falta una vista en caché.
+
+### Fotos sin Spotify y Mi agenda · 29 de diciembre de 2026
+
+Aplicada la decisión 69 en Studio. Para fotos pendientes, primero el festival y después la web de la banda con preferencia por prensa. Se mantienen los bloqueos y la revisión manual. [Operación y medición](STUDIO_SIN_SPOTIFY.md). Inventario local sin usar la API ni modificar el catálogo. De 766 identidades, 760 tienen referencia de imagen. Excluyendo los servidores de Spotify quedan 515 con otra URL y 129 con JPEG local como única alternativa. Hay 116 con URL solo de Spotify, cinco sin imagen y una ausencia protegida. No se ha comprobado en vivo la disponibilidad de las 515 ni evaluado visualmente todo el inventario.
+
+Retomada la consolidación de Mi agenda. Horarios anuncia la acción de agenda con banda y hora en tres idiomas. Prueba de interfaz con Karmøygeddon 2027, Sylosis y Fury, cinco minutos de solape, cancelar, conservar ambas, sustituir y recuperar tras volver a montar la vista. Compilación y pruebas dirigidas correctas. Pendiente el recorrido publicado en dispositivos físicos iOS y Android, incluido modo avión. Sin publicación ni ejecución de monitores.
+
+### Fotos promocionales · 29 de diciembre de 2026
+
+Decisión 69 registrada. Para cubrir huecos se priorizará la foto promocional de la banda facilitada al festival y, en segundo lugar, la de la web oficial de la banda. Pendiente aplicar este orden en Studio al retomar el bloque de fotos. Sin cambios de código ni de catálogo en esta aclaración.
+
+### Studio sin la API de Spotify · 29 de diciembre de 2026
+
+[Operación, dependencias y alternativas](STUDIO_SIN_SPOTIFY.md). El importador admite desactivar Spotify y continuar ante fallos sin inventar perfiles ni repetir el error para cada banda. En una copia de Karmøygeddon 2027, dos cargas desde el borrador conservaron 41 actuaciones, las imágenes y 39 perfiles. La segunda no propuso cambios. Sin modificaciones del catálogo real ni de las credenciales. La consulta real falló en DNS y el panel requiere sesión. Pendiente comprobar la modalidad de la aplicación y el acceso efectivo. No se han implantado nuevas fuentes.
 
 ### Segunda revisión de imágenes · 29 de diciembre de 2026
 
-En develop, [fuentes, decisiones y pendientes por identidad](FOTOS_SEGUNDA_REVISION_20261229.json). Se añadieron 62 referencias y se sustituyeron cuatro de las seis discrepantes. Se verificaron visualmente las imágenes y se simuló su recorte central 4:3. Son 760 fichas con referencia de imagen, una ausencia protegida y cinco pendientes (DEBLER SIDDHARTA, DJ Tralla, SESIÓN DJ, Svarttjern y Sventevith). Sin imágenes compartidas en el inventario. Revisar la naturaleza de los anuncios y evitar atribuirles intérpretes por suposición. Revisar también el año de origen de Siddharta por separado.
+La [PR #34](https://github.com/joseafd/agendafest/pull/34) se fusionó en main (1bfdae6) tras superar Verificar AgendaFest. El [despliegue](https://github.com/joseafd/agendafest/actions/runs/52568169205) pasó la auditoría de dependencias y la verificación integral. En agendafest.app, tras recargar, se comprobó el nuevo índice y la carga de las fotos y biografías de Leprous y Keepers en Resurrection Fest EG 2027. Pendiente distinguir el estado de carga de una biografía ausente. En ambas fichas se mostró brevemente «Biografía aún no disponible» antes de recibir el texto.
 
-Se conserva el retrato de Ensiferum y la misma toma de Limp Bizkit en dos URL. La API de Spotify siguió inaccesible por DNS. Quedan 220 referencias de Spotify sin verificación de identidad en el directorio, con cobertura parcial de la consulta guardada. No se han certificado licencias de reproducción ni la vigencia de las formaciones históricas. Solo se modificó imageUrl. Pasaron 52 pruebas de interfaz, incluidas las alternativas de Leprous y Keepers, la compilación y cinco pruebas de empaquetado. Preparar la promoción conjunta mediante PR y esperar autorización antes de fusionar.
+[Fuentes, decisiones y pendientes por identidad](FOTOS_SEGUNDA_REVISION_20261229.json). Se añadieron 62 referencias y se sustituyeron cuatro de las seis discrepantes. Se verificaron visualmente las imágenes y se simuló su recorte central 4:3. Son 760 fichas con referencia de imagen, una ausencia protegida y cinco pendientes (DEBLER SIDDHARTA, DJ Tralla, SESIÓN DJ, Svarttjern y Sventevith). Sin imágenes compartidas en el inventario. Revisar la naturaleza de los anuncios y evitar atribuirles intérpretes por suposición. Revisar también el año de origen de Siddharta por separado.
+
+Se conserva el retrato de Ensiferum y la misma toma de Limp Bizkit en dos URL. La API de Spotify siguió inaccesible por DNS. Quedan 220 referencias de Spotify sin verificación de identidad en el directorio, con cobertura parcial de la consulta guardada. No se han certificado licencias de reproducción ni la vigencia de las formaciones históricas. Solo se modificó imageUrl. Pasaron 52 pruebas de interfaz, incluidas las alternativas de Leprous y Keepers, la compilación y cinco pruebas de empaquetado.
 
 ### Recuperación de fotos y controles de entrada · 29 de diciembre de 2026
 

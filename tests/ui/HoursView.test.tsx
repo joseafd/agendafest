@@ -50,7 +50,7 @@ describe('Agenda por horas', () => {
     expect(before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('separa la apertura de la ficha y la acción de favorito', async () => {
+  it('separa la apertura de la ficha y la acción de guardar en Mi agenda', async () => {
     const user = userEvent.setup();
     const onSelectAct = vi.fn();
     const onToggleFavorite = vi.fn();
@@ -70,7 +70,7 @@ describe('Agenda por horas', () => {
       />,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Añadir a favoritos' }));
+    await user.click(screen.getByRole('button', { name: `Guardar en Mi agenda: ${nightActs[0].band} · ${nightActs[0].start}` }));
     expect(onToggleFavorite).toHaveBeenCalledOnce();
     expect(onSelectAct).not.toHaveBeenCalled();
 

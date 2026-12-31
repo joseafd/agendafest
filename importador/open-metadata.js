@@ -273,12 +273,16 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   const logger = options.logger || (() => {});
   const cache = options.cache || loadCache();
   const unique = new Map();
-  for (const artist of lineup) unique.set(cacheKey(artist), artist);
+  const metadataKey = artist => options.requireIdentity ? 'verified:' + cacheKey(artist) : cacheKey(artist);
+  for (const artist of lineup) {
+    if (options.requireIdentity) delete artist.youtubeChannelId;
+    unique.set(options.requireIdentity && !artist.spotifyId ? artist : cacheKey(artist), artist);
+  }
   const artists = [...unique.values()];
 
   const freshKeys = new Set();
   for (const artist of artists) {
-    const cached = cache[cacheKey(artist)];
+    const cached = cache[metadataKey(artist)];
     if (isFresh(cached) && (artist.spotifyId || !options.requireIdentity)) {
       freshKeys.add(cacheKey(artist));
       applyMetadata(artist, cached);
@@ -288,7 +292,7 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   const refreshArtists = artists.filter(artist => !freshKeys.has(cacheKey(artist)));
   const spotifyIds = refreshArtists.filter(artist => artist.spotifyId).map(artist => artist.spotifyId);
   try {
-    const wikidata = await (options.fetchWikidata || fetchWikidataMetadata)(spotifyIds);
+    const wikidata = spotifyIds.length ? await (options.fetchWikidata || fetchWikidataMetadata)(spotifyIds) : new Map();
     for (const artist of artists) applyMetadata(artist, wikidata.get(artist.spotifyId));
     logger(`Wikidata y caché completaron RRSS para ${artists.filter(socialFieldsPresent).length}/${artists.length} artistas.`);
   } catch (error) {
@@ -313,6 +317,10 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   const youtubeApiKey = options.youtubeApiKey ?? process.env.YOUTUBE_API_KEY ?? '';
   const pendingVideos = artists.filter(artist => {
     if (artist.youtubeUrl) return false;
+    if (options.requireIdentity && !/^UC[\w-]{22}$/.test(artist.youtubeChannelId || '')) {
+      artist.youtubeStatus = 'pending';
+      return false;
+    }
     if (!freshKeys.has(cacheKey(artist))) return true;
     return artist.youtubeStatus === 'not_configured' && Boolean(youtubeApiKey);
   });
@@ -330,7 +338,8 @@ async function enrichArtistsWithOpenMetadata(lineup, options = {}) {
   });
 
   for (const artist of artists) {
-    cache[cacheKey(artist)] = {
+    if (options.requireIdentity && !artist.spotifyId) continue;
+    cache[metadataKey(artist)] = {
       instagramUrl: artist.instagramUrl || '', facebookUrl: artist.facebookUrl || '',
       xUrl: artist.xUrl || '', tiktokUrl: artist.tiktokUrl || '',
       officialWebsite: artist.officialWebsite || '', youtubeUrl: artist.youtubeUrl || '',

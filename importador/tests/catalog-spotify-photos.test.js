@@ -48,6 +48,45 @@ const photo = size => `https://i.scdn.co/image/test-${size}`;
 const response = id => ({ id, images: [640, 160, 300].map(width => ({ width, height: width, url: photo(width) })) });
 const appearance = (name, id, fields = {}) => ({ name, url: source(name), profile: { ...fields, ...(id && { spotifyUrl: spotify(id) }) } });
 const edition = artists => ({ lineupWatch: { artists } });
+test('Studio prioriza foto de festival, conserva la ficha y bloquea sustituciones', async () => {
+  const img='https://festival.example/alpha.jpg';
+  const saved='https://band.example/saved.jpg';
+  const roster=[appearance('Alpha',a,{imageUrl:img,officialWebsite:'https://alpha.example/'}),
+    appearance('Beta',b,{imageUrl:'https://festival.example/beta.jpg'}), appearance('Gamma',c)];
+  const calls=[];
+  const report=await reviewSpotifyPhotos(edition(roster),[artist('Beta',b,{imageUrl:saved}),artist('Gamma',c,{imageUrl:null})],
+    {lookup:async id=>({...response(id),name:id===a?'Alpha':'Beta'}),photoSources:{
+      check:async url=>{calls.push(url);return true;},page:async url=>calls.push(url)}});
+  assert.deepEqual(calls,[img]);
+  assert.equal(report.results[0].preferredPhoto,img);
+  assert.equal(report.results[0].photoOrigin.kind,'festival');
+  assert.equal(report.results[1].preferredPhoto,saved);
+  assert.equal(report.results[2].status,'protected');
+  assert.equal(report.results[2].preferredPhoto,undefined);
+});
+
+test('sin Spotify se pasa de foto fallida a prensa oficial y se registra el crédito',async()=>{
+  const {load}=require('../html-reader');
+  const band='https://alpha.example';
+  const roster=[appearance('Alpha',undefined,{imageUrl:'https://festival.example/missing.jpg',officialWebsite:band})];
+  const report=await reviewSpotifyPhotos(edition(roster),[],{enabled:false,photoSources:{
+    check:async url=>!url.includes('missing'),
+    page:async url=>load(url===band?'<h1>Alpha</h1><a href="/press">Press kit</a><img alt="Alpha" src="/regular.jpg">':
+      url===band+'/press'?'<figure><img alt="Alpha" src="/alpha-press.jpg"><figcaption>Foto de Ana</figcaption></figure>':'<h1>Beta</h1>')}});
+  assert.equal(report.requests,0);
+  assert.equal(report.coverage.current,1);
+  assert.deepEqual(report.results[0].photoOrigin,{kind:'band',url:band+'/alpha-press.jpg',source:band+'/press',credit:'Foto de Ana'});
+});
+
+test('se descartan imágenes compartidas, carteles, logos, sitios ajenos y cuentas de Spotify',async()=>{
+  const {load}=require('../html-reader');
+  const roster=['Alpha','Beta'].map(name=>appearance(name,undefined,{imageUrl:'https://festival.example/shared.jpg',
+    thumbnailUrl:photo(640),officialWebsite:'https://'+name.toLowerCase()+'.example'}));
+  const report=await reviewSpotifyPhotos(edition(roster),[],{enabled:false,photoSources:{
+    check:async()=>true,page:async()=>load('<h1>Alpha</h1><img alt="Alpha" src="/logo.jpg"><img alt="Alpha" src="/cartel.jpg"><img alt="Beta" src="/beta.jpg">')}});
+  assert.equal(report.coverage.current,0);
+  assert.ok(report.results.every(row=>!row.preferredPhoto && !row.fallbackPhoto));
+});
 const artist = (name, id, fields = {}, locked = []) => ({ name, sources: [{ name, url: source(name) }],
   fields: { ...fields, ...(id && { spotifyUrl: spotify(id) }) }, locked, ...(id && { verifiedSpotify: id }) });
 
@@ -355,6 +394,61 @@ test('Studio still reports existing photos and pending gaps with no Spotify cred
   assert.equal(report.requests, 0);
   assert.equal(report.coverage.current, 1);
   assert.equal(report.coverage.counts.pending, 2);
+});
+
+test('sin API se conserva un vínculo acreditado y se descartan propuestas sin evidencia', async () => {
+  const { enrich } = require('../spotify-identity');
+  const { enrichArtistsWithOpenMetadata } = require('../open-metadata');
+  const rows = [{artistName:'Alpha',spotifyId:a}, {artistName:'Beta',spotifyId:a,imageUrl:'https://festival.example/b.jpg'}];
+  const directory = [{id:'known',name:'Alpha',verifiedSpotify:a,fields:{spotifyUrl:spotify(a)}}];
+  let calls = 0;
+  const unexpected = async () => { calls++; };
+  await enrich(rows,{enabled:false,search:unexpected,directory});
+  assert.equal(rows[0].spotifyUrl,spotify(a));
+  assert.equal(rows[0].spotifyStatus,'verified');
+  assert.equal(rows[1].spotifyId,'');
+  const cache = {'name:beta':{updatedAt:Date.now(),instagramUrl:'https://instagram.com/other'}};
+  await enrichArtistsWithOpenMetadata([rows[1]], {cache,requireIdentity:true,youtubeApiKey:'test',
+    fetchYoutube:unexpected,fetchMusicBrainz:unexpected,fetchWikidata:unexpected});
+  assert.equal(calls,0);
+  assert.equal(rows[1].instagramUrl,undefined);
+  assert.equal(rows[1].imageUrl,'https://festival.example/b.jpg');
+  assert.equal(rows[1].youtubeStatus,'pending');
+});
+
+test('sin identidad no se reutilizan fotos de Spotify ni canales sugeridos por nombre', async () => {
+  const rows=[{artistName:'Alpha',imageUrl:photo(640),youtubeChannelId:'UC'+'a'.repeat(22)},
+    {artistName:'Alpha',imageUrl:'https://festival.example/alpha.jpg'}];
+  await require('../spotify-identity').enrich(rows,{enabled:false});
+  let calls=0;
+  const cache={};
+  await require('../open-metadata').enrichArtistsWithOpenMetadata(rows,{
+    cache,requireIdentity:true,fetchYoutube:async()=>{calls++;},fetchWikidata:async()=>{calls++;}
+  });
+  assert.equal(calls,0);
+  assert.deepEqual(cache,{});
+  assert.equal(rows[0].imageUrl,undefined);
+  assert.equal(rows[1].imageUrl,'https://festival.example/alpha.jpg');
+});
+
+test('un fallo del proveedor detiene solo las consultas de Spotify del lote', async () => {
+  const { enrich } = require('../spotify-identity');
+  for (const [error, reason] of [[{status:401},'auth_error'],[{status:403},'forbidden'],[{status:429},'rate_limited'],
+    [{cause:{code:'ENOTFOUND'}},'dns_error'],[new Error('timeout'),'api_error']]) {
+    let calls=0;
+    const fail=async()=>{calls++; throw error;};
+    const rows=[{artistName:'Alpha'},{artistName:'Beta'}];
+    await enrich(rows,{enabled:true,search:fail});
+    assert.deepEqual(rows.map(r=>r.spotifyStatus),[reason,'deferred']);
+    assert.equal(calls,1);
+    const report=await reviewSpotifyPhotos(edition([appearance('Alpha',a,{imageUrl:'https://festival.example/a.jpg'}),
+      appearance('Beta',b),appearance('Gamma')]),[],{lookup:fail,search:fail});
+    assert.equal(calls,2);
+    assert.equal(report.failure,reason);
+    assert.equal(report.coverage.current,1);
+    assert.equal(report.results[0].fallbackPhoto,'https://festival.example/a.jpg');
+    assert.equal(report.results[1].status,'deferred');
+  }
 });
 
 test('invalid placeholders and non-accredited Spotify artwork do not count as available photos', async () => {

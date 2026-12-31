@@ -4,9 +4,9 @@ import type { Language } from '../utils/translations';
 import type { ScheduleConflict } from '../services/scheduleConflicts';
 
 const copy = {
-  es: ['Añadir a favoritos', 'Quitar de favoritos', 'Solape', 'DIRECTO'],
-  en: ['Add to favorites', 'Remove from favorites', 'Overlap', 'LIVE'],
-  fr: ['Ajouter aux favoris', 'Retirer des favoris', 'Chevauchement', 'EN DIRECT'],
+  es: ['Guardar en Mi agenda', 'Quitar de Mi agenda', 'Solape', 'DIRECTO'],
+  en: ['Save to My schedule', 'Remove from My schedule', 'Overlap', 'LIVE'],
+  fr: ['Ajouter à Mon agenda', 'Retirer de Mon agenda', 'Chevauchement', 'EN DIRECT'],
 };
 
 export function ScheduleAct({ act, language = 'es', favorite, conflict, conflicts = [], now, live,
@@ -58,7 +58,7 @@ export function ScheduleAct({ act, language = 'es', favorite, conflict, conflict
           style={{ left: ((Math.max(first.startMinutes, second.startMinutes) - act.startMinutes) / act.duration * 100) + '%',
             width: (overlapMinutes / act.duration * 100) + '%' }} />
       ))}
-      <button type="button" className="af-show-save" aria-pressed={favorite} aria-label={favorite ? remove : add}
+      <button type="button" className="af-show-save" aria-pressed={favorite} aria-label={`${favorite ? remove : add}: ${act.band} · ${act.start}`}
         onClick={event => onToggleFavorite(act.id, event)}>
         {favorite ? <CalendarCheck size={19} aria-hidden /> : <CalendarPlus size={19} aria-hidden />}
       </button>

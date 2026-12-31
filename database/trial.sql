@@ -1,0 +1,100 @@
+-- Only for an empty disposable cluster. A test setting replaces the verified JWT subject.
+create role authenticated nologin;
+create schema auth;
+create function auth.uid() returns uuid language sql stable as $$
+ select nullif(current_setting('trial.subject',true),'')::uuid
+$$;
+\ir 001_piloto.sql
+set search_path=af,pg_catalog;
+set plpgsql.check_asserts=on;
+insert into festival values('f','Festival ficticio');
+insert into edicion(id,festival_id,zona,estado) values('26','f','Europe/Madrid','historica'),('27','f','Europe/Madrid','actual');
+insert into artista values('x','Banda'),('y','Banda');
+insert into genero values('g','Rock'),('h','Metal'),('i','Punk');
+insert into artista_genero values('x',1,'g'),('x',2,'h');
+insert into escenario values('26','s','Principal');
+insert into actuacion(edicion_id,id,artista_id,estado) values('27','a','x','vigente'),('27','b','x','vigente'),('26','a','y','vigente');
+insert into usuario(id,alias) values('00000000-0000-0000-0000-0000000000A1','Ana'),('00000000-0000-0000-0000-0000000000B1','Luis'),('00000000-0000-0000-0000-0000000000C1','Eva');
+insert into identidad select 'supabase',id,id from usuario;
+insert into dispositivo(usuario_id,id) values('00000000-0000-0000-0000-0000000000A1','00000000-0000-0000-0000-0000000000D1'),('00000000-0000-0000-0000-0000000000A1','00000000-0000-0000-0000-0000000000D2');
+insert into invitacion(emisor,resumen) values('00000000-0000-0000-0000-0000000000A1',sha256(convert_to('prueba','UTF8')));
+insert into asistencia values('00000000-0000-0000-0000-0000000000A1','27','voy',true);
+insert into sigue_artista values('00000000-0000-0000-0000-0000000000A1','x'),('00000000-0000-0000-0000-0000000000B1','x'),('00000000-0000-0000-0000-0000000000A1','y');
+insert into quedada(id,edicion_id,organizador,lugar,hora) values('00000000-0000-0000-0000-0000000000F1','27','00000000-0000-0000-0000-0000000000A1','Puerta',now());
+insert into participante values('00000000-0000-0000-0000-0000000000F1','00000000-0000-0000-0000-0000000000B1',null);
+
+do $$begin
+ assert not exists(select from pg_class where relnamespace='af'::regnamespace and relkind='r' and not relrowsecurity);
+ begin insert into artista_genero values('x',3,'i'); assert false; exception when check_violation then null; end;
+ begin insert into artista values('v','VERY SPECIAL GUEST'); assert false; exception when check_violation then null; end;
+ begin update actuacion set escenario_id='s' where edicion_id='27'; assert false; exception when foreign_key_violation then null; end;
+ begin insert into actuacion(edicion_id,id,artista_id,estado,inicio,fin) values('27','z','x','vigente',now(),now()); assert false; exception when check_violation then null; end;
+end$$;
+set role authenticated;
+do $$begin
+ assert (select count(*)=0 from usuario);
+ begin perform * from identidad; assert false; exception when insufficient_privilege then null; end;
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000A1';
+do $$begin
+ assert editar_agenda('00000000-0000-0000-0000-0000000000D1','00000000-0000-0000-0000-0000000000E1','27','a',0,true)=1;
+ assert editar_agenda('00000000-0000-0000-0000-0000000000D1','00000000-0000-0000-0000-0000000000E1','27','a',0,true)=1;
+ assert (select count(*)=1 from cambio);
+ begin perform editar_agenda('00000000-0000-0000-0000-0000000000D1','00000000-0000-0000-0000-0000000000E1','27','b',0,true); assert false; exception when raise_exception then assert sqlerrm='Operación reutilizada'; end;
+ assert editar_agenda('00000000-0000-0000-0000-0000000000D2','00000000-0000-0000-0000-0000000000E2','27','b',0,true)=1;
+ assert editar_agenda('00000000-0000-0000-0000-0000000000D2','00000000-0000-0000-0000-0000000000E3','26','a',0,true)=1;
+ assert editar_agenda('00000000-0000-0000-0000-0000000000D1','00000000-0000-0000-0000-0000000000E4','27','a',1,false)=2;
+ begin perform editar_agenda('00000000-0000-0000-0000-0000000000D2','00000000-0000-0000-0000-0000000000E5','27','a',1,true); assert false; exception when raise_exception then assert sqlerrm='Revisión obsoleta'; end;
+ assert (select count(*)=2 from agenda_actuacion);
+ assert (select count(*)=4 from cambio);
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000B1';
+select aceptar('prueba');
+do $$begin
+ assert (select count(*)=1 from asistencia);
+ assert (select count(*)=1 from sigue_artista where usuario_id='00000000-0000-0000-0000-0000000000A1');
+ assert not exists(select from agenda_actuacion);
+ begin insert into permiso_agenda values('00000000-0000-0000-0000-0000000000A1','00000000-0000-0000-0000-0000000000B1','27'); assert false; exception when insufficient_privilege then null; end;
+ update quedada set lugar='Cambiado'; assert not found;
+ update participante set respuesta='voy'; assert found;
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000A1';
+insert into permiso_agenda values('00000000-0000-0000-0000-0000000000A1','00000000-0000-0000-0000-0000000000B1','27');
+do $$begin
+ assert (select respuesta='voy' from participante);
+ update participante set respuesta='tarde'; assert not found;
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000B1';
+do $$begin
+ assert (select count(*)=1 from agenda_actuacion);
+ assert (select actuacion_id='b' and edicion_id='27' from agenda_actuacion);
+ assert not exists(select from operacion);
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000C1';
+do $$begin
+ begin perform aceptar('prueba'); assert false; exception when raise_exception then assert sqlerrm='Invitación no disponible'; end;
+ assert not exists(select from agenda_actuacion);
+ assert not exists(select from participante);
+ assert not exists(select from quedada);
+ assert not exists(select from asistencia);
+ assert not exists(select from amistad);
+ assert not exists(select from sigue_artista);
+ begin perform editar_agenda('00000000-0000-0000-0000-0000000000D1','00000000-0000-0000-0000-0000000000E6','27','b',1,false); assert false; exception when raise_exception then assert sqlerrm='Dispositivo no disponible'; end;
+end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000A1';
+delete from permiso_agenda;
+set trial.subject='00000000-0000-0000-0000-0000000000B1';
+do $$begin assert not exists(select from agenda_actuacion); end$$;
+set trial.subject='00000000-0000-0000-0000-0000000000A1';
+insert into permiso_agenda values('00000000-0000-0000-0000-0000000000A1','00000000-0000-0000-0000-0000000000B1','27');
+select bloquear('00000000-0000-0000-0000-0000000000B1');
+set trial.subject='00000000-0000-0000-0000-0000000000B1';
+do $$begin
+ assert not exists(select from agenda_actuacion);
+ assert not exists(select from quedada);
+ assert not exists(select from asistencia);
+ update participante set respuesta='tarde'; assert not found;
+end$$;
+reset role;
+do $$begin assert not exists(select from permiso_agenda); end$$;
+select count(*) as tablas_con_rlS from pg_class where relnamespace='af'::regnamespace and relkind='r' and relrowsecurity;

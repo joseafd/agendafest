@@ -96,3 +96,23 @@ export const storage = {
 };
 
 export type StorageService = typeof storage;
+
+// Fail closed when preparing a migration. A missing durable copy is not an empty selection.
+export function durableSnapshot(accept: (key: string) => boolean): Record<string, string> {
+  const source = getBrowserStorage();
+  if (!source || [...sessionOnly].some(accept)) throw Error('Personal storage unavailable');
+  const raw: Record<string, string> = {};
+  const length = source.length;
+  for (let i = 0; i < length; i++) {
+    const key = source.key(i);
+    if (key === null) throw Error('Storage changed');
+    if (!accept(key)) continue;
+    const value = source.getItem(key);
+    if (value === null) throw Error('Storage changed');
+    raw[key] = value;
+  }
+  if (length !== source.length || Object.keys(raw).some(key => source.getItem(key) !== raw[key])) {
+    throw Error('Storage changed');
+  }
+  return raw;
+}
