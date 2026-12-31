@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Preparación del correo de AgendaFest · 31 de diciembre de 2026
+
+El usuario confirma el acceso por enlace. Preparadas las plantillas [alta](../database/emails/alta.html) y [acceso](../database/emails/acceso.html) con asuntos «Confirma tu cuenta de AgendaFest» y «Tu código de acceso a AgendaFest». Ocho pruebas locales satisfactorias con transporte simulado, incluida la corrección de un código erróneo. Compilado el modo de código sin publicarlo. Sigue activo el acceso por enlace. Pendiente completar el alta en Resend, verificar correo.agendafest.app, configurar SMTP en Supabase y probar la entrega real antes del cambio. No se han añadido registros DNS.
+
 ### Acceso al piloto · 31 de diciembre de 2026
 
 Supabase confirmó el primer correo, sin sesión ni perfil de AgendaFest en la comprobación. Dos aperturas emitieron códigos de retorno que no se canjearon. Causa inicial sin determinar. Se preserva el verificador PKCE ante envíos rechazados y se diferencian los errores de acceso. El proveedor integrado solo permite plantillas predeterminadas. Mantener el modo de enlaces. VITE_PILOT_EMAIL_MODE=code queda reservado para cuando haya SMTP propio y ambas plantillas entreguen el código. No habilitarlo en el piloto actual. [Verificación integral satisfactoria](https://github.com/joseafd/agendafest/actions/runs/52991527694) en 5b30596. Pages b08f04cb activo en el piloto. Comprobados retorno simulado otp_expired, limpieza de URL y formulario de entrada por enlace. Próxima prueba con cuenta existente, solicitando y abriendo un único enlace en el mismo navegador tras recuperar la cuota de correo.
