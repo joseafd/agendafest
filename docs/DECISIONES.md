@@ -233,6 +233,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 78. **Recuperación automática por cuenta** — *30 de diciembre de 2026.* Al iniciar sesión deben recuperarse los datos de esa cuenta sin pedir una migración manual. Los datos actuales de pruebas son prescindibles y quedan fuera de la incorporación inicial. No asignar datos anónimos al primer usuario del dispositivo. Esta decisión no ordena borrar datos existentes ni activar servicios externos.
 
+79. **Piloto de cuentas en Irlanda** — *31 de diciembre de 2026.* Mantener el proyecto gratuito de Supabase en Irlanda. Activar la autenticación por correo y la sincronización de selecciones en piloto.agendafest.app, manteniendo el uso sin cuenta y la producción independiente.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

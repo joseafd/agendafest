@@ -6,9 +6,15 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Piloto de cuentas en Irlanda · 31 de diciembre de 2026
+
+[Verificación integral de develop 095f7a0](https://github.com/joseafd/agendafest/actions/runs/52985473685) satisfactoria. Supabase Free en eu-west-1. Aplicadas 001_piloto.sql y 002_cuentas.sql una vez. No repetir ni ejecutar trial.sql. Comprobadas 31 tablas de af con RLS, sin uso anónimo del esquema. La función af_cuenta permite ejecución autenticada y exige identidad verificada. Correo con confirmación, sin acceso anónimo al servidor. Site URL https://piloto.agendafest.app/. Sin SMTP externo.
+
+Pages agendafest-piloto, despliegue b04b5878. Compilar con VITE_PILOT_URL y VITE_PILOT_KEY (solo clave publicable) y excluir CNAME. Activación exclusiva por origen. Menú, alta explícita, acceso y modo invitado comprobados en el subdominio. La selección privada se guarda por cuenta en af.privacidad con versión y resolución manual de conflictos entre copias completas. No proyecta aún los favoritos en las tablas sociales. Dos réplicas simuladas verificadas. Pendiente alta consentida con correo del equipo y prueba completa en dos dispositivos con la misma cuenta. Verificar retorno PKCE desde Safari y PWA. Antes de abrirlo a terceros configurar SMTP. Sin cambios en producción.
+
 ### Piloto en Cloudflare Pages · 31 de diciembre de 2026
 
-Carga directa independiente en https://agendafest-piloto.pages.dev desde gh-pages (9827d93, publicación 36). Se verificaron los 236 archivos de la aplicación contra Git, se excluyó CNAME y se añadió la cabecera X-Robots-Tag para evitar la indexación. Acceso público. Probadas portada, ficha y cambio de jornada en Horarios de Karmøygeddon 2027. Se añadió únicamente el CNAME piloto hacia agendafest-piloto.pages.dev. Cloudflare confirma SSL activo y la portada con catálogo carga en https://piloto.agendafest.app. Sin cambios en la raíz ni en www. Pendiente iniciar sesión en Supabase para preparar el proyecto gratuito en Fráncfort y aplicar database/001_piloto.sql. La copia estática aún no sincroniza datos de usuario.
+Carga directa independiente en https://agendafest-piloto.pages.dev desde gh-pages (9827d93, publicación 36). Se verificaron los 236 archivos de la aplicación contra Git, se excluyó CNAME y se añadió la cabecera X-Robots-Tag para evitar la indexación. Acceso público. Probadas portada, ficha y cambio de jornada en Horarios de Karmøygeddon 2027. Se añadió únicamente el CNAME piloto hacia agendafest-piloto.pages.dev. Cloudflare confirma SSL activo y la portada con catálogo carga en https://piloto.agendafest.app. Sin cambios en la raíz ni en www. Esta primera copia estática se sustituyó por el piloto de cuentas descrito arriba.
 
 ### Publicación n.º 36 · 31 de diciembre de 2026
 
