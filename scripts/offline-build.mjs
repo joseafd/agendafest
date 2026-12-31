@@ -25,8 +25,14 @@ for (const path of (await readdir(root,{recursive:true})).sort()) {
   hash.update(name).update(bytes);
 }
 if (!core.some(name=>name.endsWith('.js'))) throw Error('Missing application scripts');
+const html = await readFile(join(root,'index.html'),'utf8');
+const assets = core.filter(name=>html.includes(name));
+if (!assets.some(name=>name.endsWith('.js'))) throw Error('Missing versioned entry');
+const file = './start-' + createHash('sha256').update(html).digest('hex').slice(0,20) + '.html';
+await writeFile(join(root,file),html);
 const worker = await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
 await writeFile(join(root,'sw.js'),worker.replace('__BUILD__',hash.digest('hex').slice(0,20))
   .replace('__MEDIA_VERSION__',mediaHash.digest('hex').slice(0,20))
+  .replace('/* ENTRY */ null',()=>JSON.stringify({file,assets}))
   .replace('/* CORE */ []',()=>JSON.stringify(core)).replace('/* MEDIA */ []',()=>JSON.stringify(media)));
 console.log('Offline public assets',core.length,'core,',media.length,'optional');

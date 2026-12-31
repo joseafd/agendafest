@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Publicación n.º 35 y portada de la PWA · 31 de diciembre de 2026
+
+[PR n.º 35](https://github.com/joseafd/agendafest/pull/35) fusionada en main (3c237b3). [Despliegue correcto](https://github.com/joseafd/agendafest/actions/runs/52957752012). A 440 × 956 se descargó Karmøygeddon 2027 y se cambió de jornada. La dirección habitual reutilizó la portada antigua, mientras la URL con parámetro mostró la versión nueva. En develop la instalación y la reparación de caché emplean un HTML versionado y comprueban que corresponda a sus módulos antes de activarlo. Probado con portada anterior simulada y componente aislado en Edge. Pendiente promover la corrección, verificar la raíz sin parámetros y probar en el iPhone físico. Sin cambios de DNS ni cuentas activadas.
+
 ### PWA · Descarga por edición, privacidad y medios · 31 de diciembre de 2026
 
 [Uso, resultados y límites](VERIFICACION_PILOTO.md#descarga-de-ediciones-privacidad-y-recursos). Verificación integral de dc5f75ab satisfactoria en develop. La PWA compilada precarga los módulos, comprueba los medios locales por edición y excluye solicitudes privadas. Adaptador de correo probado con cliente simulado, sin proveedor activo. Optimización automática de fotos locales y carteles, validación de clips. Probado el componente aislado en Edge sin servidor. Pendientes iOS y Android, enlace de correo real y control de actualización. Sin publicación ni servicios externos nuevos.
