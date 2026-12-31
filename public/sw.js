@@ -14,11 +14,41 @@ const PRECACHE_ASSETS = [
   './icon.svg',
 ];
 
+// Both public entry points must reference the same chunks as this worker, even
+// while an HTTP cache or the CDN still serves the previous unversioned page.
+const ENTRY = /* ENTRY */ null;
+function isEntry(url) {
+  const root = self.registration.scope;
+  return url === root || url === new URL('./index.html',root).href;
+}
+
+async function entryResponse() {
+  const url = new URL(ENTRY.file,self.registration.scope);
+  const options = {cache:'no-store',credentials:'omit',redirect:'error'};
+  // Pages redirects .html to the extensionless URL. Request it directly on redirect.
+  const response = await fetch(url.href,options).catch(()=>fetch(url.href.slice(0,-5),options));
+  if (!canStore(response)) throw Error('Entry unavailable');
+  const html = await response.clone().text();
+  if (!ENTRY.assets.every(path => html.includes(path))) throw Error('Inconsistent release');
+  return response;
+}
+
+async function fillCore(cache,paths) {
+  const urls = paths.map(p=>new URL(p,self.registration.scope).href);
+  const documents = urls.filter(isEntry);
+  const assets = urls.filter(url=>!isEntry(url));
+  if (assets.length) await cache.addAll(assets);
+  if (documents.length) {
+    const response = await entryResponse();
+    for (const url of documents) await cache.put(url,response.clone());
+  }
+}
+
 // 1. Install Event: Precaching core shell
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll([...PRECACHE_ASSETS, ...CORE]);
+      return fillCore(cache,[...PRECACHE_ASSETS, ...CORE]);
     }).then(() => {
       return self.skipWaiting();
     })
@@ -93,7 +123,7 @@ async function serveCore(request) {
   const cache = await caches.open(CACHE_NAME);
   const stored = await cache.match(request);
   if (stored) return stored;
-  const response = await fetch(request);
+  const response = isEntry(request.url) ? await entryResponse() : await fetch(request);
   if (canStore(response)) await cache.put(request,response.clone()).catch(()=>{});
   return response;
 }
@@ -142,7 +172,7 @@ async function editionPack({ edition, images, action }) {
   }
   if (missing.length) {
     if (action === 'status') return { status:'idle' };
-    await coreCache.addAll(missing);
+    await fillCore(coreCache,missing);
   }
   let skipped = 0;
   for (const path of paths) {

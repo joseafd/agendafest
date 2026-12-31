@@ -48,6 +48,7 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
   const fetch=async r=>{
     if(!connected) throw Error('offline');
     const name = decodeURIComponent(url(r).pathname.slice(1)) || 'index.html';
+    if (name==='index.html') return new Response('<html>previous release</html>');
     return new Response(await readFile(join(dist,name)),{headers:{'content-type':name.endsWith('.jpg')?'image/jpeg':'application/octet-stream'}});
   };
   const bucket={
@@ -67,6 +68,11 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
     handlers.fetch({request:{url:url(path).href,method:'GET',destination},respondWith:p=>{result=p;}});
     return result;
   };
+  // A stale HTTP response for the public entry points must never mix releases.
+  assert.equal(await (await request('./')).text(),html);
+  assert.equal(await (await request('./index.html')).text(),html);
+  cache.delete(url('./').href);
+  assert.equal(await (await request('./')).text(),html);
   const missing=entries.filter(name=>!cache.has(url(name).href));
   assert.deepEqual(missing,[]);
   assert.ok([...cache.keys()].some(key=>key.endsWith('.js')));
