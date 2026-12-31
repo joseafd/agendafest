@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Piloto en Cloudflare Pages · 31 de diciembre de 2026
+
+Carga directa independiente en https://agendafest-piloto.pages.dev desde gh-pages (9827d93, publicación 36). Se verificaron los 236 archivos de la aplicación contra Git, se excluyó CNAME y se añadió la cabecera X-Robots-Tag para evitar la indexación. Acceso público. Probadas portada, ficha y cambio de jornada en Horarios de Karmøygeddon 2027. Se añadió únicamente el CNAME piloto hacia agendafest-piloto.pages.dev. Cloudflare confirma SSL activo y la portada con catálogo carga en https://piloto.agendafest.app. Sin cambios en la raíz ni en www. Pendiente iniciar sesión en Supabase para preparar el proyecto gratuito en Fráncfort y aplicar database/001_piloto.sql. La copia estática aún no sincroniza datos de usuario.
+
 ### Publicación n.º 36 · 31 de diciembre de 2026
 
 [PR n.º 36](https://github.com/joseafd/agendafest/pull/36) fusionada en main (1bcbd12). [Despliegue verificado](https://github.com/joseafd/agendafest/actions/runs/52960831999). La portada de gh-pages coincide con su copia versionada. En el navegador de prueba con caché previa apareció inicialmente una pantalla vacía. Tras abrir una vez https://agendafest.app/?version=1bcbd12 se recuperó la versión actual. La raíz sin parámetros y una nueva recarga conservaron Karmøygeddon 2027 disponible sin conexión, con cambio de jornada a 440 × 956. No borrar los datos del navegador para actualizar. Pendientes validación en el iPhone físico y acceso a los paneles de Cloudflare y Supabase para el piloto.
