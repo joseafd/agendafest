@@ -42,28 +42,40 @@ async function request(path:string,body:unknown,token?:string) {
   if (!response.ok) throw Error(String(response.status));
   return response.status===204?{}:response.json();
 }
+// Enable only after both Auth email templates deliver a numeric token.
+export const codeEmails=import.meta.env.VITE_PILOT_EMAIL_MODE==='code';
+function encode(data:Uint8Array) {
+  return btoa(String.fromCharCode(...data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
 function saveSession(next:Session) {
   if (!next?.user?.id || !next.access_token || !next.refresh_token || !storage.setJson(sessionKey,next)) throw Error('Sesión no disponible');
   session=next;
 }
 const auth=emailAccess({
   async signInWithOtp({email,options}) {
-    // Code-only emails. Do not overwrite a pending verifier from an older link.
+    const previous=storage.getString(verifierKey);
+    const verifier=codeEmails?'':encode(crypto.getRandomValues(new Uint8Array(48)));
+    const challenge=verifier?encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)))):'';
+    if (verifier && !storage.setString(verifierKey,verifier)) throw Error('Sesión no disponible');
     try {
       await request('/auth/v1/otp?redirect_to='+encodeURIComponent(options.emailRedirectTo),{
-        email,create_user:options.shouldCreateUser
+        email,create_user:options.shouldCreateUser,...(challenge?{code_challenge:challenge,code_challenge_method:'s256'}:{})
       });
     } catch (e) {
+      if (verifier && storage.getString(verifierKey)===verifier) {
+        if (previous) storage.setString(verifierKey,previous);
+        else storage.remove(verifierKey);
+      }
       if (!(e instanceof Error && ['400','422'].includes(e.message))) throw e;
     }
     return {error:null};
   },
   async exchangeCodeForSession(code) {
     const verifier=storage.getString(verifierKey);
-    if (!verifier) return {error:true};
+    if (!verifier) throw Error('browser');
     const next=await request('/auth/v1/token?grant_type=pkce',{auth_code:code,code_verifier:verifier});
-    storage.remove(verifierKey);
     saveSession(next);
+    if(storage.getString(verifierKey)===verifier) storage.remove(verifierKey);
     return {error:null};
   }
 },root);
@@ -80,7 +92,7 @@ export async function verifyEmailCode(email:string,input:string) {
 
 export function accessError(error:unknown,verifying:boolean) {
   const reason=error instanceof Error?error.message:'';
-  if(reason==='429') return 'Se ha alcanzado el límite de intentos. Espera antes de volver a probar. Si ya tienes un código, puedes usarlo.';
+  if(reason==='429') return 'Se ha alcanzado el límite de intentos. Si ya recibiste un correo, usa el último. Si no, espera hasta una hora antes de pedir otro.';
   if(reason==='Sesión no disponible') return 'No se pudo guardar la sesión. Permite el almacenamiento en este navegador.';
   if(reason==='format') return 'Introduce solo los dígitos del código que recibiste.';
   if(verifying && ['400','401','403','422'].includes(reason)) return 'Código incorrecto, caducado o ya utilizado. Revisa el último correo.';
@@ -161,12 +173,23 @@ export async function logout() {
     headers:{apikey:apikey!,Authorization:'Bearer '+old.access_token}}).catch(()=>{});
   location.replace(root);
 }
+export function linkError(reason:string) {
+  if(reason==='browser') return 'Enlace abierto sin la solicitud original. Pide el acceso desde tu navegador habitual y abre allí el nuevo enlace.';
+  if(['otp_expired','flow_state_expired','flow_state_not_found'].includes(reason)) return 'Enlace caducado o ya utilizado. Entra con tu correo sin volver a registrarte.';
+  if(reason==='network') return 'Enlace recibido, pero no se pudo conectar. Comprueba tu conexión antes de intentarlo de nuevo.';
+  if(reason==='Sesión no disponible') return 'Enlace recibido. Permite el almacenamiento en este navegador para guardar la sesión.';
+  return 'Enlace sin sesión. Abre solo el último enlace en el navegador donde lo pediste. Si ya confirmaste tu correo, no vuelvas a registrarte.';
+}
 export async function startAccount() {
   const url=new URL(location.href);
   let failed=false;
+  let reason=url.searchParams.get('error_code') || new URLSearchParams(url.hash.slice(1)).get('error_code') || '';
   if (url.searchParams.has('code') || url.searchParams.has('error') || /access_token=|error_description=/.test(url.hash)) {
     history.replaceState(null,'',root);
-    try { failed=!await auth.finish(url,()=>{}); } catch { failed=true; }
+    try { failed=!await auth.finish(url,()=>{}); } catch(e) {
+      failed=true;
+      reason=e instanceof TypeError || (e instanceof Error && e.name==='TimeoutError')?'network':e instanceof Error?e.message:'';
+    }
   }
   session=storage.getJson<Session|null>(sessionKey,null);
   window.addEventListener('storage',e=>{
@@ -185,6 +208,6 @@ export async function startAccount() {
     window.addEventListener('focus',()=>void sync());
     window.setInterval(()=>{if(!document.hidden && navigator.onLine) void sync();},60000);
   }
-  if (failed) report('Enlace sin sesión. Si ya confirmaste tu correo, entra con un código. No necesitas volver a registrarte.');
+  if (failed && !session) report(linkError(reason));
   return failed;
 }

@@ -1,5 +1,5 @@
 import { describe,it,expect,vi,afterEach } from 'vitest';
-import { login, verifyEmailCode, accessError, reconcile, selectionKey, type Snapshot } from '../../src/services/pilotAccount';
+import { linkError, login, verifyEmailCode, accessError, reconcile, selectionKey, type Snapshot } from '../../src/services/pilotAccount';
 import { storage, bindSelections } from '../../src/services/storage';
 
 afterEach(()=>{bindSelections(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers();});
@@ -8,11 +8,12 @@ const edit={...empty,dirty:true,data:{af_followed_festivals:'["fest"]'}};
 const remote={...edit,version:1,dirty:false};
 describe('Piloto',()=>{
   it('un envío limitado no destruye una verificación anterior ni da de alta al entrar',async()=>{
+    vi.stubGlobal('crypto',(await import('node:crypto')).webcrypto);
     storage.setString('af:pilot:pkce','anterior');
     const send=vi.fn(async (_url:string,_options:RequestInit)=>({ok:false,status:429}));
     vi.stubGlobal('fetch',send);
     await expect(login('test@example.invalid',false)).rejects.toThrow('429');
-    expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({email:'test@example.invalid',create_user:false});
+    expect(JSON.parse(String(send.mock.calls[0][1].body))).toMatchObject({email:'test@example.invalid',create_user:false,code_challenge_method:'s256',code_challenge:expect.any(String)});
     expect(storage.getString('af:pilot:pkce')).toBe('anterior');
     expect(accessError(Error('429'),false)).toContain('límite');
   });
@@ -28,6 +29,11 @@ describe('Piloto',()=>{
     expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({email:'test@example.invalid',type:'email',token:'01234567'});
     expect(storage.getString('af:pilot:session')).toContain('test');
     expect(storage.getString('af:pilot:session')).not.toContain('01234567');
+  });
+  it('distingue la caducidad de la falta de solicitud y la pérdida de conexión',()=>{
+    expect(linkError('otp_expired')).toContain('caducado');
+    expect(linkError('browser')).toContain('solicitud original');
+    expect(linkError('network')).toContain('conexión');
   });
   it('solo sincroniza claves de selección',()=>{
     for (const key of ['af_followed_festivals','af_explicit_followed_editions','af_agenda_announced_v1','af_karmoy-2027_favorites','af_followed_bands_v1','af_preferred_festival']) expect(selectionKey(key)).toBe(true);
