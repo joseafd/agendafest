@@ -26,7 +26,41 @@ Ejecutar `node --test tests/postgres.test.mjs` en Linux con PostgreSQL 15 o post
 
 La prueba usa una sesión de base de datos con cambios sucesivos de identidad. No acredita concurrencia física, autenticación real, entrega de correo, restauración de copias ni funcionamiento en móviles.
 
-## Cloudflare Pages
+## Descarga de ediciones, privacidad y recursos
+
+[Verificación completa de dc5f75ab](https://github.com/joseafd/agendafest/actions/runs/52954034281) · 31 de diciembre de 2026
+
+### Antes de salir
+
+En la PWA compilada, abrir la ficha del festival con cobertura y pulsar **Descargar sin conexión**. Aparece cuando el trabajador de servicio controla la página. Esperar **Disponible sin conexión** y revisar si faltan imágenes. La fecha es la de preparación en ese dispositivo, no la fecha de la última publicación oficial. Actualizar verifica y completa la copia con los recursos de la ficha cargada. Abrir la app con cobertura para recibir novedades. El servidor de desarrollo de Vite no registra este trabajador.
+
+- La instalación precarga la portada, el manifiesto, el icono y los módulos públicos compilados. El catálogo inicial viaja en el código. Los horarios publicados y las actualizaciones utilizan los mecanismos locales existentes. Los datos personales permanecen en el almacenamiento de la app. No se envían al trabajador de servicio para preparar la descarga.
+- La ficha prepara cartel, logotipo, mapa y fotos disponibles en el paquete local. No incluye medios externos, reproducción de vídeo ni enlaces de terceros. La falta de datos oficiales no se suple con horarios inventados. La descarga no garantiza nuevas altas, cambios ni cancelaciones posteriores sin conexión.
+- El código y las imágenes tienen versiones independientes. Una actualización únicamente de código conserva la descarga. Si se renueva el conjunto de imágenes o el navegador libera espacio puede ser necesario descargar otra vez. El estado se comprueba al abrir la ficha. Las miniaturas vistas fuera de las descargas siguen limitadas a 48.
+- El trabajador solo atiende recursos estáticos permitidos del mismo ámbito. Las solicitudes con autorización, códigos, favoritos compartidos, rangos, rutas de datos y servicios externos quedan fuera. Las solicitudes que no sean de recursos públicos no reciben la portada como respuesta de reserva. Se limpian las versiones antiguas propias.
+- [Adaptador de correo](../src/services/emailAccess.ts) para un cliente PKCE inyectado. Usar la raíz HTTPS fija del piloto en lugar del ejemplo anterior de ruta anidada. El cliente debe iniciar el flujo en el navegador de origen y mantener allí el verificador. El adaptador exige alta explícita, retira los parámetros antes del intercambio y rechaza códigos duplicados y orígenes distintos. Falta conectarlo al proveedor y a la interfaz, validar el enlace en móvil y proteger las respuestas privadas también en el servidor.
+
+### Tratamiento automático
+
+- Studio optimiza los carteles JPEG de al menos 350.000 bytes antes de enviarlos. Lado máximo 3200 píxeles y calidad 0,90. Usa la copia solo si ahorra más del 10 %. Los mapas, los archivos para lectura de horarios y los logotipos conservan su resolución.
+- El proceso de compilación trabaja sobre las copias JPEG locales de bandas en dist/images. Utiliza el JDK 17 o posterior cuando está disponible. Conserva los originales si falta la herramienta o si contienen metadatos especiales. Lado máximo 1024 píxeles y calidad 0,84. Verifica las dimensiones tras la codificación y exige al menos un 15 % de ahorro. Los archivos fuente quedan intactos.
+- El importador de clips oficiales mantiene el límite de diez segundos y comprueba los resultados de FFmpeg con FFprobe. Exige una pista H.264 sin audio, formato yuv420p, hasta 640 × 360 y menos de 750.000 bytes. El ajuste afecta a importaciones posteriores. No se invocaron monitores ni se recodificaron los cinco vídeos ya publicados.
+
+### Evidencia
+
+
+| Medida en la compilación | Antes | Después |
+|---|---:|---:|
+| Recursos iniciales sin precargar | 6 | 0 |
+| Paquete completo en bytes | 31.038.960 | 30.320.768 |
+| Imágenes en bytes | 26.564.408 | 25.834.120 |
+| Archivos | 236 | 236 |
+
+La compilación incluye 29 recursos de código y estilos en la precarga además de los cuatro básicos. Cinco fotos superaron el umbral de ahorro, con 730.288 bytes menos. No se ha medido el tráfico real. La precarga aumenta la descarga inicial para permitir navegar sin cobertura.
+
+En Edge de escritorio, el componente aislado y el trabajador compilado con una edición ficticia conservaron el estado y una imagen tras desconectar el servidor y recargar. Una imagen JPEG sintética pasó de 5.036.429 a 1.364.868 bytes en Studio y el mismo archivo tratado como horario se conservó intacto. Los controles del clip se ensayaron con metadatos de prueba. En la compilación completa se probaron el catálogo de recursos, dos ediciones independientes, la retirada de una foto de caché y las exclusiones de privacidad con red simulada. No se han probado sesiones reales ni una jornada completa en un teléfono. Antes de publicar, probar una edición actual, una histórica y otra recién incorporada en iOS y Android.
+
+## Cloudflare Pages · Auditoría inicial
 
 El paquete compilado cumple los dos límites de archivos de Pages Free. La medición corresponde a dist en la compilación limpia de develop. No se ha desplegado en Cloudflare.
 
@@ -43,7 +77,7 @@ El paquete compilado cumple los dos límites de archivos de Pages Free. La medic
 
 Los seis recursos iniciales faltaban al terminar la instalación simulada. Tras solicitarlos con conexión y con el trabajador activo se recuperaron los seis y la portada sin red. Una imagen no visitada devolvió 503 y el vídeo quedó fuera del trabajador. Esto no acredita una agenda completa sin cobertura. Ejecutar `npm run build` y `npm run test:bundle` en la revisión a evaluar y consultar AF_PAGES y AF_OFFLINE en el resultado.
 
-### Acceso y cobertura
+### Acceso y cobertura · Diagnóstico previo a la descarga por edición
 
 1. **Antes de conectar cuentas, limitar la caché a recursos públicos conocidos.** El manejador de peticiones GET en [sw.js](../public/sw.js) carece de una exclusión general para otros orígenes, rutas de autenticación y datos privados. Puede intentar guardar respuestas de estado 200 y utilizar HTML como reserva para peticiones de datos. Excluir sesiones, retornos, respuestas privadas, peticiones con autorización y enlaces con parámetros sensibles. Limpiar cachés antiguas de forma selectiva. La prueba no ha usado credenciales reales.
 2. **Comprobar el retorno desde el correo.** Con la base relativa de Vite, si Pages devuelve index.html en /auth/callback, el navegador puede solicitar /auth/assets/ en vez de /assets/. Probar un retorno a la raíz del piloto con tratamiento del código antes de cargar la agenda o preparar una ruta independiente con base correcta. Excluirla de la caché y retirar los parámetros sensibles del historial tras procesarlos. Confirmar en Safari, PWA instalada y Android.

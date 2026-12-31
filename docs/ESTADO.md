@@ -6,9 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### PWA · Descarga por edición, privacidad y medios · 31 de diciembre de 2026
+
+[Uso, resultados y límites](VERIFICACION_PILOTO.md#descarga-de-ediciones-privacidad-y-recursos). Verificación integral de dc5f75ab satisfactoria en develop. La PWA compilada precarga los módulos, comprueba los medios locales por edición y excluye solicitudes privadas. Adaptador de correo probado con cliente simulado, sin proveedor activo. Optimización automática de fotos locales y carteles, validación de clips. Probado el componente aislado en Edge sin servidor. Pendientes iOS y Android, enlace de correo real y control de actualización. Sin publicación ni servicios externos nuevos.
+
 ### Cuentas · Esquema y auditoría de Pages · 31 de diciembre de 2026
 
-[Resultados, alcance y riesgos](VERIFICACION_PILOTO.md). Verificación integral de bfaba6d0 satisfactoria en develop con PostgreSQL temporal 18.7, 31 tablas con seguridad por fila, tres perfiles y dos dispositivos simulados. Pages Free admite el paquete por tamaño y cantidad. Pendiente aislar la caché privada, comprobar el retorno de correo y asegurar la disponibilidad de la edición sin red. El esquema aún no se conecta a la app. Sin servicios externos activados ni cambios de DNS o producción.
+[Resultados, alcance y riesgos](VERIFICACION_PILOTO.md). Verificación integral de bfaba6d0 satisfactoria en develop con PostgreSQL temporal 18.7, 31 tablas con seguridad por fila, tres perfiles y dos dispositivos simulados. Pages Free admite el paquete por tamaño y cantidad. El trabajo posterior de caché y cobertura se recoge en el apartado superior. El esquema aún no se conecta a la app. Sin servicios externos activados ni cambios de DNS o producción.
 
 ### Cuentas · Modelo y preparación del piloto · 31 de diciembre de 2026
 
