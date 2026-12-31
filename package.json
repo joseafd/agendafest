@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/offline-build.mjs",
     "mobile:sync": "npm run build && cap sync",
     "lint": "oxlint",
     "test": "npm run test:pwa && npm run test:architecture && npm run test:ui",

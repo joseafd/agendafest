@@ -43,3 +43,14 @@ test('la automatización publica solo el clip validado y no descarga de nuevo si
     assert.equal(downloads, before);
   } finally { await fs.rm(temp, { recursive: true, force: true }); }
 });
+
+test('clip validation requires silent, bounded H.264 with finite duration',()=>{
+  const {validClip}=require('../catalog-hero-media');
+  const video={codec_type:'video',codec_name:'h264',pix_fmt:'yuv420p',width:640,height:360};
+  const info={format:{duration:'10'},streams:[video]};
+  assert.equal(validClip(info,500000),true);
+  assert.equal(validClip(info,750000),false);
+  assert.equal(validClip({...info,format:{}},500),false);
+  assert.equal(validClip({...info,streams:[video,{codec_type:'audio'}]},500),false);
+  assert.equal(validClip({...info,streams:[{...video,width:1920}]},500),false);
+});

@@ -1,3 +1,4 @@
+import { OfflineEdition } from './OfflineEdition';
 import { useContext, useEffect, useId, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
@@ -147,6 +148,8 @@ function EditionPage({ config, language, onBack, editions = noEditions, onOpenEd
     {section === 'agenda' ? <h1 className="af-agenda-edition-heading">{config.visibleName} · {config.year}</h1> : <FestivalEditionHero config={config} country={country} place={place} language={language} logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))}
       video={video ?? editionHeroVideo(config.edicionId)} startsAt={start} tickets={tickets} followed={followed}
       onFollow={() => setFollowed(toggleEditionFollow(config, followingEditions).includes(config.edicionId))} />}
+    {section !== 'agenda' && <OfflineEdition key={config.edicionId} config={config} language={language} edition={editions.find(ed=>ed.config.edicionId===config.edicionId)}
+      logo={logo ?? (config.logo ? `./images/${config.logo}` : festivalHeroLogo(config.festivalId))} />}
     <nav className="af-edition-tabs" aria-label={text.nav}>
       {sections.map((key, index) => <button key={key} type="button" aria-pressed={section === key}
         aria-controls={panelId} onClick={() => open(key)}>{text.sections[index]}</button>)}

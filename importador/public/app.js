@@ -879,9 +879,34 @@ function validateSelectedResources(resources) {
   if (scheduleBytes > 12 * 1024 * 1024) throw new Error('Los horarios superan el máximo conjunto de 12 MB.');
 }
 
+// Preserve the original file on disk. Never resample OCR inputs, maps or transparent logos.
+async function optimizePoster(file, type) {
+  if (type !== 'cartel' || file.type !== 'image/jpeg' || file.size < 350000 ||
+      typeof createImageBitmap !== 'function') return file;
+  let image;
+  try {
+    image = await createImageBitmap(file);
+    const scale = Math.min(1, 3200 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+    if (blob?.type === file.type && blob.size > 0 && blob.size < file.size * 0.9) {
+      return new File([blob], file.name, {type:file.type});
+    }
+  } catch { /* use the validated source if encoding is unavailable */ }
+  finally { image?.close(); }
+  return file;
+}
+
 async function uploadSelectedResources(importId, resources, logsDiv) {
   validateSelectedResources(resources);
-  for (const { type, file } of resources) {
+  for (const { type, file: original } of resources) {
+    const file = await optimizePoster(original, type);
+    if (file !== original) logsDiv.textContent += 'Cartel optimizado · ' + Math.round(original.size/1000) + ' → ' + Math.round(file.size/1000) + ' KB\n';
     logsDiv.textContent += `Adjuntando ${type}: ${file.name}…\n`;
     const response = await fetch(`/api/import/resources?importId=${encodeURIComponent(importId)}&type=${encodeURIComponent(type)}`, {
       method: 'POST',

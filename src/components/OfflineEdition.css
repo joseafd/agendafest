@@ -1,0 +1,12 @@
+.af-edition-preview .af-pack {
+  display:flex; gap:.3rem .8rem; align-items:center; flex-wrap:wrap;
+  margin:.55rem 0; padding:.45rem .7rem; border-radius:.8rem;
+  background:#e9f4f2; color:#173d3c; text-align:left;
+}
+.af-edition-preview .af-pack button {
+  display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
+  background:#075e5a; border:0; border-radius:.65rem; padding:.5rem .85rem;
+  color:#fff; font:inherit; font-size:.88rem; font-weight:700; cursor:pointer;
+}
+.af-pack small { flex:1 1 11rem; color:inherit; line-height:1.35; }
+.af-pack button:disabled { opacity:.75; }

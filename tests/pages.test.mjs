@@ -47,7 +47,8 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
   const url=r=>new URL(r.url??r,scope);
   const fetch=async r=>{
     if(!connected) throw Error('offline');
-    return new Response(await readFile(join(dist,url(r).pathname.slice(1)||'index.html')));
+    const name = decodeURIComponent(url(r).pathname.slice(1)) || 'index.html';
+    return new Response(await readFile(join(dist,name)),{headers:{'content-type':name.endsWith('.jpg')?'image/jpeg':'application/octet-stream'}});
   };
   const bucket={
     match:async r=>cache.get(url(r).href)?.clone(),
@@ -67,11 +68,44 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
     return result;
   };
   const missing=entries.filter(name=>!cache.has(url(name).href));
-  for(const name of entries) await request(name);
+  assert.deepEqual(missing,[]);
+  assert.ok([...cache.keys()].some(key=>key.endsWith('.js')));
+  for(const name of await readdir(join(dist,'assets'))) {
+    if (/\.(css|js)$/.test(name)) assert.ok(cache.has(url('./assets/'+name).href),name);
+  }
+  const photo=(await readdir(join(dist,'images'))).find(name=>name.endsWith('.jpg'));
+  assert.ok(photo);
+  const image='./images/'+encodeURIComponent(photo)+'?v=3';
+  const send=async (action,edition)=>{
+    let reply,done;
+    handlers.message({data:{type:'af-edition',edition,action,images:[image,'https://else.invalid/private.jpg']},
+      ports:[{postMessage:value=>{reply=value;}}],waitUntil:promise=>{done=promise;}});
+    await done;
+    return reply.status;
+  };
+  assert.equal(await send('status','2027'),'idle');
+  assert.equal(await send('save','2027'),'ready');
+  assert.equal(await send('status','2026'),'idle');
+  assert.equal(cache.has('https://else.invalid/private.jpg'),false);
+  for (const key of ['Authorization','Range']) {
+    handlers.fetch({request:{url:url(image).href,method:'GET',headers:new Headers({[key]:'test'})},
+      respondWith:()=>assert.fail('Private/range request intercepted')});
+  }
   connected=false;
+  assert.equal(await send('status','2027'),'ready');
+  assert.equal((await request(image)).status,200);
+  cache.delete(url(image).href);
+  assert.equal(await send('status','2027'),'partial');
+  assert.equal((await request(image)).status,503);
   assert.equal(await (await request('./')).text(),html);
   for(const name of entries) assert.equal(await (await request(name)).text(),await readFile(join(dist,name),'utf8'));
   assert.equal(request('hero.mp4','video'),undefined);
-  assert.equal((await request('images/unseen.jpg')).status,503);
-  console.log('AF_OFFLINE',JSON.stringify({notPrecached:missing.length,warm:entries.length,unseenImage:503,video:'browser'}));
+  assert.equal(request('images/unseen.jpg'),undefined);
+  assert.equal(request('https://outside.invalid/assets/session.js'),undefined);
+  assert.equal(request('./?code=private'),undefined);
+  assert.equal(request('auth/callback'),undefined);
+  assert.equal(request('rest/v1/agenda'),undefined);
+  assert.equal(request('./images/private.jpg?token=secret'),undefined);
+  assert.equal(request('index.html?favs=personal'),undefined);
+  console.log('AF_OFFLINE',JSON.stringify({notPrecached:missing.length,warm:entries.length,unlisted:'bypass',video:'browser'}));
 });
