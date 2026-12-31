@@ -4,6 +4,8 @@ Diseño para desarrollo · 31 de diciembre de 2026 · [Decisiones 77 y 78](DECIS
 
 El asistente puede usar la agenda sin registrarse. Al entrar con una cuenta recupera automáticamente lo que guardó con ella. Una cuenta nueva comienza vacía, incluso en un teléfono compartido. No se incorporan datos de prueba. El alta, la configuración externa y la publicación quedan pendientes de autorización.
 
+[Esquema implementado y resultados de las pruebas](VERIFICACION_PILOTO.md). El contrato siguiente describe el objetivo completo. Revisar las limitaciones de caché y rutas antes de configurar el acceso por correo.
+
 ## 1. Modelo relacional objetivo
 
 PostgreSQL. Las columnas entre paréntesis al principio de cada fila forman la clave primaria de cada tabla indicada. Cada referencia exige clave foránea. ID internos de usuario y objetos sociales en UUID. Conservar como texto los identificadores estables del catálogo. Fechas de jornada en hora local del festival, instantes en timestamptz y zona IANA por edición. Los datos personales mutables llevan revisión de servidor, fecha de modificación y marca de borrado para sincronizar. Un borrado definitivo purga los datos personales según la política de retención que se apruebe.

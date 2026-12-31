@@ -6,9 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Cuentas · Esquema y auditoría de Pages · 31 de diciembre de 2026
+
+[Resultados, alcance y riesgos](VERIFICACION_PILOTO.md). Verificación integral de bfaba6d0 satisfactoria en develop con PostgreSQL temporal 18.7, 31 tablas con seguridad por fila, tres perfiles y dos dispositivos simulados. Pages Free admite el paquete por tamaño y cantidad. Pendiente aislar la caché privada, comprobar el retorno de correo y asegurar la disponibilidad de la edición sin red. El esquema aún no se conecta a la app. Sin servicios externos activados ni cambios de DNS o producción.
+
 ### Cuentas · Modelo y preparación del piloto · 31 de diciembre de 2026
 
-[Modelo relacional, acceso y preparación del piloto](PILOTO_CUENTAS.md). Se mantiene el inicio por enlace de correo y la recuperación automática de las selecciones de la cuenta. Propuesta de ensayo independiente en Cloudflare Pages con Supabase y SMTP de Resend. Primera restricción prevista en altas concentradas, el correo. Diseño documental sin SQL aplicado, cambios de DNS, servicios activados ni publicación. Pendiente implementar y probar en local el esquema, permisos y recuperación entre dispositivos antes de abrir un piloto.
+[Modelo relacional, acceso y preparación del piloto](PILOTO_CUENTAS.md). Se mantiene el inicio por enlace de correo y la recuperación automática de las selecciones de la cuenta. Propuesta de ensayo independiente en Cloudflare Pages con Supabase y SMTP de Resend. Primera restricción prevista en altas concentradas, el correo. Diseño documental sin SQL aplicado, cambios de DNS, servicios activados ni publicación. El ensayo posterior se recoge en el apartado superior.
 
 ### Cuentas · Recuperación automática y sesiones de prueba · 30 de diciembre de 2026
 
