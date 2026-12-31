@@ -225,3 +225,7 @@ export const platform = {
 };
 
 export type PlatformService = typeof platform;
+
+export function restartPilot() {
+  window.location.replace('/');
+}

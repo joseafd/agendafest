@@ -1,3 +1,4 @@
+import { restartPilot } from '../services/platform';
 import { useEffect, useRef, useState } from 'react';
 import { codeEmails, accessError, verifyEmailCode, login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
 
@@ -39,7 +40,7 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
       try {
         if(codeStep){
           await verifyEmailCode(email,String(form.get('code')));
-          window.location.replace('/');
+          restartPilot();
           return;
         }
         await login(email,create);
