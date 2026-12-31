@@ -6,9 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Publicación n.º 36 · 31 de diciembre de 2026
+
+[PR n.º 36](https://github.com/joseafd/agendafest/pull/36) fusionada en main (1bcbd12). [Despliegue verificado](https://github.com/joseafd/agendafest/actions/runs/52960831999). La portada de gh-pages coincide con su copia versionada. En el navegador de prueba con caché previa apareció inicialmente una pantalla vacía. Tras abrir una vez https://agendafest.app/?version=1bcbd12 se recuperó la versión actual. La raíz sin parámetros y una nueva recarga conservaron Karmøygeddon 2027 disponible sin conexión, con cambio de jornada a 440 × 956. No borrar los datos del navegador para actualizar. Pendientes validación en el iPhone físico y acceso a los paneles de Cloudflare y Supabase para el piloto.
+
 ### Publicación n.º 35 y portada de la PWA · 31 de diciembre de 2026
 
-[PR n.º 35](https://github.com/joseafd/agendafest/pull/35) fusionada en main (3c237b3). [Despliegue correcto](https://github.com/joseafd/agendafest/actions/runs/52957752012). A 440 × 956 se descargó Karmøygeddon 2027 y se cambió de jornada. La dirección habitual reutilizó la portada antigua, mientras la URL con parámetro mostró la versión nueva. En develop la instalación y la reparación de caché emplean un HTML versionado y comprueban que corresponda a sus módulos antes de activarlo. Probado con portada anterior simulada y componente aislado en Edge. Pendiente promover la corrección, verificar la raíz sin parámetros y probar en el iPhone físico. Sin cambios de DNS ni cuentas activadas.
+[PR n.º 35](https://github.com/joseafd/agendafest/pull/35) fusionada en main (3c237b3). [Despliegue correcto](https://github.com/joseafd/agendafest/actions/runs/52957752012). A 440 × 956 se descargó Karmøygeddon 2027 y se cambió de jornada. La dirección habitual reutilizó la portada antigua, mientras la URL con parámetro mostró la versión nueva. En develop la instalación y la reparación de caché emplean un HTML versionado y comprueban que corresponda a sus módulos antes de activarlo. Probado con portada anterior simulada y componente aislado en Edge. La promoción y el resultado se recogen en el apartado superior. Sin cambios de DNS ni cuentas activadas.
 
 ### PWA · Descarga por edición, privacidad y medios · 31 de diciembre de 2026
 
