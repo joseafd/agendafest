@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Acceso por código activo en el piloto · 31 de diciembre de 2026
+
+Resend verificó correo.agendafest.app en Irlanda con un TXT DKIM y dos CNAME en Cloudflare. Supabase usa SMTP con acceso@correo.agendafest.app y una clave limitada al envío desde ese subdominio. Guardadas y cotejadas las plantillas de alta y acceso de develop a449e11. Los primeros envíos mantuvieron el enlace anterior, se restauró temporalmente b08f04cb y se reactivó Pages 71ee1aaa tras comprobar el correo con código. Gmail lo recibió en la bandeja de entrada. Probado el canje de ocho cifras para la cuenta existente en piloto.agendafest.app y comprobado «Sincronizado» antes y después de recargar. Vistas de alta, acceso y código comprobadas a 440 px. Pendientes prueba física en iPhone y alta real con otra cuenta autorizada. En futuros cambios comprobar el contenido recibido antes de cambiar de versión. Sin cambios en main.
+
 ### Preparación del correo de AgendaFest · 31 de diciembre de 2026
 
 El usuario confirma el acceso por enlace. Preparadas las plantillas [alta](../database/emails/alta.html) y [acceso](../database/emails/acceso.html) con asuntos «Confirma tu cuenta de AgendaFest» y «Tu código de acceso a AgendaFest». Ocho pruebas locales satisfactorias con transporte simulado, incluida la corrección de un código erróneo. Compilado el modo de código sin publicarlo. Sigue activo el acceso por enlace. Pendiente completar el alta en Resend, verificar correo.agendafest.app, configurar SMTP en Supabase y probar la entrega real antes del cambio. No se han añadido registros DNS.
