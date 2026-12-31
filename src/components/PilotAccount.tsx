@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
+import { accessError, verifyEmailCode, login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
 
 export function PilotAccount({onClose}:{onClose:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [info,setInfo]=useState(state);
   const [create,setCreate]=useState(false);
+  const [codeStep,setCodeStep]=useState(false);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   useEffect(()=>{
@@ -31,20 +32,32 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
       <button disabled={info.dirty} onClick={()=>void logout()}>Cerrar sesión</button></>}
     {(!info.email || info.status.startsWith('Vuelve')) && <form onSubmit={async e=>{
       e.preventDefault();
-      const email=String(new FormData(e.currentTarget).get('email'));
+      const form=new FormData(e.currentTarget);
+      const email=String(form.get('email')).trim();
+      setMessage('');
       setBusy(true);
       try {
+        if(codeStep){
+          await verifyEmailCode(email,String(form.get('code')));
+          window.location.replace('/');
+          return;
+        }
         await login(email,create);
-        setMessage('Si el correo es válido, recibirás un enlace. Ábrelo en este navegador.');
-      } catch {setMessage('No se pudo enviar el enlace. Espera un minuto y vuelve a intentarlo.');}
+        setCodeStep(true);
+        setMessage('Si el correo corresponde a una cuenta válida, recibirás un código. Escríbelo aquí.');
+      } catch(error) {setMessage(accessError(error,codeStep));}
       finally {setBusy(false);}
     }}>
       {!info.email && <p>{create?'Empezarás con la agenda vacía. La selección sin cuenta se conserva aparte.':'Recupera tus festivales, bandas y agenda en este dispositivo.'}</p>}
-      {info.status.startsWith('Enlace') && <p>{info.status}</p>}
+      {!message && !codeStep && info.status.startsWith('Enlace') && <p>{info.status}</p>}
       <label>Correo electrónico<input name="email" type="email" autoComplete="email" required defaultValue={info.email} readOnly={!!info.email}/></label>
-      <button disabled={busy} className="primary">{busy?'Enviando…':create?'Crear cuenta y enviar enlace':'Enviar enlace de acceso'}</button>
+      {codeStep && <label>Código del correo<input name="code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={14} required autoFocus /></label>}
+      <button disabled={busy} className="primary">{busy?'Un momento…':codeStep?'Confirmar y entrar':create?'Crear cuenta y enviar código':'Enviar código de acceso'}</button>
       {message && <p role="status">{message}</p>}
-      {!info.email && <button type="button" disabled={busy} onClick={()=>{setCreate(!create);setMessage('');}}>{create?'Ya tengo cuenta':'Crear una cuenta nueva'}</button>}
+      <button type="button" disabled={busy} onClick={()=>{setCodeStep(!codeStep);setMessage('');}}>
+        {codeStep?'Volver al envío':'Ya tengo un código'}
+      </button>
+      {!info.email && !codeStep && <button type="button" disabled={busy} onClick={()=>{setCreate(!create);setMessage('');}}>{create?'Ya tengo cuenta':'Crear una cuenta nueva'}</button>}
     </form>}
     <button onClick={()=>dialog.current?.close()}>{info.email?'Volver':'Continuar sin cuenta'}</button>
   </dialog>;

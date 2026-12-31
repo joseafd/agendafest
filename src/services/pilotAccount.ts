@@ -42,21 +42,16 @@ async function request(path:string,body:unknown,token?:string) {
   if (!response.ok) throw Error(String(response.status));
   return response.status===204?{}:response.json();
 }
-function encode(data:Uint8Array) {
-  return btoa(String.fromCharCode(...data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-}
 function saveSession(next:Session) {
   if (!next?.user?.id || !next.access_token || !next.refresh_token || !storage.setJson(sessionKey,next)) throw Error('Sesión no disponible');
   session=next;
 }
 const auth=emailAccess({
   async signInWithOtp({email,options}) {
-    const verifier=encode(crypto.getRandomValues(new Uint8Array(48)));
-    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
-    if (!storage.setString(verifierKey,verifier)) throw Error('Almacenamiento no disponible');
+    // Code-only emails. Do not overwrite a pending verifier from an older link.
     try {
       await request('/auth/v1/otp?redirect_to='+encodeURIComponent(options.emailRedirectTo),{
-        email,create_user:options.shouldCreateUser,code_challenge:challenge,code_challenge_method:'s256'
+        email,create_user:options.shouldCreateUser
       });
     } catch (e) {
       if (!(e instanceof Error && ['400','422'].includes(e.message))) throw e;
@@ -73,6 +68,24 @@ const auth=emailAccess({
   }
 },root);
 export const login=(email:string,create:boolean)=>auth.request(email,create);
+
+export async function verifyEmailCode(email:string,input:string) {
+  const token=input.replace(/\s/g,'');
+  if (!/^\d{6,10}$/.test(token)) throw Error('format');
+  const next=await request('/auth/v1/verify',{email:email.trim(),token,type:'email'});
+  if (session && session.user.id!==next?.user?.id) throw Error('Cuenta distinta');
+  saveSession(next);
+  storage.remove(verifierKey);
+}
+
+export function accessError(error:unknown,verifying:boolean) {
+  const reason=error instanceof Error?error.message:'';
+  if(reason==='429') return 'Se ha alcanzado el límite de intentos. Espera antes de volver a probar. Si ya tienes un código, puedes usarlo.';
+  if(reason==='Sesión no disponible') return 'No se pudo guardar la sesión. Permite el almacenamiento en este navegador.';
+  if(reason==='format') return 'Introduce solo los dígitos del código que recibiste.';
+  if(verifying && ['400','401','403','422'].includes(reason)) return 'Código incorrecto, caducado o ya utilizado. Revisa el último correo.';
+  return 'No se pudo conectar con AgendaFest. Comprueba tu conexión e inténtalo de nuevo.';
+}
 
 function attach(next:Local) {
   local=next;
@@ -172,6 +185,6 @@ export async function startAccount() {
     window.addEventListener('focus',()=>void sync());
     window.setInterval(()=>{if(!document.hidden && navigator.onLine) void sync();},60000);
   }
-  if (failed) report('Enlace no válido. Solicita otro desde este navegador.');
+  if (failed) report('Enlace sin sesión. Si ya confirmaste tu correo, entra con un código. No necesitas volver a registrarte.');
   return failed;
 }
