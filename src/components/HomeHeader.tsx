@@ -1,5 +1,7 @@
+import { pilotEnabled, state as accountState } from '../services/pilotAccount';
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  UserRound,
   CalendarDays,
   Heart,
   Music,
@@ -132,6 +134,8 @@ export const HomeHeader: React.FC<HomeHeaderProps> = ({
             </div>
 
             <div className="af-drawer-actions">
+              {pilotEnabled && <MenuAction icon={<UserRound size={20} />} label={accountState().email?'Mi cuenta':'Entrar con correo'}
+                onClick={()=>handleMenuClick(()=>window.dispatchEvent(new Event('af-open-account')))} />}
               <MenuAction icon={<Search size={20} />} label={menuCopy.festivals}
                 onClick={() => handleMenuClick(onFocusSearch)} />
               <MenuAction icon={<Music size={20} />} label={menuCopy.artists}

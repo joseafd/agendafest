@@ -11,7 +11,16 @@ const getBrowserStorage = (): Storage | null => {
   }
 };
 
+export interface SelectionStore {
+  accepts(key: string): boolean;
+  read(key: string): string | null;
+  write(key: string, value: string | null): boolean;
+}
+let account: SelectionStore | undefined;
+export function bindSelections(store?: SelectionStore) { account = store; }
+
 const readRawValue = (key: string): string | null => {
+  if (account?.accepts(key)) return account.read(key);
   const browserStorage = getBrowserStorage();
 
   if (browserStorage) {
@@ -34,6 +43,7 @@ const readRawValue = (key: string): string | null => {
 };
 
 const writeRawValue = (key: string, value: string): boolean => {
+  if (account?.accepts(key)) return account.write(key, value);
   memoryStorage.set(key, value);
 
   try {
@@ -81,6 +91,7 @@ export const storage = {
   isSessionOnly(key: string): boolean { return sessionOnly.has(key); },
 
   remove(key: string): void {
+    if (account?.accepts(key)) { account.write(key, null); return; }
     memoryStorage.delete(key);
 
     try {

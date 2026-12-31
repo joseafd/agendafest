@@ -1,0 +1,177 @@
+import { storage, bindSelections } from './storage';
+import { emailAccess } from './emailAccess';
+
+const root = 'https://piloto.agendafest.app/';
+const api = import.meta.env.VITE_PILOT_URL as string | undefined;
+const apikey = import.meta.env.VITE_PILOT_KEY as string | undefined;
+export const pilotEnabled = !!api && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(api)
+  && !!apikey?.startsWith('sb_publishable_') && location.origin + '/' === root;
+const sessionKey = 'af:pilot:session';
+const verifierKey = 'af:pilot:pkce';
+type Session = { access_token:string; refresh_token:string; expires_at:number; user:{id:string;email:string} };
+export type Snapshot = { owner:string; version:number; data:Record<string,string> };
+type Local = Snapshot & { dirty?:boolean };
+let session:Session|null = null;
+let local:Local|undefined;
+let conflict:Snapshot|undefined;
+let busy=false;
+let pending=false;
+let status='Continuar sin cuenta';
+const event='af-account-status';
+export const state=()=>({email:session?.user.email,status,conflict:!!conflict,dirty:!!local?.dirty});
+function report(message:string) {status=message;window.dispatchEvent(new Event(event));}
+export function subscribeAccount(fn:()=>void) {
+  window.addEventListener(event,fn);
+  return ()=>window.removeEventListener(event,fn);
+}
+const scope=(id:string)=>'af:pilot:selection:'+id;
+export const selectionKey=(k:string)=>/^af_(followed_festivals|explicit_followed_editions|preferred_festival|followed_bands_v1|agenda_announced_v1|[A-Za-z0-9._:-]+_favorites)$/.test(k);
+export function equal(a:Snapshot['data'],b:Snapshot['data']) {
+  return Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>a[k]===b[k]);
+}
+export function reconcile(sent:Local,current:Local,server:Snapshot) {
+  if (server.owner!==sent.owner || server.owner!==current.owner || server.version<sent.version) throw Error('Cuenta incorrecta');
+  if (sent.dirty && !equal(sent.data,server.data)) return 'conflict';
+  if (!equal(sent.data,current.data)) return sent.dirty || sent.version===server.version ? 'again' : 'conflict';
+  return equal(current.data,server.data) ? 'saved' : 'refresh';
+}
+async function request(path:string,body:unknown,token?:string) {
+  const response=await fetch(api+path,{method:'POST',cache:'no-store',referrerPolicy:'no-referrer',
+    headers:{apikey:apikey!, 'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
+    body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});
+  if (!response.ok) throw Error(String(response.status));
+  return response.status===204?{}:response.json();
+}
+function encode(data:Uint8Array) {
+  return btoa(String.fromCharCode(...data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function saveSession(next:Session) {
+  if (!next?.user?.id || !next.access_token || !next.refresh_token || !storage.setJson(sessionKey,next)) throw Error('Sesión no disponible');
+  session=next;
+}
+const auth=emailAccess({
+  async signInWithOtp({email,options}) {
+    const verifier=encode(crypto.getRandomValues(new Uint8Array(48)));
+    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    if (!storage.setString(verifierKey,verifier)) throw Error('Almacenamiento no disponible');
+    try {
+      await request('/auth/v1/otp?redirect_to='+encodeURIComponent(options.emailRedirectTo),{
+        email,create_user:options.shouldCreateUser,code_challenge:challenge,code_challenge_method:'s256'
+      });
+    } catch (e) {
+      if (!(e instanceof Error && ['400','422'].includes(e.message))) throw e;
+    }
+    return {error:null};
+  },
+  async exchangeCodeForSession(code) {
+    const verifier=storage.getString(verifierKey);
+    if (!verifier) return {error:true};
+    const next=await request('/auth/v1/token?grant_type=pkce',{auth_code:code,code_verifier:verifier});
+    storage.remove(verifierKey);
+    saveSession(next);
+    return {error:null};
+  }
+},root);
+export const login=(email:string,create:boolean)=>auth.request(email,create);
+
+function attach(next:Local) {
+  local=next;
+  bindSelections({
+    accepts:key=>selectionKey(key)||key==='af_followed_editions',
+    read:key=>local?.data[key]??null,
+    write(key,value) {
+      if (!local || !selectionKey(key)) return false;
+      if ((local.data[key]??null)===value) return true;
+      const data={...local.data};
+      if (value===null) delete data[key]; else data[key]=value;
+      local={...local,data,dirty:true};
+      const ok=storage.setJson(scope(local.owner),local);
+      report(ok?'Cambios pendientes':'Sin espacio. Mantén abierta la app.');
+      void sync();
+      return ok;
+    }
+  });
+}
+async function refreshSession() {
+  const latest=storage.getJson<Session|null>(sessionKey,null);
+  if (!latest || latest.user.id!==session?.user.id) throw Error('401');
+  if (latest.expires_at>Date.now()/1000+60) { session=latest; return; }
+  const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:latest.refresh_token});
+  if (storage.getJson<Session|null>(sessionKey,null)?.refresh_token===latest.refresh_token && next.user.id===latest.user.id) saveSession(next);
+  else throw Error('401');
+}
+export async function sync(initial=false) {
+  if (!session || !local || conflict) return;
+  if (busy) {pending=true;return;}
+  busy=true;
+  const sent=local;
+  try {
+    if (navigator.locks) await navigator.locks.request('af-refresh',refreshSession);
+    else await refreshSession();
+    const remote:Snapshot=await request('/rest/v1/rpc/af_cuenta',sent.dirty?
+      {base:sent.version,cambios:sent.data}:{base:null,cambios:null},session.access_token);
+    if (!session || !local) return;
+    const action=reconcile(sent,local,remote);
+    if (action==='conflict') {
+      conflict=remote;
+      report('Hay cambios en otro dispositivo. Elige qué copia conservar.');
+      return;
+    }
+    local=action==='again'?{...local,version:remote.version}:{...remote,dirty:false};
+    if (!storage.setJson(scope(local.owner),local)) throw Error('storage');
+    if (action==='refresh' && !initial) { location.reload();return; }
+    report(local.dirty?'Cambios pendientes':'Sincronizado');
+  } catch(e) {
+    const expired=e instanceof Error && ['400','401','403'].includes(e.message);
+    report(expired?'Vuelve a entrar con tu correo':'Sin sincronizar. Reintenta con conexión.');
+  } finally {
+    busy=false;
+    if (pending) {pending=false;void sync();}
+  }
+}
+export function resolveConflict(keepLocal:boolean) {
+  if (!conflict || !local) return;
+  local=keepLocal?{...local,version:conflict.version,dirty:true}:{...conflict,dirty:false};
+  if (!storage.setJson(scope(local.owner),local)) {report('No se pudo guardar');return;}
+  conflict=undefined;
+  if (keepLocal) void sync(); else location.reload();
+}
+export async function logout() {
+  const old=session;
+  if (!old || local?.dirty) return;
+  session=null;
+  local=undefined;
+  storage.remove(sessionKey);
+  storage.remove(verifierKey);
+  storage.remove(scope(old.user.id));
+  void fetch(api+'/auth/v1/logout?scope=local',{method:'POST',keepalive:true,cache:'no-store',
+    headers:{apikey:apikey!,Authorization:'Bearer '+old.access_token}}).catch(()=>{});
+  location.replace(root);
+}
+export async function startAccount() {
+  const url=new URL(location.href);
+  let failed=false;
+  if (url.searchParams.has('code') || url.searchParams.has('error') || /access_token=|error_description=/.test(url.hash)) {
+    history.replaceState(null,'',root);
+    try { failed=!await auth.finish(url,()=>{}); } catch { failed=true; }
+  }
+  session=storage.getJson<Session|null>(sessionKey,null);
+  window.addEventListener('storage',e=>{
+    if ((!e.key || e.key===sessionKey) && storage.getJson<Session|null>(sessionKey,null)?.user.id!==session?.user.id) location.replace(root);
+    if (session && e.key===scope(session.user.id) && !local?.dirty && !busy && e.newValue) {
+      const updated=storage.getJson<Local|null>(e.key,null);
+      if (updated && !updated.dirty && updated.version>(local?.version??0)) void sync();
+    }
+  });
+  if (session) {
+    const owner=session.user.id;
+    const saved=storage.getJson<Local|null>(scope(owner),null);
+    attach(saved?.owner===owner?saved:{owner,version:0,data:{}});
+    await sync(true);
+    window.addEventListener('online',()=>void sync());
+    window.addEventListener('focus',()=>void sync());
+    window.setInterval(()=>{if(!document.hidden && navigator.onLine) void sync();},60000);
+  }
+  if (failed) report('Enlace no válido. Solicita otro desde este navegador.');
+  return failed;
+}

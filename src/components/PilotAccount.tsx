@@ -1,0 +1,51 @@
+import { useEffect, useRef, useState } from 'react';
+import { login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
+
+export function PilotAccount({onClose}:{onClose:()=>void}) {
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [info,setInfo]=useState(state);
+  const [create,setCreate]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState('');
+  useEffect(()=>{
+    dialog.current?.showModal();
+    return subscribeAccount(()=>setInfo(state()));
+  },[]);
+  return <dialog ref={dialog} onClose={onClose} aria-labelledby="account-title" className="pilot-account">
+    <style>{`
+      .pilot-account{margin:auto;padding:1.35rem;width:min(92vw,25rem);max-height:85dvh;border:0;border-radius:20px;background:#fff;color:#103439;text-align:left;line-height:1.5}
+      .pilot-account::backdrop{background:#042c31a8}
+      .pilot-account h2{color:#075e64;font-size:1.35rem;margin:0 0 .75rem}
+      .pilot-account p{color:#27464b;overflow-wrap:anywhere;margin:.7rem 0}
+      .pilot-account button,.pilot-account input{width:100%;margin:.35rem 0;min-height:46px;font:inherit;border:1px solid #075e64;border-radius:12px;padding:.6rem;color:#075e64;background:white}
+      .pilot-account button.primary{background:#075e64;color:white;font-weight:700}
+      .pilot-account button:disabled{opacity:.55}
+    `}</style>
+    <h2 id="account-title">{info.email?'Mi cuenta':create?'Crear cuenta':'Entrar con correo'}</h2>
+    {info.email && <><p>{info.email}</p><p role="status">{info.status}</p>
+      {info.conflict ? <><p>La copia que elijas sustituirá a la otra en todos tus dispositivos.</p>
+        <button onClick={()=>resolveConflict(false)}>Conservar la de la nube</button>
+        <button onClick={()=>resolveConflict(true)}>Conservar la de este dispositivo</button></> :
+        <button className="primary" onClick={()=>void sync()}>Sincronizar ahora</button>}
+      {info.dirty && <p>Sincroniza los cambios antes de cerrar sesión.</p>}
+      <button disabled={info.dirty} onClick={()=>void logout()}>Cerrar sesión</button></>}
+    {(!info.email || info.status.startsWith('Vuelve')) && <form onSubmit={async e=>{
+      e.preventDefault();
+      const email=String(new FormData(e.currentTarget).get('email'));
+      setBusy(true);
+      try {
+        await login(email,create);
+        setMessage('Si el correo es válido, recibirás un enlace. Ábrelo en este navegador.');
+      } catch {setMessage('No se pudo enviar el enlace. Espera un minuto y vuelve a intentarlo.');}
+      finally {setBusy(false);}
+    }}>
+      {!info.email && <p>{create?'Empezarás con la agenda vacía. La selección sin cuenta se conserva aparte.':'Recupera tus festivales, bandas y agenda en este dispositivo.'}</p>}
+      {info.status.startsWith('Enlace') && <p>{info.status}</p>}
+      <label>Correo electrónico<input name="email" type="email" autoComplete="email" required defaultValue={info.email} readOnly={!!info.email}/></label>
+      <button disabled={busy} className="primary">{busy?'Enviando…':create?'Crear cuenta y enviar enlace':'Enviar enlace de acceso'}</button>
+      {message && <p role="status">{message}</p>}
+      {!info.email && <button type="button" disabled={busy} onClick={()=>{setCreate(!create);setMessage('');}}>{create?'Ya tengo cuenta':'Crear una cuenta nueva'}</button>}
+    </form>}
+    <button onClick={()=>dialog.current?.close()}>{info.email?'Volver':'Continuar sin cuenta'}</button>
+  </dialog>;
+}
