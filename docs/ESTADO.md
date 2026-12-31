@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (31 de diciembre de 2026)
 
+### Alta y separación de cuentas en el piloto · 31 de diciembre de 2026
+
+El usuario confirma acceso desde iPhone y sincronización entre dispositivos. Alta real con alias de prueba del mismo buzón y código aceptado. La segunda cuenta comenzó sin festivales, bandas ni conciertos. Tras sincronizar y recargar conservó Z! Live 2027, 4DZIKI y una actuación de Amon Amarth. Al volver a la principal en el mismo navegador, ambas pestañas recuperaron las tres bandas originales y ningún festival guardado. La agenda principal mostró tres actuaciones de Roadburn 2027 y ninguna de Z! Live. Sesión principal restaurada y sincronizada. Se conserva la cuenta secundaria para pruebas. Comprobación funcional, sin auditoría adicional de políticas de base de datos. Pendiente verificar el asunto en la próxima alta autorizada. Gmail recibió «Confirm your email address» con cuerpo en español pese a figurar «Confirma tu cuenta de AgendaFest» en Supabase.
+
 ### Acceso por código activo en el piloto · 31 de diciembre de 2026
 
 Resend verificó correo.agendafest.app en Irlanda con un TXT DKIM y dos CNAME en Cloudflare. Supabase usa SMTP con acceso@correo.agendafest.app y una clave limitada al envío desde ese subdominio. Guardadas y cotejadas las plantillas de alta y acceso de develop a449e11. Los primeros envíos mantuvieron el enlace anterior, se restauró temporalmente b08f04cb y se reactivó Pages 71ee1aaa tras comprobar el correo con código. Gmail lo recibió en la bandeja de entrada. Probado el canje de ocho cifras para la cuenta existente en piloto.agendafest.app y comprobado «Sincronizado» antes y después de recargar. Vistas de alta, acceso y código comprobadas a 440 px. Pendientes prueba física en iPhone y alta real con otra cuenta autorizada. En futuros cambios comprobar el contenido recibido antes de cambiar de versión. Sin cambios en main.
