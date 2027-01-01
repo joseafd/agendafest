@@ -82,3 +82,31 @@ it('un marcador de enlace heredado no oculta un enlace oficial válido ni altera
   });
   expect(applyArtistProfile({}, artist, true)).toEqual({ xUrl: '124' });
 });
+
+it('reúne ambos pases de Heavens Gate sin perder los favoritos antiguos ni confundir Heaven Shall Burn', async () => {
+  const directory = await loadArtistDirectory();
+  const url = 'https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn-1#artistdetail';
+  const band = directory.findAnnounced('Heavens Gate', url);
+  expect(band).toBeDefined();
+  expect(directory.findAnnounced('Heaven Shall Burn', url)?.id).not.toBe(band?.id);
+  const editionId = 'zurbaran-fest-2026';
+  const acts = ['2026-07-11-FundacinCrculo-heavensgate-0', '2026-07-11-DiariodeBurgos-heavensgate-5'];
+  const saved = acts.map(actId => ({reference:{kind:'scheduled' as const, editionId, actId, name:'Heavens Gate'}, savedAt:123}));
+  for (const entry of saved) expect(savedArtistId(entry, directory)).toBe(band?.id);
+  const { agendaFestData } = await import('../../src/data/festivalData');
+  const cards = buildBandLibrary({editions:[agendaFestData[editionId]], directory, saved, catalog:[],
+    roadburn:[], today:'2027-01-01', discover:false});
+  const matches = cards.filter(card => card.artistId === band?.id);
+  expect(matches).toHaveLength(1);
+  expect(matches[0].appearances.filter(a => a.show)).toHaveLength(2);
+  expect(matches[0].savedAt).toBe(123);
+});
+
+it('reconoce la grafía de Wacken de Dark Tranquillity solo en la fuente revisada', async () => {
+  const directory = await loadArtistDirectory();
+  const url = 'https://www.wacken.com/en/line-ups/bands/#/bandfilter/dark-tranquility#artistdetail';
+  const old = directory.findAnnounced('DARK TRANQUILLITY','https://hellfest.fr/artiste/dark-tranquillity');
+  expect(old).toBeDefined();
+  expect(directory.findAnnounced('Dark Tranquility',url)?.id).toBe(old?.id);
+  expect(directory.findAnnounced('Dark Tranquility','https://example.org/other')).toBeUndefined();
+});

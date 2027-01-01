@@ -3545,6 +3545,10 @@
         {
           "name": "DARK TRANQUILLITY",
           "url": "https://hellfest.fr/artiste/dark-tranquillity"
+        },
+        {
+          "name": "Dark Tranquility",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dark-tranquility#artistdetail"
         }
       ],
       "fields": {
@@ -15365,6 +15369,1928 @@
         "description": "Zetra es un dúo británico que combina sintetizadores, post-punk y guitarras de shoegaze. Su debut homónimo y el EP «Believe» alternan melodías vocales suaves con capas de distorsión.",
         "imageUrl": "https://hellfest-bucket.fra1.cdn.digitaloceanspaces.com/frag-img/artist_ScheduleItem-54221cb0-c44c-42d9-a5d9-e6b620860572-img-c4fde35c-8ba0-4e05-a76e-b865caa43726.jpg"
       }
+    },
+    {
+      "id": "af-b00d554a3e204724946fa9912a1e6977",
+      "name": "1914",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "1914",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/1914#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-8e7985e0392f4870a1bac69d9e26c5db",
+      "name": "A Hawk and a Hacksaw",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "A Hawk and a Hacksaw",
+          "url": "https://roadburn.com/band/a-hawk-and-a-hacksaw"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-19a8321aadd2479ea51b44d6870d541a",
+      "name": "Against the Waves",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Against the Waves",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-bd53666d64bf46a48cf0c0338ccef80f",
+      "name": "Agrypnie",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Agrypnie",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/agrypnie#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a1dbdbd2064f4250bc35cd1d52c99154",
+      "name": "Alestorm",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Alestorm",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-800f9f6ee9bf4d02b5b56c3ac5d5437c",
+      "name": "Almost Dead",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Almost Dead",
+          "url": "https://zliverock.com/artistas/almost-dead"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-55e04a8f585d40eebf61d0b5b4ef5fe9",
+      "name": "Amaranthe",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Amaranthe",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-59418c4ff0074489bcd3752bbc645dfd",
+      "name": "An Endless Path",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "An Endless Path",
+          "url": "https://zliverock.com/artistas/an-endless-path"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-508ad7543a954456b4f5c2e0f757a496",
+      "name": "ANGEL DUST",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "ANGEL DUST",
+          "url": "https://copenhell.dk/artist/angel-dust-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-00ea0a814edf4b70a0737d060e66be75",
+      "name": "Architects",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Architects",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b920d662170f4c72a076be08dd78f100",
+      "name": "Asomvel",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Asomvel",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a740b087766449009a4d5417732f4350",
+      "name": "Atreyu",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Atreyu",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c89d857e2cb9465c8f6aa889ff8d17ae",
+      "name": "Avatar",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Avatar",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/avatar#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-496f975684dd4a788c19629d7075c118",
+      "name": "BAD BREEDING",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BAD BREEDING",
+          "url": "https://copenhell.dk/artist/bad-breeding-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5d82930734d44b5b93bd24b7313ad707",
+      "name": "BAEST",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "BAEST",
+          "url": "https://copenhell.dk/artist/baest-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-711e5c83680344acb68a36cad367f6ed",
+      "name": "Battlelore",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Battlelore",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/battlelore#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-453e387040fe4245a696094aaa670f57",
+      "name": "Between Two Worlds",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Between Two Worlds",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/between-two-worlds#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-f65cddf752dd4015b6dd808cb0091576",
+      "name": "Bülent Ceylan & Band",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Bülent Ceylan & Band",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/buelent-ceylan-band#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-52c60a3847c04934b0749c61e9de1efc",
+      "name": "Carnifex",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Carnifex",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/carnifex#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-848743fc9992422882e7e7b8c9c1a977",
+      "name": "Cockney Rejects",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Cockney Rejects",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/cockney-rejects#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1a14b8cdfbd94a629de69da6c75cc6b2",
+      "name": "COILGUNS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "COILGUNS",
+          "url": "https://copenhell.dk/artist/coilguns-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-00ee95cf4a124c919edbe6caf84e8b5a",
+      "name": "COLD CULTURE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "COLD CULTURE",
+          "url": "https://copenhell.dk/artist/cold-culture-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5a666ca71db04c84a8de5b26434b9e6a",
+      "name": "Conception",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Conception",
+          "url": "https://zliverock.com/artistas/conception"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b57b0b7705ac4474a0592daaf0138ec2",
+      "name": "Corvus Corax",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Corvus Corax",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/corvus-corax#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-379756ebb71647a2aad58b57b1588214",
+      "name": "CROCELL",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "CROCELL",
+          "url": "https://copenhell.dk/artist/crocell-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-8dd2b710e08a496082e7414602a66449",
+      "name": "Crypta",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Crypta",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/crypta#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c8ba94ae6d804253ad2e705fb8a5a992",
+      "name": "D-A-D",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "D-A-D",
+          "url": "https://copenhell.dk/artist/d-a-d-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-91a186ad32ba4f2fbb14d794798c1c7a",
+      "name": "Dalriada",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Dalriada",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-9acb6c6905ec4513b47a1f9c1346bb87",
+      "name": "DevilDriver",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DevilDriver",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-8bf45318f4104bca9c58593c66e06494",
+      "name": "Disfear",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Disfear",
+          "url": "https://roadburn.com/band/disfear-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3f5b75c6a2f64c21be236f759ca1dae3",
+      "name": "Divide and Dissolve",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Divide and Dissolve",
+          "url": "https://roadburn.com/band/divide-and-dissolve"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-7b5179f97d2a40a492bfd689fdf16ae8",
+      "name": "Donots",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Donots",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/donots#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-021f9a67843641d5b31cc5cacd8b78cf",
+      "name": "Draconian",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Draconian",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/draconian#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b15ecd660d39411cb623f321e5837784",
+      "name": "DragonForce",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DragonForce",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dragonforce#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a30843b9fcfc4d9f9da3c900815e8030",
+      "name": "DREAD WITCH",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DREAD WITCH",
+          "url": "https://copenhell.dk/artist/dread-witch-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a29af36c8fae4bdab7ca43f1efad38ba",
+      "name": "DRKX DJ Set",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "DRKX DJ Set",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d6b29a53859b454e9b81c54e3b24b1c3",
+      "name": "El Altar del Holocausto",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "El Altar del Holocausto",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-73345ac56b184be7a0be5ecc777c0b68",
+      "name": "Electric Callboy",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Electric Callboy",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/electric-callboy#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1f1f4a7d7ebf4135947d904a4f40e4a1",
+      "name": "Elizabeth Amoedo",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Elizabeth Amoedo",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-0f4e4abe5c4b400299304bbb868c1b09",
+      "name": "Elvenking",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Elvenking",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/elvenking#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-7dac63ebddee49019b9ba368d6624bf0",
+      "name": "Erosion",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Erosion",
+          "url": "https://roadburn.com/band/erosion"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-18d627faade049d5a1fbb44cb37361d0",
+      "name": "False Reality",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "False Reality",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5cc07ea355e84ca780e6fa53e7b56f9e",
+      "name": "FERAL NATURE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "FERAL NATURE",
+          "url": "https://copenhell.dk/artist/feral-nature-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-401b5f1e500048b58331578127d70e04",
+      "name": "Fiddler's Green",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Fiddler's Green",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fiddlers-green#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-f0ca875347ca41a1bb486fa1a1cc87b9",
+      "name": "Finnway",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Finnway",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-abcda9fb05064cf2a748a1478bccc551",
+      "name": "Firtan",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Firtan",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/firtan#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-10833e206ce44d87b3fbfd3dacc9f64c",
+      "name": "Five Finger Death Punch",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Five Finger Death Punch",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/five-finger-death-punch#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-607cb864f96848ee87b5d6a19cc61a4a",
+      "name": "Fleshcrawl",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Fleshcrawl",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fleshcrawl#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-6cdad9e862fa43888a6199523d8cf9e6",
+      "name": "Fractvls",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Fractvls",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-547d24f458244e9ea5a56fee1ead2d18",
+      "name": "Fulci",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Fulci",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/fulci#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d01a15c7d0de43fcb6a0cdc9e2f42f30",
+      "name": "Gama Bomb",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Gama Bomb",
+          "url": "https://zliverock.com/artistas/gama-bomb"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-514c0c818437486a82be9e7d755ffdea",
+      "name": "Glasya",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Glasya",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d8ad7f083427420b82b205fb4541909b",
+      "name": "Gloryhammer",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Gloryhammer",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-e0d905afe3ab40d0a5aad4277f4a9827",
+      "name": "Grimner",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Grimner",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/grimner#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-59556fb56f454fb59e2475a8ebc23229",
+      "name": "Guca meets Wacken",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Guca meets Wacken",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/guca-meets-wacken#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-6772bda84a9a40998d56bc6dcf329bc2",
+      "name": "GUTTURAL DISGORGE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "GUTTURAL DISGORGE",
+          "url": "https://copenhell.dk/artist/guttural-disgorge-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-75146b12f8b6406fbbb6fae1ec7b3c76",
+      "name": "Haggefugg",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Haggefugg",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/haggefugg#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-0a6bc8578b3f41d3b5866e3dc088e0a3",
+      "name": "Hammerfall",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Hammerfall",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/hammerfall#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3b892a43e91b4e6ca273ec5931deb0eb",
+      "name": "HAYWIRE",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HAYWIRE",
+          "url": "https://copenhell.dk/artist/haywire-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3baf3be0b28d49dab04f2a6aff69420e",
+      "name": "Heavens Gate",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-FundacinCrculo-heavensgate-0\"]",
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-DiariodeBurgos-heavensgate-5\"]"
+      ],
+      "sources": [
+        {
+          "name": "Heavens Gate",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/heaven-shall-burn-1#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d7403d746eb5412b87d5a85fb1099b58",
+      "name": "Hedonist",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Hedonist",
+          "url": "https://roadburn.com/band/hedonist"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a770e97c065c435f9b599b8a16e9b833",
+      "name": "HOME FRONT",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "HOME FRONT",
+          "url": "https://copenhell.dk/artist/home-front"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-0a9ceb4c02f74aca8912afb10c475a93",
+      "name": "Imperial Age",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Imperial Age",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/imperial-age#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-375e05af12864f8f954bc2d952f344a7",
+      "name": "Ironwill",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Ironwill",
+          "url": "https://zliverock.com/artistas/ironwill"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-70f4daf3e5dd41d8bd58d44c91033435",
+      "name": "Jero Ramiro",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Jero Ramiro",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-6320daeaa1c54a5286649a85c062831f",
+      "name": "John 5 And The Creatures",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "John 5 And The Creatures",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-5-and-the-creatures#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1c1e16a9f62e4226bfb5741af78f7292",
+      "name": "John Bush",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "John Bush",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/john-bush#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-51d79f1fd0434f4a8473028d4ce42722",
+      "name": "K-OS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "K-OS",
+          "url": "https://zliverock.com/artistas/k-os"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-813f1036378a437e99aa02b1867b75ec",
+      "name": "Karen Dio",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Karen Dio",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/karen-dio#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-be2acfa89bee4b08b0f5dcf8f6754d7e",
+      "name": "Karla Kvlt",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Karla Kvlt",
+          "url": "https://roadburn.com/band/karla-kvlt"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-31a0c8772722403aa0cdf750a441f383",
+      "name": "Khelleden",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Khelleden",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c391d3269713415aa519f5ef540f0b22",
+      "name": "KILAT",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "KILAT",
+          "url": "https://roadburn.com/band/kilat"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-754d93a8bd0847bea9e34a43db9008f6",
+      "name": "KING YOSEF",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "KING YOSEF",
+          "url": "https://copenhell.dk/artist/king-yosef-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-baf54b6cc57646b9a94402b60ead5d44",
+      "name": "Kinnia",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Kinnia",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-74ac7863eb2d4000a4f4b3cc2beba037",
+      "name": "Klanghor",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Klanghor",
+          "url": "https://zliverock.com/artistas/klanghor"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-29fcab83632f4320ac902634ba02eda8",
+      "name": "KRØYER",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "KRØYER",
+          "url": "https://copenhell.dk/artist/kroyer"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3336e33ba0854bafbc55d58b3197bf9d",
+      "name": "Lecks Inc.",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Lecks Inc.",
+          "url": "https://zliverock.com/artistas/lecks-inc"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-84ea5801b5e84076ab636ab3ea94f3e8",
+      "name": "Leize",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Leize",
+          "url": "https://zliverock.com/artistas/leize"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c57fc1b76a1c4db391a7602508591f02",
+      "name": "Leo Jiménez",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Leo Jiménez",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b86a9af71b694806bc86d0f14f43850c",
+      "name": "Liv Kristine",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Liv Kristine",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/liv-kristine#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a7739bbcfd414cd4bb8e1f025d06b93d",
+      "name": "LYNYRD SKYNYRD",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "LYNYRD SKYNYRD",
+          "url": "https://copenhell.dk/artist/lynyrd-skynyrd-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-4533dcdc78b04666b33fbd51b1e09a69",
+      "name": "Maddie Ashman",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Maddie Ashman",
+          "url": "https://roadburn.com/band/maddie-ashman"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-025deba8bbcc467fbb5fe0edaf3cd157",
+      "name": "Maunah",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Maunah",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/maunah#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-dfa95cfb71c54535a0f9c47d2477af27",
+      "name": "Mercyful Fate",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Mercyful Fate",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3bd8b1b8e9414e0d8da947868cf9c44d",
+      "name": "Mittel Alta",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Mittel Alta",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mittel-alta#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3580c57d68064afabee2cde686b363f5",
+      "name": "Morgarten",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Morgarten",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/morgarten#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c85ef3dba47c41b9ad1f10fe4f4c56dc",
+      "name": "Mr Weather",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Mr Weather",
+          "url": "https://zliverock.com/artistas/mr-weather"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-cfa71e391bd4495eb302e092571c829b",
+      "name": "Mr. Irish Bastard",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Mr. Irish Bastard",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/mr-irish-bastard#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-8a27ab01bbf340a8a0515a7192188453",
+      "name": "Munly J Munly",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Munly J Munly",
+          "url": "https://roadburn.com/band/munly-j-munly"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-50fc7ea5b9924bd486302dd5fe8cfcf9",
+      "name": "Nestor",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Nestor",
+          "url": "https://zliverock.com/artistas/nestor"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5b41c83fe0f64f61852231ab0aef7e17",
+      "name": "NETHERWILDS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "NETHERWILDS",
+          "url": "https://copenhell.dk/artist/netherwilds"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1abda8976ca1476584f48980055d2087",
+      "name": "Norther",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Norther",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/norther#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-cc57f5b491414600a8b053c625d3847a",
+      "name": "Oceans Ate Alaska",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Oceans Ate Alaska",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-137f1dbfe78d486eb5269264fecc3698",
+      "name": "ONDT BLOD",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "ONDT BLOD",
+          "url": "https://copenhell.dk/artist/ondt-blod-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-bfecdb8f1f76453b9f88ffbda8fbff10",
+      "name": "ONSLAUGHT",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "ONSLAUGHT",
+          "url": "https://copenhell.dk/artist/onslaught"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5bbcfd9b6c0845caa5cb649f1e2a268a",
+      "name": "Opera Magna",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Opera Magna",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-9de3ddaf24604623b17e506619ea9cc0",
+      "name": "PeelingFlesh",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "PeelingFlesh",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-bb01069cb2a14492abb96c79ec64cf45",
+      "name": "PINTGLASS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "PINTGLASS",
+          "url": "https://copenhell.dk/artist/pintglass-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c4cea5169e854406adc24e2644bf5e76",
+      "name": "Pirate Queen",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Pirate Queen",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/pirate-queen#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d80a746c85cb42c2b5588870b7e1d4ee",
+      "name": "Radity",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Radity",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1eefb1892d7d44dbb9d52566fc3563fb",
+      "name": "Rainover",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Rainover",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-c67cd90be20b4ccaa8c2f7bc76f622a6",
+      "name": "RAUNCHY",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "RAUNCHY",
+          "url": "https://copenhell.dk/artist/raunchy-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-39a670d16059478fa9e0785405a1e3c2",
+      "name": "Reino de Hades",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Reino de Hades",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-686d0ea1127c43dd9e453422d7405219",
+      "name": "Revnoir",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Revnoir",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-64ac56d251f2435093e9df65926c43d4",
+      "name": "Rodeo 5000",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Rodeo 5000",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rodeo-5000#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-dc1c67bbe165408c8f42a733c5e21669",
+      "name": "Roses of Thieves",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Roses of Thieves",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d96441021b8848dc83ad7d6cd9cca769",
+      "name": "Rumkicks",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Rumkicks",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/rumkicks#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-816b42fdc0c443ab854ef6638b00b852",
+      "name": "Saltatio Mortis",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Saltatio Mortis",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-74672529495940a680f186ba36ee86ac",
+      "name": "Sandy Chamoun",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Sandy Chamoun",
+          "url": "https://roadburn.com/band/sandy-chamoun"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-037566c38aaa45acbaa27db2d8bcec1c",
+      "name": "Saxon",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Saxon",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-50faaa282f3f40ef802dc414ac5df713",
+      "name": "SETTING",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SETTING",
+          "url": "https://roadburn.com/band/setting"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-747695993533484fa817c9a7fd2ca8c0",
+      "name": "Skillet",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Skillet",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-7b551e532abf410da97caa80eaffdf33",
+      "name": "Slash feat. Myles Kennedy and The Conspirators",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Slash feat. Myles Kennedy and The Conspirators",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/slash-feat-myles-kennedy-and-the-conspirators#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-e21b824a5fa64452a77f9a58bc65c52a",
+      "name": "Sobredosis",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Sobredosis",
+          "url": "https://zliverock.com/artistas/sobredosis"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-29f2f293e5544fab97b9746becaae58f",
+      "name": "South Arcade",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "South Arcade",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/south-arcade#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-86f055b16451481a9a460174f2ba5e4a",
+      "name": "Stormkeep",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Stormkeep",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-127d58cbb1cf4a76beb80e2914e9d4ba",
+      "name": "SUBLIME",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SUBLIME",
+          "url": "https://copenhell.dk/artist/sublime"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-646af43f9cca40289778d0c724954cf8",
+      "name": "SUNKEN",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "SUNKEN",
+          "url": "https://copenhell.dk/artist/sunken-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-4935efbd50cc479ca5762f3cba5f0689",
+      "name": "Tanzwut",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Tanzwut",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tanzwut#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d10ff57e084c4caebc43730dd0b4b064",
+      "name": "TEAR DUNGEON",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "TEAR DUNGEON",
+          "url": "https://copenhell.dk/artist/tear-dungeon-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-15e6477811c843d8ba148d38177cf46f",
+      "name": "The Hebridean Sheep",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "The Hebridean Sheep",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-hebridean-sheep#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-0066d34efd47478da7e4889aa3608fc2",
+      "name": "THE MAINLINERS",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "THE MAINLINERS",
+          "url": "https://copenhell.dk/artist/the-mainliners"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-2e9c2bc4bec444ecadd790361168817c",
+      "name": "The Narrator",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "The Narrator",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-narrator#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5cefc2501222412a9a24ffd8122fd316",
+      "name": "The New Roses",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "The New Roses",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/the-news-roses#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b9ef2b0e91754fd2ab4927e5b23e848e",
+      "name": "The Night Flight Orchestra",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "The Night Flight Orchestra",
+          "url": "https://zliverock.com/artistas/the-night-flight-orchestra"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-be6720de7e2a40ae9b21d84405399117",
+      "name": "Trollfest",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Trollfest",
+          "url": "https://zliverock.com/artistas/trollfest"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-38ac5e7ffaa0490597652fd2ddc5a826",
+      "name": "Twilight Force",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Twilight Force",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-38962ea2e39e4d94b8eef3d2c388c7e5",
+      "name": "Tyketto",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Tyketto",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/tyketto#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-39eef63559694c74a4eb0580b2dee3d1",
+      "name": "UK Subs",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "UK Subs",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/uk-subs#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-d7b4feb5dd014612be076802b36d6954",
+      "name": "Undercroft",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Undercroft",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/undercroft#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-aefe61f0e0ac4984a290fce28ec538d1",
+      "name": "V.B.O.",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "V.B.O.",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-b9f6863d802c4ead986653cb7b36b2de",
+      "name": "Vansind",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Vansind",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/vansind#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-06fa36d657524a039843e7134b97b393",
+      "name": "Varang Nord",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Varang Nord",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varang-nord#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-4e89c823bef946a9a953f08956dab636",
+      "name": "Varg",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Varg",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/varg#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5a1fb544f8634b35a57a6cdbeda07d58",
+      "name": "Victorius",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Victorius",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/victorius#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-7bb3775624e84c63b0459dcb814779ef",
+      "name": "VIDNET",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "VIDNET",
+          "url": "https://copenhell.dk/artist/vidnet-2"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-ebef5162ccf344b79db4841093077ce1",
+      "name": "Virgin Steele",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Virgin Steele",
+          "url": "https://zliverock.com/artistas/virgin-steele"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1a5eed4aaeb64252a3c9bb2761f7142e",
+      "name": "Wargasm",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Wargasm",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/wargasm#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-4e9210af26be494e9c6a7ff26ecdcb04",
+      "name": "Wayfarer",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Wayfarer",
+          "url": "https://roadburn.com/band/wayfarer"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-a6683084bd6a4f329b3e6059aa95f8bc",
+      "name": "Witch Club Satan",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Witch Club Satan",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/witch-club-satan#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-5b7db9b7749c40c9921fdb333f1f8fa5",
+      "name": "Yoth Iria",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Yoth Iria",
+          "url": "https://zliverock.com/artistas/yoth-iria"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-6fc0589969124a229b18afa67a2255ae",
+      "name": "Zenobia",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Zenobia",
+          "url": "https://www.leyendasdelrockfestival.com/line-up"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3fe63f03c7e44701976f6928716fcfa3",
+      "name": "TEST",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "TEST",
+          "url": "https://roadburn.com/band/test"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-63fde014a1b847d189d33c4a1fbed082",
+      "name": "The Poodles",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-DiariodeBurgos-thepoodles-3\"]"
+      ],
+      "sources": [
+        {
+          "name": "The Poodles",
+          "url": "https://zurbaranrockburgos.com/2026-zurbaran-rock-burgos/the-poodles-estan-de-vuelta"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-1f0d4b6c118d4d3d9b69133a9b8f1a1a",
+      "name": "Khorea",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-FundacinCajaRural-khorea-4\"]"
+      ],
+      "sources": [
+        {
+          "name": "Khorea",
+          "url": "https://zurbaranrockburgos.com/banda/khorea"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-6ba3e05e3de946d790af0799a881506f",
+      "name": "ODC",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-FundacinCajaRural-odc-6\"]"
+      ],
+      "sources": [
+        {
+          "name": "ODC",
+          "url": "https://zurbaranrockburgos.com/banda/odc"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-9c485df86a51423fa572b65e9a766ed1",
+      "name": "Bullet",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-FundacinCajaRural-bullet-8\"]"
+      ],
+      "sources": [
+        {
+          "name": "Bullet",
+          "url": "https://zurbaranrockburgos.com/2026-zurbaran-rock-burgos/bullet-y-hitten-ponen-el-broche-de-acero-al-cartel-del-festival-gratuito-zurbaran-rock-burgos-2026"
+        }
+      ],
+      "fields": {},
+      "locked": []
     }
   ],
   "redirects": {

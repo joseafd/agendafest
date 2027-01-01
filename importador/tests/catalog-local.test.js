@@ -71,3 +71,72 @@ test('Alta por URL · elección inválida, guardado en lote, bloqueos y doble co
   assert.equal(last.lineup[2].startTime,'21:00');
   assert.equal(last.lineup[1].appearanceKey,saved.lineup[1].appearanceKey);
 });
+
+test('Del alta por URL a la revisión manual tras un 503, con corrección y baja explícita', async t => {
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'af-reopen-'));
+  t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+  const file = path.join(root, 'artistProfiles.json');
+  const url = 'https://festival.example/';
+  const id = 'af-' + 'b'.repeat(20);
+  const artist = {id, name:'Alpha', fields:{genre:'Metal'}, locked:['genre'], sources:[{name:'Alpha',url}], scheduled:[]};
+  fs.writeFileSync(file, JSON.stringify({version:1,artists:[artist]}));
+  const roster = ['Alpha','Beta'].map((name,i) => ({name,url,
+    programme:{date:'2027-04-29',stage:'Main',startTime:i?'22:00':'20:00',endTime:i?'23:00':'21:00'}}));
+  const review = {edition:{name:'Festival',source:url,startDate:'2027-04-29',endDate:'2027-05-01',
+    timezone:'Europe/Oslo',locality:'Kopervik',lineupWatch:{artists:roster}},
+    identities:{results:[{...roster[0],artistId:id,status:'linked',incomingProfile:{genre:'Pop'}},{...roster[1],status:'new'}]}};
+  const choices = roster.map(({name,url}) => ({name,url}));
+  const first = await importLocal(review, choices, file, root);
+  const store = createStore(root);
+  const before = store.current(first);
+  const directory = readSnapshot(file);
+  review.localDraft = store.list()[0];
+  review.identities = await require('../artist-directory').reviewIntakeIdentities(review.edition, directory.data.artists);
+  const repeated = await importLocal(review, choices, file, root);
+  assert.equal(repeated.revision, first.revision);
+  assert.equal(repeated.count, 2);
+  assert.equal(directory.data.artists.find(a => a.id === id).fields.genre, 'Metal');
+  roster[0].programme.startTime = '20:15';
+  await assert.rejects(importLocal(review, choices, file, root), /Confirma el cambio/);
+
+  // Este archivo de pruebas tiene su propio proceso. Nunca usar los borradores del operador.
+  Object.assign(process.env, {NODE_ENV:'test', AF_TEST_ADVANCES:root, AI_PROVIDER:'mock', PUBLISH_ENABLED:'false', PORT:'0'});
+  const {server,getPairingCode} = require('../server');
+  t.after(() => server.close());
+  if (!server.listening) await require('node:events').once(server,'listening');
+  const base = 'http://127.0.0.1:' + server.address().port + '/api/';
+  let cookie = '';
+  async function request(route, data, status=200) {
+    const response = await fetch(base + route, {method:data?'POST':'GET',
+      headers:{'Content-Type':'application/json',cookie}, body:JSON.stringify(data)});
+    assert.equal(response.status,status,route);
+    if (!cookie) cookie = response.headers.get('set-cookie').split(';')[0];
+    return response.json();
+  }
+  await request('login-pairing',{code:getPairingCode()});
+  await request('catalog/follow',{url},503);
+  assert.deepEqual(store.current(first), before);
+  async function reopen() {
+    const drafts = await request('import/advances');
+    assert.equal(drafts.length,1);
+    const {importId} = await request('import/init',{url});
+    await request('import/process',{importId,manual:true,draft:drafts[0]});
+    return request('import/status/' + importId);
+  }
+  const opened = await reopen();
+  assert.equal(opened.result.lineup.length,2);
+  const alpha = opened.result.lineup.find(row => row.artistId === id);
+  const change = {importId:opened.id,edition:opened.result.edition,lineup:[{...alpha,startTime:'20:15'}]};
+  await request('import/advance',{...change,lineup:[{...alpha,startTime:'29:00'}]},400);
+  assert.deepEqual(store.current(first), before);
+  const saved = await request('import/advance',change);
+  assert.equal(saved.draft.revision,first.revision+1);
+  await request('import/cancel',{importId:opened.id});
+  const final = await reopen();
+  assert.equal(final.result.lineup.length,1);
+  assert.equal(final.result.lineup[0].appearanceKey,alpha.appearanceKey);
+  assert.equal(final.result.lineup[0].startTime,'20:15');
+  assert.equal(final.result.lineup[0].announcedAt,alpha.announcedAt);
+  assert.equal(readSnapshot(file).revision,directory.revision);
+  assert.throws(() => store.current(first), /otra revisión/);
+});
