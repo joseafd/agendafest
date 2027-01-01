@@ -14804,7 +14804,9 @@
     {
       "id": "af-4a66a1a64e5aeab142cf",
       "name": "VINDICTA",
-      "scheduled": [],
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-DiariodeBurgos-vindicta-9\"]"
+      ],
       "sources": [
         {
           "name": "VINDICTA",
@@ -14813,6 +14815,10 @@
         {
           "name": "Vindicta",
           "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        },
+        {
+          "name": "Vindicta",
+          "url": "https://zurbaranrockburgos.com/banda/vindicta"
         }
       ],
       "locked": [],
@@ -17287,6 +17293,25 @@
         {
           "name": "Bullet",
           "url": "https://zurbaranrockburgos.com/2026-zurbaran-rock-burgos/bullet-y-hitten-ponen-el-broche-de-acero-al-cartel-del-festival-gratuito-zurbaran-rock-burgos-2026"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-16d98e8ec20b49d2885c0d9d0d1aa966",
+      "name": "Doro",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-DiariodeBurgos-doro-7\"]"
+      ],
+      "sources": [
+        {
+          "name": "Doro",
+          "url": "https://zurbaranrockburgos.com/banda/doro"
+        },
+        {
+          "name": "Doro",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "fields": {},
