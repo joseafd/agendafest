@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/android-test.yml'
       - 'scripts/android-test.mjs'
+      - 'scripts/native-pilot.mjs'
       - 'scripts/AgendaFestVault.java'
   workflow_dispatch:
 
@@ -58,6 +59,3 @@ jobs:
             android-artifacts/*.sha256
           if-no-files-found: error
           retention-days: 7
-      - name: Consultar metadatos de la plataforma iOS para la beta
-        continue-on-error: true
-        run: npm view @capacitor/ios@8.4.3 dist.integrity peerDependencies --json

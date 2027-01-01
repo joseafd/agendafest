@@ -1,0 +1,65 @@
+name: Android sin red en emulador
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/android-emulator.yml'
+      - 'scripts/MobileSmokeTest.java'
+      - 'scripts/mobile-smoke.js'
+      - 'scripts/AgendaFestVault.java'
+      - 'scripts/android-test.mjs'
+      - 'scripts/native-pilot.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preparar aplicación y prueba instrumental
+        run: |
+          npm ci
+          npm audit --omit=dev --audit-level=high
+          npm run android:prepare
+          target=$(realpath .af-android-*/android)
+          echo "PROJECT=$target" >> "$GITHUB_ENV"
+          mkdir -p "$target/app/src/androidTest/assets"
+          cp scripts/mobile-smoke.js "$target/app/src/androidTest/assets/"
+          cp scripts/MobileSmokeTest.java "$target/app/src/androidTest/java/"
+          cd "$target"
+          sh gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Arrancar emulador limpio y comprobar cuenta y Keystore en modo avión
+        run: |
+          sudo chown "$USER" /dev/kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          "$sdk/sdkmanager" "emulator" "$image"
+          echo no | "$sdk/avdmanager" create avd -n af -k "$image"
+          "$ANDROID_HOME/emulator/emulator" -avd af -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -no-metrics > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 240 adb wait-for-device || { tail "$RUNNER_TEMP/emulator.log"; exit 1; }
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install "$PROJECT/app/build/outputs/apk/debug/app-debug.apk"
+          adb install "$PROJECT/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+          for pass in 1 2; do
+            adb shell am force-stop com.agendafest.app.piloto
+            adb shell am instrument -w -e class com.agendafest.app.piloto.MobileSmokeTest com.agendafest.app.piloto.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/result"
+            grep -F 'OK (1 test)' "$RUNNER_TEMP/result"
+          done

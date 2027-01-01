@@ -1,0 +1,38 @@
+package com.agendafest.app.piloto;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import java.io.InputStream;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import static org.junit.Assert.*;
+
+public class MobileSmokeTest {
+    private String evaluate(ActivityScenario<MainActivity> app, String js) throws Exception {
+        LinkedBlockingQueue<String> results = new LinkedBlockingQueue<>();
+        app.onActivity(activity -> activity.getBridge().getWebView().evaluateJavascript(js, results::offer));
+        return results.poll(5, TimeUnit.SECONDS);
+    }
+
+    @Test public void offlineAccountAndKeystore() throws Exception {
+        try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class);
+             InputStream input = InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("mobile-smoke.js")) {
+            for (int i=0;i<90;i++) {
+                if ("true".equals(evaluate(app,"!!document.querySelector('#root button')"))) break;
+                Thread.sleep(500);
+            }
+            assertEquals("true",evaluate(app,"location.origin==='https://localhost' && !navigator.onLine && !!document.querySelector('#root button')"));
+            evaluate(app,new String(input.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
+            for (int i=0;i<90;i++) {
+                String result=evaluate(app,"window.afSmoke || null");
+                if (result!=null && !result.equals("null")) {
+                    assertEquals("\"passed\"",result);
+                    return;
+                }
+                Thread.sleep(500);
+            }
+            fail("Account and vault smoke test timed out");
+        }
+    }
+}
