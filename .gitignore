@@ -43,3 +43,7 @@ AgendaFest_*_backup.zip
 /.af-ios-*/
 *.p12
 *.mobileprovision
+*.p8
+*.pfx
+*.ipa
+*.xcarchive/

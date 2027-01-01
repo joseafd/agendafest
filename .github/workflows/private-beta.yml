@@ -1,0 +1,48 @@
+name: Ensayo privado sin distribución
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'scripts/private-beta.mjs'
+      - '.github/workflows/private-beta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/develop' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: android
+            runner: ubuntu-latest
+          - os: ios
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: matrix.os == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Archivar para iPhone sin certificado ni subida
+        if: matrix.os == 'ios'
+        run: node scripts/private-beta.mjs ios 5
+      - name: Verificar APK Release con certificado desechable del ejecutor
+        if: matrix.os == 'android'
+        run: |
+          export REHEARSAL_PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$REHEARSAL_PASSWORD"
+          keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/rehearsal.p12" -storepass:env REHEARSAL_PASSWORD -alias agendafest -keyalg RSA -keysize 3072 -validity 1 -dname "CN=CI ephemeral"
+          node scripts/private-beta.mjs android 5 --rehearse
