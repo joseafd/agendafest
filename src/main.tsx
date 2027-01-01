@@ -1,3 +1,4 @@
+import { platform } from './services/platform';
 import { pilotEnabled, startAccount, state, subscribeAccount } from './services/pilotAccount';
 import { PilotAccount } from './components/PilotAccount';
 import { useEffect, useState } from 'react';
@@ -34,7 +35,7 @@ if (pilotEnabled) void startAccount().then(mount).catch(()=>mount(true));
 else mount();
 
 // Registrar una sola vez el Service Worker para soporte sin conexión en producción.
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator && import.meta.env.PROD && !platform.isNativeApp()) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))

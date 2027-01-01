@@ -217,6 +217,7 @@ export const platform = {
   isAllowedExternalUrl,
   openExternalUrl,
   isNativeApp,
+  nativePlatform: () => Capacitor.getPlatform(),
   getNotificationPermission,
   checkNotificationPermission,
   requestNotificationPermission,

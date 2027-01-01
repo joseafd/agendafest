@@ -101,7 +101,9 @@ it('vincula 15 apariciones acreditadas por su fuente exacta y conserva separadas
   }
   const leyendas = 'https://www.leyendasdelrockfestival.com/line-up/';
   expect(directory.findAnnounced('The Fall of Atlantis', leyendas)).toBeUndefined();
-  expect(directory.findAnnounced('Fuet!', leyendas)).toBeUndefined();
+  // Both festival entries now point to the same setlist.fm artist (23e28c43).
+  expect(directory.findAnnounced('Fuet!', leyendas)?.id).toBe('af-93572b6360d57e506a36');
+  expect(directory.findAnnounced('Fuet!', 'https://otro.example/fuet')).toBeUndefined();
   const daeria = directory.findAnnounced('Daeria', 'https://zliverock.com/artistas/daeria/')!;
   const profile = applyArtistProfile({}, daeria, true);
   expect(profile.spotifyUrl).toContain('1Ohy5ahjQyXh0TTPH5WV3Y');

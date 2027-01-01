@@ -1094,6 +1094,10 @@
         {
           "name": "ASHES OF BILLY",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "ASHES OF BILLY",
+          "url": "https://copenhell.dk/artist/ashes-of-billy-2"
         }
       ],
       "locked": [],
@@ -2647,6 +2651,10 @@
         {
           "name": "Celtian",
           "url": "https://www.madnesslive.es/img/cms/posters/es_2027_rif_poster_web_1.jpg"
+        },
+        {
+          "name": "Celtian",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
         }
       ],
       "fields": {
@@ -5831,7 +5839,12 @@
       "scheduled": [
         "[\"legacy\",\"7aTaQAh9d7z98h0CMrx1s6\",\"fuet!\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "Fuet!",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
       "fields": {
         "description": "Quinteto madrileño de hardcore punk, autor del álbum Make It Happen.",
         "country": "España",
@@ -12273,6 +12286,10 @@
         {
           "name": "SEVEN BLOOD",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "Seven Blood",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/seven-blood#artistdetail"
         }
       ],
       "locked": [],
@@ -12938,6 +12955,10 @@
         {
           "name": "SPLIT DOGS",
           "url": "https://www.resurrectionfest.es/%F0%9F%94%A5-resurrection-fest-eg-2027-primeros-artistas-first-artists-%F0%9F%A4%98"
+        },
+        {
+          "name": "SPLIT DOGS",
+          "url": "https://copenhell.dk/artist/split-dogs"
         }
       ],
       "locked": [],
@@ -17312,6 +17333,70 @@
         {
           "name": "Doro",
           "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3ee8276ef1b74d8f91d7b98a7224f7cd",
+      "name": "Dethklok",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Dethklok",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        },
+        {
+          "name": "Dethklok",
+          "url": "https://www.wacken.com/en/line-ups/bands/#/bandfilter/dethklok#artistdetail"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-3043f95dde944f2fb7de83d1183eb5c9",
+      "name": "Ars Amandi",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-DiariodeBurgos-arsamandi-1\"]"
+      ],
+      "sources": [
+        {
+          "name": "Ars Amandi",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-122608a538be4104a7327c30025a8a7e",
+      "name": "Astray Valley",
+      "scheduled": [],
+      "sources": [
+        {
+          "name": "Astray Valley",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        },
+        {
+          "name": "Astray Valley",
+          "url": "https://zliverock.com/artistas/astray-valley/"
+        }
+      ],
+      "fields": {},
+      "locked": []
+    },
+    {
+      "id": "af-49e288b518d644f397195f601f03051b",
+      "name": "Bloodstain",
+      "scheduled": [
+        "[\"act\",\"zurbaran-fest-2026\",\"2026-07-11-FundacinCajaRural-bloodstain-2\"]"
+      ],
+      "sources": [
+        {
+          "name": "BLOODSTAIN",
+          "url": "https://copenhell.dk/artist/bloodstain-2"
         }
       ],
       "fields": {},

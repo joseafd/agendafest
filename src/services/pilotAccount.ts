@@ -1,11 +1,17 @@
 import { storage, bindSelections } from './storage';
+import { platform } from './platform';
 import { emailAccess } from './emailAccess';
 
 const root = 'https://piloto.agendafest.app/';
 const api = import.meta.env.VITE_PILOT_URL as string | undefined;
 const apikey = import.meta.env.VITE_PILOT_KEY as string | undefined;
+export const codeEmails=import.meta.env.VITE_PILOT_EMAIL_MODE==='code';
+const native = import.meta.env.VITE_NATIVE_PILOT==='1' && codeEmails && platform.isNativeApp()
+  && ((platform.nativePlatform()==='android' && location.href.startsWith('https://localhost/')) ||
+      (platform.nativePlatform()==='ios' && location.href.startsWith('capacitor://localhost/')));
+const localRoot = native ? '/' : root;
 export const pilotEnabled = !!api && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(api)
-  && !!apikey?.startsWith('sb_publishable_') && location.origin + '/' === root;
+  && !!apikey?.startsWith('sb_publishable_') && (native || location.origin + '/' === root);
 const sessionKey = 'af:pilot:session';
 const verifierKey = 'af:pilot:pkce';
 type Session = { access_token:string; refresh_token:string; expires_at:number; user:{id:string;email:string} };
@@ -42,8 +48,6 @@ async function request(path:string,body:unknown,token?:string) {
   if (!response.ok) throw Error(String(response.status));
   return response.status===204?{}:response.json();
 }
-// Enable only after both Auth email templates deliver a numeric token.
-export const codeEmails=import.meta.env.VITE_PILOT_EMAIL_MODE==='code';
 function encode(data:Uint8Array) {
   return btoa(String.fromCharCode(...data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
@@ -127,6 +131,7 @@ async function refreshSession() {
 }
 export async function sync(initial=false) {
   if (!session || !local || conflict) return;
+  if (native && !navigator.onLine) {report(local.dirty?'Cambios pendientes':'Sin conexión. Agenda local.');return;}
   if (busy) {pending=true;return;}
   busy=true;
   const sent=local;
@@ -163,8 +168,8 @@ export function resolveConflict(keepLocal:boolean) {
 }
 export async function logout() {
   const old=session;
-  if(old) storage.remove('af:meet:'+old.user.id);
   if (!old || local?.dirty) return;
+  storage.remove('af:meet:'+old.user.id);
   session=null;
   local=undefined;
   storage.remove(sessionKey);
@@ -172,7 +177,7 @@ export async function logout() {
   storage.remove(scope(old.user.id));
   void fetch(api+'/auth/v1/logout?scope=local',{method:'POST',keepalive:true,cache:'no-store',
     headers:{apikey:apikey!,Authorization:'Bearer '+old.access_token}}).catch(()=>{});
-  location.replace(root);
+  location.replace(localRoot);
 }
 export function linkError(reason:string) {
   if(reason==='browser') return 'Enlace abierto sin la solicitud original. Pide el acceso desde tu navegador habitual y abre allí el nuevo enlace.';
@@ -185,20 +190,20 @@ export async function startAccount() {
   const url=new URL(location.href);
   if (pilotEnabled && /^#amigo=[a-f0-9]{64}$/.test(url.hash)) {
     invitation=url.hash.slice(7);
-    history.replaceState(null,'',root);
+    history.replaceState(null,'',localRoot);
   }
   let failed=false;
   let reason=url.searchParams.get('error_code') || new URLSearchParams(url.hash.slice(1)).get('error_code') || '';
   if (url.searchParams.has('code') || url.searchParams.has('error') || /access_token=|error_description=/.test(url.hash)) {
-    history.replaceState(null,'',root);
-    try { failed=!await auth.finish(url,()=>{}); } catch(e) {
+    history.replaceState(null,'',localRoot);
+    try { failed=native || !await auth.finish(url,()=>{}); } catch(e) {
       failed=true;
       reason=e instanceof TypeError || (e instanceof Error && e.name==='TimeoutError')?'network':e instanceof Error?e.message:'';
     }
   }
   session=storage.getJson<Session|null>(sessionKey,null);
   window.addEventListener('storage',e=>{
-    if ((!e.key || e.key===sessionKey) && storage.getJson<Session|null>(sessionKey,null)?.user.id!==session?.user.id) location.replace(root);
+    if ((!e.key || e.key===sessionKey) && storage.getJson<Session|null>(sessionKey,null)?.user.id!==session?.user.id) location.replace(localRoot);
     if (session && e.key===scope(session.user.id) && !local?.dirty && !busy && e.newValue) {
       const updated=storage.getJson<Local|null>(e.key,null);
       if (updated && !updated.dirty && updated.version>(local?.version??0)) void sync();
@@ -208,7 +213,9 @@ export async function startAccount() {
     const owner=session.user.id;
     const saved=storage.getJson<Local|null>(scope(owner),null);
     attach(saved?.owner===owner?saved:{owner,version:0,data:{}});
-    await sync(true);
+    // Never block a returning native user on a network request with a cached plan.
+    if (native && saved?.owner===owner) void sync();
+    else await sync(true);
     window.addEventListener('online',()=>void sync());
     window.addEventListener('focus',()=>void sync());
     window.setInterval(()=>{if(!document.hidden && navigator.onLine) void sync();},60000);
