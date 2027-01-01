@@ -6,6 +6,16 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Verificación de recorridos, distribución y hoja de ruta
+
+[Auditoría de las siete fases](AUDITORIA_BETA_20270101.md) y [procedimiento para beta privada](BETA_PRIVADA.md). El proyecto conserva los cuatro pilares. Se adelantaron las pruebas nativas con autorización y siguen abiertas las fases 3, 4 y 5. Comprobados 918 identificadores únicos en el directorio, 358 fichas con imagen o logo, género y enlace musical a la vez. Doce ediciones de partida y dieciséis al combinar los identificadores de la rama del catálogo. No hay altas nuevas.
+
+[Android API 35](https://github.com/joseafd/agendafest/actions/runs/53212250453) superó las dos aperturas sin red. [iPhone simulado](https://github.com/joseafd/agendafest/actions/runs/53211685942) superó el recorrido y la recuperación tras cerrar y volver a abrir. No se simuló la desconexión de todo el sistema en iOS. El guion del emulador intercepta el contador de visitas al abrir la ficha. Las cuentas reales, recepción de avisos y dispositivos físicos quedan pendientes. [Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53212250564) en db24fa6 con 391 pruebas de interfaz superadas y dos omitidas.
+
+[Ensayo Release de ab6d161](https://github.com/joseafd/agendafest/actions/runs/53211246968) satisfactorio. Archivo iPhoneOS sin firma y APK Android sin depuración firmada con certificado desechable. El firmante local exige un almacén externo y una huella conocida. No hay certificado definitivo, alta de Apple, subida a TestFlight ni envío a probadores. No se modificaron el piloto web v009, main ni monitores. La APK de depuración anterior continúa documentada debajo. Trabajo en la referencia remota de develop para preservar el árbol local con cambios anteriores.
+
+Siguiente decisión recomendada antes de distribuir, revisar el contador de visitas y el ciclo de eliminación de cuenta. Después validar dos cuentas nativas y la actualización firmada. Android físico sigue aplazado por el titular.
+
 ### Cuentas nativas y dispositivos virtuales · 1 de enero de 2027
 
 En [f9d3d84](https://github.com/joseafd/agendafest/commit/f9d3d842ed3c78435a4bc46f065d6bfa078b57a0) se corrige un bloqueo en el arranque de las cuentas. El proxy de Capacitor exponía un método dinámico then y la promesa que devolvía el complemento no llegaba a resolverse. El adaptador devuelve ahora tres operaciones explícitas. Se prueba el proxy real y se comprueba que una lista de amigos recibida tras salir se descarte. [Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53202438407) con 391 pruebas de interfaz superadas y dos omitidas.

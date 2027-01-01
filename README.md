@@ -132,6 +132,10 @@ Cada cambio enviado a `main` activa `.github/workflows/deploy.yml`. El flujo ins
 
 No deben añadirse al repositorio `dist/`, `node_modules/`, archivos `.env`, copias de seguridad ni resultados fallidos de importación.
 
+## Beta privada
+
+[Ensayo de firma Android y archivo para iPhone](docs/BETA_PRIVADA.md) · [Auditoría de las siete fases](docs/AUDITORIA_BETA_20270101.md).
+
 ## Android de pruebas
 
 Descartar las versiones 0.2.0 y 0.2.1 de Android. Se podían quedar bloqueadas en la pantalla de carga al recuperar la sesión. La versión 0.2.2 se llama **AgendaFest Piloto** y utiliza `com.agendafest.app.piloto`. Puede convivir con la 0.1.0 sin cuentas. La instalación no importa preferencias ni sesiones. Con correo y código se accede a las **cuentas reales del piloto**. Los cambios sincronizados, invitaciones y permisos afectan también a la web. Usar cuentas de ensayo y no compartir códigos.
@@ -140,7 +144,7 @@ El generador recupera solo la URL y la clave pública de cliente del recurso de 
 
 [iPhone 0.2.1 y TestFlight](docs/IOS_TESTFLIGHT.md) utilizan la misma configuración de cuentas y guardan la sesión nativa en Keychain. La variante de simulador de GitHub con prueba automática se descarta al terminar.
 
-El [emulador Android](.github/workflows/android-emulator.yml) ejecuta una prueba instrumental sobre una compilación nueva en un dispositivo virtual desechable API 35. Corta la conexión antes de abrir la aplicación, fuerza dos arranques y comprueba en cada uno el formulario de acceso y el almacén de sesión con datos ficticios. El script de ensayo solo se incluye en el paquete de instrumentación. No ejecutar esta prueba sobre un teléfono con datos personales. No inicia sesión en el piloto ni valida el envío de códigos.
+El [emulador Android](.github/workflows/android-emulator.yml) ejecuta una prueba instrumental sobre una compilación nueva en un dispositivo virtual desechable API 35. Corta la conexión antes de abrir la aplicación, fuerza dos arranques y comprueba en cada uno el formulario de acceso y el almacén de sesión con datos ficticios. El ensayo de Android comprueba también los cuatro pilares y la persistencia del favorito y del solape de cinco minutos entre Sylosis y Fury. El guion solo se incluye en el paquete de instrumentación. No ejecutar esta prueba sobre un teléfono con datos personales. No inicia sesión en el piloto ni valida el envío de códigos.
 
 En una copia limpia de develop, con Node 22 y las dependencias del archivo de bloqueo instaladas mediante `npm ci`, se puede generar el proyecto temporal con `npm run android:prepare`. Cada ejecución crea una carpeta local independiente `.af-android-*`. La consola muestra dónde abrir el proyecto con Android Studio. La compilación requiere JDK 21 y el SDK de Android 36 con Build Tools 36.0.0. Configura `ANDROID_HOME` para ese SDK.
 
