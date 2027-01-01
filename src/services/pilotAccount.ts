@@ -163,6 +163,7 @@ export function resolveConflict(keepLocal:boolean) {
 }
 export async function logout() {
   const old=session;
+  if(old) storage.remove('af:meet:'+old.user.id);
   if (!old || local?.dirty) return;
   session=null;
   local=undefined;
@@ -231,7 +232,7 @@ export async function friendsRequest(accion:FriendAction,dato?:string):Promise<F
   return result.unavailable?null:result;
 }
 
-export async function accountRequest(endpoint:'af_amigos'|'af_social',body:object) {
+export async function accountRequest(endpoint:'af_amigos'|'af_social'|'af_quedadas',body:object) {
   if (!pilotEnabled || !session) throw Error('401');
   const owner=session.user.id;
   if (navigator.locks) await navigator.locks.request('af-refresh',refreshSession);
@@ -239,4 +240,9 @@ export async function accountRequest(endpoint:'af_amigos'|'af_social',body:objec
   const result=await request('/rest/v1/rpc/'+endpoint,body,session.access_token);
   if (session?.user.id!==owner || storage.getJson<Session|null>(sessionKey,null)?.user.id!==owner) throw Error('401');
   return result;
+}
+
+export function meetingKey(){
+  const id=session?.user.id;
+  return id && storage.getJson<Session|null>(sessionKey,null)?.user.id===id?'af:meet:'+id:null;
 }

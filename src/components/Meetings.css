@@ -1,0 +1,9 @@
+.af-meet{min-width:0;max-width:100%;margin:.65rem auto;overflow-wrap:anywhere;text-align:left}
+.af-meet label{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;min-height:44px}
+.af-meet input,.af-meet select,.af-meet button{min-height:44px;min-width:0;max-width:100%;padding:.55rem;border-radius:.75rem;font:inherit}
+.af-meet input,.af-meet select{color:#103439;background:white;border:1px solid #87999c}
+.af-meet input[type=checkbox]{min-height:0;width:20px;height:20px}
+.af-meet button{background:#076560;color:white;margin:.25rem 0;border:1px solid transparent;cursor:pointer}
+.af-meet button:disabled{opacity:.5}
+.af-meet button[aria-pressed=true]{background:#102e36;outline:2px solid currentColor}
+.af-friends .af-social label:has(input[type=time]),.af-friends .af-meet label:has(input:not([type=checkbox])){flex-wrap:wrap}

@@ -199,3 +199,41 @@ begin
 end $$;
 reset role;
 do $$begin assert (select count(*)=1 from af.denuncia where motivo='spam'); end$$;
+
+\ir 005_quedadas.sql
+set role authenticated;
+do $$
+declare
+ a constant uuid:='00000000-0000-0000-0000-0000000000a1';
+ c constant uuid:='00000000-0000-0000-0000-0000000000c1';
+ b constant uuid:='00000000-0000-0000-0000-0000000000b1';
+ k uuid:=gen_random_uuid();
+ t text;
+ d jsonb:=jsonb_build_object('id',k,'edition','roadburn-2027','place','Puerta oeste',
+ 'time','2027-04-15T16:30:00Z','minutes',30,'guests',jsonb_build_array(c));
+begin
+ assert not has_function_privilege('anon','public.af_quedadas(text,jsonb)','execute');
+ perform set_config('trial.subject',a::text,true);
+ t:=public.af_amigos('crear')->>'token';
+ perform set_config('trial.subject',c::text,true);
+ perform public.af_amigos('aceptar',t);
+ perform set_config('trial.subject',a::text,true);
+ perform public.af_quedadas('crear',d);
+ perform public.af_quedadas('crear',d);
+ assert (select count(*)=1 from af.quedada where id=k);
+ perform set_config('trial.subject',b::text,true);
+ assert not (public.af_quedadas('ver') @> jsonb_build_array(jsonb_build_object('id',k)));
+ begin perform public.af_quedadas('responder',d||'{"answer":"voy"}'); assert false; exception when raise_exception then null; end;
+ perform set_config('trial.subject',c::text,true);
+ assert public.af_quedadas('responder',d||'{"answer":"voy"}')#>>'{0,answer}'='voy';
+ assert public.af_quedadas('responder',d||'{"answer":"no_puedo"}')#>>'{0,answer}'='no_puedo';
+ begin perform public.af_quedadas('retirar',d); assert false; exception when raise_exception then null; end;
+ perform set_config('trial.subject',a::text,true);
+ perform public.af_quedadas('retirar',d);
+ perform public.af_quedadas('crear',d||jsonb_build_object('id',gen_random_uuid()));
+ perform public.af_amigos('eliminar',c::text);
+ perform set_config('trial.subject',c::text,true);
+ assert public.af_quedadas('ver')='[]'::jsonb;
+ begin perform public.af_quedadas('responder',d||'{"answer":"voy"}'); assert false; exception when raise_exception then null; end;
+end$$;
+reset role;

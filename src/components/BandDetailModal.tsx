@@ -1,4 +1,4 @@
-import { MusicMatch } from './MusicFriends';
+import { MusicMatch, MeetAtShow } from './MusicFriends';
 import React, { useState, useEffect } from 'react';
 import { Clock, Calendar, MapPin, PenTool, CalendarCheck, CalendarPlus } from 'lucide-react';
 import { BandDetailFrame } from './BandDetailFrame';
@@ -338,6 +338,7 @@ export const BandDetailModal: React.FC<BandDetailModalProps> = ({
             </div>
           )}
 
+      <MeetAtShow language={language} act={act.id}/>
       <MusicMatch language={language} id={act.id} artist={record?.id}/>{ready && <BandProfile key={act.id} profile={profile} language={language} beforeBiography={gigDetails} />}
     </BandDetailFrame>
   );

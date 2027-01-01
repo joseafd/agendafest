@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Quedadas en develop y prueba de dos agendas en piloto
+
+Piloto 579d232b con 004. Prueba real en Karmøygeddon, 29 de abril. Principal con Sylosis y secundaria con Sylosis y Fury. Solo coincidencias muestra Sylosis. Al desactivarlo aparece Fury y se comprueba un solape de cinco minutos. Indicadores en Mi agenda, Horarios, Line Up y ficha. Con margen de diez minutos aparece 18:00–21:55. Con cinco minutos y mínimo de media hora aparecen 20:55–22:00 y 23:55–00:55. Retiradas la amistad y las selecciones temporales. Cuentas sincronizadas con tres selecciones de Roadburn y una de Z! Live respectivamente.
+
+Revisión en navegador a 440 × 956, pendiente Safari físico. Sin desbordamiento horizontal. Revisar controles de 28 y 34 px en Horarios, campos de hora, visibilidad de sesión fuera del menú y distinción entre inicio y portada. Pendiente Ahora en jornada real.
+
+Quedadas requiere 005_quedadas.sql después de 004. Pendiente aplicar en piloto con autorización y probar dos cuentas. Propuesta manual, desde hueco o ficha, hora fija con aviso ante cambio de pase, respuestas y retirada. Los huecos descuentan las citas propias y aceptadas conocidas, sin consultar citas privadas de amigos. Conservar última consulta local hasta actualizar o cerrar sesión. Solo las respuestas admiten cola sin conexión. Comprobar la verificación de develop antes de desplegar.
+
 ### Piloto social e integración musical · 1 de enero de 2027
 
 Aplicada 004_social.sql en el piloto. No repetir. 16 ediciones, ejecución anónima denegada y autenticada permitida. La primera actualización c0a54b04 dejó la portada vacía en el navegador de pruebas. El mismo cliente con recursos bajo assets/v004 en 40e40994 recuperó la portada. Verificadas raíz y recarga. Dos cuentas reales aceptaron una amistad temporal. La secundaria compartió Z! Live 2027, retiró el permiso y volvió a concederlo. La principal vio Roadburn privado, Z! Live sin coincidencias y Amon Amarth en Silver Stage al quitar el filtro. Retirada la amistad, sesión principal sincronizada con tres actuaciones de Roadburn. Sin cambios en main.

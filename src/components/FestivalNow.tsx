@@ -1,3 +1,5 @@
+import {Propose} from './Meetings';
+import {readMeetings,occupied,slot} from '../services/meetings';
 import {useEffect,useMemo,useState} from 'react';
 import {gaps,liveShows,planIds,timeline} from '../services/festivalWindows';
 import {venueTime} from '../services/favoriteReminders';
@@ -43,7 +45,8 @@ export function FestivalNow({edition,data,language}:{edition:FestivalEdition;dat
  const range=shows.filter(s=>s.day===day);
  const left=Math.max(start,range[0].start,Math.ceil(now/minute)*minute);
  const right=Math.min(end,Math.max(...range.map(s=>s.end)));
- const free=from&&to&&from!==to?gaps(shows.filter(s=>busy.has(s.act.id)),left,right,duration*minute,margin*minute):[];
+ const meetings=chosen.length?readMeetings().items.filter(occupied).map(slot):[];
+ const free=from&&to&&from!==to?gaps([...shows.filter(s=>busy.has(s.act.id)),...meetings],left,right,duration*minute,margin*minute):[];
  const label=(time:number)=>new Date(time).toLocaleString(language,{timeZone:timezone,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  return <>
  {now>=shows[0].start&&now<Math.max(...shows.map(s=>s.end))&&<section>
@@ -58,6 +61,7 @@ export function FestivalNow({edition,data,language}:{edition:FestivalEdition;dat
  <label>{t[5]}<input type="time" value={to} onChange={e=>setTo(e.target.value)}/></label>
  <label>{t[6]}<select value={duration} onChange={e=>setDuration(+e.target.value)}>{[10,15,20,30,45,60].map(m=><option key={m} value={m}>{m} min</option>)}</select></label>
  <label>{t[7]}<select value={margin} onChange={e=>setMargin(+e.target.value)}>{[0,5,10,15,20,30].map(m=><option key={m} value={m}>{m} min</option>)}</select></label>
- <div aria-live="polite">{!chosen.length?t[8]:incomplete?t[9]:free.length?<>{free.map(s=><p key={s.start}>{label(s.start)} – {label(s.end)}</p>)}{t[12]}</>:t[10]}</div>
+ <div aria-live="polite">{!chosen.length?t[8]:incomplete?t[9]:free.length?<>{free.map(s=><div key={[s.start,duration,...chosen].join(':')}>{label(s.start)} – {label(s.end)}
+ <Propose edition={edition} data={data} language={language} gap={{start:s.start,minutes:duration,ids:chosen}}/></div>)}{t[12]}</>:t[10]}</div>
  </details></>;
 }

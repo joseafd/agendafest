@@ -1,3 +1,5 @@
+import type {FestivalEdition} from '../data/festivalData';
+import {Propose} from './Meetings';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { accountRequest, pilotEnabled, state } from '../services/pilotAccount';
 import { agendaSelectionKey, type AgendaReference } from '../services/agendaSelections';
@@ -28,8 +30,10 @@ export function musicIndex(data:SocialData){
   }
   return {ed,map};
 }
+const Proposal=createContext<{edition:FestivalEdition;data:SocialData}|undefined>(undefined);
 const Context=createContext<ReturnType<typeof musicIndex>|undefined>(undefined);
-export function MusicFriends({edition,children}:{edition?:string|null;children:ReactNode}){
+export function MusicFriends({edition,children,festival}:{festival?:FestivalEdition;edition?:string|null;children:ReactNode}){
+  const [social,save]=useState<SocialData>();
   const [index,set]=useState<ReturnType<typeof musicIndex>>();
   useEffect(()=>{
     if(!edition||!pilotEnabled||!state().email)return;
@@ -39,7 +43,7 @@ export function MusicFriends({edition,children}:{edition?:string|null;children:R
       if(document.hidden||!navigator.onLine){set(undefined);return;}
       try{
         const data=await accountRequest('af_social',{accion:'ver',ed:edition});
-        if(id===version)set(musicIndex(data));
+        if(id===version){set(musicIndex(data));save(data);}
       }catch{if(id===version)set(undefined);}
     }
     void read();
@@ -50,7 +54,7 @@ export function MusicFriends({edition,children}:{edition?:string|null;children:R
     document.addEventListener('visibilitychange',read);
     return ()=>{version++;clearInterval(timer);window.removeEventListener('focus',read);window.removeEventListener('online',read);window.removeEventListener('offline',read);document.removeEventListener('visibilitychange',read);};
   },[edition]);
-  return <Context.Provider value={index?.ed===edition?index:undefined}>{children}</Context.Provider>;
+  return <Context.Provider value={index?.ed===edition?index:undefined}><Proposal.Provider value={index&&festival&&social&&social.edition===edition?{edition:festival,data:social}:undefined}>{children}</Proposal.Provider></Context.Provider>;
 }
 export function MusicMatch({id,source,artist,language}:{id?:string;source?:AgendaReference;artist?:string;language:Language}){
   const index=useContext(Context);
@@ -64,4 +68,9 @@ export function MusicMatch({id,source,artist,language}:{id?:string;source?:Agend
     {shows&&<span>{labels[0]} · {[...shows].join(', ')}</span>}
     {fans&&<span style={{display:'block'}}>{labels[1]} · {[...fans].join(', ')}</span>}
   </small>;
+}
+
+export function MeetAtShow({act,language,ed}:{act?:string;language:Language;ed?:string}){
+ const props=useContext(Proposal);
+ return props&&(!ed||ed===props.data.edition)?<Propose {...props} language={language} act={act}/>:null;
 }

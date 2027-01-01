@@ -1,4 +1,4 @@
-import { MusicMatch } from './MusicFriends';
+import { MusicMatch, MeetAtShow } from './MusicFriends';
 import { useId, useMemo, useState } from 'react';
 import { isArtistPlaceholder } from '../data/artistIdentity.mjs';
 import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
@@ -72,6 +72,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
       artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
         directory={directory} artistId={artist?.id} language={language} />}>
       {candidate && <SpotifyReviewLink candidate={candidate} language={language} />}
+      {editionId&&<MeetAtShow language={language} ed={editionId}/>}
       {editionId&&<MusicMatch language={language} source={{editionId,name,url}} artist={artist?.id}/>}
       <BandProfile profile={profile} language={language} beforeBiography={<p className="af-band-detail-note af-band-performance">{band.programme
         ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{formatProgrammeStage(band.programme.stage)}</>}<br />{labels.timePending}</>

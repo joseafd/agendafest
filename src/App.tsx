@@ -57,6 +57,16 @@ const LoadingScreen = ({ language }: { language: Language }) => (
 );
 
 export default function App() {
+  useEffect(()=>{
+    async function replay(){
+      const {meetingKey}=await import('./services/pilotAccount');
+      if(!meetingKey())return;
+      const {readMeetings,updateMeetings}=await import('./services/meetings');
+      if(Object.keys(readMeetings().pending).length)await updateMeetings().catch(()=>{});
+    }
+    window.addEventListener('online',replay);
+    return ()=>window.removeEventListener('online',replay);
+  },[]);
   const [baseData, setAgendaFestData] = useState<Record<string, FestivalEdition> | null>(null);
   const [timetable,setTimetable] = useState(initialTimetable);
   const agendaFestData = useMemo(() => applyTimetable(baseData,timetable),[baseData,timetable]);
@@ -260,7 +270,7 @@ export default function App() {
               window.history.replaceState({ ...window.history.state, afRetryEdition: selectedEditionId }, '');
               window.location.reload();
             }}>
-            <Suspense fallback={<LoadingScreen language={language} />}><MusicFriends key={selectedEditionId} edition={selectedEditionId}>{page}</MusicFriends></Suspense>
+            <Suspense fallback={<LoadingScreen language={language} />}><MusicFriends key={selectedEditionId} edition={selectedEditionId} festival={selectedEditionId?allEditions[selectedEditionId]:undefined}>{page}</MusicFriends></Suspense>
           </EditionBoundary>
         </div>}
       </AppShell>

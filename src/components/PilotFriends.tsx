@@ -1,3 +1,4 @@
+import {Meetings} from './Meetings';
 import type { FestivalEdition } from '../data/festivalData';
 import { SocialPanel } from './SocialPanel';
 import { useEffect, useRef, useState } from 'react';
@@ -53,6 +54,7 @@ export function PilotFriends({language,editions}:{language:Language;editions?:Fe
     <div className="af-pillar-panel">
       {data && <strong>{t.you} · {data.self}</strong>}
       <p>{t.privacy}</p>
+      {signed&&editions?.length?<Meetings key={serial.current} editions={editions} language={language}/>:null}
       {!signed ? <button onClick={()=>window.dispatchEvent(new Event('af-open-account'))}>{t.login}</button> :
       <fieldset disabled={busy} aria-busy={busy}>
         {data?.preview && <article>
