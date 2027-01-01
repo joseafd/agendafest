@@ -205,7 +205,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
         const announcements = (current?.announcements ?? unknown).filter(item => (item.date ?? '') === day);
         return <section key={day} className="af-agenda-itinerary-day"><h2>{dayLabel(day)}</h2>
           {itinerary.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{itinerary.map(item => {
-            if('row' in item)return <li key={'meeting:'+item.row.q.id} className="af-plan-slot"><MeetingCard row={item.row} language={language}/></li>;
+            if('row' in item)return <li key={'meeting:'+item.row.q.id} className="af-plan-slot"><MeetingCard edition={current!.edition} row={item.row} language={language}/></li>;
             const {act}=item;
             const editionId = current!.edition.config.edicionId;
             const record = directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id);

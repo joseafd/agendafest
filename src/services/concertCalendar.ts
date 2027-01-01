@@ -1,3 +1,4 @@
+import {occupied,slot,type Meeting} from './meetings';
 import type { FestivalEdition } from '../data/festivalData';
 import { validVenueAct } from './agendaReconciliation';
 import { FAVORITE_REMINDER_MINUTES, getActEndTime, getActStartTime } from './favoriteReminders';
@@ -43,4 +44,18 @@ export function concertCalendar(edition: FestivalEdition, selected: readonly str
   const content = count ? ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AgendaFest//Concerts//EN',
     'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR', ''].map(fold).join('\r\n') : '';
   return { content, count, skipped: ids.size };
+}
+
+export const leadTimes=[0,5,10,15,30,60] as const;
+export function meetingCalendar(edition:FestivalEdition,q:Meeting,lead:number,label:string,now=new Date()){
+  const {start,end}=slot(q);
+  if(!occupied(q)||!q.id||q.edition!==edition.config.edicionId||!Number.isFinite(end)||
+    !(end>start)||!leadTimes.some(value=>value===lead)||start-lead*60000<=+now)return null;
+  const title=escapeText(label+' · '+edition.config.visibleName);
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AgendaFest//Meetups//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT','UID:meet/'+encodeURIComponent(q.id)+'@agendafest.app','DTSTAMP:'+stamp(now),
+    'DTSTART:'+stamp(new Date(start)),'DTEND:'+stamp(new Date(end)),'CLASS:PRIVATE',
+    'SUMMARY:'+title,'LOCATION:'+escapeText(q.place),
+    ...(lead?['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-PT'+lead+'M','DESCRIPTION:'+title,'END:VALARM']:[]),
+    'END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
 }

@@ -37,6 +37,20 @@ const shortcut = {
   fr: 'Télécharger pour Calendrier · Toute l’édition',
 };
 
+export function downloadCalendar(content:string,suffix:string){
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([content], {type:'text/calendar;charset=utf-8'}));
+  try {
+    link.href = url;
+    link.download = 'AgendaFest-' + suffix + '.ics';
+    document.body.append(link);
+    link.click();
+  } finally {
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+}
+
 export function CalendarReminders({edition, selected, language, ios, compact}: {
   edition: FestivalEdition; selected: readonly string[]; language: Language; ios: boolean; compact?: boolean;
 }) {
@@ -46,18 +60,8 @@ export function CalendarReminders({edition, selected, language, ios, compact}: {
     try {
       const { content, count, skipped } = concertCalendar(edition,selected);
       if (!count) { setMessage(copy.empty); return; }
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(new Blob([content], {type:'text/calendar;charset=utf-8'}));
-      try {
-        link.href = url;
-        link.download = 'AgendaFest-' + edition.config.edicionId + '.ics';
-        document.body.append(link);
-        link.click();
-        setMessage([copy.how, ios && copy.ios, skipped && copy.skipped + ' (' + skipped + ').'].filter(Boolean).join(' '));
-      } finally {
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      }
+      downloadCalendar(content,edition.config.edicionId);
+      setMessage([copy.how, ios && copy.ios, skipped && copy.skipped + ' (' + skipped + ').'].filter(Boolean).join(' '));
     } catch { setMessage(copy.error); }
   }
   if (compact) return <div className="af-calendar-shortcut">

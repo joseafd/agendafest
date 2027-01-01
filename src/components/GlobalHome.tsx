@@ -2,6 +2,7 @@ import { dateOrder, hasEnded } from '../utils/editionDates';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import type { Pillar } from './AppShell';
 import { pillarCopy } from './AppShell';
+import HomeNow from './HomeNow';
 import { PersonalAgenda, PersonalFriends } from './PersonalPillars';
 import { HomeHeader } from './HomeHeader';
 import { FestivalExplorer } from './FestivalExplorer';
@@ -293,6 +294,8 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
           onOpenCredits={() => setIsCreditsOpen(true)}
         />
 
+        {isHome && active && <HomeNow editions={editions} language={language} followed={followedEditions}
+          onOpen={(id,programme)=>programme?openProgramme(id,'agenda'):selectEdition(id)}/>}
         {isHome && preferredEdition && (
           <>
             <nav className="af-programme-nav" aria-label={navigationLabel}>

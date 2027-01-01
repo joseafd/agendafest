@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Calendario de quedadas y Ahora en portada · desarrollo
+
+Decisión 81. En Mis amigos y Mi agenda, exportación individual de citas propias o aceptadas a un archivo privado .ics con lugar, inicio y fin, sin nota ni identidades. Antelación de 5, 10, 15, 30 o 60 minutos o sin aviso. La copia importada es independiente y la retirada no borra el evento del móvil. En portada, durante la edición según el horario del recinto, mostrar actuaciones personales en curso y siguiente, coincidencias permitidas, citas y acceso a la edición. Sin datos horarios no se inventan pases.
+
+27 pruebas dirigidas de interfaz superadas. Pendientes la verificación de develop y la comprobación en iPhone físico y Android. [Revisión de la secuencia](HOJA_DE_RUTA.md#revisión-del-1-de-enero-de-2027). La beta nativa sigue abierta. El piloto previo usa v008. No se requieren cambios de base de datos.
+
 ### Piloto v008 · actualización, Mi agenda y Ahora verificados
 
 Publicado solo en agendafest-piloto, despliegue 99bae14e con assets/v008 y 238 archivos, sin CNAME. [Verificación integral de 624152b](https://github.com/joseafd/agendafest/actions/runs/53170866692) correcta. PostgreSQL, 361 pruebas de interfaz superadas y dos omitidas, siete recursos iniciales disponibles sin red y ninguno pendiente. El simulador de Pages ya sirve tipos MIME realistas y coteja la integridad de JS y CSS con los archivos del build.

@@ -1,3 +1,4 @@
+import {MeetingCalendar} from './MeetingCalendar';
 import {useEffect,useState} from 'react';
 import {occupied,readMeetings,slot,updateMeetings} from '../services/meetings';
 import {meetingKey} from '../services/pilotAccount';
@@ -61,7 +62,7 @@ export function meetingRows(edition:FestivalEdition,plans:Plans,ids:string[]){
  });
 }
 export type Booking=ReturnType<typeof meetingRows>[number];
-export function MeetingCard({row,language,title}:{row:Booking;language:Language;title?:string}){
+export function MeetingCard({row,language,title,edition}:{edition?:FestivalEdition;row:Booking;language:Language;title?:string}){
  const t=words[language],{q,start,end,zone}=row;
  const clock=(n:number)=>new Date(n).toLocaleTimeString(language,{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const confirmed=q.owner?q.responses?.filter(r=>r.answer==='voy'||r.answer==='tarde').map(r=>r.alias+(r.answer==='tarde'?' ('+t[4]+')':'')):[];
@@ -75,6 +76,7 @@ export function MeetingCard({row,language,title}:{row:Booking;language:Language;
    {row.pending&&<small>{t[9]} · {row.pending==='no_puedo'?{es:'No puedo',en:'Cannot attend',fr:'Impossible'}[language]:row.pending==='voy'?t[5]:t[4]}</small>}
    {row.changed&&<strong>{t[11]}</strong>}
    {row.clashes.map((x,i)=><strong key={i}>{t[6]} · {x.name} · {x.minutes} min</strong>)}
+   {edition&&<MeetingCalendar q={q} language={language} edition={edition} pending={row.pending}/>}
    {row.at>0&&<small>{t[10]} · {new Date(row.at).toLocaleString(language)}</small>}
  </article>;
 }

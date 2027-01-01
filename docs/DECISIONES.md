@@ -237,6 +237,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 80. **Correo del piloto y códigos de un solo uso** — *31 de diciembre de 2026.* Configurar el envío gratuito desde el dominio de AgendaFest y sustituir los enlaces de alta y acceso por códigos numéricos. Mantener el acceso actual hasta disponer del envío configurado.
 
+81. **Calendario personal de quedadas y acceso desde portada** — *1 de enero de 2027.* Permitir exportar una quedada organizada o aceptada con antelación configurable. Integrar el acceso directo a Ahora en el festival durante las jornadas según la decisión 76. Mantener la privacidad de la agenda y de las respuestas. No se autoriza sincronización bidireccional ni activar servicios de avisos externos.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

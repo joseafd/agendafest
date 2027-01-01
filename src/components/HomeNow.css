@@ -1,0 +1,5 @@
+.af-home-live{box-sizing:border-box;width:min(100%,46rem);margin:.65rem auto 1rem;padding:1rem;background:#075e64;color:white;border-radius:16px;overflow-wrap:anywhere;flex:none}
+.af-home-live h2{display:flex;align-items:center;gap:.45rem;color:inherit;font-size:1.15rem;margin:0 0 .4rem}
+.af-home-live button{min-height:44px;background:white;color:#075e64;padding:.65rem 1rem;border:0;border-radius:12px;font-weight:700;cursor:pointer;margin-top:.6rem}
+.af-live-show{display:grid;gap:.18rem;border-top:1px solid #ffffff50;padding:.55rem 0 0;margin-top:.6rem}
+.af-live-show strong{text-transform:uppercase}

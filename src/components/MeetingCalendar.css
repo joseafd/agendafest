@@ -1,0 +1,7 @@
+.af-meet-calendar{font-size:.9rem;min-width:0;text-align:left}
+.af-meet-calendar summary,.af-meet-calendar label{display:flex;align-items:center;gap:.45rem;min-height:44px;flex-wrap:wrap;font-weight:650;cursor:pointer}
+.af-meet-calendar summary::before{content:'▸'}
+.af-meet-calendar[open]>summary::before{content:'▾'}
+.af-meet-calendar select,.af-meet-calendar button{font:inherit;font-size:1rem;min-height:44px;max-width:100%;padding:.55rem .8rem;border:1px solid #08706c;border-radius:12px;background:white;color:#103439}
+.af-meet-calendar button{cursor:pointer;background:#076560;color:white}
+.af-meet-calendar p{margin:.5rem 0;line-height:1.45}

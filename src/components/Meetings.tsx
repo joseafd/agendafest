@@ -1,3 +1,4 @@
+import {MeetingCalendar} from './MeetingCalendar';
 import {useEffect,useState} from 'react';
 import {timeline} from '../services/festivalWindows';
 import {readScheduledAgenda} from '../services/agendaSelections';
@@ -103,6 +104,7 @@ export function Meetings({editions,language}:{editions:FestivalEdition[];languag
    {show&&<p>{show.act.band}</p>}
    {q.anchor&&(!show||![show.start,show.end].includes(Date.parse(q.anchor)))&&<p>{t[18]}</p>}
    {e&&clashes(e,Date.parse(q.time),q.minutes,cache.items,q.id)&&<p>{t[17]}</p>}
+   {e&&<MeetingCalendar edition={e} q={q} language={language} pending={pending}/>}
    {q.owner?<>{q.responses?.map((r,i)=><p key={i}>{r.alias} · {answer(r.answer)}</p>)}
    {confirm===q.id?<><button onClick={()=>{sync('retirar',q.id);ask('');}}>{t[24]}</button><button onClick={()=>ask('')}>{t[19]}</button></>:<button onClick={()=>ask(q.id)}>{t[14]}</button>}</>:
    <><p>{answer(q.answer)} {pending&&' · '+t[15]+' · '+answer(pending)}</p>
