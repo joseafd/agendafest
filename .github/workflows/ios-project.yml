@@ -1,0 +1,27 @@
+name: Proyecto de pruebas de iPhone
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/ios-project.yml'
+      - 'scripts/ios-test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  project:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Validar estructura de Xcode y recursos sin firmar ni distribuir
+        run: npm run ios:prepare -- --check

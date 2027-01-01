@@ -40,3 +40,6 @@ AgendaFest_*_backup.zip
 /android-artifacts/
 *.keystore
 *.jks
+/.af-ios-*/
+*.p12
+*.mobileprovision
