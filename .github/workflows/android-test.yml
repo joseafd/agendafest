@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/android-test.yml'
       - 'scripts/android-test.mjs'
+      - 'scripts/AgendaFestVault.java'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
           fi
           npm ci
           npm audit --omit=dev --audit-level=high
-      - name: Generar APK de depuración sin credenciales
+      - name: Generar APK de depuración con cuentas del piloto
         run: npm run android:apk
       - name: Comprobar firma, aplicación y contenido
         working-directory: android-artifacts
@@ -45,15 +46,18 @@ jobs:
           tools="$ANDROID_HOME/build-tools/36.0.0"
           "$tools/apksigner" verify --verbose *.apk
           "$tools/aapt" dump badging *.apk > "$RUNNER_TEMP/af-badging.txt"
-          grep "^package: name='com.agendafest.app.pruebas'" "$RUNNER_TEMP/af-badging.txt"
+          grep "^package: name='com.agendafest.app.piloto' versionCode='2' versionName='0.2.0-piloto'" "$RUNNER_TEMP/af-badging.txt"
           grep "^launchable-activity:" "$RUNNER_TEMP/af-badging.txt"
           unzip -tq *.apk
           unzip -p *.apk assets/public/index.html | grep -q 'AgendaFest'
       - uses: actions/upload-artifact@v4
         with:
-          name: AgendaFest-Android-0.1.0-pruebas
+          name: AgendaFest-Android-0.2.0-piloto
           path: |
             android-artifacts/*.apk
             android-artifacts/*.sha256
           if-no-files-found: error
           retention-days: 7
+      - name: Consultar metadatos de la plataforma iOS para la beta
+        continue-on-error: true
+        run: npm view @capacitor/ios@8.4.3 dist.integrity peerDependencies --json

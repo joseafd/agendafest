@@ -1,5 +1,6 @@
 import {afterEach,expect,it,vi} from 'vitest';
 
+const vault={read:vi.fn(async():Promise<{value?:string}>=>({})),write:vi.fn(async()=>{}),clear:vi.fn(async()=>{})};
 async function setup(os:string, href:string, enabled='1', mode='code') {
   vi.resetModules();
   vi.stubEnv('VITE_PILOT_URL','https://test.supabase.co');
@@ -8,6 +9,7 @@ async function setup(os:string, href:string, enabled='1', mode='code') {
   vi.stubEnv('VITE_NATIVE_PILOT',enabled);
   vi.stubGlobal('location',{href,origin:new URL(href).origin,replace:vi.fn(),reload:vi.fn()});
   const {platform}=await import('../../src/services/platform');
+  vi.spyOn(platform,'sessionVault').mockResolvedValue(vault);
   vi.spyOn(platform,'isNativeApp').mockReturnValue(os!=='web');
   vi.spyOn(platform,'nativePlatform').mockReturnValue(os);
   return import('../../src/services/pilotAccount');
@@ -43,7 +45,7 @@ it('abre la selección en frío sin red, conserva cambios y sincroniza al recone
   const {storage}=await import('../../src/services/storage');
   const owner='test-a',key='af_followed_festivals';
   const scope='af:pilot:selection:'+owner;
-  storage.setJson('af:pilot:session',{access_token:'test',refresh_token:'test',user:{id:owner},expires_at:Date.now()/1000+3600});
+  vault.read.mockResolvedValueOnce({value:JSON.stringify({access_token:'test',refresh_token:'test',user:{id:owner},expires_at:Date.now()/1000+3600})});
   storage.setJson(scope,{owner,version:3,data:{[key]:'["festival"]'}});
   storage.setJson('af:meet:'+owner,{local:true});
   storage.setJson(key,['guest']);
@@ -65,6 +67,7 @@ it('abre la selección en frío sin red, conserva cambios y sincroniza al recone
   expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({base:3,cambios:{[key]:'["festival","second"]'}});
   expect(pilot.state().dirty).toBe(false);
   await pilot.logout();
+  expect(vault.clear).toHaveBeenCalled();
   expect(location.replace).toHaveBeenCalledWith('/');
   expect(storage.getString(scope)).toBeNull();
   expect(storage.getString('af:meet:'+owner)).toBeNull();
@@ -83,4 +86,19 @@ it('usa código en iOS y no intenta intercambiar enlaces de acceso web', async()
   await pilot.login('test@example.invalid',false);
   expect(JSON.parse(String(send.mock.calls[0][1].body))).toEqual({email:'test@example.invalid',create_user:false});
   for(const [type,fn] of listen.mock.calls) window.removeEventListener(type,fn);
+});
+
+it('no copia tokens a la web si falla el almacén nativo',async()=>{
+  const pilot=await setup('android','https://localhost/');
+  const {storage}=await import('../../src/services/storage');
+  storage.remove('af:pilot:session');
+  vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,status:200,json:async()=>({
+    user:{id:'test',email:'test@example.invalid'},access_token:'access',refresh_token:'refresh'
+  })})));
+  vault.write.mockRejectedValueOnce(Error('vault'));
+  await expect(pilot.verifyEmailCode('test@example.invalid','123456')).rejects.toThrow('vault');
+  expect(pilot.state().email).toBeUndefined();
+  await pilot.verifyEmailCode('test@example.invalid','123456');
+  expect(pilot.state().email).toBe('test@example.invalid');
+  expect(storage.getString('af:pilot:session')).toBeNull();
 });

@@ -51,8 +51,16 @@ async function request(path:string,body:unknown,token?:string) {
 function encode(data:Uint8Array) {
   return btoa(String.fromCharCode(...data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
-function saveSession(next:Session) {
-  if (!next?.user?.id || !next.access_token || !next.refresh_token || !storage.setJson(sessionKey,next)) throw Error('Sesión no disponible');
+const currentSession=()=>native ? session : storage.getJson<Session|null>(sessionKey,null);
+let closing=false;
+async function saveSession(next:Session) {
+  if (!next?.user?.id || !next.access_token || !next.refresh_token || closing) throw Error('Sesión no disponible');
+  if (native) {
+    const vault=await platform.sessionVault();
+    if (closing) throw Error('Sesión no disponible');
+    await vault.write({value:JSON.stringify(next)});
+    if (closing) throw Error('Sesión cerrada');
+  } else if (!storage.setJson(sessionKey,next)) throw Error('Sesión no disponible');
   session=next;
 }
 const auth=emailAccess({
@@ -78,7 +86,7 @@ const auth=emailAccess({
     const verifier=storage.getString(verifierKey);
     if (!verifier) throw Error('browser');
     const next=await request('/auth/v1/token?grant_type=pkce',{auth_code:code,code_verifier:verifier});
-    saveSession(next);
+    await saveSession(next);
     if(storage.getString(verifierKey)===verifier) storage.remove(verifierKey);
     return {error:null};
   }
@@ -90,7 +98,7 @@ export async function verifyEmailCode(email:string,input:string) {
   if (!/^\d{6,10}$/.test(token)) throw Error('format');
   const next=await request('/auth/v1/verify',{email:email.trim(),token,type:'email'});
   if (session && session.user.id!==next?.user?.id) throw Error('Cuenta distinta');
-  saveSession(next);
+  await saveSession(next);
   storage.remove(verifierKey);
 }
 
@@ -122,11 +130,11 @@ function attach(next:Local) {
   });
 }
 async function refreshSession() {
-  const latest=storage.getJson<Session|null>(sessionKey,null);
+  const latest=currentSession();
   if (!latest || latest.user.id!==session?.user.id) throw Error('401');
   if (latest.expires_at>Date.now()/1000+60) { session=latest; return; }
   const next=await request('/auth/v1/token?grant_type=refresh_token',{refresh_token:latest.refresh_token});
-  if (storage.getJson<Session|null>(sessionKey,null)?.refresh_token===latest.refresh_token && next.user.id===latest.user.id) saveSession(next);
+  if (currentSession()?.refresh_token===latest.refresh_token && next.user.id===latest.user.id) await saveSession(next);
   else throw Error('401');
 }
 export async function sync(initial=false) {
@@ -169,6 +177,11 @@ export function resolveConflict(keepLocal:boolean) {
 export async function logout() {
   const old=session;
   if (!old || local?.dirty) return;
+  if (native) {
+    closing=true;
+    try { await (await platform.sessionVault()).clear(); }
+    catch { closing=false;report('No se pudo cerrar la sesión. Inténtalo de nuevo.');return; }
+  }
   storage.remove('af:meet:'+old.user.id);
   session=null;
   local=undefined;
@@ -201,9 +214,15 @@ export async function startAccount() {
       reason=e instanceof TypeError || (e instanceof Error && e.name==='TimeoutError')?'network':e instanceof Error?e.message:'';
     }
   }
-  session=storage.getJson<Session|null>(sessionKey,null);
+  if (native && pilotEnabled) {
+    try {
+      const {value}=await (await platform.sessionVault()).read();
+      session=value ? JSON.parse(value) : null;
+      if (session && (!session.user?.id || !session.refresh_token || !session.access_token)) throw Error();
+    } catch { session=null;report('No se pudo recuperar la sesión. Vuelve a entrar.'); }
+  } else session=currentSession();
   window.addEventListener('storage',e=>{
-    if ((!e.key || e.key===sessionKey) && storage.getJson<Session|null>(sessionKey,null)?.user.id!==session?.user.id) location.replace(localRoot);
+    if ((!e.key || e.key===sessionKey) && currentSession()?.user.id!==session?.user.id) location.replace(localRoot);
     if (session && e.key===scope(session.user.id) && !local?.dirty && !busy && e.newValue) {
       const updated=storage.getJson<Local|null>(e.key,null);
       if (updated && !updated.dirty && updated.version>(local?.version??0)) void sync();
@@ -245,11 +264,11 @@ export async function accountRequest(endpoint:'af_amigos'|'af_social'|'af_quedad
   if (navigator.locks) await navigator.locks.request('af-refresh',refreshSession);
   else await refreshSession();
   const result=await request('/rest/v1/rpc/'+endpoint,body,session.access_token);
-  if (session?.user.id!==owner || storage.getJson<Session|null>(sessionKey,null)?.user.id!==owner) throw Error('401');
+  if (session?.user.id!==owner || currentSession()?.user.id!==owner) throw Error('401');
   return result;
 }
 
 export function meetingKey(){
   const id=session?.user.id;
-  return id && storage.getJson<Session|null>(sessionKey,null)?.user.id===id?'af:meet:'+id:null;
+  return id && currentSession()?.user.id===id?'af:meet:'+id:null;
 }

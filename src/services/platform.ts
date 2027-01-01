@@ -211,7 +211,17 @@ const showNotification = async (title: string, options?: NotificationOptions): P
   }
 };
 
+type Vault = {
+  read(): Promise<{value?:string}>;
+  write(options:{value:string}): Promise<void>;
+  clear(): Promise<void>;
+};
+let vault:Vault|undefined;
 export const platform = {
+  sessionVault: async () => {
+    const {registerPlugin}=await import('@capacitor/core');
+    return vault ??= registerPlugin<Vault>('AgendaFestVault');
+  },
   copyText,
   share,
   isAllowedExternalUrl,
