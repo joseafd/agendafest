@@ -134,11 +134,15 @@ No deben añadirse al repositorio `dist/`, `node_modules/`, archivos `.env`, cop
 
 ## Android de pruebas
 
-`AgendaFest Pruebas` usa el identificador `com.agendafest.app.pruebas` y la firma de depuración de Android. Se instala por separado y no importa las preferencias del navegador. Esta primera compilación prueba el catálogo, favoritos y agenda en el dispositivo sin configurar las cuentas del piloto. No introduce credenciales, no publica en tiendas y no cambia la web. iOS permanece pendiente.
+La versión 0.2.0 se llama **AgendaFest Piloto** y utiliza `com.agendafest.app.piloto`. Puede convivir con la 0.1.0 sin cuentas. La instalación no importa preferencias ni sesiones. Con correo y código se accede a las **cuentas reales del piloto**. Los cambios sincronizados, invitaciones y permisos afectan también a la web. Usar cuentas de ensayo y no compartir códigos.
+
+El generador recupera solo la URL y la clave pública de cliente del recurso de cuentas v009, cuya huella SHA-256 comprueba antes de extraer los valores. Si cambia o desaparece, la compilación se detiene hasta revisar el recurso. No se ejecuta código descargado. La sesión se cifra con una clave de Android Keystore y el puente se configura sin registros. La agenda sin conexión se mantiene en almacenamiento local de la aplicación. La firma de depuración es temporal.
+
+[iPhone y TestFlight](docs/IOS_TESTFLIGHT.md) se preparan por separado.
 
 En una copia limpia de develop, con Node 22 y las dependencias del archivo de bloqueo instaladas mediante `npm ci`, se puede generar el proyecto temporal con `npm run android:prepare`. Cada ejecución crea una carpeta local independiente `.af-android-*`. La consola muestra dónde abrir el proyecto con Android Studio. La compilación requiere JDK 21 y el SDK de Android 36 con Build Tools 36.0.0. Configura `ANDROID_HOME` para ese SDK.
 
-Para obtener la APK ejecuta `npm audit --omit=dev --audit-level=high` y, si pasa, `npm run android:apk`. La salida se guarda en `android-artifacts/AgendaFest-0.1.0-pruebas.apk` con su archivo SHA-256. El flujo independiente de GitHub Actions se ejecuta en develop cuando cambia el generador o su flujo. Comprueba el paquete, la actividad de arranque, la firma y la integridad. Sus archivos caducan a los siete días. Usar solo una ejecución que haya superado también la verificación integral del mismo commit.
+Para obtener la APK ejecuta `npm audit --omit=dev --audit-level=high` y, si pasa, `npm run android:apk`. La salida se guarda en `android-artifacts/AgendaFest-0.2.0-piloto.apk` con su archivo SHA-256. El flujo independiente de GitHub Actions se ejecuta en develop cuando cambia el generador o su flujo. Comprueba el paquete, la actividad de arranque, la firma y la integridad. Sus archivos caducan a los siete días. Usar solo una ejecución que haya superado también la verificación integral del mismo commit.
 
 La clave de depuración puede cambiar entre ejecutores. Si una actualización instalable requiere desinstalar, se perderán las selecciones locales de esa instalación. Antes de probar una actualización, conservar las preferencias y acordar una firma estable para la beta.
 
@@ -147,3 +151,6 @@ Prueba inicial en dispositivo físico
 1. Abrir la aplicación, consultar Karmøygeddon y marcar una banda favorita. Confirmar que no se incorpora automáticamente a la agenda.
 2. Añadir una actuación, revisar el solape de Sylosis y Fury, cerrar la aplicación y abrirla en modo avión. Comparar horarios y elecciones con la sesión anterior.
 3. Recuperar la conexión, comprobar que se mantiene la selección y revisar los avisos locales con permisos concedidos y denegados. Registrar modelo y versión del sistema.
+4. Entrar por código con una cuenta de ensayo. Comparar favoritos y agenda en el navegador. Modificar una selección en modo avión y comprobar su sincronización al volver. No cerrar sesión con cambios pendientes.
+5. Con una segunda cuenta de ensayo, comprobar Solo coincidencias, compartir agenda completa, revocar y verificar desde la otra cuenta. Las invitaciones apuntan al piloto web. No se registran enlaces nativos.
+6. Cerrar la sesión y comprobar que la siguiente cuenta no recibe datos de la primera. Revisar la restauración de la sesión tras cerrar y abrir el proceso, incluida la renovación tras caducar el acceso.

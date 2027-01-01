@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Segunda APK y preparación de iPhone · 1 de enero de 2027
+
+**Android 0.2.0-piloto (2)** en [74ad859](https://github.com/joseafd/agendafest/commit/74ad8590eaed70f8afe4562e3029f775d051d8c9). [APK y suma SHA-256 en ZIP](https://github.com/joseafd/agendafest/actions/runs/53192095864/artifacts/18423196109) disponible hasta el 8 de enero a las 21:04 de Madrid. Huella de la APK `bff9cc049e51f3b31c3718a66f7149d99fa8a3a741bbce5bb92f89616c27935b`. [Compilación](https://github.com/joseafd/agendafest/actions/runs/53192095864) y [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53192095899) satisfactorias. Firma v2 temporal y 236 archivos web cotejados. Se instala junto a la primera con el nombre AgendaFest Piloto. Código de correo, sincronización, Mis amigos y privacidad usan el piloto real. Sesión cifrada con Android Keystore. Invitaciones mediante la web. Pruebas de cuenta simuladas, sin envíos de correo. [Prueba física Android](../README.md#android-de-pruebas) aplazada por el usuario, incluido el acceso real desde la APK. Pendiente firma estable.
+
+**iPhone 0.1.0 (1)** en [cba233a](https://github.com/joseafd/agendafest/commit/cba233a246eb5904ef96151493c6f79452c849fb). [Proyecto generado en Linux](https://github.com/joseafd/agendafest/actions/runs/53192411508) con estructura de Xcode, SPM, avisos locales y 236 recursos cotejados. [Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53192411420) satisfactoria. Primera prueba local sin cuentas. Siguiente paso, [compilar en Mac para simulador y evaluar TestFlight](IOS_TESTFLIGHT.md). Faltan Keychain para sesiones, firma y dispositivo. Sin altas, pagos ni distribución.
+
+Se mantienen los cuatro pilares y la PWA adicional. No se han modificado el piloto web v009, producción ni los monitores. Se trabajó sobre la referencia remota de develop para preservar los cambios locales preexistentes.
+
 ### Primera APK de pruebas · develop ffd12e5
 
 [Compilación Android](https://github.com/joseafd/agendafest/actions/runs/53190054457) y [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53190054481) correctas. 380 pruebas de interfaz superadas y dos omitidas. Capacitor Android 8.4.3 corregido, auditoría de producción sin vulnerabilidades detectadas. Descartar el paquete anterior de la ejecución 53189881447 por GHSA-rvm3-566m-v7fv. [APK válida en ZIP](https://github.com/joseafd/agendafest/actions/runs/53190054457/artifacts/18422545091) hasta el 8 de enero. SHA-256 de AgendaFest-0.1.0-pruebas.apk `abd498da5d6857b2afbd862b3748d2b8f682f84dbf99820c4f75ade5de1b3dff`.
