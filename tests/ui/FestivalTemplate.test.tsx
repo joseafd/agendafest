@@ -106,7 +106,7 @@ it('opens the actual legacy line-up and agenda without replacing scheduled favor
     onBackToSelector={vi.fn()} onChangeLanguage={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: 'Line Up' }));
   expect(preview.container.querySelector('.lineup-sticky-shell')).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: /volver al inicio/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Volver a la ficha del festival' }));
   fireEvent.click(screen.getByRole('button', { name: 'Horarios' }));
   expect(screen.queryByRole('navigation', { name: 'Apartados del festival' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Ver bandas' })).toBeNull();
