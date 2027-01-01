@@ -1,3 +1,5 @@
+import {meetingRows,MeetingCard,planCount,usePlans} from './MeetingAgenda';
+import {timeline} from '../services/festivalWindows';
 import { MusicFriends, MusicMatch } from './MusicFriends';
 import { PilotFriends } from './PilotFriends';
 import { pilotEnabled } from '../services/pilotAccount';
@@ -91,6 +93,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   useEffect(() => { if (active) refreshAgendaSnapshots(appearances); }, [active, appearances]);
   const resolved = useMemo(() => resolveAgendaSelections(selected, appearances), [selected, appearances]);
   const dateFormatter = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', timeZone: 'UTC' });
+  const plans=usePlans(active&&pilotEnabled,true);
   const rows = (active ? editions : []).map(edition => {
     const ids = readScheduledAgenda(edition.config.edicionId);
     const idSet = new Set(ids);
@@ -103,10 +106,12 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     const unresolved = ids.filter(id => !linkedIds.has(id) && !shows.some(({ act }) => act.id === id));
     const validIds = shows.map(({ act }) => act.id);
     const conflicts = findFavoriteConflicts(edition.days, validIds);
-    return { edition, count: shows.length + unresolved.length + announcements.length, shows, validIds, unresolved, announcements, editionSelections, conflicts };
-  }).filter(({ edition, count }) => count > 0 && (history === hasEnded(edition.config, today)))
+    const bookings=meetingRows(edition,plans,validIds);
+    const bookingConflicts=bookings.reduce((n,row)=>n+row.clashes.length,0);
+    return { edition, bookings, bookingConflicts, count: shows.length + unresolved.length + announcements.length, shows, validIds, unresolved, announcements, editionSelections, conflicts };
+  }).filter(({ edition, count, bookings }) => (count > 0 || bookings.length > 0) && (history === hasEnded(edition.config, today)))
     .sort((a, b) => (history ? -1 : 1) * dateOrder(a.edition.config, b.edition.config));
-  const activeRows = rows.filter(row => row.shows.length || row.unresolved.length || row.announcements.some(item => !item.cancelled));
+  const activeRows = rows.filter(row => row.bookings.length || row.shows.length || row.unresolved.length || row.announcements.some(item => !item.cancelled));
   const dateOverlaps = history ? [] : activeRows.flatMap((first, index) => activeRows.slice(index + 1).filter(second =>
     first.edition.config.startDate && second.edition.config.startDate &&
     first.edition.config.festivalId !== second.edition.config.festivalId &&
@@ -124,7 +129,8 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   const dayFormat = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   const countLabel = (count: number) => count + ' ' + (count === 1 ? view.one : text.saved);
   const dayLabel = (day: string) => day ? dayFormat.format(new Date(day + 'T00:00:00Z')) : labels.day;
-  const dayKeys = [...new Set([...(current?.shows.map(item => item.day) ?? []), ...(current?.announcements ?? unknown).map(item => item.date ?? '')])]
+  const totals=(count:number,n:number)=>[count||!n?countLabel(count):'',planCount(n,language)].filter(Boolean).join(' · ');
+  const dayKeys = [...new Set([...(current?.bookings.map(row=>row.day)??[]),...(current?.shows.map(item => item.day) ?? []), ...(current?.announcements ?? unknown).map(item => item.date ?? '')])]
     .sort((a, b) => (a || '9999').localeCompare(b || '9999'));
   const dayFilter = selectedDay !== null && dayKeys.includes(selectedDay) ? selectedDay : null;
   const groups = new Map<string, typeof rows>();
@@ -159,11 +165,11 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
           const config = edition.config;
           const dates = formatDatesByLang(language, config.startDate, config.endDate);
           return <li key={config.edicionId}>
-            <button type="button" className="af-agenda-edition-open" onClick={() => openDetail(config.edicionId)} aria-label={agendaEditionName(edition) + ' · ' + dates + ' · ' + countLabel(count)}>
+            <button type="button" className="af-agenda-edition-open" onClick={() => openDetail(config.edicionId)} aria-label={agendaEditionName(edition) + ' · ' + dates + ' · ' + totals(count,row.bookings.length)}>
               <AgendaDateBadge edition={edition} language={language} />
               <span className="af-agenda-edition-copy"><strong>{agendaEditionName(edition)}</strong>
-                <small>{config.location || dates}</small><b className="af-agenda-count">{countLabel(count)}</b>
-                {conflicts.length > 0 && <small className="af-agenda-row-alert">{labels.overlaps}: {conflicts.length}</small>}
+                <small>{config.location || dates}</small><b className="af-agenda-count">{totals(count,row.bookings.length)}</b>
+                {(conflicts.length > 0 || row.bookingConflicts > 0) && <small className="af-agenda-row-alert">{labels.overlaps}{row.bookingConflicts?'':': '+conflicts.length}</small>}
                 {announcements.some(item => item.cancelled) && <small className="af-agenda-row-alert">{labels.cancelled}</small>}
                 {editionSelections.some(item => item.link?.changed) && <small className="af-agenda-row-alert">{labels.changed}</small>}
               </span><ChevronRight size={20} aria-hidden="true" />
@@ -180,7 +186,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
       })}</ul></section>}
     </> : <>
       {current && <p className="af-agenda-edition-meta">{[current.edition.config.location, formatDatesByLang(language, current.edition.config.startDate, current.edition.config.endDate)].filter(Boolean).join(' · ')}</p>}
-      <p className="af-agenda-count">{countLabel(current?.count ?? unknown.length)}</p>
+      <p className="af-agenda-count">{totals(current?.count ?? unknown.length,current?.bookings.length??0)}</p>
       {current && !history && current.shows.length > 0 && !platform.isNativeApp() &&
         <CalendarReminders compact key={JSON.stringify([language, selectedEdition, current.validIds])}
           edition={current.edition} selected={current.validIds} language={language}
@@ -193,9 +199,14 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
       {(current?.announcements ?? unknown).some(item => !item.cancelled) && <div className="af-agenda-pending-conflicts af-agenda-alert-title"><Clock size={20} aria-hidden="true"/><p>{labels.pendingConflicts}</p></div>}
       {dayKeys.filter(day => dayFilter === null || day === dayFilter).map(day => {
         const shows = current?.shows.filter(item => item.day === day) ?? [];
+        const bookings=current?.bookings.filter(row=>row.day===day)??[];
+        const times=new Map(current&&bookings.length?timeline(current.edition).map(s=>[s.act.id,s.start]):[]);
+        const itinerary=[...shows.map(({act})=>({act,start:times.get(act.id)??0})),...bookings.map(row=>({row,start:row.start}))].sort((a,b)=>a.start-b.start);
         const announcements = (current?.announcements ?? unknown).filter(item => (item.date ?? '') === day);
         return <section key={day} className="af-agenda-itinerary-day"><h2>{dayLabel(day)}</h2>
-          {shows.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{shows.map(({ act }) => {
+          {itinerary.length > 0 && <ul className="af-agenda-selection-list af-agenda-photo-grid">{itinerary.map(item => {
+            if('row' in item)return <li key={'meeting:'+item.row.q.id} className="af-plan-slot"><MeetingCard row={item.row} language={language}/></li>;
+            const {act}=item;
             const editionId = current!.edition.config.edicionId;
             const record = directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id);
             return <li className="af-agenda-selection-row af-agenda-photo-card af-band-quick-card" key={act.id}>

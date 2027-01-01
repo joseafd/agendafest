@@ -142,3 +142,49 @@ test('Web Push muestra el aviso y solo abre el ámbito de AgendaFest', async () 
   await task;
   assert.equal(opened,scope);
 });
+
+test('una respuesta HTML con estado 200 en lugar de un módulo no activa la nueva caché',async()=>{
+ const handlers={},scope='https://example.test/agenda/';
+ const entry={file:'./start-test.html',assets:['./assets/a.js'],integrity:{'./assets/a.js':'sha256-test'}};
+ const worker=(await readProjectFile('public/sw.js')).replace('/* ENTRY */ null',JSON.stringify(entry))
+   .replace('/* CORE */ []',JSON.stringify(entry.assets));
+ const stored=new Map();
+ let active=false,broken=true,install;
+ runInNewContext(worker,{
+   URL,self:{registration:{scope},addEventListener:(name,fn)=>{handlers[name]=fn;},skipWaiting:()=>{active=true;}},
+   caches:{open:async()=>({put:async(k,v)=>stored.set(k,v)})},
+   fetch:async(url,options)=>{
+     if(url.endsWith('.js')){
+       assert.equal(options.cache,'no-store');
+       assert.equal(options.integrity,entry.integrity['./assets/a.js']);
+       return new Response(broken?'<html>':'export default 1',{headers:{'content-type':broken?'text/html':'text/javascript; charset=utf-8'}});
+     }
+     return new Response(url.endsWith('.html')?'<script src="./assets/a.js"></script>':'ok');
+   }
+ });
+ const run=()=>{handlers.install({waitUntil:p=>{install=p;}});return install;};
+ await assert.rejects(run(),/Invalid public asset/);
+ assert.equal(active,false);
+ assert.equal(stored.has(scope),false);
+ broken=false;
+ await run();
+ assert.equal(active,true);
+ assert.equal(await stored.get(scope+'assets/a.js').text(),'export default 1');
+ assert.equal(await stored.get(scope).text(),await stored.get(scope+'index.html').text());
+});
+
+test('la recuperación de arranque solo reintenta una vez y conserva enlaces de acceso y modo offline',async()=>{
+ const html=await readProjectFile('index.html');
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ for(const [suffix,online,connected,expected] of [['',true,true,1],['?af_reload=1',true,true,0],['#amigo=123',true,true,0],['?code=abc',true,true,0],['',false,true,0],['',true,false,0]]){
+   const panel={isConnected:connected,hidden:true};
+   const redirects=[];
+   let timeout;
+   runInNewContext(script,{URL,navigator:{onLine:online},location:{href:'https://example.test/agenda/'+suffix,replace:url=>redirects.push(url)},
+     document:{getElementById:()=>panel},window:{addEventListener:()=>{}},setTimeout:fn=>{timeout=fn;}});
+   timeout();timeout();
+   assert.equal(redirects.length,expected);
+   assert.equal(panel.hidden,!connected);
+   if(expected)assert.match(redirects[0],/^https:\/\/example.test\/agenda\/\?af_reload=\d+$/);
+ }
+});

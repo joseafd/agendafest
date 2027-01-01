@@ -1,0 +1,3 @@
+.af-plan-booking{display:grid;gap:.32rem;border:1px solid #65b6ad;border-left:4px solid #05706a;border-radius:12px;background:#edf9f7;color:#103e40;padding:.85rem;margin:.5rem 0;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere;text-align:left}
+.af-plan-booking small{font-size:.77rem}
+.af-agenda-photo-grid>li.af-plan-slot{grid-column:1/-1;min-width:0;list-style:none}

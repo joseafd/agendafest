@@ -1,3 +1,4 @@
+import type {Plans} from './MeetingAgenda';
 import {Propose} from './Meetings';
 import { FestivalNow } from './FestivalNow';
 import { useEffect, useRef, useState } from 'react';
@@ -41,7 +42,7 @@ export function SharedList({edition,plan,language}:{edition:FestivalEdition;plan
 
 type Action='compartir'|'bloquear'|'denunciar'|'eliminar';
 const reasons=['acoso','spam','suplantacion','otro'] as const;
-export function SocialPanel({editions,language,refresh}:{editions:FestivalEdition[];language:Language;refresh:()=>void}) {
+export function SocialPanel({editions,language,refresh,plans}:{plans?:Plans;editions:FestivalEdition[];language:Language;refresh:()=>void}) {
   const t=copy[language];
   const today=new Date().toISOString().slice(0,10);
   const ordered=[...editions].sort(({config:a},{config:b})=>Number(a.endDate<today)-Number(b.endDate<today)||a.startDate.localeCompare(b.startDate));
@@ -103,6 +104,7 @@ export function SocialPanel({editions,language,refresh}:{editions:FestivalEditio
       </select>
     </label>
     <p role="status">{error?t.error:!display?t.wait:notice}</p>
+    {!display&&plans?.items.length?<FestivalNow plans={plans} edition={edition} language={language}/>:null}
     {display&&<>
       <details>
         <summary>{t.privacy}</summary>
@@ -115,7 +117,7 @@ export function SocialPanel({editions,language,refresh}:{editions:FestivalEditio
         </select>
       </label>
       <Propose key={'meet'+ed} edition={edition} data={display} language={language}/>
-      <FestivalNow key={ed} edition={edition} data={display} language={language}/>
+      <FestivalNow plans={plans} key={ed} edition={edition} data={display} language={language}/>
       <h2>{t.friends} · {display.friends.length}</h2>
       {!display.friends.length&&<p>{t.noFriends}</p>}
       {display.friends.map(f=>{

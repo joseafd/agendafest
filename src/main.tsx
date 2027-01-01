@@ -18,6 +18,11 @@ function Pilot({failed}:{failed:boolean}) {
 }
 
 function mount(failed=false) {
+const url=new URL(location.href);
+if(url.searchParams.has('af_reload')){
+  url.searchParams.delete('af_reload');
+  history.replaceState(history.state,'',url.href);
+}
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {pilotEnabled?<Pilot failed={failed || state().conflict}/>:<App />}
@@ -31,12 +36,13 @@ else mount();
 // Registrar una sola vez el Service Worker para soporte sin conexión en producción.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
       .then((reg) => console.log('Service Worker registrado con éxito:', reg.scope))
       .catch((err) => console.error('Error al registrar el Service Worker:', err));
   });
 
-  let refreshing = false;
+  // The initial claim already controls the current document. Do not lose a pending invitation.
+  let refreshing = !navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!refreshing) {
       refreshing = true;

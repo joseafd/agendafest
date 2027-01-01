@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Arranque, Mi agenda y Ahora en develop
+
+El piloto sigue en 5a0e1fac con v007 y 005. No repetir migración. En develop el instalador valida tipo e integridad de los módulos antes de activar la caché. El arranque incluye aviso y un solo reintento automático por red si la entrada HTTPS no lleva parámetros ni fragmento. Se evita recargar al tomar el control por primera vez. Fallos reproducidos en pruebas, sin atribuirles todavía la incidencia de v006.
+
+Mi agenda agrupa las citas organizadas, Voy y Llego tarde por edición y jornada en hora local del recinto. Cuenta por separado actuaciones y quedadas, ordena y avisa de solapes con minutos. Ahora muestra citas en curso y la siguiente incluso sin horarios musicales. El organizador ve las confirmaciones y retrasos. Cada invitado ve su respuesta y el organizador. Se reutiliza 005 y no se amplían los permisos. Probar actualización desde v007, recarga sin conexión y cambio de jornada en Safari/PWA tras autorización de publicación.
+
 ### Quedadas y ajustes móviles publicados solo en piloto
 
 Aplicada 005_quedadas.sql tras confirmar 004 y ausencia de 005. No repetir. Ejecución denegada a anon y permitida a authenticated. [Verificación integral de 7a690c5](https://github.com/joseafd/agendafest/actions/runs/53153291925) correcta, PostgreSQL aislado y 356 pruebas de interfaz superadas con dos omitidas. Sin cambios en main ni en monitores.

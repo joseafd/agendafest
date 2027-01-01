@@ -1,3 +1,4 @@
+import {usePlans} from './MeetingAgenda';
 import {Meetings} from './Meetings';
 import type { FestivalEdition } from '../data/festivalData';
 import { SocialPanel } from './SocialPanel';
@@ -18,6 +19,7 @@ const labels={
 export function PilotFriends({language,editions}:{language:Language;editions?:FestivalEdition[]}) {
   const t=labels[language];
   const signed=!!state().email;
+  const plans=usePlans(signed&&!!editions?.length);
   const [data,setData]=useState<FriendsData>();
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
@@ -57,6 +59,7 @@ export function PilotFriends({language,editions}:{language:Language;editions?:Fe
       {signed&&editions?.length?<Meetings key={serial.current} editions={editions} language={language}/>:null}
       {!signed ? <button onClick={()=>window.dispatchEvent(new Event('af-open-account'))}>{t.login}</button> :
       <fieldset disabled={busy} aria-busy={busy}>
+        {!data&&message&&plans.items.length>0&&editions?.length?<SocialPanel plans={plans} editions={editions} language={language} refresh={refresh}/>:null}
         {data?.preview && <article>
           <h2>{t.from} {data.preview}</h2>
           <button onClick={()=>run('aceptar',pendingFriend())}>{t.accept}</button>
@@ -74,7 +77,7 @@ export function PilotFriends({language,editions}:{language:Language;editions?:Fe
               if(result==='unavailable') setMessage(t.error);
             }}>{t.share}</button>
           </article>}
-          {editions?.length ? <SocialPanel key={serial.current} editions={editions} language={language} refresh={refresh}/> : null}
+          {editions?.length ? <SocialPanel plans={plans} key={serial.current} editions={editions} language={language} refresh={refresh}/> : null}
           {!editions?.length && !data.friends.length && <p>{t.empty}</p>}
           {!editions?.length && data.friends.map(f=><article key={f.id}>
             <strong>{f.alias}</strong>

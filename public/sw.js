@@ -33,11 +33,24 @@ async function entryResponse() {
   return response;
 }
 
+async function coreAsset(url) {
+  const relative = './' + url.slice(self.registration.scope.length);
+  const integrity = ENTRY?.integrity?.[relative];
+  const response = await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',integrity:integrity || ''});
+  const mime = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (!canStore(response) || mime === 'text/html' ||
+      (relative.endsWith('.js') && !/^(application|text)\/(java|ecma)script$/.test(mime || '')) ||
+      (relative.endsWith('.css') && mime !== 'text/css')) throw Error('Invalid public asset: ' + relative);
+  return response;
+}
+
 async function fillCore(cache,paths) {
   const urls = paths.map(p=>new URL(p,self.registration.scope).href);
   const documents = urls.filter(isEntry);
   const assets = urls.filter(url=>!isEntry(url));
-  if (assets.length) await cache.addAll(assets);
+  // A Pages fallback can return HTTP 200 with HTML for a missing module.
+  // Never activate a partially propagated release.
+  await Promise.all(assets.map(async url => cache.put(url, await coreAsset(url))));
   if (documents.length) {
     const response = await entryResponse();
     for (const url of documents) await cache.put(url,response.clone());
@@ -123,7 +136,7 @@ async function serveCore(request) {
   const cache = await caches.open(CACHE_NAME);
   const stored = await cache.match(request);
   if (stored) return stored;
-  const response = isEntry(request.url) ? await entryResponse() : await fetch(request);
+  const response = isEntry(request.url) ? await entryResponse() : await coreAsset(request.url);
   if (canStore(response)) await cache.put(request,response.clone()).catch(()=>{});
   return response;
 }
@@ -147,7 +160,7 @@ self.addEventListener('fetch', event => {
       r.headers?.has('authorization') || r.cache === 'no-store') return;
   const url = new URL(r.url);
   const type = publicResource(url);
-  if (type === 'core') event.respondWith(serveCore(r).catch(()=>fetch(r)));
+  if (type === 'core') event.respondWith(serveCore(r).catch(()=>fetch(r,{cache:'no-store'})));
   else if (type === 'thumb') event.respondWith(serveArtistThumbnail(r));
   else if (type === 'media') event.respondWith(serveMedia(r).catch(()=>fetch(r)));
 });

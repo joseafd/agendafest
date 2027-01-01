@@ -21,7 +21,35 @@
     <meta name="robots" content="index, follow" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <section id="af-start" role="status" style="padding:2rem;color:#075e64;background:white;font:1rem system-ui;text-align:center">
+        <strong>AgendaFest</strong>
+        <p id="af-progress">Cargando AgendaFest…</p>
+        <button hidden id="af-retry" type="button" style="min-height:44px;padding:0 1rem">Reintentar</button>
+      </section>
+    </div>
+    <script>
+      (() => {
+        const panel = document.getElementById('af-start');
+        const retry = document.getElementById('af-retry');
+        const url = new URL(location.href);
+        const recover = () => {
+          if (!panel.isConnected) return;
+          document.getElementById('af-progress').textContent = 'No se ha podido abrir AgendaFest. Comprueba la conexión y vuelve a intentarlo.';
+          retry.hidden = false;
+          // Bypass only a stale, plain entry. Never replay a login or invitation automatically.
+          if (navigator.onLine && !url.search && !url.hash && url.protocol === 'https:') {
+            url.searchParams.set('af_reload', String(Date.now()));
+            location.replace(url.href);
+          }
+        };
+        retry.onclick = () => location.reload();
+        window.addEventListener('error', event => {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') recover();
+        }, true);
+        setTimeout(recover, 18000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

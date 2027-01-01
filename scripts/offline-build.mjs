@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../dist/',import.meta.url));
 const photos = spawnSync('java',['-Djava.awt.headless=true','-Xmx512m','scripts/ArtistPhotos.java'],
   {cwd:join(root,'..'),stdio:'inherit',windowsHide:true,timeout:120000});
 if (photos.status !== 0) console.warn('JDK 17+ no disponible o proceso de fotos incompleto. Se mantienen las imágenes válidas.');
-const core = [], media = [];
+const core = [], media = [], integrity = {};
 const mediaHash = createHash('sha256');
 const hash = createHash('sha256');
 for (const path of (await readdir(root,{recursive:true})).sort()) {
@@ -21,6 +21,7 @@ for (const path of (await readdir(root,{recursive:true})).sort()) {
   if (isCore) core.push(url);
   if (image) media.push(url);
   const bytes = await readFile(join(root,path));
+  if (isCore) integrity[url] = 'sha256-' + createHash('sha256').update(bytes).digest('base64');
   if (image) mediaHash.update(name).update(bytes);
   hash.update(name).update(bytes);
 }
@@ -33,6 +34,6 @@ await writeFile(join(root,file),html);
 const worker = await readFile(new URL('../public/sw.js',import.meta.url),'utf8');
 await writeFile(join(root,'sw.js'),worker.replace('__BUILD__',hash.digest('hex').slice(0,20))
   .replace('__MEDIA_VERSION__',mediaHash.digest('hex').slice(0,20))
-  .replace('/* ENTRY */ null',()=>JSON.stringify({file,assets}))
+  .replace('/* ENTRY */ null',()=>JSON.stringify({file,assets,integrity}))
   .replace('/* CORE */ []',()=>JSON.stringify(core)).replace('/* MEDIA */ []',()=>JSON.stringify(media)));
 console.log('Offline public assets',core.length,'core,',media.length,'optional');
