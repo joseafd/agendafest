@@ -39,9 +39,11 @@ it.each([
   expect(pilot.friendUrl('a'.repeat(64))).toBe('https://piloto.agendafest.app/#amigo='+'a'.repeat(64));
 });
 
-it('abre la selección en frío sin red, conserva cambios y sincroniza al reconectar',async()=>{
+const devices=[['android','https://localhost/'],['ios','capacitor://localhost/']] as const;
+
+it.each(devices)('%s abre la selección en frío sin red, conserva cambios y sincroniza al reconectar',async(os,url)=>{
   vi.useFakeTimers();
-  const pilot=await setup('android','https://localhost/');
+  const pilot=await setup(os,url);
   const {storage}=await import('../../src/services/storage');
   const owner='test-a',key='af_followed_festivals';
   const scope='af:pilot:selection:'+owner;
@@ -88,8 +90,8 @@ it('usa código en iOS y no intenta intercambiar enlaces de acceso web', async()
   for(const [type,fn] of listen.mock.calls) window.removeEventListener(type,fn);
 });
 
-it('no copia tokens a la web si falla el almacén nativo',async()=>{
-  const pilot=await setup('android','https://localhost/');
+it.each(devices)('%s no copia tokens a la web si falla el almacén nativo',async(os,url)=>{
+  const pilot=await setup(os,url);
   const {storage}=await import('../../src/services/storage');
   storage.remove('af:pilot:session');
   vi.stubGlobal('fetch',vi.fn(async()=>({ok:true,status:200,json:async()=>({
@@ -101,4 +103,31 @@ it('no copia tokens a la web si falla el almacén nativo',async()=>{
   await pilot.verifyEmailCode('test@example.invalid','123456');
   expect(pilot.state().email).toBe('test@example.invalid');
   expect(storage.getString('af:pilot:session')).toBeNull();
+});
+
+it.each(devices)('%s descarta la lista de amigos recibida tras cerrar sesión',async(os,url)=>{
+  const pilot=await setup(os,url);
+  let deliver!:()=>void;
+  let started!:()=>void;
+  const requested=new Promise<void>(resolve=>{started=resolve;});
+  const response={ok:true,status:200,json:async()=>({friends:[{id:'other',alias:'Test'}]})};
+  const send=vi.fn(async (path:string,init:RequestInit)=>{
+    if (path.endsWith('/af_amigos')) {
+      expect(init.headers).toMatchObject({Authorization:'Bearer fake-access'});
+      started();
+      await new Promise<void>(resolve=>{deliver=resolve;});
+      return response;
+    }
+    return {ok:true,status:200,json:async()=>({user:{id:'test'},access_token:'fake-access',
+      refresh_token:'fake-refresh',expires_at:Date.now()/1000+3600})};
+  });
+  vi.stubGlobal('fetch',send);
+  await pilot.verifyEmailCode('test@example.invalid','123456');
+  const friends=pilot.friendsRequest('lista');
+  await requested;
+  await pilot.logout();
+  deliver();
+  await expect(friends).rejects.toThrow('401');
+  await expect(pilot.accountRequest('af_social',{})).rejects.toThrow('401');
+  expect(pilot.meetingKey()).toBeNull();
 });

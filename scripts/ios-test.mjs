@@ -17,14 +17,15 @@ const stage=await mkdtemp(join(root,'.af-ios-'));
 const www=join(stage,'www');
 const app=join(stage,'ios/App');
 const native=join(app,'App');
-const id='com.agendafest.app.pruebas';
+const id='com.agendafest.app.piloto';
 for (const key of Object.keys(process.env)) if (key.startsWith('VITE_')) delete process.env[key];
 process.env.CAPACITOR_DISABLE_TELEMETRY='1';
-await build({envFile:false,build:{outDir:www}});
+const {define,settings}=await import('./native-pilot.mjs');
+await build({envFile:false,define,build:{outDir:www}});
 await copyFile('package.json',join(stage,'package.json'));
 await writeFile(join(stage,'capacitor.config.ts'),[
   "import base from '../capacitor.config';",
-  'export default {...base,...'+JSON.stringify({appId:id,appName:'AgendaFest Pruebas',webDir:'www',loggingBehavior:'none'})+'};',
+  'export default {...base,...'+JSON.stringify({appId:id,appName:'AgendaFest Piloto',webDir:'www',loggingBehavior:'none'})+'};',
 ].join('\n'));
 execFileSync(process.execPath,[join(root,'node_modules/@capacitor/cli/bin/capacitor'),'add','ios','--packagemanager','SPM'],
   {cwd:stage,stdio:'inherit'});
@@ -33,20 +34,41 @@ const pbx=join(project,'project.pbxproj');
 const source=await readFile(pbx,'utf8');
 assert.ok(source.includes(id));
 assert.equal(source.split('MARKETING_VERSION = 1.0;').length,3);
-await writeFile(pbx,source.replaceAll('MARKETING_VERSION = 1.0;','MARKETING_VERSION = 0.1.0;')
+await writeFile(pbx,source.replaceAll('MARKETING_VERSION = 1.0;','MARKETING_VERSION = 0.2.0;')
+  .replaceAll('CURRENT_PROJECT_VERSION = 1;','CURRENT_PROJECT_VERSION = 2;')
   .replaceAll('TARGETED_DEVICE_FAMILY = "1,2";','TARGETED_DEVICE_FAMILY = 1;'));
+const storyboard=join(native,'Base.lproj/Main.storyboard');
+const xml=await readFile(storyboard,'utf8');
+const before='customClass="CAPBridgeViewController" customModule="Capacitor"';
+assert.ok(xml.includes(before));
+await writeFile(storyboard,xml.replace(before,'customClass="AgendaFestController" customModule="App" customModuleProvider="target"'));
+const delegate=join(native,'AppDelegate.swift');
+let plugin=await readFile('scripts/AgendaFestVault.swift','utf8');
+if (process.argv.includes('--smoke')) {
+  assert.ok(process.argv.includes('--simulator') && !check && process.env.GITHUB_ACTIONS==='true');
+  const js=await readFile('scripts/mobile-smoke.js','utf8');
+  const probe=await readFile('scripts/SimulatorProbe.swift','utf8');
+  plugin=plugin.replace('super.capacitorDidLoad()', 'super.capacitorDidLoad()\n        probe()');
+  plugin+='\n'+probe.replace('__SMOKE__',()=>Buffer.from(js).toString('base64'));
+}
+await writeFile(delegate,await readFile(delegate,'utf8')+'\n'+plugin);
 const config=JSON.parse(await readFile(join(native,'capacitor.config.json'),'utf8'));
 assert.equal(config.appId,id);
 assert.equal(config.server?.url,undefined);
 const deps=await readFile(join(app,'CapApp-SPM/Package.swift'),'utf8');
 assert.ok(deps.includes('@capacitor/local-notifications'));
 const files=(await readdir(www,{recursive:true,withFileTypes:true})).filter(entry=>entry.isFile());
+let bundle='';
 for (const file of files) {
   const path=join(file.parentPath,file.name);
   const bytes=await readFile(path);
   assert.ok(bytes.equals(await readFile(join(native,'public',path.slice(www.length+1)))));
-  if (file.name.endsWith('.js')) assert.ok(!/sb_publishable_[a-zA-Z0-9_-]{20,}|sb_secret_/.test(bytes.toString()));
+  if (file.name.endsWith('.js')) bundle+=bytes.toString();
 }
+for (const value of [settings.VITE_PILOT_URL,settings.VITE_PILOT_KEY,'af_cuenta','af_amigos','af_social','af_quedadas','AgendaFestVault']) {
+  assert.ok(bundle.includes(value),'Faltan componentes de cuentas del piloto');
+}
+assert.ok(!bundle.includes('sb_secret_'));
 const assets=join(native,'Assets.xcassets');
 const icon=join(assets,'AppIcon.appiconset/AppIcon-512@2x.png');
 const logo=join(www,'favicon.png');
@@ -65,6 +87,6 @@ if (!check) {
   if (process.argv.includes('--simulator')) {
     execFileSync('xcodebuild',['-project',project,'-scheme','App','-configuration','Debug',
       '-destination','generic/platform=iOS Simulator','-derivedDataPath',join(stage,'DerivedData'),
-      'CODE_SIGNING_ALLOWED=NO','build'],{stdio:'inherit'});
+      'CODE_SIGN_IDENTITY=-','build'],{stdio:'inherit'});
   }
 }
