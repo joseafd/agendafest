@@ -151,8 +151,8 @@ update af.privacidad set seleccion=jsonb_build_object(
  'af_27_favorites','["a","b"]','af_26_favorites','["private"]',
  'af_followed_bands_v1','[{"artistId":"x"},{"artistId":"y"}]',
  'af_agenda_announced_v1','{"items":[{"name":"Banda","url":"https://example.org/a","editionId":"27","savedAt":100},{"name":"private","url":"https://example.org/b","editionId":"26"}]}')
- where alias='Ana';
-update af.privacidad set seleccion=jsonb_build_object('af_followed_bands_v1','[{"artistId":"x"}]') where alias='Eva';
+ where usuario_id=(select id from af.usuario where alias='Ana');
+update af.privacidad set seleccion=jsonb_build_object('af_followed_bands_v1','[{"artistId":"x"}]') where usuario_id=(select id from af.usuario where alias='Eva');
 set role authenticated;
 do $$
 declare
