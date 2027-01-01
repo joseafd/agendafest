@@ -6,11 +6,15 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
-### Calendario de quedadas y Ahora en portada · desarrollo
+### Calendario de quedadas y Ahora en portada · piloto v009
 
 Decisión 81. En Mis amigos y Mi agenda, exportación individual de citas propias o aceptadas a un archivo privado .ics con lugar, inicio y fin, sin nota ni identidades. Antelación de 5, 10, 15, 30 o 60 minutos o sin aviso. La copia importada es independiente y la retirada no borra el evento del móvil. En portada, durante la edición según el horario del recinto, mostrar actuaciones personales en curso y siguiente, coincidencias permitidas, citas y acceso a la edición. Sin datos horarios no se inventan pases.
 
-27 pruebas dirigidas de interfaz superadas. Pendientes la verificación de develop y la comprobación en iPhone físico y Android. [Revisión de la secuencia](HOJA_DE_RUTA.md#revisión-del-1-de-enero-de-2027). La beta nativa sigue abierta. El piloto previo usa v008. No se requieren cambios de base de datos.
+27 pruebas dirigidas superadas. [Verificación integral de 36026d3](https://github.com/joseafd/agendafest/actions/runs/53182349246) satisfactoria con PostgreSQL, 367 pruebas de interfaz superadas, dos omitidas y cero recursos pendientes en el control sin red. Publicado solo en agendafest-piloto, despliegue 12d1aefc, 237 archivos sin CNAME y sin cambios de base de datos.
+
+En https://piloto.agendafest.app/ una recarga normal pasó automáticamente de v008 a assets/v009/index-CL7EMN1_.js. Segunda recarga estable con sesión activa y tres actuaciones guardadas de Roadburn. Navegador en vertical y horizontal simulados, Horarios de Karmøygeddon sin desbordamiento de página y botones Ahora y guardar actuación de al menos 44 × 44 píxeles CSS. Portada en fechas activas y generación de citas cubiertas por pruebas automatizadas. Pendientes instalación, arranque sin red, reconexión, importación y aviso real en iPhone y Android.
+
+[Revisión de la secuencia](HOJA_DE_RUTA.md#revisión-del-1-de-enero-de-2027). El bloque social autorizado avanzó antes de cerrar las pruebas móviles de Mi agenda. Sigue pendiente la beta nativa. En la revisión del catálogo de 16 ediciones, ocho tenían horarios de actuaciones, solo Karmøygeddon entre las de 2027. Con el catálogo consultado y sin favoritos, 167 de 933 fichas de bandas carecen de vínculo al directorio. Hay 13 grupos de nombres coincidentes que requieren contraste de identidad antes de cualquier fusión. Retomar la validación móvil y cerrar la revisión de identidades y el ciclo completo de Studio antes de ampliar el catálogo.
 
 ### Piloto v008 · actualización, Mi agenda y Ahora verificados
 
