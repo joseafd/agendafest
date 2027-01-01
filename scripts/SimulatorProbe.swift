@@ -16,7 +16,7 @@ extension AgendaFestController {
                     let script = String(data: Data(base64Encoded: "__SMOKE__")!, encoding: .utf8)!
                     web.evaluateJavaScript(script, completionHandler: nil)
                     self.probe(true)
-                } else if state == "passed" || state.hasPrefix("failed-") {
+                } else if state == "saved" || state == "passed" || state.hasPrefix("failed-") {
                     let file = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Documents/smoke.txt")
                     try? state.write(to: file, atomically: true, encoding: .utf8)
                 } else {

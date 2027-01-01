@@ -18,7 +18,7 @@ public class MobileSmokeTest {
     @Test public void offlineAccountAndKeystore() throws Exception {
         try (ActivityScenario<MainActivity> app = ActivityScenario.launch(MainActivity.class);
              InputStream input = InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("mobile-smoke.js")) {
-            for (int i=0;i<90;i++) {
+            for (int i=0;i<180;i++) {
                 if ("true".equals(evaluate(app,"!!document.querySelector('#root button')"))) break;
                 Thread.sleep(500);
             }
@@ -28,10 +28,11 @@ public class MobileSmokeTest {
             assertEquals("offline","false",evaluate(app,"navigator.onLine"));
             assertEquals("application","true",evaluate(app,"!!document.querySelector('#root button')"));
             evaluate(app,new String(input.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
-            for (int i=0;i<90;i++) {
+            for (int i=0;i<180;i++) {
                 String result=evaluate(app,"window.afSmoke || null");
                 if (result!=null && !result.equals("null")) {
-                    assertEquals("\"passed\"",result);
+                    String expected=InstrumentationRegistry.getArguments().getString("expected");
+                    assertEquals("\""+expected+"\"",result);
                     return;
                 }
                 Thread.sleep(500);

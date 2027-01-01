@@ -74,7 +74,7 @@ jobs:
           # The system may still bring up a network after sys.boot_completed.
           # Wait for the default network to disappear before starting the app.
           sleep 12
-          for pass in 1 2; do
+          for pass in saved passed; do
             for attempt in {1..12}; do
               adb shell cmd connectivity airplane-mode enable
               adb shell svc wifi disable
@@ -88,6 +88,6 @@ jobs:
             adb shell ip route
 
             adb shell am force-stop com.agendafest.app.piloto
-            adb shell am instrument -w -e class com.agendafest.app.piloto.MobileSmokeTest com.agendafest.app.piloto.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/result"
+            adb shell am instrument -w -e expected "$pass" -e class com.agendafest.app.piloto.MobileSmokeTest com.agendafest.app.piloto.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/result"
             grep -F 'OK (1 test)' "$RUNNER_TEMP/result"
           done
