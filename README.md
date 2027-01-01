@@ -132,6 +132,18 @@ Cada cambio enviado a `main` activa `.github/workflows/deploy.yml`. El flujo ins
 
 No deben añadirse al repositorio `dist/`, `node_modules/`, archivos `.env`, copias de seguridad ni resultados fallidos de importación.
 
-## Estado móvil
+## Android de pruebas
 
-La capa de servicios y la configuración de Capacitor se conservan como base técnica. La generación y evolución de los proyectos nativos Android/iOS queda pospuesta hasta completar la estabilización funcional y visual de la aplicación web.
+`AgendaFest Pruebas` usa el identificador `com.agendafest.app.pruebas` y la firma de depuración de Android. Se instala por separado y no importa las preferencias del navegador. Esta primera compilación prueba el catálogo, favoritos y agenda en el dispositivo sin configurar las cuentas del piloto. No introduce credenciales, no publica en tiendas y no cambia la web. iOS permanece pendiente.
+
+En una copia limpia de develop, con Node 22 y las dependencias del archivo de bloqueo instaladas mediante `npm ci`, se puede generar el proyecto temporal con `npm run android:prepare`. Cada ejecución crea una carpeta local independiente `.af-android-*`. La consola muestra dónde abrir el proyecto con Android Studio. La compilación requiere JDK 21 y el SDK de Android 36 con Build Tools 36.0.0. Configura `ANDROID_HOME` para ese SDK.
+
+Para obtener la APK ejecuta `npm audit --omit=dev --audit-level=high` y, si pasa, `npm run android:apk`. La salida se guarda en `android-artifacts/AgendaFest-0.1.0-pruebas.apk` con su archivo SHA-256. El flujo independiente de GitHub Actions se ejecuta en develop cuando cambia el generador o su flujo. Comprueba el paquete, la actividad de arranque, la firma y la integridad. Sus archivos caducan a los siete días. Usar solo una ejecución que haya superado también la verificación integral del mismo commit.
+
+La clave de depuración puede cambiar entre ejecutores. Si una actualización instalable requiere desinstalar, se perderán las selecciones locales de esa instalación. Antes de probar una actualización, conservar las preferencias y acordar una firma estable para la beta.
+
+Prueba inicial en dispositivo físico
+
+1. Abrir la aplicación, consultar Karmøygeddon y marcar una banda favorita. Confirmar que no se incorpora automáticamente a la agenda.
+2. Añadir una actuación, revisar el solape de Sylosis y Fury, cerrar la aplicación y abrirla en modo avión. Comparar horarios y elecciones con la sesión anterior.
+3. Recuperar la conexión, comprobar que se mantiene la selección y revisar los avisos locales con permisos concedidos y denegados. Registrar modelo y versión del sistema.

@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Primera APK de pruebas · develop ffd12e5
+
+[Compilación Android](https://github.com/joseafd/agendafest/actions/runs/53190054457) y [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53190054481) correctas. 380 pruebas de interfaz superadas y dos omitidas. Capacitor Android 8.4.3 corregido, auditoría de producción sin vulnerabilidades detectadas. Descartar el paquete anterior de la ejecución 53189881447 por GHSA-rvm3-566m-v7fv. [APK válida en ZIP](https://github.com/joseafd/agendafest/actions/runs/53190054457/artifacts/18422545091) hasta el 8 de enero. SHA-256 de AgendaFest-0.1.0-pruebas.apk `abd498da5d6857b2afbd862b3748d2b8f682f84dbf99820c4f75ade5de1b3dff`.
+
+Aplicación independiente com.agendafest.app.pruebas, firma de depuración v2 y actividad principal verificadas, 236 archivos web cotejados. Sin cuentas de piloto configuradas. Siguiente paso, [instalación y prueba física Android](../README.md#android-de-pruebas). La firma es temporal. Quedan pendientes beta con cuentas, firma estable e iOS. Piloto v009 y producción sin cambios.
+
+El titular ha identificado la aparición de The Fall of Atlantis en Leyendas mediante el Facebook que ya constaba en Resurrection, el canal de YouTube y el [perfil Spotify](https://open.spotify.com/artist/3Twn0VZHaOZ2A5qZKzywb2). Se conserva la ficha af-6d822a273e6eb408ea8d y el identificador de actuación. Con las mismas 16 ediciones y 51 referencias de Roadburn se obtienen 918 fichas, 918 identidades, cero sin vincular y cero grupos de nombres coincidentes. Comprobados los favoritos simulados. Estos indicadores no acreditan la cobertura completa de fotos ni biografías.
+
 ### Segunda revisión · develop 7532e7d · piloto sin cambios
 
 [Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53187530802) satisfactoria, 380 pruebas de interfaz superadas y dos omitidas. [Evidencia y límites](REVISION_20270101.md). Se resolvieron 13 de 14 referencias. En las mismas 16 ediciones quedan 918 identidades y 919 fichas. Falta un segundo identificador para The Fall of Atlantis en Leyendas. Doro se mantiene el 13 de agosto según el cartel oficial, con discrepancia en la gira de la artista.
