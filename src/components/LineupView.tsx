@@ -2,7 +2,7 @@ import { MusicMatch } from './MusicFriends';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
-import type { Language } from '../utils/translations';
+import { t, type Language } from '../utils/translations';
 import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import { useScheduledArtistDirectory } from '../hooks/useScheduledArtistDirectory';
 import { BandFollowToggle } from './BandFollowButton';
@@ -83,7 +83,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
     <div ref={scrollContainerRef} className="app-container animate-fade-in lineup-view af-festival-agenda">
       <div className="lineup-sticky-shell">
         <header className="lineup-header">
-          <button onClick={onBackToHome} aria-label="Volver al inicio" className="lineup-back btn-interactive">
+          <button onClick={onBackToHome} aria-label={t(language,'goHome')} className="lineup-back btn-interactive">
             <ArrowLeft size={20} />
           </button>
           <div className="lineup-heading">

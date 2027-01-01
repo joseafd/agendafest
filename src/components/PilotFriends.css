@@ -18,3 +18,6 @@
 .af-social h2,.af-social h3,.af-social h4{margin:1rem 0 .45rem}
 .af-social-confirm,.af-shared-show{border-left:3px solid #158579;padding:.6rem .8rem;margin:.5rem 0;background:#15857910}
 .af-social small{display:inline-block;color:inherit;font-weight:bold}
+
+.af-friends .af-social label:has(input[type=time]),.af-friends .af-meet label:has(input:not([type=checkbox])){display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin:.75rem 0}
+.af-friends :is(.af-social,.af-meet) input:not([type=checkbox]){min-width:0;width:100%;margin:0;box-sizing:border-box;font-size:1rem}

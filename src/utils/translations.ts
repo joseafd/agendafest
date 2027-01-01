@@ -186,7 +186,7 @@ export const translations: Record<Language, TranslationDict> = {
     openFilters: "Abrir filtros y ordenar escenarios",
     shareFavs: "Compartir favoritos",
     helpTitle: "Guía de instalación y ayuda",
-    goHome: "Volver a la portada",
+    goHome: "Volver a la ficha del festival",
 
     searchBarPlaceholder: "Buscar banda...",
     searchGlobalLabel: "Buscar en todos los días",
@@ -320,7 +320,7 @@ export const translations: Record<Language, TranslationDict> = {
     openFilters: "Open filters and order stages",
     shareFavs: "Share favorites",
     helpTitle: "Installation guide & Help",
-    goHome: "Back to Home",
+    goHome: "Back to festival details",
 
     searchBarPlaceholder: "Search band...",
     searchGlobalLabel: "Search in all days",
@@ -454,7 +454,7 @@ export const translations: Record<Language, TranslationDict> = {
     openFilters: "Ouvrir les filtres et trier les scènes",
     shareFavs: "Partager les favoris",
     helpTitle: "Guide d'installation & Aide",
-    goHome: "Retour à l'accueil",
+    goHome: "Retour à la fiche du festival",
 
     searchBarPlaceholder: "Rechercher un groupe...",
     searchGlobalLabel: "Rechercher tous les jours",
