@@ -41,9 +41,7 @@
     await wait(150);
   };
   const nav=async name=>{
-    await click(new RegExp('^'+name+'
-})().catch(error=>{window.afSmoke='failed-'+String(error.message).slice(0,150);});
-,'i'));
+    await click(new RegExp('^'+name+'$','i'));
     await until(name,()=>document.querySelector('.af-pillar-nav [aria-current=page]')?.getAttribute('aria-label')===name);
   };
   await nav('Inicio');

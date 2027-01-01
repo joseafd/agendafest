@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node --check scripts/mobile-smoke.js
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - name: Validar estructura de Xcode y recursos sin firmar ni distribuir
@@ -42,6 +43,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: node --check scripts/mobile-smoke.js
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - name: Compilar exclusivamente para simulador
