@@ -136,3 +136,12 @@ it.each(devices)('%s descarta la lista de amigos recibida tras cerrar sesión',a
   await expect(pilot.accountRequest('af_social',{})).rejects.toThrow('401');
   expect(pilot.meetingKey()).toBeNull();
 });
+
+it('resuelve el adaptador de sesión con el proxy real de Capacitor sin invocar then',async()=>{
+  const {platform}=await import('../../src/services/platform');
+  const adapter=await platform.sessionVault();
+  expect(adapter).not.toHaveProperty('then');
+  expect(adapter.read).toBeTypeOf('function');
+  expect(adapter.write).toBeTypeOf('function');
+  expect(adapter.clear).toBeTypeOf('function');
+},2000);

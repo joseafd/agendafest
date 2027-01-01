@@ -220,7 +220,14 @@ let vault:Vault|undefined;
 export const platform = {
   sessionVault: async () => {
     const {registerPlugin}=await import('@capacitor/core');
-    return vault ??= registerPlugin<Vault>('AgendaFestVault');
+    // The Capacitor proxy also synthesizes a "then" method. Resolving a
+    // Promise with that proxy would block the initial session read forever.
+    const plugin=vault ??= registerPlugin<Vault>('AgendaFestVault');
+    return {
+      read:()=>plugin.read(),
+      write:(options:{value:string})=>plugin.write(options),
+      clear:()=>plugin.clear(),
+    };
   },
   copyText,
   share,
