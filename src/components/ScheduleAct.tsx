@@ -1,3 +1,4 @@
+import { MusicMatch } from './MusicFriends';
 import { CalendarCheck, CalendarPlus, TriangleAlert } from 'lucide-react';
 import type { Act } from '../data/festivalData';
 import type { Language } from '../utils/translations';
@@ -39,7 +40,7 @@ export function ScheduleAct({ act, language = 'es', favorite, conflict, conflict
         title={[act.band, time, act.stage, details].filter(Boolean).join(' · ')}>
         {children}
         <span className="af-show-copy">
-          <strong className="af-artist-name-text">{act.band}</strong>
+          <strong className="af-artist-name-text">{act.band}</strong><MusicMatch language={language} id={act.id}/>
           {time && <span className="af-show-time">{time}</span>}
           {stageColor && <span className="af-show-stage"><i style={{ background: stageColor }} />{act.stage}</span>}
           {day && <span>{day}</span>}

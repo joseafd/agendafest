@@ -1,3 +1,4 @@
+import { MusicMatch } from './MusicFriends';
 import { BandFollowButton } from './BandFollowButton';
 import { useContext, useState } from 'react';
 import { AgendaReviewContext } from './AgendaReconciler';
@@ -46,7 +47,7 @@ export function AgendaSelectionList({ items, language, showDayHeading = true, ap
       {current && !item.cancelled && !item.unavailable ? <button className="af-agenda-photo-open" type="button" aria-haspopup="dialog" aria-label={record?.fields.displayName ?? item.name} onClick={() => setDetail({ item, candidate, band: { name: current.name, source: { type: current.sourceType ?? 'artist', url: current.url }, profile: current.profile, programme: current.programme } })}>
         <LineupThumbnail name={item.name} officialUrl={item.url} profile={current.profile} src={source} width={thumbnail?.width} height={thumbnail?.height} reviewPhoto={candidate?.thumbnailUrl} />
       </button> : <LineupThumbnail name={item.name} officialUrl={item.url} profile={current?.profile} src={source} width={thumbnail?.width} height={thumbnail?.height} reviewPhoto={candidate?.thumbnailUrl} />}
-      <div><strong className="af-artist-name-text">{record?.fields.displayName ?? item.name}</strong><small className="af-agenda-stage">{item.stage ? formatProgrammeStage(item.stage) : labels.stage}</small>
+      <div><strong className="af-artist-name-text">{record?.fields.displayName ?? item.name}</strong><MusicMatch language={language} source={item} artist={record?.id}/><small className="af-agenda-stage">{item.stage ? formatProgrammeStage(item.stage) : labels.stage}</small>
         {item.cancelled ? <strong>{labels.cancelled}</strong> : item.link ? <><small className="af-agenda-time">{item.link.start}–{item.link.end} · {labels.previous}</small></> : <small className="af-agenda-time">{labels.time}</small>}
         {item.unavailable && !item.cancelled && <small>{labels.unavailable}</small>}
         <a href={item.cancelled ?? item.url} target="_blank" rel="noopener noreferrer">{labels.official}</a>

@@ -1,3 +1,4 @@
+import { MusicFriends } from './components/MusicFriends';
 import { pendingFriend } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -259,7 +260,7 @@ export default function App() {
               window.history.replaceState({ ...window.history.state, afRetryEdition: selectedEditionId }, '');
               window.location.reload();
             }}>
-            <Suspense fallback={<LoadingScreen language={language} />}>{page}</Suspense>
+            <Suspense fallback={<LoadingScreen language={language} />}><MusicFriends key={selectedEditionId} edition={selectedEditionId}>{page}</MusicFriends></Suspense>
           </EditionBoundary>
         </div>}
       </AppShell>

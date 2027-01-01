@@ -1,3 +1,4 @@
+import { MusicFriends, MusicMatch } from './MusicFriends';
 import { PilotFriends } from './PilotFriends';
 import { pilotEnabled } from '../services/pilotAccount';
 import { BandFollowButton } from './BandFollowButton';
@@ -144,7 +145,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     }
   }, [active, inDetail, selectedEdition]);
   if (!active) return null;
-  return <section className="af-personal-agenda" aria-labelledby="af-personal-agenda-title">
+  return <MusicFriends key={active?selectedEdition:""} edition={active?selectedEdition:null}><section className="af-personal-agenda" aria-labelledby="af-personal-agenda-title">
     {inDetail && <button type="button" className="af-text-button af-agenda-back" onClick={returnToAgenda}><ArrowLeft size={18} aria-hidden="true" />{view.back}</button>}
     <h1 ref={heading} tabIndex={-1} className="af-pillar-page-title" id="af-personal-agenda-title">{current ? agendaEditionName(current.edition) : unknown.length ? unknown[0].festival : text.agenda}</h1>
     <AgendaStorageNotice language={language} sessionOnly={editions.some(edition => storage.isSessionOnly('af_' + edition.config.edicionId + '_favorites'))} />
@@ -199,7 +200,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
             const record = directory?.findScheduled(act.band, act.bio?.spotifyUrl, editionId, act.id);
             return <li className="af-agenda-selection-row af-agenda-photo-card af-band-quick-card" key={act.id}>
             <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
-            <div><strong className="af-artist-name-text">{act.band}</strong><small className="af-agenda-stage">{act.stage}</small><small className="af-agenda-time">{act.start}-{act.end}</small>
+            <div><strong className="af-artist-name-text">{act.band}</strong><MusicMatch language={language} id={act.id} artist={record?.id}/><small className="af-agenda-stage">{act.stage}</small><small className="af-agenda-time">{act.start}-{act.end}</small>
               <small>{labels.venueTime} · {current!.edition.config.timezone}</small>
               {current!.editionSelections.some(item => item.link?.actId === act.id && item.link.changed) && <small>{labels.changed}</small>}
               {current!.editionSelections.filter(item => item.link?.actId === act.id).slice(0, 1).map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{labels.official}</a>)}
@@ -213,7 +214,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
       {current && current.unresolved.length > 0 && <div className="af-personal-agenda-unresolved"><p>{current.unresolved.length} {text.unresolved}</p><ul className="af-agenda-selection-list">{current.unresolved.map(id => <li key={id} className="af-agenda-selection-row"><div><strong>{labels.unknown}</strong><small>{id}</small></div>{removeButton(current.edition.config.edicionId, id, id)}</li>)}</ul></div>}
       {current && <button className="af-agenda-detail-open af-agenda-edition-open" type="button" onClick={() => onOpen(current.edition.config.edicionId)}><span>{view.open}</span><ChevronRight size={20} aria-hidden="true"/></button>}
     </>}
-  </section>;
+  </section></MusicFriends>;
 }
 export function PersonalFriends({ language, editions }: { language: Language; editions?: FestivalEdition[] }) {
   const text = copy[language];

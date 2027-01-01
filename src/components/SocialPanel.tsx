@@ -1,3 +1,4 @@
+import { FestivalNow } from './FestivalNow';
 import { useEffect, useRef, useState } from 'react';
 import { accountRequest, friendsRequest } from '../services/pilotAccount';
 import { comparePlan, type SocialData, type SharedPlan } from '../services/sharedPlan';
@@ -112,6 +113,7 @@ export function SocialPanel({editions,language,refresh}:{editions:FestivalEditio
           <option value="ninguno">{t.none}</option><option value="voy">{t.voy}</option><option value="interesa">{t.interesa}</option>
         </select>
       </label>
+      <FestivalNow key={ed} edition={edition} data={display} language={language}/>
       <h2>{t.friends} · {display.friends.length}</h2>
       {!display.friends.length&&<p>{t.noFriends}</p>}
       {display.friends.map(f=>{

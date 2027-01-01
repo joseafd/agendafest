@@ -1,3 +1,4 @@
+import { MusicMatch } from './MusicFriends';
 import { useId, useMemo, useState } from 'react';
 import { isArtistPlaceholder } from '../data/artistIdentity.mjs';
 import { ArrowRight, ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
@@ -71,6 +72,7 @@ export function AnnouncedBandDetail({ band, festival, editionId, language, onClo
       artworkAction={editionId && directory && <BandFollowButton compact reference={{ kind: 'announced', editionId, name, url }}
         directory={directory} artistId={artist?.id} language={language} />}>
       {candidate && <SpotifyReviewLink candidate={candidate} language={language} />}
+      {editionId&&<MusicMatch language={language} source={{editionId,name,url}} artist={artist?.id}/>}
       <BandProfile profile={profile} language={language} beforeBiography={<p className="af-band-detail-note af-band-performance">{band.programme
         ? <>{formatProgrammeDay(band.programme.date, language)}{band.programme.stage && <><br />{formatProgrammeStage(band.programme.stage)}</>}<br />{labels.timePending}</>
         : labels.schedule}</p>} />
@@ -177,7 +179,7 @@ export function AnnouncedBandList({ artists, festival, editionId, language, stat
           return <li key={JSON.stringify([artist.name, artist.source.url])} className={grid ? 'af-catalog-artist-with-photo af-band-quick-card' : 'af-band-quick-row'} data-card-actions={grid && !!editionId || undefined}>
             <button type="button" aria-haspopup="dialog" aria-description={pending || undefined} onClick={() => setSelected(artist)}>
               {current.layout === 'grid' && <LineupThumbnail name={artist.name} officialUrl={artist.source.url} profile={artist.profile} src={src} width={photo?.width} height={photo?.height} reviewPhoto={candidate?.thumbnailUrl} />}
-              <span className="af-catalog-artist-name"><span><span className="af-catalog-artist-title">{name}</span>
+              <span className="af-catalog-artist-name"><span><span className="af-catalog-artist-title">{name}</span><MusicMatch language={language} source={{editionId:editionId??"",name:artist.name,url:artist.source.url}} artist={record?.id}/>
                 {!programmeView && (day || grid) && <small className="af-catalog-artist-area" data-pending={!day || undefined} aria-hidden={!day || undefined}>{day ?? agendaLabels[language].day}</small>}
                 {(stage || grid) && <small className="af-catalog-artist-area" data-pending={!stage || undefined} aria-hidden={!stage || undefined}>{stage ?? agendaLabels[language].stage}</small>}
                 {artist.area === 'wackinger-village' && <small className="af-catalog-artist-area">{village}</small>}</span>{current.layout === 'list' && <ArrowRight size={16} aria-hidden="true" />}</span>

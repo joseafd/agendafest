@@ -1,3 +1,4 @@
+import { MusicMatch } from './MusicFriends';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CalendarCheck, CalendarPlus } from 'lucide-react';
 import type { Act, FestivalDay, StageConfig } from '../data/festivalData';
@@ -146,7 +147,7 @@ export const LineupView: React.FC<LineupViewProps> = ({
               >
                 <span className="af-artist-card-media"><ScheduledArtistArtwork act={act} record={record} /></span>
                 <span className="lineup-card-copy">
-                  <strong>{visibleName}</strong>
+                  <strong>{visibleName}</strong><MusicMatch language={language} id={act.id} artist={record?.id}/>
                   <span>{new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(selectedDay.id + 'T00:00:00Z'))}</span>
                   <span className="lineup-card-stage">{act.stage}</span>
                   <span>{act.start} · {act.end}</span>
