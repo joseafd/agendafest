@@ -138,5 +138,16 @@ test('Del alta por URL a la revisión manual tras un 503, con corrección y baja
   assert.equal(final.result.lineup[0].startTime,'20:15');
   assert.equal(final.result.lineup[0].announcedAt,alpha.announcedAt);
   assert.equal(readSnapshot(file).revision,directory.revision);
+  review.localDraft = store.list()[0];
+  await assert.rejects(importLocal(review, choices, file, root), /Beta.*baja ya se guardó/);
+  assert.equal(store.current(saved.draft).lineup.length, 1);
+  assert.equal(readSnapshot(file).revision,directory.revision);
+  const beta = opened.result.lineup.find(row => row.artistName === 'Beta');
+  const restored = await request('import/advance', {importId:final.id,edition:final.result.edition,
+    lineup:[...final.result.lineup,beta]});
+  review.localDraft = store.list()[0];
+  const again = await importLocal(review, choices, file, root);
+  assert.equal(again.count,2);
+  assert.equal(again.revision,restored.draft.revision);
   assert.throws(() => store.current(first), /otra revisión/);
 });

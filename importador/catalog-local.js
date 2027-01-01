@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const {randomUUID} = require('node:crypto');
 const {readSnapshot,replaceDirectory} = require('./artist-directory-storage');
 const {saveArtist} = require('./artist-directory');
-const {createStore} = require('./progressive');
+const {createStore,matchesWithdrawal} = require('./progressive');
 
 const key = row => JSON.stringify([row.name,row.url]);
 const index = rows => new Map((rows || []).map(row=>[key(row),row]));
@@ -99,6 +99,8 @@ async function importLocal(preview, choices, file, root) {
     let added=0, updated=0;
     for(const row of lineup){
       const possible=combined.filter(a=>a.artistId===row.artistId || a.artistName===row.artistName);
+      if(!possible.length && previous?.withdrawn?.some(prior=>matchesWithdrawal(row,prior)))
+        throw Error(row.artistName+' · Esta baja ya se guardó. Revisa la reincorporación en Alta semiautomática.');
       if(!possible.length){ combined.push(row); added++; continue; }
       const [old]=possible;
       if(possible.length!==1 || !old.appearanceKey || used.has(old.appearanceKey) ||

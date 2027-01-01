@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Mis bandas, validación de Studio y preparación nativa · develop
+
+[Revisión y pruebas del 1 de enero](REVISION_20270101.md). Con las mismas 16 ediciones, 914 identidades, 928 fichas, 14 sin vínculo y 10 grupos pendientes de contraste. Simulados los 167 favoritos anteriores sin perder apariciones. Revisar la discrepancia del día de Doro en Leyendas antes de tocar la agenda. [Verificación de las identidades](https://github.com/joseafd/agendafest/actions/runs/53185683672) superada.
+
+Studio conserva las bajas manuales de bandas en el borrador y exige revisión si una carga posterior intenta restaurarlas. Prueba dirigida superada con 503, reapertura, cambio horario, retirada, cartel anterior y readmisión expresa. Karmøygeddon mantiene 41 actuaciones tras repetir la carga. Comprobar la verificación integral del commit que incluye esta corrección en [Actions](https://github.com/joseafd/agendafest/actions/workflows/verify.yml?query=branch%3Adevelop). Pendiente la comprobación visual desde la URL en vivo hasta el resumen final.
+
+Android temporal sincronizado, 236 archivos idénticos. Faltan compilación, iOS y dispositivos reales. Resolver acceso de cuentas e invitaciones en el contenedor antes de la beta. El piloto sigue en v009, sin estos cambios de develop. No se modificaron producción, monitores ni ramas de estado.
+
 ### Calendario de quedadas y Ahora en portada · piloto v009
 
 Decisión 81. En Mis amigos y Mi agenda, exportación individual de citas propias o aceptadas a un archivo privado .ics con lugar, inicio y fin, sin nota ni identidades. Antelación de 5, 10, 15, 30 o 60 minutos o sin aviso. La copia importada es independiente y la retirada no borra el evento del móvil. En portada, durante la edición según el horario del recinto, mostrar actuaciones personales en curso y siguiente, coincidencias permitidas, citas y acceso a la edición. Sin datos horarios no se inventan pases.

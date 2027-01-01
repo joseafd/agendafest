@@ -50,6 +50,12 @@ function progress(edition, lineup, limit = 500) {
   return { edition:e, lineup:rows, pending };
 }
 
+// Names can flag a possible return for review, never establish artist identity.
+function matchesWithdrawal(row, prior) {
+  return Boolean(row.artistId && row.artistId === prior.artistId) ||
+    row.artistName.normalize('NFKC').trim().toLowerCase() === prior.artistName.normalize('NFKC').trim().toLowerCase();
+}
+
 // Each saved revision is independent of temporary uploads. A previous version
 // remains recoverable even if a later extraction or Excel operation fails.
 function createStore(root = path.join(__dirname, 'drafts')) {
@@ -98,7 +104,18 @@ function createStore(root = path.join(__dirname, 'drafts')) {
       row.appearanceKey = earlier?.appearanceKey || crypto.randomUUID();
       row.announcedAt = earlier?.announcedAt || (tx.catalog && row.sourceUrl) || tx.url;
     }
-    const saved = { id, revision, ...data, resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
+    // A confirmed manual removal must survive later imports of an older poster.
+    // Keep only identifiers within this draft. A manual reinstatement clears the guard.
+    const withdrawn = [...(old?.withdrawn || [])];
+    if (old && !tx.catalog) {
+      for (const prior of old.lineup) {
+        if (!data.lineup.some(row => matchesWithdrawal(row, prior)) &&
+            !withdrawn.some(row => matchesWithdrawal(row, prior)))
+          withdrawn.push({artistName:prior.artistName, artistId:prior.artistId});
+      }
+    }
+    const remaining = withdrawn.filter(prior => !data.lineup.some(row => matchesWithdrawal(row, prior)));
+    const saved = { id, revision, ...data, ...(remaining.length && {withdrawn:remaining}), resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
       sources:[...new Set([...(old?.sources || []),tx.url])] };
     const tmp = file(id) + '.' + crypto.randomUUID();
     const stored = saved.lineup.map(row => row.genre
@@ -122,4 +139,4 @@ function createStore(root = path.join(__dirname, 'drafts')) {
   }
   return { list, current, save, restore };
 }
-module.exports = { createStore, progress };
+module.exports = { createStore, progress, matchesWithdrawal };
