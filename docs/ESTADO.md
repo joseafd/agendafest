@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Piloto v008 · actualización, Mi agenda y Ahora verificados
+
+Publicado solo en agendafest-piloto, despliegue 99bae14e con assets/v008 y 238 archivos, sin CNAME. [Verificación integral de 624152b](https://github.com/joseafd/agendafest/actions/runs/53170866692) correcta. PostgreSQL, 361 pruebas de interfaz superadas y dos omitidas, siete recursos iniciales disponibles sin red y ninguno pendiente. El simulador de Pages ya sirve tipos MIME realistas y coteja la integridad de JS y CSS con los archivos del build.
+
+En https://piloto.agendafest.app/ una recarga normal empezó con v007 y pasó automáticamente a v008 sin parámetros ni limpieza manual. Segunda recarga directa en v008 con sesión activa. La prueba local de navegador quedó bloqueada por la conexión a localhost. El cambio entre versiones sí se comprobó en el dominio. Pendiente comprobar en Safari y PWA de iPhone con pérdida real de cobertura. No se ha demostrado una causa única para la pantalla vacía de v006.
+
+Dos cuentas en Karmøygeddon con agendas privadas a 440 px. Quedada del 29 de abril 22:00–22:30 y Sylosis 22:05–23:10. Solape de 25 min en Mi agenda y Ahora, desaparece al quitar el concierto. Edición con solo una cita visible. Invitación sin aceptar fuera de Mi agenda, visible en ambas vistas al responder Voy. La organizadora ve el alias confirmado, el invitado su respuesta. Retirada verificada en ambas cuentas. Amistad temporal eliminada, principal con tres actuaciones de Roadburn y secundaria con una de Z! Live. Continúa 005, sin cambios en main ni monitores.
+
 ### Arranque, Mi agenda y Ahora en develop
 
 El piloto sigue en 5a0e1fac con v007 y 005. No repetir migración. En develop el instalador valida tipo e integridad de los módulos antes de activar la caché. El arranque incluye aviso y un solo reintento automático por red si la entrada HTTPS no lleva parámetros ni fragmento. Se evita recargar al tomar el control por primera vez. Fallos reproducidos en pruebas, sin atribuirles todavía la incidencia de v006.
