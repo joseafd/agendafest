@@ -98,3 +98,47 @@ end$$;
 reset role;
 do $$begin assert not exists(select from permiso_agenda); end$$;
 select count(*) as tablas_con_rlS from pg_class where relnamespace='af'::regnamespace and relkind='r' and relrowsecurity;
+
+create role anon nologin;
+create role service_role nologin;
+\ir 003_amistad.sql
+set role authenticated;
+do $$
+declare
+  a constant text:='00000000-0000-0000-0000-0000000000a1';
+  b constant text:='00000000-0000-0000-0000-0000000000b1';
+  c constant text:='00000000-0000-0000-0000-0000000000c1';
+  invite jsonb;
+  token text;
+begin
+  assert not has_function_privilege('anon','public.af_amigos(text,text)','execute');
+  perform set_config('trial.subject',a,true);
+  invite:=public.af_amigos('crear');
+  token:=invite->>'token';
+  assert length(token)=64 and public.af_amigos()->>'token' is null;
+  assert public.af_amigos('ver',token)->>'unavailable'='true';
+  perform set_config('trial.subject',b,true);
+  assert public.af_amigos('aceptar',token)->>'unavailable'='true';
+  perform set_config('trial.subject',c,true);
+  perform public.af_amigos('revocar',invite->>'created');
+  assert public.af_amigos('ver',token)->>'preview'='Ana';
+  assert public.af_amigos()->'friends'='[]'::jsonb;
+  perform public.af_amigos('rechazar',token);
+  assert public.af_amigos('aceptar',token)->>'unavailable'='true';
+  invite:=public.af_amigos('crear');
+  perform public.af_amigos('revocar',invite->>'created');
+  perform set_config('trial.subject',a,true);
+  assert public.af_amigos('aceptar',invite->>'token')->>'unavailable'='true';
+  token:=public.af_amigos('crear')->>'token';
+  perform set_config('trial.subject',c,true);
+  assert public.af_amigos('aceptar',token)#>>'{friends,0,alias}'='Ana';
+  assert public.af_amigos('aceptar',token)->>'unavailable'='true';
+  assert not af.lee_agenda(a::uuid,'27');
+  insert into permiso_agenda values(c::uuid,a::uuid,'27');
+  perform set_config('trial.subject',a,true);
+  assert af.lee_agenda(c::uuid,'27');
+  assert public.af_amigos('eliminar',c)->'friends'='[]'::jsonb;
+  assert not af.lee_agenda(c::uuid,'27');
+  assert not exists(select from permiso_agenda);
+end $$;
+reset role;

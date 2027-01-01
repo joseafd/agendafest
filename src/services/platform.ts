@@ -226,6 +226,11 @@ export const platform = {
 
 export type PlatformService = typeof platform;
 
-export function restartPilot() {
+export function restartPilot(invitation='') {
+  if (/^[a-f0-9]{64}$/.test(invitation)) {
+    window.history.replaceState(null,'','/#amigo='+invitation);
+    window.location.reload();
+    return;
+  }
   window.location.replace('/');
 }

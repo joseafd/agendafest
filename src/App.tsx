@@ -1,3 +1,4 @@
+import { pendingFriend } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { initialTimetable, cacheTimetable, applyTimetable } from './services/officialTimetable';
@@ -79,6 +80,7 @@ export default function App() {
   // A normal launch or reload always starts on the global Home.
   // Explicit shared links can still select their target edition below.
   const [route, setRoute] = useState<{ section: Pillar; editionId: string | null }>(() => {
+    if (pendingFriend()) return {section:'friends',editionId:null};
     const retry = window.history.state?.afRetryEdition;
     return { section: 'home', editionId: typeof retry === 'string' ? retry : null };
   });

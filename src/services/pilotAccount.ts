@@ -182,6 +182,10 @@ export function linkError(reason:string) {
 }
 export async function startAccount() {
   const url=new URL(location.href);
+  if (pilotEnabled && /^#amigo=[a-f0-9]{64}$/.test(url.hash)) {
+    invitation=url.hash.slice(7);
+    history.replaceState(null,'',root);
+  }
   let failed=false;
   let reason=url.searchParams.get('error_code') || new URLSearchParams(url.hash.slice(1)).get('error_code') || '';
   if (url.searchParams.has('code') || url.searchParams.has('error') || /access_token=|error_description=/.test(url.hash)) {
@@ -210,4 +214,24 @@ export async function startAccount() {
   }
   if (failed && !session) report(linkError(reason));
   return failed;
+}
+
+let invitation='';
+export const pendingFriend=()=>invitation;
+export function clearFriend() { invitation=''; }
+export const friendUrl=(token:string)=>root+'#amigo='+token;
+export type FriendAction='lista'|'crear'|'ver'|'revocar'|'aceptar'|'rechazar'|'eliminar';
+export type FriendsData={
+  self:string; preview:string|null; created:string|null; token:string|null;
+  friends:{id:string;alias:string}[];
+  pending:{id:string;expires:string}[];
+};
+export async function friendsRequest(accion:FriendAction,dato?:string):Promise<FriendsData|null> {
+  if (!pilotEnabled || !session) throw Error('401');
+  const owner=session.user.id;
+  if (navigator.locks) await navigator.locks.request('af-refresh',refreshSession);
+  else await refreshSession();
+  const result=await request('/rest/v1/rpc/af_amigos',{accion,dato},session.access_token);
+  if (session?.user.id!==owner || storage.getJson<Session|null>(sessionKey,null)?.user.id!==owner) throw Error('401');
+  return result.unavailable?null:result;
 }

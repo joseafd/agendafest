@@ -4,7 +4,11 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (31 de diciembre de 2026)
+## Resumen vigente para reanudar (1 de enero de 2027)
+
+### Mis amigos · Invitaciones en develop · 1 de enero de 2027
+
+A2.1 preparado para el origen del piloto. Enlace o QR local, vista previa del alias, aceptación o rechazo, revocación y eliminación de amistad. Pruebas incluidas en la verificación de develop. Sin despliegue. Antes de probar en el piloto hay que autorizar y aplicar únicamente database/003_amistad.sql sobre 001 y 002 y desplegar el cliente del piloto. Nunca ejecutar trial.sql en Supabase. Pendientes prueba real con dos cuentas, escaneo móvil, gestión de visibilidad y proyección de selecciones por edición. Ver [privacidad y pruebas](MIS_AMIGOS.md#19-invitaciones-del-piloto). Mantener intacta la copia local antigua.
 
 ### Alta y separación de cuentas en el piloto · 31 de diciembre de 2026
 

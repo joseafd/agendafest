@@ -1,0 +1,9 @@
+.af-friends .af-pillar-panel{display:block;max-width:38rem;margin:auto;overflow-wrap:anywhere}
+.af-friends fieldset{border:0;min-width:0;margin:0;padding:0}
+.af-friends article{padding:1rem 0;border-top:1px solid #87999c66;margin-top:.75rem}
+.af-friends button,.af-friends input{border-radius:1rem;min-height:44px;padding:.65rem 1rem;margin:.25rem;font:inherit;max-width:100%}
+.af-friends button{background:#076560;color:white;font-weight:650;cursor:pointer;border:1px solid transparent}
+.af-friends .secondary{background:transparent;color:inherit;border-color:currentColor}
+.af-friends button:disabled{opacity:.6}
+.af-friends input{width:95%;color:#103439;background:white;border:1px solid #87999c}
+.af-friends svg{display:block;margin:auto;max-width:100%}

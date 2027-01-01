@@ -1,3 +1,5 @@
+import { PilotFriends } from './PilotFriends';
+import { pilotEnabled } from '../services/pilotAccount';
 import { BandFollowButton } from './BandFollowButton';
 import { CalendarReminders } from './CalendarReminders';
 import { platform } from '../services/platform';
@@ -215,5 +217,6 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
 }
 export function PersonalFriends({ language }: { language: Language }) {
   const text = copy[language];
+  if (pilotEnabled) return <PilotFriends language={language} />;
   return <section aria-labelledby="af-personal-friends-title"><h1 className="af-pillar-page-title" id="af-personal-friends-title">{text.friends}</h1><div className="af-pillar-panel"><Users size={30} aria-hidden="true" /><h2>{text.community}</h2><p>{text.social}</p><p>{text.unavailable}</p></div></section>;
 }

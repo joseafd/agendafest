@@ -1,6 +1,6 @@
 import { restartPilot } from '../services/platform';
 import { useEffect, useRef, useState } from 'react';
-import { codeEmails, accessError, verifyEmailCode, login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
+import { pendingFriend, codeEmails, accessError, verifyEmailCode, login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
 
 export function PilotAccount({onClose}:{onClose:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
@@ -40,7 +40,7 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
       try {
         if(codeStep){
           await verifyEmailCode(email,String(form.get('code')));
-          restartPilot();
+          restartPilot(pendingFriend());
           return;
         }
         await login(email,create);

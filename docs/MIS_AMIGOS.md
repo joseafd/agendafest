@@ -407,3 +407,13 @@ La maqueta queda como referencia de interacción. No importar su HTML, sus conta
 - Ante errores de permisos, ocultar los datos afectados y detener la ampliación. Ante pérdida de selecciones, detener la migración y ofrecer restauración comprobada. Si falla el correo, conservar el acceso local y comunicar el estado de la sesión.
 - Criterios de parada de la beta: cualquier acceso indebido, pérdida de datos o duplicación de una quedada. Registrar latencia, tasa de errores y tiempo de vaciado de la cola sin guardar nombres, enlaces ni itinerarios.
 - [Arquitectura, hipótesis económicas y prueba de carga](CUENTAS_Y_SINCRONIZACION.md). El proveedor y los servicios externos quedan pendientes de decisión.
+
+## 19. Invitaciones del piloto
+
+A2.1 se limita a la amistad. El enlace contiene un secreto de un solo uso en el fragmento. Se retira de la barra al arrancar y se conserva en memoria para el acceso por código. Quien tenga el enlace puede aceptarlo o rechazarlo con una cuenta activa. Enviarlo individualmente. El QR se genera en el dispositivo. El servidor conserva el resumen del secreto, admite hasta diez invitaciones pendientes por emisor y las caduca a las 48 horas. Al salir de la vista no se puede recuperar el enlace emitido. Revocar por referencia y crear otro si hace falta. Actualizar para consultar la lista tras una aceptación.
+
+### Privacidad durante la transición
+
+La decisión 33 prevé asistencia indicada y bandas en común al aceptar amistad. La migración 002 crea perfiles con ambas preferencias desactivadas. A2.1 conserva esas preferencias y no importa favoritos a las tablas sociales. El único dato de perfil visible en la interfaz es el alias. Antes de activar la visibilidad social, distinguir una preferencia elegida de los valores iniciales del piloto, informar al usuario y permitirle revisarlos. Nunca inferir asistencia a partir de favoritos. No devolver la selección privada de la cuenta a otras personas.
+
+La agenda continúa oculta hasta conceder permiso por persona y edición. Compartir en una dirección no habilita la contraria. La eliminación de la amistad retira ambos permisos. En A2.2 y A2.3 comprobar con A y B como amigos y C sin permiso, dos ediciones del mismo festival, revocación durante la sesión y reconexión antes de mostrar copias antiguas. No habilitar almacenamiento social sin conexión en A2.1.
