@@ -6,7 +6,13 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
-### Mis bandas, validación de Studio y preparación nativa · develop
+### Segunda revisión · develop 7532e7d · piloto sin cambios
+
+[Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53187530802) satisfactoria, 380 pruebas de interfaz superadas y dos omitidas. [Evidencia y límites](REVISION_20270101.md). Se resolvieron 13 de 14 referencias. En las mismas 16 ediciones quedan 918 identidades y 919 fichas. Falta un segundo identificador para The Fall of Atlantis en Leyendas. Doro se mantiene el 13 de agosto según el cartel oficial, con discrepancia en la gira de la artista.
+
+Studio completó dos ciclos de formulario y API sobre contenido oficial recuperado por separado. Sin duplicados en los 41 pases de Karmøygeddon. Sigue pendiente la descarga directa por el fallo de resolución de dominio. El contenedor nativo admite acceso por código bajo configuración explícita, conserva el plan sin red y reintenta al reconectar. Pendientes compilaciones instalables, protección de la sesión, invitaciones del sistema y pruebas físicas. El piloto sigue en v009 y no incluye estas novedades.
+
+### Primera revisión de Mis bandas, Studio y preparación nativa · histórico
 
 [Revisión y pruebas del 1 de enero](REVISION_20270101.md). Con las mismas 16 ediciones, 914 identidades, 928 fichas, 14 sin vínculo y 10 grupos pendientes de contraste. Simulados los 167 favoritos anteriores sin perder apariciones. Revisar la discrepancia del día de Doro en Leyendas antes de tocar la agenda. [Verificación de las identidades](https://github.com/joseafd/agendafest/actions/runs/53185683672) superada.
 
