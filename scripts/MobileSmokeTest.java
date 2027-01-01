@@ -22,7 +22,11 @@ public class MobileSmokeTest {
                 if ("true".equals(evaluate(app,"!!document.querySelector('#root button')"))) break;
                 Thread.sleep(500);
             }
-            assertEquals("true",evaluate(app,"location.origin==='https://localhost' && !navigator.onLine && !!document.querySelector('#root button')"));
+            app.onActivity(activity -> assertNull("Android still has a network",
+                activity.getSystemService(android.net.ConnectivityManager.class).getActiveNetwork()));
+            assertEquals("origin","\"https://localhost\"",evaluate(app,"location.origin"));
+            assertEquals("offline","false",evaluate(app,"navigator.onLine"));
+            assertEquals("application","true",evaluate(app,"!!document.querySelector('#root button')"));
             evaluate(app,new String(input.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8));
             for (int i=0;i<90;i++) {
                 String result=evaluate(app,"window.afSmoke || null");

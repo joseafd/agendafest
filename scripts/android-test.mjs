@@ -47,9 +47,33 @@ await patch(join(java,'MainActivity.java'),'extends BridgeActivity {}',`extends 
     @Override public void onCreate(android.os.Bundle state) {
         registerPlugin(AgendaFestVault.class);
         super.onCreate(state);
+        network = getSystemService(android.net.ConnectivityManager.class);
+        network.registerDefaultNetworkCallback(changes);
+        updateNetwork();
+    }
+
+    private android.net.ConnectivityManager network;
+    private final android.net.ConnectivityManager.NetworkCallback changes =
+        new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onAvailable(android.net.Network n) { runOnUiThread(MainActivity.this::updateNetwork); }
+            @Override public void onLost(android.net.Network n) { runOnUiThread(MainActivity.this::updateNetwork); }
+        };
+
+    private void updateNetwork() {
+        if (network != null && getBridge() != null) {
+            getBridge().getWebView().setNetworkAvailable(network.getActiveNetwork() != null);
+        }
+    }
+
+    @Override public void onDestroy() {
+        if (network != null) network.unregisterNetworkCallback(changes);
+        network = null;
+        super.onDestroy();
     }
 }`);
 const manifest = join(main,'AndroidManifest.xml');
+await patch(manifest,'<uses-permission android:name="android.permission.INTERNET" />',
+  '<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />');
 await patch(manifest,'android:allowBackup="true"','android:allowBackup="false" android:usesCleartextTraffic="false"');
 await patch(manifest,'@mipmap/ic_launcher"','@drawable/agendafest"');
 await patch(manifest,'@mipmap/ic_launcher_round"','@drawable/agendafest"');
@@ -57,8 +81,8 @@ await copyFile(join(www,'favicon.png'),join(main,'res/drawable/agendafest.png'))
 await patch(join(main,'res/values/styles.xml'),'<item name="android:background">@drawable/splash</item>',
   '<item name="windowSplashScreenBackground">#075e64</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/agendafest</item>');
 const gradle = join(android,'app/build.gradle');
-await patch(gradle,'versionCode 1','versionCode 2');
-await patch(gradle,'versionName "1.0"','versionName "0.2.0-piloto"');
+await patch(gradle,'versionCode 1','versionCode 3');
+await patch(gradle,'versionName "1.0"','versionName "0.2.1-piloto"');
 assert.ok((await readFile(gradle,'utf8')).includes('applicationId "' + appId + '"'));
 const assets = join(main,'assets');
 const config = JSON.parse(await readFile(join(assets,'capacitor.config.json'),'utf8'));
@@ -84,7 +108,7 @@ if (!process.argv.includes('--prepare')) {
   else run('sh',['gradlew','--no-daemon',':app:assembleDebug'],android);
   const apk = await readFile(join(android,'app/build/outputs/apk/debug/app-debug.apk'));
   const output = join(root,'android-artifacts');
-  const name = 'AgendaFest-0.2.0-piloto.apk';
+  const name = 'AgendaFest-0.2.1-piloto.apk';
   await mkdir(output,{recursive:true});
   await writeFile(join(output,name),apk);
   await writeFile(join(output,name+'.sha256'),createHash('sha256').update(apk).digest('hex')+'  '+name+'\n');
