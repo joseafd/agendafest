@@ -1,3 +1,5 @@
+import type { FestivalEdition } from '../data/festivalData';
+import { SocialPanel } from './SocialPanel';
 import { useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { clearFriend, friendUrl, friendsRequest, pendingFriend, state, type FriendAction, type FriendsData } from '../services/pilotAccount';
@@ -7,12 +9,12 @@ import { pillarCopy } from './AppShell';
 import './PilotFriends.css';
 
 const labels={
-  es:{login:'Acceder a mi cuenta',invite:'Crear invitación',accept:'Aceptar',reject:'Rechazar',remove:'Eliminar amistad',cancel:'Cancelar',revoke:'Revocar',share:'Compartir enlace',copied:'Enlace copiado',pending:'Invitaciones pendientes',refresh:'Actualizar',empty:'Todavía no tienes amigos en AgendaFest.',privacy:'Solo se muestra tu alias. Tu agenda sigue siendo privada.',warning:'Envía el enlace solo a la persona elegida. Es de un solo uso y caduca en 48 horas.',error:'No se pudo completar la operación. Comprueba tu conexión y actualiza la lista.',invalid:'Esta invitación ya no está disponible para esta cuenta.',from:'Invitación de',until:'Caduca',confirm:'También se retirarán los permisos de agenda de ambos.',you:'Tu alias',back:'Volver a Mis amigos'},
-  en:{login:'Sign in',invite:'Create invitation',accept:'Accept',reject:'Decline',remove:'Remove friend',cancel:'Cancel',revoke:'Revoke',share:'Share link',copied:'Link copied',pending:'Pending invitations',refresh:'Refresh',empty:'No friends on AgendaFest yet.',privacy:'Only your alias is shown. Your schedule stays private.',warning:'Send the link only to the intended person. It works once and expires in 48 hours.',error:'Could not complete the request. Check your connection and refresh.',invalid:'This invitation is unavailable for this account.',from:'Invitation from',until:'Expires',confirm:'Both schedule permissions will also be removed.',you:'Your alias',back:'Back to friends'},
-  fr:{login:'Se connecter',invite:'Créer une invitation',accept:'Accepter',reject:'Refuser',remove:'Retirer cet ami',cancel:'Annuler',revoke:'Révoquer',share:'Partager le lien',copied:'Lien copié',pending:'Invitations en attente',refresh:'Actualiser',empty:'Pas encore d’amis sur AgendaFest.',privacy:'Seul votre alias est visible. Votre agenda reste privé.',warning:'Envoyez le lien uniquement à la personne choisie. Il est à usage unique et expire dans 48 heures.',error:'Échec de la demande. Vérifiez la connexion et actualisez.',invalid:'Cette invitation est indisponible pour ce compte.',from:'Invitation de',until:'Expire le',confirm:'Les autorisations des deux agendas seront aussi retirées.',you:'Votre alias',back:'Retour aux amis'}
+  es:{login:'Acceder a mi cuenta',invite:'Crear invitación',accept:'Aceptar',reject:'Rechazar',remove:'Eliminar amistad',cancel:'Cancelar',revoke:'Revocar',share:'Compartir enlace',copied:'Enlace copiado',pending:'Invitaciones pendientes',refresh:'Actualizar',empty:'Todavía no tienes amigos en AgendaFest.',privacy:'La amistad muestra tu alias. Solo compartes tu agenda con quien elijas en cada edición.',warning:'Envía el enlace solo a la persona elegida. Es de un solo uso y caduca en 48 horas.',error:'No se pudo completar la operación. Comprueba tu conexión y actualiza la lista.',invalid:'Esta invitación ya no está disponible para esta cuenta.',from:'Invitación de',until:'Caduca',confirm:'También se retirarán los permisos de agenda de ambos.',you:'Tu alias',back:'Volver a Mis amigos'},
+  en:{login:'Sign in',invite:'Create invitation',accept:'Accept',reject:'Decline',remove:'Remove friend',cancel:'Cancel',revoke:'Revoke',share:'Share link',copied:'Link copied',pending:'Pending invitations',refresh:'Refresh',empty:'No friends on AgendaFest yet.',privacy:'Friends see your alias. You choose who sees your schedule for each edition.',warning:'Send the link only to the intended person. It works once and expires in 48 hours.',error:'Could not complete the request. Check your connection and refresh.',invalid:'This invitation is unavailable for this account.',from:'Invitation from',until:'Expires',confirm:'Both schedule permissions will also be removed.',you:'Your alias',back:'Back to friends'},
+  fr:{login:'Se connecter',invite:'Créer une invitation',accept:'Accepter',reject:'Refuser',remove:'Retirer cet ami',cancel:'Annuler',revoke:'Révoquer',share:'Partager le lien',copied:'Lien copié',pending:'Invitations en attente',refresh:'Actualiser',empty:'Pas encore d’amis sur AgendaFest.',privacy:'Vos amis voient votre alias. Vous choisissez qui voit votre agenda pour chaque édition.',warning:'Envoyez le lien uniquement à la personne choisie. Il est à usage unique et expire dans 48 heures.',error:'Échec de la demande. Vérifiez la connexion et actualisez.',invalid:'Cette invitation est indisponible pour ce compte.',from:'Invitation de',until:'Expire le',confirm:'Les autorisations des deux agendas seront aussi retirées.',you:'Votre alias',back:'Retour aux amis'}
 };
 
-export function PilotFriends({language}:{language:Language}) {
+export function PilotFriends({language,editions}:{language:Language;editions?:FestivalEdition[]}) {
   const t=labels[language];
   const signed=!!state().email;
   const [data,setData]=useState<FriendsData>();
@@ -70,8 +72,9 @@ export function PilotFriends({language}:{language:Language}) {
               if(result==='unavailable') setMessage(t.error);
             }}>{t.share}</button>
           </article>}
-          {!data.friends.length && <p>{t.empty}</p>}
-          {data.friends.map(f=><article key={f.id}>
+          {editions?.length ? <SocialPanel key={serial.current} editions={editions} language={language} refresh={refresh}/> : null}
+          {!editions?.length && !data.friends.length && <p>{t.empty}</p>}
+          {!editions?.length && data.friends.map(f=><article key={f.id}>
             <strong>{f.alias}</strong>
             {remove===f.id ? <>
               <p>{t.confirm}</p>

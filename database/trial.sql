@@ -142,3 +142,60 @@ begin
   assert not exists(select from permiso_agenda);
 end $$;
 reset role;
+
+-- Disposable server only. 002 adds the private checkpoint used by 004.
+\ir 002_cuentas.sql
+\ir 004_social.sql
+insert into af.privacidad(usuario_id,asistencia,bandas) select id,false,false from af.usuario on conflict do nothing;
+update af.privacidad set seleccion=jsonb_build_object(
+ 'af_27_favorites','["a","b"]','af_26_favorites','["private"]',
+ 'af_followed_bands_v1','[{"artistId":"x"},{"artistId":"y"}]',
+ 'af_agenda_announced_v1','{"items":[{"name":"Banda","url":"https://example.org/a","editionId":"27","savedAt":100},{"name":"private","url":"https://example.org/b","editionId":"26"}]}')
+ where alias='Ana';
+update af.privacidad set seleccion=jsonb_build_object('af_followed_bands_v1','[{"artistId":"x"}]') where alias='Eva';
+set role authenticated;
+do $$
+declare
+ a constant uuid:='00000000-0000-0000-0000-0000000000a1';
+ c constant uuid:='00000000-0000-0000-0000-0000000000c1';
+ b constant uuid:='00000000-0000-0000-0000-0000000000b1';
+ t text;
+ r jsonb;
+begin
+ assert not has_function_privilege('anon','public.af_social(text,text,uuid,text)','execute');
+ assert not has_function_privilege('authenticated','af.plan_visible(uuid,text)','execute');
+ perform set_config('trial.subject',a::text,true);
+ t:=public.af_amigos('crear')->>'token';
+ perform set_config('trial.subject',c::text,true);
+ perform public.af_amigos('aceptar',t);
+ assert public.af_social('ver','27')#>>'{friends,0,plan}' is null;
+ perform public.af_social('bandas','27',null,'si');
+ perform set_config('trial.subject',a::text,true);
+ perform public.af_social('estado','27',null,'interesa');
+ perform public.af_social('bandas','27',null,'si');
+ assert public.af_social('compartir','27',c)#>>'{friends,0,sharing}'='true';
+ assert public.af_social('ver','27')#>>'{friends,0,plan}' is null;
+ perform set_config('trial.subject',c::text,true);
+ r:=public.af_social('ver','27')#>'{friends,0}';
+ assert r->>'attendance' is null;
+ assert r->'common'='["x"]'::jsonb;
+ assert r#>'{plan,ids}'='["a","b"]'::jsonb;
+ assert r#>>'{plan,announced,0,name}'='Banda';
+ assert r::text not like '%private%' and r::text not like '%savedAt%';
+ assert public.af_social('ver','26')#>>'{friends,0,plan}' is null;
+ perform set_config('trial.subject',b::text,true);
+ assert public.af_social('ver','27')->'friends'='[]'::jsonb;
+ begin perform public.af_social('compartir','27',a); assert false; exception when raise_exception then null; end;
+ perform set_config('trial.subject',a::text,true);
+ perform public.af_social('asistencia','27',null,'si');
+ perform public.af_social('retirar','27',c);
+ perform set_config('trial.subject',c::text,true);
+ r:=public.af_social('ver','27')#>'{friends,0}';
+ assert r->>'attendance'='interesa' and r->>'plan' is null;
+ perform public.af_social('compartir','27',a);
+ assert public.af_social('denunciar_bloquear','27',a,'spam')->'friends'='[]'::jsonb;
+ assert public.af_social('desbloquear','27',a)->'friends'='[]'::jsonb;
+ assert not exists(select from permiso_agenda);
+end $$;
+reset role;
+do $$begin assert (select count(*)=1 from af.denuncia where motivo='spam'); end$$;

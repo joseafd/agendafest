@@ -6,6 +6,10 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Mis amigos · Privacidad y agendas en develop · 1 de enero de 2027
+
+Piloto a5bed8d6 en Cloudflare con 1c4a6d9 y migración 003 aplicada. Comprobados acceso autenticado y denegación de ejecución anónima, creación y revocación reales. No repetir 003. A2.2 y A2.3 en desarrollo incorporan preferencias privadas, asistencia por edición, bloqueo, denuncia y lista de coincidencias. Pasaron 8 pruebas de interfaz en la copia aislada. Ver la ejecución de Verificar AgendaFest del commit para PostgreSQL y el resto de la suite. [Funcionamiento y límites](MIS_AMIGOS.md#20-privacidad-y-agendas-por-edición). 004_social.sql queda pendiente de autorización para el piloto junto con el cliente actualizado. No ejecutar trial.sql fuera de un clúster desechable. Sin cambios en main.
+
 ### Mis amigos · Invitaciones en develop · 1 de enero de 2027
 
 A2.1 preparado para el origen del piloto. Enlace o QR local, vista previa del alias, aceptación o rechazo, revocación y eliminación de amistad. Pruebas incluidas en la verificación de develop. Sin despliegue. Antes de probar en el piloto hay que autorizar y aplicar únicamente database/003_amistad.sql sobre 001 y 002 y desplegar el cliente del piloto. Nunca ejecutar trial.sql en Supabase. Pendientes prueba real con dos cuentas, escaneo móvil, gestión de visibilidad y proyección de selecciones por edición. Ver [privacidad y pruebas](MIS_AMIGOS.md#19-invitaciones-del-piloto). Mantener intacta la copia local antigua.

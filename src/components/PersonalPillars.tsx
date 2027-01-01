@@ -215,8 +215,8 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
     </>}
   </section>;
 }
-export function PersonalFriends({ language }: { language: Language }) {
+export function PersonalFriends({ language, editions }: { language: Language; editions?: FestivalEdition[] }) {
   const text = copy[language];
-  if (pilotEnabled) return <PilotFriends language={language} />;
+  if (pilotEnabled) return <PilotFriends language={language} editions={editions} />;
   return <section aria-labelledby="af-personal-friends-title"><h1 className="af-pillar-page-title" id="af-personal-friends-title">{text.friends}</h1><div className="af-pillar-panel"><Users size={30} aria-hidden="true" /><h2>{text.community}</h2><p>{text.social}</p><p>{text.unavailable}</p></div></section>;
 }

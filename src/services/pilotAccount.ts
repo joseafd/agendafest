@@ -227,11 +227,16 @@ export type FriendsData={
   pending:{id:string;expires:string}[];
 };
 export async function friendsRequest(accion:FriendAction,dato?:string):Promise<FriendsData|null> {
+  const result=await accountRequest('af_amigos',{accion,dato});
+  return result.unavailable?null:result;
+}
+
+export async function accountRequest(endpoint:'af_amigos'|'af_social',body:object) {
   if (!pilotEnabled || !session) throw Error('401');
   const owner=session.user.id;
   if (navigator.locks) await navigator.locks.request('af-refresh',refreshSession);
   else await refreshSession();
-  const result=await request('/rest/v1/rpc/af_amigos',{accion,dato},session.access_token);
+  const result=await request('/rest/v1/rpc/'+endpoint,body,session.access_token);
   if (session?.user.id!==owner || storage.getJson<Session|null>(sessionKey,null)?.user.id!==owner) throw Error('401');
-  return result.unavailable?null:result;
+  return result;
 }

@@ -374,7 +374,7 @@ export const GlobalHome: React.FC<GlobalHomeProps> = ({
               <PersonalMigration close={() => setReviewOpen(false)} />
             </React.Suspense>
           : <button type="button" onClick={() => setReviewOpen(true)}>Probar sesiones y recuperación</button>)}
-        {section === 'friends' && !reviewOpen && <PersonalFriends language={language} />}
+        {section === 'friends' && !reviewOpen && <PersonalFriends language={language} editions={editions} />}
       </div>
 
       {/* PWA Install Modal Guide */}
