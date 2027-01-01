@@ -73,7 +73,7 @@ it('comparte identidad y perfil de Arch Enemy y Korpiklaani con Z! Live sin fusi
     .toBe(directory.findAnnounced('Korpiklaani', 'https://www.graspop.be/en/bands/korpiklaani')?.id);
 });
 
-it('vincula 15 apariciones acreditadas por su fuente exacta y conserva separadas las pendientes', async () => {
+it('vincula apariciones acreditadas por su fuente exacta sin extender la identidad a otros carteles', async () => {
   const directory = await loadArtistDirectory();
   const cases = [
     ["Gutalax", "https://www.leyendasdelrockfestival.com/line-up/", "af-3184f952dc7e86107a9b"],
@@ -100,7 +100,17 @@ it('vincula 15 apariciones acreditadas por su fuente exacta y conserva separadas
     expect(artist?.fields.country).toBeTruthy();
   }
   const leyendas = 'https://www.leyendasdelrockfestival.com/line-up/';
-  expect(directory.findAnnounced('The Fall of Atlantis', leyendas)).toBeUndefined();
+  const atlantis = directory.findAnnounced('The Fall of Atlantis', leyendas);
+  expect(atlantis?.id).toBe('af-6d822a273e6eb408ea8d');
+  expect(directory.findAnnounced('The Fall of Atlantis', 'https://otro.example/atlantis')).toBeUndefined();
+  const old = {kind:'scheduled' as const, editionId:'resurrection-fest-2026', name:'THE FALL OF ATLANTIS',
+    actId:'2026-07-03-DesertStage-thefallofatlantis-1'};
+  expect(savedArtistId({reference:old,savedAt:1},directory)).toBe(atlantis?.id);
+  expect(applyArtistProfile({},atlantis!,true)).toMatchObject({
+    spotifyUrl:'https://open.spotify.com/artist/3Twn0VZHaOZ2A5qZKzywb2',
+    facebookUrl:'https://www.facebook.com/TheFallOfAtlantis',
+    youtubeUrl:'https://www.youtube.com/user/TheFallOfAtlantis',
+  });
   // Both festival entries now point to the same setlist.fm artist (23e28c43).
   expect(directory.findAnnounced('Fuet!', leyendas)?.id).toBe('af-93572b6360d57e506a36');
   expect(directory.findAnnounced('Fuet!', 'https://otro.example/fuet')).toBeUndefined();

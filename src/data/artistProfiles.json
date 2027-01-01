@@ -13732,15 +13732,24 @@
       "scheduled": [
         "[\"act\",\"resurrection-fest-2026\",\"2026-07-03-DesertStage-thefallofatlantis-1\"]"
       ],
-      "sources": [],
+      "sources": [
+        {
+          "name": "The Fall of Atlantis",
+          "url": "https://www.leyendasdelrockfestival.com/line-up/"
+        }
+      ],
       "fields": {
         "description": "The Fall of Atlantis es una banda de metalcore y deathcore originaria de España. Sus composiciones se caracterizan por una gran agresividad sonora, ritmos técnicos de batería, breakdowns demoledores y temáticas oscuras en sus letras.",
         "country": "España",
         "genre": "Metalcore",
-        "youtubeUrl": "https://www.youtube.com/watch?v=zNDcD3oSt3U",
-        "facebookUrl": "https://www.facebook.com/TheFallOfAtlantis"
+        "youtubeUrl": "https://www.youtube.com/user/TheFallOfAtlantis",
+        "facebookUrl": "https://www.facebook.com/TheFallOfAtlantis",
+        "spotifyUrl": "https://open.spotify.com/artist/3Twn0VZHaOZ2A5qZKzywb2"
       },
-      "locked": []
+      "locked": [
+        "spotifyUrl"
+      ],
+      "verifiedSpotify": "3Twn0VZHaOZ2A5qZKzywb2"
     },
     {
       "id": "af-421e19194368c9378519",

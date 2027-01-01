@@ -34,3 +34,9 @@ importador/logs/
 AgendaFest OLD.xlsx
 AgendaFest.*_failed.xlsx
 AgendaFest_*_backup.zip
+
+# Proyectos y paquetes Android de prueba locales
+/.af-android-*/
+/android-artifacts/
+*.keystore
+*.jks

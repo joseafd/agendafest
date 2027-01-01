@@ -1,0 +1,55 @@
+name: APK de pruebas de AgendaFest
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - '.github/workflows/android-test.yml'
+      - 'scripts/android-test.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Preparar Android
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+          npm ci
+      - name: Generar APK de depuración sin credenciales
+        run: npm run android:apk
+      - name: Comprobar firma, aplicación y contenido
+        working-directory: android-artifacts
+        run: |
+          sha256sum --check *.sha256
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/apksigner" verify --verbose *.apk
+          "$tools/aapt" dump badging *.apk > "$RUNNER_TEMP/af-badging.txt"
+          grep "^package: name='com.agendafest.app.pruebas'" "$RUNNER_TEMP/af-badging.txt"
+          grep "^launchable-activity:" "$RUNNER_TEMP/af-badging.txt"
+          unzip -tq *.apk
+          unzip -p *.apk assets/public/index.html | grep -q 'AgendaFest'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgendaFest-Android-pruebas
+          path: |
+            android-artifacts/*.apk
+            android-artifacts/*.sha256
+          if-no-files-found: error
+          retention-days: 7
