@@ -9,6 +9,9 @@ import assert from 'node:assert/strict';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
+const installed = JSON.parse(await readFile(join(root,'node_modules/@capacitor/android/package.json'),'utf8'));
+const expected = JSON.parse(await readFile(join(root,'package.json'),'utf8')).dependencies['@capacitor/android'];
+assert.equal(installed.version,expected,'Ejecuta npm ci antes de preparar Android.');
 const stage = await mkdtemp(join(root, '.af-android-'));
 const android = join(stage, 'android');
 const main = join(android, 'app/src/main');

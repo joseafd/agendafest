@@ -34,11 +34,13 @@ jobs:
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
           fi
           npm ci
+          npm audit --omit=dev --audit-level=high
       - name: Generar APK de depuración sin credenciales
         run: npm run android:apk
       - name: Comprobar firma, aplicación y contenido
         working-directory: android-artifacts
         run: |
+          cat *.sha256
           sha256sum --check *.sha256
           tools="$ANDROID_HOME/build-tools/36.0.0"
           "$tools/apksigner" verify --verbose *.apk
@@ -49,7 +51,7 @@ jobs:
           unzip -p *.apk assets/public/index.html | grep -q 'AgendaFest'
       - uses: actions/upload-artifact@v4
         with:
-          name: AgendaFest-Android-pruebas
+          name: AgendaFest-Android-0.1.0-pruebas
           path: |
             android-artifacts/*.apk
             android-artifacts/*.sha256
