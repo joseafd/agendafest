@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -45,11 +46,16 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
   const handlers={}, cache=new Map();
   let connected=true;
   const url=r=>new URL(r.url??r,scope);
-  const fetch=async r=>{
+  const fetch=async (r,options={})=>{
     if(!connected) throw Error('offline');
     const name = decodeURIComponent(url(r).pathname.slice(1)) || 'index.html';
     if (name==='index.html') return new Response('<html>previous release</html>');
-    return new Response(await readFile(join(dist,name)),{headers:{'content-type':name.endsWith('.jpg')?'image/jpeg':'application/octet-stream'}});
+    const bytes=await readFile(join(dist,name));
+    const mime={'.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json'};
+    if (/^assets\/.+\.(js|css)$/.test(name)) {
+      assert.equal(options.integrity,'sha256-'+createHash('sha256').update(bytes).digest('base64'),name);
+    }
+    return new Response(bytes,{headers:{'content-type':mime[extname(name)]??'application/octet-stream'}});
   };
   const bucket={
     match:async r=>cache.get(url(r).href)?.clone(),
