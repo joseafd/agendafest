@@ -6,6 +6,16 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (1 de enero de 2027)
 
+### Quedadas y ajustes móviles publicados solo en piloto
+
+Aplicada 005_quedadas.sql tras confirmar 004 y ausencia de 005. No repetir. Ejecución denegada a anon y permitida a authenticated. [Verificación integral de 7a690c5](https://github.com/joseafd/agendafest/actions/runs/53153291925) correcta, PostgreSQL aislado y 356 pruebas de interfaz superadas con dos omitidas. Sin cambios en main ni en monitores.
+
+Cloudflare agendafest-piloto 5a0e1fac con assets/v007, 238 archivos y sin CNAME. El primer despliegue 75436390 abrió en Pages pero quedó en blanco en el dominio del piloto. Tras publicar con rutas nuevas, el navegador aún pedía v006. Abrir la entrada con ?v=007 permitió recuperar la raíz y comprobar la recarga normal con v007. Investigar la actualización del service worker y la caché en futuras promociones. No se ha aislado la causa.
+
+Dos cuentas reales en Karmøygeddon con agendas privadas. Cita manual del 29 de abril a las 18:00 en Europe/Oslo, 30 min, lugar y nota. Voy, No puedo y Llego tarde en la cuenta invitada. La última respuesta persistió al recargar y llegó a la organizadora. Retirada verificada en ambas antes de eliminar la amistad temporal. Principal con sesión activa y tres actuaciones de Roadburn. Desde la ficha de Sylosis, Después propone las 23:20 sin enviar. Navegador móvil a 440 px, sesión de 71 × 56, Ahora de 45 × 44, guardar de 44 × 44, regreso a la ficha comprobado. Campos de hora de 45 px de alto también a 376 px de ancho.
+
+Prueba local complementaria con servidor HTTP de ensayo detenido y reiniciado. Lugar y nota visibles, respuesta pendiente, evento de reconexión simulado y una única respuesta tras revalidar. Pendiente pérdida real de cobertura en iPhone con Safari y PWA, y Ahora durante una jornada.
+
 ### Quedadas en develop y prueba de dos agendas en piloto
 
 Piloto 579d232b con 004. Prueba real en Karmøygeddon, 29 de abril. Principal con Sylosis y secundaria con Sylosis y Fury. Solo coincidencias muestra Sylosis. Al desactivarlo aparece Fury y se comprueba un solape de cinco minutos. Indicadores en Mi agenda, Horarios, Line Up y ficha. Con margen de diez minutos aparece 18:00–21:55. Con cinco minutos y mínimo de media hora aparecen 20:55–22:00 y 23:55–00:55. Retiradas la amistad y las selecciones temporales. Cuentas sincronizadas con tres selecciones de Roadburn y una de Z! Live respectivamente.
