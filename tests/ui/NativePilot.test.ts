@@ -33,6 +33,11 @@ it.each([
   ['web','https://piloto.agendafest.app/','0','link',true],
   ['android','https://localhost/','1','code',true],
   ['ios','capacitor://localhost/','1','code',true],
+  ['ios','capacitor://localhost','1','code',true],
+  ['ios','capacitor://localhost?code=ignored','1','code',true],
+  ['ios','capacitor://localhost.evil/','1','code',false],
+  ['ios','capacitor://localhost@evil/','1','code',false],
+  ['ios','capacitor://localhost:9000/','1','code',false],
 ] as const)('acceso %s %s opt-in %s modo %s',async(os,url,flag,mode,expected)=>{
   const pilot=await setup(os,url,flag,mode);
   expect(pilot.pilotEnabled).toBe(expected);

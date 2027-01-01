@@ -8,7 +8,7 @@ const apikey = import.meta.env.VITE_PILOT_KEY as string | undefined;
 export const codeEmails=import.meta.env.VITE_PILOT_EMAIL_MODE==='code';
 const native = import.meta.env.VITE_NATIVE_PILOT==='1' && codeEmails && platform.isNativeApp()
   && ((platform.nativePlatform()==='android' && location.href.startsWith('https://localhost/')) ||
-      (platform.nativePlatform()==='ios' && location.href.startsWith('capacitor://localhost/')));
+      (platform.nativePlatform()==='ios' && /^capacitor:\/\/localhost(?:[/?#]|$)/.test(location.href)));
 const localRoot = native ? '/' : root;
 export const pilotEnabled = !!api && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(api)
   && !!apikey?.startsWith('sb_publishable_') && (native || location.origin + '/' === root);

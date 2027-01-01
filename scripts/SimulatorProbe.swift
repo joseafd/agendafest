@@ -7,6 +7,12 @@ extension AgendaFestController {
             web.evaluateJavaScript("window.afSmoke || (document.querySelector('#root button') ? 'ready' : '')") { result, _ in
                 let state = result as? String ?? ""
                 if state == "ready" && !injected {
+                    web.evaluateJavaScript("[location.protocol,location.host,location.pathname.length,window.Capacitor?.getPlatform?.(),!!window.Capacitor?.Plugins?.AgendaFestVault].join('|')") { details, _ in
+                        if let description = details as? String {
+                            let info = URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Documents/platform.txt")
+                            try? description.write(to: info, atomically: true, encoding: .utf8)
+                        }
+                    }
                     let script = String(data: Data(base64Encoded: "__SMOKE__")!, encoding: .utf8)!
                     web.evaluateJavaScript(script, completionHandler: nil)
                     self.probe(true)
