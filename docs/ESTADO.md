@@ -6,6 +6,16 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### Uso durante el festival y sustituciones en Studio
+
+[Revisión 0bda7aa](https://github.com/joseafd/agendafest/commit/0bda7aad2055057e46598965c5cb0fedf5013fde) en develop, sin desplegar. Buscar hueco propone el tiempo restante hasta el último pase, conserva límites manuales y distingue una franja pasada. En Karmøygeddon, a las 23:45 y a las 00:05 se mantiene la jornada del 29 de abril hasta las 00:55. Sin amigos o sin agendas compartidas se explica el requisito antes de mostrar campos. La portada aclara la ausencia de actuaciones guardadas y conserva el acceso a Horarios. Mis amigos muestra el nombre completo y año junto al selector.
+
+[Ensayo de Studio](../tests/ui/StudioLifecycle.test.tsx) con edición ficticia y dos carteles representados por datos estructurados. Se reabrió el borrador, se completaron las horas con un pase hasta las 00:15 y se sustituyó una banda. Una baja sin confirmar dejó intacta la última ficha preparada. Tras la confirmación, el sustituto obtuvo identidad de pase propia y no heredó la selección. Se conservó el otro pase. El vínculo de agenda se hizo explícitamente. Queda fuera del ensayo la lectura de carteles gráficos o publicaciones sociales reales.
+
+Pasaron las 23 pruebas dirigidas y la [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53355874397) con 401 pruebas de interfaz superadas y dos omitidas.
+
+Siguiente paso pendiente en el piloto v010, ensayo social con dos alias de prueba y correo real. Al preparar la prueba se comprobó la sesión principal sincronizada con tres actuaciones de Roadburn. El navegador requiere acceso al buzón para utilizar los códigos. No se cerró la sesión ni se solicitaron altas. Sin cambios en producción, monitores o los 216 cambios locales anteriores. Se mantienen aplazadas las pruebas físicas.
+
 ### Auditoría posterior a v010 y prueba de bloqueo
 
 [Balance de las siete fases, pruebas y prioridades de uso](REVISION_V010.md). En 4ed68fb pasaron la verificación integral y el ensayo ampliado con dos cuentas de Supabase aislado. El bloqueo retira la cita y una nueva amistad no recupera los permisos anteriores. En el catálogo consultado hay 918 fichas vinculadas y ningún grupo repetido por clave de búsqueda.
