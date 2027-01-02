@@ -81,8 +81,8 @@ await copyFile(join(www,'favicon.png'),join(main,'res/drawable/agendafest.png'))
 await patch(join(main,'res/values/styles.xml'),'<item name="android:background">@drawable/splash</item>',
   '<item name="windowSplashScreenBackground">#075e64</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/agendafest</item>');
 const gradle = join(android,'app/build.gradle');
-await patch(gradle,'versionCode 1','versionCode 8');
-await patch(gradle,'versionName "1.0"','versionName "0.2.4-piloto"');
+await patch(gradle,'versionCode 1','versionCode 10');
+await patch(gradle,'versionName "1.0"','versionName "0.2.5-piloto"');
 assert.ok((await readFile(gradle,'utf8')).includes('applicationId "' + appId + '"'));
 const assets = join(main,'assets');
 const config = JSON.parse(await readFile(join(assets,'capacitor.config.json'),'utf8'));
@@ -109,7 +109,7 @@ if (!process.argv.includes('--prepare')) {
   else run('sh',['gradlew','--no-daemon',':app:assembleDebug'],android);
   const apk = await readFile(join(android,'app/build/outputs/apk/debug/app-debug.apk'));
   const output = join(root,'android-artifacts');
-  const name = 'AgendaFest-0.2.4-piloto.apk';
+  const name = 'AgendaFest-0.2.5-piloto.apk';
   await mkdir(output,{recursive:true});
   await writeFile(join(output,name),apk);
   await writeFile(join(output,name+'.sha256'),createHash('sha256').update(apk).digest('hex')+'  '+name+'\n');

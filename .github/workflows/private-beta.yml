@@ -38,11 +38,11 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - name: Archivar para iPhone sin certificado ni subida
         if: matrix.os == 'ios'
-        run: node scripts/private-beta.mjs ios 7
+        run: node scripts/private-beta.mjs ios 11
       - name: Verificar APK Release con certificado desechable del ejecutor
         if: matrix.os == 'android'
         run: |
           export REHEARSAL_PASSWORD="$(openssl rand -hex 24)"
           echo "::add-mask::$REHEARSAL_PASSWORD"
           keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/rehearsal.p12" -storepass:env REHEARSAL_PASSWORD -alias agendafest -keyalg RSA -keysize 3072 -validity 1 -dname "CN=CI ephemeral"
-          node scripts/private-beta.mjs android 9 --rehearse
+          node scripts/private-beta.mjs android 11 --rehearse

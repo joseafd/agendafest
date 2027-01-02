@@ -42,6 +42,9 @@
     await click(new RegExp('^'+name+'$','i'));
     await until(name,()=>document.querySelector('.af-pillar-nav [aria-current=page]')?.getAttribute('aria-label')===name);
   };
+  const poster=new Image();
+  poster.src=new URL('/images/cartelkarmygeddonmetalfestival2027.jpg',location.href).href;
+  await until('cartel local',()=>poster.complete && poster.naturalWidth>0 && poster.naturalHeight>0);
   await nav('Inicio');
   await nav('Mis amigos');
   await nav('Mis bandas');
