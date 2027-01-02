@@ -1,0 +1,38 @@
+name: Privacidad en Supabase desechable
+on:
+  push:
+    branches: [develop]
+    paths: ['scripts/privacy-local.mjs', '.github/workflows/privacy-local.yml', 'database/00*.sql']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  privacy:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Crear proyecto local sin vinculación
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --no-save supabase@3.8.0
+          node_modules/.bin/supabase init
+          node_modules/.bin/supabase start -x realtime,storage-api,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor > /dev/null
+      - name: Aplicar esquema y probar dos cuentas
+        run: |
+          cd "$RUNNER_TEMP"
+          node_modules/.bin/supabase status -o env > local.env
+          source local.env
+          export ANON_KEY SERVICE_ROLE_KEY
+          for migration in "$GITHUB_WORKSPACE"/database/00*.sql; do
+            PGPASSWORD=postgres psql -X -q -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -f "$migration"
+          done
+          PGPASSWORD=postgres psql -X -h 127.0.0.1 -p 54322 -U postgres -c "notify pgrst,'reload schema'"
+          sleep 3
+          node "$GITHUB_WORKSPACE/scripts/privacy-local.mjs"
