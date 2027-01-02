@@ -13,6 +13,17 @@ const assert=require('node:assert/strict');
       // No requests leave this browser context. Serve the built assets under the expected origin.
       await page.route('**/*',async route=>{
         const url=new URL(route.request().url());
+        if(url.hostname.endsWith('.supabase.co')){
+          const user={id:'test-id',email:'test@example.invalid'};
+          const answers={
+            '/auth/v1/verify':{user,access_token:'test',refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+3600},
+            '/rest/v1/rpc/af_cuenta':{owner:user.id,data:{},version:0},
+            '/rest/v1/rpc/af_amigos':{self:'Cuenta de ensayo',friends:[],pending:[],preview:null},
+            '/rest/v1/rpc/af_social':{edition:route.request().postDataJSON()?.ed,attendanceVisible:false,bandsVisible:false,friends:[],blocked:[]},
+            '/rest/v1/rpc/af_quedadas':[]
+          };
+          if(answers[url.pathname]) return route.fulfill({json:answers[url.pathname],headers:{'access-control-allow-origin':origin}});
+        }
         if(url.origin!==origin) return route.abort();
         const file=path.resolve('dist','.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
         if(!file.startsWith(path.resolve('dist')+path.sep)) return route.abort();
@@ -61,6 +72,15 @@ const assert=require('node:assert/strict');
       await button(/^Revisar solapes · Karmøygeddon/i).click();
       await page.locator('.af-agenda-conflicts:focus').filter({hasText:'5 min'}).waitFor();
       await page.locator('.af-personal-agenda').filter({hasText:/Sylosis/i}).filter({hasText:/Fury/i}).first().waitFor();
+      await go('Mis amigos');
+      await button('Acceder a mi cuenta').click();
+      await page.locator('input[type=email]').fill('test@example.invalid');
+      await button('Ya tengo un código').click();
+      await page.locator('input[name=code]').fill('123456');
+      await button('Confirmar y entrar').click();
+      await nav.locator('.af-session[data-signed=true]').waitFor();
+      await nav.locator('[aria-current=page][aria-label="Mis amigos"]').waitFor();
+      await page.getByText(/Solo tú puedes ver tu agenda completa/).waitFor();
       assert.deepEqual(errors,[]);
       console.log('AF_PILLARS_OK',width);
       await page.close();

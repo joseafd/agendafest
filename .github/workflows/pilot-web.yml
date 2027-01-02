@@ -1,0 +1,37 @@
+name: Preparar piloto web sin publicar
+on:
+  push:
+    branches: [develop]
+    paths: ['scripts/pilot-offline.cjs', 'scripts/pilot-web.mjs', '.github/workflows/pilot-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: node scripts/pilot-web.mjs
+      - name: Probar el paquete sin conexiones externas del navegador
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/pillars.cjs
+          python3 -m http.server 8510 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/local.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/pilot-offline.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgendaFest-piloto-v010
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
