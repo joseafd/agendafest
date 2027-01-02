@@ -1,12 +1,12 @@
 # AgendaFest · ensayo de distribución privada
 
-Alcance del 2 de enero de 2027. El [flujo de ensayo](../.github/workflows/private-beta.yml) compila en develop y no solicita secretos del titular, no almacena archivos de distribución en GitHub ni contacta con App Store Connect. Usa ejecutores estándar mientras el repositorio sea público. Su número de compilación 7 es de ensayo. Antes de una entrega real, escoger el siguiente número libre y confirmar el identificador de cada plataforma. Las dos usan provisionalmente `com.agendafest.app.piloto`. No se ha registrado un identificador de producción.
+Alcance del 2 de enero de 2027. El [flujo de ensayo](../.github/workflows/private-beta.yml) compila en develop y no solicita secretos del titular, no almacena archivos de distribución en GitHub ni contacta con App Store Connect. Usa ejecutores estándar mientras el repositorio sea público. Las compilaciones 9 de Android y 7 de iOS son de ensayo. Antes de una entrega real, escoger el siguiente número libre y confirmar el identificador de cada plataforma. Las dos usan provisionalmente `com.agendafest.app.piloto`. No se ha registrado un identificador de producción.
 
-Los dos proyectos de prueba se generan con versión 0.2.3 y compilación 6. El ensayo Release usa 7. La baja de cuenta requiere la migración 006, que sigue sin aplicar en el piloto. No usar cuentas personales para probarla. La generación comprueba la presencia de la operación de baja y rechaza el antiguo contador externo.
+Android se genera con versión 0.2.4 y compilación 8. iOS permanece en 0.2.3 y compilación 6. La baja de cuenta requiere la migración 006, que sigue sin aplicar en el piloto. No usar cuentas personales para probarla. La generación comprueba la presencia de la operación de baja y rechaza el antiguo contador externo.
 
 ## Android
 
-En una copia limpia del commit verificado, con Node 22, JDK 21, ANDROID_HOME y Build Tools 36.0.0, ejecutar `npm ci`, `npm audit --omit=dev --audit-level=high` y `node scripts/private-beta.mjs android 7`. El generador crea un proyecto aislado, compila Release y comprueba la alineación mediante zipalign, paquete, código y ausencia de depuración. El resultado sin firmar no es instalable. La CI ensaya la firma con una clave aleatoria de un día que se descarta con el ejecutor.
+En una copia limpia del commit verificado, con Node 22, JDK 21, ANDROID_HOME y Build Tools 36.0.0, ejecutar `npm ci`, `npm audit --omit=dev --audit-level=high` y `node scripts/private-beta.mjs android 9`. El generador crea un proyecto aislado, compila Release y comprueba la alineación mediante zipalign, paquete, código y ausencia de depuración. El resultado sin firmar no es instalable. La CI ensaya la firma con una clave aleatoria de un día que se descarta con el ejecutor.
 
 ### Activación posterior por el titular
 
@@ -19,7 +19,7 @@ keytool -list -v -keystore agendafest.p12 -alias agendafest
 ```
 
 - Guardar una copia cifrada separada, comprobar su recuperación y custodiar la contraseña en el gestor de contraseñas. Conservar la huella SHA-256 del certificado en un registro independiente. No enviar claves ni contraseñas por chat, GitHub o correo.
-- Volver al proyecto y ejecutar `node scripts/private-beta.mjs android 7 --sign RUTA_ABSOLUTA_P12 HUELLA_SHA256`, con 64 caracteres hexadecimales sin separadores. Sustituir el número de ensayo. El firmante pide la contraseña en el terminal. Solo aceptar salida correcta con un único certificado coincidente y firma v2 válida. Si hay error, descartar el candidato, incluso si se creó el archivo.
+- Volver al proyecto y ejecutar `node scripts/private-beta.mjs android 9 --sign RUTA_ABSOLUTA_P12 HUELLA_SHA256`, con 64 caracteres hexadecimales sin separadores. Sustituir el número de ensayo. El firmante pide la contraseña en el terminal. Solo aceptar salida correcta con un único certificado coincidente y firma v2 válida. Si hay error, descartar el candidato, incluso si se creó el archivo.
 - La huella del certificado identifica al firmante. El archivo `candidate.apk.sha256` comprueba los bytes de esa APK concreta. Conservar el binario autorizado y su suma en un espacio privado con acceso restringido. No usar los artefactos públicos de depuración para distribuir la beta privada.
 - La firma temporal de las APK de depuración no coincide con la definitiva. En caso de conflicto, comprobar primero la sincronización y los datos exclusivamente locales. Una desinstalación los borra. Antes de invitar, instalar dos compilaciones Release consecutivas con la misma firma y número creciente. Comprobar que se conserva el plan. Para volver a una versión del código anterior, compilarla con un número superior y la misma firma.
 
