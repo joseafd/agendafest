@@ -14,6 +14,10 @@ permissions:
   contents: read
 jobs:
   emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [google_apis, default]
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,11 +46,15 @@ jobs:
           cp scripts/MobileSmokeTest.java "$target/app/src/androidTest/java/"
           cd "$target"
           sh gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+          sh gradlew --no-daemon :app:dependencies --configuration debugRuntimeClasspath > "$RUNNER_TEMP/deps"
+          grep 'debugRuntimeClasspath' "$RUNNER_TEMP/deps"
+          if grep -E 'com.google.android.gms:|com.google.firebase:' "$RUNNER_TEMP/deps"; then exit 1; fi
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E '^(sdkVersion|targetSdkVersion|native-code|uses-permission)'
       - name: Arrancar emulador limpio y comprobar cuenta y Keystore en modo avión
         run: |
           sudo chown "$USER" /dev/kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          image="system-images;android-35;google_apis;x86_64"
+          image="system-images;android-35;${{ matrix.image }};x86_64"
           "$sdk/sdkmanager" "platform-tools" "emulator" "$image"
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb version
@@ -71,6 +79,42 @@ jobs:
           done
           timeout 60 adb wait-for-device || { tail "$RUNNER_TEMP/emulator.log"; exit 1; }
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          if [[ '${{ matrix.image }}' == 'default' ]]; then
+            adb shell pm list packages > "$RUNNER_TEMP/packages"
+            if grep -Eq '^package:com\.(google\.android\.gms|android\.vending)\s*
+          adb install "$PROJECT/app/build/outputs/apk/debug/app-debug.apk"
+          adb install "$PROJECT/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+          # The system may still bring up a network after sys.boot_completed.
+          # Wait for the default network to disappear before starting the app.
+          sleep 12
+          for pass in saved passed; do
+            for attempt in {1..12}; do
+              adb shell cmd connectivity airplane-mode enable
+              adb shell svc wifi disable
+              adb shell svc data disable
+              sleep 3
+              adb shell dumpsys connectivity > "$RUNNER_TEMP/net"
+              grep 'Active default network:' "$RUNNER_TEMP/net" || true
+              if grep -Eiq 'Active default network: (none|null)' "$RUNNER_TEMP/net"; then break; fi
+            done
+            adb shell cmd connectivity airplane-mode
+            adb shell ip route
+
+            echo "Validando $pass"
+            adb shell am force-stop com.agendafest.app.piloto
+            sleep 3
+            adb get-state
+            adb shell am instrument -w -e expected "$pass" -e class com.agendafest.app.piloto.MobileSmokeTest com.agendafest.app.piloto.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/result"
+            grep -F 'OK (1 test)' "$RUNNER_TEMP/result"
+          done
+ "$RUNNER_TEMP/packages"; then exit 1; fi
+            grep -q '^package:android' "$RUNNER_TEMP/packages"
+            adb shell wm size 1200x2640
+            adb shell wm density 480
+            adb shell wm size
+            adb shell dumpsys webviewupdate | grep -i 'Current WebView'
+            echo AF_NO_GMS
+          fi
           adb shell input keyevent 82
           adb install "$PROJECT/app/build/outputs/apk/debug/app-debug.apk"
           adb install "$PROJECT/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
