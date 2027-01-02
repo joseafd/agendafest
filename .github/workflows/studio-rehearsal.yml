@@ -1,0 +1,29 @@
+name: Ensayo aislado de Studio
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'scripts/studio-rehearsal.cjs'
+      - 'scripts/karmoy-test.json'
+      - '.github/workflows/studio-rehearsal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm --prefix importador ci
+      - name: Recorrido controlado con horarios de referencia
+        run: node scripts/studio-rehearsal.cjs
+      - name: Contrastar la web oficial sin publicar
+        if: success()
+        run: node scripts/studio-rehearsal.cjs --live
