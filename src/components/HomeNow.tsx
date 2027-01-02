@@ -11,9 +11,9 @@ import {MusicFriends,MusicMatch} from './MusicFriends';
 import './HomeNow.css';
 
 const words={
- es:['Ahora en el festival','En curso','Siguiente','Ver horarios','Abrir festival'],
- en:['Now at the festival','On now','Next','View timetable','Open festival'],
- fr:['En ce moment au festival','En cours','À suivre','Voir les horaires','Ouvrir le festival']
+ es:['Ahora en el festival','En curso','Siguiente','Ver horarios','Abrir festival','No tienes actuaciones guardadas en esta edición.'],
+ en:['Now at the festival','On now','Next','View timetable','Open festival','You have no saved shows for this edition.'],
+ fr:['En ce moment au festival','En cours','À suivre','Voir les horaires','Ouvrir le festival','Vous n’avez enregistré aucun concert pour cette édition.']
 };
 export function duringFestival({config:c}:FestivalEdition,now:number){
  if(!c.timezone||!c.startDate||!c.endDate)return false;
@@ -50,6 +50,7 @@ export default function HomeNow({editions,language,followed,onOpen}:Props){
      <section className="af-home-live" aria-label={t[0]+' · '+visibleName}>
        <h2><Clock size={20} aria-hidden="true"/>{t[0]}</h2>
        <strong>{visibleName}</strong>
+       {!!shows.length&&!ids.length&&<p>{t[5]}</p>}
        {current.map(s=>line(s,t[1]))}
        {next&&line(next,t[2])}
        <MeetingNow rows={bookings} language={language} now={now}/>

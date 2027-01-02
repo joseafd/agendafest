@@ -1,4 +1,4 @@
-import {expect,it} from 'vitest';
+import {expect,it,vi} from 'vitest';
 import {render,screen,fireEvent} from '@testing-library/react';
 import {gaps,liveShows,timeline} from '../../src/services/festivalWindows';
 import {musicIndex} from '../../src/components/MusicFriends';
@@ -30,4 +30,29 @@ it('no ofrece huecos con planes incompletos',()=>{
  fireEvent.click(screen.getByText('Buscar hueco'));
  fireEvent.click(screen.getByLabelText('Ana'));
  expect(screen.getByText(/Faltan horarios/)).toBeTruthy();
+});
+it.each([
+ ['2027-04-29T21:45:00Z','23:45'],
+ ['2027-04-29T22:05:00Z','00:05']
+])('busca hasta el último pase y conserva la jornada en %s',(instant,from)=>{
+ vi.spyOn(Date,'now').mockReturnValue(Date.parse(instant));
+ render(<FestivalNow edition={edition} language="es" data={data}/>);
+ fireEvent.click(screen.getByText('Buscar hueco'));
+ fireEvent.click(screen.getByLabelText('Ana'));
+ expect((screen.getByLabelText('Jornada') as HTMLSelectElement).value).toBe('2027-04-29');
+ expect((screen.getByLabelText('Desde') as HTMLInputElement).value).toBe(from);
+ const until=screen.getByLabelText('Hasta') as HTMLInputElement;
+ expect(until.value).toBe('00:55');
+ expect(screen.getByText(/Franja sin conciertos/)).toBeTruthy();
+ fireEvent.change(until,{target:{value:'23:30'}});
+ expect(screen.getByText(/ya ha terminado/)).toBeTruthy();
+ expect(until.value).toBe('23:30');
+});
+it('oculta el formulario sin amigos o sin permiso y diferencia los motivos',()=>{
+ const view=render(<FestivalNow edition={edition} language="es" data={{...data,friends:[]}}/>);
+ expect(screen.getByText(/crea una invitación/)).toBeTruthy();
+ expect(screen.queryByLabelText('Desde')).toBeNull();
+ view.rerender(<FestivalNow edition={edition} language="es" data={{...data,friends:[{...friend,plan:null}]}}/>);
+ expect(screen.getByText(/debe compartir contigo/)).toBeTruthy();
+ expect(screen.queryByLabelText('Jornada')).toBeNull();
 });

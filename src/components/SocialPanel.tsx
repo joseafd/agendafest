@@ -99,10 +99,11 @@ export function SocialPanel({editions,language,refresh,plans}:{plans?:Plans;edit
   },[ed]);
   return <fieldset className="af-social" disabled={busy}>
     <label>{t.edition}
-      <select value={ed} onChange={ev=>{seq.current++;choose(ev.target.value);setData(undefined);setDialog(undefined);setError(false);setNotice('');}}>
+      <select aria-describedby="af-selected-edition" value={ed} onChange={ev=>{seq.current++;choose(ev.target.value);setData(undefined);setDialog(undefined);setError(false);setNotice('');}}>
         {ordered.map(e=><option key={e.config.edicionId} value={e.config.edicionId}>{editionName(e)}</option>)}
       </select>
     </label>
+    <strong id="af-selected-edition" style={{display:'block',overflowWrap:'anywhere'}}>{editionName(edition)}</strong>
     <p role="status">{error?t.error:!display?t.wait:notice}</p>
     {!display&&plans?.items.length?<FestivalNow plans={plans} edition={edition} language={language}/>:null}
     {display&&<>
@@ -119,7 +120,7 @@ export function SocialPanel({editions,language,refresh,plans}:{plans?:Plans;edit
       <Propose key={'meet'+ed} edition={edition} data={display} language={language}/>
       <FestivalNow plans={plans} key={ed} edition={edition} data={display} language={language}/>
       <h2>{t.friends} · {display.friends.length}</h2>
-      <p className="af-social-confirm"><strong>{editionName(edition)}</strong><br/>
+      <p className="af-social-confirm">
         {display.friends.some(f=>f.sharing)
           ? {es:'Tu agenda está compartida con ',en:'Your schedule is shared with ',fr:'Votre programme est partagé avec '}[language] + display.friends.filter(f=>f.sharing).map(f=>f.alias).join(', ')
           : {es:'Solo tú puedes ver tu agenda completa.',en:'Only you can see your full schedule.',fr:'Vous seul voyez votre programme complet.'}[language]}

@@ -98,3 +98,12 @@ it('no muestra festivales ajenos o futuros y respeta una cita manual sin horario
  render(<HomeNow {...props}/>);
  expect(screen.queryByText('Ahora en el festival')).toBeNull();
 });
+
+it('seguir sin guardar actuaciones explica el estado y conserva el acceso a horarios',()=>{
+ cache.mockReturnValue(plan([]));
+ const open=vi.fn();
+ render(<HomeNow editions={[edition]} language="es" followed={[ed]} onOpen={open}/>);
+ expect(screen.getByText(/No tienes actuaciones guardadas/)).toBeTruthy();
+ fireEvent.click(screen.getByText('Ver horarios'));
+ expect(open).toHaveBeenCalledWith(ed,true);
+});

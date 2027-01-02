@@ -89,3 +89,57 @@ it('Copenhell 2027 · el traslado fuera del festival retira solo el pase anuncia
     ui.unmount();
   } finally {localStorage.clear();rmSync(root,{recursive:true,force:true});}
 });
+
+it('reabre carteles sucesivos y sustituye un pase sin heredar la selección de la baja',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'studio-relevo-'));
+ const file=join(root,'announcements.json');
+ localStorage.clear();
+ try {
+  writeFileSync(file,'[]');
+  const tx={url:'https://example.org/anuncio',resourceUploads:[],draft:undefined};
+  const edition={name:'Ensayo',year:2099};
+  const store=createStore(root);
+  const review=(saved:unknown,events:unknown[]=[])=>prepareAnnouncement(saved,()=>'ensayo',file,events);
+  const catalog=()=>includeAnnouncements([],null,JSON.parse(readFileSync(file,'utf8')));
+  review(store.save(tx,edition,[]));
+  const first=tx.url='https://example.org/cartel-1';
+  const one=store.save(tx,edition,[{artistName:'Alpha'}]);
+  review(one);
+  const ref={name:'Alpha',editionId:'ensayo-2099',url:first,festival:edition.name};
+  toggleAgendaAppearance(ref);
+  tx.url='https://example.org/cartel-2';
+  const two=store.save(tx,edition,[...one.lineup,{artistName:'Beta'}]);
+  review(two);
+  const day='2099-06-08',stage='Norte';
+  const dated={...edition,startDate:day,endDate:day,timezone:'Europe/Madrid',location:'Avilés'};
+  tx.url='https://example.org/dias';
+  const daily=store.save(tx,dated,two.lineup.map((r:object)=>({...r,day,stage})));
+  review(daily);
+  expect(daily.pending).toEqual(['horarios (2)']);
+  const reopened=createStore(root);
+  const draft=reopened.current(tx.draft);
+  tx.url='https://example.org/horarios';
+  const full=reopened.save(tx,dated,draft.lineup.map((r:object,i:number)=>({...r,startTime:i?'23:00':'22:00',endTime:i?'00:15':'23:00'})));
+  expect(full.pending).toEqual([]);
+  review(full);
+  const [alpha,beta]=full.lineup;
+  expect(alpha.announcedAt).toBe(first);
+  linkAgendaSelection(ref,{actId:alpha.appearanceKey,day,stage,band:'Alpha',start:'22:00',end:'23:00',manual:true});
+  expect(readScheduledAgenda(ref.editionId)).toEqual([alpha.appearanceKey]);
+  tx.url='https://example.org/sustitucion';
+  const replaced=reopened.save(tx,dated,[{artistName:'Gamma',day,stage,startTime:'22:00',endTime:'23:00'},beta]);
+  const before=readFileSync(file,'utf8');
+  expect(()=>review(replaced)).toThrow();
+  expect(readFileSync(file,'utf8')).toBe(before);
+  review(replaced,[{name:'Alpha',url:first,cancelled:true,date:'2026-12-01',source:tx.url}]);
+  const final=createStore(root).current(tx.draft);
+  expect(final.lineup[0].appearanceKey).not.toBe(alpha.appearanceKey);
+  expect(final.lineup[1]).toMatchObject({appearanceKey:beta.appearanceKey,endTime:'00:15'});
+  expect(final.pending).toEqual([]);
+  expect(catalog()[0].lineupWatch?.artists.map(a=>a.name).sort()).toEqual(['Beta','Gamma']);
+  const ui=render(<AgendaReconciler catalog={catalog()} editions={[]}>{null}</AgendaReconciler>);
+  await waitFor(()=>expect(readScheduledAgenda(ref.editionId)).toEqual([]));
+  expect(readAnnouncedAgenda()).toMatchObject([{name:'Alpha',cancelled:tx.url}]);
+  ui.unmount();
+ } finally {localStorage.clear();rmSync(root,{recursive:true,force:true});}
+});

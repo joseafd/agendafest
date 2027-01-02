@@ -63,3 +63,16 @@ it('no vuelve a pintar un resultado anterior tras cambiar de edición',async()=>
  await act(async()=>finish(initial));
  expect(screen.queryByText('Ana')).toBeNull();
 });
+
+it('identifica la edición completa junto al selector incluso sin respuesta del servidor',()=>{
+ request.mockReturnValue(new Promise(()=>{}));
+ const other={...edition,config:{...edition.config,year:2028,edicionId:'other',startDate:'2028-04-29',endDate:'2028-05-01'}};
+ render(<SocialPanel editions={[edition,other]} language="es" refresh={vi.fn()}/>);
+ const picker=screen.getByLabelText('Festival y edición');
+ const label=document.getElementById(picker.getAttribute('aria-describedby')!);
+ for(const [value,year] of [[ed,'2027'],['other','2028']]){
+   fireEvent.change(picker,{target:{value}});
+   expect(label?.textContent).toContain(edition.config.visibleName);
+   expect(label?.textContent).toContain(year);
+ }
+});
