@@ -1,16 +1,19 @@
 // Build only. No Cloudflare credentials or database connection required.
 import {build} from 'vite';
-import {readFile,readdir,unlink,stat} from 'node:fs/promises';
+import {readFile,readdir,unlink,stat,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {settings} from './native-pilot.mjs';
 
-const version='v010';
+const version='v011';
 for(const key of Object.keys(process.env)) if(key.startsWith('VITE_')) delete process.env[key];
 const define=Object.fromEntries(Object.entries({...settings,VITE_NATIVE_PILOT:'0'})
   .map(([k,v])=>['import.meta.env.'+k,JSON.stringify(v)]));
 await build({envFile:false,define,build:{assetsDir:'assets/'+version}});
 await unlink('dist/CNAME');
+const headers='/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referrer\n';
+await writeFile('dist/_headers',headers,{flag:'wx'});
+assert.equal(await readFile('dist/_headers','utf8'),headers);
 execFileSync(process.execPath,['scripts/offline-build.mjs'],{stdio:'inherit'});
 const html=await readFile('dist/index.html','utf8');
 const worker=await readFile('dist/sw.js','utf8');
