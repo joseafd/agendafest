@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### Auditoría posterior a v010 y prueba de bloqueo
+
+[Balance de las siete fases, pruebas y prioridades de uso](REVISION_V010.md). En 4ed68fb pasaron la verificación integral y el ensayo ampliado con dos cuentas de Supabase aislado. El bloqueo retira la cita y una nueva amistad no recupera los permisos anteriores. En el catálogo consultado hay 918 fichas vinculadas y ningún grupo repetido por clave de búsqueda.
+
+Mantener las pruebas internas. Revisar primero la franja predeterminada de Buscar hueco, que termina a las 23:30 incluso si aún hay conciertos. Pendientes el ciclo con correo real en v010 y la validación física. Sin despliegue nuevo y con los 216 cambios locales anteriores preservados.
+
 ### Piloto v010 publicado y jornada simulada
 
 [Resultado del despliegue y ensayo](PILOTO_V010.md). Solo piloto web, despliegue d29e1205. Migración 006 aplicada en Supabase y permisos comprobados. Transición desde v009 con varias recargas sin vaciar la caché. Sesión, favoritos y tres actuaciones de Roadburn conservados. Solape de SYLOSIS y Fury comprobado en la interfaz. Quedada, avisos y pérdida de cobertura simulados en local.

@@ -67,6 +67,10 @@ Criterio técnico: usar un formato común de programación parcial, fecha confir
 
 Las fases no son compartimentos rígidos, pero la prioridad inmediata acordada el 23 de diciembre (decisión 40) es revisar el estado local y consolidar Mi agenda antes de iniciar un nuevo bloque técnico de Mis amigos. Se mantienen los cuatro pilares y las dependencias MA3/A1 y MA4/A2–A3. La verificación física móvil no se sustituye por CI o emulación. Las fases son objetivos, no fechas de compromiso ni autorización automática de implementación.
 
+### Revisión del 2 de enero de 2027 tras v010
+
+[Balance actualizado de las siete fases](REVISION_V010.md). Se mantienen las prioridades. Los recuentos de identidad anteriores son históricos. El piloto ya incorpora 006 con la decisión 82. Las pruebas aisladas de comunidad no cierran los criterios de dispositivos reales ni de distribución.
+
 ### Revisión del 1 de enero de 2027
 
 El piloto ha avanzado en las fases 3 y 4 con autorización posterior al plan del 28 de diciembre. Hay pruebas con dos cuentas de amistad, permisos y retirada de acceso, coincidencias, propuestas, respuestas y solapes. La planificación y los permisos se mantienen separados. Las pruebas en navegador y la verificación automática de la PWA no cierran la fase 3. Sigue pendiente el recorrido físico de iPhone y Android, incluida la prueba de actualización, arranque en frío sin cobertura y recepción de avisos en el calendario del dispositivo.
