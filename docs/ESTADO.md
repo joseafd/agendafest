@@ -6,15 +6,19 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
-### Cuatro pilares, Android 0.2.4 y piloto v010 preparado
+### Piloto v010 publicado y jornada simulada
+
+[Resultado del despliegue y ensayo](PILOTO_V010.md). Solo piloto web, despliegue d29e1205. Migración 006 aplicada en Supabase y permisos comprobados. Transición desde v009 con varias recargas sin vaciar la caché. Sesión, favoritos y tres actuaciones de Roadburn conservados. Solape de SYLOSIS y Fury comprobado en la interfaz. Quedada, avisos y pérdida de cobertura simulados en local.
+
+Pendientes la prueba con dos cuentas desechables aprobadas y correo real, la recarga sin red en el dominio publicado y los dispositivos físicos, incluido el Huawei aplazado. Sin cambios en main ni monitores. Se preservan los 216 cambios locales previos.
+
+### Cuatro pilares y Android 0.2.4
 
 [Paquetes, huellas y procedimiento](PILOTO_V010.md). En 666f4e5 se unificó el acceso a la exploración de festivales desde Seguidos e Histórico, se añadió el año a las tarjetas guardadas y se simplificó Mis bandas con foco directo en la búsqueda. Mi agenda explica la selección desde el cartel y permite revisar solapes de actuaciones y quedadas. Mis amigos identifica a los lectores de la agenda completa por edición y recupera la sección tras entrar con código.
 
 [APK de depuración 0.2.4 (8)](https://github.com/joseafd/agendafest/actions/runs/53298911008) generada y comprobada. [Dos arranques en modo avión con y sin servicios Google](https://github.com/joseafd/agendafest/actions/runs/53298910943) correctos. [Ensayo Android Release 9](https://github.com/joseafd/agendafest/actions/runs/53298911080/job/165060043238) superado con certificado temporal. No se preparó una nueva versión de iOS.
 
 [Verificación integral de 1d4eb45](https://github.com/joseafd/agendafest/actions/runs/53299180834) tras actualizar la prueba de pestañas. 395 pruebas de interfaz superadas y dos omitidas en FestivalIntake. [Paquete v010](https://github.com/joseafd/agendafest/actions/runs/53299180717) con 245 archivos, sin CNAME. Recorrido de tres anchuras con cuenta simulada y recuperación de la selección tras recarga sin red mediante el trabajador de servicio en servidor local. Sin acceso a cuentas reales.
-
-Sigue publicado v009. Antes de proceder se requiere autorización para la migración 006 y el despliegue exclusivo del piloto. Quedan la transición real desde v009, las dos cuentas de ensayo con correo y la comprobación física aplazada. Sin cambios en producción, monitores o los 216 cambios locales anteriores.
 
 ### Denuncias, Android sin Google y auditoría de navegación
 
