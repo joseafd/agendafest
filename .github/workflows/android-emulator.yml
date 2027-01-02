@@ -81,33 +81,7 @@ jobs:
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
           if [[ '${{ matrix.image }}' == 'default' ]]; then
             adb shell pm list packages > "$RUNNER_TEMP/packages"
-            if grep -Eq '^package:com\.(google\.android\.gms|android\.vending)\s*
-          adb install "$PROJECT/app/build/outputs/apk/debug/app-debug.apk"
-          adb install "$PROJECT/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
-          # The system may still bring up a network after sys.boot_completed.
-          # Wait for the default network to disappear before starting the app.
-          sleep 12
-          for pass in saved passed; do
-            for attempt in {1..12}; do
-              adb shell cmd connectivity airplane-mode enable
-              adb shell svc wifi disable
-              adb shell svc data disable
-              sleep 3
-              adb shell dumpsys connectivity > "$RUNNER_TEMP/net"
-              grep 'Active default network:' "$RUNNER_TEMP/net" || true
-              if grep -Eiq 'Active default network: (none|null)' "$RUNNER_TEMP/net"; then break; fi
-            done
-            adb shell cmd connectivity airplane-mode
-            adb shell ip route
-
-            echo "Validando $pass"
-            adb shell am force-stop com.agendafest.app.piloto
-            sleep 3
-            adb get-state
-            adb shell am instrument -w -e expected "$pass" -e class com.agendafest.app.piloto.MobileSmokeTest com.agendafest.app.piloto.test/androidx.test.runner.AndroidJUnitRunner | tee "$RUNNER_TEMP/result"
-            grep -F 'OK (1 test)' "$RUNNER_TEMP/result"
-          done
- "$RUNNER_TEMP/packages"; then exit 1; fi
+            if grep -Eq '^package:com\.(google\.android\.gms|android\.vending)\s*$' "$RUNNER_TEMP/packages"; then exit 1; fi
             grep -q '^package:android' "$RUNNER_TEMP/packages"
             adb shell wm size 1200x2640
             adb shell wm density 480
