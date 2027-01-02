@@ -20,9 +20,7 @@
     }
   } finally { await vault('clear'); }
   if ((await vault('read')).value || localStorage.getItem('af:pilot:session')) throw Error('clear');
-  const originalFetch=window.fetch;
-  window.fetch=(url,...args)=>String(url).startsWith('https://api.counterapi.dev/')
-    ? Promise.resolve(new Response('{}')) : originalFetch.call(window,url,...args);
+
   document.querySelector('.pilot-account').close();
   await wait(300);
   const restored=localStorage.getItem('af-smoke-phase')==='saved';

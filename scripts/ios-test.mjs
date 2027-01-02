@@ -34,8 +34,8 @@ const pbx=join(project,'project.pbxproj');
 const source=await readFile(pbx,'utf8');
 assert.ok(source.includes(id));
 assert.equal(source.split('MARKETING_VERSION = 1.0;').length,3);
-await writeFile(pbx,source.replaceAll('MARKETING_VERSION = 1.0;','MARKETING_VERSION = 0.2.1;')
-  .replaceAll('CURRENT_PROJECT_VERSION = 1;','CURRENT_PROJECT_VERSION = 3;')
+await writeFile(pbx,source.replaceAll('MARKETING_VERSION = 1.0;','MARKETING_VERSION = 0.2.3;')
+  .replaceAll('CURRENT_PROJECT_VERSION = 1;','CURRENT_PROJECT_VERSION = 6;')
   .replaceAll('TARGETED_DEVICE_FAMILY = "1,2";','TARGETED_DEVICE_FAMILY = 1;'));
 const storyboard=join(native,'Base.lproj/Main.storyboard');
 const xml=await readFile(storyboard,'utf8');

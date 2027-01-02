@@ -10,3 +10,5 @@ export function withOfflineEditions(current:CatalogEntry[]) {
 }
 
 export {includeAnnouncements} from './studioAnnouncements';
+export {roadburnEdition} from './roadburnFeed';
+export {resurrection2027} from '../data/resurrection2027';

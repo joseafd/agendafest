@@ -1,4 +1,3 @@
-import { MusicFriends } from './components/MusicFriends';
 import { pendingFriend } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -9,8 +8,6 @@ import type { Language } from './utils/translations';
 import { AgendaReconciler } from './components/AgendaReconciler';
 import { EditionBoundary } from './components/EditionBoundary';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
-import { roadburnEdition } from './services/roadburnFeed';
-import { resurrection2027 } from './data/resurrection2027';
 const offlineCatalogPromise = import('./services/offlineCatalog');
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
@@ -18,6 +15,8 @@ import { getInitialResurrectionWatch } from './services/resurrectionLineup';
 import { AppShell } from './components/AppShell';
 import type { Pillar } from './components/AppShell';
 import { FestivalNewsContext, getInitialFestivalNews } from './services/festivalNews';
+
+const MusicFriends = lazy(() => import('./components/MusicFriends').then(module => ({ default: module.MusicFriends })));
 
 const RoadburnPreview = lazy(() => import('./components/RoadburnPreview').then(module => ({
   default: module.RoadburnPreview,
@@ -204,6 +203,7 @@ export default function App() {
     Promise.all([agendaFestDataPromise, loadTestPilots(), offlineCatalogPromise])
       .then(([module, pilots, packaged]) => {
         if (!mounted) return;
+        const {roadburnEdition,resurrection2027} = packaged;
         setOffline(packaged);
         setTestPilots(pilots);
         setAgendaFestData({
@@ -292,9 +292,9 @@ export default function App() {
       editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
   }
 
-  if (selectedEdition === roadburnEdition) return showPage(<RoadburnPreview language={language} editions={editionsList}
+  if (selectedEdition === offline?.roadburnEdition) return showPage(<RoadburnPreview language={language} editions={editionsList}
     onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
-  if (selectedEdition === resurrection2027) return showPage(<ResurrectionPreview language={language}
+  if (selectedEdition === offline?.resurrection2027) return showPage(<ResurrectionPreview language={language}
     watch={resurrectionWatch} editions={editionsList} onOpenEdition={setSelectedEditionId} onBack={() => setSelectedEditionId(null)} />);
 
   return showPage(

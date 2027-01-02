@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(root);
 const [os,number,...extra]=process.argv.slice(2);
-assert.ok(['android','ios'].includes(os) && /^[1-9]\d{0,8}$/.test(number) && Number(number)>4,
-  'Uso: node scripts/private-beta.mjs android|ios NUMERO (entero mayor que 4)');
+assert.ok(['android','ios'].includes(os) && /^[1-9]\d{0,8}$/.test(number) && Number(number)>6,
+  'Uso: node scripts/private-beta.mjs android|ios NUMERO (entero mayor que 6)');
 const win=process.platform==='win32';
 const run=(bin,args,cwd=root)=>execFileSync(bin,args,{cwd,stdio:'inherit',windowsHide:true});
 if(os==='ios') assert.equal(process.platform,'darwin');
@@ -44,7 +44,7 @@ if(os==='ios'){
     '-destination','generic/platform=iOS','-archivePath',archive,'-derivedDataPath',join(stage,'DerivedData'),
     'CODE_SIGNING_ALLOWED=NO','archive']);
   const plist=join(archive,'Products/Applications/App.app/Info.plist');
-  for(const [key,value] of Object.entries({CFBundleVersion:number,CFBundleIdentifier:'com.agendafest.app.piloto',DTPlatformName:'iphoneos'})){
+  for(const [key,value] of Object.entries({CFBundleShortVersionString:'0.2.3',CFBundleVersion:number,CFBundleIdentifier:'com.agendafest.app.piloto',DTPlatformName:'iphoneos'})){
     assert.equal(execFileSync('plutil',['-extract',key,'raw','-o','-',plist],{encoding:'utf8'}).trim(),value);
   }
   console.log('Archivo iPhoneOS Release verificado sin firma de distribución:',archive);
