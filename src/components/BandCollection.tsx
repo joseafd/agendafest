@@ -51,6 +51,8 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
   const [attempt, setAttempt] = useState(0);
   const [roadburn, setRoadburn] = useState(getCachedRoadburnFeed);
   const [selected, setSelected] = useState<LibraryBand | null>(null);
+  const searchRequested = useRef(false);
+  const tabs = {es:['Seguidas','Explorar'],en:['Following','Explore'],fr:['Suivis','Explorer']}[language];
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     let active = true;
@@ -66,7 +68,7 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
     });
     return () => { active = false; };
   }, []);
-  useEffect(() => { if (visible && view) heading.current?.focus({ preventScroll: true }); }, [view, visible]);
+  useEffect(() => { if (visible && view) { if (view === "discover" && searchRequested.current) { searchRequested.current=false; heading.current?.parentElement?.querySelector<HTMLInputElement>("input[type=search]")?.focus(); } else heading.current?.focus({ preventScroll: true }); } }, [view, visible]);
   useEffect(() => { if (!visible) setSelected(null); }, [visible]);
 
   const discover = view === 'discover';
@@ -106,10 +108,15 @@ export function BandCollection({ editions, catalog = emptyCatalog, resurrectionW
       </button>}
       <h1 ref={heading} tabIndex={-1}>{embedded ? shared.saved : discover ? shared.discover : shared.saved}</h1>
       <nav className="af-library-nav af-pillar-tabs" aria-label={`${shared.saved} / ${shared.discover}`}>
-        <button type="button" aria-pressed={!discover} onClick={() => onView('saved')}>{shared.saved}</button>
-        <button type="button" aria-pressed={discover} onClick={() => onView('discover')}>{shared.discover}</button>
+        <button type="button" aria-pressed={!discover} onClick={() => onView('saved')}>{embedded ? tabs[0] : shared.saved}</button>
+        <button type="button" aria-pressed={discover} onClick={() => onView('discover')}>{embedded ? tabs[1] : shared.discover}</button>
       </nav>
-      {!directory ? status : <BandList key={view} bands={discover ? bands : savedBands} language={language} onOpen={setSelected}
+      {!directory ? status : embedded && !discover && !savedBands.length ?
+        <div className="af-pillar-panel"><p>{shared.empty}</p>
+          <button type="button" className="af-explore-cta" onClick={()=>{searchRequested.current=true;onView('discover');}}>
+            <Search size={18} aria-hidden="true"/>{text.search}
+          </button>
+        </div> : <BandList key={view} bands={discover ? bands : savedBands} language={language} onOpen={setSelected}
         directory={directory} saved={saved} showNoUpcoming={!discover} />}
     </div>
     {detail}

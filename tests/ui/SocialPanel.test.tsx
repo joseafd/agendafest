@@ -38,6 +38,7 @@ it('consultar no comparte, y compartir requiere confirmar persona y edición',as
  expect(request).toHaveBeenCalledTimes(1);
  fireEvent.click(screen.getByText('Confirmar'));
  await screen.findByText('Dejar de compartir');
+ expect(screen.getByText(/Tu agenda está compartida con Ana/)).toBeTruthy();
  expect(request).toHaveBeenLastCalledWith('af_social',{accion:'compartir',ed,persona:'a',valor:undefined});
 });
 it('invalida la agenda sin red y aplica la retirada antes de volver a mostrar datos',async()=>{

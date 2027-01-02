@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(root);
 const [os,number,...extra]=process.argv.slice(2);
-assert.ok(['android','ios'].includes(os) && /^[1-9]\d{0,8}$/.test(number) && Number(number)>6,
-  'Uso: node scripts/private-beta.mjs android|ios NUMERO (entero mayor que 6)');
+assert.ok(['android','ios'].includes(os) && /^[1-9]\d{0,8}$/.test(number) && Number(number)>(os==='android'?8:6),
+  'Uso: node scripts/private-beta.mjs android|ios NUMERO (entero mayor que 8 en Android o 6 en iOS)');
 const win=process.platform==='win32';
 const run=(bin,args,cwd=root)=>execFileSync(bin,args,{cwd,stdio:'inherit',windowsHide:true});
 if(os==='ios') assert.equal(process.platform,'darwin');
@@ -58,7 +58,7 @@ if(os==='ios'){
   const aligned=join(stage,'aligned.apk');
   run(join(tools,'zipalign'+(win?'.exe':'')),['-P','16','-f','4',unsigned,aligned]);
   const info=execFileSync(join(tools,'aapt'+(win?'.exe':'')),['dump','badging',aligned],{encoding:'utf8'});
-  assert.ok(info.includes("package: name='com.agendafest.app.piloto' versionCode='"+number+"' versionName='0.2.3-piloto'"));
+  assert.ok(info.includes("package: name='com.agendafest.app.piloto' versionCode='"+number+"' versionName='0.2.4-piloto'"));
   assert.ok(!info.includes('application-debuggable'));
   console.log('Release sin depuración, alineada y sin firmar:',aligned);
   if(sign || rehearsal){

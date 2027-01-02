@@ -56,15 +56,16 @@ export function FestivalCard({
     return { label: edition.stages?.length ? t(language, 'hoursPending') : t(language, 'lineupAnnounced'), tone: 'warning' };
   };
 
+  const title = config.visibleName.includes(String(config.year)) ? config.visibleName : config.visibleName + ' ' + config.year;
   const status = getStatus();
   const dates = formatDatesByLang(language, config.startDate, config.endDate);
 
   return (
     <article className="af-spotlight-card">
       <button className="af-spotlight-open" type="button" onClick={onClick}
-        aria-label={`${config.visibleName}. ${dates} · ${formatFestivalLocation(config.location, language)}. ${status.label}`}>
+        aria-label={`${title}. ${dates} · ${formatFestivalLocation(config.location, language)}. ${status.label}`}>
         <FestivalPosterArtwork festival={config} />
-        <strong>{config.visibleName}</strong>
+        <strong>{title}</strong>
         <span className="af-saved-card-status" data-tone={status.tone}>{status.label}</span>
         <span>{[dates, formatFestivalLocation(config.location, language)].filter(Boolean).join(' · ')}</span>
       </button>

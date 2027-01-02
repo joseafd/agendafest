@@ -91,7 +91,7 @@ export default function App() {
   // A normal launch or reload always starts on the global Home.
   // Explicit shared links can still select their target edition below.
   const [route, setRoute] = useState<{ section: Pillar; editionId: string | null }>(() => {
-    if (pendingFriend()) return {section:'friends',editionId:null};
+    if (pendingFriend() || window.history.state?.afReturnFriends===true) return {section:'friends',editionId:null};
     const retry = window.history.state?.afRetryEdition;
     return { section: 'home', editionId: typeof retry === 'string' ? retry : null };
   });
@@ -118,6 +118,7 @@ export default function App() {
     if (!historyReady.current) {
       const state = { ...window.history.state, afRoute: routeRef.current };
       delete state.afRetryEdition;
+      delete state.afReturnFriends;
       window.history.replaceState(state, '');
       historyReady.current = true;
     }

@@ -112,3 +112,10 @@
 }
 .af-personal-agenda .af-agenda-detail-open { display: flex; width: 100%; justify-content: space-between; min-height: 48px; color: var(--af-accent); font-weight: 750; }
 .af-personal-agenda .af-personal-agenda-unresolved { background: var(--af-surface); border: 1px solid var(--af-border); border-radius: 12px; }
+
+.af-personal-agenda .af-review-clashes {
+  display:block; min-height:44px; margin:4px 0 0 auto; padding:8px 14px;
+  background:#fff3dd; color:#783d17; border:1px solid #e8c492;
+  border-radius:12px; font:inherit; font-weight:700; cursor:pointer;
+}
+.af-personal-agenda .af-agenda-conflicts:focus { outline:2px solid currentColor; outline-offset:2px; }

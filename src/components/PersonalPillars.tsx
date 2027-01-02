@@ -29,9 +29,9 @@ import { ScheduledArtistArtwork } from './ScheduledArtistArtwork';
 import './PersonalAgenda.css';
 
 const copy = {
-  es: { agenda: 'Mi agenda', upcoming: 'Próximamente', history: 'Histórico', empty: 'Todavía no tienes conciertos guardados.', emptyPast: 'No tienes agendas de ediciones finalizadas.', description: 'Selecciona actuaciones en el apartado Horarios de cada festival. Aquí encontrarás todas tus actuaciones guardadas.', explore: 'Explorar festivales', saved: 'actuaciones guardadas', unresolved: 'selecciones sin datos disponibles', friends: 'Mis amigos', community: 'Comparte el festival', social: 'Aquí podrás consultar quién va, descubrir intereses en común y organizar encuentros.', unavailable: 'Mis amigos todavía no está disponible. Puedes seguir utilizando AgendaFest sin cuenta.' },
-  en: { agenda: 'My schedule', upcoming: 'Upcoming', history: 'Past', empty: 'You haven’t saved any shows yet.', emptyPast: 'You have no schedules for past editions.', description: 'Select shows in the Schedule section of each festival. All your saved shows will appear here.', explore: 'Explore festivals', saved: 'saved shows', unresolved: 'selections with no available data', friends: 'My friends', community: 'Share the festival', social: 'Find out who is going, discover shared interests and arrange meetups.', unavailable: 'My friends is not available yet. You can continue using AgendaFest without an account.' },
-  fr: { agenda: 'Mon agenda', upcoming: 'À venir', history: 'Historique', empty: 'Vous n’avez pas encore enregistré de concerts.', emptyPast: 'Vous n’avez pas d’agendas pour les éditions terminées.', description: 'Sélectionnez des concerts dans la rubrique Horaires de chaque festival. Retrouvez ici tous vos concerts enregistrés.', explore: 'Explorer les festivals', saved: 'concerts enregistrés', unresolved: 'sélections sans données disponibles', friends: 'Mes amis', community: 'Partagez le festival', social: 'Découvrez qui y va, vos intérêts communs et organisez des rendez-vous.', unavailable: 'Mes amis n’est pas encore disponible. Vous pouvez continuer à utiliser AgendaFest sans compte.' },
+  es: { agenda: 'Mi agenda', upcoming: 'Próximamente', history: 'Histórico', empty: 'Todavía no tienes conciertos guardados.', emptyPast: 'No tienes agendas de ediciones finalizadas.', description: 'Guarda actuaciones desde Horarios o desde el cartel, aunque todavía no tengan hora.', explore: 'Explorar festivales', saved: 'actuaciones guardadas', unresolved: 'selecciones sin datos disponibles', friends: 'Mis amigos', community: 'Comparte el festival', social: 'Aquí podrás consultar quién va, descubrir intereses en común y organizar encuentros.', unavailable: 'Mis amigos todavía no está disponible. Puedes seguir utilizando AgendaFest sin cuenta.' },
+  en: { agenda: 'My schedule', upcoming: 'Upcoming', history: 'Past', empty: 'You haven’t saved any shows yet.', emptyPast: 'You have no schedules for past editions.', description: 'Save shows from the schedule or the line-up, even before times are announced.', explore: 'Explore festivals', saved: 'saved shows', unresolved: 'selections with no available data', friends: 'My friends', community: 'Share the festival', social: 'Find out who is going, discover shared interests and arrange meetups.', unavailable: 'My friends is not available yet. You can continue using AgendaFest without an account.' },
+  fr: { agenda: 'Mon agenda', upcoming: 'À venir', history: 'Historique', empty: 'Vous n’avez pas encore enregistré de concerts.', emptyPast: 'Vous n’avez pas d’agendas pour les éditions terminées.', description: 'Ajoutez des concerts depuis les horaires ou la programmation, même avant l’annonce des heures.', explore: 'Explorer les festivals', saved: 'concerts enregistrés', unresolved: 'sélections sans données disponibles', friends: 'Mes amis', community: 'Partagez le festival', social: 'Découvrez qui y va, vos intérêts communs et organisez des rendez-vous.', unavailable: 'Mes amis n’est pas encore disponible. Vous pouvez continuer à utiliser AgendaFest sans compte.' },
 };
 const emptyCatalog: readonly CatalogEntry[] = [];
 const agendaViewCopy = {
@@ -68,6 +68,9 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   const [history, setHistory] = useState(false);
   const [selectedEdition, setSelectedEdition] = useState('');
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const conflictsPanel = useRef<HTMLElement>(null);
+  const reviewRequested = useRef(false);
+  const reviewLabel = {es:'Revisar solapes',en:'Review overlaps',fr:'Voir les conflits'}[language];
   const heading = useRef<HTMLHeadingElement>(null);
   const [, refresh] = useState(0);
   useEffect(() => active ? subscribeAgenda(() => refresh(value => value + 1)) : undefined, [active]);
@@ -146,8 +149,10 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
   }, [active, selectedEdition, inDetail]);
   useEffect(() => {
     if (active) {
-      heading.current?.focus({ preventScroll: true });
-      heading.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      const target = reviewRequested.current && conflictsPanel.current || heading.current;
+      reviewRequested.current = false;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
     }
   }, [active, inDetail, selectedEdition]);
   if (!active) return null;
@@ -169,11 +174,15 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
               <AgendaDateBadge edition={edition} language={language} />
               <span className="af-agenda-edition-copy"><strong>{agendaEditionName(edition)}</strong>
                 <small>{config.location || dates}</small><b className="af-agenda-count">{totals(count,row.bookings.length)}</b>
-                {(conflicts.length > 0 || row.bookingConflicts > 0) && <small className="af-agenda-row-alert">{labels.overlaps}{row.bookingConflicts?'':': '+conflicts.length}</small>}
                 {announcements.some(item => item.cancelled) && <small className="af-agenda-row-alert">{labels.cancelled}</small>}
                 {editionSelections.some(item => item.link?.changed) && <small className="af-agenda-row-alert">{labels.changed}</small>}
               </span><ChevronRight size={20} aria-hidden="true" />
             </button>
+            {(conflicts.length > 0 || row.bookingConflicts > 0) &&
+              <button type="button" className="af-review-clashes" aria-label={reviewLabel+' · '+agendaEditionName(edition)}
+                onClick={()=>{reviewRequested.current=true;openDetail(config.edicionId);}}>
+                {reviewLabel}{row.bookingConflicts?'':' ('+conflicts.length+')'}
+              </button>}
           </li>;
         })}</ul>
       </section>)}
@@ -195,7 +204,7 @@ export function PersonalAgenda({ editions, language, today, onOpen, onExplore, a
         <button type="button" aria-pressed={dayFilter === null} onClick={() => setSelectedDay(null)}>{view.allDays}</button>
         {dayKeys.map(day => <button key={day} type="button" aria-label={dayLabel(day)} aria-pressed={dayFilter === day} onClick={() => setSelectedDay(day)}>{day ? dateFormatter.format(new Date(day + 'T00:00:00Z')) : labels.day}</button>)}
       </div>}
-      {current && current.conflicts.length > 0 && <section className="af-agenda-conflicts" aria-label={labels.overlaps}><strong>{labels.overlaps}</strong><ul>{current.conflicts.map(({ first, second, overlapMinutes }) => <li key={JSON.stringify([first.id, second.id])}>{first.band} / {second.band} · {overlapMinutes} min</li>)}</ul></section>}
+      {current && (current.conflicts.length > 0 || current.bookingConflicts > 0) && <section ref={conflictsPanel} tabIndex={-1} className="af-agenda-conflicts" aria-label={labels.overlaps}><strong>{labels.overlaps}</strong><ul>{current.conflicts.map(({ first, second, overlapMinutes }) => <li key={JSON.stringify([first.id, second.id])}>{first.band} / {second.band} · {overlapMinutes} min</li>)}{current.bookings.flatMap(b=>b.clashes.filter(x=>!x.otherMeeting || b.q.id<x.otherMeeting).map((x,i)=><li key={b.q.id+":"+i}>{b.q.place} / {x.name} · {x.minutes} min</li>))}</ul></section>}
       {(current?.announcements ?? unknown).some(item => !item.cancelled) && <div className="af-agenda-pending-conflicts af-agenda-alert-title"><Clock size={20} aria-hidden="true"/><p>{labels.pendingConflicts}</p></div>}
       {dayKeys.filter(day => dayFilter === null || day === dayFilter).map(day => {
         const shows = current?.shows.filter(item => item.day === day) ?? [];

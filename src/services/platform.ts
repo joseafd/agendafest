@@ -250,5 +250,10 @@ export function restartPilot(invitation='') {
     window.location.reload();
     return;
   }
+  if (window.history.state?.afRoute?.section==='friends') {
+    window.history.replaceState({afReturnFriends:true},'','/');
+    window.location.reload();
+    return;
+  }
   window.location.replace('/');
 }

@@ -47,13 +47,13 @@ jobs:
           tools="$ANDROID_HOME/build-tools/36.0.0"
           "$tools/apksigner" verify --verbose *.apk
           "$tools/aapt" dump badging *.apk > "$RUNNER_TEMP/af-badging.txt"
-          grep "^package: name='com.agendafest.app.piloto' versionCode='6' versionName='0.2.3-piloto'" "$RUNNER_TEMP/af-badging.txt"
+          grep "^package: name='com.agendafest.app.piloto' versionCode='8' versionName='0.2.4-piloto'" "$RUNNER_TEMP/af-badging.txt"
           grep "^launchable-activity:" "$RUNNER_TEMP/af-badging.txt"
           unzip -tq *.apk
           unzip -p *.apk assets/public/index.html | grep -q 'AgendaFest'
       - uses: actions/upload-artifact@v4
         with:
-          name: AgendaFest-Android-0.2.3-piloto
+          name: AgendaFest-Android-0.2.4-piloto
           path: |
             android-artifacts/*.apk
             android-artifacts/*.sha256

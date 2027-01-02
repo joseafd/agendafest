@@ -119,6 +119,11 @@ export function SocialPanel({editions,language,refresh,plans}:{plans?:Plans;edit
       <Propose key={'meet'+ed} edition={edition} data={display} language={language}/>
       <FestivalNow plans={plans} key={ed} edition={edition} data={display} language={language}/>
       <h2>{t.friends} · {display.friends.length}</h2>
+      <p className="af-social-confirm"><strong>{editionName(edition)}</strong><br/>
+        {display.friends.some(f=>f.sharing)
+          ? {es:'Tu agenda está compartida con ',en:'Your schedule is shared with ',fr:'Votre programme est partagé avec '}[language] + display.friends.filter(f=>f.sharing).map(f=>f.alias).join(', ')
+          : {es:'Solo tú puedes ver tu agenda completa.',en:'Only you can see your full schedule.',fr:'Vous seul voyez votre programme complet.'}[language]}
+      </p>
       {!display.friends.length&&<p>{t.noFriends}</p>}
       {display.friends.map(f=>{
         const active=dialog?.id===f.id?dialog.action:undefined;

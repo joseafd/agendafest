@@ -45,4 +45,4 @@ jobs:
           export REHEARSAL_PASSWORD="$(openssl rand -hex 24)"
           echo "::add-mask::$REHEARSAL_PASSWORD"
           keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/rehearsal.p12" -storepass:env REHEARSAL_PASSWORD -alias agendafest -keyalg RSA -keysize 3072 -validity 1 -dname "CN=CI ephemeral"
-          node scripts/private-beta.mjs android 7 --rehearse
+          node scripts/private-beta.mjs android 9 --rehearse

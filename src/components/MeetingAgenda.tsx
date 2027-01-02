@@ -55,7 +55,7 @@ export function meetingRows(edition:FestivalEdition,plans:Plans,ids:string[]){
    const previous=new Date(Date.parse(date+'T00:00:00Z')-86400000).toISOString().slice(0,10);
    const festivalDay=+hour<c.dayEndHour&&previous>=c.startDate?previous:date;
    const clashes=[...shows,...bookings].filter(s=>s!==b&&s.end>b.start&&s.start<b.end)
-     .map(s=>({name:s.name,minutes:Math.ceil((Math.min(s.end,b.end)-Math.max(s.start,b.start))/60000)}));
+     .map(s=>({otherMeeting:'q' in s ? s.q.id : undefined,name:s.name,minutes:Math.ceil((Math.min(s.end,b.end)-Math.max(s.start,b.start))/60000)}));
    const show=b.q.act?all.find(s=>s.act.id===b.q.act):undefined;
    const changed=b.q.anchor&&(!show||![show.start,show.end].includes(Date.parse(b.q.anchor)));
    return {...b,day:festivalDay,clashes,changed,band:show?.act.band,pending:plans.pending[b.q.id],at:plans.at,zone:c.timezone};

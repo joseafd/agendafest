@@ -88,7 +88,7 @@ export const MyFestivalsSection: React.FC<MyFestivalsSectionProps> = ({
 
       {displayedMyFestivals.length === 0 ? (
         <HomeSavedEmpty message={history ? { es: 'No tienes ediciones finalizadas guardadas.', en: 'No past editions saved.', fr: 'Aucune édition terminée enregistrée.' }[language] : t(language, 'noSavedFestivals')}
-          action={history ? { es: 'Explorar festivales', en: 'Explore festivals', fr: 'Explorer les festivals' }[language] : t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
+          action={standalone ? { es: 'Explorar festivales', en: 'Explore festivals', fr: 'Explorer les festivals' }[language] : t(language, 'viewUpcomingFestivals')} onAction={onScrollToUpcoming} />
       ) : (
         <div className="af-home-poster-rail af-spotlight-grid">
           {displayedMyFestivals.map(ed => (
