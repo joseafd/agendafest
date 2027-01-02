@@ -254,9 +254,9 @@ insert into af.bloqueo(autor,destino)
  select a.id,b.id from af.usuario a cross join af.usuario b
  where (a.alias,b.alias) in (('Ana','Luis'),('Luis','Ana'),('Luis','Eva'))
  on conflict do nothing;
-do $begin
+do $$begin
  assert (select count(*)=3 from af.denuncia where motivo='otro');
-end$;
+end$$;
 do $$begin assert not has_function_privilege('anon','public.af_eliminar_cuenta(text)','execute');end$$;
 set role authenticated;
 do $$
