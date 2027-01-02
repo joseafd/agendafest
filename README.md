@@ -44,6 +44,9 @@ El sincronizador regenera `src/data/festivalData.ts` y `src/data/artistSocialLin
 
 ## AgendaFest Studio
 
+Para retirar una actuación de una ficha de anuncio ya preparada, guarda la baja manual y vuelve a preparar la ficha. Studio pide el enlace del comunicado del mismo sitio oficial y la fecha. Una reincorporación necesita un comunicado posterior. Conserva la dirección del anuncio original para identificar el pase. Si la fuente cambia o hay dos pases indistinguibles, revisa la identidad antes de continuar. Interrumpir la confirmación conserva la ficha anterior. El borrador local y la ficha preparada son independientes. Preparar la ficha no la publica.
+
+
 El importador local se inicia con:
 
 ```bash
@@ -138,7 +141,7 @@ No deben añadirse al repositorio `dist/`, `node_modules/`, archivos `.env`, cop
 
 ## Android de pruebas
 
-Descartar las versiones 0.2.0 y 0.2.1 de Android. Se podían quedar bloqueadas en la pantalla de carga al recuperar la sesión. La versión 0.2.2 se llama **AgendaFest Piloto** y utiliza `com.agendafest.app.piloto`. Puede convivir con la 0.1.0 sin cuentas. La instalación no importa preferencias ni sesiones. Con correo y código se accede a las **cuentas reales del piloto**. Los cambios sincronizados, invitaciones y permisos afectan también a la web. Usar cuentas de ensayo y no compartir códigos.
+Descartar las versiones 0.2.0 y 0.2.1 de Android. Se podían quedar bloqueadas en la pantalla de carga al recuperar la sesión. La versión 0.2.3 se llama **AgendaFest Piloto** y utiliza `com.agendafest.app.piloto`. Puede convivir con la 0.1.0 sin cuentas. La instalación no importa preferencias ni sesiones. Con correo y código se accede a las **cuentas reales del piloto**. Los cambios sincronizados, invitaciones y permisos afectan también a la web. Usar cuentas de ensayo y no compartir códigos.
 
 El generador recupera solo la URL y la clave pública de cliente del recurso de cuentas v009, cuya huella SHA-256 comprueba antes de extraer los valores. Si cambia o desaparece, la compilación se detiene hasta revisar el recurso. No se ejecuta código descargado. La sesión se cifra con una clave de Android Keystore y el puente se configura sin registros. La agenda sin conexión se mantiene en almacenamiento local de la aplicación. La firma de depuración es temporal. Android consulta el estado de la red para informar de la desconexión a la vista web. Una red disponible no garantiza que el servidor responda.
 
@@ -148,7 +151,7 @@ El [emulador Android](.github/workflows/android-emulator.yml) ejecuta una prueba
 
 En una copia limpia de develop, con Node 22 y las dependencias del archivo de bloqueo instaladas mediante `npm ci`, se puede generar el proyecto temporal con `npm run android:prepare`. Cada ejecución crea una carpeta local independiente `.af-android-*`. La consola muestra dónde abrir el proyecto con Android Studio. La compilación requiere JDK 21 y el SDK de Android 36 con Build Tools 36.0.0. Configura `ANDROID_HOME` para ese SDK.
 
-Para obtener la APK ejecuta `npm audit --omit=dev --audit-level=high` y, si pasa, `npm run android:apk`. La salida se guarda en `android-artifacts/AgendaFest-0.2.2-piloto.apk` con su archivo SHA-256. El flujo independiente de GitHub Actions se ejecuta en develop cuando cambia el generador o su flujo. Comprueba el paquete, la actividad de arranque, la firma y la integridad. Sus archivos caducan a los siete días. Usar solo una ejecución que haya superado también la verificación integral del mismo commit.
+Para obtener la APK ejecuta `npm audit --omit=dev --audit-level=high` y, si pasa, `npm run android:apk`. La salida se guarda en `android-artifacts/AgendaFest-0.2.3-piloto.apk` con su archivo SHA-256. El flujo independiente de GitHub Actions se ejecuta en develop cuando cambia el generador o su flujo. Comprueba el paquete, la actividad de arranque, la firma y la integridad. Sus archivos caducan a los siete días. Usar solo una ejecución que haya superado también la verificación integral del mismo commit.
 
 La clave de depuración puede cambiar entre ejecutores. Si una actualización instalable requiere desinstalar, se perderán las selecciones locales de esa instalación. Antes de probar una actualización, conservar las preferencias y acordar una firma estable para la beta.
 

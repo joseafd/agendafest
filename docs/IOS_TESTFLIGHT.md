@@ -23,7 +23,7 @@ El repositorio joseafd/agendafest es público a 1 de enero de 2027. El [flujo de
 
 Son ejemplos de cómputo, sin almacenamiento, impuestos ni conversión de divisas. En privado habría que comprobar el plan, los minutos disponibles, el presupuesto y las tarifas antes de habilitar macOS. Los ejecutores grandes se facturan también en repositorios públicos. [Facturación de Actions](https://docs.github.com/es/billing/concepts/product-billing/github-actions) y [tarifas](https://docs.github.com/es/billing/reference/actions-runner-pricing).
 
-## Proyecto de ensayo 0.2.1 (3)
+## Proyecto de ensayo 0.2.3 (6)
 
 Se usa el identificador provisional `com.agendafest.app.piloto` sin reservarlo en Apple. El generador comparte con Android la configuración pública del piloto v009 validada por huella. El acceso por código, la selección sincronizada, Mis amigos, privacidad y quedadas se conectan al piloto real al iniciar sesión. Las invitaciones continúan apuntando al piloto web. El complemento AgendaFestVault conserva la sesión en Keychain, accesible con el dispositivo desbloqueado y sin sincronización con iCloud. Ante un fallo no se escriben los tokens en almacenamiento web. La caché de agenda es independiente del almacén de credenciales.
 
