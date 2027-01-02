@@ -51,7 +51,7 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
     const name = decodeURIComponent(url(r).pathname.slice(1)) || 'index.html';
     if (name==='index.html') return new Response('<html>previous release</html>');
     const bytes=await readFile(join(dist,name));
-    const mime={'.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json'};
+    const mime={'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json'};
     if (/^assets\/.+\.(js|css)$/.test(name)) {
       assert.equal(options.integrity,'sha256-'+createHash('sha256').update(bytes).digest('base64'),name);
     }
@@ -105,6 +105,13 @@ test('apertura sin cobertura tras una visita y recursos sin visitar',async ()=>{
   }
   connected=false;
   assert.equal(await send('status','2027'),'ready');
+  const badges=(await readdir(join(dist,'assets'))).filter(name=>/-(logo|wordmark|thumb)-[\w-]+\.(webp|png|jpg)$/i.test(name));
+  assert.ok(badges.length);
+  for(const name of badges) {
+    const response=await request('./assets/'+name);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile(join(dist,'assets',name)));
+  }
+  console.log('AF_OFFLINE_BADGES',badges.length);
   assert.equal((await request(image)).status,200);
   cache.delete(url(image).href);
   assert.equal(await send('status','2027'),'partial');

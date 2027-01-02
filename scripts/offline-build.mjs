@@ -14,7 +14,8 @@ const mediaHash = createHash('sha256');
 const hash = createHash('sha256');
 for (const path of (await readdir(root,{recursive:true})).sort()) {
   const name = path.replaceAll('\\','/');
-  const isCore = /^assets\/.+\.(js|css|woff2?|ttf|json)$/i.test(name);
+  const badge=/^assets\/.+-(?:logo|wordmark|thumb)-[\w-]+\.(?:webp|png|jpg)$/i.test(name);
+  const isCore = badge || /^assets\/.+\.(js|css|woff2?|ttf|json)$/i.test(name);
   const image = /^(assets|images)\/.+\.(jpg|jpeg|webp|avif|gif|png|svg|ico)$/i.test(name);
   if (!isCore && !image && !['index.html','manifest.json','icon.svg','sw.js'].includes(name)) continue;
   const url = './' + name.split('/').map(encodeURIComponent).join('/');

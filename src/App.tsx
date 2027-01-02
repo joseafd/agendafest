@@ -1,3 +1,4 @@
+import {withOfflineEditions} from './services/offlineCatalog';
 import { MusicFriends } from './components/MusicFriends';
 import { pendingFriend } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -80,7 +81,7 @@ export default function App() {
   const reviewPosters = useMemo(() => testPilots
     ? new Map([...posters, ...Object.values(testPilots.media).map(({ poster }) => [poster.editionId, poster] as const)])
     : posters, [posters, testPilots]);
-  const publishedCatalog = useMemo(() => includeAnnouncements(catalog, agendaFestData), [catalog, agendaFestData]);
+  const publishedCatalog = useMemo(() => includeAnnouncements(withOfflineEditions(catalog), agendaFestData), [catalog, agendaFestData]);
   const reviewCatalog = useMemo(() => testPilots
     ? [...publishedCatalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
     : publishedCatalog, [publishedCatalog, testPilots]);

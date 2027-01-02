@@ -9,10 +9,10 @@ const live=process.argv.includes('--live');
 const pages=new Map();
 const {secureDownload}=require('../importador/scraper');
 // Keep the second consultation identical while exercising the same parser twice.
-catalog.previewFestivalIntake=(url,options)=>preview(url,{...options,download:async u=>{
+catalog.previewFestivalIntake=(url,options)=>preview(url,{...options,download:async (u,...limits)=>{
   assert.equal(new URL(u).origin,new URL(source).origin);
   if(!pages.has(u)){
-    if(live) pages.set(u,await secureDownload(u));
+    if(live) pages.set(u,await secureDownload(u,...limits));
     else {
       const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'karmoy-test.json'),'utf8'));
       const header='<title>Karmøygeddon Metal Festival</title><p>KOPERVIK 29TH OF APRIL TO 1ST OF MAY 2027</p>';
@@ -24,6 +24,8 @@ catalog.previewFestivalIntake=(url,options)=>preview(url,{...options,download:as
   }
   return pages.get(u);
 }});
+const log=console.log;
+console.log=(...values)=>{if(!/emparejamiento|pairing|código/i.test(values.join(' ')))log(...values)};
 const {server,getPairingCode}=require('../importador/server');
 (async()=>{if(!server.listening)await require('node:events').once(server,'listening');
 const base='http://127.0.0.1:'+server.address().port;
