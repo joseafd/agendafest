@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### Denuncias, Android sin Google y auditoría de navegación
+
+[Informe y lista de comprobación para el P40 Pro](P40_Y_PILARES_20270102.md). La decisión 82 resuelve la cuestión de moderación de las revisiones anteriores. Al eliminar la cuenta se borran las denuncias presentadas y recibidas. Se aclaró la confirmación en develop. La migración 006 ya contemplaba el borrado y sigue sin aplicarse al piloto. [Prueba en Supabase aislado](https://github.com/joseafd/agendafest/actions/runs/53294262373) con denuncias cruzadas y [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53294431137) con 395 pruebas de interfaz superadas y dos omitidas. PostgreSQL comprobó que se conservan las denuncias y bloqueos entre terceros.
+
+Android API 35 superó dos aperturas sin red con y sin servicios Google. Los cuatro pilares se recorrieron en Chrome a tres anchuras. Pendientes la prueba física en EMUI 12 y las mejoras de textos y navegación propuestas en el informe. Sin distribución, cambio del piloto v009, producción ni monitores. La copia local con 216 cambios anteriores se mantiene aparte.
+
 ### Revisión de privacidad, Studio y las siete fases
 
 [Auditoría del 2 de enero](AUDITORIA_BETA_20270102.md). Mantener la beta en pruebas internas. [Supabase aislado](https://github.com/joseafd/agendafest/actions/runs/53292724469) superó amistad, privacidad inicial, concesión y revocación del acceso a la agenda, baja con OTP y dos sesiones, y conservación de la otra cuenta. Se usó Auth local sin entrega de correo. La migración 006 sigue fuera del piloto. Antes de activarla decidir cómo gestionar denuncias y bloqueos cuando la persona denunciada se da de baja.
