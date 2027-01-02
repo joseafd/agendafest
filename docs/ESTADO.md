@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### v012 publicada en el piloto y verificada con correo real
+
+[Pruebas y despliegue de v012](PILOTO_V012.md). Cloudflare Pages e5f80e93 en piloto.agendafest.app, desde v010 sin publicar v011 por separado. En 2983881 pasaron la verificación integral, los cuatro pilares y la prueba sin red en servidor local. A y B comprobaron en v012 la invitación en la pestaña activa, el consentimiento por edición y la retirada inmediata de la cita y de la agenda al bloquear. C confirmó el nuevo asunto español de registro. Las tres cuentas de ensayo se conservan y A mantiene bloqueada a B. Sesión principal restaurada y datos de Roadburn comprobados.
+
+Pendientes la prueba simultánea en dos clientes y la recuperación sin red en el dominio real. Huawei e iPhone físicos aplazados. Sin cambios en main ni monitores. Se preservan los 216 cambios locales previos.
+
 ### Dos cuentas con correo real en v010 y paquete web v011 listo para revisar
 
 [Paquete, resultados y límites](PILOTO_V011.md). Dos altas reales, amistad, permisos por edición, filtro de coincidencias, quedada aceptada y bloqueo comprobados por turnos en el navegador. Se conservan ambas cuentas con el bloqueo activo por decisión del titular. Sesión principal restaurada y sincronizada, tres bandas y tres actuaciones de Roadburn verificadas. No se probó la baja real.
