@@ -93,3 +93,25 @@ it('recupera las citas autorizadas y descarta respuestas pendientes de citas ret
  expect(readMeetings().pending).toEqual({});
  expect(rpc.mock.calls.map(c=>c[1].accion)).toEqual(['ver','ver']);
 });
+
+it.each(['401','403'])('borra citas y respuestas sin reenviar si se deniega el acceso (%s)',async code=>{
+ const online=await offline();
+ online.mockReturnValue(true);
+ rpc.mockRejectedValueOnce(new Error(code));
+ await expect(updateMeetings()).rejects.toThrow(code);
+ expect(readMeetings()).toEqual({items:[],pending:{},at:0});
+ expect(rpc.mock.calls.map(c=>c[1].accion)).toEqual(['ver','ver']);
+});
+
+it('tras un corte transitorio conserva la respuesta pero comprueba si se retiró la cita',async()=>{
+ const online=await offline();
+ online.mockReturnValue(true);
+ rpc.mockRejectedValueOnce(new Error('network'));
+ await expect(updateMeetings()).rejects.toThrow('network');
+ expect(readMeetings().pending).toEqual({a:'tarde'});
+ rpc.mockResolvedValueOnce([]);
+ await updateMeetings();
+ expect(readMeetings().items).toEqual([]);
+ expect(readMeetings().pending).toEqual({});
+ expect(rpc.mock.calls.map(c=>c[1].accion)).toEqual(['ver','ver','ver']);
+});
