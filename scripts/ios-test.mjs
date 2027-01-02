@@ -65,10 +65,11 @@ for (const file of files) {
   assert.ok(bytes.equals(await readFile(join(native,'public',path.slice(www.length+1)))));
   if (file.name.endsWith('.js')) bundle+=bytes.toString();
 }
-for (const value of [settings.VITE_PILOT_URL,settings.VITE_PILOT_KEY,'af_cuenta','af_amigos','af_social','af_quedadas','AgendaFestVault']) {
+for (const value of [settings.VITE_PILOT_URL,settings.VITE_PILOT_KEY,'af_cuenta','af_eliminar_cuenta','af_amigos','af_social','af_quedadas','AgendaFestVault']) {
   assert.ok(bundle.includes(value),'Faltan componentes de cuentas del piloto');
 }
 assert.ok(!bundle.includes('sb_secret_'));
+assert.ok(!bundle.includes('api.counterapi.dev'));
 const assets=join(native,'Assets.xcassets');
 const icon=join(assets,'AppIcon.appiconset/AppIcon-512@2x.png');
 const logo=join(www,'favicon.png');

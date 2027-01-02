@@ -98,10 +98,11 @@ for (const entry of files) {
   const target = join(assets,'public',original.slice(www.length+1));
   assert.ok((await readFile(original)).equals(await readFile(target)),original);
 }
-for (const value of [settings.VITE_PILOT_URL,settings.VITE_PILOT_KEY,'af_cuenta','af_amigos','af_social','af_quedadas','AgendaFestVault']) {
+for (const value of [settings.VITE_PILOT_URL,settings.VITE_PILOT_KEY,'af_cuenta','af_eliminar_cuenta','af_amigos','af_social','af_quedadas','AgendaFestVault']) {
   assert.ok(bundle.includes(value),'Faltan componentes de cuentas del piloto');
 }
 assert.ok(!bundle.includes('sb_secret_'));
+assert.ok(!bundle.includes('api.counterapi.dev'));
 console.log(files.length, 'archivos web comprobados. Proyecto:', android);
 if (!process.argv.includes('--prepare')) {
   if (windows) run('cmd.exe',['/d','/c','gradlew.bat','--no-daemon',':app:assembleDebug'],android);

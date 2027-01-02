@@ -58,7 +58,7 @@ if(os==='ios'){
   const aligned=join(stage,'aligned.apk');
   run(join(tools,'zipalign'+(win?'.exe':'')),['-P','16','-f','4',unsigned,aligned]);
   const info=execFileSync(join(tools,'aapt'+(win?'.exe':'')),['dump','badging',aligned],{encoding:'utf8'});
-  assert.ok(info.includes("package: name='com.agendafest.app.piloto' versionCode='"+number+"'"));
+  assert.ok(info.includes("package: name='com.agendafest.app.piloto' versionCode='"+number+"' versionName='0.2.3-piloto'"));
   assert.ok(!info.includes('application-debuggable'));
   console.log('Release sin depuración, alineada y sin firmar:',aligned);
   if(sign || rehearsal){

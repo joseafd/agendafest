@@ -1786,9 +1786,23 @@ if (advanceList) {
     const button = event.currentTarget;
     button.disabled = true;
     try {
-      const response = await fetch('/api/import/announcement',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({ importId:activeImportId, revision:draft.revision, reviewed:true })});
-      const result = await response.json();
+      const importId=activeImportId;
+      const prepare = decisions => fetch('/api/import/announcement',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ importId, revision:draft.revision, reviewed:true, decisions })});
+      let response=await prepare([]), result=await response.json();
+      if (response.status===409 && result.missing) {
+        const decisions=[];
+        for (const item of result.missing) {
+          const label=(item.cancelled?'Cancelación de ':'Reincorporación de ')+item.name+' · '+item.url;
+          const source=prompt(label+'\nEnlace al comunicado en el mismo sitio oficial de la edición');
+          const date=source && prompt(label+'\nFecha del comunicado (AAAA-MM-DD)');
+          if (!date) throw Error('Revisión interrumpida. Se conserva la ficha anterior.');
+          decisions.push({...item,source,date});
+        }
+        if (advanceDirty || activeImportId!==importId) throw Error('Vuelve a abrir la revisión guardada.');
+        response=await prepare(decisions);
+        result=await response.json();
+      }
       if (!response.ok) throw Error(result.error);
       advanceStatus.textContent = 'Ficha preparada en desarrollo · ' + result.id + ' · Pendiente de publicación.';
     } catch (error) { advanceStatus.textContent = error.message; button.disabled = advanceDirty; }

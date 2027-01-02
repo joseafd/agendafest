@@ -6,7 +6,8 @@ const seed = require('../src/data/festivalCatalogSeed.json');
 
 // Only reviewed public fields enter the build. No draft IDs, resource paths,
 // artist metadata, timing guesses or private review notes are exported.
-function prepareAnnouncement(saved, slugify, file = path.join(__dirname,'../src/data/studioAnnouncements.json')) {
+const { announcedArtistKey, canonicalArtistSource } = require("../src/data/artistIdentity.mjs");
+function prepareAnnouncement(saved, slugify, file = path.join(__dirname,'../src/data/studioAnnouncements.json'), decisions = []) {
   const { edition:e, lineup } = progress(saved.edition, saved.lineup);
   const festivalId = slugify(e.name.replace(new RegExp('\\s*' + e.year + '\\s*$'), ''));
   const id = festivalId + '-' + e.year;
@@ -38,9 +39,44 @@ function prepareAnnouncement(saved, slugify, file = path.join(__dirname,'../src/
     location:e.location, timezone:e.timezone, source:source.href,
     artists,
     reviewedOn:new Date().toISOString().slice(0,10) };
-  if (old && ((old.startDate && !dated) || (old.location && !e.location) ||
-      old.artists.some(a=>!artists.some(b=>a.name===b.name && (!a.day || b.day) && (!a.stage || b.stage)))))
-    throw Error('La nueva revisión perdería datos publicados. Revisa la diferencia antes de retirar información.');
+  const identity = a => announcedArtistKey(a.name,a.source);
+  const changes = new Map((old?.changes || []).map(c=>[announcedArtistKey(c.name,c.url),c]));
+  if (artists.some(a=>!identity(a)) || new Set(artists.map(identity)).size!==artists.length) throw Error("Revisa las fuentes y los pases duplicados del anuncio.");
+  if (old) {
+    const missing = [];
+    const previous = new Set(old.artists.map(identity));
+    const active = new Set(artists.map(identity));
+    if (previous.size !== old.artists.length || active.size !== artists.length ||
+        (old.startDate && !dated) || (old.location && !e.location))
+      throw Error('La nueva revisión perdería datos publicados o contiene pases ambiguos.');
+    for (const a of old.artists) {
+      const current = artists.find(b=>identity(b)===identity(a));
+      if (current) {
+        if ((a.day && !current.day) || (a.stage && !current.stage))
+          throw Error('La nueva revisión perdería datos publicados.');
+        continue;
+      }
+      if (!saved.withdrawn?.some(w=>w.artistName===a.name))
+        throw Error('La nueva revisión perdería datos publicados. Comprueba la baja manual.');
+      missing.push({name:a.name,url:a.source,cancelled:true});
+    }
+    for (const a of artists) if (changes.get(identity(a))?.cancelled)
+      missing.push({name:a.name,url:a.source,cancelled:false});
+    if (missing.length && !decisions.length)
+      throw Object.assign(Error('La nueva revisión perdería datos publicados o recuperaría una baja. Confirma los cambios.'),{missing});
+    if (!Array.isArray(decisions) || decisions.length!==missing.length) throw Error('Revisa las bajas.');
+    for (const event of missing) {
+      const d=decisions.find(x=>x.name===event.name && x.url===event.url && x.cancelled===event.cancelled);
+      const k=announcedArtistKey(event.name,event.url);
+      if (!d || typeof d.date!=='string' || !/^20\d\d-\d\d-\d\d$/.test(d.date) ||
+          !Number.isFinite(Date.parse(d.date)) || new Date(d.date).toISOString().slice(0,10)!==d.date ||
+          d.date>entry.reviewedOn || (changes.has(k) && changes.get(k).date>=d.date) ||
+          !canonicalArtistSource(d.source) || new URL(publicSource(d.source)).origin!==source.origin)
+        throw Error('Indica una fecha válida posterior al cambio anterior y un comunicado del mismo origen oficial.');
+      changes.set(k,{...event,editionId:id,date:d.date,source:publicSource(d.source)});
+    }
+  }
+  if (changes.size) entry.changes=[...changes.values()];
   if (old) entries[entries.indexOf(old)] = entry;
   else entries.push(entry);
   const tmp = file + '.' + crypto.randomUUID();

@@ -257,7 +257,7 @@ export default function App() {
 
   const showPage = (page: ReactNode) => (
     <FestivalNewsContext.Provider value={festivalNews}><FestivalPosterContext.Provider value={reviewPosters}>
-      <AgendaReconciler catalog={catalog} editions={editionsList} watch={resurrectionWatch}>
+      <AgendaReconciler catalog={publishedCatalog} editions={editionsList} watch={resurrectionWatch}>
       <FavoriteReminderManager editions={editionsList} language={language} />
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
         {testPilots && <p role="status" style={{ textAlign: "center" }}>{testPilots.label}</p>}

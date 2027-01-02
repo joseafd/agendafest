@@ -1,9 +1,10 @@
 import reviewed from '../data/studioAnnouncements.json';
-import type { CatalogEntry } from './festivalCatalog';
+import type { CatalogEntry, LineupChange } from './festivalCatalog';
 
 interface Announcement {
   id: string; festivalId: string; name: string; year: number; source: string;
   startDate: string; endDate: string; location: string; timezone: string; reviewedOn: string;
+  changes?: LineupChange[];
   artists: {name: string; source: string; day?: string; stage?: string}[];
 }
 
@@ -21,7 +22,7 @@ export function includeAnnouncements(catalog: CatalogEntry[], scheduled: object 
       startDate:item.startDate, endDate:item.endDate, locality:item.location, region:'', venue:'', country:'',
       timezone:item.timezone, genres:[], source:item.source, lineup:item.source,
       evidence:{dates:item.source,location:''},
-      lineupWatch:{updates:[],artists:item.artists.map(artist => ({
+      lineupWatch:{changes:item.changes,updates:[],artists:item.artists.map(artist => ({
         name:artist.name, url:artist.source, sourceType:'announcement',
         ...(artist.day && {programme:{date:artist.day, stage:artist.stage, updatedOn:item.reviewedOn}})
       }))},

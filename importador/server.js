@@ -607,8 +607,8 @@ app.post('/api/import/announcement', requireAuth, (req,res) => {
     if (saved.url !== tx.url) throw Error('Guarda el cambio de fuente antes de preparar la ficha.');
     const file = process.env.NODE_ENV === 'test' && process.env.AF_TEST_ADVANCES
       ? path.join(process.env.AF_TEST_ADVANCES,'announcements.json') : undefined;
-    res.json(require('./announcement').prepareAnnouncement(saved,slugify,file));
-  } catch(error) { res.status(400).json({error:error.message}); }
+    res.json(require('./announcement').prepareAnnouncement(saved,slugify,file,req.body.decisions));
+  } catch(error) { if(error.missing) return res.status(409).json({error:error.message,missing:error.missing}); res.status(400).json({error:error.message}); }
 });
 
 // POST /api/import/init

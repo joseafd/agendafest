@@ -1,11 +1,13 @@
 import { platform } from './services/platform';
 import { pilotEnabled, startAccount, state, subscribeAccount } from './services/pilotAccount';
-import { PilotAccount } from './components/PilotAccount';
+import { lazy, Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+
+const PilotAccount=lazy(()=>import('./components/PilotAccount').then(m=>({default:m.PilotAccount})));
 
 function Pilot({failed}:{failed:boolean}) {
   const [open,setOpen]=useState(failed);
@@ -15,7 +17,7 @@ function Pilot({failed}:{failed:boolean}) {
     const stop=subscribeAccount(()=>{if(state().conflict) show();});
     return ()=>{stop();window.removeEventListener('af-open-account',show);};
   },[]);
-  return <><App />{open && <PilotAccount onClose={()=>setOpen(false)} />}</>;
+  return <><App />{open && <Suspense fallback={<div role="status">Cargando cuenta…</div>}><PilotAccount onClose={()=>setOpen(false)} /></Suspense>}</>;
 }
 
 function mount(failed=false) {

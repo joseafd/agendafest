@@ -54,5 +54,9 @@ function splitArtistProfiles(): import('vite').Plugin {
 
 export default defineConfig({
   plugins: [react(), spotifyReviewPreview(), splitArtistProfiles()],
+  // Keep the stable React runtime reusable across changes to application code.
+  build: { rolldownOptions: { output: { codeSplitting: { groups: [
+    { name: 'react-runtime', test: /[\\/]node_modules[\\/](?:react|react-dom|scheduler)[\\/]/ },
+  ] } } } },
   base: './',
 })
