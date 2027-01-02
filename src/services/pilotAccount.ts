@@ -138,7 +138,7 @@ async function refreshSession() {
   else throw Error('401');
 }
 export async function sync(initial=false) {
-  if (!session || !local || conflict) return;
+  if (deleting || !session || !local || conflict) return;
   if (native && !navigator.onLine) {report(local.dirty?'Cambios pendientes':'Sin conexión. Agenda local.');return;}
   if (busy) {pending=true;return;}
   busy=true;
@@ -174,6 +174,29 @@ export function resolveConflict(keepLocal:boolean) {
   conflict=undefined;
   if (keepLocal) void sync(); else location.reload();
 }
+let deleting=false;
+export async function deleteAccount(input:string,confirmation:string) {
+  const old=session;
+  const token=input.replace(/\s/g,'');
+  if(!old || !codeEmails || deleting || busy || conflict || local?.dirty || !navigator.onLine ||
+     confirmation!=='ELIMINAR' || !/^\d{6,10}$/.test(token)) throw Error('Confirmación pendiente');
+  deleting=true;
+  try {
+    const verified=await request('/auth/v1/verify',{email:old.user.email,token,type:'email'});
+    if(verified?.user?.id!==old.user.id || !verified.access_token || currentSession()?.user.id!==old.user.id ||
+      local?.dirty || busy || conflict) throw Error('Cuenta distinta');
+    const deleted=await request('/rest/v1/rpc/af_eliminar_cuenta',{confirmacion:confirmation},verified.access_token);
+    if(deleted!==true) throw Error('Sin confirmar');
+    storage.remove('af:meet:'+old.user.id);
+    storage.remove(scope(old.user.id));
+    if(currentSession()?.user.id===old.user.id) {
+      local=undefined;
+      await logout();
+      if(session) throw Error('local-cleanup');
+    } else location.replace(localRoot);
+  } finally { deleting=false; }
+}
+
 export async function logout() {
   const old=session;
   if (!old || local?.dirty) return;

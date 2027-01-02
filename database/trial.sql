@@ -237,3 +237,38 @@ begin
  begin perform public.af_quedadas('responder',d||'{"answer":"voy"}'); assert false; exception when raise_exception then null; end;
 end$$;
 reset role;
+
+create table auth.users(id uuid primary key,email_confirmed_at timestamptz default now(),
+ is_anonymous boolean default false, deleted_at timestamptz, banned_until timestamptz);
+create table auth.sessions(id uuid primary key,user_id uuid references auth.users on delete cascade,created_at timestamptz default now());
+create function auth.jwt() returns jsonb language sql stable as $$
+ select current_setting('trial.claims',true)::jsonb
+$$;
+insert into auth.users(id) select sujeto from af.identidad;
+insert into auth.sessions(id,user_id) select id,id from auth.users;
+\ir 006_baja.sql
+do $$begin assert not has_function_privilege('anon','public.af_eliminar_cuenta(text)','execute');end$$;
+set role authenticated;
+do $$
+declare
+ a constant uuid:='00000000-0000-0000-0000-0000000000a1';
+ c constant uuid:='00000000-0000-0000-0000-0000000000c1';
+ claims jsonb:=jsonb_build_object('session_id',a,'amr',jsonb_build_array(jsonb_build_object('method','otp','timestamp',floor(extract(epoch from now())))));
+begin
+ perform set_config('trial.subject',a::text,true);
+ perform set_config('trial.claims',jsonb_set(claims,'{amr,0,timestamp}','0')::text,true);
+ begin perform public.af_eliminar_cuenta('ELIMINAR');assert false;exception when insufficient_privilege then null;end;
+ perform set_config('trial.claims',jsonb_set(claims,'{session_id}',to_jsonb(c))::text,true);
+ begin perform public.af_eliminar_cuenta('ELIMINAR');assert false;exception when insufficient_privilege then null;end;
+ perform set_config('trial.claims',claims::text,true);
+ begin perform public.af_eliminar_cuenta(null);assert false;exception when insufficient_privilege then null;end;
+ assert public.af_eliminar_cuenta('ELIMINAR');
+ begin perform public.af_cuenta();assert false;exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+do $$begin
+ assert not exists(select from auth.users where id='00000000-0000-0000-0000-0000000000a1');
+ assert not exists(select from af.usuario where alias='Ana');
+ assert exists(select from af.usuario where alias='Eva');
+ assert exists(select from auth.users where id='00000000-0000-0000-0000-0000000000c1');
+end$$;

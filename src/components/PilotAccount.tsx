@@ -1,12 +1,14 @@
 import { restartPilot } from '../services/platform';
 import { useEffect, useRef, useState } from 'react';
-import { pendingFriend, codeEmails, accessError, verifyEmailCode, login, logout, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
+import { pendingFriend, codeEmails, accessError, verifyEmailCode, login, logout, deleteAccount, resolveConflict, state, subscribeAccount, sync } from '../services/pilotAccount';
 
 export function PilotAccount({onClose}:{onClose:()=>void}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const [info,setInfo]=useState(state);
   const [create,setCreate]=useState(false);
   const [codeStep,setCodeStep]=useState(false);
+  const [removing,setRemoving]=useState(false);
+  const [sent,setSent]=useState(false);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   useEffect(()=>{
@@ -24,14 +26,39 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
       .pilot-account button:disabled{opacity:.55}
     `}</style>
     <h2 id="account-title">{info.email?'Mi cuenta':create?'Crear cuenta':'Entrar con correo'}</h2>
-    {info.email && <><p>{info.email}</p><p role="status">{info.status}</p>
+    {removing && info.email && <form onSubmit={async e=>{
+      e.preventDefault();
+      if(busy) return;
+      const data=new FormData(e.currentTarget);
+      setBusy(true);setMessage('');
+      try {
+        if(!sent){await login(info.email!,false);setSent(true);}
+        else await deleteAccount(String(data.get('otp')),String(data.get('confirmation')));
+      } catch(error) {
+        setMessage(error instanceof Error && error.message==='local-cleanup'
+          ? 'Cuenta eliminada. Cierra sesión para borrar los datos de este dispositivo.'
+          : 'No se ha podido confirmar la operación. Comprueba la conexión y solicita un código nuevo.');
+        setSent(false);
+      } finally {setBusy(false);}
+    }}>
+      <p>Eliminarás permanentemente tu cuenta, favoritos sincronizados, agenda, amistades, permisos y quedadas organizadas. Las copias exportadas al calendario y los datos sin cuenta se conservan.</p>
+      {sent && <>
+        <label>Código reciente del correo<input name="otp" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}"/></label>
+        <label>Escribe ELIMINAR<input name="confirmation" required pattern="ELIMINAR" autoComplete="off"/></label>
+      </>}
+      <button disabled={busy || info.dirty || info.conflict} type="submit">{sent?'Eliminar definitivamente':'Solicitar código para eliminar'}</button>
+      {message && <p role="status">{message}</p>}
+      <button type="button" disabled={busy} onClick={()=>{setRemoving(false);setSent(false);setMessage('');}}>Cancelar</button>
+    </form>}
+    {!removing && info.email && <><p>{info.email}</p><p role="status">{info.status}</p>
       {info.conflict ? <><p>La copia que elijas sustituirá a la otra en todos tus dispositivos.</p>
         <button onClick={()=>resolveConflict(false)}>Conservar la de la nube</button>
         <button onClick={()=>resolveConflict(true)}>Conservar la de este dispositivo</button></> :
         <button className="primary" onClick={()=>void sync()}>Sincronizar ahora</button>}
       {info.dirty && <p>Sincroniza los cambios antes de cerrar sesión.</p>}
+      {codeEmails && <button disabled={info.dirty || info.conflict || busy} onClick={()=>{setMessage('');setRemoving(true);}}>Eliminar mi cuenta</button>}
       <button disabled={info.dirty} onClick={()=>void logout()}>Cerrar sesión</button></>}
-    {(!info.email || info.status.startsWith('Vuelve')) && <form onSubmit={async e=>{
+    {!removing && (!info.email || info.status.startsWith('Vuelve')) && <form onSubmit={async e=>{
       e.preventDefault();
       const form=new FormData(e.currentTarget);
       const email=String(form.get('email')).trim();
@@ -60,6 +87,6 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
       </button>}
       {!info.email && !codeStep && <button type="button" disabled={busy} onClick={()=>{setCreate(!create);setMessage('');}}>{create?'Ya tengo cuenta':'Crear una cuenta nueva'}</button>}
     </form>}
-    <button onClick={()=>dialog.current?.close()}>{info.email?'Volver':'Continuar sin cuenta'}</button>
+    <button disabled={busy} onClick={()=>dialog.current?.close()}>{info.email?'Volver':'Continuar sin cuenta'}</button>
   </dialog>;
 }

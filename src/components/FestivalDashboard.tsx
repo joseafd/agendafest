@@ -122,7 +122,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
   const [isDetailOpen, setIsDetailOpen] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [pendingImport, setPendingImport] = useState<string[] | null>(null);
-  const [visitCount, setVisitCount] = useState<number | null>(null);
   const [pendingFavoriteConflict, setPendingFavoriteConflict] = useState<{
     candidate: Act;
     conflicts: ScheduleConflict[];
@@ -201,24 +200,9 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
     }
   }, [editionId]);
 
-  // 5b. Visitor Counter fetcher (CounterAPI.dev) & Title Updater
   useEffect(() => {
-    // Dynamic document title
     document.title = `${edicionConfig.visibleName} - Agenda de Conciertos`;
-
-    // Dynamic slug for counter API
-    const slug = `joseafd_${edicionConfig.festivalId.toLowerCase().replace(/[^a-z0-9]/g, '_')}_${edicionConfig.year}`;
-    fetch(`https://api.counterapi.dev/v1/${slug}/page_views/up`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && typeof data.count === 'number') {
-          setVisitCount(data.count);
-        }
-      })
-      .catch((err) => {
-        console.error('Error fetching visitor counter:', err);
-      });
-  }, [edicionConfig]);
+  }, [edicionConfig.visibleName]);
 
   // 6. Current Festival Time Simulator Logic
   // Minute 0 of festival day starts at dayStartHour.
@@ -636,7 +620,6 @@ export const FestivalDashboard: React.FC<FestivalDashboardProps> = ({
               </button>
             </p>}
             {edicionConfig.aftermovieUrl && <p><a href={edicionConfig.aftermovieUrl} target="_blank" rel="noopener noreferrer">Aftermovie</a></p>}
-            {visitCount !== null && <p className="af-edition-subtitle">{new Intl.NumberFormat(language).format(visitCount)} {language === 'es' ? 'visitas' : 'visits'}</p>}
           </>}
         />
       )}
