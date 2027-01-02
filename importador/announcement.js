@@ -56,7 +56,7 @@ function prepareAnnouncement(saved, slugify, file = path.join(__dirname,'../src/
           throw Error('La nueva revisión perdería datos publicados.');
         continue;
       }
-      if (!saved.withdrawn?.some(w=>w.artistName===a.name))
+      if (!saved.withdrawn?.some(w=>w.artistName===a.name && (!w.passSource || w.passSource===a.source)))
         throw Error('La nueva revisión perdería datos publicados. Comprueba la baja manual.');
       missing.push({name:a.name,url:a.source,cancelled:true});
     }

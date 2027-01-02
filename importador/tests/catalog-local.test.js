@@ -151,3 +151,32 @@ test('Del alta por URL a la revisión manual tras un 503, con corrección y baja
   assert.equal(again.revision,restored.draft.revision);
   assert.throws(() => store.current(first), /otra revisión/);
 });
+
+test('Roadburn 2027 · dos actuaciones verificadas de Eyehategod sobreviven a la recarga y a una baja parcial de ensayo',async t=>{
+  const root=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'af-roadburn-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const file=path.join(root,'artists.json'),source='https://roadburn.com/line-up/';
+  const name='Eyehategod',id='af-'+'b'.repeat(20);
+  const links=['take-as-needed-for-pain','dopesick'].map(album=>({name,url:'https://roadburn.com/band/eyehategod-performing-'+album}));
+  const roster=links.map((link,i)=>({...link,programme:{date:'2027-04-'+(15+i)}}));
+  const artist={id,name,sources:links,fields:{genre:'Metal'},locked:['genre'],scheduled:[]};
+  fs.writeFileSync(file,JSON.stringify({version:1,artists:[artist]}));
+  const review={edition:{name:'Roadburn',source,startDate:'2027-04-15',endDate:'2027-04-18',timezone:'Europe/Amsterdam',
+    locality:'Tilburg',lineupWatch:{artists:roster}},identities:{results:links.map(link=>({...link,artistId:id,status:'linked'}))}};
+  const store=createStore(root);
+  review.localDraft=await importLocal(review,links,file,root);
+  const first=store.current(review.localDraft);
+  assert.equal(new Set(first.lineup.map(r=>r.appearanceKey)).size,2);
+  assert.deepEqual(first.lineup.map(r=>r.day),['2027-04-15','2027-04-16']);
+  assert.ok(first.lineup.every(r=>!r.startTime && !r.endTime && r.artistId===id));
+  const again=await importLocal(review,links,file,root);
+  assert.equal(again.added,0);
+  assert.equal(again.revision,1);
+  assert.deepEqual(readSnapshot(file).data.artists,[artist]);
+  const tx={url:source,draft:again,resourceUploads:[]};
+  const partial=store.save(tx,first.edition,[first.lineup[1]]);
+  assert.equal(partial.withdrawn[0].passSource,links[0].url);
+  review.localDraft=tx.draft;
+  await assert.rejects(importLocal(review,links,file,root),/baja/);
+  assert.equal(store.current(tx.draft).lineup[0].appearanceKey,first.lineup[1].appearanceKey);
+});

@@ -98,7 +98,12 @@ async function importLocal(preview, choices, file, root) {
     const used=new Set();
     let added=0, updated=0;
     for(const row of lineup){
-      const possible=combined.filter(a=>a.artistId===row.artistId || a.artistName===row.artistName);
+      const related=combined.filter(a=>a.artistId===row.artistId || a.artistName===row.artistName);
+      // Distinct shows require reviewed source links for the same identity and separate days.
+      const verified=entry=>original.data.artists.some(a=>a.id===entry.artistId &&
+        a.sources.some(s=>s.name===entry.artistName && s.url===entry.sourceUrl));
+      const possible=related.filter(a=>!(a.artistId===row.artistId && a.artistName===row.artistName &&
+        a.sourceUrl!==row.sourceUrl && a.day && row.day && a.day!==row.day && verified(a) && verified(row)));
       if(!possible.length && previous?.withdrawn?.some(prior=>matchesWithdrawal(row,prior)))
         throw Error(row.artistName+' · Esta baja ya se guardó. Revisa la reincorporación en Alta semiautomática.');
       if(!possible.length){ combined.push(row); added++; continue; }

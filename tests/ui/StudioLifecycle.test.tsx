@@ -62,3 +62,30 @@ it('lleva una baja confirmada desde Studio a la agenda y permite recuperar el pa
     ui.unmount();
   } finally {localStorage.clear();rmSync(root,{recursive:true,force:true});}
 });
+
+it('Copenhell 2027 · el traslado fuera del festival retira solo el pase anunciado',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'studio-copenhell-'));
+  const file=join(root,'announcements.json');
+  localStorage.clear();
+  try {
+    writeFileSync(file,'[]');
+    const url='https://copenhell.dk/21-nye-bands-klar-til-copenhell-2027-og-1-dagsbilletter-paa-vej/';
+    const source='https://copenhell.dk/en/schedule-change-marilyn-manson-moves-to-k-b-hallen-copenhagen/';
+    const tx={url,resourceUploads:[]},store=createStore(root),edition={name:'Copenhell',year:2027};
+    const name='MARILYN MANSON',other='PARKWAY DRIVE';
+    const before=store.save(tx,edition,[{artistName:name},{artistName:other}]);
+    prepareAnnouncement(before,()=>'copenhell',file);
+    for(const artist of [name,other]) toggleAgendaAppearance({editionId:'copenhell-2027',name:artist,url,festival:edition.name});
+    tx.url=source;
+    const after=store.save(tx,edition,[before.lineup[1]]);
+    expect(()=>prepareAnnouncement(after,()=>'copenhell',file)).toThrow();
+    prepareAnnouncement(after,()=>'copenhell',file,[{name,url,source,date:'2026-12-16',cancelled:true}]);
+    const catalog=includeAnnouncements([],null,JSON.parse(readFileSync(file,'utf8')));
+    expect(catalog[0].lineupWatch?.artists.map(a=>a.name)).toEqual([other]);
+    const ui=render(<AgendaReconciler catalog={catalog} editions={[]}>{null}</AgendaReconciler>);
+    await waitFor(()=>expect(readAnnouncedAgenda().find(a=>a.name===name)?.cancelled).toBe(source));
+    expect(readAnnouncedAgenda().find(a=>a.name===other)).toMatchObject({name:other,url});
+    expect(readAnnouncedAgenda().filter(a=>!a.cancelled)).toHaveLength(1);
+    ui.unmount();
+  } finally {localStorage.clear();rmSync(root,{recursive:true,force:true});}
+});

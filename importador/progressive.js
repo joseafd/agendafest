@@ -109,12 +109,18 @@ function createStore(root = path.join(__dirname, 'drafts')) {
     const withdrawn = [...(old?.withdrawn || [])];
     if (old && !tx.catalog) {
       for (const prior of old.lineup) {
-        if (!data.lineup.some(row => matchesWithdrawal(row, prior)) &&
+        const otherPass=row=>row.artistId===prior.artistId && row.artistName===prior.artistName &&
+          row.sourceUrl && row.sourceUrl!==prior.sourceUrl && row.day && prior.day && row.day!==prior.day;
+        if (prior.artistId && prior.sourceUrl && data.lineup.some(otherPass) &&
+            !data.lineup.some(row=>row.appearanceKey===prior.appearanceKey || row.announcedAt===prior.announcedAt)) {
+          withdrawn.push({artistName:prior.artistName,artistId:prior.artistId,passSource:prior.announcedAt});
+        } else if (!data.lineup.some(row => matchesWithdrawal(row, prior)) &&
             !withdrawn.some(row => matchesWithdrawal(row, prior)))
           withdrawn.push({artistName:prior.artistName, artistId:prior.artistId});
       }
     }
-    const remaining = withdrawn.filter(prior => !data.lineup.some(row => matchesWithdrawal(row, prior)));
+    const remaining = withdrawn.filter(prior => !data.lineup.some(row => prior.passSource
+      ? row.announcedAt===prior.passSource && row.artistName===prior.artistName : matchesWithdrawal(row, prior)));
     const saved = { id, revision, ...data, ...(remaining.length && {withdrawn:remaining}), resources, url:tx.url, aftermovieUrl:tx.aftermovieUrl,
       sources:[...new Set([...(old?.sources || []),tx.url])] };
     const tmp = file(id) + '.' + crypto.randomUUID();
