@@ -4,7 +4,21 @@
 
 AgendaFest acompaña al asistente antes, durante y después del festival mediante cuatro pilares de igual rango: **Mis festivales, Mis bandas, Mi agenda y Mis amigos**. Mi agenda vertebra la planificación musical personal y la coordinación con los otros tres pilares. Descubrir, planificar, seguir artistas, conectar con amigos y compartir la experiencia. Entrega final: apps iOS/Android; la PWA es un canal adicional. Fuentes oficiales automatizadas y administración por excepciones; considerar futuras vías de monetización sin condicionar el uso básico. Consultar [HOJA_DE_RUTA.md](HOJA_DE_RUTA.md).
 
-## Resumen vigente para reanudar (1 de enero de 2027)
+## Resumen vigente para reanudar (2 de enero de 2027)
+
+### Privacidad, Studio y uso sin cobertura
+
+Trabajo en develop remoto. El piloto sigue en v009. No se han modificado main, las ramas de estado, las cuentas reales ni los borradores del operador. La copia de trabajo local tenía 216 cambios anteriores y se conserva aparte.
+
+- **Privacidad.** Se ha retirado el contador externo de las fichas. [Pruebas de cuenta y permisos](https://github.com/joseafd/agendafest/actions/runs/53286161680) con PostgreSQL aislado. La baja exige conexión, cuenta sin cambios pendientes ni conflicto, código de correo reciente de la misma persona y confirmación ELIMINAR. El servidor comprueba la sesión y el método OTP durante cinco minutos. Al confirmar, la app elimina la sesión y los datos locales de esa cuenta. Las exportaciones al calendario y otras copias desconectadas no se borran a distancia.
+- **Antes de activar la baja.** Revisar la conservación de denuncias y bloqueos, que la [migración 006](../database/006_baja.sql) elimina en ambas direcciones junto con los demás vínculos de la cuenta. Probar tras 005 en un Supabase aislado con dos usuarios desechables, validando privilegios de auth, session_id y amr del código real, revocación, cierre en otro dispositivo y conservación de la otra agenda. La migración no está aplicada en el piloto. Desplegar solo con autorización.
+- **Studio.** [Ensayo aislado](https://github.com/joseafd/agendafest/actions/runs/53286888039) superado con datos controlados y descarga directa de portada, recinto y horarios de Karmøygeddon. En cada caso se reutilizó la respuesta para repetir la carga. El formulario vinculó 41 actuaciones sin altas ni duplicados. Se conservó la revisión 1 tras un 503 del seguimiento desactivado y una hora inválida. La vía semiautomática guardó una rectificación ficticia, reabrió la revisión 2 y mantuvo 41 claves únicas. Publicación desactivada. No equivale al recorrido editorial completo desde sucesivos anuncios en redes y carteles hasta la repercusión del cambio en una agenda real.
+- **Sin cobertura.** Se incluyen las cuatro ediciones de 2027 que dependían del catálogo remoto (Copenhell, Leyendas, Z! Live y Wacken). [Regeneración](../scripts/offline-editions.mjs) con el archivo original del catálogo revisado, blob d0310494653a64add159884ec82a753115ffc086. Se respeta la ficha completa recibida o almacenada por identificador. No se añaden festivales ni se inventan horarios. La PWA necesita completar la instalación conectada. Las fotos opcionales requieren guardado y espacio disponible. Los vídeos y recursos externos quedan fuera.
+- **Verificación.** [CI integral de b2bb795](https://github.com/joseafd/agendafest/actions/runs/53287201699) satisfactoria, 393 pruebas de interfaz superadas y dos omitidas. Se comprobaron 16 identificadores sin consulta remota, 41 pases con horas en Karmøygeddon, recuperación de la selección tras un solape al reabrir la ficha y 11 logos o miniaturas byte a byte sin red en el ensayo del service worker. Se detecta la pérdida de una foto guardada como paquete parcial. El respaldo se carga en paralelo con los datos, separado del archivo inicial, que queda en 249407 bytes de 250000. Margen reducido. Los ensayos en emuladores descritos debajo son de la versión anterior.
+
+Prioridad para la beta privada según la [hoja de ruta](HOJA_DE_RUTA.md). Validar el ciclo real de cuenta y revocación en entorno desechable y completar el recorrido editorial pendiente. Repetir las pruebas de actualización y cobertura con esta versión en dispositivos cuando estén disponibles. Android físico sigue aplazado.
+
+### Antecedentes del 1 de enero de 2027
 
 ### Verificación de recorridos, distribución y hoja de ruta
 
