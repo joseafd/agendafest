@@ -6,6 +6,14 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### Revisión de privacidad, Studio y las siete fases
+
+[Auditoría del 2 de enero](AUDITORIA_BETA_20270102.md). Mantener la beta en pruebas internas. [Supabase aislado](https://github.com/joseafd/agendafest/actions/runs/53292724469) superó amistad, privacidad inicial, concesión y revocación del acceso a la agenda, baja con OTP y dos sesiones, y conservación de la otra cuenta. Se usó Auth local sin entrega de correo. La migración 006 sigue fuera del piloto. Antes de activarla decidir cómo gestionar denuncias y bloqueos cuando la persona denunciada se da de baja.
+
+Studio distingue dos pases de una misma banda cuando la identidad ya tiene ambos enlaces verificados y los días son distintos. Pruebas con datos oficiales de Roadburn y Copenhell, baja parcial simulada en Roadburn y traslado real en Copenhell. Los carteles sociales sucesivos y los casos ambiguos siguen pendientes. [Verificación de 78e5e13](https://github.com/joseafd/agendafest/actions/runs/53292948715) correcta, 395 pruebas de interfaz superadas y dos omitidas.
+
+Sin despliegue, entrega externa ni monitores. La beta 0.2.3 anterior se mantiene. Siguiente paso recomendado, resolver la política de moderación y probar el ciclo del correo y la limpieza de sesiones en clientes nativos cuando se reanuden las pruebas físicas.
+
 ### Rendimiento, Studio y beta 0.2.3 · [2930d05](https://github.com/joseafd/agendafest/commit/2930d057c4a3140a20ed35e86c010005fd7e36df)
 
 - [Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53290707899) satisfactoria. 394 pruebas de interfaz superadas y dos omitidas. Frente a b2bb795 el archivo de entrada pasa de 249407 a 67480 bytes al separar React y diferir componentes. Sumando todo el JavaScript referenciado inicialmente por el HTML se pasa de 292155 a 272825 bytes (99268 a 90823 con gzip). No mide tiempo de arranque ni las cargas dinámicas posteriores. El límite de 250000 se mantiene para la entrada.

@@ -1,0 +1,28 @@
+# AgendaFest · revisión de las siete fases · 2 de enero de 2027
+
+**Recomendación.** Mantener la beta en pruebas internas. La funcionalidad de las cuatro áreas permite ensayar recorridos completos. Antes de invitar a terceros quedan decisiones sobre moderación, pruebas en dispositivos físicos, actualización firmada y validación de la cuenta en el entorno de destino. Se conserva el orden de la [hoja de ruta](HOJA_DE_RUTA.md).
+
+| Fase | Evidencia actual | Qué queda |
+| --- | --- | --- |
+| 1. Estabilización | [Descarga directa de Karmøygeddon](https://github.com/joseafd/agendafest/actions/runs/53286888039), 41 actuaciones, recuperación de borrador, error 503, rectificación y reapertura. Nuevos controles de pases y cancelaciones abajo. | Probar el recorrido editorial completo de una edición desde varias imágenes y anuncios sociales originales. Medir demora de las altas y revisar excepciones sin alterar campos bloqueados. |
+| 2. Catálogo | 16 ediciones disponibles tras preparar la app, 9 de 2027. El directorio tiene 918 identificadores únicos. | Mantener separadas las referencias de cada pase. Priorizar enlaces ambiguos que afecten a la agenda. No hace falta completar todas las biografías para la beta. |
+| 3. Móvil y Mi agenda | [Android sin red](https://github.com/joseafd/agendafest/actions/runs/53290707940) y [simulador iPhone 17 Pro Max](https://github.com/joseafd/agendafest/actions/runs/53290707873) recuperan la selección al reiniciar. | En ambos sistemas físicos comprobar instalación, actualización, reinicio sin cobertura, imágenes guardadas, solapes y recepción de avisos. En iOS no se desconectó el sistema completo. |
+| 4. Identidad y comunidad | [Dos usuarios en Supabase aislado](https://github.com/joseafd/agendafest/actions/runs/53292724469). El piloto web ya tenía pruebas de coincidencias y quedadas. | Resolver retención de denuncias antes de activar la baja. Comprobar correo, limpieza local y revocación entre dos clientes nativos, también al recuperar conexión. |
+| 5. Beta nativa | [0.2.3 y ensayo Release 7](https://github.com/joseafd/agendafest/actions/runs/53290707901). Archivo iOS sin firma y Android con certificado temporal. | Definir firma estable, identificadores y canal de distribución. Hacer actualización conservando agenda y favoritos. La APK de depuración no garantiza esa continuidad. |
+| 6. Consolidación | Quedadas, calendario y avisos locales ya tienen recorridos parciales. | Antes de prometer avisos urgentes medir desde el comunicado oficial hasta un aviso único. Aplazar ubicación compartida hasta comprobar permiso, caducidad y revocación. |
+| 7. Crecimiento | En estudio. Sin contador externo en la compilación 0.2.3. | Aplazar monetización, gastos compartidos, promoción y ampliación masiva del catálogo. |
+
+## Privacidad
+
+En el ejecutor temporal se inició Supabase local con Auth y PostgREST y se aplicaron 001 a 006. Dos cuentas desechables guardaron selecciones diferentes. Tras aceptar la amistad, la agenda permaneció oculta hasta conceder permiso. La retirada volvió a ocultarla. Se restableció el permiso, se rechazó una confirmación incorrecta y se verificó un nuevo código de la misma cuenta. Tras la baja, las dos sesiones anteriores recibieron denegación en af_cuenta y la segunda persona conservó su selección sin la amistad.
+
+El [ensayo](../scripts/privacy-local.mjs) obtiene los códigos de Auth por la API administrativa local y los verifica por la API pública. No mide la entrega SMTP ni certifica que desaparezcan todas las copias en dispositivos desconectados. No se usaron cuentas del piloto. La [006](../database/006_baja.sql) borra también denuncias y bloqueos cuando la persona es autora o destinataria. Esto podría eliminar antecedentes de una denuncia al darse de baja la persona denunciada. Antes de desplegar conviene acordar qué conservar, durante cuánto tiempo y quién puede consultarlo.
+
+## Studio y fuentes
+
+- Copenhell incluyó a Marilyn Manson en el [anuncio del 10 de noviembre](https://copenhell.dk/21-nye-bands-klar-til-copenhell-2027-og-1-dagsbilletter-paa-vej/). El [comunicado del 16 de diciembre](https://copenhell.dk/en/schedule-change-marilyn-manson-moves-to-k-b-hallen-copenhagen/) trasladó el concierto fuera del festival. La prueba sigue dos selecciones, marca la baja y conserva Parkway Drive sin importar la nueva cita como actuación del festival.
+- Roadburn anunció [dos álbumes de Eyehategod](https://roadburn.com/many-roads-one-roadburn/). El [cartel por días](https://roadburn.com/line-up/) distingue Take as Needed for Pain el 15 de abril y Dopesick el 16. Las dos URL están vinculadas a la misma identidad en el directorio. La prueba conserva dos claves de actuación, sin inventar horas, y repite la carga. La retirada posterior de un pase es ficticia. Un cartel antiguo no debe restaurarlo.
+- Se usaron datos estructurados de esas fuentes en directorios temporales. No hubo escritura en el catálogo, Excel o el piloto. La importación automática de varios pases exige enlaces distintos ya vinculados a la misma ficha y días distintos. Los casos con fuente común, sin día o con identidad dudosa requieren revisión.
+- Recuento sobre artistProfiles.json, sin mezclar el directorio con las fichas visibles de cada edición. Los 918 nombres no presentan colisiones con artistSearchKey. Se extrajeron 356 identificadores de enlaces de Spotify sin repetición. No se puede deducir de ello que todas las actuaciones estén vinculadas ni que cada perfil sea correcto.
+
+[Verificación integral](https://github.com/joseafd/agendafest/actions/runs/53292948715) · [Preparación de la beta](BETA_PRIVADA.md) · [Estado](ESTADO.md)
