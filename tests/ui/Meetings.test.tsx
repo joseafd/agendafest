@@ -1,7 +1,7 @@
 import {it,expect,vi,beforeEach} from 'vitest';
 import {render,screen,fireEvent,waitFor} from '@testing-library/react';
 import {accountRequest,meetingKey} from '../../src/services/pilotAccount';
-import {readMeetings,updateMeetings} from '../../src/services/meetings';
+import {invalidateMeetings,readMeetings,updateMeetings} from '../../src/services/meetings';
 import {Propose,Meetings} from '../../src/components/Meetings';
 import {agendaFestData} from '../../src/data/festivalData';
 import {timeline} from '../../src/services/festivalWindows';
@@ -63,4 +63,33 @@ it('propone después de una actuación sin exigir compartir agendas',async()=>{
  fireEvent.click(screen.getByText('Proponer'));
  await waitFor(()=>expect(screen.getByText('Propuesta enviada')).toBeTruthy());
  expect(rpc).toHaveBeenCalledWith('af_quedadas',{accion:'crear',datos:expect.objectContaining({guests:['u'],place:'Mapa',act:show.act.id,time:new Date(show.end+600000).toISOString()})});
+});
+
+it('al bloquear oculta las citas y respuestas ajenas incluso si llega una lectura anterior sin red',async()=>{
+ const own={...q,id:'own',owner:true,responses:[{alias:'Bea',answer:'voy'}]};
+ rpc.mockResolvedValueOnce([q,own]);
+ await updateMeetings();
+ let resolve!:(items:unknown[])=>void;
+ rpc.mockReturnValueOnce(new Promise(r=>{resolve=r;}));
+ const old=updateMeetings();
+ vi.spyOn(navigator,'onLine','get').mockReturnValue(false);
+ const changed=vi.fn();
+ window.addEventListener('af-meetings',changed);
+ try{
+   invalidateMeetings();
+   expect(changed).toHaveBeenCalledTimes(1);
+   expect(readMeetings().items).toEqual([{...own,responses:[]}]);
+   resolve([q,own]);
+   await expect(old).rejects.toThrow('stale');
+   expect(readMeetings().items).toEqual([{...own,responses:[]}]);
+ }finally{window.removeEventListener('af-meetings',changed);}
+});
+it('recupera las citas autorizadas y descarta respuestas pendientes de citas retiradas',async()=>{
+ const online=await offline();
+ online.mockReturnValue(true);
+ rpc.mockResolvedValue([{...q,id:'other'}]);
+ invalidateMeetings();
+ await waitFor(()=>expect(readMeetings().items[0]?.id).toBe('other'));
+ expect(readMeetings().pending).toEqual({});
+ expect(rpc.mock.calls.map(c=>c[1].accion)).toEqual(['ver','ver']);
 });

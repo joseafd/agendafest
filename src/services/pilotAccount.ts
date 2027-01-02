@@ -222,12 +222,15 @@ export function linkError(reason:string) {
   if(reason==='Sesión no disponible') return 'Enlace recibido. Permite el almacenamiento en este navegador para guardar la sesión.';
   return 'Enlace sin sesión. Abre solo el último enlace en el navegador donde lo pediste. Si ya confirmaste tu correo, no vuelvas a registrarte.';
 }
+export function takeFriendLink(url=new URL(location.href)){
+  if(!pilotEnabled || !/^#amigo=[a-f0-9]{64}$/.test(url.hash))return false;
+  invitation=url.hash.slice(7);
+  history.replaceState(null,'',localRoot);
+  return true;
+}
 export async function startAccount() {
   const url=new URL(location.href);
-  if (pilotEnabled && /^#amigo=[a-f0-9]{64}$/.test(url.hash)) {
-    invitation=url.hash.slice(7);
-    history.replaceState(null,'',localRoot);
-  }
+  takeFriendLink(url);
   let failed=false;
   let reason=url.searchParams.get('error_code') || new URLSearchParams(url.hash.slice(1)).get('error_code') || '';
   if (url.searchParams.has('code') || url.searchParams.has('error') || /access_token=|error_description=/.test(url.hash)) {

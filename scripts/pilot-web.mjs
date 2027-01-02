@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {settings} from './native-pilot.mjs';
 
-const version='v011';
+const version='v012';
 for(const key of Object.keys(process.env)) if(key.startsWith('VITE_')) delete process.env[key];
 const define=Object.fromEntries(Object.entries({...settings,VITE_NATIVE_PILOT:'0'})
   .map(([k,v])=>['import.meta.env.'+k,JSON.stringify(v)]));

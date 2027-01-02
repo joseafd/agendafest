@@ -1,6 +1,8 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SocialPanel } from '../../src/components/SocialPanel';
+import {invalidateMeetings} from '../../src/services/meetings';
+vi.mock('../../src/services/meetings',async original=>({...await original<typeof import('../../src/services/meetings')>(),invalidateMeetings:vi.fn()}));
 import { accountRequest } from '../../src/services/pilotAccount';
 import { comparePlan } from '../../src/services/sharedPlan';
 import { agendaFestData } from '../../src/data/festivalData';
@@ -75,4 +77,14 @@ it('identifica la edición completa junto al selector incluso sin respuesta del 
    expect(label?.textContent).toContain(edition.config.visibleName);
    expect(label?.textContent).toContain(year);
  }
+});
+it('invalida las quedadas inmediatamente después de confirmar el bloqueo',async()=>{
+ request.mockResolvedValueOnce(initial).mockResolvedValueOnce({...initial,friends:[],blocked:[friend]});
+ show();
+ fireEvent.click(await screen.findByText('Gestionar amistad'));
+ fireEvent.click(screen.getByText('Bloquear'));
+ expect(invalidateMeetings).not.toHaveBeenCalled();
+ fireEvent.click(screen.getByText('Confirmar'));
+ await screen.findByText('Amigos · 0');
+ expect(invalidateMeetings).toHaveBeenCalledTimes(1);
 });

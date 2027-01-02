@@ -18,7 +18,7 @@ const assert=require('node:assert/strict');
           const answers={
             '/auth/v1/verify':{user,access_token:'test',refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+3600},
             '/rest/v1/rpc/af_cuenta':{owner:user.id,data:{},version:0},
-            '/rest/v1/rpc/af_amigos':{self:'Cuenta de ensayo',friends:[],pending:[],preview:null},
+            '/rest/v1/rpc/af_amigos':{self:'Cuenta de ensayo',friends:[],pending:[],preview:route.request().postDataJSON()?.accion==='ver'?'Amiga de ensayo':null},
             '/rest/v1/rpc/af_social':{edition:route.request().postDataJSON()?.ed,attendanceVisible:false,bandsVisible:false,friends:[],blocked:[]},
             '/rest/v1/rpc/af_quedadas':[]
           };
@@ -81,6 +81,15 @@ const assert=require('node:assert/strict');
       await nav.locator('.af-session[data-signed=true]').waitFor();
       await nav.locator('[aria-current=page][aria-label="Mis amigos"]').waitFor();
       await page.getByText(/Solo tú puedes ver tu agenda completa/).waitFor();
+      // Same document, including a second invitation with the friends view mounted.
+      await go('Mi agenda');
+      for(const digit of ['a','b']){
+        await page.goto(origin+'/#amigo='+digit.repeat(64));
+        await page.getByRole('heading',{name:/Invitación de Amiga de ensayo/}).waitFor();
+        assert.equal(page.url(),origin+'/');
+        await button('Rechazar').click();
+        await button('Crear invitación').waitFor();
+      }
       assert.deepEqual(errors,[]);
       console.log('AF_PILLARS_OK',width);
       await page.close();

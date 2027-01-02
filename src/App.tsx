@@ -1,4 +1,4 @@
-import { pendingFriend } from './services/pilotAccount';
+import { pendingFriend, takeFriendLink } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { initialTimetable, cacheTimetable, applyTimetable } from './services/officialTimetable';
@@ -98,6 +98,7 @@ export default function App() {
   const { section, editionId: selectedEditionId } = route;
   const routeRef = useRef(route);
   const sharedLinkHandled = useRef(false);
+  const [invitationVersion,newInvitation]=useState(0);
   const historyReady = useRef(false);
   function updateRoute(next: typeof route, replace = false) {
     routeRef.current = next;
@@ -133,8 +134,19 @@ export default function App() {
         routeRef.current = home; setRoute(home);
       }
     };
+    const onInvite=()=>{
+      if(!location.hash.startsWith('#amigo=')||!takeFriendLink())return;
+      sharedLinkHandled.current=true;
+      updateRoute({section:'friends',editionId:null},true);
+      newInvitation(v=>v+1);
+    };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange',onInvite);
+    onInvite();
+    return () => {
+      window.removeEventListener('popstate',onPop);
+      window.removeEventListener('hashchange',onInvite);
+    };
   }, []);
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -263,7 +275,7 @@ export default function App() {
       <AppShell language={language} active={page ? 'festivals' : section} onNavigate={navigate}>
         {testPilots && <p role="status" style={{ textAlign: "center" }}>{testPilots.label}</p>}
         <div className="af-shell-view" hidden={Boolean(page)}>
-          <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome editions={editionsList} catalog={reviewCatalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
+          <Suspense fallback={<LoadingScreen language={language} />}><GlobalHome key={invitationVersion} editions={editionsList} catalog={reviewCatalog} resurrectionWatch={resurrectionWatch} onSelectEdition={setSelectedEditionId}
             language={language} onChangeLanguage={setLanguage} section={section} onNavigate={navigate} active={!page} /></Suspense>
         </div>
         {page && <div className="af-shell-view af-shell-detail">

@@ -1,3 +1,4 @@
+import {invalidateMeetings} from '../services/meetings';
 import type {Plans} from './MeetingAgenda';
 import {Propose} from './Meetings';
 import { FestivalNow } from './FestivalNow';
@@ -70,10 +71,12 @@ export function SocialPanel({editions,language,refresh,plans}:{plans?:Plans;edit
     try {
       if(accion==='eliminar'){
         await friendsRequest('eliminar',persona);
+        invalidateMeetings();
         if(token===seq.current)refresh();
         return;
       }
       const result:SocialData=await accountRequest('af_social',{accion,ed,persona,valor});
+      if(accion==='bloquear'||accion==='denunciar_bloquear')invalidateMeetings();
       if(token!==seq.current||document.hidden)return;
       if(result.edition!==ed)throw Error('edition');
       setData(result);setError(false);
