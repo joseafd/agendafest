@@ -6,6 +6,12 @@ AgendaFest acompaña al asistente antes, durante y después del festival mediant
 
 ## Resumen vigente para reanudar (2 de enero de 2027)
 
+### Dos cuentas con correo real en v010 y paquete web v011 listo para revisar
+
+[Paquete, resultados y límites](PILOTO_V011.md). Dos altas reales, amistad, permisos por edición, filtro de coincidencias, quedada aceptada y bloqueo comprobados por turnos en el navegador. Se conservan ambas cuentas con el bloqueo activo por decisión del titular. Sesión principal restaurada y sincronizada, tres bandas y tres actuaciones de Roadburn verificadas. No se probó la baja real.
+
+La [preparación de v011](https://github.com/joseafd/agendafest/actions/runs/53356836798) y la [verificación integral](https://github.com/joseafd/agendafest/actions/runs/53356836805) superaron los controles. Continúa publicado v010. Antes de promover el paquete se recomienda revisar la desaparición tardía de la cita al bloquear, la apertura de invitaciones en la pestaña activa y el asunto del correo de alta. Sin cambios en producción ni monitores. Pruebas físicas aplazadas. Se conservan los 216 cambios locales previos.
+
 ### Uso durante el festival y sustituciones en Studio
 
 [Revisión 0bda7aa](https://github.com/joseafd/agendafest/commit/0bda7aad2055057e46598965c5cb0fedf5013fde) en develop, sin desplegar. Buscar hueco propone el tiempo restante hasta el último pase, conserva límites manuales y distingue una franja pasada. En Karmøygeddon, a las 23:45 y a las 00:05 se mantiene la jornada del 29 de abril hasta las 00:55. Sin amigos o sin agendas compartidas se explica el requisito antes de mostrar campos. La portada aclara la ausencia de actuaciones guardadas y conserva el acceso a Horarios. Mis amigos muestra el nombre completo y año junto al selector.
