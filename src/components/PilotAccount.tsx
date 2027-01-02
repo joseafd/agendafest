@@ -41,7 +41,7 @@ export function PilotAccount({onClose}:{onClose:()=>void}) {
         setSent(false);
       } finally {setBusy(false);}
     }}>
-      <p>Eliminarás permanentemente tu cuenta, favoritos sincronizados, agenda, amistades, permisos y quedadas organizadas. Las copias exportadas al calendario y los datos sin cuenta se conservan.</p>
+      <p>Eliminarás permanentemente tu cuenta, favoritos sincronizados, agenda, amistades, permisos y quedadas organizadas. También se borrarán los bloqueos y todas las denuncias que hayas presentado o recibido. Las copias exportadas al calendario y los datos sin cuenta se conservan.</p>
       {sent && <>
         <label>Código reciente del correo<input name="otp" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}"/></label>
         <label>Escribe ELIMINAR<input name="confirmation" required pattern="ELIMINAR" autoComplete="off"/></label>

@@ -239,6 +239,8 @@ Al aprobar una decisión relevante en una sesión posterior, regístrala aquí c
 
 81. **Calendario personal de quedadas y acceso desde portada** — *1 de enero de 2027.* Permitir exportar una quedada organizada o aceptada con antelación configurable. Integrar el acceso directo a Ahora en el festival durante las jornadas según la decisión 76. Mantener la privacidad de la agenda y de las respuestas. No se autoriza sincronización bidireccional ni activar servicios de avisos externos.
 
+82. **Denuncias y baja de cuenta** — *2 de enero de 2027.* Al eliminar una cuenta se borran todas las denuncias presentadas por la persona y las dirigidas contra ella, sin conservar recuentos ni copias para moderación en la aplicación. Las denuncias entre terceros se mantienen. Una baja impide seguir investigando esos casos en la aplicación.
+
 ## Propuestas, recomendaciones y temas aplazados (no aprobados para implementar)
 
 Los siguientes puntos figuran en [ESTADO.md](ESTADO.md) como pendientes, recomendados o aplazados y **no deben tratarse como decisiones aprobadas de implementación**:

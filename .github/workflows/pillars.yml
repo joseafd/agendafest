@@ -1,0 +1,29 @@
+name: Recorrido de los cuatro pilares
+on:
+  push:
+    branches: [develop]
+    paths: ['scripts/pillars.cjs', '.github/workflows/pillars.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx vite build
+        env:
+          VITE_PILOT_URL: https://example.supabase.co
+          VITE_PILOT_KEY: sb_publishable_test
+          VITE_PILOT_EMAIL_MODE: code
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright-core@1.56.1
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/pillars.cjs

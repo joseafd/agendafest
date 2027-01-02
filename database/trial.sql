@@ -247,6 +247,16 @@ $$;
 insert into auth.users(id) select sujeto from af.identidad;
 insert into auth.sessions(id,user_id) select id,id from auth.users;
 \ir 006_baja.sql
+insert into af.denuncia(autor,destino,motivo)
+ select a.id,b.id,'otro' from af.usuario a cross join af.usuario b
+ where (a.alias,b.alias) in (('Ana','Eva'),('Eva','Ana'),('Eva','Luis'));
+insert into af.bloqueo(autor,destino)
+ select a.id,b.id from af.usuario a cross join af.usuario b
+ where (a.alias,b.alias) in (('Ana','Luis'),('Luis','Ana'),('Luis','Eva'))
+ on conflict do nothing;
+do $begin
+ assert (select count(*)=3 from af.denuncia where motivo='otro');
+end$;
 do $$begin assert not has_function_privilege('anon','public.af_eliminar_cuenta(text)','execute');end$$;
 set role authenticated;
 do $$
@@ -269,6 +279,11 @@ reset role;
 do $$begin
  assert not exists(select from auth.users where id='00000000-0000-0000-0000-0000000000a1');
  assert not exists(select from af.usuario where alias='Ana');
+ assert (select count(*)=1 from af.denuncia where motivo='otro');
+ assert exists(select from af.denuncia d join af.usuario a on d.autor=a.id join af.usuario b on d.destino=b.id
+   where a.alias='Eva' and b.alias='Luis' and d.motivo='otro');
+ assert exists(select from af.bloqueo d join af.usuario a on d.autor=a.id join af.usuario b on d.destino=b.id
+   where a.alias='Luis' and b.alias='Eva');
  assert exists(select from af.usuario where alias='Eva');
  assert exists(select from auth.users where id='00000000-0000-0000-0000-0000000000c1');
 end$$;
