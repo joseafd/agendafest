@@ -1,4 +1,3 @@
-import {withOfflineEditions} from './services/offlineCatalog';
 import { MusicFriends } from './components/MusicFriends';
 import { pendingFriend } from './services/pilotAccount';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -12,7 +11,7 @@ import { EditionBoundary } from './components/EditionBoundary';
 import { FavoriteReminderManager } from './components/FavoriteReminderManager';
 import { roadburnEdition } from './services/roadburnFeed';
 import { resurrection2027 } from './data/resurrection2027';
-import { includeAnnouncements } from './services/studioAnnouncements';
+const offlineCatalogPromise = import('./services/offlineCatalog');
 import { catalogEdition, fetchFestivalCatalog, getInitialFestivalCatalog, getInitialFestivalPosters } from './services/festivalCatalog';
 import { FestivalPosterContext } from './data/festivalArtwork';
 import { getInitialResurrectionWatch } from './services/resurrectionLineup';
@@ -72,6 +71,7 @@ export default function App() {
   const [timetable,setTimetable] = useState(initialTimetable);
   const agendaFestData = useMemo(() => applyTimetable(baseData,timetable),[baseData,timetable]);
   const [loadError, setLoadError] = useState(false);
+  const [offline, setOffline] = useState<Awaited<typeof offlineCatalogPromise> | null>(null);
   const [catalog, setCatalog] = useState(getInitialFestivalCatalog);
   const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [catalogAttempt, setCatalogAttempt] = useState(0);
@@ -81,7 +81,7 @@ export default function App() {
   const reviewPosters = useMemo(() => testPilots
     ? new Map([...posters, ...Object.values(testPilots.media).map(({ poster }) => [poster.editionId, poster] as const)])
     : posters, [posters, testPilots]);
-  const publishedCatalog = useMemo(() => includeAnnouncements(withOfflineEditions(catalog), agendaFestData), [catalog, agendaFestData]);
+  const publishedCatalog = useMemo(() => offline ? offline.includeAnnouncements(offline.withOfflineEditions(catalog), agendaFestData) : catalog, [offline, catalog, agendaFestData]);
   const reviewCatalog = useMemo(() => testPilots
     ? [...publishedCatalog.filter(entry => !testPilots.catalog.some(pilot => pilot.id === entry.id)), ...testPilots.catalog]
     : publishedCatalog, [publishedCatalog, testPilots]);
@@ -201,9 +201,10 @@ export default function App() {
   useEffect(() => {
     let mounted = true;
 
-    Promise.all([agendaFestDataPromise, loadTestPilots()])
-      .then(([module, pilots]) => {
+    Promise.all([agendaFestDataPromise, loadTestPilots(), offlineCatalogPromise])
+      .then(([module, pilots, packaged]) => {
         if (!mounted) return;
+        setOffline(packaged);
         setTestPilots(pilots);
         setAgendaFestData({
           ...module.agendaFestData,

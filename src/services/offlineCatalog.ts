@@ -8,3 +8,5 @@ export function withOfflineEditions(current:CatalogEntry[]) {
   const available=new Set(current.map(entry=>entry.id));
   return [...current,...backup.filter(entry=>!available.has(entry.id))];
 }
+
+export {includeAnnouncements} from './studioAnnouncements';
